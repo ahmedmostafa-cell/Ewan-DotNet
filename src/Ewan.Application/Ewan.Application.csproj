@@ -11,6 +11,10 @@
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Localization/Lang/ar.json" LogicalName="Ewan.Application.Localization.Lang.ar.json" />
+    <EmbeddedResource Include="Localization/Lang/en.json" LogicalName="Ewan.Application.Localization.Lang.en.json" />
+  </ItemGroup>
+  <ItemGroup>
     <InternalsVisibleTo Include="Ewan.UnitTests" />
   </ItemGroup>
 </Project>

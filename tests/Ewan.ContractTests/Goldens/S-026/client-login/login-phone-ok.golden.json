@@ -10,6 +10,7 @@
     {
       "status": 200,
       "headers": {
+        "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
         "X-RateLimit-Remaining": "59"

@@ -1,0 +1,16 @@
+{
+  "story": "S-008",
+  "routeId": "(no route) unknown paths and verbs",
+  "name": "unknown-route",
+  "seed": "minimal",
+  "steps": [
+    { "method": "GET", "path": "/api/client/no-such-route", "headers": { "Accept": "application/json" } },
+    { "method": "GET", "path": "/api/client/no-such-route", "headers": { "Accept": "application/json", "Accept-Language": "en" } },
+    { "method": "POST", "path": "/api/v2/provider/no-such-route", "headers": { "Accept": "application/json" }, "form": [ { "name": "a", "value": "b" } ] },
+    { "method": "DELETE", "path": "/api/dashboard/no-such-route/5", "headers": { "Accept": "application/json" } },
+    { "method": "GET", "path": "/API/CLIENT/COUNTRIES", "headers": { "Accept": "application/json" } },
+    { "method": "OPTIONS", "path": "/api/client/no-such-route", "headers": { "Accept": "application/json" } },
+    { "method": "HEAD", "path": "/api/client/no-such-route", "headers": { "Accept": "application/json" } },
+    { "method": "GET", "path": "/api/client/no-such-route" }
+  ]
+}

@@ -6,6 +6,8 @@ public static class ContractHeaders
     public static readonly IReadOnlySet<string> Names = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
     {
         "Content-Type", "X-RateLimit-Limit", "X-RateLimit-Remaining", "Retry-After", "Location",
+        "Access-Control-Allow-Origin", "Access-Control-Allow-Methods", "Access-Control-Allow-Headers",
+        "Access-Control-Allow-Credentials", "Access-Control-Expose-Headers", "Access-Control-Max-Age", "Vary",
     };
 
     public static SortedDictionary<string, string> Select(IEnumerable<KeyValuePair<string, IEnumerable<string>>> headers)

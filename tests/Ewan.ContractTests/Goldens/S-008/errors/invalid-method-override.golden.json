@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-04",
+    "seed": "minimal"
+  },
+  "steps": [
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "message": "Bad hostname provided."
+      },
+      "db": [],
+      "redis": [],
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "status": "fail",
+        "message": "الصفحة غير موجودة",
+        "data": null
+      },
+      "db": [],
+      "redis": [],
+      "sideEffects": []
+    }
+  ]
+}

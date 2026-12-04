@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-04",
+    "seed": "minimal"
+  },
+  "steps": [
+    {
+      "status": 403,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "status": "fail",
+        "message": "الصفحة غير موجودة",
+        "data": null
+      },
+      "db": [],
+      "redis": [],
+      "sideEffects": []
+    },
+    {
+      "status": 403,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "status": "fail",
+        "message": "الصفحة غير موجودة",
+        "data": null
+      },
+      "db": [],
+      "redis": [],
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "text/html; charset=UTF-8",
+        "Vary": "Access-Control-Request-Method"
+      },
+      "textBody": "",
+      "db": [],
+      "redis": [],
+      "sideEffects": []
+    }
+  ]
+}

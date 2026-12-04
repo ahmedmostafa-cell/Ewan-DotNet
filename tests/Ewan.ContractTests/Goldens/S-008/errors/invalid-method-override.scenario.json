@@ -1,0 +1,10 @@
+{
+  "story": "S-008",
+  "routeId": "(any) POST with invalid _method",
+  "name": "invalid-method-override",
+  "seed": "minimal",
+  "steps": [
+    { "method": "POST", "path": "/api/client/countries", "headers": { "Accept": "application/json" }, "form": [ { "name": "_method", "value": "FOO BAR" } ] },
+    { "method": "POST", "path": "/api/client/no-such-route", "headers": { "Accept": "application/json" }, "form": [ { "name": "_method", "value": "PUT" } ] }
+  ]
+}

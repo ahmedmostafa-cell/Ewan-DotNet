@@ -17,6 +17,7 @@ public static class DependencyInjection
         }
 
         services.AddMediator(options => options.ServiceLifetime = ServiceLifetime.Scoped);
+        services.AddScoped<Localization.RequestLocale>();
         services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly, includeInternalTypes: true);
         return services;
     }

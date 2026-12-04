@@ -17,7 +17,10 @@
       "owner": "S-008",
       "source": "vendor/symfony/http-foundation/Request.php:1308 (SuspiciousOperationException)",
       "description": "Invalid _method override: Laravel renders SuspiciousOperationException; exact status/body recorded in S-008 (S-006 answers 404 provisionally)",
-      "evidence": []
+      "evidence": [
+        "golden:S-008/errors/invalid-method-override",
+        "test:ErrorPipelineTests.Invalid_method_override_is_bad_hostname_404"
+      ]
     },
     {
       "id": "compat:R01",
@@ -44,7 +47,14 @@
     {
       "id": "compat:R03",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "golden:S-008/errors/unknown-route",
+        "test:ErrorPipelineTests.Unknown_api_route_is_404_json_with_cors",
+        "test:ErrorPipelineTests.Wrong_verb_on_a_known_path_is_403_page_not_found",
+        "test:ErrorPipelineTests.Plain_options_on_a_known_path_is_200_with_allow",
+        "test:ErrorPipelineTests.Literal_segments_are_case_sensitive",
+        "test:CompatErrorsTests.Router_outcomes_follow_laravel"
+      ],
       "owner": "S-008",
       "source": "analysis/10-contract-reconciliation.md §7 rule 3",
       "description": "Unknown route 404 JSON; 405/429 -> 403 Arabic"
@@ -52,7 +62,12 @@
     {
       "id": "compat:R04",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "golden:S-008/cors/cors",
+        "test:ErrorPipelineTests.Preflight_is_answered_before_routing",
+        "test:CompatErrorsTests.Cors_vary_and_path_rules_follow_stack_cors",
+        "test:CompatErrorsTests.Preflight_without_requested_headers_sends_an_empty_allow_headers"
+      ],
       "owner": "S-008",
       "source": "analysis/10-contract-reconciliation.md §7 rule 4",
       "description": "CORS any origin/method/header, no credentials"
@@ -199,7 +214,12 @@
     {
       "id": "compat:R18",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:ValidationParityTests.Message_matches_laravel",
+        "test:LocalizationTests.Every_replacer_follows_laravel",
+        "test:LocalizationTests.Custom_lang_lines_values_and_wildcards_follow_laravel",
+        "test:CompatErrorsTests.Handler_maps_laravel_exceptions"
+      ],
       "owner": "S-008",
       "source": "analysis/10-contract-reconciliation.md §7 rule 18",
       "description": "Validation 422 shape with translated messages"
@@ -207,7 +227,10 @@
     {
       "id": "compat:R19",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:CompatErrorsTests.Handler_maps_laravel_exceptions",
+        "test:CompatErrorsTests.Endpoint_responses_pass_through_whatever_their_status"
+      ],
       "owner": "S-008",
       "source": "analysis/10-contract-reconciliation.md §7 rule 19",
       "description": "Per-endpoint odd status codes are contract"
@@ -215,7 +238,10 @@
     {
       "id": "compat:R20",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:CompatErrorsTests.Unhandled_exception_is_logged_and_becomes_server_error",
+        "golden:S-008/errors/unknown-route"
+      ],
       "owner": "S-008",
       "source": "analysis/10-contract-reconciliation.md §7 rule 20",
       "description": "Never an exception key or HTML on 4xx; 500 body"
@@ -268,7 +294,11 @@
     {
       "id": "compat:R26",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:LocalizationTests.Request_locale_follows_raw_accept_language",
+        "test:LocalizationTests.Translator_falls_back_to_english_then_to_the_key",
+        "test:CompatErrorsTests.Set_locale_reads_the_raw_header"
+      ],
       "owner": "S-008",
       "source": "analysis/10-contract-reconciliation.md §7 rule 26",
       "description": "Language from raw Accept-Language; fixed Arabic strings"
@@ -358,7 +388,10 @@
     {
       "id": "compat:R36",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:CompatErrorsTests.Endpoint_responses_pass_through_whatever_their_status",
+        "test:CompatErrorsTests.Unhandled_exception_is_logged_and_becomes_server_error"
+      ],
       "owner": "S-008",
       "source": "analysis/10-contract-reconciliation.md §7 rule 36",
       "description": "Known 500s and 200-with-fail bodies reproduced unless signed off"

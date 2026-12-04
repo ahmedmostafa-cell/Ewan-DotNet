@@ -1,0 +1,11 @@
+{
+  "story": "S-008",
+  "routeId": "(any api/*) CORS",
+  "name": "cors",
+  "seed": "minimal",
+  "steps": [
+    { "method": "OPTIONS", "path": "/api/client/countries", "headers": { "Origin": "https://admin.ewan.example", "Access-Control-Request-Method": "post", "Access-Control-Request-Headers": "authorization,content-type,accept-language,apikey" } },
+    { "method": "OPTIONS", "path": "/api/v2/dashboard/no-such-route", "headers": { "Origin": "https://provider.ewan.example", "Access-Control-Request-Method": "DELETE" } },
+    { "method": "GET", "path": "/api/client/no-such-route", "headers": { "Accept": "application/json", "Origin": "https://admin.ewan.example" } }
+  ]
+}

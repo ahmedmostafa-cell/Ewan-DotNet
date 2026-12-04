@@ -19,8 +19,8 @@ public sealed class LaravelInputMiddleware(RequestDelegate next)
         var effective = MethodOverride.Resolve(request.Method, request.Headers["X-HTTP-METHOD-OVERRIDE"].ToString(), body, query);
         if (effective is null)
         {
-            // Symfony throws SuspiciousOperationException; Laravel renders it as a 404. Exact body: S-008.
-            context.Response.StatusCode = StatusCodes.Status404NotFound;
+            // Symfony throws SuspiciousOperationException; Laravel's default handler renders it (recorded, S-008).
+            await Errors.LaravelErrors.BadHostname().ExecuteAsync(context).ConfigureAwait(false);
             return;
         }
 

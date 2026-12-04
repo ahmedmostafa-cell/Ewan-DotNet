@@ -1,0 +1,11 @@
+{
+  "story": "S-016",
+  "routeId": "GET /api/client/countries",
+  "name": "wrong-verb",
+  "seed": "minimal",
+  "steps": [
+    { "method": "POST", "path": "/api/client/countries", "headers": { "Accept": "application/json" } },
+    { "method": "PATCH", "path": "/api/client/countries", "headers": { "Accept": "application/json", "Origin": "https://admin.ewan.example" } },
+    { "method": "OPTIONS", "path": "/api/client/countries", "headers": { "Accept": "application/json" } }
+  ]
+}

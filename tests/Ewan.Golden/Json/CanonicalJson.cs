@@ -13,6 +13,7 @@ public static class CanonicalJson
     public static readonly JsonSerializerOptions Options = new()
     {
         WriteIndented = true,
+        NewLine = "\n", // platform-independent canonical text (deltas hold it verbatim)
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
         DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull,
