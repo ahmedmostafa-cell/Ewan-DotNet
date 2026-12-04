@@ -5,6 +5,8 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\tests\Ewan.Golden\Ewan.Golden.csproj" />
+    <ProjectReference Include="..\..\src\Ewan.Application\Ewan.Application.csproj" />
+    <ProjectReference Include="..\..\src\Ewan.Infrastructure\Ewan.Infrastructure.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Testcontainers.MySql" />

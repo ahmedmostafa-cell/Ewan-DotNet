@@ -1,0 +1,14 @@
+RD-7 - Revocation not checked by the guard: logged-out tokens still authenticate (R25)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-trait Category=S009
+(exit 2)
+failed Ewan.UnitTests.Identity.LaravelAuthTests.Revoked_tokens_are_guests_and_tokens_without_jti_skip_the_blacklist (222ms)
+  Expected (Guard(Context(header: "Bearer "+ Token(3))).UserAsync(CancellationToken.None)) to be <null>, but found Ewan.Domain.Entities.User
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 1 error(s) (5s 178ms)
+  total: 95
+  failed: 1
+  succeeded: 94

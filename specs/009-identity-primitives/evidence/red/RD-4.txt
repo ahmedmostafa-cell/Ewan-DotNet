@@ -1,0 +1,14 @@
+RD-4 - New hashes written as $2b$: Laravel format check fails (D27)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-trait Category=S009
+(exit 2)
+failed Ewan.UnitTests.Identity.IdentityParityTests.New_hashes_have_laravels_format (569ms)
+  Expected hash to start with the same string, but they differ at index 2:
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 1 error(s) (5s 096ms)
+  total: 95
+  failed: 1
+  succeeded: 94

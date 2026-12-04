@@ -20,6 +20,13 @@ public sealed partial class SecretScanTests
         "src/Ewan.Application/Localization/Lang/en.json",
     };
 
+    /// <summary>
+    /// Laravel-recorded identity corpus: its tokens are signed with the golden-recording test secret only — guaranteed
+    /// by the probe's refusal guard and by IdentityParityTests.Recorded_tokens_are_signed_only_with_the_test_secret.
+    /// Only the JWT-shape pattern skips it; every other pattern still applies.
+    /// </summary>
+    private const string TestSecretTokenCorpus = "tests/Ewan.UnitTests/Identity/identity-parity.expected.json";
+
     [Fact]
     public void Tracked_configuration_files_contain_no_credentials()
     {
@@ -39,7 +46,9 @@ public sealed partial class SecretScanTests
         {
             foreach (var pattern in Patterns())
             {
-                if (pattern == PasswordAssignment() && TranslationFiles.Contains(relativePath.Replace(Path.DirectorySeparatorChar, '/')))
+                var normalised = relativePath.Replace(Path.DirectorySeparatorChar, '/');
+                if ((pattern == PasswordAssignment() && TranslationFiles.Contains(normalised))
+                    || (pattern == JwtShape() && normalised == TestSecretTokenCorpus))
                 {
                     continue;
                 }

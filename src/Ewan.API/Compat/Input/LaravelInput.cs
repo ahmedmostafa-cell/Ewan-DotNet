@@ -10,9 +10,16 @@ namespace Ewan.API.Compat.Input;
 /// </summary>
 public sealed class LaravelInput
 {
-    public LaravelInput(PhpMap all) => All = all ?? throw new ArgumentNullException(nameof(all));
+    public LaravelInput(PhpMap all, PhpMap? query = null)
+    {
+        All = all ?? throw new ArgumentNullException(nameof(all));
+        Query = query ?? new PhpMap();
+    }
 
     public PhpMap All { get; }
+
+    /// <summary>The transformed query bag alone (<c>$request-&gt;query()</c>), e.g. for tymon's <c>?token=</c> parser.</summary>
+    public PhpMap Query { get; }
 
     public bool Has(string path) => TryResolve(path, out _);
 

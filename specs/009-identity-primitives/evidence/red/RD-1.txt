@@ -1,0 +1,20 @@
+RD-1 - Claims in another order (nbf before iat): byte parity fails (D10)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-trait Category=S009
+(exit 2)
+failed Ewan.UnitTests.Identity.LaravelAuthTests.Login_mints_a_laravel_token_for_the_request_url_and_logout_revokes_it (188ms)
+  Expected payload to start with the same string, but they differ at index 44:
+failed Ewan.UnitTests.Identity.IdentityParityTests.From_user_tokens_are_byte_identical(index: 2) (2ms)
+  Expected token to be the same string, but they differ at index 111:
+failed Ewan.UnitTests.Identity.IdentityParityTests.From_user_tokens_are_byte_identical(index: 1) (1ms)
+  Expected token to be the same string, but they differ at index 103:
+failed Ewan.UnitTests.Identity.IdentityParityTests.From_user_tokens_are_byte_identical(index: 0) (0ms)
+  Expected token to be the same string, but they differ at index 96:
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 4 error(s) (5s 132ms)
+  total: 95
+  failed: 4
+  succeeded: 91

@@ -26,7 +26,7 @@ public sealed class LaravelInputMiddleware(RequestDelegate next)
 
         context.Items[OriginalMethodItem] = request.Method;
         request.Method = effective;
-        context.Features.Set(new LaravelInput(Union(body, query)));
+        context.Features.Set(new LaravelInput(Union(body, query), query));
         await next(context).ConfigureAwait(false);
     }
 
