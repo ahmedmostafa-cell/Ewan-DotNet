@@ -11,7 +11,7 @@ public interface IScenarioTarget
 
     Task<DbConnection> OpenDatabaseAsync(CancellationToken cancellationToken);
 
-    IConnectionMultiplexer? Redis { get; }
+    IConnectionMultiplexer Redis { get; }
 
     /// <summary>Resets database (schema + seed), Redis and per-runtime caches before a scenario.</summary>
     Task ResetAsync(string seedSql, CancellationToken cancellationToken);

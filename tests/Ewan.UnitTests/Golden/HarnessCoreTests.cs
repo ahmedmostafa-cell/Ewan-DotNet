@@ -69,18 +69,18 @@ public sealed class HarnessCoreTests
     public void Canonical_db_values_are_runtime_independent()
     {
         var table = new DataTable();
-        foreach (var (name, type) in new[] { ("dt", typeof(DateTime)), ("zero", typeof(DateTime)), ("d", typeof(double)), ("f", typeof(float)), ("m", typeof(decimal)), ("b", typeof(bool)), ("bytes", typeof(byte[])), ("n", typeof(long)), ("s", typeof(string)), ("my", typeof(MySqlDateTime)), ("myzero", typeof(MySqlDateTime)), ("g", typeof(Guid)), ("nul", typeof(string)) })
+        foreach (var (name, type) in new[] { ("dt", typeof(DateTime)), ("zero", typeof(DateTime)), ("d", typeof(double)), ("f", typeof(float)), ("m", typeof(decimal)), ("b", typeof(bool)), ("bf", typeof(bool)), ("bytes", typeof(byte[])), ("n", typeof(long)), ("s", typeof(string)), ("my", typeof(MySqlDateTime)), ("myzero", typeof(MySqlDateTime)), ("g", typeof(Guid)), ("nul", typeof(string)) })
         {
             table.Columns.Add(name, type);
         }
 
-        table.Rows.Add(new DateTime(2026, 12, 4, 10, 11, 12), DateTime.MinValue, 0.1 + 0.2, 1.5f, 12.35m, true, new byte[] { 1, 255 }, 42L, "x",
+        table.Rows.Add(new DateTime(2026, 12, 4, 10, 11, 12), DateTime.MinValue, 0.1 + 0.2, 1.5f, 12.35m, true, false, new byte[] { 1, 255 }, 42L, "x",
             new MySqlDateTime(2026, 1, 2, 3, 4, 5, 0), new MySqlDateTime(), Guid.Empty, DBNull.Value);
         using var reader = table.CreateDataReader();
         reader.Read();
 
         Enumerable.Range(0, reader.FieldCount).Select(i => DatabaseSnapshot.Canonical(reader, i)).Should().Equal(
-            "2026-12-04 10:11:12", "0000-00-00 00:00:00", "0.30000000000000004", "1.5", "12.35", "1", "0x01FF", "42", "x",
+            "2026-12-04 10:11:12", "0000-00-00 00:00:00", "0.30000000000000004", "1.5", "12.35", "1", "0", "0x01FF", "42", "x",
             "2026-01-02 03:04:05", "0000-00-00 00:00:00", "00000000-0000-0000-0000-000000000000", null);
         FluentActions.Awaiting(() => DatabaseSnapshot.TakeAsync(null!)).Should().ThrowAsync<ArgumentNullException>();
     }

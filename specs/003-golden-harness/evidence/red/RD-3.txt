@@ -1,0 +1,12 @@
+RD-3 - Delta for a scenario that does not exist: delta ownership test fails
+
+$ dotnet test --project tests/Ewan.ContractTests/Ewan.ContractTests.csproj --no-build
+(exit 2)
+failed Ewan.ContractTests.Replay.GoldenReplayTests.Every_delta_belongs_to_an_active_golden (212ms)
+  Expected Deltas.Where(d => !activeNames.Contains((d.Story, d.Scenario))) to be empty, but found at least one item
+failed Ewan.ContractTests.Replay.GoldenReplayTests.Golden_replays_identically_on_dotnet(relativePath: "S-003\\health\\get-health.scenario.json") (6s 341ms)
+  Expected outcome.Unexplained to be empty because S-003\health\get-health.scenario.json must match Laravel (or a registered delta), but found at least one item
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.ContractTests\bin\Debug\net10.0\Ewan.ContractTests.dll (net10.0|x64) failed with 2 error(s) (26s 694ms)
+  total: 3
+  failed: 2
+  succeeded: 1

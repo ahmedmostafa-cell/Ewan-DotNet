@@ -10,9 +10,19 @@ public static class TimestampFormat
 
     private static readonly Dictionary<char, string> Tokens = new()
     {
-        ['Y'] = @"\d{4}", ['m'] = @"\d{2}", ['d'] = @"\d{2}", ['H'] = @"\d{2}", ['i'] = @"\d{2}", ['s'] = @"\d{2}",
-        ['h'] = @"\d{2}", ['g'] = @"\d{1,2}", ['G'] = @"\d{1,2}", ['j'] = @"\d{1,2}", ['n'] = @"\d{1,2}",
-        ['a'] = "(am|pm)", ['A'] = "(AM|PM)",
+        ['Y'] = @"\d{4}",
+        ['m'] = @"\d{2}",
+        ['d'] = @"\d{2}",
+        ['H'] = @"\d{2}",
+        ['i'] = @"\d{2}",
+        ['s'] = @"\d{2}",
+        ['h'] = @"\d{2}",
+        ['g'] = @"\d{1,2}",
+        ['G'] = @"\d{1,2}",
+        ['j'] = @"\d{1,2}",
+        ['n'] = @"\d{1,2}",
+        ['a'] = "(am|pm)",
+        ['A'] = "(AM|PM)",
     };
 
     public static Regex ToRegex(string format)

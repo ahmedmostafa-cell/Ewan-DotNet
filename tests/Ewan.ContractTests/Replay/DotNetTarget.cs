@@ -29,7 +29,7 @@ public sealed class DotNetTarget : IScenarioTarget, IAsyncLifetime
 
     public HttpClient Http { get; private set; } = null!;
 
-    public IConnectionMultiplexer? Redis { get; private set; }
+    public IConnectionMultiplexer Redis { get; private set; } = null!;
 
     public async ValueTask InitializeAsync()
     {
@@ -65,7 +65,7 @@ public sealed class DotNetTarget : IScenarioTarget, IAsyncLifetime
         }
 
         MySqlConnection.ClearAllPools();
-        await Redis!.GetServers()[0].FlushAllDatabasesAsync().ConfigureAwait(false);
+        await Redis.GetServers()[0].FlushAllDatabasesAsync().ConfigureAwait(false);
     }
 
     /// <summary>.NET has no outgoing integrations yet; S-012 adds capture of push/SMS here.</summary>

@@ -38,7 +38,7 @@ internal sealed class LaravelTarget : IScenarioTarget, IAsyncDisposable
 
     public HttpClient Http { get; private set; } = null!;
 
-    public IConnectionMultiplexer? Redis { get; private set; }
+    public IConnectionMultiplexer Redis { get; private set; } = null!;
 
     public string LaravelRef { get; private set; } = "";
 
@@ -97,11 +97,21 @@ internal sealed class LaravelTarget : IScenarioTarget, IAsyncDisposable
             .WithEnvironment(new Dictionary<string, string>
             {
                 ["PORT"] = LaravelPort.ToString(System.Globalization.CultureInfo.InvariantCulture),
-                ["APP_ENV"] = "production", ["APP_DEBUG"] = "false", ["APP_URL"] = RecordingEnvironment.AppUrl,
-                ["APP_KEY"] = RecordingEnvironment.LaravelAppKey, ["JWT_SECRET"] = RecordingEnvironment.JwtSecret,
-                ["DB_CONNECTION"] = "mysql", ["DB_HOST"] = "mysql", ["DB_PORT"] = "3306", ["DB_DATABASE"] = "ewan",
-                ["DB_USERNAME"] = "root", ["DB_PASSWORD"] = dbPassword,
-                ["REDIS_HOST"] = "redis", ["CACHE_DRIVER"] = "file", ["QUEUE_CONNECTION"] = "sync", ["LOG_CHANNEL"] = "stderr",
+                ["APP_ENV"] = "production",
+                ["APP_DEBUG"] = "false",
+                ["APP_URL"] = RecordingEnvironment.AppUrl,
+                ["APP_KEY"] = RecordingEnvironment.LaravelAppKey,
+                ["JWT_SECRET"] = RecordingEnvironment.JwtSecret,
+                ["DB_CONNECTION"] = "mysql",
+                ["DB_HOST"] = "mysql",
+                ["DB_PORT"] = "3306",
+                ["DB_DATABASE"] = "ewan",
+                ["DB_USERNAME"] = "root",
+                ["DB_PASSWORD"] = dbPassword,
+                ["REDIS_HOST"] = "redis",
+                ["CACHE_DRIVER"] = "file",
+                ["QUEUE_CONNECTION"] = "sync",
+                ["LOG_CHANNEL"] = "stderr",
                 ["FIREBASE_CREDENTIALS"] = FakeFirebaseCredentials(),
             })
             .WithWaitStrategy(Wait.ForUnixContainer().UntilHttpRequestIsSucceeded(r => r.ForPort(LaravelPort).ForPath("/health")))
@@ -135,7 +145,7 @@ internal sealed class LaravelTarget : IScenarioTarget, IAsyncDisposable
             await command.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
         }
 
-        await Redis!.GetServers()[0].FlushAllDatabasesAsync().ConfigureAwait(false);
+        await Redis.GetServers()[0].FlushAllDatabasesAsync().ConfigureAwait(false);
         await _laravel.ExecAsync(["php", "artisan", "cache:clear"], cancellationToken).ConfigureAwait(false);
     }
 

@@ -36,9 +36,7 @@ public sealed class DatabaseSnapshot
                     row[reader.GetName(i)] = Canonical(reader, i);
                 }
 
-                var key = keyColumns.Count > 0
-                    ? string.Join("|", keyColumns.Select(c => row[c] ?? "NULL"))
-                    : string.Join("|", row.Values.Select(v => v ?? "NULL"));
+                var key = string.Join("|", (keyColumns.Count > 0 ? keyColumns.Select(c => row[c]) : row.Values).Select(v => v ?? "NULL"));
                 rows[key] = row;
             }
 

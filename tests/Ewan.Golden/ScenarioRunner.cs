@@ -32,14 +32,14 @@ public static class ScenarioRunner
             var step = scenario.Steps[index];
             await using var connection = await target.OpenDatabaseAsync(cancellationToken).ConfigureAwait(false);
             var dbBefore = await DatabaseSnapshot.TakeAsync(connection, cancellationToken).ConfigureAwait(false);
-            var redisBefore = target.Redis is null ? null : await RedisSnapshot.TakeAsync(target.Redis).ConfigureAwait(false);
+            var redisBefore = await RedisSnapshot.TakeAsync(target.Redis).ConfigureAwait(false);
 
             using var request = BuildRequest(step, captures);
             using var response = await target.Http.SendAsync(request, cancellationToken).ConfigureAwait(false);
             var text = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
 
             var dbAfter = await DatabaseSnapshot.TakeAsync(connection, cancellationToken).ConfigureAwait(false);
-            var redisAfter = target.Redis is null ? null : await RedisSnapshot.TakeAsync(target.Redis).ConfigureAwait(false);
+            var redisAfter = await RedisSnapshot.TakeAsync(target.Redis).ConfigureAwait(false);
             var sideEffects = await target.DrainSideEffectsAsync(cancellationToken).ConfigureAwait(false);
 
             var isJson = CanonicalJson.TryParse(text, out var body);
@@ -50,7 +50,7 @@ public static class ScenarioRunner
                 isJson ? body : null,
                 isJson ? null : text,
                 DbDiffer.Diff(dbBefore, dbAfter),
-                redisBefore is null ? [] : RedisSnapshot.Diff(redisBefore, redisAfter!),
+                RedisSnapshot.Diff(redisBefore, redisAfter),
                 sideEffects);
 
             Capture(step, body, captures);
@@ -97,7 +97,7 @@ public static class ScenarioRunner
         return value;
     }
 
-    private static void Capture(ScenarioStep step, JsonNode? body, Dictionary<string, string> captures)
+    internal static void Capture(ScenarioStep step, JsonNode? body, Dictionary<string, string> captures)
     {
         foreach (var (name, path) in step.Captures ?? new Dictionary<string, string>())
         {
