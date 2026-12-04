@@ -1,0 +1,862 @@
+{
+    "php": "8.2.31",
+    "limits": {
+        "upload_max_filesize": "1K",
+        "max_file_uploads": 3
+    },
+    "cases": [
+        {
+            "name": "single",
+            "contentType": "multipart/form-data; boundary=ewan-probe-boundary",
+            "bodyBase64": "LS1ld2FuLXByb2JlLWJvdW5kYXJ5DQpDb250ZW50LURpc3Bvc2l0aW9uOiBmb3JtLWRhdGE7IG5hbWU9ImltYWdlIjsgZmlsZW5hbWU9InBob3RvLnBuZyINCkNvbnRlbnQtVHlwZTogaW1hZ2UvcG5nDQoNColQTkcNChoKAAAADUlIRFIAAAABAAAAAQgGAAAAHxXEiQAAAA1JREFUeNpj/M/AUA8ABIUBgISpjCEAAAAASUVORK5CYIINCi0tZXdhbi1wcm9iZS1ib3VuZGFyeS0tDQo=",
+            "laravel": {
+                "rawFiles": {
+                    "image": {
+                        "name": "photo.png",
+                        "type": "image/png",
+                        "error": 0,
+                        "size": 70
+                    }
+                },
+                "allFiles": {
+                    "array": [
+                        [
+                            "image",
+                            {
+                                "file": "photo.png",
+                                "clientMime": "image/png",
+                                "size": 70,
+                                "error": 0,
+                                "valid": true
+                            }
+                        ]
+                    ]
+                },
+                "all": {
+                    "array": [
+                        [
+                            "image",
+                            {
+                                "file": "photo.png",
+                                "clientMime": "image/png",
+                                "size": 70,
+                                "error": 0,
+                                "valid": true
+                            }
+                        ]
+                    ]
+                },
+                "hasFile": {
+                    "image": true,
+                    "avatar": false
+                }
+            }
+        },
+        {
+            "name": "list",
+            "contentType": "multipart/form-data; boundary=ewan-probe-boundary",
+            "bodyBase64": "LS1ld2FuLXByb2JlLWJvdW5kYXJ5DQpDb250ZW50LURpc3Bvc2l0aW9uOiBmb3JtLWRhdGE7IG5hbWU9ImltYWdlc1tdIjsgZmlsZW5hbWU9ImEucG5nIg0KQ29udGVudC1UeXBlOiBpbWFnZS9wbmcNCg0KiVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg0KLS1ld2FuLXByb2JlLWJvdW5kYXJ5DQpDb250ZW50LURpc3Bvc2l0aW9uOiBmb3JtLWRhdGE7IG5hbWU9ImltYWdlc1tdIjsgZmlsZW5hbWU9ImIucG5nIg0KQ29udGVudC1UeXBlOiBpbWFnZS9wbmcNCg0KiVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg0KLS1ld2FuLXByb2JlLWJvdW5kYXJ5LS0NCg==",
+            "laravel": {
+                "rawFiles": {
+                    "images": {
+                        "name": [
+                            "a.png",
+                            "b.png"
+                        ],
+                        "type": [
+                            "image/png",
+                            "image/png"
+                        ],
+                        "error": [
+                            0,
+                            0
+                        ],
+                        "size": [
+                            70,
+                            70
+                        ]
+                    }
+                },
+                "allFiles": {
+                    "array": [
+                        [
+                            "images",
+                            {
+                                "array": [
+                                    [
+                                        0,
+                                        {
+                                            "file": "a.png",
+                                            "clientMime": "image/png",
+                                            "size": 70,
+                                            "error": 0,
+                                            "valid": true
+                                        }
+                                    ],
+                                    [
+                                        1,
+                                        {
+                                            "file": "b.png",
+                                            "clientMime": "image/png",
+                                            "size": 70,
+                                            "error": 0,
+                                            "valid": true
+                                        }
+                                    ]
+                                ]
+                            }
+                        ]
+                    ]
+                },
+                "all": {
+                    "array": [
+                        [
+                            "images",
+                            {
+                                "array": [
+                                    [
+                                        0,
+                                        {
+                                            "file": "a.png",
+                                            "clientMime": "image/png",
+                                            "size": 70,
+                                            "error": 0,
+                                            "valid": true
+                                        }
+                                    ],
+                                    [
+                                        1,
+                                        {
+                                            "file": "b.png",
+                                            "clientMime": "image/png",
+                                            "size": 70,
+                                            "error": 0,
+                                            "valid": true
+                                        }
+                                    ]
+                                ]
+                            }
+                        ]
+                    ]
+                },
+                "hasFile": {
+                    "image": false,
+                    "avatar": false
+                }
+            }
+        },
+        {
+            "name": "keyed",
+            "contentType": "multipart/form-data; boundary=ewan-probe-boundary",
+            "bodyBase64": "LS1ld2FuLXByb2JlLWJvdW5kYXJ5DQpDb250ZW50LURpc3Bvc2l0aW9uOiBmb3JtLWRhdGE7IG5hbWU9Im1lZGlhW2FyXSI7IGZpbGVuYW1lPSJhci5wbmciDQpDb250ZW50LVR5cGU6IGltYWdlL3BuZw0KDQqJUE5HDQoaCgAAAA1JSERSAAAAAQAAAAEIBgAAAB8VxIkAAAANSURBVHjaY/zPwFAPAASFAYCEqYwhAAAAAElFTkSuQmCCDQotLWV3YW4tcHJvYmUtYm91bmRhcnkNCkNvbnRlbnQtRGlzcG9zaXRpb246IGZvcm0tZGF0YTsgbmFtZT0ibWVkaWFbZW5dIjsgZmlsZW5hbWU9ImVuLnBuZyINCkNvbnRlbnQtVHlwZTogaW1hZ2UvcG5nDQoNColQTkcNChoKAAAADUlIRFIAAAABAAAAAQgGAAAAHxXEiQAAAA1JREFUeNpj/M/AUA8ABIUBgISpjCEAAAAASUVORK5CYIINCi0tZXdhbi1wcm9iZS1ib3VuZGFyeS0tDQo=",
+            "laravel": {
+                "rawFiles": {
+                    "media": {
+                        "name": {
+                            "ar": "ar.png",
+                            "en": "en.png"
+                        },
+                        "type": {
+                            "ar": "image/png",
+                            "en": "image/png"
+                        },
+                        "error": {
+                            "ar": 0,
+                            "en": 0
+                        },
+                        "size": {
+                            "ar": 70,
+                            "en": 70
+                        }
+                    }
+                },
+                "allFiles": {
+                    "array": [
+                        [
+                            "media",
+                            {
+                                "array": [
+                                    [
+                                        "ar",
+                                        {
+                                            "file": "ar.png",
+                                            "clientMime": "image/png",
+                                            "size": 70,
+                                            "error": 0,
+                                            "valid": true
+                                        }
+                                    ],
+                                    [
+                                        "en",
+                                        {
+                                            "file": "en.png",
+                                            "clientMime": "image/png",
+                                            "size": 70,
+                                            "error": 0,
+                                            "valid": true
+                                        }
+                                    ]
+                                ]
+                            }
+                        ]
+                    ]
+                },
+                "all": {
+                    "array": [
+                        [
+                            "media",
+                            {
+                                "array": [
+                                    [
+                                        "ar",
+                                        {
+                                            "file": "ar.png",
+                                            "clientMime": "image/png",
+                                            "size": 70,
+                                            "error": 0,
+                                            "valid": true
+                                        }
+                                    ],
+                                    [
+                                        "en",
+                                        {
+                                            "file": "en.png",
+                                            "clientMime": "image/png",
+                                            "size": 70,
+                                            "error": 0,
+                                            "valid": true
+                                        }
+                                    ]
+                                ]
+                            }
+                        ]
+                    ]
+                },
+                "hasFile": {
+                    "image": false,
+                    "avatar": false
+                }
+            }
+        },
+        {
+            "name": "nested",
+            "contentType": "multipart/form-data; boundary=ewan-probe-boundary",
+            "bodyBase64": "LS1ld2FuLXByb2JlLWJvdW5kYXJ5DQpDb250ZW50LURpc3Bvc2l0aW9uOiBmb3JtLWRhdGE7IG5hbWU9ImZpbGVzWzBdW2ZpbGVdIjsgZmlsZW5hbWU9IngucG5nIg0KQ29udGVudC1UeXBlOiBpbWFnZS9wbmcNCg0KiVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg0KLS1ld2FuLXByb2JlLWJvdW5kYXJ5DQpDb250ZW50LURpc3Bvc2l0aW9uOiBmb3JtLWRhdGE7IG5hbWU9ImZpbGVzWzBdW3RpdGxlXSINCg0KY2FwdGlvbg0KLS1ld2FuLXByb2JlLWJvdW5kYXJ5LS0NCg==",
+            "laravel": {
+                "rawFiles": {
+                    "files": {
+                        "name": [
+                            {
+                                "file": "x.png"
+                            }
+                        ],
+                        "type": [
+                            {
+                                "file": "image/png"
+                            }
+                        ],
+                        "error": [
+                            {
+                                "file": 0
+                            }
+                        ],
+                        "size": [
+                            {
+                                "file": 70
+                            }
+                        ]
+                    }
+                },
+                "allFiles": {
+                    "array": [
+                        [
+                            "files",
+                            {
+                                "array": [
+                                    [
+                                        0,
+                                        {
+                                            "array": [
+                                                [
+                                                    "file",
+                                                    {
+                                                        "file": "x.png",
+                                                        "clientMime": "image/png",
+                                                        "size": 70,
+                                                        "error": 0,
+                                                        "valid": true
+                                                    }
+                                                ]
+                                            ]
+                                        }
+                                    ]
+                                ]
+                            }
+                        ]
+                    ]
+                },
+                "all": {
+                    "array": [
+                        [
+                            "files",
+                            {
+                                "array": [
+                                    [
+                                        0,
+                                        {
+                                            "array": [
+                                                [
+                                                    "title",
+                                                    {
+                                                        "scalar": "caption"
+                                                    }
+                                                ],
+                                                [
+                                                    "file",
+                                                    {
+                                                        "file": "x.png",
+                                                        "clientMime": "image/png",
+                                                        "size": 70,
+                                                        "error": 0,
+                                                        "valid": true
+                                                    }
+                                                ]
+                                            ]
+                                        }
+                                    ]
+                                ]
+                            }
+                        ]
+                    ]
+                },
+                "hasFile": {
+                    "image": false,
+                    "avatar": false
+                }
+            }
+        },
+        {
+            "name": "empty-filename",
+            "contentType": "multipart/form-data; boundary=ewan-probe-boundary",
+            "bodyBase64": "LS1ld2FuLXByb2JlLWJvdW5kYXJ5DQpDb250ZW50LURpc3Bvc2l0aW9uOiBmb3JtLWRhdGE7IG5hbWU9ImF2YXRhciI7IGZpbGVuYW1lPSIiDQpDb250ZW50LVR5cGU6IGltYWdlL3BuZw0KDQoNCi0tZXdhbi1wcm9iZS1ib3VuZGFyeS0tDQo=",
+            "laravel": {
+                "rawFiles": {
+                    "avatar": {
+                        "name": "",
+                        "type": "",
+                        "error": 4,
+                        "size": 0
+                    }
+                },
+                "allFiles": {
+                    "array": []
+                },
+                "all": {
+                    "array": []
+                },
+                "hasFile": {
+                    "image": false,
+                    "avatar": false
+                }
+            }
+        },
+        {
+            "name": "client-paths",
+            "contentType": "multipart/form-data; boundary=ewan-probe-boundary",
+            "bodyBase64": "LS1ld2FuLXByb2JlLWJvdW5kYXJ5DQpDb250ZW50LURpc3Bvc2l0aW9uOiBmb3JtLWRhdGE7IG5hbWU9ImltYWdlIjsgZmlsZW5hbWU9IkM6XGZha2VwYXRoXHBpYy5wbmciDQpDb250ZW50LVR5cGU6IGltYWdlL3BuZw0KDQqJUE5HDQoaCgAAAA1JSERSAAAAAQAAAAEIBgAAAB8VxIkAAAANSURBVHjaY/zPwFAPAASFAYCEqYwhAAAAAElFTkSuQmCCDQotLWV3YW4tcHJvYmUtYm91bmRhcnkNCkNvbnRlbnQtRGlzcG9zaXRpb246IGZvcm0tZGF0YTsgbmFtZT0iZG9jIjsgZmlsZW5hbWU9ImRpci9zdWIvZmlsZS5wbmciDQpDb250ZW50LVR5cGU6IGltYWdlL3BuZw0KDQqJUE5HDQoaCgAAAA1JSERSAAAAAQAAAAEIBgAAAB8VxIkAAAANSURBVHjaY/zPwFAPAASFAYCEqYwhAAAAAElFTkSuQmCCDQotLWV3YW4tcHJvYmUtYm91bmRhcnktLQ0K",
+            "laravel": {
+                "rawFiles": {
+                    "image": {
+                        "name": "pic.png",
+                        "type": "image/png",
+                        "error": 0,
+                        "size": 70
+                    },
+                    "doc": {
+                        "name": "file.png",
+                        "type": "image/png",
+                        "error": 0,
+                        "size": 70
+                    }
+                },
+                "allFiles": {
+                    "array": [
+                        [
+                            "image",
+                            {
+                                "file": "pic.png",
+                                "clientMime": "image/png",
+                                "size": 70,
+                                "error": 0,
+                                "valid": true
+                            }
+                        ],
+                        [
+                            "doc",
+                            {
+                                "file": "file.png",
+                                "clientMime": "image/png",
+                                "size": 70,
+                                "error": 0,
+                                "valid": true
+                            }
+                        ]
+                    ]
+                },
+                "all": {
+                    "array": [
+                        [
+                            "image",
+                            {
+                                "file": "pic.png",
+                                "clientMime": "image/png",
+                                "size": 70,
+                                "error": 0,
+                                "valid": true
+                            }
+                        ],
+                        [
+                            "doc",
+                            {
+                                "file": "file.png",
+                                "clientMime": "image/png",
+                                "size": 70,
+                                "error": 0,
+                                "valid": true
+                            }
+                        ]
+                    ]
+                },
+                "hasFile": {
+                    "image": true,
+                    "avatar": false
+                }
+            }
+        },
+        {
+            "name": "text-then-file",
+            "contentType": "multipart/form-data; boundary=ewan-probe-boundary",
+            "bodyBase64": "LS1ld2FuLXByb2JlLWJvdW5kYXJ5DQpDb250ZW50LURpc3Bvc2l0aW9uOiBmb3JtLWRhdGE7IG5hbWU9ImltYWdlIg0KDQp0ZXh0LXZhbHVlDQotLWV3YW4tcHJvYmUtYm91bmRhcnkNCkNvbnRlbnQtRGlzcG9zaXRpb246IGZvcm0tZGF0YTsgbmFtZT0iaW1hZ2UiOyBmaWxlbmFtZT0icGhvdG8ucG5nIg0KQ29udGVudC1UeXBlOiBpbWFnZS9wbmcNCg0KiVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg0KLS1ld2FuLXByb2JlLWJvdW5kYXJ5LS0NCg==",
+            "laravel": {
+                "rawFiles": {
+                    "image": {
+                        "name": "photo.png",
+                        "type": "image/png",
+                        "error": 0,
+                        "size": 70
+                    }
+                },
+                "allFiles": {
+                    "array": [
+                        [
+                            "image",
+                            {
+                                "file": "photo.png",
+                                "clientMime": "image/png",
+                                "size": 70,
+                                "error": 0,
+                                "valid": true
+                            }
+                        ]
+                    ]
+                },
+                "all": {
+                    "array": [
+                        [
+                            "image",
+                            {
+                                "file": "photo.png",
+                                "clientMime": "image/png",
+                                "size": 70,
+                                "error": 0,
+                                "valid": true
+                            }
+                        ]
+                    ]
+                },
+                "hasFile": {
+                    "image": true,
+                    "avatar": false
+                }
+            }
+        },
+        {
+            "name": "file-then-text",
+            "contentType": "multipart/form-data; boundary=ewan-probe-boundary",
+            "bodyBase64": "LS1ld2FuLXByb2JlLWJvdW5kYXJ5DQpDb250ZW50LURpc3Bvc2l0aW9uOiBmb3JtLWRhdGE7IG5hbWU9ImltYWdlIjsgZmlsZW5hbWU9InBob3RvLnBuZyINCkNvbnRlbnQtVHlwZTogaW1hZ2UvcG5nDQoNColQTkcNChoKAAAADUlIRFIAAAABAAAAAQgGAAAAHxXEiQAAAA1JREFUeNpj/M/AUA8ABIUBgISpjCEAAAAASUVORK5CYIINCi0tZXdhbi1wcm9iZS1ib3VuZGFyeQ0KQ29udGVudC1EaXNwb3NpdGlvbjogZm9ybS1kYXRhOyBuYW1lPSJpbWFnZSINCg0KdGV4dC12YWx1ZQ0KLS1ld2FuLXByb2JlLWJvdW5kYXJ5LS0NCg==",
+            "laravel": {
+                "rawFiles": {
+                    "image": {
+                        "name": "photo.png",
+                        "type": "image/png",
+                        "error": 0,
+                        "size": 70
+                    }
+                },
+                "allFiles": {
+                    "array": [
+                        [
+                            "image",
+                            {
+                                "file": "photo.png",
+                                "clientMime": "image/png",
+                                "size": 70,
+                                "error": 0,
+                                "valid": true
+                            }
+                        ]
+                    ]
+                },
+                "all": {
+                    "array": [
+                        [
+                            "image",
+                            {
+                                "file": "photo.png",
+                                "clientMime": "image/png",
+                                "size": 70,
+                                "error": 0,
+                                "valid": true
+                            }
+                        ]
+                    ]
+                },
+                "hasFile": {
+                    "image": true,
+                    "avatar": false
+                }
+            }
+        },
+        {
+            "name": "oversize",
+            "contentType": "multipart/form-data; boundary=ewan-probe-boundary",
+            "bodyBase64": "LS1ld2FuLXByb2JlLWJvdW5kYXJ5DQpDb250ZW50LURpc3Bvc2l0aW9uOiBmb3JtLWRhdGE7IG5hbWU9ImltYWdlIjsgZmlsZW5hbWU9ImJpZy5wbmciDQpDb250ZW50LVR5cGU6IGltYWdlL3BuZw0KDQp4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eA0KLS1ld2FuLXByb2JlLWJvdW5kYXJ5LS0NCg==",
+            "laravel": {
+                "rawFiles": {
+                    "image": {
+                        "name": "big.png",
+                        "type": "",
+                        "error": 1,
+                        "size": 0
+                    }
+                },
+                "allFiles": {
+                    "array": [
+                        [
+                            "image",
+                            {
+                                "file": "big.png",
+                                "clientMime": "application/octet-stream",
+                                "size": 0,
+                                "error": 1,
+                                "valid": false
+                            }
+                        ]
+                    ]
+                },
+                "all": {
+                    "array": [
+                        [
+                            "image",
+                            {
+                                "file": "big.png",
+                                "clientMime": "application/octet-stream",
+                                "size": 0,
+                                "error": 1,
+                                "valid": false
+                            }
+                        ]
+                    ]
+                },
+                "hasFile": {
+                    "image": false,
+                    "avatar": false
+                }
+            }
+        },
+        {
+            "name": "no-content-type",
+            "contentType": "multipart/form-data; boundary=ewan-probe-boundary",
+            "bodyBase64": "LS1ld2FuLXByb2JlLWJvdW5kYXJ5DQpDb250ZW50LURpc3Bvc2l0aW9uOiBmb3JtLWRhdGE7IG5hbWU9ImltYWdlIjsgZmlsZW5hbWU9InJhdy5iaW4iDQoNCmFiYw0KLS1ld2FuLXByb2JlLWJvdW5kYXJ5LS0NCg==",
+            "laravel": {
+                "rawFiles": {
+                    "image": {
+                        "name": "raw.bin",
+                        "type": "",
+                        "error": 0,
+                        "size": 3
+                    }
+                },
+                "allFiles": {
+                    "array": [
+                        [
+                            "image",
+                            {
+                                "file": "raw.bin",
+                                "clientMime": "application/octet-stream",
+                                "size": 3,
+                                "error": 0,
+                                "valid": true
+                            }
+                        ]
+                    ]
+                },
+                "all": {
+                    "array": [
+                        [
+                            "image",
+                            {
+                                "file": "raw.bin",
+                                "clientMime": "application/octet-stream",
+                                "size": 3,
+                                "error": 0,
+                                "valid": true
+                            }
+                        ]
+                    ]
+                },
+                "hasFile": {
+                    "image": true,
+                    "avatar": false
+                }
+            }
+        },
+        {
+            "name": "mangled-name",
+            "contentType": "multipart/form-data; boundary=ewan-probe-boundary",
+            "bodyBase64": "LS1ld2FuLXByb2JlLWJvdW5kYXJ5DQpDb250ZW50LURpc3Bvc2l0aW9uOiBmb3JtLWRhdGE7IG5hbWU9InBpYy5vbmUiOyBmaWxlbmFtZT0icC5wbmciDQpDb250ZW50LVR5cGU6IGltYWdlL3BuZw0KDQqJUE5HDQoaCgAAAA1JSERSAAAAAQAAAAEIBgAAAB8VxIkAAAANSURBVHjaY/zPwFAPAASFAYCEqYwhAAAAAElFTkSuQmCCDQotLWV3YW4tcHJvYmUtYm91bmRhcnkNCkNvbnRlbnQtRGlzcG9zaXRpb246IGZvcm0tZGF0YTsgbmFtZT0icGljIHR3byI7IGZpbGVuYW1lPSJxLnBuZyINCkNvbnRlbnQtVHlwZTogaW1hZ2UvcG5nDQoNColQTkcNChoKAAAADUlIRFIAAAABAAAAAQgGAAAAHxXEiQAAAA1JREFUeNpj/M/AUA8ABIUBgISpjCEAAAAASUVORK5CYIINCi0tZXdhbi1wcm9iZS1ib3VuZGFyeS0tDQo=",
+            "laravel": {
+                "rawFiles": {
+                    "pic_one": {
+                        "name": "p.png",
+                        "type": "image/png",
+                        "error": 0,
+                        "size": 70
+                    },
+                    "pic_two": {
+                        "name": "q.png",
+                        "type": "image/png",
+                        "error": 0,
+                        "size": 70
+                    }
+                },
+                "allFiles": {
+                    "array": [
+                        [
+                            "pic_one",
+                            {
+                                "file": "p.png",
+                                "clientMime": "image/png",
+                                "size": 70,
+                                "error": 0,
+                                "valid": true
+                            }
+                        ],
+                        [
+                            "pic_two",
+                            {
+                                "file": "q.png",
+                                "clientMime": "image/png",
+                                "size": 70,
+                                "error": 0,
+                                "valid": true
+                            }
+                        ]
+                    ]
+                },
+                "all": {
+                    "array": [
+                        [
+                            "pic_one",
+                            {
+                                "file": "p.png",
+                                "clientMime": "image/png",
+                                "size": 70,
+                                "error": 0,
+                                "valid": true
+                            }
+                        ],
+                        [
+                            "pic_two",
+                            {
+                                "file": "q.png",
+                                "clientMime": "image/png",
+                                "size": 70,
+                                "error": 0,
+                                "valid": true
+                            }
+                        ]
+                    ]
+                },
+                "hasFile": {
+                    "image": false,
+                    "avatar": false
+                }
+            }
+        },
+        {
+            "name": "over-max-files",
+            "contentType": "multipart/form-data; boundary=ewan-probe-boundary",
+            "bodyBase64": "LS1ld2FuLXByb2JlLWJvdW5kYXJ5DQpDb250ZW50LURpc3Bvc2l0aW9uOiBmb3JtLWRhdGE7IG5hbWU9ImZbXSI7IGZpbGVuYW1lPSIxLnBuZyINCkNvbnRlbnQtVHlwZTogaW1hZ2UvcG5nDQoNColQTkcNChoKAAAADUlIRFIAAAABAAAAAQgGAAAAHxXEiQAAAA1JREFUeNpj/M/AUA8ABIUBgISpjCEAAAAASUVORK5CYIINCi0tZXdhbi1wcm9iZS1ib3VuZGFyeQ0KQ29udGVudC1EaXNwb3NpdGlvbjogZm9ybS1kYXRhOyBuYW1lPSJmW10iOyBmaWxlbmFtZT0iMi5wbmciDQpDb250ZW50LVR5cGU6IGltYWdlL3BuZw0KDQqJUE5HDQoaCgAAAA1JSERSAAAAAQAAAAEIBgAAAB8VxIkAAAANSURBVHjaY/zPwFAPAASFAYCEqYwhAAAAAElFTkSuQmCCDQotLWV3YW4tcHJvYmUtYm91bmRhcnkNCkNvbnRlbnQtRGlzcG9zaXRpb246IGZvcm0tZGF0YTsgbmFtZT0iZltdIjsgZmlsZW5hbWU9IjMucG5nIg0KQ29udGVudC1UeXBlOiBpbWFnZS9wbmcNCg0KiVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg0KLS1ld2FuLXByb2JlLWJvdW5kYXJ5DQpDb250ZW50LURpc3Bvc2l0aW9uOiBmb3JtLWRhdGE7IG5hbWU9ImZbXSI7IGZpbGVuYW1lPSI0LnBuZyINCkNvbnRlbnQtVHlwZTogaW1hZ2UvcG5nDQoNColQTkcNChoKAAAADUlIRFIAAAABAAAAAQgGAAAAHxXEiQAAAA1JREFUeNpj/M/AUA8ABIUBgISpjCEAAAAASUVORK5CYIINCi0tZXdhbi1wcm9iZS1ib3VuZGFyeS0tDQo=",
+            "laravel": {
+                "rawFiles": {
+                    "f": {
+                        "name": [
+                            "1.png",
+                            "2.png",
+                            "3.png"
+                        ],
+                        "type": [
+                            "image/png",
+                            "image/png",
+                            "image/png"
+                        ],
+                        "error": [
+                            0,
+                            0,
+                            0
+                        ],
+                        "size": [
+                            70,
+                            70,
+                            70
+                        ]
+                    }
+                },
+                "allFiles": {
+                    "array": [
+                        [
+                            "f",
+                            {
+                                "array": [
+                                    [
+                                        0,
+                                        {
+                                            "file": "1.png",
+                                            "clientMime": "image/png",
+                                            "size": 70,
+                                            "error": 0,
+                                            "valid": true
+                                        }
+                                    ],
+                                    [
+                                        1,
+                                        {
+                                            "file": "2.png",
+                                            "clientMime": "image/png",
+                                            "size": 70,
+                                            "error": 0,
+                                            "valid": true
+                                        }
+                                    ],
+                                    [
+                                        2,
+                                        {
+                                            "file": "3.png",
+                                            "clientMime": "image/png",
+                                            "size": 70,
+                                            "error": 0,
+                                            "valid": true
+                                        }
+                                    ]
+                                ]
+                            }
+                        ]
+                    ]
+                },
+                "all": {
+                    "array": [
+                        [
+                            "f",
+                            {
+                                "array": [
+                                    [
+                                        0,
+                                        {
+                                            "file": "1.png",
+                                            "clientMime": "image/png",
+                                            "size": 70,
+                                            "error": 0,
+                                            "valid": true
+                                        }
+                                    ],
+                                    [
+                                        1,
+                                        {
+                                            "file": "2.png",
+                                            "clientMime": "image/png",
+                                            "size": 70,
+                                            "error": 0,
+                                            "valid": true
+                                        }
+                                    ],
+                                    [
+                                        2,
+                                        {
+                                            "file": "3.png",
+                                            "clientMime": "image/png",
+                                            "size": 70,
+                                            "error": 0,
+                                            "valid": true
+                                        }
+                                    ]
+                                ]
+                            }
+                        ]
+                    ]
+                },
+                "hasFile": {
+                    "image": false,
+                    "avatar": false
+                }
+            }
+        },
+        {
+            "name": "unicode-name",
+            "contentType": "multipart/form-data; boundary=ewan-probe-boundary",
+            "bodyBase64": "LS1ld2FuLXByb2JlLWJvdW5kYXJ5DQpDb250ZW50LURpc3Bvc2l0aW9uOiBmb3JtLWRhdGE7IG5hbWU9ImltYWdlIjsgZmlsZW5hbWU9Iti12YjYsdipLnBuZyINCkNvbnRlbnQtVHlwZTogaW1hZ2UvcG5nDQoNColQTkcNChoKAAAADUlIRFIAAAABAAAAAQgGAAAAHxXEiQAAAA1JREFUeNpj/M/AUA8ABIUBgISpjCEAAAAASUVORK5CYIINCi0tZXdhbi1wcm9iZS1ib3VuZGFyeS0tDQo=",
+            "laravel": {
+                "rawFiles": {
+                    "image": {
+                        "name": "صورة.png",
+                        "type": "image/png",
+                        "error": 0,
+                        "size": 70
+                    }
+                },
+                "allFiles": {
+                    "array": [
+                        [
+                            "image",
+                            {
+                                "file": "صورة.png",
+                                "clientMime": "image/png",
+                                "size": 70,
+                                "error": 0,
+                                "valid": true
+                            }
+                        ]
+                    ]
+                },
+                "all": {
+                    "array": [
+                        [
+                            "image",
+                            {
+                                "file": "صورة.png",
+                                "clientMime": "image/png",
+                                "size": 70,
+                                "error": 0,
+                                "valid": true
+                            }
+                        ]
+                    ]
+                },
+                "hasFile": {
+                    "image": true,
+                    "avatar": false
+                }
+            }
+        }
+    ]
+}

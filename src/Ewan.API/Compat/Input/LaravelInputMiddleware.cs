@@ -14,7 +14,8 @@ public sealed class LaravelInputMiddleware(RequestDelegate next)
         ArgumentNullException.ThrowIfNull(context);
         var request = context.Request;
         var query = LaravelInputTransforms.Apply(RequestInputReader.Query(request.QueryString.Value));
-        var body = LaravelInputTransforms.Apply(await RequestInputReader.BodyAsync(request, context.RequestAborted).ConfigureAwait(false));
+        var (rawBody, files) = await RequestInputReader.BodyAndFilesAsync(request, RequestInputReader.ProductionLimits, context.RequestAborted).ConfigureAwait(false);
+        var body = LaravelInputTransforms.Apply(rawBody);
 
         var effective = MethodOverride.Resolve(request.Method, request.Headers["X-HTTP-METHOD-OVERRIDE"].ToString(), body, query);
         if (effective is null)
@@ -26,7 +27,7 @@ public sealed class LaravelInputMiddleware(RequestDelegate next)
 
         context.Items[OriginalMethodItem] = request.Method;
         request.Method = effective;
-        context.Features.Set(new LaravelInput(Union(body, query), query));
+        context.Features.Set(new LaravelInput(Union(body, query), query, files));
         await next(context).ConfigureAwait(false);
     }
 

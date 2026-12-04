@@ -11,6 +11,13 @@ public static class PhpFormParser
     public static PhpMap Parse(IEnumerable<KeyValuePair<string, string>> pairs)
     {
         ArgumentNullException.ThrowIfNull(pairs);
+        return ParseValues(pairs.Select(p => new KeyValuePair<string, object?>(p.Key, p.Value)));
+    }
+
+    /// <summary>The same name rules for non-string values (multipart file parts, S-011).</summary>
+    public static PhpMap ParseValues(IEnumerable<KeyValuePair<string, object?>> pairs)
+    {
+        ArgumentNullException.ThrowIfNull(pairs);
         var root = new PhpMap();
         foreach (var (name, value) in pairs)
         {
@@ -20,7 +27,7 @@ public static class PhpFormParser
         return root;
     }
 
-    private static void Register(PhpMap root, string rawName, string value)
+    private static void Register(PhpMap root, string rawName, object? value)
     {
         var name = rawName.TrimStart(' ');
         var open = name.IndexOf('[', StringComparison.Ordinal);
@@ -55,7 +62,7 @@ public static class PhpFormParser
         Assign(root, baseName, segments, 0, value);
     }
 
-    private static void Assign(PhpMap container, object key, List<string?> segments, int index, string value)
+    private static void Assign(PhpMap container, object key, List<string?> segments, int index, object? value)
     {
         if (index == segments.Count)
         {
@@ -72,7 +79,7 @@ public static class PhpFormParser
         AssignInto(child, segments, index, value);
     }
 
-    private static void AssignInto(PhpMap container, List<string?> segments, int index, string value)
+    private static void AssignInto(PhpMap container, List<string?> segments, int index, object? value)
     {
         var next = segments[index];
         if (next is not null)

@@ -52,6 +52,15 @@ public static class DependencyInjection
         services.TryAddScoped<IUserDirectory, UserDirectory>();
         services.TryAddSingleton(TimeProvider.System);
         services.TryAddSingleton<Application.RateLimiting.IRateLimitStore, RateLimiting.RedisRateLimitStore>();
+        services.TryAddSingleton(new Storage.LaravelStorageOptions
+        {
+            Root = laravel["StorageRoot"] ?? "",
+            Driver = laravel["FilesystemDriver"] ?? "local",
+            AppUrl = laravel["AppUrl"] ?? "",
+            AssetUrl = laravel["AssetUrl"],
+        });
+        services.TryAddSingleton<Application.Storage.IPublicDisk, Storage.LocalPublicDisk>();
+        services.TryAddSingleton<Application.Storage.IImageReencoder, Storage.SkiaImageReencoder>();
 
         return services;
     }

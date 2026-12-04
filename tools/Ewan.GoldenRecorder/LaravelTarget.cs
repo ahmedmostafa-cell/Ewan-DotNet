@@ -101,7 +101,7 @@ internal sealed class LaravelTarget : IScenarioTarget, IAsyncDisposable
     /// same source with <paramref name="patch"/> applied to a copy of the build context (Laravel's own Dockerfile,
     /// so the autoloader sees new classes), on the same network, MySQL and Redis.
     /// </summary>
-    public async Task ReplaceLaravelAsync(string patchName, Action<string> patch, IReadOnlyDictionary<string, string> environment, CancellationToken ct)
+    public async Task ReplaceLaravelAsync(string patchName, Action<string> patch, IReadOnlyDictionary<string, string> environment, CancellationToken ct, string? storageBindMount = null)
     {
         ArgumentNullException.ThrowIfNull(patch);
         var patched = _context + "-" + patchName;
@@ -116,7 +116,7 @@ internal sealed class LaravelTarget : IScenarioTarget, IAsyncDisposable
         await _laravel.StopAsync(ct).ConfigureAwait(false);
         await _laravel.DisposeAsync().ConfigureAwait(false);
         Http.Dispose();
-        await StartLaravelAsync(image, environment, ct).ConfigureAwait(false);
+        await StartLaravelAsync(image, environment, ct, storageBindMount).ConfigureAwait(false);
     }
 
     public Task<ExecResult> ExecAsync(IList<string> command, CancellationToken ct) => _laravel.ExecAsync(command, ct);
@@ -138,7 +138,7 @@ internal sealed class LaravelTarget : IScenarioTarget, IAsyncDisposable
         return image;
     }
 
-    private async Task StartLaravelAsync(IImage image, IReadOnlyDictionary<string, string> overrides, CancellationToken ct)
+    private async Task StartLaravelAsync(IImage image, IReadOnlyDictionary<string, string> overrides, CancellationToken ct, string? storageBindMount = null)
     {
         var dbPassword = new MySqlConnectionStringBuilder(_mysql.GetConnectionString()).Password;
         var environment = new Dictionary<string, string>
@@ -166,7 +166,14 @@ internal sealed class LaravelTarget : IScenarioTarget, IAsyncDisposable
             environment[name] = value;
         }
 
-        _laravel = new ContainerBuilder(image)
+        var builder = new ContainerBuilder(image);
+        if (storageBindMount is not null)
+        {
+            // The shared upload volume (design D25): Laravel's storage/app is a directory .NET also writes.
+            builder = builder.WithBindMount(storageBindMount, "/var/www/html/storage/app");
+        }
+
+        _laravel = builder
             .WithNetwork(_network)
             .WithPortBinding(LaravelPort, true)
             .WithEnvironment(environment)
