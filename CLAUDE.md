@@ -20,5 +20,5 @@
 - Codex reviews: the global Codex default model is unavailable on a ChatGPT login — pass `--model gpt-6-astra`.
 
 <!-- SPECKIT START -->
-Active feature plan: (none yet — set by speckit-plan)
+Active feature plan: `specs/001-solution-scaffold/plan.md` (S-001 Solution scaffold)
 <!-- SPECKIT END -->
