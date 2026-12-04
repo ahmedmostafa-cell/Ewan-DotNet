@@ -10,6 +10,16 @@ public sealed partial class SecretScanTests
 {
     private static readonly string[] ScannedExtensions = [".json", ".yml", ".yaml", ".props", ".config", ".example"];
 
+    /// <summary>
+    /// Laravel lang files ported verbatim (tools/compat/lang-export.php): keys such as <c>new_password</c> hold UI
+    /// labels, not credentials. Only the password-assignment pattern skips them; every other pattern still applies.
+    /// </summary>
+    private static readonly HashSet<string> TranslationFiles = new(StringComparer.Ordinal)
+    {
+        "src/Ewan.Application/Localization/Lang/ar.json",
+        "src/Ewan.Application/Localization/Lang/en.json",
+    };
+
     [Fact]
     public void Tracked_configuration_files_contain_no_credentials()
     {
@@ -29,6 +39,11 @@ public sealed partial class SecretScanTests
         {
             foreach (var pattern in Patterns())
             {
+                if (pattern == PasswordAssignment() && TranslationFiles.Contains(relativePath.Replace(Path.DirectorySeparatorChar, '/')))
+                {
+                    continue;
+                }
+
                 if (pattern.IsMatch(lines[i]))
                 {
                     yield return $"{relativePath}:{i + 1} matches {pattern}";
