@@ -1,0 +1,10 @@
+RD-2 - Delivered story row without evidence: evidence test fails
+
+$ dotnet test --project tests/Ewan.ContractTests/Ewan.ContractTests.csproj --no-build --filter-trait Category=S005
+(exit 2)
+failed Ewan.ContractTests.Traceability.MatrixTests.Rows_of_delivered_stories_have_evidence_that_resolves (159ms)
+  Expected unproven to be empty because a delivered story must point every row at a golden or test that exists, but found at least one item {"compat:R01 (S-005): no evidence"}.
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.ContractTests\bin\Debug\net10.0\Ewan.ContractTests.dll (net10.0|x64) failed with 1 error(s) (1s 291ms)
+  total: 16
+  failed: 1
+  succeeded: 15

@@ -14,3 +14,7 @@ Row kinds:
 Evidence formats: `golden:<story>/<route-folder>/<scenario>` (scenario + golden must exist) · `test:<Class>.<Method>`.
 
 A story is delivered when it appends itself to `active-stories.txt` — which also activates replay of its goldens.
+
+## Limits (stated on purpose)
+- **Evidence is existence-checked by CI** (the golden/test exists and the suite is green). Whether a test actually asserts its row is checked in each story's deep-review.
+- **Per-endpoint compat rules** (R19 status codes, R28 enum strings, R29 typo'd keys, R36 known 500s) are proven *per route* by that route's rows and goldens; the compat row's evidence proves only the shared mechanism.
