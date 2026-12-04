@@ -1,0 +1,23 @@
+{
+  "story": "S-026",
+  "routeId": "POST /api/client/login",
+  "name": "login-phone-ok",
+  "seed": "full",
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/client/login",
+      "headers": { "Accept": "application/json", "Accept-Language": "ar" },
+      "form": [
+        { "name": "identifier_type", "value": "phone" },
+        { "name": "country_id", "value": "1" },
+        { "name": "phone_code", "value": "966" },
+        { "name": "phone", "value": "500000003" },
+        { "name": "password", "value": "Seed-Only-Pass1" },
+        { "name": "device_token", "value": "fcm-token-golden-1" },
+        { "name": "type", "value": "android" }
+      ]
+    }
+  ],
+  "rules": [ { "path": "data.token", "kind": "jwt" } ]
+}

@@ -6,6 +6,7 @@ namespace Ewan.IntegrationTests.Persistence;
 
 /// <summary>S-002 SC-002 / US1-AS3: every entity set is queryable; spatial values round-trip.</summary>
 [Trait("Category", "S002")]
+[Collection(EwanDatabaseGroup.Name)]
 public sealed class EntityQueryTests(SchemaDatabaseFixture db) : IClassFixture<SchemaDatabaseFixture>
 {
     [Fact]

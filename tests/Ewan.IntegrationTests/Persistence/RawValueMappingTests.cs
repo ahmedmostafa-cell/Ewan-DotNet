@@ -5,6 +5,7 @@ namespace Ewan.IntegrationTests.Persistence;
 
 /// <summary>S-002 FR-003 / US2-AS3,4: raw values are preserved, never coerced.</summary>
 [Trait("Category", "S002")]
+[Collection(EwanDatabaseGroup.Name)]
 public sealed class RawValueMappingTests(SchemaDatabaseFixture db) : IClassFixture<SchemaDatabaseFixture>
 {
     [Fact]

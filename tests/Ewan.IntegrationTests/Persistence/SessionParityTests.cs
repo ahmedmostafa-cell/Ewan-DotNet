@@ -12,6 +12,7 @@ namespace Ewan.IntegrationTests.Persistence;
 /// does (values recorded by tools/schema/session-parity-probe.php into session-parity.expected.json).
 /// </summary>
 [Trait("Category", "S002")]
+[Collection(EwanDatabaseGroup.Name)]
 public sealed class SessionParityTests(SchemaDatabaseFixture db) : IClassFixture<SchemaDatabaseFixture>
 {
     private static readonly JsonSerializerOptions CaseInsensitive = new() { PropertyNameCaseInsensitive = true };

@@ -1,0 +1,83 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-04",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": {
+          "id": 3,
+          "full_name": "Ahmed Client",
+          "email": "ahmed@ewan.test",
+          "phone_code": "966",
+          "phone": "500000003",
+          "avatar": "http://ewan.test/storage/images/user/ahmedavatarahmedavatarahmedavatar0000001.jpg",
+          "country": {
+            "id": 1,
+            "name": "السعودية",
+            "nationality": "سعودي",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "token": "<jwt>",
+          "is_allow_notification": true
+        },
+        "status": "success",
+        "message": ""
+      },
+      "db": [
+        {
+          "table": "devices",
+          "kind": "added",
+          "key": "<id:devices#1>",
+          "after": {
+            "id": "<id:devices#1>",
+            "device_token": "fcm-token-golden-1",
+            "type": "android",
+            "user_id": "3",
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>"
+          }
+        },
+        {
+          "table": "profiles",
+          "kind": "changed",
+          "key": "1",
+          "before": {
+            "last_login_at": "<timestamp>",
+            "updated_at": "<timestamp>"
+          },
+          "after": {
+            "last_login_at": "<timestamp>",
+            "updated_at": "<timestamp>"
+          }
+        },
+        {
+          "table": "users",
+          "kind": "changed",
+          "key": "3",
+          "before": {
+            "updated_at": "<timestamp>",
+            "locale": "ar"
+          },
+          "after": {
+            "updated_at": "<timestamp>",
+            "locale": null
+          }
+        }
+      ],
+      "redis": [],
+      "sideEffects": []
+    }
+  ]
+}

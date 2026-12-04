@@ -19,7 +19,7 @@ await using var laravel = await LaravelTarget.StartAsync(options.Laravel, option
 foreach (var path in scenarios)
 {
     var scenario = GoldenFiles.ReadScenario(path);
-    var seed = await File.ReadAllTextAsync(Path.Combine(seeds, scenario.Seed + ".sql")).ConfigureAwait(false);
+    var seed = SeedLoader.Read(seeds, scenario.Seed);
     var steps = await ScenarioRunner.RunAsync(scenario, seed, laravel).ConfigureAwait(false);
     var golden = new Golden(
         new GoldenMetadata("laravel", laravel.LaravelRef, laravel.MySqlVersion, DateTime.UtcNow.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), scenario.Seed),

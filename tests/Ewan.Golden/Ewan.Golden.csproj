@@ -3,6 +3,8 @@
   <ItemGroup>
     <PackageReference Include="MySqlConnector" />
     <PackageReference Include="StackExchange.Redis" />
+    <PackageReference Include="Testcontainers.MySql" />
+    <PackageReference Include="Respawn" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Ewan.UnitTests" />
