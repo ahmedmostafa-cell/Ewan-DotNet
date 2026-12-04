@@ -1,0 +1,12 @@
+[
+  {
+    "story": "S-003",
+    "scenario": "get-health",
+    "step": 0,
+    "path": "header:content-type",
+    "laravel": "application/octet-stream, text/plain",
+    "dotNet": "text/plain",
+    "reason": "Laravel's nginx sends two Content-Type headers for /health (default_type application/octet-stream + add_header Content-Type text/plain). Only Railway's health check calls /health; no consumer reads it. .NET sends the single intended value.",
+    "designRef": "D8 (/health) - not a consumer route; corrects S-001 contract note"
+  }
+]
