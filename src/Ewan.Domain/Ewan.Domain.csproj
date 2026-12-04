@@ -5,5 +5,7 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <!-- Pure geometry library for spatial columns (districts.area polygon); no ORM coupling (S-002 plan). -->
+    <PackageReference Include="NetTopologySuite" />
   </ItemGroup>
 </Project>
