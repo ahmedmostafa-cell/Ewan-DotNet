@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Golden-contract harness core (S-003, design D16): shared by tools/Ewan.GoldenRecorder and Ewan.ContractTests. -->
+  <ItemGroup>
+    <PackageReference Include="MySqlConnector" />
+    <PackageReference Include="StackExchange.Redis" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Ewan.UnitTests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,16 @@
+RD-5 - Timestamp rule accepts any text: wrong-format tests fail
+
+$ dotnet build tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-class Ewan.UnitTests.Golden.NormaliserTests
+(exit 2)
+failed Ewan.UnitTests.Golden.NormaliserTests.Timestamp_rule_checks_the_exact_format(value: "2026-12-04", format: "Y-m-d H:i:s", valid: False) (168ms)
+  Expected a <Ewan.Golden.Normalisation.NormalisationException> to be thrown, but no exception was thrown.
+failed Ewan.UnitTests.Golden.NormaliserTests.Timestamp_rule_checks_the_exact_format(value: "2026-12-04T10:11:12Z", format: "iso8601-micros", valid: False) (2ms)
+  Expected a <Ewan.Golden.Normalisation.NormalisationException> to be thrown, but no exception was thrown.
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 2 error(s) (1s 815ms)
+  total: 25
+  failed: 2
+  succeeded: 23

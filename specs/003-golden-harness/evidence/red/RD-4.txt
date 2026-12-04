@@ -1,0 +1,26 @@
+RD-4 - Normaliser masks JWTs without validating them: invalid-JWT tests fail
+
+$ dotnet build tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-class Ewan.UnitTests.Golden.NormaliserTests
+(exit 2)
+failed Ewan.UnitTests.Golden.NormaliserTests.Invalid_jwt_is_a_contract_difference(defect: "exp") (172ms)
+  Expected a <Ewan.Golden.Normalisation.NormalisationException> to be thrown, but no exception was thrown.
+failed Ewan.UnitTests.Golden.NormaliserTests.Invalid_jwt_is_a_contract_difference(defect: "numeric-sub") (2ms)
+  Expected a <Ewan.Golden.Normalisation.NormalisationException> to be thrown, but no exception was thrown.
+failed Ewan.UnitTests.Golden.NormaliserTests.Invalid_jwt_is_a_contract_difference(defect: "two-segments") (1ms)
+  Expected a <Ewan.Golden.Normalisation.NormalisationException> to be thrown, but no exception was thrown.
+failed Ewan.UnitTests.Golden.NormaliserTests.Invalid_jwt_is_a_contract_difference(defect: "bad-signature") (4ms)
+  Expected a <Ewan.Golden.Normalisation.NormalisationException> to be thrown, but no exception was thrown.
+failed Ewan.UnitTests.Golden.NormaliserTests.Invalid_jwt_is_a_contract_difference(defect: "missing-prv") (2ms)
+  Expected a <Ewan.Golden.Normalisation.NormalisationException> to be thrown, but no exception was thrown.
+failed Ewan.UnitTests.Golden.NormaliserTests.Invalid_jwt_is_a_contract_difference(defect: "wrong-prv") (1ms)
+  Expected a <Ewan.Golden.Normalisation.NormalisationException> to be thrown, but no exception was thrown.
+failed Ewan.UnitTests.Golden.NormaliserTests.Invalid_jwt_is_a_contract_difference(defect: "wrong-alg") (1ms)
+  Expected a <Ewan.Golden.Normalisation.NormalisationException> to be thrown, but no exception was thrown.
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 7 error(s) (1s 868ms)
+  total: 25
+  failed: 7
+  succeeded: 18
