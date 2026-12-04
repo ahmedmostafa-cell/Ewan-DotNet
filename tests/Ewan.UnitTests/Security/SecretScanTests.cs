@@ -60,8 +60,8 @@ public sealed partial class SecretScanTests
         return output.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();
     }
 
-    // password/pwd assignments whose value is not empty and not a <placeholder>.
-    [GeneratedRegex("""(?i)(password|pwd)["']?\s*[:=]\s*["']?(?!<|["';,]|\s*$)[^"';,\s]{4,}""")]
+    // password/pwd assignments whose value is not empty, not a <placeholder> and not a ${ENV_VAR} reference.
+    [GeneratedRegex("""(?i)(password|pwd)["']?\s*[:=]\s*["']?(?!<|\$\{|["';,]|\s*$)[^"';,\s]{4,}""")]
     private static partial Regex PasswordAssignment();
 
     [GeneratedRegex("-----BEGIN [A-Z ]*PRIVATE KEY-----")]

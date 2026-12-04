@@ -18,6 +18,8 @@ public sealed class SecretScanPatternTests
     [InlineData("MYSQL_ROOT_PASSWORD=<placeholder>")]
     [InlineData("\"Password\": \"\"")]
     [InlineData("Password=")]
+    [InlineData("ConnectionStrings__Ewan: \"Server=mysql;Password=${MYSQL_PASSWORD}\"")]
+    [InlineData("MYSQL_PASSWORD: ${MYSQL_PASSWORD}")]
     [InlineData("# set the password via user-secrets")]
     public void Placeholders_are_ignored(string line) => Matches(line).Should().BeFalse();
 
