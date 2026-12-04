@@ -300,3 +300,15 @@ override §7 where they differ.
   delivery a return reverses the **recognized** sale proportionally (linked to the original entry) together with the
   matching share of commission. Payouts debit vendor earnings only; withdrawals debit the deposit wallet only — no
   balance can be paid twice.
+
+## 9. Revision after Codex review round 3 (2026-12-04)
+
+Round 3: all items resolved except one edge case (R3-N1, accepted). §8.1 is tightened:
+
+- An already-recorded gateway transaction id **replays its stored scope** and posts nothing.
+- For a new transaction, the referenced order must still be **payable** (not cancelled, positive outstanding) before any
+  scope is inferred; the eligibility check and the allocation happen in one transaction with the order rows locked, so
+  concurrent payments or cancellations cannot interleave.
+- A new capture against an already-paid or cancelled order is stored `captured`, **unallocated**, and flagged for the
+  accountant (reconciliation/refund) — it is never redirected to sibling orders. (Laravel's existing already-paid guard
+  is preserved.)
