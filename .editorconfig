@@ -24,3 +24,11 @@ csharp_prefer_braces = true:suggestion
 dotnet_style_qualification_for_field = false:suggestion
 # Test method names use underscores for readability.
 dotnet_diagnostic.CA1707.severity = none
+
+# Database-first scaffold (S-002): entities mirror Ewan's legacy tables and are regenerated from the schema of
+# record, so analyzers treat them as generated code. Hand-written persistence code lives outside these paths.
+[src/Ewan.Domain/Entities/*.cs]
+generated_code = true
+
+[src/Ewan.Infrastructure/Persistence/EwanDbContext.cs]
+generated_code = true

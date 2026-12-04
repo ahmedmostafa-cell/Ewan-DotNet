@@ -1,0 +1,39 @@
+{
+    "recordedWith": "PHP 8.2.31 / PDO mysql (Laravel mysql connection settings)",
+    "server": "8.0.46",
+    "session": {
+        "sql_mode": "NO_ENGINE_SUBSTITUTION",
+        "character_set_connection": "utf8mb3",
+        "collation_connection": "utf8mb3_unicode_ci"
+    },
+    "cases": {
+        "zero_date": {
+            "value": "0000-00-00 00:00:00",
+            "error": null
+        },
+        "invalid_enum": {
+            "value": "[]",
+            "error": null
+        },
+        "truncation": {
+            "value": "abcde",
+            "error": null
+        },
+        "arabic": {
+            "value": "D985D8B1D8ADD8A8D8A720D8A8D983D98520D981D98A20D8A5D98AD988D8A7D986",
+            "error": null
+        },
+        "emoji_in_utf8": {
+            "value": "6162",
+            "error": null
+        },
+        "double_rounding": {
+            "value": "12.35",
+            "error": null
+        },
+        "loose_group_by": {
+            "value": "1",
+            "error": null
+        }
+    }
+}

@@ -1,0 +1,27 @@
+RD-1 - Table mapping renamed in the EF model (districts -> districts_x): schema drift test fails
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.IntegrationTests/Ewan.IntegrationTests.csproj --no-build --filter-class Ewan.IntegrationTests.Persistence.SchemaDriftTests
+(exit 2)
+failed Ewan.IntegrationTests.Persistence.SchemaDriftTests.Every_table_is_mapped_and_no_mapped_table_is_missing (3s 338ms)
+  Expected mappedTables to be equal to {"about_translations", "abouts", "addresses", "app_media", "cart_products", "carts", "categories", "category_features", "category_products", "category_provider", "category_sizes", "category_translations", "cities", "city_translations", "color_translations", "colors", "contacts", "countries", "country_translations", "coupons", "devices", "district_translations", "districts", "failed_jobs", "favourite_products", "feature_translations", "feature_value_translations", "feature_values", "features", "jobs", "loging_action_translations", "loging_actions", …47 more…}, but {"about_translations", "abouts", "addresses", "app_media", "cart_products", "carts", "categories", "category_features", "category_products", "category_provider", "category_sizes", "category_translations", "cities", "city_translations", "color_translations", "colors", "contacts", "countries", "country_translations", "coupons", "devices", "district_translations", "districts_x", "failed_jobs", "favourite_products", "feature_translations", "feature_value_translations", "feature_values", "features", "jobs", "loging_action_translations", "loging_actions", …47 more…} differs at index 22.
+failed Ewan.IntegrationTests.Persistence.SchemaDriftTests.Every_column_matches_name_type_and_nullability (1s 216ms)
+  Expected property mapped[178].Table to be the same string because every live column must be mapped with the same store type and nullability, but they differ at index 9:
+  Expected property mapped[179].Table to be the same string because every live column must be mapped with the same store type and nullability, but they differ at index 9:
+  Expected property mapped[180].Table to be the same string because every live column must be mapped with the same store type and nullability, but they differ at index 9:
+  Expected property mapped[181].Table to be the same string because every live column must be mapped with the same store type and nullability, but they differ at index 9:
+  Expected property mapped[182].Table to be the same string because every live column must be mapped with the same store type and nullability, but they differ at index 9:
+  Expected property mapped[183].Table to be the same string because every live column must be mapped with the same store type and nullability, but they differ at index 9:
+  Expected property mapped[184].Table to be the same string because every live column must be mapped with the same store type and nullability, but they differ at index 9:
+  Expected property mapped[185].Table to be the same string because every live column must be mapped with the same store type and nullability, but they differ at index 9:
+  Expected property mapped[186].Table to be the same string because every live column must be mapped with the same store type and nullability, but they differ at index 9:
+  Expected property mapped[187].Table to be the same string because every live column must be mapped with the same store type and nullability, but they differ at index 9:
+failed Ewan.IntegrationTests.Persistence.SchemaDriftTests.Primary_keys_match (40ms)
+  Expected property mappedPk[22].Table to be the same string, but they differ at index 9:
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) failed with 3 error(s) (31s 239ms)
+  total: 4
+  failed: 3
+  succeeded: 1

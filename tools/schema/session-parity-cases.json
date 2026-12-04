@@ -1,0 +1,12 @@
+[
+  { "id": "zero_date", "setup": [ { "sql": "INSERT INTO parity_probe (d) VALUES (?)", "params": ["0000-00-00 00:00:00"] } ], "read": "SELECT CAST(d AS CHAR) FROM parity_probe" },
+  { "id": "invalid_enum", "setup": [ { "sql": "INSERT INTO parity_probe (e) VALUES (?)", "params": ["not-a-member"] } ], "read": "SELECT CONCAT('[', CAST(e AS CHAR), ']') FROM parity_probe" },
+  { "id": "truncation", "setup": [ { "sql": "INSERT INTO parity_probe (s) VALUES (?)", "params": ["abcdefgh"] } ], "read": "SELECT s FROM parity_probe" },
+  { "id": "arabic", "setup": [ { "sql": "INSERT INTO parity_probe (t) VALUES (?)", "params": ["مرحبا بكم في إيوان"] } ], "read": "SELECT HEX(t) FROM parity_probe" },
+  { "id": "emoji_in_utf8", "setup": [ { "sql": "INSERT INTO parity_probe (t) VALUES (?)", "params": ["ab😀cd"] } ], "read": "SELECT HEX(t) FROM parity_probe" },
+  { "id": "double_rounding", "setup": [ { "sql": "INSERT INTO parity_probe (f) VALUES (?)", "params": ["12.345"] } ], "read": "SELECT CAST(f AS CHAR) FROM parity_probe" },
+  { "id": "loose_group_by", "setup": [
+      { "sql": "INSERT INTO parity_probe (g, s) VALUES (?, ?)", "params": ["1", "x"] },
+      { "sql": "INSERT INTO parity_probe (g, s) VALUES (?, ?)", "params": ["1", "y"] } ],
+    "read": "SELECT COUNT(*) FROM (SELECT g, s FROM parity_probe GROUP BY g) q" }
+]

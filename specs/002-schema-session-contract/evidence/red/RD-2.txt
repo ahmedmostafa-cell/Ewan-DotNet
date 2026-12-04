@@ -1,0 +1,15 @@
+RD-2 - TreatTinyAsBoolean=true: raw tinyint value 2 is coerced (test fails)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.IntegrationTests/Ewan.IntegrationTests.csproj --no-build --filter-class Ewan.IntegrationTests.Persistence.RawValueMappingTests
+(exit 2)
+failed Ewan.IntegrationTests.Persistence.RawValueMappingTests.Tinyint_values_other_than_zero_and_one_are_preserved (2s 529ms)
+failed Ewan.IntegrationTests.Persistence.RawValueMappingTests.Uuid_columns_holding_non_guid_strings_read_as_strings (466ms)
+failed Ewan.IntegrationTests.Persistence.RawValueMappingTests.Zero_dates_read_without_error (469ms)
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) failed with 3 error(s) (31s 449ms)
+  total: 3
+  failed: 3
+  succeeded: 0

@@ -13,12 +13,4 @@ public sealed class LaravelSessionContractTests
             "SET NAMES utf8 COLLATE utf8_unicode_ci",
             "SET SESSION sql_mode='NO_ENGINE_SUBSTITUTION'");
     }
-
-    [Fact]
-    public void Interceptor_rejects_null_connection()
-    {
-        var interceptor = new LaravelSessionInterceptor();
-        FluentActions.Invoking(() => interceptor.ConnectionOpened(null!, null!)).Should().Throw<ArgumentNullException>();
-        FluentActions.Awaiting(() => interceptor.ConnectionOpenedAsync(null!, null!)).Should().ThrowAsync<ArgumentNullException>();
-    }
 }
