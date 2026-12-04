@@ -1,0 +1,15 @@
+RD-2 - GIFs re-encoded like other images: GIF rule fails (D13)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-trait Category=S011
+(exit 2)
+failed Ewan.UnitTests.Storage.StorageParityTests.Arrays_and_files_follow_the_release_helpers (216ms)
+failed Ewan.UnitTests.Storage.StorageParityTests.Images_are_stored_like_upload_img(disk: "public", original: "anim.gif") (0ms)
+failed Ewan.UnitTests.Storage.StorageParityTests.Images_are_stored_like_upload_img(disk: "local", original: "anim.gif") (0ms)
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 3 error(s) (2s 117ms)
+  total: 52
+  failed: 3
+  succeeded: 49

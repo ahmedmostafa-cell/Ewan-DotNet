@@ -1,0 +1,16 @@
+RD-3 - Public-disk URL without APP_URL's verbatim prefix (no // quirk): URL parity fails (R31)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-trait Category=S011
+(exit 2)
+failed Ewan.UnitTests.Storage.StorageParityTests.Urls_match_public_storage_url(index: 7) (275ms)
+  Expected disk.Url((string)u["path"]!, "https://api.ewan.example") to be the same string, but they differ at index 17:
+failed Ewan.UnitTests.Storage.StorageParityTests.Urls_match_public_storage_url(index: 6) (1ms)
+  Expected disk.Url((string)u["path"]!, "https://api.ewan.example") to be the same string, but they differ at index 17:
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 2 error(s) (2s 335ms)
+  total: 52
+  failed: 2
+  succeeded: 50

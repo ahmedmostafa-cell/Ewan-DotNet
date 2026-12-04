@@ -1,0 +1,14 @@
+RD-4 - Empty file names kept as invalid files: multipart parity fails (R32)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-trait Category=S011
+(exit 2)
+failed Ewan.UnitTests.Compat.MultipartParityTests.Files_bag_and_all_match_laravel(name: "empty-filename") (202ms)
+  Expected JsonNode.DeepEquals(Describe(input.All), c["laravel"]!["all"]) to be True because empty-filename: {"array":[["avatar",{"file":"","clientMime":"image/png","size":0,"error":0,"valid":true}]]} vs {"array":[]}, but found False.
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 1 error(s) (2s 322ms)
+  total: 52
+  failed: 1
+  succeeded: 51

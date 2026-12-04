@@ -1,0 +1,14 @@
+RD-6 - Content sniffing treats text with NUL as text: type parity fails (D13)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-trait Category=S011
+(exit 2)
+failed Ewan.UnitTests.Storage.StorageParityTests.Types_and_hash_names_match_laravel(name: "random.bin") (177ms)
+  Expected LaravelFileTypes.MimeType(bytes) to be the same string, but they differ at index 0:
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 1 error(s) (2s 570ms)
+  total: 52
+  failed: 1
+  succeeded: 51
