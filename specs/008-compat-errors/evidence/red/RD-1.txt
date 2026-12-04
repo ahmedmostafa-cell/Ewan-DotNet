@@ -1,0 +1,16 @@
+RD-1 - Other HTTP statuses keep their own code (429 -> 429): handler test fails (rule R03)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-trait Category=S008
+(exit 2)
+failed Ewan.UnitTests.Compat.CompatErrorsTests.Handler_maps_laravel_exceptions(exception: Ewan.Application.Errors.HttpStatusException: HTTP 429, status: 403, body: "{\"status\":\"fail\",\"message\":\"\\u0627\\u0644\\u0635\\u06"···) (177ms)
+  Expected context.Response.StatusCode to be 403, but found 429 (difference of 26).
+failed Ewan.UnitTests.Compat.CompatErrorsTests.Router_outcomes_follow_laravel (6ms)
+  Expected (Route(new Endpoint(_ => Task.CompletedTask, EndpointMetadataCollection.Empty, "405"), "/a", "POST", 405)).Response.StatusCode to be 403, but found 405 (difference of 2).
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 2 error(s) (2s 326ms)
+  total: 476
+  failed: 2
+  succeeded: 474

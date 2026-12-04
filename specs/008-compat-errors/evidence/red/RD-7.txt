@@ -1,0 +1,18 @@
+RD-7 - Missing locale falls back to en instead of ar: locale test fails (rule R26)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-trait Category=S008
+(exit 2)
+failed Ewan.UnitTests.Localization.LocalizationTests.Request_locale_follows_raw_accept_language(header: "0", expected: "ar") (197ms)
+  Expected RequestLocale.FromAcceptLanguage(header) to be the same string, but they differ at index 0:
+failed Ewan.UnitTests.Localization.LocalizationTests.Request_locale_follows_raw_accept_language(header: null, expected: "ar") (1ms)
+  Expected RequestLocale.FromAcceptLanguage(header) to be the same string, but they differ at index 0:
+failed Ewan.UnitTests.Localization.LocalizationTests.Request_locale_follows_raw_accept_language(header: "", expected: "ar") (1ms)
+  Expected RequestLocale.FromAcceptLanguage(header) to be the same string, but they differ at index 0:
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 3 error(s) (2s 204ms)
+  total: 476
+  failed: 3
+  succeeded: 473
