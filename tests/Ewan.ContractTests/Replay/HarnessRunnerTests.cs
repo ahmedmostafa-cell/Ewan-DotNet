@@ -9,6 +9,7 @@ namespace Ewan.ContractTests.Replay;
 
 /// <summary>The runner end-to-end with a scripted HTTP side: JSON bodies, captures carried into later steps.</summary>
 [Trait("Category", "S003")]
+[Collection(ReplayGroup.Name)]
 public sealed class HarnessRunnerTests(DotNetTarget db) : IClassFixture<DotNetTarget>
 {
     [Fact]

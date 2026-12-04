@@ -19,7 +19,7 @@ public static class GoldenFiles
         ?? throw new InvalidOperationException("empty golden: " + path);
 
     public static void WriteGolden(string path, Model.Golden golden) =>
-        File.WriteAllText(path, JsonSerializer.Serialize(golden, CanonicalJson.Options) + "\n");
+        File.WriteAllText(path, JsonSerializer.Serialize(golden, CanonicalJson.Options).Replace("\r\n", "\n", StringComparison.Ordinal) + "\n");
 
     public static string GoldenPathFor(string scenarioPath)
     {

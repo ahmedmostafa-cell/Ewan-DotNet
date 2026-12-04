@@ -4,6 +4,7 @@ namespace Ewan.ContractTests.Replay;
 
 /// <summary>Harness snapshots against a real MySQL/Redis (keyless tables, typed columns, Redis key types).</summary>
 [Trait("Category", "S003")]
+[Collection(ReplayGroup.Name)]
 public sealed class HarnessDatabaseTests(DotNetTarget target) : IClassFixture<DotNetTarget>
 {
     [Fact]

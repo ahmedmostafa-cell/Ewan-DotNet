@@ -1,0 +1,12 @@
+RD-3 - Overlay no longer switches its branch: overlay test fails
+
+$ dotnet test --project tests/Ewan.ContractTests/Ewan.ContractTests.csproj --no-build --filter-class Ewan.ContractTests.Replay.SeedSnapshotTests
+(exit 2)
+failed Ewan.ContractTests.Replay.SeedSnapshotTests.Overlays_switch_their_setting_branch(seed: "full+shipping-city", key: "shipping_on", expected: "city") (20ms)
+failed Ewan.ContractTests.Replay.SeedSnapshotTests.Overlays_switch_their_setting_branch(seed: "full+sms-on", key: "use_sms_service", expected: "enable") (8ms)
+failed Ewan.ContractTests.Replay.SeedSnapshotTests.Overlays_switch_their_setting_branch(seed: "full+verification-email", key: "verification_type", expected: "email") (5ms)
+failed Ewan.ContractTests.Replay.SeedSnapshotTests.Overlays_switch_their_setting_branch(seed: "full+no-commission", key: "app_percentage", expected: null) (5ms)
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.ContractTests\bin\Debug\net10.0\Ewan.ContractTests.dll (net10.0|x64) failed with 4 error(s) (32s 419ms)
+  total: 5
+  failed: 4
+  succeeded: 1

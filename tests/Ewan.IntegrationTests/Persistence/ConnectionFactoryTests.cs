@@ -11,6 +11,7 @@ namespace Ewan.IntegrationTests.Persistence;
 
 /// <summary>S-002 FR-004/FR-005: one factory, Laravel session on every open (fresh and pooled), DI wiring.</summary>
 [Trait("Category", "S002")]
+[Collection(EwanDatabaseGroup.Name)]
 public sealed class ConnectionFactoryTests(SchemaDatabaseFixture db) : IClassFixture<SchemaDatabaseFixture>
 {
     [Fact]

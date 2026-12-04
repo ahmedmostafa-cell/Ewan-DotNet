@@ -6,6 +6,7 @@ namespace Ewan.IntegrationTests.Persistence;
 
 /// <summary>S-002 FR-006: the EF model equals the schema of record — tables, columns, types, nullability, keys.</summary>
 [Trait("Category", "S002")]
+[Collection(EwanDatabaseGroup.Name)]
 public sealed class SchemaDriftTests(SchemaDatabaseFixture db) : IClassFixture<SchemaDatabaseFixture>
 {
     private const string UnmappedLaravelTable = "migrations";

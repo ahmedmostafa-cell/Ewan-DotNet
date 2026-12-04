@@ -8,6 +8,7 @@ namespace Ewan.ContractTests.Replay;
 /// that no longer applies (spec S-003 FR-006/FR-007, design D16).
 /// </summary>
 [Trait("Category", "S003")]
+[Collection(ReplayGroup.Name)]
 public sealed class GoldenReplayTests(DotNetTarget target) : IClassFixture<DotNetTarget>
 {
     private static readonly IReadOnlyList<Delta> Deltas = DeltaRegistry.Load(Paths.Contract("deltas"));
@@ -21,7 +22,7 @@ public sealed class GoldenReplayTests(DotNetTarget target) : IClassFixture<DotNe
         var scenarioPath = Paths.Contract("Goldens", relativePath);
         var scenario = GoldenFiles.ReadScenario(scenarioPath);
         var golden = GoldenFiles.ReadGolden(GoldenFiles.GoldenPathFor(scenarioPath));
-        var seed = await File.ReadAllTextAsync(Paths.Contract("Seeds", scenario.Seed + ".sql"), TestContext.Current.CancellationToken);
+        var seed = SeedLoader.Read(Paths.Contract("Seeds"), scenario.Seed);
 
         var actual = await ScenarioRunner.RunAsync(scenario, seed, target, TestContext.Current.CancellationToken);
         var outcome = GoldenComparer.Compare(scenario.Name, golden.Steps, actual, Deltas);

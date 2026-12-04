@@ -1,0 +1,14 @@
+RD-2 - Shared database not wiped (Respawn skipped): reset-contract test fails (first attempt with three disjoint-id classes was not red)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.IntegrationTests/Ewan.IntegrationTests.csproj --no-build --filter-class Ewan.IntegrationTests.Persistence.SharedDatabaseResetTests
+(exit 2)
+failed Ewan.IntegrationTests.Persistence.SharedDatabaseResetTests.Reset_removes_rows_written_before_it_and_loads_only_the_seed (3s 452ms)
+  Expected (after.Countries.Select(c => c.Id).ToListAsync(ct)) to be equal to {1UL}, but {1UL, 7001UL, 7002UL} contains 2 item(s) too many.
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) failed with 1 error(s) (30s 422ms)
+  total: 1
+  failed: 1
+  succeeded: 0

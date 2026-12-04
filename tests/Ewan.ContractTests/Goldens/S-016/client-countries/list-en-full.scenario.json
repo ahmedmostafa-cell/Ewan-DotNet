@@ -1,0 +1,9 @@
+{
+  "story": "S-016",
+  "routeId": "GET /api/client/countries",
+  "name": "list-en-full",
+  "seed": "full",
+  "steps": [
+    { "method": "GET", "path": "/api/client/countries", "headers": { "Accept": "application/json", "Accept-Language": "en" } }
+  ]
+}
