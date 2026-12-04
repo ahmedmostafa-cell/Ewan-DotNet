@@ -1,0 +1,14 @@
+RD-5 - Counter stored PHP-serialized (i:1;) instead of raw: Laravel byte contract fails (§5.4)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.ContractTests/Ewan.ContractTests.csproj --no-build --filter-trait Category=S010
+(exit 2)
+failed Ewan.ContractTests.RateLimiting.RateLimitContractTests.Hits_write_laravels_counter_and_timer (923ms)
+  Expected ((string?)db.StringGetAsync(key + ":timer")) to be the same string, but they differ at index 0:
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.ContractTests\bin\Debug\net10.0\Ewan.ContractTests.dll (net10.0|x64) failed with 1 error(s) (7s 790ms)
+  total: 4
+  failed: 1
+  succeeded: 3

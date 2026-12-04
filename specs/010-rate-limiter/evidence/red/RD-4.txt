@@ -1,0 +1,16 @@
+RD-4 - Public routes count per user when a token is present: identity-at-throttle-time test fails
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-trait Category=S010
+(exit 2)
+failed Ewan.UnitTests.RateLimiting.RateLimiterTests.Public_routes_count_per_client_ip_even_with_a_valid_token (394ms)
+  Expected _store.Hits to be equal to {"612d642bf406e1621bc2a25ded228557"}, but {"d2bfa8e8b749d2772a21edee7b70a2b3"} differs at index 0.
+failed Ewan.UnitTests.RateLimiting.RateLimiterTests.Auth_routes_count_per_user_and_unauthenticated_requests_are_not_counted (11ms)
+  Expected a <Ewan.Application.Errors.UnauthenticatedException> to be thrown, but no exception was thrown.
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 2 error(s) (2s 755ms)
+  total: 54
+  failed: 2
+  succeeded: 52

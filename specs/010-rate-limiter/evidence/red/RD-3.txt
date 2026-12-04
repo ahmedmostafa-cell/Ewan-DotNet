@@ -1,0 +1,14 @@
+RD-3 - Stale counter (no timer) not reset: Laravel's reset rule fails (D26)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.ContractTests/Ewan.ContractTests.csproj --no-build --filter-trait Category=S010
+(exit 2)
+failed Ewan.ContractTests.RateLimiting.RateLimitContractTests.Too_many_needs_a_live_timer_and_a_stale_counter_is_reset (875ms)
+  Expected (db.KeyExistsAsync(LaravelDefaults.CacheKey("stale"))) to be False because Laravel resets a counter whose timer expired, but found True.
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.ContractTests\bin\Debug\net10.0\Ewan.ContractTests.dll (net10.0|x64) failed with 1 error(s) (7s 760ms)
+  total: 4
+  failed: 1
+  succeeded: 3

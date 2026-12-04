@@ -1,0 +1,14 @@
+RD-1 - Key without the limiter name (md5($by)): key parity fails (D26)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-trait Category=S010
+(exit 2)
+failed Ewan.UnitTests.RateLimiting.RateLimiterTests.Key_is_md5_of_api_and_identity_and_the_61st_hit_is_refused (167ms)
+  Expected LaravelRateLimiter.Key("3") to be the same string because recorded from Laravel (md5('api3')), but they differ at index 0:
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 1 error(s) (2s 753ms)
+  total: 54
+  failed: 1
+  succeeded: 53

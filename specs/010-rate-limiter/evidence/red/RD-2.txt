@@ -1,0 +1,22 @@
+RD-2 - Leftmost X-Forwarded-For instead of the rightmost untrusted: client-IP parity fails
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-trait Category=S010
+(exit 2)
+failed Ewan.UnitTests.RateLimiting.ClientIpParityTests.Client_ip_matches_laravel(index: 19) (511ms)
+  Expected LaravelClientIp.Resolve((string)c["remote"]!, (string?)c["xff"], (string?)c["trusted"]) to be the same string because {"trusted":"127.0.0.1","remote":"127.0.0.1","xff":"198.51.100.1, 203.0.113.7, 10.1.2.3","ip":"10.1.2.3"}, but they differ at index 1:
+failed Ewan.UnitTests.RateLimiting.ClientIpParityTests.Client_ip_matches_laravel(index: 10) (2ms)
+  Expected LaravelClientIp.Resolve((string)c["remote"]!, (string?)c["xff"], (string?)c["trusted"]) to be the same string because {"trusted":"*","remote":"127.0.0.1","xff":"198.51.100.1, 10.1.2.3","ip":"10.1.2.3"}, but they differ at index 1:
+failed Ewan.UnitTests.RateLimiting.ClientIpParityTests.Client_ip_matches_laravel(index: 27) (7ms)
+  Expected LaravelClientIp.Resolve((string)c["remote"]!, (string?)c["xff"], (string?)c["trusted"]) to be the same string because {"trusted":"127.0.0.1,10.0.0.0/8","remote":"127.0.0.1","xff":"198.51.100.1, 203.0.113.7, 10.1.2.3","ip":"203.0.113.7"}, but they differ at index 0:
+failed Ewan.UnitTests.RateLimiting.ClientIpParityTests.Client_ip_matches_laravel(index: 11) (1ms)
+  Expected LaravelClientIp.Resolve((string)c["remote"]!, (string?)c["xff"], (string?)c["trusted"]) to be the same string because {"trusted":"*","remote":"127.0.0.1","xff":"198.51.100.1, 203.0.113.7, 10.1.2.3","ip":"10.1.2.3"}, but they differ at index 1:
+failed Ewan.UnitTests.RateLimiting.ClientIpParityTests.Client_ip_matches_laravel(index: 18) (1ms)
+  Expected LaravelClientIp.Resolve((string)c["remote"]!, (string?)c["xff"], (string?)c["trusted"]) to be the same string because {"trusted":"127.0.0.1","remote":"127.0.0.1","xff":"198.51.100.1, 10.1.2.3","ip":"10.1.2.3"}, but they differ at index 1:
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 5 error(s) (3s 090ms)
+  total: 54
+  failed: 5
+  succeeded: 49
