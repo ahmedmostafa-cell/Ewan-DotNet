@@ -1,0 +1,14 @@
+RD-1 - Top-level '.' no longer mangled to '_': parity (name_mangling) fails
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-trait Category=S006
+(exit 2)
+failed Ewan.UnitTests.Compat.RequestParityTests.Dotnet_parses_input_like_laravel(caseId: "name_mangling") (182ms)
+  Expected JsonNode.DeepEquals(PhpEncoding.Encode(LaravelInputMiddleware.Union(body, query)), expected["all"]) to be True because input for name_mangling: expected {"map":[["a_b","1"],["c_d","2"],["e",{"map":[["f.g","3"]]}],["h_i","4"]]}, got {"map":[["a.b","1"],["c_d","2"],["e",{"map":[["f.g","3"]]}],["h_i","4"]]}, but found False.
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 1 error(s) (1s 813ms)
+  total: 56
+  failed: 1
+  succeeded: 55

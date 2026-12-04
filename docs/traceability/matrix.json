@@ -1,6 +1,25 @@
 {
   "rows": [
     {
+      "id": "branch:S-006:body-over-25mb",
+      "kind": "branch",
+      "owner": "S-006",
+      "source": "Ewan-Laravel origin/release docker/nginx.conf.template (client_max_body_size 25M)",
+      "description": "Body over 25 MB rejected by nginx with its 413 HTML page before PHP",
+      "evidence": [
+        "golden:S-006/request-limits/body-over-limit",
+        "test:RequestSizeLimitTests.Oversized_stream_without_length_gets_the_same_413_and_other_errors_propagate"
+      ]
+    },
+    {
+      "id": "branch:S-008:invalid-method-override",
+      "kind": "branch",
+      "owner": "S-008",
+      "source": "vendor/symfony/http-foundation/Request.php:1308 (SuspiciousOperationException)",
+      "description": "Invalid _method override: Laravel renders SuspiciousOperationException; exact status/body recorded in S-008 (S-006 answers 404 provisionally)",
+      "evidence": []
+    },
+    {
       "id": "compat:R01",
       "kind": "compat",
       "evidence": [
@@ -49,7 +68,11 @@
     {
       "id": "compat:R06",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:RequestParityTests.Dotnet_parses_input_like_laravel",
+        "test:CompatInputTests.Method_override_edge_cases",
+        "test:CompatInputTests.Middleware_sets_effective_method_and_input_or_rejects_invalid_overrides"
+      ],
       "owner": "S-006",
       "source": "analysis/10-contract-reconciliation.md §7 rule 6",
       "description": "_method override (POST; header, body, query; GET/PUT/PATCH/DELETE)"
@@ -57,7 +80,11 @@
     {
       "id": "compat:R07",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:RequestParityTests.Dotnet_parses_input_like_laravel",
+        "test:CompatInputTests.Body_reading_follows_php_and_symfony",
+        "test:CompatInputTests.Multipart_is_read_in_order_only_for_post_and_files_are_skipped"
+      ],
       "owner": "S-006",
       "source": "analysis/10-contract-reconciliation.md §7 rule 7",
       "description": "multipart, urlencoded and JSON bound on every action"
@@ -65,7 +92,11 @@
     {
       "id": "compat:R08",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:RequestParityTests.Dotnet_parses_input_like_laravel",
+        "test:CompatInputTests.Form_names_cover_php_edge_cases",
+        "test:CompatInputTests.Php_map_keys_and_append_follow_php"
+      ],
       "owner": "S-006",
       "source": "analysis/10-contract-reconciliation.md §7 rule 8",
       "description": "PHP bracket keys, last-wins, sparse indexes"
@@ -73,7 +104,9 @@
     {
       "id": "compat:R09",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:RequestParityTests.Dotnet_parses_input_like_laravel"
+      ],
       "owner": "S-006",
       "source": "analysis/10-contract-reconciliation.md §7 rule 9",
       "description": "Unknown fields ignored"
@@ -81,7 +114,10 @@
     {
       "id": "compat:R10",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:RequestParityTests.Dotnet_parses_input_like_laravel",
+        "test:CompatInputTests.Transforms_leave_non_strings_alone_and_reject_null"
+      ],
       "owner": "S-006",
       "source": "analysis/10-contract-reconciliation.md §7 rule 10",
       "description": "TrimStrings (except passwords) + empty string to null"
@@ -89,7 +125,9 @@
     {
       "id": "compat:R11",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:CompatInputTests.Laravel_input_accessors"
+      ],
       "owner": "S-006",
       "source": "analysis/10-contract-reconciliation.md §7 rule 11",
       "description": "color_ids/size_ids/features as bracket arrays or JSON-array strings"
@@ -97,7 +135,10 @@
     {
       "id": "compat:R12",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:CompatInputTests.Multipart_is_read_in_order_only_for_post_and_files_are_skipped",
+        "test:CompatInputTests.Body_reading_follows_php_and_symfony"
+      ],
       "owner": "S-006",
       "source": "analysis/10-contract-reconciliation.md §7 rule 12",
       "description": "Bodies on DELETE/PATCH/PUT multipart accepted and ignored"

@@ -1,0 +1,519 @@
+{
+    "recordedWith": "PHP 8.2.31 / Laravel 8.83.29",
+    "cases": {
+        "bracket_nested": {
+            "method": "POST",
+            "all": {
+                "map": [
+                    [
+                        "ar",
+                        {
+                            "map": [
+                                [
+                                    "name",
+                                    "x"
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        "en",
+                        {
+                            "map": [
+                                [
+                                    "name",
+                                    "y"
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        "urd",
+                        {
+                            "map": [
+                                [
+                                    "name",
+                                    "z"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            }
+        },
+        "indexed_list": {
+            "method": "POST",
+            "all": {
+                "map": [
+                    [
+                        "items",
+                        {
+                            "map": [
+                                [
+                                    0,
+                                    {
+                                        "map": [
+                                            [
+                                                "id",
+                                                "1"
+                                            ],
+                                            [
+                                                "qty",
+                                                "2"
+                                            ]
+                                        ]
+                                    }
+                                ],
+                                [
+                                    1,
+                                    {
+                                        "map": [
+                                            [
+                                                "id",
+                                                "3"
+                                            ]
+                                        ]
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            }
+        },
+        "append": {
+            "method": "POST",
+            "all": {
+                "map": [
+                    [
+                        "tags",
+                        {
+                            "map": [
+                                [
+                                    0,
+                                    "a"
+                                ],
+                                [
+                                    1,
+                                    "b"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            }
+        },
+        "duplicate_last_wins": {
+            "method": "POST",
+            "all": {
+                "map": [
+                    [
+                        "name",
+                        "b"
+                    ],
+                    [
+                        "ar",
+                        {
+                            "map": [
+                                [
+                                    "name",
+                                    "2"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            }
+        },
+        "sparse_indexes": {
+            "method": "POST",
+            "all": {
+                "map": [
+                    [
+                        "items",
+                        {
+                            "map": [
+                                [
+                                    2,
+                                    "x"
+                                ],
+                                [
+                                    5,
+                                    "y"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            }
+        },
+        "out_of_order_indexes": {
+            "method": "POST",
+            "all": {
+                "map": [
+                    [
+                        "items",
+                        {
+                            "map": [
+                                [
+                                    1,
+                                    "x"
+                                ],
+                                [
+                                    0,
+                                    "y"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            }
+        },
+        "append_after_index": {
+            "method": "POST",
+            "all": {
+                "map": [
+                    [
+                        "a",
+                        {
+                            "map": [
+                                [
+                                    "b",
+                                    {
+                                        "map": [
+                                            [
+                                                0,
+                                                "1"
+                                            ],
+                                            [
+                                                1,
+                                                "2"
+                                            ]
+                                        ]
+                                    }
+                                ],
+                                [
+                                    5,
+                                    "five"
+                                ],
+                                [
+                                    6,
+                                    "next"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            }
+        },
+        "trim_except_passwords": {
+            "method": "POST",
+            "all": {
+                "map": [
+                    [
+                        "name",
+                        "hi"
+                    ],
+                    [
+                        "password",
+                        "  p  "
+                    ],
+                    [
+                        "password_confirmation",
+                        " p "
+                    ],
+                    [
+                        "current_password",
+                        " c "
+                    ],
+                    [
+                        "nested",
+                        {
+                            "map": [
+                                [
+                                    "x",
+                                    "t"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            }
+        },
+        "empty_to_null": {
+            "method": "POST",
+            "all": {
+                "map": [
+                    [
+                        "email",
+                        null
+                    ],
+                    [
+                        "spaces",
+                        null
+                    ],
+                    [
+                        "arr",
+                        {
+                            "map": [
+                                [
+                                    "x",
+                                    null
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        "zero",
+                        "0"
+                    ]
+                ]
+            }
+        },
+        "override_put_lowercase": {
+            "method": "PUT",
+            "all": {
+                "map": [
+                    [
+                        "_method",
+                        "put"
+                    ],
+                    [
+                        "name",
+                        "x"
+                    ]
+                ]
+            }
+        },
+        "override_delete": {
+            "method": "DELETE",
+            "all": {
+                "map": [
+                    [
+                        "_method",
+                        "DELETE"
+                    ]
+                ]
+            }
+        },
+        "override_get_cart": {
+            "method": "GET",
+            "all": {
+                "map": [
+                    [
+                        "_method",
+                        "GET"
+                    ],
+                    [
+                        "guest_token",
+                        "g1"
+                    ]
+                ]
+            }
+        },
+        "override_header_wins": {
+            "method": "PATCH",
+            "all": {
+                "map": [
+                    [
+                        "_method",
+                        "PUT"
+                    ]
+                ]
+            }
+        },
+        "override_from_query": {
+            "method": "DELETE",
+            "all": {
+                "map": [
+                    [
+                        "a",
+                        "1"
+                    ],
+                    [
+                        "_method",
+                        "DELETE"
+                    ]
+                ]
+            }
+        },
+        "override_body_beats_query": {
+            "method": "PUT",
+            "all": {
+                "map": [
+                    [
+                        "_method",
+                        "PUT"
+                    ]
+                ]
+            }
+        },
+        "override_custom_upper": {
+            "method": "LINK",
+            "all": {
+                "map": [
+                    [
+                        "_method",
+                        "LINK"
+                    ]
+                ]
+            }
+        },
+        "override_invalid": {
+            "error": "Symfony\\Component\\HttpFoundation\\Exception\\SuspiciousOperationException"
+        },
+        "override_ignored_on_get": {
+            "method": "GET",
+            "all": {
+                "map": [
+                    [
+                        "_method",
+                        "DELETE"
+                    ]
+                ]
+            }
+        },
+        "override_in_json": {
+            "method": "PUT",
+            "all": {
+                "map": [
+                    [
+                        "_method",
+                        "PUT"
+                    ],
+                    [
+                        "a",
+                        1
+                    ]
+                ]
+            }
+        },
+        "json_trim_and_null": {
+            "method": "POST",
+            "all": {
+                "map": [
+                    [
+                        "a",
+                        "x"
+                    ],
+                    [
+                        "n",
+                        5
+                    ],
+                    [
+                        "f",
+                        {
+                            "float": 1.5
+                        }
+                    ],
+                    [
+                        "b",
+                        true
+                    ],
+                    [
+                        "arr",
+                        {
+                            "map": [
+                                [
+                                    0,
+                                    1
+                                ],
+                                [
+                                    1,
+                                    null
+                                ],
+                                [
+                                    2,
+                                    null
+                                ],
+                                [
+                                    3,
+                                    "y"
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        "o",
+                        {
+                            "map": [
+                                [
+                                    "k",
+                                    null
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        "password",
+                        " p "
+                    ]
+                ]
+            }
+        },
+        "body_beats_query": {
+            "method": "POST",
+            "all": {
+                "map": [
+                    [
+                        "a",
+                        "b"
+                    ],
+                    [
+                        "only_query",
+                        "1"
+                    ]
+                ]
+            }
+        },
+        "name_mangling": {
+            "method": "POST",
+            "all": {
+                "map": [
+                    [
+                        "a_b",
+                        "1"
+                    ],
+                    [
+                        "c_d",
+                        "2"
+                    ],
+                    [
+                        "e",
+                        {
+                            "map": [
+                                [
+                                    "f.g",
+                                    "3"
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        "h_i",
+                        "4"
+                    ]
+                ]
+            }
+        },
+        "query_brackets_on_get": {
+            "method": "GET",
+            "all": {
+                "map": [
+                    [
+                        "categories",
+                        "[1,2]"
+                    ],
+                    [
+                        "page",
+                        "2"
+                    ],
+                    [
+                        "keyword",
+                        null
+                    ]
+                ]
+            }
+        }
+    }
+}

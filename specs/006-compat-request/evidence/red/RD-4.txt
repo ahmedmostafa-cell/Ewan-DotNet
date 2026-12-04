@@ -1,0 +1,30 @@
+RD-4 - Body _method ignored: parity (override_put_lowercase, override_in_json) fails
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-trait Category=S006
+(exit 2)
+failed Ewan.UnitTests.Compat.CompatInputTests.Middleware_sets_effective_method_and_input_or_rejects_invalid_overrides (167ms)
+  Expected seenMethod to be the same string, but they differ at index 1:
+failed Ewan.UnitTests.Compat.RequestParityTests.Dotnet_parses_input_like_laravel(caseId: "override_get_cart") (169ms)
+  Expected method to be the same string, but they differ at index 0:
+failed Ewan.UnitTests.Compat.RequestParityTests.Dotnet_parses_input_like_laravel(caseId: "override_in_json") (2ms)
+  Expected method to be the same string, but they differ at index 1:
+failed Ewan.UnitTests.Compat.RequestParityTests.Dotnet_parses_input_like_laravel(caseId: "override_body_beats_query") (1ms)
+  Expected method to be the same string, but they differ at index 0:
+failed Ewan.UnitTests.Compat.RequestParityTests.Dotnet_parses_input_like_laravel(caseId: "override_delete") (0ms)
+  Expected method to be the same string, but they differ at index 0:
+failed Ewan.UnitTests.Compat.RequestParityTests.Dotnet_parses_input_like_laravel(caseId: "override_put_lowercase") (0ms)
+  Expected method to be the same string, but they differ at index 1:
+failed Ewan.UnitTests.Compat.RequestParityTests.Dotnet_parses_input_like_laravel(caseId: "override_invalid") (10ms)
+  Expected method to be <null> because Laravel rejects this override, but found "POST".
+failed Ewan.UnitTests.Compat.RequestParityTests.Dotnet_parses_input_like_laravel(caseId: "override_custom_upper") (0ms)
+  Expected method to be the same string, but they differ at index 0:
+failed Ewan.UnitTests.Compat.CompatInputTests.Method_override_edge_cases (1ms)
+  Expected MethodOverride.Resolve("POST", null, nullValued, queryPut) to be the same string because a present-but-null body value does not fall back to the query, but they differ at index 1:
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 9 error(s) (1s 807ms)
+  total: 56
+  failed: 9
+  succeeded: 47

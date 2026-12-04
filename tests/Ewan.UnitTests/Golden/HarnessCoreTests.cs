@@ -180,6 +180,7 @@ public sealed class HarnessCoreTests
         (await form.Content!.ReadAsStringAsync(TestContext.Current.CancellationToken)).Should().Contain("ar[name]").And.Contain("_method");
 
         ScenarioRunner.BuildRequest(new ScenarioStep("GET", "/g"), captures).Content.Should().BeNull();
+        ScenarioRunner.Substitute("a{{repeat:x:3}}b{{token}}", captures).Should().Be("axxxbT");
     }
 
     [Fact]
