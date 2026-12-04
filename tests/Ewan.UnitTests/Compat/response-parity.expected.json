@@ -1,0 +1,203 @@
+{
+    "recordedWith": "PHP 8.2.31 / Laravel 8.83.29 / Carbon 2.73.0.0 / tz Asia/Riyadh",
+    "json": {
+        "ints": "[0,5,-3,2147483648,9223372036854775807]",
+        "floats": "[0,15,-2,1.5,0.30000000000000004,12.345,999999.99,1000000000000000,10000000000000000,1.0e+25,0.0001,1.0e-5,1.0e-7,123456789.123,46.6753]",
+        "strings": "[\"plain\",\"\\u0645\\u0631\\u062d\\u0628\\u0627\",\"a\\/b\",\"q\\\"uote\",\"line\\nbreak\",\"tab\\t\",\"back\\\\slash\",\"<tag>&amp;\",\"\\ud83d\\ude00\",\"\"]",
+        "literals": "[true,false,null]",
+        "empty": "[]",
+        "list": "[1,2]",
+        "keyed_from_one": "{\"1\":\"a\",\"2\":\"b\"}",
+        "sparse": "{\"0\":\"a\",\"2\":\"b\"}",
+        "string_keys": "{\"x\":1,\"y\":{\"z\":null}}",
+        "numeric_string_keys": "{\"5\":\"five\",\"05\":\"oh-five\"}"
+    },
+    "jsonContentType": "application/json",
+    "pages": {
+        "t23_pp10_p2_ar": "{\"data\":[{\"id\":11},{\"id\":12},{\"id\":13},{\"id\":14},{\"id\":15},{\"id\":16},{\"id\":17},{\"id\":18},{\"id\":19},{\"id\":20}],\"links\":{\"first\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"last\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=3\",\"prev\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"next\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=3\"},\"meta\":{\"current_page\":2,\"from\":11,\"last_page\":3,\"links\":[{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"label\":\"&laquo; \\u0627\\u0644\\u0633\\u0627\\u0628\\u0642\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"label\":\"1\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=2\",\"label\":\"2\",\"active\":true},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=3\",\"label\":\"3\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=3\",\"label\":\"\\u0627\\u0644\\u062a\\u0627\\u0644\\u064a &raquo;\",\"active\":false}],\"path\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders\",\"per_page\":10,\"to\":20,\"total\":23},\"status\":\"success\",\"message\":\"\"}",
+        "t23_pp10_p2_en": "{\"data\":[{\"id\":11},{\"id\":12},{\"id\":13},{\"id\":14},{\"id\":15},{\"id\":16},{\"id\":17},{\"id\":18},{\"id\":19},{\"id\":20}],\"links\":{\"first\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"last\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=3\",\"prev\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"next\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=3\"},\"meta\":{\"current_page\":2,\"from\":11,\"last_page\":3,\"links\":[{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"label\":\"&laquo; Previous\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"label\":\"1\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=2\",\"label\":\"2\",\"active\":true},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=3\",\"label\":\"3\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=3\",\"label\":\"Next &raquo;\",\"active\":false}],\"path\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders\",\"per_page\":10,\"to\":20,\"total\":23},\"status\":\"success\",\"message\":\"\"}",
+        "t3_pp15_p1_ar": "{\"data\":[{\"id\":1},{\"id\":2},{\"id\":3}],\"links\":{\"first\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"last\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"prev\":null,\"next\":null},\"meta\":{\"current_page\":1,\"from\":1,\"last_page\":1,\"links\":[{\"url\":null,\"label\":\"&laquo; \\u0627\\u0644\\u0633\\u0627\\u0628\\u0642\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"label\":\"1\",\"active\":true},{\"url\":null,\"label\":\"\\u0627\\u0644\\u062a\\u0627\\u0644\\u064a &raquo;\",\"active\":false}],\"path\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders\",\"per_page\":15,\"to\":3,\"total\":3},\"status\":\"success\",\"message\":\"\"}",
+        "t3_pp15_p1_en": "{\"data\":[{\"id\":1},{\"id\":2},{\"id\":3}],\"links\":{\"first\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"last\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"prev\":null,\"next\":null},\"meta\":{\"current_page\":1,\"from\":1,\"last_page\":1,\"links\":[{\"url\":null,\"label\":\"&laquo; Previous\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"label\":\"1\",\"active\":true},{\"url\":null,\"label\":\"Next &raquo;\",\"active\":false}],\"path\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders\",\"per_page\":15,\"to\":3,\"total\":3},\"status\":\"success\",\"message\":\"\"}",
+        "t0_pp15_p1_ar": "{\"data\":[],\"links\":{\"first\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"last\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"prev\":null,\"next\":null},\"meta\":{\"current_page\":1,\"from\":null,\"last_page\":1,\"links\":[{\"url\":null,\"label\":\"&laquo; \\u0627\\u0644\\u0633\\u0627\\u0628\\u0642\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"label\":\"1\",\"active\":true},{\"url\":null,\"label\":\"\\u0627\\u0644\\u062a\\u0627\\u0644\\u064a &raquo;\",\"active\":false}],\"path\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders\",\"per_page\":15,\"to\":null,\"total\":0},\"status\":\"success\",\"message\":\"\"}",
+        "t0_pp15_p1_en": "{\"data\":[],\"links\":{\"first\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"last\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"prev\":null,\"next\":null},\"meta\":{\"current_page\":1,\"from\":null,\"last_page\":1,\"links\":[{\"url\":null,\"label\":\"&laquo; Previous\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"label\":\"1\",\"active\":true},{\"url\":null,\"label\":\"Next &raquo;\",\"active\":false}],\"path\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders\",\"per_page\":15,\"to\":null,\"total\":0},\"status\":\"success\",\"message\":\"\"}",
+        "t200_pp10_p1_ar": "{\"data\":[{\"id\":1},{\"id\":2},{\"id\":3},{\"id\":4},{\"id\":5},{\"id\":6},{\"id\":7},{\"id\":8},{\"id\":9},{\"id\":10}],\"links\":{\"first\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"last\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=20\",\"prev\":null,\"next\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=2\"},\"meta\":{\"current_page\":1,\"from\":1,\"last_page\":20,\"links\":[{\"url\":null,\"label\":\"&laquo; \\u0627\\u0644\\u0633\\u0627\\u0628\\u0642\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"label\":\"1\",\"active\":true},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=2\",\"label\":\"2\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=3\",\"label\":\"3\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=4\",\"label\":\"4\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=5\",\"label\":\"5\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=6\",\"label\":\"6\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=7\",\"label\":\"7\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=8\",\"label\":\"8\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=9\",\"label\":\"9\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=10\",\"label\":\"10\",\"active\":false},{\"url\":null,\"label\":\"...\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=19\",\"label\":\"19\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=20\",\"label\":\"20\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=2\",\"label\":\"\\u0627\\u0644\\u062a\\u0627\\u0644\\u064a &raquo;\",\"active\":false}],\"path\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders\",\"per_page\":10,\"to\":10,\"total\":200},\"status\":\"success\",\"message\":\"\"}",
+        "t200_pp10_p1_en": "{\"data\":[{\"id\":1},{\"id\":2},{\"id\":3},{\"id\":4},{\"id\":5},{\"id\":6},{\"id\":7},{\"id\":8},{\"id\":9},{\"id\":10}],\"links\":{\"first\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"last\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=20\",\"prev\":null,\"next\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=2\"},\"meta\":{\"current_page\":1,\"from\":1,\"last_page\":20,\"links\":[{\"url\":null,\"label\":\"&laquo; Previous\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"label\":\"1\",\"active\":true},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=2\",\"label\":\"2\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=3\",\"label\":\"3\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=4\",\"label\":\"4\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=5\",\"label\":\"5\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=6\",\"label\":\"6\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=7\",\"label\":\"7\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=8\",\"label\":\"8\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=9\",\"label\":\"9\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=10\",\"label\":\"10\",\"active\":false},{\"url\":null,\"label\":\"...\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=19\",\"label\":\"19\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=20\",\"label\":\"20\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=2\",\"label\":\"Next &raquo;\",\"active\":false}],\"path\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders\",\"per_page\":10,\"to\":10,\"total\":200},\"status\":\"success\",\"message\":\"\"}",
+        "t200_pp10_p10_ar": "{\"data\":[{\"id\":91},{\"id\":92},{\"id\":93},{\"id\":94},{\"id\":95},{\"id\":96},{\"id\":97},{\"id\":98},{\"id\":99},{\"id\":100}],\"links\":{\"first\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"last\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=20\",\"prev\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=9\",\"next\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=11\"},\"meta\":{\"current_page\":10,\"from\":91,\"last_page\":20,\"links\":[{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=9\",\"label\":\"&laquo; \\u0627\\u0644\\u0633\\u0627\\u0628\\u0642\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"label\":\"1\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=2\",\"label\":\"2\",\"active\":false},{\"url\":null,\"label\":\"...\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=7\",\"label\":\"7\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=8\",\"label\":\"8\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=9\",\"label\":\"9\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=10\",\"label\":\"10\",\"active\":true},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=11\",\"label\":\"11\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=12\",\"label\":\"12\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=13\",\"label\":\"13\",\"active\":false},{\"url\":null,\"label\":\"...\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=19\",\"label\":\"19\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=20\",\"label\":\"20\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=11\",\"label\":\"\\u0627\\u0644\\u062a\\u0627\\u0644\\u064a &raquo;\",\"active\":false}],\"path\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders\",\"per_page\":10,\"to\":100,\"total\":200},\"status\":\"success\",\"message\":\"\"}",
+        "t200_pp10_p10_en": "{\"data\":[{\"id\":91},{\"id\":92},{\"id\":93},{\"id\":94},{\"id\":95},{\"id\":96},{\"id\":97},{\"id\":98},{\"id\":99},{\"id\":100}],\"links\":{\"first\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"last\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=20\",\"prev\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=9\",\"next\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=11\"},\"meta\":{\"current_page\":10,\"from\":91,\"last_page\":20,\"links\":[{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=9\",\"label\":\"&laquo; Previous\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"label\":\"1\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=2\",\"label\":\"2\",\"active\":false},{\"url\":null,\"label\":\"...\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=7\",\"label\":\"7\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=8\",\"label\":\"8\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=9\",\"label\":\"9\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=10\",\"label\":\"10\",\"active\":true},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=11\",\"label\":\"11\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=12\",\"label\":\"12\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=13\",\"label\":\"13\",\"active\":false},{\"url\":null,\"label\":\"...\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=19\",\"label\":\"19\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=20\",\"label\":\"20\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=11\",\"label\":\"Next &raquo;\",\"active\":false}],\"path\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders\",\"per_page\":10,\"to\":100,\"total\":200},\"status\":\"success\",\"message\":\"\"}",
+        "t200_pp10_p20_ar": "{\"data\":[{\"id\":191},{\"id\":192},{\"id\":193},{\"id\":194},{\"id\":195},{\"id\":196},{\"id\":197},{\"id\":198},{\"id\":199},{\"id\":200}],\"links\":{\"first\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"last\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=20\",\"prev\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=19\",\"next\":null},\"meta\":{\"current_page\":20,\"from\":191,\"last_page\":20,\"links\":[{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=19\",\"label\":\"&laquo; \\u0627\\u0644\\u0633\\u0627\\u0628\\u0642\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"label\":\"1\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=2\",\"label\":\"2\",\"active\":false},{\"url\":null,\"label\":\"...\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=11\",\"label\":\"11\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=12\",\"label\":\"12\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=13\",\"label\":\"13\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=14\",\"label\":\"14\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=15\",\"label\":\"15\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=16\",\"label\":\"16\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=17\",\"label\":\"17\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=18\",\"label\":\"18\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=19\",\"label\":\"19\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=20\",\"label\":\"20\",\"active\":true},{\"url\":null,\"label\":\"\\u0627\\u0644\\u062a\\u0627\\u0644\\u064a &raquo;\",\"active\":false}],\"path\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders\",\"per_page\":10,\"to\":200,\"total\":200},\"status\":\"success\",\"message\":\"\"}",
+        "t200_pp10_p20_en": "{\"data\":[{\"id\":191},{\"id\":192},{\"id\":193},{\"id\":194},{\"id\":195},{\"id\":196},{\"id\":197},{\"id\":198},{\"id\":199},{\"id\":200}],\"links\":{\"first\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"last\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=20\",\"prev\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=19\",\"next\":null},\"meta\":{\"current_page\":20,\"from\":191,\"last_page\":20,\"links\":[{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=19\",\"label\":\"&laquo; Previous\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"label\":\"1\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=2\",\"label\":\"2\",\"active\":false},{\"url\":null,\"label\":\"...\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=11\",\"label\":\"11\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=12\",\"label\":\"12\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=13\",\"label\":\"13\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=14\",\"label\":\"14\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=15\",\"label\":\"15\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=16\",\"label\":\"16\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=17\",\"label\":\"17\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=18\",\"label\":\"18\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=19\",\"label\":\"19\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=20\",\"label\":\"20\",\"active\":true},{\"url\":null,\"label\":\"Next &raquo;\",\"active\":false}],\"path\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders\",\"per_page\":10,\"to\":200,\"total\":200},\"status\":\"success\",\"message\":\"\"}",
+        "t130_pp10_p7_ar": "{\"data\":[{\"id\":61},{\"id\":62},{\"id\":63},{\"id\":64},{\"id\":65},{\"id\":66},{\"id\":67},{\"id\":68},{\"id\":69},{\"id\":70}],\"links\":{\"first\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"last\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=13\",\"prev\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=6\",\"next\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=8\"},\"meta\":{\"current_page\":7,\"from\":61,\"last_page\":13,\"links\":[{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=6\",\"label\":\"&laquo; \\u0627\\u0644\\u0633\\u0627\\u0628\\u0642\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"label\":\"1\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=2\",\"label\":\"2\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=3\",\"label\":\"3\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=4\",\"label\":\"4\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=5\",\"label\":\"5\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=6\",\"label\":\"6\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=7\",\"label\":\"7\",\"active\":true},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=8\",\"label\":\"8\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=9\",\"label\":\"9\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=10\",\"label\":\"10\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=11\",\"label\":\"11\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=12\",\"label\":\"12\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=13\",\"label\":\"13\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=8\",\"label\":\"\\u0627\\u0644\\u062a\\u0627\\u0644\\u064a &raquo;\",\"active\":false}],\"path\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders\",\"per_page\":10,\"to\":70,\"total\":130},\"status\":\"success\",\"message\":\"\"}",
+        "t130_pp10_p7_en": "{\"data\":[{\"id\":61},{\"id\":62},{\"id\":63},{\"id\":64},{\"id\":65},{\"id\":66},{\"id\":67},{\"id\":68},{\"id\":69},{\"id\":70}],\"links\":{\"first\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"last\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=13\",\"prev\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=6\",\"next\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=8\"},\"meta\":{\"current_page\":7,\"from\":61,\"last_page\":13,\"links\":[{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=6\",\"label\":\"&laquo; Previous\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=1\",\"label\":\"1\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=2\",\"label\":\"2\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=3\",\"label\":\"3\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=4\",\"label\":\"4\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=5\",\"label\":\"5\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=6\",\"label\":\"6\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=7\",\"label\":\"7\",\"active\":true},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=8\",\"label\":\"8\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=9\",\"label\":\"9\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=10\",\"label\":\"10\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=11\",\"label\":\"11\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=12\",\"label\":\"12\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=13\",\"label\":\"13\",\"active\":false},{\"url\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders?page=8\",\"label\":\"Next &raquo;\",\"active\":false}],\"path\":\"http:\\/\\/ewan.test\\/api\\/client\\/orders\",\"per_page\":10,\"to\":70,\"total\":130},\"status\":\"success\",\"message\":\"\"}"
+    },
+    "formats": {
+        "Y-m-d": "2026-03-05",
+        "H:i": "09:07",
+        "H:i a": "09:07 am",
+        "Y-m-d h:i A": "2026-03-05 09:07 AM",
+        "Y-m-d H:i": "2026-03-05 09:07",
+        "d/m/Y": "05/03/2026",
+        "M d, Y H:i": "Mar 05, 2026 09:07",
+        "Y-m-d H:i:s": "2026-03-05 09:07:03"
+    },
+    "toJSON": "2026-03-05T06:07:03.123456Z",
+    "diffForHumans": {
+        "ar": {
+            "0s": "منذ ثانية",
+            "1s": "منذ ثانية",
+            "30s": "منذ 30 ثانية",
+            "59s": "منذ 59 ثانية",
+            "1m": "منذ دقيقة",
+            "2m": "منذ دقيقتين",
+            "3m": "منذ 3 دقائق",
+            "10m": "منذ 10 دقائق",
+            "11m": "منذ 11 دقيقة",
+            "59m": "منذ 59 دقيقة",
+            "1h": "منذ ساعة",
+            "2h": "منذ ساعتين",
+            "5h": "منذ 5 ساعات",
+            "23h": "منذ 23 ساعة",
+            "1d": "منذ يوم",
+            "2d": "منذ يومين",
+            "6d": "منذ 6 أيام",
+            "7d": "منذ أسبوع",
+            "13d": "منذ أسبوع",
+            "14d": "منذ أسبوعين",
+            "30d": "منذ شهر",
+            "31d": "منذ شهر",
+            "62d": "منذ شهرين",
+            "364d": "منذ 11 شهر",
+            "365d": "منذ سنة",
+            "800d": "منذ سنتين",
+            "+5m": "5 دقائق من الآن",
+            "+2d": "يومين من الآن"
+        },
+        "en": {
+            "0s": "1 second ago",
+            "1s": "1 second ago",
+            "30s": "30 seconds ago",
+            "59s": "59 seconds ago",
+            "1m": "1 minute ago",
+            "2m": "2 minutes ago",
+            "3m": "3 minutes ago",
+            "10m": "10 minutes ago",
+            "11m": "11 minutes ago",
+            "59m": "59 minutes ago",
+            "1h": "1 hour ago",
+            "2h": "2 hours ago",
+            "5h": "5 hours ago",
+            "23h": "23 hours ago",
+            "1d": "1 day ago",
+            "2d": "2 days ago",
+            "6d": "6 days ago",
+            "7d": "1 week ago",
+            "13d": "1 week ago",
+            "14d": "2 weeks ago",
+            "30d": "1 month ago",
+            "31d": "1 month ago",
+            "62d": "2 months ago",
+            "364d": "11 months ago",
+            "365d": "1 year ago",
+            "800d": "2 years ago",
+            "+5m": "5 minutes from now",
+            "+2d": "2 days from now"
+        }
+    },
+    "calendarDiffs": [
+        {
+            "from": "2026-01-31 10:00:00",
+            "now": "2026-03-01 09:00:00",
+            "locale": "ar",
+            "text": "منذ 4 أسابيع"
+        },
+        {
+            "from": "2026-01-31 10:00:00",
+            "now": "2026-03-01 09:00:00",
+            "locale": "en",
+            "text": "4 weeks ago"
+        },
+        {
+            "from": "2025-12-31 00:00:00",
+            "now": "2026-01-01 00:00:00",
+            "locale": "ar",
+            "text": "منذ يوم"
+        },
+        {
+            "from": "2025-12-31 00:00:00",
+            "now": "2026-01-01 00:00:00",
+            "locale": "en",
+            "text": "1 day ago"
+        },
+        {
+            "from": "2025-03-10 00:00:00",
+            "now": "2026-02-05 00:00:00",
+            "locale": "ar",
+            "text": "منذ 10 أشهر"
+        },
+        {
+            "from": "2025-03-10 00:00:00",
+            "now": "2026-02-05 00:00:00",
+            "locale": "en",
+            "text": "10 months ago"
+        },
+        {
+            "from": "2024-02-29 12:00:00",
+            "now": "2025-02-28 11:00:00",
+            "locale": "ar",
+            "text": "منذ 11 شهر"
+        },
+        {
+            "from": "2024-02-29 12:00:00",
+            "now": "2025-02-28 11:00:00",
+            "locale": "en",
+            "text": "11 months ago"
+        },
+        {
+            "from": "2026-03-31 00:00:00",
+            "now": "2026-04-30 00:00:00",
+            "locale": "ar",
+            "text": "منذ 4 أسابيع"
+        },
+        {
+            "from": "2026-03-31 00:00:00",
+            "now": "2026-04-30 00:00:00",
+            "locale": "en",
+            "text": "4 weeks ago"
+        },
+        {
+            "from": "2026-01-15 23:59:59",
+            "now": "2026-02-15 00:00:00",
+            "locale": "ar",
+            "text": "منذ 4 أسابيع"
+        },
+        {
+            "from": "2026-01-15 23:59:59",
+            "now": "2026-02-15 00:00:00",
+            "locale": "en",
+            "text": "4 weeks ago"
+        },
+        {
+            "from": "2026-05-31 18:00:00",
+            "now": "2026-06-30 17:00:00",
+            "locale": "ar",
+            "text": "منذ 4 أسابيع"
+        },
+        {
+            "from": "2026-05-31 18:00:00",
+            "now": "2026-06-30 17:00:00",
+            "locale": "en",
+            "text": "4 weeks ago"
+        },
+        {
+            "from": "2026-01-01 00:00:00",
+            "now": "2026-01-01 00:00:00",
+            "locale": "ar",
+            "text": "منذ ثانية"
+        },
+        {
+            "from": "2026-01-01 00:00:00",
+            "now": "2026-01-01 00:00:00",
+            "locale": "en",
+            "text": "1 second ago"
+        }
+    ]
+}
