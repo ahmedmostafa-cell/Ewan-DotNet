@@ -1,0 +1,79 @@
+"""Generate the dashboard permission catalog (R-03 FR-001) from route-story-manifest.md.
+
+Each dashboard route becomes {method, uri, access, key}:
+  anonymous  - login
+  staff      - any active staff member (session, profile, notifications, own permissions, side bar, home statistics)
+  permission - key "{resource}.{action}": Laravel resource actions use the first URI segment; other controller
+               actions use their controller's resource and GET->index, DELETE->destroy, POST/PUT/PATCH->update.
+Run from the repository root: python docs/dotnet-migration/tools/permission_catalog.py
+"""
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+MANIFEST = ROOT / "docs" / "dotnet-migration" / "route-story-manifest.md"
+OUT = ROOT / "src" / "Ewan.Application" / "Authorization" / "dashboard-permissions.json"
+PREFIX = "/api/dashboard/"
+ROW = re.compile(r"^\| (\S+) \| (.+?) \| `([^`]+)` \| `([^`]+)` \|\s*$")
+RESOURCE_ACTIONS = {"index", "store", "show", "update", "destroy"}
+ANONYMOUS = {"Auth/AuthController@login"}
+STAFF_CONTROLLERS = ("Profile/", "Notification/", "Home/")
+# Controllers without resource actions get an explicit resource.
+CONTROLLER_RESOURCE = {"Wallet/WalletController": "wallet"}
+# Actions whose HTTP verb hides what they do (Laravel quirks), or that act on others' data.
+ACTION_KEY = {
+    "Manager/ManagerController@active": "managers.update",           # GET that toggles a manager's status
+    "Notification/NotificationController@store": "notifications.store",  # sends a push to all users (S-052)
+}
+STAFF_ACTIONS = {"Auth/AuthController@logout", "Manager/ManagerController@sideBar",
+                 "Manager/ManagerController@getMyPermissions", "Manager/ManagerController@getMyControlPermissions"}
+
+
+def segment(uri):
+    return uri[len(PREFIX):].split("/")[0]
+
+
+def main():
+    routes = []
+    for line in MANIFEST.read_text(encoding="utf-8").splitlines():
+        m = ROW.match(line)
+        if not m or not m.group(3).startswith(PREFIX):
+            continue
+        methods = [x for x in m.group(2).split("|") if x != "HEAD"]
+        action = m.group(4).replace("Api/Dashboard/", "")
+        for method in methods:
+            routes.append((method, m.group(3), action))
+
+    # The resource of each controller = first URI segment of its resource actions.
+    resource_of = {}
+    for method, uri, action in routes:
+        controller, verb = action.split("@")
+        if verb in RESOURCE_ACTIONS:
+            resource_of.setdefault(controller, segment(uri))
+
+    catalog = []
+    for method, uri, action in sorted(set(routes), key=lambda r: (r[1], r[0])):
+        controller, verb = action.split("@")
+        if action in ACTION_KEY:
+            entry = {"access": "permission", "key": ACTION_KEY[action]}
+        elif action in ANONYMOUS:
+            entry = {"access": "anonymous", "key": None}
+        elif action in STAFF_ACTIONS or controller.startswith(STAFF_CONTROLLERS):
+            entry = {"access": "staff", "key": None}
+        else:
+            if verb in RESOURCE_ACTIONS:
+                key = f"{segment(uri)}.{verb}"
+            else:
+                act = {"GET": "index", "DELETE": "destroy"}.get(method, "update")
+                resource = CONTROLLER_RESOURCE.get(controller) or resource_of.get(controller, segment(uri))
+                key = f"{resource}.{act}"
+            entry = {"access": "permission", "key": key}
+        catalog.append({"method": method, "uri": uri, **entry, "action": action})
+
+    OUT.write_text(json.dumps(catalog, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    print(f"{len(catalog)} entries, {len({c['key'] for c in catalog if c['key']})} permission keys -> {OUT.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

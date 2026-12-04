@@ -1,0 +1,19 @@
+Running tests from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+failed Ewan.UnitTests.Authorization.DashboardAuthorizationTests.Only_active_unbanned_staff_pass_and_superadmin_needs_no_keys (578ms)
+  from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+  Expected PermissionRules.Allows(Staff("superadmin") with { AccountType = "client"}, profile) to be False, but found True.
+    at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at AwesomeAssertions.Primitives.BooleanAssertions`1.BeFalse(String because, Object[] becauseArgs)
+    at Ewan.UnitTests.Authorization.DashboardAuthorizationTests.Only_active_unbanned_staff_pass_and_superadmin_needs_no_keys() in D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\Authorization\DashboardAuthorizationTests.cs:101
+    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 1 error(s) (3s 291ms)
+Exit code: 2
+
+Test run summary: Failed!
+  total: 34
+  failed: 1
+  succeeded: 33
+  skipped: 0
+  duration: 5s 535ms
+Test run completed with non-success exit code: 2 (see: https://aka.ms/testingplatform/exitcodes)

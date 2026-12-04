@@ -59,6 +59,7 @@ public static class DependencyInjection
             configuration.GetConnectionString("Redis") ?? throw new InvalidOperationException("ConnectionStrings:Redis is not configured.")));
         services.TryAddSingleton<IRevocationStore, RedisRevocationStore>();
         services.TryAddScoped<IUserDirectory, UserDirectory>();
+        services.TryAddScoped<Application.Authorization.IStaffDirectory, Authorization.StaffDirectory>();
         services.TryAddSingleton(TimeProvider.System);
         services.TryAddSingleton<Application.RateLimiting.IRateLimitStore, RateLimiting.RedisRateLimitStore>();
         services.TryAddSingleton(new Storage.LaravelStorageOptions

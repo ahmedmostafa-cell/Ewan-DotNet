@@ -104,6 +104,7 @@ public sealed class SimulationSeeder
     private async Task<SeedReport> RunAsync(CancellationToken ct)
     {
         await ReferenceAsync(ct);
+        await PermissionsAsync(ct);
         await PeopleAsync(ct);
         await CatalogueAsync(ct);
         await CouponsAsync(ct);
@@ -252,6 +253,85 @@ public sealed class SimulationSeeder
 
         await _db.SaveChangesAsync(ct);
     }
+
+    /// <summary>
+    /// R-03: the permission tree from the dashboard catalog (labels → categories = resources → permissions = keys) and the
+    /// roles' grants: superadmin everything (it bypasses anyway), admin all but access management, accountant the money
+    /// and order screens it needs.
+    /// </summary>
+    private async Task PermissionsAsync(CancellationToken ct)
+    {
+        var keys = Application.Authorization.DashboardPermissionCatalog.Default.Routes
+            .Where(r => r.Key is not null).Select(r => r.Key!).Distinct().Order(StringComparer.Ordinal).ToList();
+        var byResource = keys.GroupBy(k => k[..k.LastIndexOf('.')]).ToDictionary(g => g.Key, g => g.ToList());
+        var permissions = new List<Permission>();
+        var labelOrder = 0;
+        foreach (var (labelKey, icon, ar, en, resources) in SeedData.PermissionLabels)
+        {
+            var label = new PermissionLabel { Key = labelKey, Icon = icon, Ordering = ++labelOrder };
+            label.Translations.Add(new PermissionLabelTranslation { Locale = "ar", Name = ar });
+            label.Translations.Add(new PermissionLabelTranslation { Locale = "en", Name = en });
+            _db.PermissionLabels.Add(label);
+            await _db.SaveChangesAsync(ct);
+            var categoryOrder = 0;
+            foreach (var resource in resources)
+            {
+                var category = new PermissionCategory { PermissionLabelId = label.Id, Key = resource, Icon = icon, Ordering = ++categoryOrder };
+                var title = SeedData.ResourceTitle(resource);
+                category.Translations.Add(new PermissionCategoryTranslation { Locale = "ar", Name = title.Ar });
+                category.Translations.Add(new PermissionCategoryTranslation { Locale = "en", Name = title.En });
+                _db.PermissionCategories.Add(category);
+                await _db.SaveChangesAsync(ct);
+                foreach (var key in byResource[resource])
+                {
+                    var action = key[(key.LastIndexOf('.') + 1)..];
+                    var verb = SeedData.ActionTitle(action);
+                    var permission = new Permission
+                    {
+                        PermissionCategoryId = category.Id,
+                        BackRouteName = key,
+                        FrontRouteName = key,
+                        Icon = action == "index" ? "fa-list" : "fa-pen",
+                        ShowInSideBar = action == "index",
+                        IsControlPermission = action is "store" or "update" or "destroy",
+                    };
+                    permission.Translations.Add(new PermissionTranslation { Locale = "ar", Title = $"{verb.Ar} {title.Ar}" });
+                    permission.Translations.Add(new PermissionTranslation { Locale = "en", Title = $"{verb.En} {title.En}" });
+                    permissions.Add(permission);
+                    _db.Permissions.Add(permission);
+                }
+            }
+        }
+
+        await _db.SaveChangesAsync(ct);
+        var unlabelled = byResource.Keys.Except(SeedData.PermissionLabels.SelectMany(l => l.Resources)).ToList();
+        if (unlabelled.Count > 0)
+        {
+            throw new InvalidOperationException("Catalog resources without a permission label: " + string.Join(", ", unlabelled));
+        }
+
+        var roles = await _db.Roles.ToDictionaryAsync(r => r.Slug!, ct);
+        var access = SeedData.PermissionLabels.Single(l => l.Key == "access").Resources.Append("managers").ToHashSet(StringComparer.Ordinal);
+        foreach (var permission in permissions)
+        {
+            var resource = permission.BackRouteName[..permission.BackRouteName.LastIndexOf('.')];
+            Grant(roles["superadmin"], permission);
+            if (!access.Contains(resource))
+            {
+                Grant(roles["admin"], permission);
+            }
+
+            if (SeedData.AccountantKeys.Contains(permission.BackRouteName))
+            {
+                Grant(roles["accountant"], permission);
+            }
+        }
+
+        await _db.SaveChangesAsync(ct);
+    }
+
+    private void Grant(Role role, Permission permission) =>
+        _db.RolePermissions.Add(new RolePermission { RoleId = role.Id, PermissionId = permission.Id });
 
     private void AddReasons(string type, (string Ar, string En)[] names, List<RejectReason> into)
     {

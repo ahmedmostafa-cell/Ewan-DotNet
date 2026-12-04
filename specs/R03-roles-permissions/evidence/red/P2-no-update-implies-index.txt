@@ -1,0 +1,19 @@
+Running tests from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+failed Ewan.UnitTests.Authorization.DashboardAuthorizationTests.Keys_grant_with_laravels_implications(granted: "countries.update", required: "countries.index", allowed: True) (552ms)
+  from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+  Expected PermissionRules.Grants(new HashSet<string>([granted], StringComparer.Ordinal), required) to be True, but found False.
+    at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at AwesomeAssertions.Primitives.BooleanAssertions`1.Be(Boolean expected, String because, Object[] becauseArgs)
+    at Ewan.UnitTests.Authorization.DashboardAuthorizationTests.Keys_grant_with_laravels_implications(String granted, String required, Boolean allowed) in D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\Authorization\DashboardAuthorizationTests.cs:87
+    at InvokeStub_DashboardAuthorizationTests.Keys_grant_with_laravels_implications(Object, Span`1)
+    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 1 error(s) (3s 373ms)
+Exit code: 2
+
+Test run summary: Failed!
+  total: 34
+  failed: 1
+  succeeded: 33
+  skipped: 0
+  duration: 5s 588ms
+Test run completed with non-success exit code: 2 (see: https://aka.ms/testingplatform/exitcodes)

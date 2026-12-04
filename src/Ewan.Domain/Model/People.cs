@@ -111,6 +111,9 @@ public class RoleTranslation : Translation
 /// <summary>Top level of the admin permission editor (R-01 §7.4).</summary>
 public class PermissionLabel : Entity
 {
+    /// <summary>Stable key the admin editor shows (Laravel <c>permission_labels.key</c>).</summary>
+    public string? Key { get; set; }
+
     public string? Icon { get; set; }
 
     public int Ordering { get; set; }
@@ -128,6 +131,9 @@ public class PermissionLabelTranslation : Translation
 public class PermissionCategory : Entity
 {
     public long PermissionLabelId { get; set; }
+
+    /// <summary>Stable key the admin editor shows (Laravel <c>permission_categories.key</c>).</summary>
+    public string? Key { get; set; }
 
     public string? Icon { get; set; }
 
@@ -165,7 +171,8 @@ public class PermissionTranslation : Translation
 {
     public long PermissionId { get; set; }
 
-    public string Name { get; set; } = "";
+    /// <summary>Laravel names this field <c>title</c> (permission resources).</summary>
+    public string Title { get; set; } = "";
 }
 
 public class RolePermission

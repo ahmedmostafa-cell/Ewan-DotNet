@@ -11,6 +11,8 @@ public static class DependencyInjection
         services.AddHttpContextAccessor();
         services.TryAddSingleton(TimeProvider.System);
         services.TryAddScoped<Compat.Auth.LaravelAuth>();
+        services.TryAddSingleton(Application.Authorization.DashboardPermissionCatalog.Default);
+        services.TryAddScoped<Application.Authorization.DashboardGate>();
         return services;
     }
 }
