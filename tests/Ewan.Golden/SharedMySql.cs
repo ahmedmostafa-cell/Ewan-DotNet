@@ -56,6 +56,9 @@ public static class SharedMySql
             DbAdapter = DbAdapter.MySql,
             SchemasToInclude = [Database],
             TablesToIgnore = ["migrations"],
+            // Reset AUTO_INCREMENT too: the recorder starts every scenario on a fresh database, so new rows get the
+            // same ids there; without reseeding, ids drift after any test that inserted rows (S-014 finding).
+            WithReseed = true,
         }).ConfigureAwait(false);
         await respawner.ResetAsync(connection).ConfigureAwait(false);
         if (!string.IsNullOrWhiteSpace(seedSql))

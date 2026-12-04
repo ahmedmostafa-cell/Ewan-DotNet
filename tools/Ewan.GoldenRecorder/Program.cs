@@ -2,7 +2,7 @@ using Ewan.Golden;
 using Ewan.Golden.Model;
 using Ewan.GoldenRecorder;
 
-// Usage: dotnet run --project tools/Ewan.GoldenRecorder -- --laravel <path> [--ref origin/release] [--story S-016] [--scenario <file>] [--identity-protocol | --rate-limit-protocol | --storage-protocol]
+// Usage: dotnet run --project tools/Ewan.GoldenRecorder -- --laravel <path> [--ref origin/release] [--story S-016] [--scenario <file>] [--identity-protocol | --rate-limit-protocol | --storage-protocol | --primitives-protocol]
 var options = Args.Parse(args);
 var repo = RepoRoot.Find();
 var schema = await File.ReadAllTextAsync(Path.Combine(repo, "db", "schema", "ewan-schema.provisional.sql")).ConfigureAwait(false);
@@ -16,6 +16,12 @@ var scenarios = options.Scenario is not null
 Console.WriteLine($"{scenarios.Length} scenario(s)");
 
 await using var laravel = await LaravelTarget.StartAsync(options.Laravel, options.Ref, schema, CancellationToken.None).ConfigureAwait(false);
+if (args.Contains("--primitives-protocol"))
+{
+    // Design S-014: SQL + effects of the shared write paths.
+    return await PrimitivesProtocol.RunAsync(laravel, repo, SeedLoader.Read(seeds, "full"), CancellationToken.None).ConfigureAwait(false);
+}
+
 if (args.Contains("--storage-protocol"))
 {
     // Design D13/D25 cross-runtime storage test (S-011).

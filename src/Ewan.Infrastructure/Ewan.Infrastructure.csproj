@@ -16,5 +16,6 @@
   <ItemGroup>
     <InternalsVisibleTo Include="Ewan.UnitTests" />
     <InternalsVisibleTo Include="Ewan.IntegrationTests" />
+    <InternalsVisibleTo Include="Ewan.ContractTests" />
   </ItemGroup>
 </Project>
