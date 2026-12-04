@@ -1,6 +1,6 @@
 # R-01 — New Database Design (for owner review)
 
-**Status:** DRAFT for review · **Date:** 2026-12-04 · **Plan:** revision 4 (approved).
+**Status:** APPROVED by the owner 2026-12-04 (questions answered with the proposals) · **Date:** 2026-12-04 · **Plan:** revision 4 (approved).
 **Source analysis:** `docs/dotnet-migration/analysis/05-data-model.md` (every table, its problems, and what the apps read).
 
 ## 1. The one rule: the apps do not notice
@@ -166,7 +166,7 @@ Every table has `id` (bigint), `created_at`, `updated_at`.
 - Same ids the apps send back (category, product, listing variant, address, order, …) — they are the new tables' own ids.
 - Translated fields resolve from the request language with no fallback, as today.
 
-## 6. Questions for the owner
-1. **Accountant scope:** should the accountant only *see* statements, or also *record* payouts to providers? (Proposed: both.)
-2. **Delivery fee:** is the delivery man paid per order (a fee to record), or is delivery cost only the shipping charged to the client? (Proposed: only shipping for now; a fee column can be added.)
-3. **Cash on delivery:** does the delivery man collect cash from the client? (Proposed: yes — the sheet shows the amount to collect, and the accountant records the collected cash.)
+## 6. Owner decisions (2026-12-04)
+1. **Accountant** sees vendor statements **and** records payouts to providers.
+2. **Delivery cost** is only the shipping charged to the client; no per-order courier fee for now (can be added later).
+3. **Cash on delivery** is collected by the delivery man; the print sheet shows the amount to collect and the accountant records the collected cash.
