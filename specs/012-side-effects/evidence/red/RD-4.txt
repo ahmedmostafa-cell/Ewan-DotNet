@@ -1,0 +1,14 @@
+RD-4 - project_name without Laravel's 'Alamyia' default: settings test fails
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.IntegrationTests/Ewan.IntegrationTests.csproj --no-build --filter-trait Category=S012
+(exit 2)
+failed Ewan.IntegrationTests.SideEffects.SideEffectDatabaseTests.Settings_follow_the_setting_helper (851ms)
+  Expected (settings.GetAsync("project_name", "http://h", ct)) to be "Alamyia", but found False.
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) failed with 1 error(s) (30s 545ms)
+  total: 3
+  failed: 1
+  succeeded: 2

@@ -1,0 +1,14 @@
+RD-5 - UUID-keyed inserts ordered by key again: golden stability test fails
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-trait Category=S012
+(exit 2)
+failed Ewan.UnitTests.Golden.UuidRowOrderTests.Added_uuid_rows_are_ordered_by_content_and_other_keys_by_key (558ms)
+  Expected changes.Where(c => c.Table == "notifications").Select(c => c.After!["notifiable_id"]) to be equal to {"3", "4"}, but {"4", "3"} differs at index 0.
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 1 error(s) (2s 324ms)
+  total: 6
+  failed: 1
+  succeeded: 5

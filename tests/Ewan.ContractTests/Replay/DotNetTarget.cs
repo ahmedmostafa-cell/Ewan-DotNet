@@ -4,6 +4,8 @@ using Ewan.Golden;
 using Ewan.Golden.Model;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
 using MySqlConnector;
 using StackExchange.Redis;
 using Testcontainers.Redis;
@@ -17,6 +19,7 @@ namespace Ewan.ContractTests.Replay;
 public sealed class DotNetTarget : IScenarioTarget, IAsyncLifetime
 {
     private readonly RedisContainer _redis = new RedisBuilder(RecordingEnvironment.RedisImage).Build();
+    private readonly SideEffectCapture _capture = new();
     private WebApplicationFactory<ApiAssemblyMarker> _factory = null!;
     private string _connectionString = null!;
 
@@ -34,8 +37,17 @@ public sealed class DotNetTarget : IScenarioTarget, IAsyncLifetime
         {
             builder.UseSetting("ConnectionStrings:Ewan", _connectionString);
             builder.UseSetting("ConnectionStrings:Redis", _redis.GetConnectionString());
-            builder.UseSetting("App:Url", RecordingEnvironment.AppUrl);
-            builder.UseSetting("Jwt:Secret", RecordingEnvironment.JwtSecret);
+            // What the recorder gives Laravel (APP_NAME unset → Laravel's default Redis prefixes).
+            builder.UseSetting("Laravel:AppUrl", RecordingEnvironment.AppUrl);
+            builder.UseSetting("Laravel:JwtSecret", RecordingEnvironment.JwtSecret);
+            builder.UseSetting("Laravel:RedisPrefix", "laravel_database_");
+            builder.UseSetting("Laravel:CachePrefix", "laravel_cache");
+            builder.UseSetting("Laravel:SmsApiUrl", RecordingEnvironment.SmsApiUrl);
+            builder.UseSetting("Laravel:SmsToken", RecordingEnvironment.SmsToken);
+            builder.UseSetting("Laravel:FirebaseCredentials", SideEffectCapture.FakeFirebaseCredentials());
+            builder.ConfigureTestServices(services => services
+                .AddHttpClient(Ewan.Infrastructure.SideEffects.LaravelServicesOptions.HttpClientName)
+                .ConfigurePrimaryHttpMessageHandler(_capture.CreateHandler));
         });
         Http = _factory.CreateClient();
     }
@@ -53,9 +65,12 @@ public sealed class DotNetTarget : IScenarioTarget, IAsyncLifetime
         await Redis.GetServers()[0].FlushAllDatabasesAsync().ConfigureAwait(false);
     }
 
-    /// <summary>.NET has no outgoing integrations yet; S-012 adds capture of push/SMS here.</summary>
+    /// <summary>Push/SMS calls the API made since the last drain (S-012).</summary>
     public Task<IReadOnlyList<SideEffect>> DrainSideEffectsAsync(CancellationToken cancellationToken) =>
-        Task.FromResult<IReadOnlyList<SideEffect>>([]);
+        Task.FromResult(_capture.Drain());
+
+    /// <summary>The API's services (contract tests drive side-effect services directly).</summary>
+    public IServiceProvider Services => _factory.Services;
 
     public async ValueTask DisposeAsync()
     {

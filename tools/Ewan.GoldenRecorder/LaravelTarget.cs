@@ -159,7 +159,10 @@ internal sealed class LaravelTarget : IScenarioTarget, IAsyncDisposable
             ["CACHE_DRIVER"] = "file",
             ["QUEUE_CONNECTION"] = "sync",
             ["LOG_CHANNEL"] = "stderr",
-            ["FIREBASE_CREDENTIALS"] = FakeFirebaseCredentials(),
+            ["FIREBASE_CREDENTIALS"] = SideEffectCapture.FakeFirebaseCredentials(),
+            // OurSMS over plain HTTP to the capture (Guzzle verifies TLS; production uses https). Test-only token.
+            ["SMS_API_URL"] = RecordingEnvironment.SmsApiUrl,
+            ["SMS_TOKEN"] = RecordingEnvironment.SmsToken,
         };
         foreach (var (name, value) in overrides)
         {
@@ -221,13 +224,38 @@ internal sealed class LaravelTarget : IScenarioTarget, IAsyncDisposable
 
     public async Task<IReadOnlyList<SideEffect>> DrainSideEffectsAsync(CancellationToken cancellationToken)
     {
-        var (stdout, _) = await _capture.GetLogsAsync(ct: cancellationToken).ConfigureAwait(false);
-        var lines = stdout.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-            .Where(l => l.StartsWith('{'))
-            .ToList();
+        // The capture logs after answering: poll until the log stops growing so a step's calls land in that step.
+        var lines = await CaptureLinesAsync(cancellationToken).ConfigureAwait(false);
+        for (var i = 0; i < 10; i++)
+        {
+            await Task.Delay(200, cancellationToken).ConfigureAwait(false);
+            var again = await CaptureLinesAsync(cancellationToken).ConfigureAwait(false);
+            if (again.Count == lines.Count)
+            {
+                break;
+            }
+
+            lines = again;
+        }
+
+        if (Environment.GetEnvironmentVariable("EWAN_CAPTURE_DUMP") == "1")
+        {
+            var (raw, rawErr) = await _capture.GetLogsAsync(ct: cancellationToken).ConfigureAwait(false);
+            Console.WriteLine("--- capture stdout ---");
+            Console.WriteLine(raw);
+            Console.WriteLine("--- capture stderr ---");
+            Console.WriteLine(rawErr);
+        }
+
         var fresh = lines.Skip(_captureLinesSeen).ToList();
         _captureLinesSeen = lines.Count;
         return fresh.Select(ParseCapture).ToList();
+    }
+
+    private async Task<List<string>> CaptureLinesAsync(CancellationToken cancellationToken)
+    {
+        var (stdout, _) = await _capture.GetLogsAsync(timestampsEnabled: false, ct: cancellationToken).ConfigureAwait(false);
+        return stdout.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Where(l => l.StartsWith('{')).ToList();
     }
 
     private static SideEffect ParseCapture(string line)
@@ -241,19 +269,6 @@ internal sealed class LaravelTarget : IScenarioTarget, IAsyncDisposable
             (string?)entry["path"] ?? "",
             isJson ? body : null,
             isJson ? null : bodyText);
-    }
-
-    private static string FakeFirebaseCredentials()
-    {
-        using var rsa = RSA.Create(2048);
-        var json = JsonSerializer.Serialize(new Dictionary<string, string>
-        {
-            ["type"] = "service_account",
-            ["project_id"] = "ewanapp-119ff",
-            ["client_email"] = "golden-recorder@ewan-test.iam.gserviceaccount.com",
-            ["private_key"] = rsa.ExportPkcs8PrivateKeyPem(),
-        });
-        return Convert.ToBase64String(Encoding.UTF8.GetBytes(json));
     }
 
     private static async Task<string> Git(string repo, string args)

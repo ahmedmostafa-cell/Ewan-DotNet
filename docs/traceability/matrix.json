@@ -406,7 +406,14 @@
     {
       "id": "compat:R34",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:SideEffectParityTests.Push_matches_laravels_recorded_fcm_calls",
+        "test:SideEffectParityTests.Sms_matches_laravels_recorded_oursms_call",
+        "test:SideEffectDatabaseTests.Notification_rows_are_laravels_database_channel_rows",
+        "test:SideEffectDatabaseTests.Push_uses_the_oauth_token_and_counts_only_200s",
+        "golden:S-052/dashboard-notifications/store-push-all",
+        "golden:S-026/client-forgot-password/forgot-sms"
+      ],
       "owner": "S-012",
       "source": "analysis/10-contract-reconciliation.md §7 rule 34",
       "description": "Notifications storage and FCM payload shapes"

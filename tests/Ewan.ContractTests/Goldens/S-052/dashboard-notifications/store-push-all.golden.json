@@ -1,0 +1,206 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-04",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 1,
+          "full_name": "Super Admin",
+          "email": "super@ewan.test",
+          "phone_code": "966",
+          "phone": "500000001",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "user_type": "superadmin",
+          "token": "<jwt>"
+        },
+        "messages": "تم تسجيل الدخول بنجاح"
+      },
+      "db": [],
+      "redis": [],
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "messages": "تم الارسال بنجاح"
+      },
+      "db": [
+        {
+          "table": "notifications",
+          "kind": "added",
+          "key": "<id:notifications#1>",
+          "after": {
+            "id": "<id:notifications#1>",
+            "type": "App\\Notifications\\ManagementNotification",
+            "notifiable_type": "App\\Models\\User",
+            "notifiable_id": "3",
+            "data": "{\"sender_data\":\"{\\\"phone\\\":\\\"500000001\\\",\\\"full_name\\\":\\\"Super Admin\\\",\\\"phone_code\\\":\\\"966\\\",\\\"avatar\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"image\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"name\\\":\\\"Super Admin\\\"}\",\"notify_type\":\"management\",\"title\":{\"en\":\"Weekend offer\",\"ar\":\"Weekend offer\"},\"body\":{\"en\":\"Free delivery this weekend\",\"ar\":\"Free delivery this weekend\"}}",
+            "read_at": null,
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>"
+          }
+        },
+        {
+          "table": "notifications",
+          "kind": "added",
+          "key": "<id:notifications#2>",
+          "after": {
+            "id": "<id:notifications#2>",
+            "type": "App\\Notifications\\ManagementNotification",
+            "notifiable_type": "App\\Models\\User",
+            "notifiable_id": "4",
+            "data": "{\"sender_data\":\"{\\\"phone\\\":\\\"500000001\\\",\\\"full_name\\\":\\\"Super Admin\\\",\\\"phone_code\\\":\\\"966\\\",\\\"avatar\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"image\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"name\\\":\\\"Super Admin\\\"}\",\"notify_type\":\"management\",\"title\":{\"en\":\"Weekend offer\",\"ar\":\"Weekend offer\"},\"body\":{\"en\":\"Free delivery this weekend\",\"ar\":\"Free delivery this weekend\"}}",
+            "read_at": null,
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>"
+          }
+        },
+        {
+          "table": "notifications",
+          "kind": "added",
+          "key": "<id:notifications#3>",
+          "after": {
+            "id": "<id:notifications#3>",
+            "type": "App\\Notifications\\ManagementNotification",
+            "notifiable_type": "App\\Models\\User",
+            "notifiable_id": "5",
+            "data": "{\"sender_data\":\"{\\\"phone\\\":\\\"500000001\\\",\\\"full_name\\\":\\\"Super Admin\\\",\\\"phone_code\\\":\\\"966\\\",\\\"avatar\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"image\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"name\\\":\\\"Super Admin\\\"}\",\"notify_type\":\"management\",\"title\":{\"en\":\"Weekend offer\",\"ar\":\"Weekend offer\"},\"body\":{\"en\":\"Free delivery this weekend\",\"ar\":\"Free delivery this weekend\"}}",
+            "read_at": null,
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>"
+          }
+        },
+        {
+          "table": "notifications",
+          "kind": "added",
+          "key": "<id:notifications#4>",
+          "after": {
+            "id": "<id:notifications#4>",
+            "type": "App\\Notifications\\ManagementNotification",
+            "notifiable_type": "App\\Models\\User",
+            "notifiable_id": "6",
+            "data": "{\"sender_data\":\"{\\\"phone\\\":\\\"500000001\\\",\\\"full_name\\\":\\\"Super Admin\\\",\\\"phone_code\\\":\\\"966\\\",\\\"avatar\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"image\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"name\\\":\\\"Super Admin\\\"}\",\"notify_type\":\"management\",\"title\":{\"en\":\"Weekend offer\",\"ar\":\"Weekend offer\"},\"body\":{\"en\":\"Free delivery this weekend\",\"ar\":\"Free delivery this weekend\"}}",
+            "read_at": null,
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>"
+          }
+        },
+        {
+          "table": "notifications",
+          "kind": "added",
+          "key": "<id:notifications#5>",
+          "after": {
+            "id": "<id:notifications#5>",
+            "type": "App\\Notifications\\ManagementNotification",
+            "notifiable_type": "App\\Models\\User",
+            "notifiable_id": "7",
+            "data": "{\"sender_data\":\"{\\\"phone\\\":\\\"500000001\\\",\\\"full_name\\\":\\\"Super Admin\\\",\\\"phone_code\\\":\\\"966\\\",\\\"avatar\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"image\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"name\\\":\\\"Super Admin\\\"}\",\"notify_type\":\"management\",\"title\":{\"en\":\"Weekend offer\",\"ar\":\"Weekend offer\"},\"body\":{\"en\":\"Free delivery this weekend\",\"ar\":\"Free delivery this weekend\"}}",
+            "read_at": null,
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>"
+          }
+        },
+        {
+          "table": "notifications",
+          "kind": "added",
+          "key": "<id:notifications#6>",
+          "after": {
+            "id": "<id:notifications#6>",
+            "type": "App\\Notifications\\ManagementNotification",
+            "notifiable_type": "App\\Models\\User",
+            "notifiable_id": "8",
+            "data": "{\"sender_data\":\"{\\\"phone\\\":\\\"500000001\\\",\\\"full_name\\\":\\\"Super Admin\\\",\\\"phone_code\\\":\\\"966\\\",\\\"avatar\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"image\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"name\\\":\\\"Super Admin\\\"}\",\"notify_type\":\"management\",\"title\":{\"en\":\"Weekend offer\",\"ar\":\"Weekend offer\"},\"body\":{\"en\":\"Free delivery this weekend\",\"ar\":\"Free delivery this weekend\"}}",
+            "read_at": null,
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>"
+          }
+        },
+        {
+          "table": "notifications",
+          "kind": "added",
+          "key": "<id:notifications#7>",
+          "after": {
+            "id": "<id:notifications#7>",
+            "type": "App\\Notifications\\ManagementNotification",
+            "notifiable_type": "App\\Models\\User",
+            "notifiable_id": "9",
+            "data": "{\"sender_data\":\"{\\\"phone\\\":\\\"500000001\\\",\\\"full_name\\\":\\\"Super Admin\\\",\\\"phone_code\\\":\\\"966\\\",\\\"avatar\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"image\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"name\\\":\\\"Super Admin\\\"}\",\"notify_type\":\"management\",\"title\":{\"en\":\"Weekend offer\",\"ar\":\"Weekend offer\"},\"body\":{\"en\":\"Free delivery this weekend\",\"ar\":\"Free delivery this weekend\"}}",
+            "read_at": null,
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>"
+          }
+        }
+      ],
+      "redis": [],
+      "sideEffects": [
+        {
+          "host": "fcm.googleapis.com",
+          "method": "POST",
+          "path": "/v1/projects/ewanapp-119ff/messages:send",
+          "body": {
+            "message": {
+              "token": "fcm-token-ahmed-android",
+              "notification": {
+                "title": "Weekend offer",
+                "body": "Free delivery this weekend"
+              },
+              "android": {
+                "notification": {
+                  "sound": "res_audio.mp3",
+                  "channel_id": "home_food"
+                }
+              },
+              "data": {
+                "click_action": "FLUTTER_NOTIFICATION_CLICK"
+              }
+            }
+          }
+        },
+        {
+          "host": "fcm.googleapis.com",
+          "method": "POST",
+          "path": "/v1/projects/ewanapp-119ff/messages:send",
+          "body": {
+            "message": {
+              "token": "fcm-token-store-one-ios",
+              "notification": {
+                "title": "Weekend offer",
+                "body": "Free delivery this weekend"
+              },
+              "apns": {
+                "payload": {
+                  "aps": {
+                    "sound": "notification_sound.mp3",
+                    "channel_id": "home_food"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
