@@ -122,6 +122,20 @@ public sealed class NewSchemaTests(NewSchemaFixture db) : IClassFixture<NewSchem
     }
 
     [Fact]
+    [Trait("Category", "R02")]
+    public async Task Explicit_insert_times_are_kept()
+    {
+        await using var context = db.CreateContext();
+        var at = new DateTime(2026, 11, 3, 8, 0, 0, DateTimeKind.Utc);
+        var agent = new DeliveryAgent { Name = "Imported", Phone = Unique("7"), CreatedAt = at };
+        context.DeliveryAgents.Add(agent);
+        await context.SaveChangesAsync(Ct);
+
+        agent.CreatedAt.Should().Be(at);
+        agent.UpdatedAt.Should().Be(at);
+    }
+
+    [Fact]
     public async Task Translations_are_unique_per_locale_and_go_with_their_parent_while_other_children_restrict()
     {
         long countryId;

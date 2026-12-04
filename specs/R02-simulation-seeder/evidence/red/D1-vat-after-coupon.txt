@@ -1,0 +1,27 @@
+Running tests from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+failed Ewan.UnitTests.Orders.OrderMathTests.Vat_is_a_percentage_of_the_items_before_the_coupon (281ms)
+  from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+  Expected totals.VatPrice to be 30M, but found 22.5M (difference of -7.5).
+    at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at AwesomeAssertions.Numeric.NumericAssertionsBase`3.Be(T expected, String because, Object[] becauseArgs)
+    at Ewan.UnitTests.Orders.OrderMathTests.Vat_is_a_percentage_of_the_items_before_the_coupon() in D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\Orders\OrderMathTests.cs:14
+    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+failed Ewan.UnitTests.Orders.OrderMathTests.A_coupon_larger_than_the_items_leaves_shipping_and_vat (1ms)
+  from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+  Expected totals.Total to be 16M, but found 10M (difference of -6).
+    at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at AwesomeAssertions.Numeric.NumericAssertionsBase`3.Be(T expected, String because, Object[] becauseArgs)
+    at Ewan.UnitTests.Orders.OrderMathTests.A_coupon_larger_than_the_items_leaves_shipping_and_vat() in D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\Orders\OrderMathTests.cs:23
+    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 2 error(s) (2s 040ms)
+Exit code: 2
+
+Test run summary: Failed!
+  total: 9
+  failed: 2
+  succeeded: 7
+  skipped: 0
+  duration: 4s 296ms
+Test run completed with non-success exit code: 2 (see: https://aka.ms/testingplatform/exitcodes)

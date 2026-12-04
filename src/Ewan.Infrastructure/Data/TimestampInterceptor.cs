@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Diagnostics;
 
 namespace Ewan.Infrastructure.Data;
 
-/// <summary>Stamps <c>created_at</c> on insert and <c>updated_at</c> on insert/update (UTC, from the injected clock).</summary>
+/// <summary>Stamps <c>created_at</c>/<c>updated_at</c> on insert unless set explicitly, and <c>updated_at</c> on update (UTC, injected clock).</summary>
 public sealed class TimestampInterceptor(TimeProvider clock) : SaveChangesInterceptor
 {
     public override InterceptionResult<int> SavingChanges(DbContextEventData eventData, InterceptionResult<int> result)
@@ -34,8 +34,16 @@ public sealed class TimestampInterceptor(TimeProvider clock) : SaveChangesInterc
         {
             if (entry.State == EntityState.Added)
             {
-                entry.Entity.CreatedAt = now;
-                entry.Entity.UpdatedAt = now;
+                // An explicit time (seeding, imports) is kept; otherwise the row is stamped now.
+                if (entry.Entity.CreatedAt == default)
+                {
+                    entry.Entity.CreatedAt = now;
+                }
+
+                if (entry.Entity.UpdatedAt == default)
+                {
+                    entry.Entity.UpdatedAt = entry.Entity.CreatedAt;
+                }
             }
             else if (entry.State == EntityState.Modified)
             {

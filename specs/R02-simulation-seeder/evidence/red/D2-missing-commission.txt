@@ -1,0 +1,127 @@
+Running tests from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+failed Ewan.IntegrationTests.Seeding.SeederTests.Delivered_orders_post_sale_and_commission_and_payouts_never_exceed_earnings (192ms)
+  from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Expected entries to contain a single item matching (e.Type == "commission"), but no such item was found.
+    at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at AwesomeAssertions.Collections.GenericCollectionAssertions`3.ContainSingle(Expression`1 predicate, String because, Object[] becauseArgs)
+    at Ewan.IntegrationTests.Seeding.SeederTests.Delivered_orders_post_sale_and_commission_and_payouts_never_exceed_earnings() in D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\Seeding\SeederTests.cs:125
+    at Ewan.IntegrationTests.Seeding.SeederTests.Delivered_orders_post_sale_and_commission_and_payouts_never_exceed_earnings() in D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\Seeding\SeederTests.cs:136
+    --- End of stack trace from previous location ---
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) failed with 1 error(s) (1m 49s 515ms)
+Exit code: 2
+  Standard output: [testcontainers.org 00:00:00.32] Connected to Docker:
+    Host: npipe://./pipe/docker_engine
+    Server Version: 28.3.0
+    Kernel Version: 6.18.33.2-microsoft-standard-WSL2
+    API Version: 1.51
+    Operating System: Docker Desktop
+    Total Memory: 9.67 GB
+    Labels: 
+      com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+  [testcontainers.org 00:00:00.59] Docker container abaca95e27eb created
+  [testcontainers.org 00:00:00.67] Start Docker container abaca95e27eb
+  [testcontainers.org 00:00:00.88] Wait for Docker container abaca95e27eb to complete readiness checks
+  [testcontainers.org 00:00:01.94] Docker container abaca95e27eb ready
+  [testcontainers.org 00:00:02.06] Docker container e5c0c8814c27 created
+  [testcontainers.org 00:00:02.08] Start Docker container e5c0c8814c27
+  [testcontainers.org 00:00:02.08] Docker container 50ae5871f2a7 created
+  [testcontainers.org 00:00:02.10] Start Docker container 50ae5871f2a7
+  [testcontainers.org 00:00:02.10] Docker container 3c37c9cacc7f created
+  [testcontainers.org 00:00:02.12] Start Docker container 3c37c9cacc7f
+  [testcontainers.org 00:00:02.36] Execute "mkdir /var/lib/mysql-files" at Docker container e5c0c8814c27
+  [testcontainers.org 00:00:02.41] Execute "mkdir /var/lib/mysql-files" at Docker container 50ae5871f2a7
+  [testcontainers.org 00:00:02.46] Execute "mkdir /var/lib/mysql-files" at Docker container 3c37c9cacc7f
+  [testcontainers.org 00:00:02.61] Add file to tar archive: Content length: 48 byte(s), Target file: "/etc/mysql/my.cnf", UID: 0, GID: 0, Mode: 0600
+  [testcontainers.org 00:00:02.61] Add file to tar archive: Content length: 48 byte(s), Target file: "/etc/mysql/my.cnf", UID: 0, GID: 0, Mode: 0600
+  [testcontainers.org 00:00:02.61] Add file to tar archive: Content length: 48 byte(s), Target file: "/etc/mysql/my.cnf", UID: 0, GID: 0, Mode: 0600
+  [testcontainers.org 00:00:02.63] Copy tar archive to container: Content length: 48 byte(s), Docker container: e5c0c8814c27
+  [testcontainers.org 00:00:02.63] Copy tar archive to container: Content length: 48 byte(s), Docker container: 3c37c9cacc7f
+  [testcontainers.org 00:00:02.63] Copy tar archive to container: Content length: 48 byte(s), Docker container: 50ae5871f2a7
+  [testcontainers.org 00:00:02.66] Wait for Docker container e5c0c8814c27 to complete readiness checks
+  [testcontainers.org 00:00:02.66] Wait for Docker container 50ae5871f2a7 to complete readiness checks
+  [testcontainers.org 00:00:02.66] Wait for Docker container 3c37c9cacc7f to complete readiness checks
+  [testcontainers.org 00:00:02.68] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 3c37c9cacc7f
+  [testcontainers.org 00:00:02.68] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 50ae5871f2a7
+  [testcontainers.org 00:00:02.68] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container e5c0c8814c27
+  [testcontainers.org 00:00:03.83] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 3c37c9cacc7f
+  [testcontainers.org 00:00:03.83] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 50ae5871f2a7
+  [testcontainers.org 00:00:03.83] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container e5c0c8814c27
+  [testcontainers.org 00:00:04.95] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container e5c0c8814c27
+  [testcontainers.org 00:00:04.95] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 50ae5871f2a7
+  [testcontainers.org 00:00:04.95] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 3c37c9cacc7f
+  [testcontainers.org 00:00:06.08] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 50ae5871f2a7
+  [testcontainers.org 00:00:06.08] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 3c37c9cacc7f
+  [testcontainers.org 00:00:06.08] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container e5c0c8814c27
+  [testcontainers.org 00:00:07.19] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 50ae5871f2a7
+  [testcontainers.org 00:00:07.21] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container e5c0c8814c27
+  [testcontainers.org 00:00:07.21] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 3c37c9cacc7f
+  [testcontainers.org 00:00:08.34] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 50ae5871f2a7
+  [testcontainers.org 00:00:08.34] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 3c37c9cacc7f
+  [testcontainers.org 00:00:08.34] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container e5c0c8814c27
+  [testcontainers.org 00:00:09.49] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 50ae5871f2a7
+  [testcontainers.org 00:00:09.51] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container e5c0c8814c27
+  [testcontainers.org 00:00:09.53] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 3c37c9cacc7f
+  [testcontainers.org 00:00:10.68] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 50ae5871f2a7
+  [testcontainers.org 00:00:10.69] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container e5c0c8814c27
+  [testcontainers.org 00:00:10.71] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 3c37c9cacc7f
+  [testcontainers.org 00:00:11.79] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container e5c0c8814c27
+  [testcontainers.org 00:00:11.79] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 50ae5871f2a7
+  [testcontainers.org 00:00:11.81] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 3c37c9cacc7f
+  [testcontainers.org 00:00:12.90] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container e5c0c8814c27
+  [testcontainers.org 00:00:12.90] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 50ae5871f2a7
+  [testcontainers.org 00:00:12.91] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 3c37c9cacc7f
+  [testcontainers.org 00:00:14.01] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container e5c0c8814c27
+  [testcontainers.org 00:00:14.01] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 50ae5871f2a7
+  [testcontainers.org 00:00:14.01] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 3c37c9cacc7f
+  [testcontainers.org 00:00:15.13] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container e5c0c8814c27
+  [testcontainers.org 00:00:15.13] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 3c37c9cacc7f
+  [testcontainers.org 00:00:15.13] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 50ae5871f2a7
+  [testcontainers.org 00:00:16.25] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container e5c0c8814c27
+  [testcontainers.org 00:00:16.25] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 3c37c9cacc7f
+  [testcontainers.org 00:00:16.25] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 50ae5871f2a7
+  [testcontainers.org 00:00:17.37] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container e5c0c8814c27
+  [testcontainers.org 00:00:17.37] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 50ae5871f2a7
+  [testcontainers.org 00:00:17.37] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 3c37c9cacc7f
+  [testcontainers.org 00:00:18.46] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 50ae5871f2a7
+  [testcontainers.org 00:00:18.48] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container e5c0c8814c27
+  [testcontainers.org 00:00:18.48] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 3c37c9cacc7f
+  [testcontainers.org 00:00:19.58] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container e5c0c8814c27
+  [testcontainers.org 00:00:19.60] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 50ae5871f2a7
+  [testcontainers.org 00:00:19.60] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 3c37c9cacc7f
+  [testcontainers.org 00:00:20.72] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 50ae5871f2a7
+  [testcontainers.org 00:00:20.72] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 3c37c9cacc7f
+  [testcontainers.org 00:00:20.74] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container e5c0c8814c27
+  [testcontainers.org 00:00:21.87] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 3c37c9cacc7f
+  [testcontainers.org 00:00:21.87] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container e5c0c8814c27
+  [testcontainers.org 00:00:21.88] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 50ae5871f2a7
+  [testcontainers.org 00:00:23.00] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 50ae5871f2a7
+  [testcontainers.org 00:00:23.01] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 3c37c9cacc7f
+  [testcontainers.org 00:00:23.01] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container e5c0c8814c27
+  [testcontainers.org 00:00:24.10] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 50ae5871f2a7
+  [testcontainers.org 00:00:24.12] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 3c37c9cacc7f
+  [testcontainers.org 00:00:24.12] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container e5c0c8814c27
+  [testcontainers.org 00:00:25.22] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 3c37c9cacc7f
+  [testcontainers.org 00:00:25.22] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container e5c0c8814c27
+  [testcontainers.org 00:00:25.22] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 50ae5871f2a7
+  [testcontainers.org 00:00:26.34] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 3c37c9cacc7f
+  [testcontainers.org 00:00:26.34] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container e5c0c8814c27
+  [testcontainers.org 00:00:26.35] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 50ae5871f2a7
+  [testcontainers.org 00:00:27.45] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 50ae5871f2a7
+  [testcontainers.org 00:00:27.45] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 3c37c9cacc7f
+  [testcontainers.org 00:00:27.45] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container e5c0c8814c27
+  [testcontainers.org 00:00:27.62] Docker container 3c37c9cacc7f ready
+  [testcontainers.org 00:00:28.57] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 50ae5871f2a7
+  [testcontainers.org 00:00:28.57] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container e5c0c8814c27
+  [testcontainers.org 00:00:28.69] Docker container e5c0c8814c27 ready
+  [testcontainers.org 00:00:28.69] Docker container 50ae5871f2a7 ready
+  [testcontainers.org 00:00:52.78] Delete Docker container 50ae5871f2a7
+  [testcontainers.org 00:01:06.34] Delete Docker container 3c37c9cacc7f
+  [testcontainers.org 00:01:46.93] Delete Docker container e5c0c8814c27
+
+Test run summary: Failed!
+  total: 10
+  failed: 1
+  succeeded: 9
+  skipped: 0
+  duration: 1m 51s 592ms
+Test run completed with non-success exit code: 2 (see: https://aka.ms/testingplatform/exitcodes)
