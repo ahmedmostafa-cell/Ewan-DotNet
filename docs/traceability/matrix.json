@@ -421,7 +421,10 @@
     {
       "id": "compat:R35",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:WritePrimitivesParityTests.Primitive_matches_laravel",
+        "test:LaravelAuthTests.Tokens_are_read_from_query_and_input_too"
+      ],
       "owner": "S-014",
       "source": "analysis/10-contract-reconciliation.md §7 rule 35",
       "description": "Guest identity via guest_token, merge on login"
