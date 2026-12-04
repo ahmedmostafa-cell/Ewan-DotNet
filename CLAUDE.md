@@ -2,7 +2,7 @@
 
 .NET 10 rewrite of the Ewan Laravel 8 backend with **zero change** to the Flutter app, Vue Admin and Vue Provider.
 
-- **Design (authority):** `docs/superpowers/specs/2026-12-04-ewan-dotnet-backend-design.md` — decisions D1–D28, backlog S-001…S-056 (§6.1), switch units (§6.2).
+- **Design (authority):** `docs/superpowers/specs/2026-12-04-ewan-dotnet-backend-design.md` — decisions D1–D28, backlog S-001…S-056 port + S-057…S-066 client features (§6.1), switch units (§6.2).
 - **Constitution:** `.specify/memory/constitution.md`
 - **How to run stories:** `docs/STORY-LOOP.md` (the loop's authority). Pipeline config: `.speckit/project.yml`.
 - **Analysis / contracts:** `docs/dotnet-migration/` (start at `00-system-and-business-analysis.md`; compat rules in `analysis/10-contract-reconciliation.md` §7; route ownership in `route-story-manifest.md`).

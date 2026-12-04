@@ -37,7 +37,7 @@ Finishing a story is not finishing the task. Stop only for a genuinely blocking 
 
 | | |
 |---|---|
-| **Which story is next** | §6.1 build-order table of `docs/superpowers/specs/2026-12-04-ewan-dotnet-backend-design.md` (S-001 … S-056). Its decisions D1–D28 bind every story and are not reopened. Recount what has merged from `git log main`, never from CLAUDE.md. |
+| **Which story is next** | §6.1 build-order table of `docs/superpowers/specs/2026-12-04-ewan-dotnet-backend-design.md` (S-001 … S-056 port; S-057 … S-066 client features, Phase 6, start only after its gate). Its decisions D1–D28 bind every story and are not reopened. Recount what has merged from `git log main`, never from CLAUDE.md. |
 | **Which routes a story owns** | `docs/dotnet-migration/route-story-manifest.md` (generated; do not hand-edit — regenerate with `docs/dotnet-migration/tools/route_story_manifest.py`). |
 | **What a route must do** | 🔴 **The Laravel source is the prototype** (`AppGenesis-EG/Ewan-Laravel`, `origin/release`; local `D:\Ewan-Laravel\Ewan-Laravel`), read with the analysis reports (`docs/dotnet-migration/analysis/02-04` backend, `07-09` consumers, `10` reconciliation). Where a report and the code disagree, the code wins — record the correction. |
 | **Per-story artifacts** | `specs/<number>-<slug>/` — `spec.md`, `plan.md`, `quickstart.md`, `tasks.md`, `analysis.md`, `verification-record.md`, `deep-review.md`, `evidence/red/` |
