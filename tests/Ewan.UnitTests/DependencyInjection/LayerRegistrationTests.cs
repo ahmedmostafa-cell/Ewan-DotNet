@@ -62,13 +62,22 @@ public sealed class LayerRegistrationTests
     }
 
     [Fact]
-    public void Registration_entry_points_reject_null()
-    {
-        IServiceCollection services = null!;
-        FluentActions.Invoking(() => services.AddDomain()).Should().Throw<ArgumentNullException>();
-        FluentActions.Invoking(() => services.AddApplication()).Should().Throw<ArgumentNullException>();
-        FluentActions.Invoking(() => services.AddInfrastructure(EmptyConfig)).Should().Throw<ArgumentNullException>();
+    public void AddDomain_rejects_null() =>
+        FluentActions.Invoking(() => ((IServiceCollection)null!).AddDomain()).Should().Throw<ArgumentNullException>();
+
+    [Fact]
+    public void AddApplication_rejects_null() =>
+        FluentActions.Invoking(() => ((IServiceCollection)null!).AddApplication()).Should().Throw<ArgumentNullException>();
+
+    [Fact]
+    public void AddInfrastructure_rejects_null_services() =>
+        FluentActions.Invoking(() => ((IServiceCollection)null!).AddInfrastructure(EmptyConfig)).Should().Throw<ArgumentNullException>();
+
+    [Fact]
+    public void AddInfrastructure_rejects_null_configuration() =>
         FluentActions.Invoking(() => new ServiceCollection().AddInfrastructure(null!)).Should().Throw<ArgumentNullException>();
-        FluentActions.Invoking(() => services.AddApi()).Should().Throw<ArgumentNullException>();
-    }
+
+    [Fact]
+    public void AddApi_rejects_null() =>
+        FluentActions.Invoking(() => ((IServiceCollection)null!).AddApi()).Should().Throw<ArgumentNullException>();
 }

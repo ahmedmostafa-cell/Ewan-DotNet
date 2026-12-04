@@ -54,7 +54,7 @@ Finishing a story is not finishing the task. Stop only for a genuinely blocking 
 
 ```bash
 dotnet build Ewan.sln --no-incremental     # mandatory; compare warning count + new sites against baseline
-dotnet test --solution Ewan.sln --no-build --filter-trait "Category=S0NN"   # MTP runner (global.json)
+dotnet test --solution Ewan.sln --no-build --filter-trait "Category=S0NN" --ignore-exit-code 8   # MTP runner; exit 8 = a project matched zero tests
 ```
 
 - **Goldens first** for route stories: record Laravel's behaviour (S-003 harness) before writing the handler; the handler is done when the goldens pass.

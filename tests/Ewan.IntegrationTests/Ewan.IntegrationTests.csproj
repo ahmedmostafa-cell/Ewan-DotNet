@@ -17,8 +17,6 @@
     <PackageReference Include="Moq" />
     <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
     <PackageReference Include="Testcontainers.MySql" />
-    <PackageReference Include="Testcontainers.Redis" />
-    <PackageReference Include="Respawn" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
   </ItemGroup>
   <ItemGroup>

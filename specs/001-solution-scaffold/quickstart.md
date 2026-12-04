@@ -12,7 +12,7 @@ pwsh tools/coverage-gate.ps1 -ResultsDirectory TestResults        # Windows Powe
 dotnet format Ewan.sln --verify-no-changes
 ```
 
-**Story filter** (all S-001 tests): `dotnet test --solution Ewan.sln --no-build --filter-trait "Category=S001"` (Microsoft.Testing.Platform runner, `global.json`)
+**Story filter** (all S-001 tests): `dotnet test --solution Ewan.sln --no-build --filter-trait "Category=S001"` (Microsoft.Testing.Platform runner, `global.json`). A filtered solution run fails every test project that matches **zero** tests (MTP exit code 8); add `--ignore-exit-code 8` to scoped runs, or target one project with `--project` (verified 2026-12-04: class filter + `--ignore-exit-code 8` → exit 0).
 
 Smoke:
 ```bash

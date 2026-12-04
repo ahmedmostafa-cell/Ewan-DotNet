@@ -1,3 +1,5 @@
+using DotNet.Testcontainers.Builders;
+
 namespace Ewan.IntegrationTests.Infrastructure;
 
 /// <summary>Spec FR-019: a missing Docker engine surfaces as an explicit failure with the prerequisite named.</summary>
@@ -15,6 +17,18 @@ public sealed class DockerRequirementTests
         (await act.Should().ThrowAsync<InvalidOperationException>())
             .WithMessage(DockerRequirement.Message)
             .WithInnerException<InvalidOperationException>();
+    }
+
+    [Fact]
+    public async Task Testcontainers_docker_unavailable_exception_is_recognised_by_type()
+    {
+        var typed = new DockerUnavailableException("no endpoint");
+
+        var act = () => DockerRequirement.StartAsync(() => throw typed);
+
+        (await act.Should().ThrowAsync<InvalidOperationException>())
+            .WithMessage(DockerRequirement.Message)
+            .WithInnerException<DockerUnavailableException>();
     }
 
     [Fact]

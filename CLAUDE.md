@@ -10,7 +10,7 @@
 
 ## Commands
 - Build: `dotnet build Ewan.sln --no-incremental`
-- Test: `dotnet test --solution Ewan.sln --no-build --filter-trait "Category=S0NN"` (Microsoft.Testing.Platform runner; Docker Desktop must be running — Testcontainers)
+- Test: `dotnet test --solution Ewan.sln --no-build --filter-trait "Category=S0NN" --ignore-exit-code 8` (Microsoft.Testing.Platform runner; exit 8 = zero tests matched in a project; Docker Desktop must be running — Testcontainers)
 - Coverage: add `--coverage --coverage-output-format cobertura --results-directory "$PWD/TestResults"`, then `powershell -File tools/coverage-gate.ps1 -ResultsDirectory TestResults`
 - Format: `dotnet format Ewan.sln --verify-no-changes`
 

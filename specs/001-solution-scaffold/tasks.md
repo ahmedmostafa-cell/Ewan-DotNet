@@ -17,7 +17,7 @@
 - [x] T005 [P] Create `.config/dotnet-tools.json` with `dotnet-reportgenerator-globaltool` pinned to the latest 5.x stable (research R4)
 - [x] T006 Create the 8 projects and `Ewan.sln`: `src/Ewan.Domain` (classlib), `src/Ewan.Application` (classlib), `src/Ewan.Infrastructure` (classlib), `src/Ewan.API` (web, Minimal API, no controllers, no Swagger yet), `src/Ewan.Gateway` (web), `tests/Ewan.UnitTests`, `tests/Ewan.IntegrationTests`, `tests/Ewan.ContractTests` (xUnit v3); remove template sample files (FR-001)
 - [x] T007 Wire project references exactly: Application→Domain; Infrastructure→Application; API→Application+Infrastructure; Gateway none; each test project→the production projects it tests (FR-002)
-- [x] T008 Add `PackageReference`s (no versions): Application → Mediator.Abstractions, Mediator.SourceGenerator (PrivateAssets all), FluentValidation.DependencyInjectionExtensions; Infrastructure → Microsoft.EntityFrameworkCore.Relational, Dapper; Gateway → Yarp.ReverseProxy; test projects → xunit.v3, xunit.runner.visualstudio, Microsoft.NET.Test.Sdk, AwesomeAssertions, Moq, coverlet.collector; IntegrationTests additionally → Testcontainers.MySql, Testcontainers.Redis, Respawn, Microsoft.AspNetCore.Mvc.Testing, both provider candidates (spike only)
+- [x] T008 Add `PackageReference`s (no versions): Domain → Microsoft.Extensions.DependencyInjection.Abstractions; Application → Mediator.Abstractions, Mediator.SourceGenerator (PrivateAssets all), FluentValidation.DependencyInjectionExtensions; Infrastructure → Microsoft.EntityFrameworkCore.Relational, Microsoft.Extensions.Configuration.Abstractions, the chosen provider (T036); Gateway → Yarp.ReverseProxy; test projects → xunit.v3, AwesomeAssertions, Moq, Microsoft.Testing.Extensions.CodeCoverage (MTP runner; replaces xunit.runner.visualstudio / Microsoft.NET.Test.Sdk / coverlet.collector — research.md "Deviation"); IntegrationTests additionally → Testcontainers.MySql, Microsoft.AspNetCore.Mvc.Testing and, during the spike only, both provider candidates
 - [x] T009 Run `dotnet build Ewan.sln --no-incremental`; record baseline (0 warnings, 0 errors) in `specs/001-solution-scaffold/verification-record.md` §Baseline
 
 **Checkpoint**: solution builds empty.
@@ -111,7 +111,7 @@
 
 ### Implementation
 
-- [x] T041 [US4] `.github/workflows/ci.yml`: on push + pull_request; `ubuntu-latest`; `actions/setup-dotnet` from `global.json`; `dotnet tool restore`; `dotnet restore`; `dotnet build Ewan.sln --no-incremental --no-restore`; `dotnet test Ewan.sln --no-build --collect:"XPlat Code Coverage" --results-directory TestResults`; `pwsh tools/coverage-gate.ps1 -ResultsDirectory TestResults`; `dotnet format Ewan.sln --verify-no-changes`; each a named step (FR-017)
+- [x] T041 [US4] `.github/workflows/ci.yml`: on push to main + pull_request, `permissions: contents: read`; `ubuntu-latest`; `actions/setup-dotnet` from `global.json`; `dotnet tool restore`; `dotnet restore`; `dotnet build Ewan.sln --no-incremental --no-restore`; `dotnet test Ewan.sln --no-build --collect:"XPlat Code Coverage" --results-directory TestResults`; `pwsh tools/coverage-gate.ps1 -ResultsDirectory TestResults`; `dotnet format Ewan.sln --verify-no-changes`; each a named step (FR-017)
 - [x] T042 [US4] Capture RD-11 (formatting violation → format step fails); run `dotnet format Ewan.sln` to clean
 
 **Checkpoint**: all four stories green locally.
