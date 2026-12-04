@@ -7,7 +7,7 @@
 | `src/Ewan.Application/Authorization/dashboard-permissions.json` | generated catalog (embedded resource) |
 | `src/Ewan.Application/Authorization/DashboardPermissionCatalog.cs` | loads the catalog; lookup by method + route pattern |
 | `src/Ewan.Application/Authorization/PermissionRules.cs` | FR-002 pure decision incl. implications (100% gate) |
-| `src/Ewan.Application/Authorization/IStaffDirectory.cs` | staff facts port (account type, active, banned, role slug, keys) |
+| `src/Ewan.Application/Authorization/PermissionRules.cs` (`IStaffDirectory`, `DashboardGate`) | staff facts port and the gate |
 | `src/Ewan.Infrastructure/Authorization/StaffDirectory.cs` | over `AppDbContext` |
 | `src/Ewan.API/Compat/Auth/DashboardAuthorizationFilter.cs` | endpoint filter + `MapDashboard()` group helper |
 | `src/Ewan.Domain/Model/People.cs` + migration `PermissionKeys` | FR-004 |

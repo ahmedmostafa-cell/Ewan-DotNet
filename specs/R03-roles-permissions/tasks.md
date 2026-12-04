@@ -6,12 +6,12 @@ Tests tagged `[Trait("Category","R03")]`, written before the code they cover.
 - [x] T002 Catalog generator `docs/dotnet-migration/tools/permission_catalog.py` → `src/Ewan.Application/Authorization/dashboard-permissions.json`
 
 ## Phase 2 — US3 catalog
-- [x] T003 [US3] Tests `tests/Ewan.UnitTests/Authorization/DashboardPermissionCatalogTests.cs` (covers every manifest dashboard route; spot checks; HEAD→GET)
+- [x] T003 [US3] Tests `tests/Ewan.UnitTests/Authorization/DashboardAuthorizationTests.cs` (covers every manifest dashboard route; spot checks; HEAD→GET)
 - [x] T004 [US3] `src/Ewan.Application/Authorization/DashboardPermissionCatalog.cs`
 
 ## Phase 3 — US1/US2 decision + enforcement
-- [x] T005 [US2] Tests `tests/Ewan.UnitTests/Authorization/PermissionRulesTests.cs`
-- [x] T006 [US2] `src/Ewan.Application/Authorization/PermissionRules.cs`, `IStaffDirectory.cs`
+- [x] T005 [US2] Tests `tests/Ewan.UnitTests/Authorization/DashboardAuthorizationTests.cs` (rules + gate)
+- [x] T006 [US2] `src/Ewan.Application/Authorization/PermissionRules.cs` (also `StaffFacts`, `IStaffDirectory`, `DashboardGate`)
 - [x] T007 [US1] Tests `tests/Ewan.UnitTests/Authorization/DashboardAuthorizationFilterTests.cs` (anonymous, staff-only, permitted, refused, unmapped)
 - [x] T008 [US1] `src/Ewan.API/Compat/Auth/DashboardAuthorizationFilter.cs` + registration
 - [x] T009 [US2] `src/Ewan.Infrastructure/Authorization/StaffDirectory.cs` + DI
