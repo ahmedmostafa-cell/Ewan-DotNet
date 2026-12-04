@@ -1,0 +1,18 @@
+RD-3 - iOS devices sent before Android: FCM order parity fails (R34)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.ContractTests/Ewan.ContractTests.csproj --no-build --filter-trait Category=S012
+(exit 2)
+failed Ewan.ContractTests.SideEffects.SideEffectParityTests.Push_matches_laravels_recorded_fcm_calls (1s 811ms)
+  Expected Canonical(target.DrainSideEffectsAsync(ct)) to be the same string, but they differ on line 3 and column 25 (index 106):
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.ContractTests\bin\Debug\net10.0\Ewan.ContractTests.dll (net10.0|x64) failed with 1 error(s) (33s 451ms)
+        HTTP request failed after 1.5586ms
+        HTTP request failed after 31.2457ms
+        HTTP request failed after 0.0511ms
+        HTTP request failed after 0.2871ms
+  total: 3
+  failed: 1
+  succeeded: 2

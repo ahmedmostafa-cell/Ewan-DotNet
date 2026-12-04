@@ -1,0 +1,18 @@
+RD-1 - iOS payload without the APNs block: FCM side-effect parity fails (R34)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.ContractTests/Ewan.ContractTests.csproj --no-build --filter-trait Category=S012
+(exit 2)
+failed Ewan.ContractTests.SideEffects.SideEffectParityTests.Push_matches_laravels_recorded_fcm_calls (1s 745ms)
+  Expected Canonical(target.DrainSideEffectsAsync(ct)) to be the same string, but they differ on line 25 and column 6 (index 651):
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.ContractTests\bin\Debug\net10.0\Ewan.ContractTests.dll (net10.0|x64) failed with 1 error(s) (35s 807ms)
+        HTTP request failed after 1.4182ms
+        HTTP request failed after 30.2933ms
+        HTTP request failed after 0.0451ms
+        HTTP request failed after 0.2494ms
+  total: 3
+  failed: 1
+  succeeded: 2
