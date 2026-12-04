@@ -10,8 +10,13 @@ The Flutter client app, Vue Admin and Vue Provider are never modified. Every rou
 ### II. Proven against Laravel, not against our reading of it
 Every route ships with golden scenarios recorded from the real Laravel (`origin/release`) on the hand-built seed snapshot: body, status, contract headers, DB row changes, Redis changes and side effects. Normalisation is path-specific and validating (D16). The route table equals Laravel's `route:list` plus the approved-additions list (D23). Every reachable Laravel branch and compat rule maps to a scenario in the traceability matrix (S-005).
 
-### III. The schema is not ours to change
-No DDL against the Ewan database during the port: no migrations, columns, indexes, FKs, charset or type changes (D3). EF Core maps the schema as it is; every connection applies Laravel's session contract (D28). Missing constraints are enforced in application code only where behaviour requires it.
+### III. The new schema is owned by migrations
+*Amended 2.0.0 (rev 4, owner approval 2026-12-04, design `docs/design/R-01-schema-design.md`).* Ewan is not in
+production, so the Laravel schema is replaced by a clean schema owned by EF Core code-first migrations in
+`src/Ewan.Infrastructure/Data/Migrations` for `AppDbContext` only. Every model change ships a migration whose generated
+SQL is read before commit; integrity rules the design states (uniqueness, idempotency keys, restrict/cascade) live in
+the database. The legacy `EwanDbContext` stays database-first with no migrations until R-04 removes it. The API
+contract (principle I) is unaffected by the schema.
 
 ### IV. Clean Architecture, one route ↔ one folder
 `Ewan.Domain / Application / Infrastructure / API` with compiler-enforced references (D6). Each Laravel route has one feature folder (`Features/{Consumer}/{Module}/{UseCase}/`) and one thin Minimal-API endpoint (D23). All request binding, serialization, envelopes, errors, pagination and localization go through the shared Compat layer (D8) — never hand-rolled in an endpoint. Mediator is the source-generated `Mediator` (D22); no AutoMapper; raw SQL only through the registered Dapper list (D24).
@@ -22,15 +27,17 @@ Unit tests cover 100% line + branch of Domain, Application and API/Compat. Integ
 ### VI. Bug policy
 Fix silently only what cannot change anything a working consumer sees or any observable business outcome; reproduce every quirk a consumer depends on; escalate (E1–E9) anything that changes a business outcome and port it as-is until the owner signs off (§4). Every fix is a registered delta with a regression test.
 
-### VII. Coexistence safety
-Laravel and .NET share MySQL, Redis and the upload volume during the transition. Anything one writes, the other must be able to read: tokens and revocations (D10, D11), passwords (D27), rate-limit counters (D26), files (D13, D25), rows (D28, §6.2 writer matrix). Shadow traffic never writes. Production switches are human-run, per switch unit, after S-015.
+### VII. Coexistence safety — retired
+*Amended 2.0.0 (rev 4).* Laravel is not in production and .NET deploys fresh, so nothing is shared at runtime. The
+coexistence code (shared revocation/limiter formats, `laravel-compat/`) is removed in R-04; until then it must keep
+building and passing its tests.
 
 ## Constraints
-- .NET 10 LTS; MySQL as in production; Redis shared with Laravel.
+- .NET 10 LTS; MySQL 8; Redis.
 - No secret in any committed file (D19).
 - Laravel-side changes are limited to the list in design §8.
 
 ## Governance
 This constitution and the master design outrank story specs. Changing a principle requires the owner's approval and a design revision recorded in the design's review log. Every deep review checks compliance with I–VII.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-04 | **Last Amended**: 2026-12-04
+**Version**: 2.0.0 | **Ratified**: 2026-12-04 | **Last Amended**: 2026-12-04 (rev 4: III redefined, VII retired)

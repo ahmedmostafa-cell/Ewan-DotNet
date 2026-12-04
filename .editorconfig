@@ -32,3 +32,8 @@ generated_code = true
 
 [src/Ewan.Infrastructure/Persistence/EwanDbContext.cs]
 generated_code = true
+
+# EF Core migrations are tool-generated (R-01).
+[src/Ewan.Infrastructure/Data/Migrations/**.cs]
+generated_code = true
+dotnet_analyzer_diagnostic.severity = none

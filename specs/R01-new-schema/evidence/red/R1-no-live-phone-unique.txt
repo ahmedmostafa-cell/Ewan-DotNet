@@ -1,0 +1,94 @@
+Running tests from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.ContractTests\bin\Debug\net10.0\Ewan.ContractTests.dll (net10.0|x64)
+Running tests from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+Running tests from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.ContractTests\bin\Debug\net10.0\Ewan.ContractTests.dll (net10.0|x64) passed (1s 786ms)
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) passed (2s 327ms)
+failed Ewan.IntegrationTests.Data.NewSchemaTests.Phone_and_email_are_unique_among_live_users_only (238ms)
+  from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Expected a <Microsoft.EntityFrameworkCore.DbUpdateException> to be thrown because same account type and phone, but no exception was thrown.
+    at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at AwesomeAssertions.Specialized.DelegateAssertionsBase`2.<>c__DisplayClass8_0`1.<ThrowInternal>b__0(AssertionChain chain)
+    at AwesomeAssertions.Execution.AssertionChain.WithExpectation(String message, Action`1 chain, Object[] args)
+    at AwesomeAssertions.Execution.AssertionChain.WithExpectation(String message, Object arg1, Action`1 chain)
+    at AwesomeAssertions.Specialized.DelegateAssertionsBase`2.ThrowInternal[TException](Exception exception, String because, Object[] becauseArgs)
+    at AwesomeAssertions.Specialized.AsyncFunctionAssertions`2.ThrowAsync[TException](String because, Object[] becauseArgs)
+    at Ewan.IntegrationTests.Data.NewSchemaTests.SaveFails(Object row, String because) in D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\Data\NewSchemaTests.cs:284
+    at Ewan.IntegrationTests.Data.NewSchemaTests.SaveFails(Object row, String because) in D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\Data\NewSchemaTests.cs:284
+    at Ewan.IntegrationTests.Data.NewSchemaTests.Phone_and_email_are_unique_among_live_users_only() in D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\Data\NewSchemaTests.cs:83
+    --- End of stack trace from previous location ---
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) failed with 1 error(s) (1m 17s 228ms)
+Exit code: 2
+  Standard output: [testcontainers.org 00:00:00.47] Connected to Docker:
+    Host: npipe://./pipe/docker_engine
+    Server Version: 28.3.0
+    Kernel Version: 6.18.33.2-microsoft-standard-WSL2
+    API Version: 1.51
+    Operating System: Docker Desktop
+    Total Memory: 9.67 GB
+    Labels: 
+      com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+  [testcontainers.org 00:00:00.72] Docker container e8ba538affcc created
+  [testcontainers.org 00:00:00.80] Start Docker container e8ba538affcc
+  [testcontainers.org 00:00:01.05] Wait for Docker container e8ba538affcc to complete readiness checks
+  [testcontainers.org 00:00:02.12] Docker container e8ba538affcc ready
+  [testcontainers.org 00:00:02.24] Docker container 0be7c8c45758 created
+  [testcontainers.org 00:00:02.26] Start Docker container 0be7c8c45758
+  [testcontainers.org 00:00:02.49] Execute "mkdir /var/lib/mysql-files" at Docker container 0be7c8c45758
+  [testcontainers.org 00:00:02.68] Add file to tar archive: Content length: 48 byte(s), Target file: "/etc/mysql/my.cnf", UID: 0, GID: 0, Mode: 0600
+  [testcontainers.org 00:00:02.70] Copy tar archive to container: Content length: 48 byte(s), Docker container: 0be7c8c45758
+  [testcontainers.org 00:00:02.73] Wait for Docker container 0be7c8c45758 to complete readiness checks
+  [testcontainers.org 00:00:02.75] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 0be7c8c45758
+  [testcontainers.org 00:00:03.87] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 0be7c8c45758
+  [testcontainers.org 00:00:04.96] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 0be7c8c45758
+  [testcontainers.org 00:00:06.05] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 0be7c8c45758
+  [testcontainers.org 00:00:07.15] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 0be7c8c45758
+  [testcontainers.org 00:00:08.25] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 0be7c8c45758
+  [testcontainers.org 00:00:09.35] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 0be7c8c45758
+  [testcontainers.org 00:00:10.46] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 0be7c8c45758
+  [testcontainers.org 00:00:11.54] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 0be7c8c45758
+  [testcontainers.org 00:00:12.65] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 0be7c8c45758
+  [testcontainers.org 00:00:13.75] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 0be7c8c45758
+  [testcontainers.org 00:00:14.85] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 0be7c8c45758
+  [testcontainers.org 00:00:15.97] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 0be7c8c45758
+  [testcontainers.org 00:00:17.07] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 0be7c8c45758
+  [testcontainers.org 00:00:18.20] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 0be7c8c45758
+  [testcontainers.org 00:00:19.31] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 0be7c8c45758
+  [testcontainers.org 00:00:19.40] Docker container 0be7c8c45758 ready
+  [testcontainers.org 00:00:38.36] Docker container 71649bbeff88 created
+  [testcontainers.org 00:00:38.38] Start Docker container 71649bbeff88
+  [testcontainers.org 00:00:38.63] Execute "mkdir /var/lib/mysql-files" at Docker container 71649bbeff88
+  [testcontainers.org 00:00:38.63] Add file to tar archive: Content length: 48 byte(s), Target file: "/etc/mysql/my.cnf", UID: 0, GID: 0, Mode: 0600
+  [testcontainers.org 00:00:38.63] Copy tar archive to container: Content length: 48 byte(s), Docker container: 71649bbeff88
+  [testcontainers.org 00:00:38.72] Wait for Docker container 71649bbeff88 to complete readiness checks
+  [testcontainers.org 00:00:38.74] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 71649bbeff88
+  [testcontainers.org 00:00:39.86] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 71649bbeff88
+  [testcontainers.org 00:00:40.96] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 71649bbeff88
+  [testcontainers.org 00:00:42.07] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 71649bbeff88
+  [testcontainers.org 00:00:43.18] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 71649bbeff88
+  [testcontainers.org 00:00:44.28] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 71649bbeff88
+  [testcontainers.org 00:00:45.38] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 71649bbeff88
+  [testcontainers.org 00:00:46.49] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 71649bbeff88
+  [testcontainers.org 00:00:47.59] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 71649bbeff88
+  [testcontainers.org 00:00:48.69] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 71649bbeff88
+  [testcontainers.org 00:00:49.81] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 71649bbeff88
+  [testcontainers.org 00:00:50.92] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 71649bbeff88
+  [testcontainers.org 00:00:52.04] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 71649bbeff88
+  [testcontainers.org 00:00:53.15] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 71649bbeff88
+  [testcontainers.org 00:00:54.25] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 71649bbeff88
+  [testcontainers.org 00:00:55.36] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 71649bbeff88
+  [testcontainers.org 00:00:56.46] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 71649bbeff88
+  [testcontainers.org 00:00:56.58] Docker container 71649bbeff88 ready
+  [testcontainers.org 00:01:13.58] Delete Docker container 71649bbeff88
+  [testcontainers.org 00:01:14.57] Delete Docker container 0be7c8c45758
+
+Test run summary: Failed!
+  D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) failed with 1 error(s) (1m 17s 228ms)
+  D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) passed (2s 327ms)
+  D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.ContractTests\bin\Debug\net10.0\Ewan.ContractTests.dll (net10.0|x64) passed (1s 786ms)
+
+  total: 101
+  failed: 1
+  succeeded: 100
+  skipped: 0
+  duration: 1m 19s 711ms
+Test run completed with non-success exit code: 2 (see: https://aka.ms/testingplatform/exitcodes)
