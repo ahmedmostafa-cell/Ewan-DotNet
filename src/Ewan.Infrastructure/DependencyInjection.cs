@@ -37,6 +37,15 @@ public static class DependencyInjection
                 provider.GetRequiredService<LaravelSessionInterceptor>()));
         }
 
+        // The new schema (R-01): migrations-owned, utf8mb4, raw connection string (no legacy Laravel options).
+        if (!services.Any(d => d.ServiceType == typeof(Data.AppDbContext)))
+        {
+            services.AddDbContext<Data.AppDbContext>((provider, options) => Data.AppDbContextFactory.Configure(
+                options, configuration.GetConnectionString(EwanConnectionString.ConfigurationKey)
+                    ?? throw new InvalidOperationException($"ConnectionStrings:{EwanConnectionString.ConfigurationKey} is not configured."))
+                .AddInterceptors(new Data.TimestampInterceptor(provider.GetRequiredService<TimeProvider>())));
+        }
+
         // Identity (design D10/D11): settings from env; Redis connects on first use, so hosts without Redis start.
         var laravel = configuration.GetSection(LaravelRedisOptions.Section);
         services.TryAddSingleton(new LaravelIdentityOptions { JwtSecret = laravel["JwtSecret"] ?? "", TrustedProxies = laravel["TrustedProxies"] });

@@ -3,12 +3,16 @@
 
 specs_dir: specs
 story_id_pattern: '^[A-Za-z]+-0*(\d+)'
+# Rev 4: R/P/F stories (R-01, P-01, F-01) live in specs/<L><NN>-<slug> (e.g. specs/R01-new-schema); the pattern above
+# applies to the S-0NN stories only.
 
 arch_docs:
   - docs/superpowers/specs/2026-12-04-ewan-dotnet-backend-design.md
   - docs/dotnet-migration/analysis/10-contract-reconciliation.md
   - docs/dotnet-migration/route-story-manifest.md
   - .specify/memory/constitution.md
+  - docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md
+  - docs/design/R-01-schema-design.md
 
 src_dirs: [src]
 test_dirs: [tests]
