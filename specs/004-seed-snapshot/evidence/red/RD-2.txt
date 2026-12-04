@@ -1,0 +1,11 @@
+RD-2 - Shared database not wiped between classes (Respawn skipped): integration tests collide
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.IntegrationTests/Ewan.IntegrationTests.csproj --no-build --filter-class Ewan.IntegrationTests.Persistence.EntityQueryTests --filter-class Ewan.IntegrationTests.Persistence.RawValueMappingTests --filter-class Ewan.IntegrationTests.Persistence.SessionParityTests
+(exit 0)
+  total: 20
+  failed: 0
+  succeeded: 20
