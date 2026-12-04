@@ -7,12 +7,12 @@ Prerequisites: .NET SDK 10.0.4xx, Docker Desktop running.
 ```bash
 dotnet tool restore
 dotnet build Ewan.sln --no-incremental          # expect: 0 Warning(s), 0 Error(s)
-dotnet test Ewan.sln --no-build --collect:"XPlat Code Coverage" --results-directory ./TestResults
-pwsh tools/coverage-gate.ps1 -ResultsDirectory ./TestResults
+dotnet test --solution Ewan.sln --no-build --coverage --coverage-output-format cobertura --results-directory "$PWD/TestResults"
+pwsh tools/coverage-gate.ps1 -ResultsDirectory TestResults        # Windows PowerShell 5.1: powershell -File tools/coverage-gate.ps1 ...
 dotnet format Ewan.sln --verify-no-changes
 ```
 
-**Story filter** (all S-001 tests): `--filter "Category=S001"`
+**Story filter** (all S-001 tests): `dotnet test --solution Ewan.sln --no-build --filter-trait "Category=S001"` (Microsoft.Testing.Platform runner, `global.json`)
 
 Smoke:
 ```bash
@@ -40,7 +40,8 @@ Each: mutate → build `--no-incremental` → run filter → save output to `evi
 
 | ID | Mutation | Expected red |
 |---|---|---|
-| RD-1 | Add `<ProjectReference>` from Ewan.Domain to Ewan.Infrastructure | ArchitectureFence fails naming Domain→Infrastructure |
+| RD-1a | Add `<ProjectReference>` Ewan.Domain → Ewan.Infrastructure | Build fails: project cycle (compiler-enforced) |
+| RD-1b | Add `<ProjectReference>` Ewan.Domain → Ewan.Gateway (no cycle) | ArchitectureFence fails |
 | RD-2 | Add `<ProjectReference>` from Ewan.Gateway to Ewan.Application | ArchitectureFence fails (Gateway must be standalone) |
 | RD-3 | Create `src/Ewan.Rogue/Ewan.Rogue.csproj` | ArchitectureFence fails: unclassified project |
 | RD-4 | Add `<PackageVersion Include="MediatR" …>` (and AutoMapper, FluentAssertions 8) to central list | PackageFence fails |
@@ -49,5 +50,5 @@ Each: mutate → build `--no-incremental` → run filter → save output to `evi
 | RD-7 | Remove the interceptor registration in the spike | Session-contract tests fail (C2/C3) |
 | RD-8 | Add an uncovered public method in `Ewan.Application` | coverage-gate fails naming the class |
 | RD-9 | Plant `"Password=hunter2realvalue"` in `src/Ewan.API/appsettings.json` | SecretScan fails |
-| RD-10 | Stop Docker, run integration filter | explicit "Docker is required…" failure, not skip |
+| RD-10 | Make `DockerRequirement` swallow the Docker-unavailable error | DockerRequirementTests fail (a missing Docker would otherwise pass silently) |
 | RD-11 | Introduce a formatting violation | `dotnet format --verify-no-changes` fails |

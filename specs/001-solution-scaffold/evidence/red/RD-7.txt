@@ -1,0 +1,17 @@
+RD-7 - Spike without the session interceptor: C2/C3 fail
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.IntegrationTests/Ewan.IntegrationTests.csproj --no-build --filter-class Ewan.IntegrationTests.Spike.MicrotingProviderSpikeTests
+(exit 2)
+failed Ewan.IntegrationTests.Spike.MicrotingProviderSpikeTests.C4_zero_date_reads_without_throwing (2s 270ms)
+failed Ewan.IntegrationTests.Spike.MicrotingProviderSpikeTests.C2_session_contract_is_applied_on_open (249ms)
+  Expected session.SqlMode to be the same string, but they differ at index 0:
+failed Ewan.IntegrationTests.Spike.MicrotingProviderSpikeTests.C3_session_contract_is_reapplied_on_pooled_reuse (10ms)
+  Expected (ReadSessionAsync(second.Database.GetDbConnection(), ct)).SqlMode to be the same string, but they differ at index 0:
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) failed with 3 error(s) (24s 931ms)
+  total: 5
+  failed: 3
+  succeeded: 2

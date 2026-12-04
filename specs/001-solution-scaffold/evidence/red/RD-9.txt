@@ -1,0 +1,10 @@
+RD-9 - Planted credential in src/Ewan.API/appsettings.json: SecretScan fails
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-class Ewan.UnitTests.Security.SecretScanTests
+(exit 2)
+failed Ewan.UnitTests.Security.SecretScanTests.Tracked_configuration_files_contain_no_credentials (129ms)
+  Expected findings to be empty, but found at least one item {"docker-compose.yml:10 matches (?i)(password|pwd)["']?\s*[:=]\s*["']?(?!<|["';,]|\s*$)[^"';,\s]{4,}"}.
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 1 error(s) (1s 118ms)
+  total: 1
+  failed: 1
+  succeeded: 0

@@ -1,0 +1,8 @@
+RD-1a - Domain -> Infrastructure (inner -> outer): compiler rejects the project cycle
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 1)
+C:\Program Files\dotnet\sdk\10.0.401\NuGet.targets(1298,5): error MSB4006: There is a circular dependency in the target dependency graph involving target "_GenerateRestoreProjectPathWalk". [D:\Ewan-DotNet\Ewan-DotNet\src\Ewan.Infrastructure\Ewan.Infrastructure.csproj]
+Build FAILED.
+C:\Program Files\dotnet\sdk\10.0.401\NuGet.targets(1298,5): error MSB4006: There is a circular dependency in the target dependency graph involving target "_GenerateRestoreProjectPathWalk". [D:\Ewan-DotNet\Ewan-DotNet\src\Ewan.Infrastructure\Ewan.Infrastructure.csproj]
+    1 Error(s)

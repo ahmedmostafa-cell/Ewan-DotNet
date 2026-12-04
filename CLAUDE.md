@@ -10,7 +10,9 @@
 
 ## Commands
 - Build: `dotnet build Ewan.sln --no-incremental`
-- Test: `dotnet test Ewan.sln --no-build --filter <story filter>` (Docker Desktop must be running — Testcontainers)
+- Test: `dotnet test --solution Ewan.sln --no-build --filter-trait "Category=S0NN"` (Microsoft.Testing.Platform runner; Docker Desktop must be running — Testcontainers)
+- Coverage: add `--coverage --coverage-output-format cobertura --results-directory "$PWD/TestResults"`, then `powershell -File tools/coverage-gate.ps1 -ResultsDirectory TestResults`
+- Format: `dotnet format Ewan.sln --verify-no-changes`
 
 ## Landmines
 - Story status: recount from `git log main`; never trust a status line in this file.

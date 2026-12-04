@@ -15,6 +15,20 @@ Design approved 2026-12-04 (owner + Codex sign-off). Implementation starts with 
 
 Source paths cited in the analysis (`app/...`, `routes/...`, `lib/...`, `src/...`) refer to the Laravel, Flutter and Vue repositories (`AppGenesis-EG/Ewan-Laravel`, `Ewan-Flutter`, `Ewan-Vue-Admin`, `Ewan-Vue-Provider`).
 
+## Build, test, run
+
+Prerequisites: .NET SDK 10.0.4xx (`global.json`), Docker Desktop running (integration tests use Testcontainers).
+
+```bash
+dotnet tool restore
+dotnet build Ewan.sln --no-incremental
+dotnet test --solution Ewan.sln --no-build --coverage --coverage-output-format cobertura --results-directory "$PWD/TestResults"
+pwsh tools/coverage-gate.ps1 -ResultsDirectory TestResults      # or: powershell -File tools/coverage-gate.ps1 ...
+dotnet format Ewan.sln --verify-no-changes
+dotnet run --project src/Ewan.API/Ewan.API.csproj               # GET /health -> 200 ok
+cp .env.example .env && docker compose up -d --build            # API + MySQL 8.0 + Redis 7
+```
+
 ## Ground rules
 
 - Backend only; consumers are never modified. Any unavoidable consumer change goes through a `frontend-handoff/FE-<n>-<slug>.md` document.

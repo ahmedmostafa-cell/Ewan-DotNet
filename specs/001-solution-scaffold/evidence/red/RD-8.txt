@@ -1,0 +1,16 @@
+RD-8 - Uncovered public method in Ewan.Application: coverage gate fails naming the class
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --solution Ewan.sln --no-build --coverage --coverage-output-format cobertura --results-directory "D:\Ewan-DotNet\Ewan-DotNet\TestResults-rd8"
+(exit 0)
+  total: 52
+  failed: 0
+  succeeded: 52
+
+$ powershell -NoProfile -ExecutionPolicy Bypass -File tools/coverage-gate.ps1 -ResultsDirectory TestResults-rd8 -MergedDirectory coverage-rd8
+(exit 1)
+coverage-gate: FAIL - classes below 100% line/branch:
+  Ewan.Application.Uncovered  line=0% branch=100%

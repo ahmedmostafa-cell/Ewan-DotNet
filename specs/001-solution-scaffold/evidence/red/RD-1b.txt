@@ -1,0 +1,14 @@
+RD-1b - Domain -> Gateway (no cycle): ArchitectureFence fails
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-class Ewan.UnitTests.Architecture.ArchitectureFenceTests
+(exit 2)
+failed Ewan.UnitTests.Architecture.ArchitectureFenceTests.Declared_project_references_follow_the_layer_rules(project: "Ewan.Domain") (140ms)
+  Expected declared to be a collection with 0 item(s) because Ewan.Domain may reference only , but {"Ewan.Gateway"}
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 1 error(s) (1s 635ms)
+  total: 11
+  failed: 1
+  succeeded: 10

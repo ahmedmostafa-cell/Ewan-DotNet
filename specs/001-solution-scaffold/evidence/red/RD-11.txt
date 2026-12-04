@@ -1,0 +1,6 @@
+RD-11 - Formatting violation: dotnet format --verify-no-changes fails
+
+$ dotnet format Ewan.sln --verify-no-changes
+(exit 2)
+D:\Ewan-DotNet\Ewan-DotNet\src\Ewan.Domain\DependencyInjection.cs(11,9): error WHITESPACE: Fix whitespace formatting. Delete 4 characters. [D:\Ewan-DotNet\Ewan-DotNet\src\Ewan.Domain\Ewan.Domain.csproj]
+D:\Ewan-DotNet\Ewan-DotNet\src\Ewan.Domain\DependencyInjection.cs(11,29): error WHITESPACE: Fix whitespace formatting. Replace 8 characters with '\n\s\s\s\s'. [D:\Ewan-DotNet\Ewan-DotNet\src\Ewan.Domain\Ewan.Domain.csproj]
