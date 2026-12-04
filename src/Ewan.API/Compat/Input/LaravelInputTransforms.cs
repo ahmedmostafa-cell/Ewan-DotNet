@@ -22,7 +22,8 @@ public static class LaravelInputTransforms
         var result = new PhpMap();
         foreach (var (key, value) in map.Entries)
         {
-            var dotted = prefix is null ? Convert.ToString(key, System.Globalization.CultureInfo.InvariantCulture)! : prefix + "." + key;
+            var name = key is long index ? index.ToString(System.Globalization.CultureInfo.InvariantCulture) : (string)key;
+            var dotted = prefix is null ? name : prefix + "." + name;
             result.Set(key, value switch
             {
                 PhpMap nested => Transform(nested, dotted),

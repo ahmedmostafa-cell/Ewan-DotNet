@@ -26,7 +26,7 @@ public static class RequestInputReader
             return new PhpMap();
         }
 
-        var mediaType = contentType.MediaType.Value?.ToLowerInvariant() ?? "";
+        var mediaType = contentType.MediaType.ToString().ToLowerInvariant();
         var method = request.Method.ToUpperInvariant();
 
         if (mediaType == "application/x-www-form-urlencoded" && UrlEncodedMethods.Contains(method))
@@ -127,10 +127,12 @@ public static class RequestInputReader
             case JsonValueKind.String:
                 return element.GetString();
             case JsonValueKind.Number:
+                // PHP json_decode: integer literals stay integers, anything with a fraction/exponent (or out of range) is a float.
+                // (object) on both arms: a plain ternary would widen long to double.
                 return element.TryGetInt64(out var whole) && !element.GetRawText().Contains('.', StringComparison.Ordinal)
                        && !element.GetRawText().Contains('e', StringComparison.OrdinalIgnoreCase)
-                    ? whole
-                    : element.GetDouble();
+                    ? (object)whole
+                    : (object)element.GetDouble();
             case JsonValueKind.True:
                 return true;
             case JsonValueKind.False:

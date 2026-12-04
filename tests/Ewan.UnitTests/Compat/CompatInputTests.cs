@@ -43,6 +43,10 @@ public sealed class CompatInputTests
         PhpEncoding.Encode(map)!.ToJsonString().Should().Be(
             """{"map":[["lead","1"],["a",{"map":[["b","2"]]}],["m",{"map":[["k",{"map":[["z","3"]]}]]}]]}""");
         FluentActions.Invoking(() => PhpFormParser.Parse(null!)).Should().Throw<ArgumentNullException>();
+
+        // An inner '[' that never closes ends the segments (PHP ignores the rest); '[]' followed by a key appends a new array.
+        PhpEncoding.Encode(PhpFormParser.Parse([new("a[b][c", "1"), new("rows[][x]", "1"), new("rows[][x]", "2")]))!.ToJsonString().Should().Be(
+            """{"map":[["a",{"map":[["b","1"]]}],["rows",{"map":[[0,{"map":[["x","1"]]}],[1,{"map":[["x","2"]]}]]}]]}""");
     }
 
     [Fact]
@@ -69,6 +73,8 @@ public sealed class CompatInputTests
     {
         var map = RequestInputReader.FromJson("""[1, 1.0, 1e3, 12345678901234567890, false, null]""");
         map.Entries.Select(e => e.Value).Should().Equal(1L, 1.0, 1000.0, 12345678901234567890.0, false, null);
+        map.Entries[0].Value.Should().BeOfType<long>("a JSON integer must stay an integer (PHP json_decode)");
+        map.Entries[1].Value.Should().BeOfType<double>();
     }
 
     [Theory]
@@ -116,7 +122,15 @@ public sealed class CompatInputTests
     {
         (await RequestInputReader.BodyAsync(Context("POST", "multipart/form-data", [1]).Request, CancellationToken.None)).Count.Should().Be(0);
 
-        const string raw = "--b\r\nContent-Disposition: attachment; name=\"x\"\r\n\r\nv\r\n--b\r\nContent-Type: text/plain\r\n\r\nno-disposition\r\n--b--\r\n";
+        const string raw = "--b\r\nContent-Disposition: attachment; name=\"x\"\r\n\r\nv\r\n--b\r\nContent-Type: text/plain\r\n\r\nno-disposition\r\n--b\r\nContent-Disposition: form-data; name=\"f\"; filename*=UTF-8''a.png\r\n\r\nfile\r\n--b--\r\n";
+        (await RequestInputReader.BodyAsync(Context("POST", "multipart/form-data; boundary=b", Encoding.UTF8.GetBytes(raw)).Request, CancellationToken.None))
+            .Count.Should().Be(0);
+    }
+
+    [Fact]
+    public async Task Multipart_part_without_a_name_registers_under_an_empty_name_and_is_dropped()
+    {
+        const string raw = "--b\r\nContent-Disposition: form-data\r\n\r\nv\r\n--b--\r\n";
         (await RequestInputReader.BodyAsync(Context("POST", "multipart/form-data; boundary=b", Encoding.UTF8.GetBytes(raw)).Request, CancellationToken.None))
             .Count.Should().Be(0);
     }
@@ -136,6 +150,9 @@ public sealed class CompatInputTests
         input.GetString("f").Should().Be("");
         input.GetString("m").Should().BeNull();
         input.GetString("nul").Should().BeNull();
+        input.Get("missing").Should().BeNull();
+        new LaravelInput(PhpFormParser.Parse([new("5", "x")])).GetString("5").Should().Be("x");
+        new LaravelInput(RequestInputReader.FromJson("""[7]""")).GetString("0").Should().Be("7");
         input.GetList("ids").Should().Equal("1", "2");
         input.GetList("j").Should().Equal("3", "4");
         input.GetList("bad").Should().BeEmpty();
@@ -150,6 +167,8 @@ public sealed class CompatInputTests
     [Fact]
     public void Transforms_leave_non_strings_alone_and_reject_null()
     {
+        PhpEncoding.Encode(LaravelInputTransforms.Apply(PhpFormParser.Parse([new("3", " a "), new("x[4]", " b ")])))!.ToJsonString()
+            .Should().Be("""{"map":[[3,"a"],["x",{"map":[[4,"b"]]}]]}""");
         var result = LaravelInputTransforms.Apply(RequestInputReader.FromJson("""{"n":5,"z":null,"u":{"password":" p "}}"""));
         PhpEncoding.Encode(result)!.ToJsonString().Should().Be("""{"map":[["n",5],["z",null],["u",{"map":[["password","p"]]}]]}""");
         FluentActions.Invoking(() => LaravelInputTransforms.Apply(null!)).Should().Throw<ArgumentNullException>();

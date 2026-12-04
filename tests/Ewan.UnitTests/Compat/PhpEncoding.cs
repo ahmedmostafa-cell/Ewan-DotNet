@@ -15,7 +15,7 @@ internal static class PhpEncoding
         null => null,
         string s => JsonValue.Create(s),
         long l => JsonValue.Create(l),
-        double d => JsonValue.Create(d),
+        double d => new JsonObject { ["float"] = JsonValue.Create(d) },
         bool b => JsonValue.Create(b),
         _ => throw new InvalidOperationException(value.GetType().Name),
     };

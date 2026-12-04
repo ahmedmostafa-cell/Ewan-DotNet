@@ -25,7 +25,8 @@ function encode($value) {
         foreach ($value as $k => $v) { $entries[] = [is_int($k) ? $k : (string) $k, encode($v)]; }
         return ['map' => $entries];
     }
-    return $value;
+    // Floats are tagged so the comparison is type-exact (5 vs 5.0 matters to PHP and to JSON output).
+    return is_float($value) ? ['float' => $value] : $value;
 }
 
 SymfonyRequest::enableHttpMethodParameterOverride();

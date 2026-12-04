@@ -18,15 +18,33 @@ public sealed class LaravelInput
 
     public object? Get(string path) => TryResolve(path, out var value) ? value : null;
 
-    public string? GetString(string path) => Get(path) switch
+    /// <summary>PHP string conversion of a scalar input value; arrays (and missing keys) give null.</summary>
+    public string? GetString(string path) => Scalar(Get(path));
+
+    private static string? Scalar(object? value)
     {
-        null => null,
-        string s => s,
-        bool b => b ? "1" : "",
-        double d => d.ToString("R", CultureInfo.InvariantCulture),
-        IFormattable f => f.ToString(null, CultureInfo.InvariantCulture),
-        _ => null,
-    };
+        if (value is string text)
+        {
+            return text;
+        }
+
+        if (value is long whole)
+        {
+            return whole.ToString(CultureInfo.InvariantCulture);
+        }
+
+        if (value is double real)
+        {
+            return real.ToString("R", CultureInfo.InvariantCulture);
+        }
+
+        if (value is bool flag)
+        {
+            return flag ? "1" : "";
+        }
+
+        return null;
+    }
 
     /// <summary>
     /// A list field sent either as bracket array (<c>color_ids[]=1</c>) or as a JSON-array string
@@ -37,14 +55,12 @@ public sealed class LaravelInput
         switch (Get(path))
         {
             case PhpMap map:
-                return map.Entries.Select(e => Convert.ToString(e.Value, CultureInfo.InvariantCulture) ?? "").ToList();
+                return map.Entries.Select(e => Scalar(e.Value) ?? "").ToList();
             case string text when text.TrimStart().StartsWith('['):
                 try
                 {
                     using var json = JsonDocument.Parse(text);
-                    return json.RootElement.ValueKind == JsonValueKind.Array
-                        ? json.RootElement.EnumerateArray().Select(e => e.ValueKind == JsonValueKind.String ? e.GetString()! : e.GetRawText()).ToList()
-                        : [];
+                    return json.RootElement.EnumerateArray().Select(e => e.ValueKind == JsonValueKind.String ? e.GetString()! : e.GetRawText()).ToList();
                 }
                 catch (JsonException)
                 {
