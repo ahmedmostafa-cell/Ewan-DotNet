@@ -39,7 +39,7 @@ public static class DependencyInjection
 
         // Identity (design D10/D11): settings from env; Redis connects on first use, so hosts without Redis start.
         var laravel = configuration.GetSection(LaravelRedisOptions.Section);
-        services.TryAddSingleton(new LaravelIdentityOptions { JwtSecret = laravel["JwtSecret"] ?? "" });
+        services.TryAddSingleton(new LaravelIdentityOptions { JwtSecret = laravel["JwtSecret"] ?? "", TrustedProxies = laravel["TrustedProxies"] });
         services.TryAddSingleton(new LaravelRedisOptions
         {
             RedisPrefix = laravel["RedisPrefix"] ?? "",
@@ -50,6 +50,8 @@ public static class DependencyInjection
             configuration.GetConnectionString("Redis") ?? throw new InvalidOperationException("ConnectionStrings:Redis is not configured.")));
         services.TryAddSingleton<IRevocationStore, RedisRevocationStore>();
         services.TryAddScoped<IUserDirectory, UserDirectory>();
+        services.TryAddSingleton(TimeProvider.System);
+        services.TryAddSingleton<Application.RateLimiting.IRateLimitStore, RateLimiting.RedisRateLimitStore>();
 
         return services;
     }

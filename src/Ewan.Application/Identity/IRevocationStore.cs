@@ -19,4 +19,7 @@ public sealed class LaravelIdentityOptions
 
     /// <summary><c>JWT_SECRET</c> — the raw HMAC key (not base64-decoded).</summary>
     public string JwtSecret { get; set; } = "";
+
+    /// <summary><c>TRUSTED_PROXIES</c> (laravel-compat <c>config/trustedproxy.php</c>): null = none, <c>*</c>, or IP/CIDR list.</summary>
+    public string? TrustedProxies { get; set; }
 }

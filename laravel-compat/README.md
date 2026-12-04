@@ -31,3 +31,15 @@ today, where every deploy discards all revocations (the file cache is outside th
 Evidence: `tools/Ewan.GoldenRecorder -- --identity-protocol` runs the real container replacement (old container →
 export → patched container) against Laravel `origin/release` and .NET, and writes
 `tests/Ewan.ContractTests/Identity/revocation-protocol.evidence.json`.
+
+## D26 — shared rate limiter and trusted proxies (S-010)
+
+| File | Goes to (Ewan-Laravel) | Purpose |
+|---|---|---|
+| `config/trustedproxy.php` | `config/trustedproxy.php` (new) | `TRUSTED_PROXIES` env controls which hops Laravel trusts (unset = today's behaviour) |
+
+Environment: `CACHE_DRIVER=redis` (shared with D11) makes `throttle:api` count in the Redis keys .NET increments
+(`{REDIS_PREFIX}{CACHE_PREFIX}:{md5('api'.$by)}` + `:timer`); `TRUSTED_PROXIES` must equal .NET `Laravel:TrustedProxies`.
+
+Evidence: `tools/Ewan.GoldenRecorder -- --rate-limit-protocol` alternates requests between Laravel and .NET on one
+counter and writes `tests/Ewan.ContractTests/RateLimiting/rate-limit-protocol.evidence.json`.

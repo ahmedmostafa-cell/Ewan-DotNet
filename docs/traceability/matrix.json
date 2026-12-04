@@ -75,7 +75,15 @@
     {
       "id": "compat:R05",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:RateLimitContractTests.Alternating_runtime_run_passed_on_the_shared_counter",
+        "test:RateLimitContractTests.Hits_write_laravels_counter_and_timer",
+        "test:RateLimiterTests.Public_routes_count_per_client_ip_even_with_a_valid_token",
+        "test:RateLimiterTests.Auth_routes_count_per_user_and_unauthenticated_requests_are_not_counted",
+        "test:RateLimiterTests.Over_the_limit_is_laravels_429_which_ewan_renders_as_403",
+        "test:ClientIpParityTests.Client_ip_matches_laravel",
+        "golden:S-016/client-countries/throttle-61"
+      ],
       "owner": "S-010",
       "source": "analysis/10-contract-reconciliation.md §7 rule 5",
       "description": "Throttle 60/min per user or IP with X-RateLimit headers"

@@ -112,6 +112,16 @@ public static class LaravelAuthEndpointExtensions
         where TBuilder : IEndpointConventionBuilder
     {
         ArgumentNullException.ThrowIfNull(builder);
-        return builder.AddEndpointFilter<TBuilder, LaravelAuthFilter>();
+        return builder.WithMetadata(LaravelAuthMetadata.Instance).AddEndpointFilter<TBuilder, LaravelAuthFilter>();
+    }
+}
+
+/// <summary>Marks an <c>auth:api</c> route (Laravel runs Authenticate before ThrottleRequests on it).</summary>
+public sealed class LaravelAuthMetadata
+{
+    public static readonly LaravelAuthMetadata Instance = new();
+
+    private LaravelAuthMetadata()
+    {
     }
 }
