@@ -31,6 +31,7 @@ public sealed class ClientIpParityTests
     [InlineData("127.0.0.1", "", "*", "127.0.0.1")]
     [InlineData("127.0.0.1", "203.0.113.7", "not-an-ip,10.0.0.0/99", "127.0.0.1")]
     [InlineData(null, "203.0.113.7", "*", null)]
+    [InlineData("unix-socket", "203.0.113.7", "*", "unix-socket")]
     public void Symfony_edge_rules_hold(string? remote, string? xff, string? trusted, string? expected) =>
         LaravelClientIp.Resolve(remote, xff, trusted).Should().Be(expected);
 }

@@ -93,6 +93,11 @@ public sealed class RateLimiterTests
         detached.Connection.RemoteIpAddress = IPAddress.Parse("::ffff:192.0.2.9");
         LaravelThrottleFilter.ClientIp(detached, null).Should().Be("192.0.2.9");
 
+        var unrouted = Context(auth: false, token: false);
+        unrouted.SetEndpoint(null);
+        await Filter(unrouted).Filter.InvokeAsync(new DefaultEndpointFilterInvocationContext(unrouted), _ => ValueTask.FromResult<object?>("ok"));
+        _store.Hits.Should().Equal(LaravelRateLimiter.Key("203.0.113.7"));
+
         WebApplication.CreateSlimBuilder().Build().MapLaravelApi().Should().NotBeNull();
         FluentActions.Invoking(() => ((Microsoft.AspNetCore.Routing.IEndpointRouteBuilder)null!).MapLaravelApi()).Should().Throw<ArgumentNullException>();
     }
