@@ -1,0 +1,10 @@
+RD-3 - Unclassified project src/Ewan.Rogue: ArchitectureFence fails
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-class Ewan.UnitTests.Architecture.ArchitectureFenceTests
+(exit 2)
+failed Ewan.UnitTests.Architecture.ArchitectureFenceTests.Every_production_project_is_a_known_layer (84ms)
+  Expected projects to be a collection with 5 item(s) because every project under src/ must be classified into a layer (FR-003), but {"Ewan.API", "Ewan.Application", "Ewan.Domain", "Ewan.Gateway", "Ewan.Infrastructure", "Ewan.Rogue"}
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 1 error(s) (1s 132ms)
+  total: 11
+  failed: 1
+  succeeded: 10

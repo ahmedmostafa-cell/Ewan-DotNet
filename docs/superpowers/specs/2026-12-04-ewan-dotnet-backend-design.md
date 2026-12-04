@@ -31,7 +31,7 @@ The value of the rewrite is a maintainable, tested, secure backend the team can 
 **Non-goals**
 - Any change to Flutter, Vue Admin or Vue Provider — code, config, builds, `.env`, store releases. Frontend bugs, frontend-embedded secrets, and the ~360 Vue calls to routes that never existed are **not our business**; they are documented only as context.
 - Any change to the database schema during the port (D3).
-- New features. S-CPN, S-COUR, S-ACCT follow the port as their own programme. Social login (`routes/api/client.php:35`, commented out) is **not** ported.
+- New features **during the port**. S-CPN, S-COUR, S-ACCT follow the port as backlog Phase 6 (S-057…S-066), gated on approval. Social login (`routes/api/client.php:35`, commented out) is **not** ported.
 - Building the Vue template screens whose routes never existed in Laravel (they 404 today and keep 404-ing).
 
 **Anti-goals** (failure even if "it works")
@@ -66,7 +66,7 @@ These bind every story; the loop does not reopen them.
 | D17 | Testing | xUnit + assertions library + Moq; integration tests via WebApplicationFactory against **MySQL in Testcontainers (owner choice C)**: one fresh container per run, production MySQL version, schema of record + seed snapshot, D28 session settings. **Each test class = one isolated scenario**; Respawn (configured by explicit table list, not FK graph — the schema has few FKs) wipes and reloads the seed **and** clears Redis, the fake file store and the side-effect fakes before each class; classes sharing a database are serialised (one xUnit collection per container). Coverage via coverlet, **gate: 100% line + branch on `Ewan.Domain`, `Ewan.Application` and `Ewan.API/Compat`**, plus every registered Dapper query and EF mapping exercised by integration tests. E2E: `qc-playwright-runner` on the Vue portals through the gateway; Flutter flows as API scenario suites. | Codex R1-11, R1-14. |
 | D18 | Repo | New repository for the .NET backend (proposed `AppGenesis-EG/Ewan-DotNet`, local `D:\Ewan-DotNet\Ewan-DotNet`), own `specs/` from `S-001`, own `.speckit/project.yml`. Laravel repo changes are limited to §8's list. This doc, the analysis (`docs/dotnet-migration/`) and the route manifest live **in this repo** (moved from Ewan-Laravel 2026-12-04; Ewan-Laravel keeps a pointer). | No collision with Laravel `specs/001-003`. |
 | D19 | Secrets | No secret in any committed file: env vars / user-secrets only. | Senux lesson. |
-| D20 | Planned features | S-CPN, S-COUR, S-ACCT re-specified for .NET after the port. | Owner decision. |
+| D20 | Planned features | S-CPN, S-COUR, S-ACCT re-specified for .NET after the port, as backlog Phase 6 (S-057…S-066), gated on manager/client approval. | Owner decision. |
 | D21 | Frontend handoffs | Zero change is the rule. If a case is found where the backend cannot stay compatible, or an approved escalation needs a consumer change, the backend team writes `frontend-handoff/FE-<n>-<slug>.md` (Senux format: Story, Date, Audience, Type, Found by, Priority, consumer; Symptom; Root cause with backend + consumer file:line; Required change with options + recommendation; exact request/response before → after; Acceptance criteria; compatibility window serving old and new behaviour until the consumer ships). `<n>` measured, never assumed. Backend change ships only after the consumer release is confirmed. | Owner rule. |
 | D22 | Mediator & transactions | **Source-generated `Mediator` (MIT, owner choice C)**; pipeline behaviours: validation, logging. **No generic transaction behaviour**: each write handler declares its own commit points to mirror Laravel's (e.g. checkout commits *before* notifying, `OrderController.php:146`; provider completion likewise, `Provider/OrderController.php:260`). Each write flow's commit points, side-effect order and failure response are recorded in its spec and proven by fault-injection tests (push/SMS failure → same response and same persisted rows as Laravel). **No AutoMapper**. | Codex R1-7. |
 | D23 | HTTP layer | **Minimal APIs (owner choice B)**: route groups mirroring Laravel route files; thin endpoints; guards as group filters. Route-table gate = **Laravel `route:list` baseline (350) ∪ approved additions list** (`docs/architecture/approved-route-additions.md`; currently: `GET api/v2/client/products/{id}` alias). Nothing else may be added or removed. | Codex R1-12. |
@@ -264,6 +264,23 @@ Stories are `S-NNN` in the new repo. **Route membership and counts come from `do
 | 54 | S-054 | Web routes: per-route port/404 decision, `broadcasting/auth` dropped, `GET /test` kept | 12 | all |
 | 55 | S-055 | Full QC: `qc-test-plan` + `qc-playwright-runner` (forked/parameterised) + Flutter API flow suites | — | S-054 |
 | 56 | S-056 | Decommission: soak with all units on .NET, Laravel removed from gateway and image, kept deployable for rollback until sign-off, Laravel compat changes retired | — | S-055, S-015 |
+
+**Phase 6 — Client-requested features on .NET** (D20; added 2026-12-04 at the owner's request)
+
+**Gate:** starts only after (a) the manager/client approve the features (consent document `ewan-2026-features-consent.{en,ar}.md` in Ewan-Laravel `docs/consent/`) and (b) S-056 — the port is complete. Business input: the Laravel-era specs `Ewan-Laravel/specs/001-targeted-coupons` (32 tasks), `002-courier-delivery` (43), `003-accountant-invoicing` (33), re-specified for .NET by speckit-run. These stories **add** tables/columns (allowed by D3 for new features; existing columns are never altered), add **new** endpoints only (existing routes and their goldens must stay byte-identical — the route-table gate gains them via the approved-additions list), and each produces the `frontend-handoff/FE-<n>-*.md` documents the Flutter/Vue teams need (D21).
+
+| Order | Story | Scope | Depends on |
+|---|---|---|---|
+| 57 | S-057 | Targeted coupons — audience model (all / specific users / segments), admin create/edit extension, eligibility inside the single coupon-validity check used by cart + checkout | S-056, approval |
+| 58 | S-058 | Targeted coupons — client coupon list filtered by eligibility, notify targeted users; FE handoff (admin targeting form) | S-057 |
+| 59 | S-059 | Couriers — admin-created courier accounts and profiles, availability | S-056, approval |
+| 60 | S-060 | Couriers — assignment/reassignment by admin and provider (own orders), delivery state machine, order status sync | S-059 |
+| 61 | S-061 | Couriers — courier app endpoints: accept/reject, picked up, delivered, live location | S-060 |
+| 62 | S-062 | Couriers — notifications, delivery history, admin live map data; FE handoffs (courier app screens, admin map) | S-061 |
+| 63 | S-063 | Accountant — accountant role with server-side finance permissions | S-056, approval |
+| 64 | S-064 | Accountant — invoices on delivered orders, locked numbering, review/export (PDF) | S-063 |
+| 65 | S-065 | Accountant — provider settlement statements and financial reports | S-064 |
+| 66 | S-066 | Accountant — payout approve/reject (extends withdrawals), FE handoffs (accountant screens) | S-065 |
 
 **Addendum** — `| Story | Scope | Origin | Depends on |`, appended, never renumbering.
 

@@ -19,7 +19,7 @@ review_profile: dotnet-efcore
 # --no-incremental is mandatory: an incremental build can report 0 warnings without recompiling.
 build: dotnet build Ewan.sln --no-incremental
 # Feature-scoped filters are used per story (quickstart.md §1); this is the whole-suite command.
-test: dotnet test Ewan.sln --no-build
+test: dotnet test --solution Ewan.sln --no-build
 lint: dotnet format Ewan.sln --verify-no-changes
 
 smoke:

@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Setup .NET (from global.json)
+        uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - name: Restore tools
+        run: dotnet tool restore
+
+      - name: Restore
+        run: dotnet restore Ewan.sln
+
+      - name: Build (non-incremental, warnings as errors)
+        run: dotnet build Ewan.sln --no-incremental --no-restore
+
+      - name: Test (Docker available on the runner for Testcontainers)
+        run: dotnet test --solution Ewan.sln --no-build --coverage --coverage-output-format cobertura --results-directory TestResults
+
+      - name: Coverage gate (100% line + branch on Domain, Application, API.Compat)
+        shell: pwsh
+        run: ./tools/coverage-gate.ps1 -ResultsDirectory TestResults
+
+      - name: Format
+        run: dotnet format Ewan.sln --verify-no-changes

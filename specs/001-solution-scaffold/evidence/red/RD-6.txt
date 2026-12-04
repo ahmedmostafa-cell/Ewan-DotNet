@@ -1,0 +1,14 @@
+RD-6 - Health body 'OK' and content type application/json: HealthEndpointTests fail
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.IntegrationTests/Ewan.IntegrationTests.csproj --no-build --filter-class Ewan.IntegrationTests.Api.HealthEndpointTests
+(exit 2)
+failed Ewan.IntegrationTests.Api.HealthEndpointTests.Health_returns_200_text_plain_ok (203ms)
+  Expected response.Content.Headers.ContentType!.MediaType to be the same string, but they differ at index 0:
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) failed with 1 error(s) (4s 545ms)
+  total: 4
+  failed: 1
+  succeeded: 3

@@ -2,7 +2,7 @@
 
 .NET 10 rewrite of the Ewan Laravel 8 backend with **zero change** to the Flutter app, Vue Admin and Vue Provider.
 
-- **Design (authority):** `docs/superpowers/specs/2026-12-04-ewan-dotnet-backend-design.md` — decisions D1–D28, backlog S-001…S-056 (§6.1), switch units (§6.2).
+- **Design (authority):** `docs/superpowers/specs/2026-12-04-ewan-dotnet-backend-design.md` — decisions D1–D28, backlog S-001…S-056 port + S-057…S-066 client features (§6.1), switch units (§6.2).
 - **Constitution:** `.specify/memory/constitution.md`
 - **How to run stories:** `docs/STORY-LOOP.md` (the loop's authority). Pipeline config: `.speckit/project.yml`.
 - **Analysis / contracts:** `docs/dotnet-migration/` (start at `00-system-and-business-analysis.md`; compat rules in `analysis/10-contract-reconciliation.md` §7; route ownership in `route-story-manifest.md`).
@@ -10,7 +10,9 @@
 
 ## Commands
 - Build: `dotnet build Ewan.sln --no-incremental`
-- Test: `dotnet test Ewan.sln --no-build --filter <story filter>` (Docker Desktop must be running — Testcontainers)
+- Test: `dotnet test --solution Ewan.sln --no-build --filter-trait "Category=S0NN" --ignore-exit-code 8` (Microsoft.Testing.Platform runner; exit 8 = zero tests matched in a project; Docker Desktop must be running — Testcontainers)
+- Coverage: add `--coverage --coverage-output-format cobertura --results-directory "$PWD/TestResults"`, then `powershell -File tools/coverage-gate.ps1 -ResultsDirectory TestResults`
+- Format: `dotnet format Ewan.sln --verify-no-changes`
 
 ## Landmines
 - Story status: recount from `git log main`; never trust a status line in this file.
@@ -20,5 +22,5 @@
 - Codex reviews: the global Codex default model is unavailable on a ChatGPT login — pass `--model gpt-6-astra`.
 
 <!-- SPECKIT START -->
-Active feature plan: (none yet — set by speckit-plan)
+Active feature plan: `specs/001-solution-scaffold/plan.md` (S-001 Solution scaffold)
 <!-- SPECKIT END -->

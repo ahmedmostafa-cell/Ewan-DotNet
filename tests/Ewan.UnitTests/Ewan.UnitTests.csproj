@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Ewan.Domain\Ewan.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Ewan.Application\Ewan.Application.csproj" />
+    <ProjectReference Include="..\..\src\Ewan.Infrastructure\Ewan.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Ewan.API\Ewan.API.csproj" />
+    <ProjectReference Include="..\..\src\Ewan.Gateway\Ewan.Gateway.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="AwesomeAssertions" />
+    <PackageReference Include="Moq" />
+    <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
+
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <Using Include="AwesomeAssertions" />
+  </ItemGroup>
+</Project>

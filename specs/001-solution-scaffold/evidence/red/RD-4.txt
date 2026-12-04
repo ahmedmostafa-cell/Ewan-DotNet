@@ -1,0 +1,10 @@
+RD-4 - MediatR / AutoMapper / FluentAssertions 8 in central list: PackageFence fails
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-class Ewan.UnitTests.Architecture.PackageFenceTests
+(exit 2)
+failed Ewan.UnitTests.Architecture.PackageFenceTests.Banned_packages_are_not_in_the_central_list (112ms)
+  Expected versions
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 1 error(s) (1s 158ms)
+  total: 2
+  failed: 1
+  succeeded: 1

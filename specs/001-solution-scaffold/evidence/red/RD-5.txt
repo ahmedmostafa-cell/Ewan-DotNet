@@ -1,0 +1,8 @@
+RD-5 - Project-level package version: build fails (NU1008)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 1)
+D:\Ewan-DotNet\Ewan-DotNet\src\Ewan.Infrastructure\Ewan.Infrastructure.csproj : error NU1008: The following PackageReference items cannot define a value for Version: Dapper. Projects using Central Package Management must define a Version value on a PackageVersion item. For more information, visit https://aka.ms/nuget/cpm/gettingstarted [D:\Ewan-DotNet\Ewan-DotNet\Ewan.sln]
+Build FAILED.
+D:\Ewan-DotNet\Ewan-DotNet\src\Ewan.Infrastructure\Ewan.Infrastructure.csproj : error NU1008: The following PackageReference items cannot define a value for Version: Dapper. Projects using Central Package Management must define a Version value on a PackageVersion item. For more information, visit https://aka.ms/nuget/cpm/gettingstarted [D:\Ewan-DotNet\Ewan-DotNet\Ewan.sln]
+    1 Error(s)
