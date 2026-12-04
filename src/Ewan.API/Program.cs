@@ -1,4 +1,6 @@
 using Ewan.API;
+using Ewan.API.Compat.Errors;
+using Ewan.API.Compat.Http;
 using Ewan.API.Compat.Input;
 using Ewan.API.Endpoints;
 using Ewan.Application;
@@ -15,10 +17,17 @@ builder.Services
 
 var app = builder.Build();
 
-// nginx body limit, then Laravel-equivalent input + method override, before routing (design D8).
+// Laravel's request path (design D8/D9/D12): nginx body limit; HandleCors headers on every api/* response;
+// Handler::render around everything below; input + method override; CORS preflight; setLocale; routing with
+// Laravel's 404 / case-sensitive / wrong-verb outcomes.
 app.UseMiddleware<RequestSizeLimitMiddleware>();
+app.UseMiddleware<LaravelCorsMiddleware>();
+app.UseMiddleware<LaravelExceptionMiddleware>();
 app.UseMiddleware<LaravelInputMiddleware>();
+app.UseMiddleware<LaravelPreflightMiddleware>();
+app.UseMiddleware<LaravelLocaleMiddleware>();
 app.UseRouting();
+app.UseMiddleware<LaravelRouteMatchMiddleware>();
 
 app.MapHealth();
 

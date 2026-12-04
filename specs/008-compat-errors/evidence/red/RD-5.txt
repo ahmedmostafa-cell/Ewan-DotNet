@@ -1,0 +1,66 @@
+RD-5 - Size message type ignores the Integer rule: validation parity fails (rule R18)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-trait Category=S008
+(exit 2)
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 285) (195ms)
+  Expected format() to be the same string because fr phone_code Between, but they differ at index 40:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 63) (1ms)
+  Expected format() to be the same string because ar phone_code Max, but they differ at index 7:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 128) (0ms)
+  Expected format() to be the same string because ar phone_code Max, but they differ at index 7:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 198) (0ms)
+  Expected format() to be the same string because en phone_code Max, but they differ at index 43:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 205) (1ms)
+  Expected format() to be the same string because en phone_code Min, but they differ at index 34:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 15) (0ms)
+  Expected format() to be the same string because ar phone_code Between, but they differ at index 7:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 58) (0ms)
+  Expected format() to be the same string because ar phone_code Lte, but they differ at index 7:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 305) (0ms)
+  Expected format() to be the same string because fr phone_code Gt, but they differ at index 37:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 310) (0ms)
+  Expected format() to be the same string because fr phone_code Gte, but they differ at index 46:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 328) (0ms)
+  Expected format() to be the same string because fr phone_code Lte, but they differ at index 43:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 398) (0ms)
+  Expected format() to be the same string because fr phone_code Max, but they differ at index 43:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 53) (0ms)
+  Expected format() to be the same string because ar phone_code Lt, but they differ at index 7:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 333) (0ms)
+  Expected format() to be the same string because fr phone_code Max, but they differ at index 43:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 340) (0ms)
+  Expected format() to be the same string because fr phone_code Min, but they differ at index 34:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 363) (0ms)
+  Expected format() to be the same string because fr phone_code Size, but they differ at index 25:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 175) (0ms)
+  Expected format() to be the same string because en phone_code Gte, but they differ at index 46:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 93) (0ms)
+  Expected format() to be the same string because ar phone_code Size, but they differ at index 7:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 193) (0ms)
+  Expected format() to be the same string because en phone_code Lte, but they differ at index 43:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 228) (0ms)
+  Expected format() to be the same string because en phone_code Size, but they differ at index 25:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 188) (0ms)
+  Expected format() to be the same string because en phone_code Lt, but they differ at index 47:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 40) (0ms)
+  Expected format() to be the same string because ar phone_code Gte, but they differ at index 7:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 70) (0ms)
+  Expected format() to be the same string because ar phone_code Min, but they differ at index 7:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 35) (0ms)
+  Expected format() to be the same string because ar phone_code Gt, but they differ at index 7:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 323) (2ms)
+  Expected format() to be the same string because fr phone_code Lt, but they differ at index 47:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 150) (0ms)
+  Expected format() to be the same string because en phone_code Between, but they differ at index 40:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 263) (0ms)
+  Expected format() to be the same string because en phone_code Max, but they differ at index 43:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 170) (0ms)
+  Expected format() to be the same string because en phone_code Gt, but they differ at index 37:
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 27 error(s) (2s 213ms)
+  total: 476
+  failed: 27
+  succeeded: 449

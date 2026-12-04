@@ -1,0 +1,18 @@
+RD-4 - Implicit (wildcard) attributes snake-cased instead of raw: validation parity fails (rule R18)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-trait Category=S008
+(exit 2)
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 106) (211ms)
+  Expected format() to be the same string because ar items.0.unknown_x Required, but they differ at index 15:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 241) (1ms)
+  Expected format() to be the same string because en items.0.unknown_x Required, but they differ at index 19:
+failed Ewan.UnitTests.Localization.ValidationParityTests.Message_matches_laravel(index: 376) (0ms)
+  Expected format() to be the same string because fr items.0.unknown_x Required, but they differ at index 19:
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 3 error(s) (2s 282ms)
+  total: 476
+  failed: 3
+  succeeded: 473

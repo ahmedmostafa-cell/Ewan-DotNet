@@ -1,0 +1,6587 @@
+{
+    "php": "8.2.31",
+    "laravel": "8.83.29",
+    "baseData": {
+        "phone_code": "abc",
+        "type": "admin",
+        "amount": "7.50",
+        "email": null,
+        "flag": true,
+        "start_at": "2026-01-01",
+        "items": [
+            {
+                "quantity": "q",
+                "unknown_x": "u"
+            }
+        ],
+        "ar": {
+            "name": "x"
+        },
+        "someFieldName": "v",
+        "tags": [
+            "a",
+            "b",
+            "c"
+        ]
+    },
+    "cases": [
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "currency"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Currency",
+            "parameters": [],
+            "message": "العملة"
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "accepted"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Accepted",
+            "parameters": [],
+            "message": "يجب قبول كود الدولة ."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "active_url"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "ActiveUrl",
+            "parameters": [],
+            "message": "كود الدولة  لا يُمثّل رابطاً صحيحاً."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "after"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "After",
+            "parameters": [
+                "2026-01-01"
+            ],
+            "message": "يجب على كود الدولة  أن يكون تاريخاً لاحقاً للتاريخ 2026-01-01."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "after_or_equal"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "AfterOrEqual",
+            "parameters": [
+                "start_at"
+            ],
+            "message": "كود الدولة  يجب أن يكون تاريخاً لاحقاً أو مطابقاً للتاريخ تاريخ البدء."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "alpha"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Alpha",
+            "parameters": [],
+            "message": "يجب أن لا يحتوي كود الدولة  سوى على حروف."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "alpha_dash"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "AlphaDash",
+            "parameters": [],
+            "message": "يجب أن لا يحتوي كود الدولة  سوى على حروف، أرقام ورموز."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "alpha_num"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "AlphaNum",
+            "parameters": [],
+            "message": "يجب أن يحتوي كود الدولة  على حروفٍ وأرقامٍ فقط."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "array"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Array",
+            "parameters": [],
+            "message": "يجب أن يكون كود الدولة  ًمصفوفة."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "before"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Before",
+            "parameters": [
+                "end_at"
+            ],
+            "message": "يجب على كود الدولة  أن يكون تاريخاً سابقاً للتاريخ تاريخ الإنتهاء."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "before_or_equal"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "BeforeOrEqual",
+            "parameters": [
+                "2026-01-01"
+            ],
+            "message": "كود الدولة  يجب أن يكون تاريخاً سابقاً أو مطابقا للتاريخ 2026-01-01."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|between"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Between",
+            "parameters": [
+                "1",
+                "10"
+            ],
+            "message": "يجب أن تكون قيمة كود الدولة  بين 1 و 10."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|between"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Between",
+            "parameters": [
+                "1",
+                "10"
+            ],
+            "message": "يجب أن يكون عدد حروف النّص كود الدولة  بين 1 و 10."
+        },
+        {
+            "locale": "ar",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|between"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Between",
+            "parameters": [
+                "1",
+                "10"
+            ],
+            "message": "يجب أن يحتوي tags على عدد من العناصر بين 1 و 10."
+        },
+        {
+            "locale": "ar",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|between"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Between",
+            "parameters": [
+                "1",
+                "10"
+            ],
+            "message": "يجب أن يكون حجم الملف doc بين 1 و 10 كيلوبايت."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer|between"
+            },
+            "data": {
+                "phone_code": "12"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Between",
+            "parameters": [
+                "1",
+                "10"
+            ],
+            "message": "يجب أن تكون قيمة كود الدولة  بين 1 و 10."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "boolean"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Boolean",
+            "parameters": [],
+            "message": "يجب أن تكون قيمة كود الدولة  إما true أو false ."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "confirmed"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Confirmed",
+            "parameters": [],
+            "message": " التأكيد غير مُطابق لل كود الدولة ."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "date"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Date",
+            "parameters": [],
+            "message": "كود الدولة  ليس تاريخاً صحيحاً."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "date_equals"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "DateEquals",
+            "parameters": [
+                "tomorrow"
+            ],
+            "message": "يجب أن يكون كود الدولة  مطابقاً للتاريخ tomorrow."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "date_format"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "DateFormat",
+            "parameters": [
+                "Y-m-d"
+            ],
+            "message": "لا يتوافق كود الدولة  مع الشكل Y-m-d."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "different"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Different",
+            "parameters": [
+                "password"
+            ],
+            "message": "يجب أن يكون الآن كود الدولة  و  كلمة المرور مُختلفين."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "digits"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Digits",
+            "parameters": [
+                "4"
+            ],
+            "message": "يجب أن يحتوي كود الدولة  على 4 رقماً/أرقام."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "digits_between"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "DigitsBetween",
+            "parameters": [
+                "4",
+                "6"
+            ],
+            "message": "يجب أن يحتوي كود الدولة  بين 4 و 6 رقماً/أرقام ."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "dimensions"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Dimensions",
+            "parameters": [
+                "min_width=100",
+                "max_height=50"
+            ],
+            "message": "الـ كود الدولة  يحتوي على أبعاد صورة غير صالحة."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "distinct"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Distinct",
+            "parameters": [],
+            "message": "لل كود الدولة  قيمة مُكرّرة."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "email"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Email",
+            "parameters": [],
+            "message": "يجب أن يكون كود الدولة  عنوان بريد إلكتروني صحيح البُنية."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "ends_with"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "EndsWith",
+            "parameters": [
+                "a",
+                "b"
+            ],
+            "message": "يجب أن ينتهي كود الدولة  بأحد القيم التالية: a, b"
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "exists"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Exists",
+            "parameters": [
+                "users",
+                "id"
+            ],
+            "message": "القيمة المحددة كود الدولة  غير موجودة."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "file"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "File",
+            "parameters": [],
+            "message": "الـ كود الدولة  يجب أن يكون ملفاً."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "filled"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Filled",
+            "parameters": [],
+            "message": "كود الدولة  إجباري."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|gt"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gt",
+            "parameters": [
+                "amount"
+            ],
+            "message": "يجب أن تكون قيمة كود الدولة  أكبر من 7.50."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|gt"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gt",
+            "parameters": [
+                "amount"
+            ],
+            "message": "يجب أن يكون طول النّص كود الدولة  أكثر من 4 حروفٍ/حرفاً."
+        },
+        {
+            "locale": "ar",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|gt"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gt",
+            "parameters": [
+                "amount"
+            ],
+            "message": "يجب أن يحتوي tags على أكثر من 4 عناصر/عنصراً."
+        },
+        {
+            "locale": "ar",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|gt"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Gt",
+            "parameters": [
+                "amount"
+            ],
+            "message": "يجب أن يكون حجم الملف doc أكبر من 4 كيلوبايت."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer|gt"
+            },
+            "data": {
+                "phone_code": "12"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gt",
+            "parameters": [
+                "amount"
+            ],
+            "message": "يجب أن تكون قيمة كود الدولة  أكبر من 7.50."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|gte"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "يجب أن تكون قيمة كود الدولة  مساوية أو أكبر من 7.50."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|gte"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "يجب أن يكون طول النص كود الدولة  على الأقل 4 حروفٍ/حرفاً."
+        },
+        {
+            "locale": "ar",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|gte"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "يجب أن يحتوي tags على الأقل على 4 عُنصراً/عناصر."
+        },
+        {
+            "locale": "ar",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|gte"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Gte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "يجب أن يكون حجم الملف doc على الأقل 4 كيلوبايت."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer|gte"
+            },
+            "data": {
+                "phone_code": "12"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "يجب أن تكون قيمة كود الدولة  مساوية أو أكبر من 7.50."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "image"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Image",
+            "parameters": [],
+            "message": "يجب أن يكون كود الدولة  صورة."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "in"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "In",
+            "parameters": [
+                "admin",
+                "client"
+            ],
+            "message": "كود الدولة  غير موجود."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "in_array"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "InArray",
+            "parameters": [
+                "items.*.quantity"
+            ],
+            "message": "كود الدولة  غير موجود في  الكمية."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Integer",
+            "parameters": [],
+            "message": "يجب أن يكون كود الدولة  عددًا صحيحاً."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "ip"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Ip",
+            "parameters": [],
+            "message": "يجب أن يكون كود الدولة  عنوان IP صحيحاً."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "ipv4"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Ipv4",
+            "parameters": [],
+            "message": "يجب أن يكون كود الدولة  عنوان IPv4 صحيحاً."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "ipv6"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Ipv6",
+            "parameters": [],
+            "message": "يجب أن يكون كود الدولة  عنوان IPv6 صحيحاً."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "json"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Json",
+            "parameters": [],
+            "message": "يجب أن يكون كود الدولة  نصآ من نوع JSON."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|lt"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lt",
+            "parameters": [
+                "missing_field"
+            ],
+            "message": "يجب أن تكون قيمة كود الدولة  أصغر من missing field."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|lt"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lt",
+            "parameters": [
+                "missing_field"
+            ],
+            "message": "يجب أن يكون طول النّص كود الدولة  أقل من missing field حروفٍ/حرفاً."
+        },
+        {
+            "locale": "ar",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|lt"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lt",
+            "parameters": [
+                "missing_field"
+            ],
+            "message": "يجب أن يحتوي tags على أقل من missing field عناصر/عنصراً."
+        },
+        {
+            "locale": "ar",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|lt"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Lt",
+            "parameters": [
+                "missing_field"
+            ],
+            "message": "يجب أن يكون حجم الملف doc أصغر من missing field كيلوبايت."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer|lt"
+            },
+            "data": {
+                "phone_code": "12"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lt",
+            "parameters": [
+                "missing_field"
+            ],
+            "message": "يجب أن تكون قيمة كود الدولة  أصغر من missing field."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|lte"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "يجب أن تكون قيمة كود الدولة  مساوية أو أصغر من 7.50."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|lte"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "يجب أن لا يتجاوز طول النّص كود الدولة  4 حروفٍ/حرفاً."
+        },
+        {
+            "locale": "ar",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|lte"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "يجب أن لا يحتوي tags على أكثر من 4 عناصر/عنصراً."
+        },
+        {
+            "locale": "ar",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|lte"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Lte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "يجب أن لا يتجاوز حجم الملف doc 4 كيلوبايت."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer|lte"
+            },
+            "data": {
+                "phone_code": "12"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "يجب أن تكون قيمة كود الدولة  مساوية أو أصغر من 7.50."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|max"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Max",
+            "parameters": [
+                "10"
+            ],
+            "message": "يجب أن تكون قيمة كود الدولة  مساوية أو أصغر من 10."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|max"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Max",
+            "parameters": [
+                "10"
+            ],
+            "message": "يجب أن لا يتجاوز طول النّص كود الدولة  10 حروفٍ/حرفاً."
+        },
+        {
+            "locale": "ar",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|max"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Max",
+            "parameters": [
+                "10"
+            ],
+            "message": "يجب أن لا يحتوي tags على أكثر من 10 عناصر/عنصراً."
+        },
+        {
+            "locale": "ar",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|max"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Max",
+            "parameters": [
+                "10"
+            ],
+            "message": "يجب أن لا يتجاوز حجم الملف doc 10 كيلوبايت."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer|max"
+            },
+            "data": {
+                "phone_code": "12"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Max",
+            "parameters": [
+                "10"
+            ],
+            "message": "يجب أن تكون قيمة كود الدولة  مساوية أو أصغر من 10."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "mimes"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Mimes",
+            "parameters": [
+                "jpg",
+                "png"
+            ],
+            "message": "يجب أن يكون ملفاً من نوع : jpg, png."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "mimetypes"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Mimetypes",
+            "parameters": [
+                "image/jpeg",
+                "image/png"
+            ],
+            "message": "يجب أن يكون ملفاً من نوع : image/jpeg, image/png."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|min"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Min",
+            "parameters": [
+                "2"
+            ],
+            "message": "يجب أن تكون قيمة كود الدولة  مساوية أو أكبر من 2."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|min"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Min",
+            "parameters": [
+                "2"
+            ],
+            "message": "يجب أن يكون طول النص كود الدولة  على الأقل 2 حروفٍ/حرفاً."
+        },
+        {
+            "locale": "ar",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|min"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Min",
+            "parameters": [
+                "2"
+            ],
+            "message": "يجب أن يحتوي tags على الأقل على 2 عنصراً/عناصر."
+        },
+        {
+            "locale": "ar",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|min"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Min",
+            "parameters": [
+                "2"
+            ],
+            "message": "يجب أن size_idيكون حجم الملف doc على الأقل 2 كيلوبايت."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer|min"
+            },
+            "data": {
+                "phone_code": "12"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Min",
+            "parameters": [
+                "2"
+            ],
+            "message": "يجب أن تكون قيمة كود الدولة  مساوية أو أكبر من 2."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "multiple_of"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "MultipleOf",
+            "parameters": [
+                "5"
+            ],
+            "message": "The كود الدولة  must be a multiple of 5."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "not_in"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "NotIn",
+            "parameters": [
+                "x",
+                "y"
+            ],
+            "message": "العنصراً كود الدولة  غير صحيحاً."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "not_regex"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "NotRegex",
+            "parameters": [
+                "/x/"
+            ],
+            "message": "صيغة كود الدولة  غير صحيحة."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Numeric",
+            "parameters": [],
+            "message": "يجب على كود الدولة  أن يكون رقماً."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "password"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Password",
+            "parameters": [],
+            "message": "كلمة المرور غير صحيحة."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "present"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Present",
+            "parameters": [],
+            "message": "يجب تقديم كود الدولة ."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "regex"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Regex",
+            "parameters": [
+                "/x/"
+            ],
+            "message": "صيغة كود الدولة  .غير صحيحة."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "كود الدولة  مطلوب."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_if"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "RequiredIf",
+            "parameters": [
+                "type",
+                "admin"
+            ],
+            "message": "كود الدولة  مطلوب في حال ما إذا كان النوع يساوي admin."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_unless"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "RequiredUnless",
+            "parameters": [
+                "type",
+                "admin",
+                "client"
+            ],
+            "message": "كود الدولة  مطلوب في حال ما لم يكن النوع يساوي admin, client."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_with"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "RequiredWith",
+            "parameters": [
+                "email",
+                "phone"
+            ],
+            "message": "كود الدولة  مطلوب إذا توفّر  البريد الإلكتروني /  الهاتف."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_with_all"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "RequiredWithAll",
+            "parameters": [
+                "email",
+                "phone"
+            ],
+            "message": "كود الدولة  مطلوب إذا توفّر  البريد الإلكتروني /  الهاتف."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_without"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "RequiredWithout",
+            "parameters": [
+                "email"
+            ],
+            "message": "كود الدولة  مطلوب إذا لم يتوفّر  البريد الإلكتروني."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_without_all"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "RequiredWithoutAll",
+            "parameters": [
+                "email",
+                "phone"
+            ],
+            "message": "كود الدولة  مطلوب إذا لم يتوفّر  البريد الإلكتروني /  الهاتف."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "prohibited"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Prohibited",
+            "parameters": [],
+            "message": "The كود الدولة  field is prohibited."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "prohibited_if"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "ProhibitedIf",
+            "parameters": [
+                "type",
+                "admin"
+            ],
+            "message": "The كود الدولة  field is prohibited when النوع is admin."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "prohibited_unless"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "ProhibitedUnless",
+            "parameters": [
+                "type",
+                "admin"
+            ],
+            "message": "The كود الدولة  field is prohibited unless النوع is in admin."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "same"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Same",
+            "parameters": [
+                "password_confirmation"
+            ],
+            "message": "يجب أن يتطابق كود الدولة  مع  تأكيد كلمة المرور."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|size"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Size",
+            "parameters": [
+                "5"
+            ],
+            "message": "يجب أن تكون قيمة كود الدولة  مساوية لـ 5."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|size"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Size",
+            "parameters": [
+                "5"
+            ],
+            "message": "يجب أن يحتوي النص كود الدولة  على 5 حروفٍ/حرفاً بالضبط."
+        },
+        {
+            "locale": "ar",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|size"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Size",
+            "parameters": [
+                "5"
+            ],
+            "message": "يجب أن يحتوي tags على 5 عنصر /عناصر بالضبط."
+        },
+        {
+            "locale": "ar",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|size"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Size",
+            "parameters": [
+                "5"
+            ],
+            "message": "يجب أن يكون حجم الملف doc 5 كيلوبايت."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer|size"
+            },
+            "data": {
+                "phone_code": "12"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Size",
+            "parameters": [
+                "5"
+            ],
+            "message": "يجب أن تكون قيمة كود الدولة  مساوية لـ 5."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "starts_with"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "StartsWith",
+            "parameters": [
+                "a"
+            ],
+            "message": "يجب أن يبدأ كود الدولة  بأحد القيم التالية: a"
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "String",
+            "parameters": [],
+            "message": "يجب أن يكون كود الدولة  نصاً."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "timezone"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Timezone",
+            "parameters": [],
+            "message": "يجب أن يكون كود الدولة  نطاقاً زمنياً صحيحاً."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "unique"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Unique",
+            "parameters": [
+                "users",
+                "phone"
+            ],
+            "message": "قيمة كود الدولة  مُستخدمة من قبل."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "uploaded"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Uploaded",
+            "parameters": [],
+            "message": "فشل في تحميل الـ كود الدولة ."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "url"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Url",
+            "parameters": [],
+            "message": "صيغة الرابط كود الدولة  غير صحيحة."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "uuid"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Uuid",
+            "parameters": [],
+            "message": "كود الدولة  يجب أن يكون بصيغة UUID سليمة."
+        },
+        {
+            "locale": "ar",
+            "attribute": "amount",
+            "rules": {
+                "amount": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "  مطلوب."
+        },
+        {
+            "locale": "ar",
+            "attribute": "someFieldName",
+            "rules": {
+                "someFieldName": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "some field name مطلوب."
+        },
+        {
+            "locale": "ar",
+            "attribute": "ar.name",
+            "rules": {
+                "ar.name": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": " الاسم باللغة العربية مطلوب."
+        },
+        {
+            "locale": "ar",
+            "attribute": "en.name",
+            "rules": {
+                "en.name": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": " الاسم باللغة الآنجليزية مطلوب."
+        },
+        {
+            "locale": "ar",
+            "attribute": "items.0.quantity",
+            "rules": {
+                "items.*.quantity": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": " الكمية مطلوب."
+        },
+        {
+            "locale": "ar",
+            "attribute": "items.0.unknown_x",
+            "rules": {
+                "items.*.unknown_x": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "items.0.unknown_x مطلوب."
+        },
+        {
+            "locale": "ar",
+            "attribute": "name",
+            "rules": {
+                "name": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": " الإسم مطلوب."
+        },
+        {
+            "locale": "ar",
+            "attribute": "not_translated_field",
+            "rules": {
+                "not_translated_field": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "not translated field مطلوب."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "in"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {
+                "phone_code.in": ":Attribute (:ATTRIBUTE) got :input"
+            },
+            "attributes": {},
+            "rule": "In",
+            "parameters": [
+                "a",
+                "b"
+            ],
+            "message": "كود الدولة  (كود الدولة ) got abc"
+        },
+        {
+            "locale": "ar",
+            "attribute": "someFieldName",
+            "rules": {
+                "someFieldName": "in"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {
+                "in": ":Attribute :ATTRIBUTE :input"
+            },
+            "attributes": {},
+            "rule": "In",
+            "parameters": [
+                "a"
+            ],
+            "message": "Some field name SOME FIELD NAME v"
+        },
+        {
+            "locale": "ar",
+            "attribute": "flag",
+            "rules": {
+                "flag": "required_if"
+            },
+            "data": {
+                "flag": true
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "RequiredIf",
+            "parameters": [
+                "flag",
+                "1"
+            ],
+            "message": "flag مطلوب في حال ما إذا كان flag يساوي true."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_if"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "RequiredIf",
+            "parameters": [
+                "email",
+                "x"
+            ],
+            "message": "كود الدولة  مطلوب في حال ما إذا كان  البريد الإلكتروني يساوي empty."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_if"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {
+                "required_if": ":other=:value :input"
+            },
+            "attributes": {},
+            "rule": "RequiredIf",
+            "parameters": [
+                "tags",
+                "x"
+            ],
+            "message": {
+                "exception": "ErrorException",
+                "text": "Array to string conversion"
+            }
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {
+                "phone_code.required": "custom :attribute"
+            },
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "custom كود الدولة "
+        },
+        {
+            "locale": "ar",
+            "attribute": "items.0.quantity",
+            "rules": {
+                "items.*.quantity": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {
+                "items.*.quantity.required": "wild :attribute"
+            },
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "wild  الكمية"
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|max"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {
+                "max": {
+                    "string": "S:max",
+                    "numeric": "N:max"
+                }
+            },
+            "attributes": {},
+            "rule": "Max",
+            "parameters": [
+                "3"
+            ],
+            "message": "S3"
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {
+                "phone_code": "My Code"
+            },
+            "rule": "Required",
+            "parameters": [],
+            "message": "My Code مطلوب."
+        },
+        {
+            "locale": "ar",
+            "attribute": "items.0.quantity",
+            "rules": {
+                "items.*.quantity": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {
+                "items.*.quantity": "Qty"
+            },
+            "rule": "Required",
+            "parameters": [],
+            "message": "Qty مطلوب."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_with"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {
+                "email": "Mail"
+            },
+            "rule": "RequiredWith",
+            "parameters": [
+                "email",
+                "phone_code"
+            ],
+            "message": "كود الدولة  مطلوب إذا توفّر Mail / كود الدولة ."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|gt"
+            },
+            "data": {
+                "phone_code": "3"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gt",
+            "parameters": [
+                "amount"
+            ],
+            "message": "يجب أن تكون قيمة كود الدولة  أكبر من 7.50."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|gte"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gte",
+            "parameters": [
+                "someFieldName"
+            ],
+            "message": "يجب أن يكون طول النص كود الدولة  على الأقل 1 حروفٍ/حرفاً."
+        },
+        {
+            "locale": "ar",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|lt"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lt",
+            "parameters": [
+                "tags"
+            ],
+            "message": "يجب أن يحتوي tags على أقل من 3 عناصر/عنصراً."
+        },
+        {
+            "locale": "ar",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|lte"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120,
+                "doc2": 300
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Lte",
+            "parameters": [
+                "doc2"
+            ],
+            "message": "يجب أن لا يتجاوز حجم الملف doc 300 كيلوبايت."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "before"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Before",
+            "parameters": [
+                "tomorrow"
+            ],
+            "message": "يجب على كود الدولة  أن يكون تاريخاً سابقاً للتاريخ tomorrow."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "after"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "After",
+            "parameters": [
+                "start_at"
+            ],
+            "message": "يجب على كود الدولة  أن يكون تاريخاً لاحقاً للتاريخ تاريخ البدء."
+        },
+        {
+            "locale": "ar",
+            "attribute": "start_at",
+            "rules": {
+                "start_at": "date|after_or_equal"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "AfterOrEqual",
+            "parameters": [
+                "2026-12-04 15:30:00"
+            ],
+            "message": "تاريخ البدء يجب أن يكون تاريخاً لاحقاً أو مطابقاً للتاريخ 2026-12-04 15:30:00."
+        },
+        {
+            "locale": "ar",
+            "attribute": "start_at",
+            "rules": {
+                "start_at": "date|before"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Before",
+            "parameters": [
+                "+1 day"
+            ],
+            "message": "يجب على تاريخ البدء أن يكون تاريخاً سابقاً للتاريخ +1 day."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "int|max"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Max",
+            "parameters": [
+                "10"
+            ],
+            "message": "يجب أن تكون قيمة كود الدولة  مساوية أو أصغر من 10."
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|gt"
+            },
+            "data": {
+                "phone_code": 5,
+                "amount": 1234567.891
+            },
+            "filesKb": {},
+            "messages": {
+                "gt": ":input > :value"
+            },
+            "attributes": {},
+            "rule": "Gt",
+            "parameters": [
+                "amount"
+            ],
+            "message": "5 > 1234567.891"
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "in"
+            },
+            "data": {
+                "phone_code": null
+            },
+            "filesKb": {},
+            "messages": {
+                "in": "[:input]"
+            },
+            "attributes": {},
+            "rule": "In",
+            "parameters": [
+                "a"
+            ],
+            "message": "[empty]"
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "in"
+            },
+            "data": {
+                "phone_code": 2.5
+            },
+            "filesKb": {},
+            "messages": {
+                "in": "[:input] :values"
+            },
+            "attributes": {},
+            "rule": "In",
+            "parameters": [
+                "a",
+                "1"
+            ],
+            "message": "[2.5] a, 1"
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "in"
+            },
+            "data": {
+                "phone_code": false
+            },
+            "filesKb": {},
+            "messages": {
+                "in": "[:input] :values"
+            },
+            "attributes": {},
+            "rule": "In",
+            "parameters": [
+                "a",
+                "1"
+            ],
+            "message": "[false] a, 1"
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "no_such_rule"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "NoSuchRule",
+            "parameters": [],
+            "message": "validation.no_such_rule"
+        },
+        {
+            "locale": "ar",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "dimensions"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {
+                "dimensions": ":min_width x :max_height x :ratio"
+            },
+            "attributes": {},
+            "rule": "Dimensions",
+            "parameters": [
+                "min_width=100",
+                "max_height=50"
+            ],
+            "message": "100 x 50 x :ratio"
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "currency"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Currency",
+            "parameters": [],
+            "message": "currency"
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "accepted"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Accepted",
+            "parameters": [],
+            "message": "The كود الدولة  must be accepted."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "active_url"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "ActiveUrl",
+            "parameters": [],
+            "message": "The كود الدولة  is not a valid URL."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "after"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "After",
+            "parameters": [
+                "2026-01-01"
+            ],
+            "message": "The كود الدولة  must be a date after 2026-01-01."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "after_or_equal"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "AfterOrEqual",
+            "parameters": [
+                "start_at"
+            ],
+            "message": "The كود الدولة  must be a date after or equal to تاريخ البدء."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "alpha"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Alpha",
+            "parameters": [],
+            "message": "The كود الدولة  must only contain letters."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "alpha_dash"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "AlphaDash",
+            "parameters": [],
+            "message": "The كود الدولة  must only contain letters, numbers, dashes and underscores."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "alpha_num"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "AlphaNum",
+            "parameters": [],
+            "message": "The كود الدولة  must only contain letters and numbers."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "array"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Array",
+            "parameters": [],
+            "message": "The كود الدولة  must be an array."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "before"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Before",
+            "parameters": [
+                "end_at"
+            ],
+            "message": "The كود الدولة  must be a date before تاريخ الانتهاء."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "before_or_equal"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "BeforeOrEqual",
+            "parameters": [
+                "2026-01-01"
+            ],
+            "message": "The كود الدولة  must be a date before or equal to 2026-01-01."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|between"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Between",
+            "parameters": [
+                "1",
+                "10"
+            ],
+            "message": "The كود الدولة  must be between 1 and 10."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|between"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Between",
+            "parameters": [
+                "1",
+                "10"
+            ],
+            "message": "The كود الدولة  must be between 1 and 10 characters."
+        },
+        {
+            "locale": "en",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|between"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Between",
+            "parameters": [
+                "1",
+                "10"
+            ],
+            "message": "The tags must have between 1 and 10 items."
+        },
+        {
+            "locale": "en",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|between"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Between",
+            "parameters": [
+                "1",
+                "10"
+            ],
+            "message": "The doc must be between 1 and 10 kilobytes."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer|between"
+            },
+            "data": {
+                "phone_code": "12"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Between",
+            "parameters": [
+                "1",
+                "10"
+            ],
+            "message": "The كود الدولة  must be between 1 and 10."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "boolean"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Boolean",
+            "parameters": [],
+            "message": "The كود الدولة  field must be true or false."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "confirmed"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Confirmed",
+            "parameters": [],
+            "message": "The كود الدولة  confirmation does not match."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "date"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Date",
+            "parameters": [],
+            "message": "The كود الدولة  is not a valid date."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "date_equals"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "DateEquals",
+            "parameters": [
+                "tomorrow"
+            ],
+            "message": "The كود الدولة  must be a date equal to tomorrow."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "date_format"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "DateFormat",
+            "parameters": [
+                "Y-m-d"
+            ],
+            "message": "The كود الدولة  does not match the format Y-m-d."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "different"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Different",
+            "parameters": [
+                "password"
+            ],
+            "message": "The كود الدولة  and حقل كلمة المرور must be different."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "digits"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Digits",
+            "parameters": [
+                "4"
+            ],
+            "message": "The كود الدولة  must be 4 digits."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "digits_between"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "DigitsBetween",
+            "parameters": [
+                "4",
+                "6"
+            ],
+            "message": "The كود الدولة  must be between 4 and 6 digits."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "dimensions"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Dimensions",
+            "parameters": [
+                "min_width=100",
+                "max_height=50"
+            ],
+            "message": "The كود الدولة  has invalid image dimensions."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "distinct"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Distinct",
+            "parameters": [],
+            "message": "The كود الدولة  field has a duplicate value."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "email"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Email",
+            "parameters": [],
+            "message": "The كود الدولة  must be a valid email address."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "ends_with"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "EndsWith",
+            "parameters": [
+                "a",
+                "b"
+            ],
+            "message": "The كود الدولة  must end with one of the following: a, b."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "exists"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Exists",
+            "parameters": [
+                "users",
+                "id"
+            ],
+            "message": "The selected كود الدولة  is invalid."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "file"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "File",
+            "parameters": [],
+            "message": "The كود الدولة  must be a file."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "filled"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Filled",
+            "parameters": [],
+            "message": "The كود الدولة  field must have a value."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|gt"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gt",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The كود الدولة  must be greater than 7.50."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|gt"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gt",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The كود الدولة  must be greater than 4 characters."
+        },
+        {
+            "locale": "en",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|gt"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gt",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The tags must have more than 4 items."
+        },
+        {
+            "locale": "en",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|gt"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Gt",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The doc must be greater than 4 kilobytes."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer|gt"
+            },
+            "data": {
+                "phone_code": "12"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gt",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The كود الدولة  must be greater than 7.50."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|gte"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The كود الدولة  must be greater than or equal 7.50."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|gte"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The كود الدولة  must be greater than or equal 4 characters."
+        },
+        {
+            "locale": "en",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|gte"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The tags must have 4 items or more."
+        },
+        {
+            "locale": "en",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|gte"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Gte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The doc must be greater than or equal 4 kilobytes."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer|gte"
+            },
+            "data": {
+                "phone_code": "12"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The كود الدولة  must be greater than or equal 7.50."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "image"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Image",
+            "parameters": [],
+            "message": "The كود الدولة  must be an image."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "in"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "In",
+            "parameters": [
+                "admin",
+                "client"
+            ],
+            "message": "The selected كود الدولة  is invalid."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "in_array"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "InArray",
+            "parameters": [
+                "items.*.quantity"
+            ],
+            "message": "The كود الدولة  field does not exist in quantity."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Integer",
+            "parameters": [],
+            "message": "The كود الدولة  must be an integer."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "ip"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Ip",
+            "parameters": [],
+            "message": "The كود الدولة  must be a valid IP address."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "ipv4"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Ipv4",
+            "parameters": [],
+            "message": "The كود الدولة  must be a valid IPv4 address."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "ipv6"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Ipv6",
+            "parameters": [],
+            "message": "The كود الدولة  must be a valid IPv6 address."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "json"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Json",
+            "parameters": [],
+            "message": "The كود الدولة  must be a valid JSON string."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|lt"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lt",
+            "parameters": [
+                "missing_field"
+            ],
+            "message": "The كود الدولة  must be less than missing field."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|lt"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lt",
+            "parameters": [
+                "missing_field"
+            ],
+            "message": "The كود الدولة  must be less than missing field characters."
+        },
+        {
+            "locale": "en",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|lt"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lt",
+            "parameters": [
+                "missing_field"
+            ],
+            "message": "The tags must have less than missing field items."
+        },
+        {
+            "locale": "en",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|lt"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Lt",
+            "parameters": [
+                "missing_field"
+            ],
+            "message": "The doc must be less than missing field kilobytes."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer|lt"
+            },
+            "data": {
+                "phone_code": "12"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lt",
+            "parameters": [
+                "missing_field"
+            ],
+            "message": "The كود الدولة  must be less than missing field."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|lte"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The كود الدولة  must be less than or equal 7.50."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|lte"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The كود الدولة  must be less than or equal 4 characters."
+        },
+        {
+            "locale": "en",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|lte"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The tags must not have more than 4 items."
+        },
+        {
+            "locale": "en",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|lte"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Lte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The doc must be less than or equal 4 kilobytes."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer|lte"
+            },
+            "data": {
+                "phone_code": "12"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The كود الدولة  must be less than or equal 7.50."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|max"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Max",
+            "parameters": [
+                "10"
+            ],
+            "message": "The كود الدولة  must not be greater than 10."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|max"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Max",
+            "parameters": [
+                "10"
+            ],
+            "message": "The كود الدولة  must not be greater than 10 characters."
+        },
+        {
+            "locale": "en",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|max"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Max",
+            "parameters": [
+                "10"
+            ],
+            "message": "The tags must not have more than 10 items."
+        },
+        {
+            "locale": "en",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|max"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Max",
+            "parameters": [
+                "10"
+            ],
+            "message": "The doc must not be greater than 10 kilobytes."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer|max"
+            },
+            "data": {
+                "phone_code": "12"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Max",
+            "parameters": [
+                "10"
+            ],
+            "message": "The كود الدولة  must not be greater than 10."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "mimes"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Mimes",
+            "parameters": [
+                "jpg",
+                "png"
+            ],
+            "message": "The كود الدولة  must be a file of type: jpg, png."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "mimetypes"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Mimetypes",
+            "parameters": [
+                "image/jpeg",
+                "image/png"
+            ],
+            "message": "The كود الدولة  must be a file of type: image/jpeg, image/png."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|min"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Min",
+            "parameters": [
+                "2"
+            ],
+            "message": "The كود الدولة  must be at least 2."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|min"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Min",
+            "parameters": [
+                "2"
+            ],
+            "message": "The كود الدولة  must be at least 2 characters."
+        },
+        {
+            "locale": "en",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|min"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Min",
+            "parameters": [
+                "2"
+            ],
+            "message": "The tags must have at least 2 items."
+        },
+        {
+            "locale": "en",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|min"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Min",
+            "parameters": [
+                "2"
+            ],
+            "message": "The doc must be at least 2 kilobytes."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer|min"
+            },
+            "data": {
+                "phone_code": "12"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Min",
+            "parameters": [
+                "2"
+            ],
+            "message": "The كود الدولة  must be at least 2."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "multiple_of"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "MultipleOf",
+            "parameters": [
+                "5"
+            ],
+            "message": "The كود الدولة  must be a multiple of 5."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "not_in"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "NotIn",
+            "parameters": [
+                "x",
+                "y"
+            ],
+            "message": "The selected كود الدولة  is invalid."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "not_regex"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "NotRegex",
+            "parameters": [
+                "/x/"
+            ],
+            "message": "The كود الدولة  format is invalid."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Numeric",
+            "parameters": [],
+            "message": "The كود الدولة  must be a number."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "password"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Password",
+            "parameters": [],
+            "message": "The password is incorrect."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "present"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Present",
+            "parameters": [],
+            "message": "The كود الدولة  field must be present."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "regex"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Regex",
+            "parameters": [
+                "/x/"
+            ],
+            "message": "The كود الدولة  format is invalid."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "The كود الدولة  field is required."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_if"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "RequiredIf",
+            "parameters": [
+                "type",
+                "admin"
+            ],
+            "message": "The كود الدولة  field is required when device type is admin."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_unless"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "RequiredUnless",
+            "parameters": [
+                "type",
+                "admin",
+                "client"
+            ],
+            "message": "The كود الدولة  field is required unless device type is in admin, client."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_with"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "RequiredWith",
+            "parameters": [
+                "email",
+                "phone"
+            ],
+            "message": "The كود الدولة  field is required when email / phone is present."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_with_all"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "RequiredWithAll",
+            "parameters": [
+                "email",
+                "phone"
+            ],
+            "message": "The كود الدولة  field is required when email / phone are present."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_without"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "RequiredWithout",
+            "parameters": [
+                "email"
+            ],
+            "message": "The كود الدولة  field is required when email is not present."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_without_all"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "RequiredWithoutAll",
+            "parameters": [
+                "email",
+                "phone"
+            ],
+            "message": "The كود الدولة  field is required when none of email / phone are present."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "prohibited"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Prohibited",
+            "parameters": [],
+            "message": "The كود الدولة  field is prohibited."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "prohibited_if"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "ProhibitedIf",
+            "parameters": [
+                "type",
+                "admin"
+            ],
+            "message": "The كود الدولة  field is prohibited when device type is admin."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "prohibited_unless"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "ProhibitedUnless",
+            "parameters": [
+                "type",
+                "admin"
+            ],
+            "message": "The كود الدولة  field is prohibited unless device type is in admin."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "same"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Same",
+            "parameters": [
+                "password_confirmation"
+            ],
+            "message": "The كود الدولة  and حقل تأكيد كلمة المرور must match."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|size"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Size",
+            "parameters": [
+                "5"
+            ],
+            "message": "The كود الدولة  must be 5."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|size"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Size",
+            "parameters": [
+                "5"
+            ],
+            "message": "The كود الدولة  must be 5 characters."
+        },
+        {
+            "locale": "en",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|size"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Size",
+            "parameters": [
+                "5"
+            ],
+            "message": "The tags must contain 5 items."
+        },
+        {
+            "locale": "en",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|size"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Size",
+            "parameters": [
+                "5"
+            ],
+            "message": "The doc must be 5 kilobytes."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer|size"
+            },
+            "data": {
+                "phone_code": "12"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Size",
+            "parameters": [
+                "5"
+            ],
+            "message": "The كود الدولة  must be 5."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "starts_with"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "StartsWith",
+            "parameters": [
+                "a"
+            ],
+            "message": "The كود الدولة  must start with one of the following: a."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "String",
+            "parameters": [],
+            "message": "The كود الدولة  must be a string."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "timezone"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Timezone",
+            "parameters": [],
+            "message": "The كود الدولة  must be a valid zone."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "unique"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Unique",
+            "parameters": [
+                "users",
+                "phone"
+            ],
+            "message": "The كود الدولة  has already been taken."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "uploaded"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Uploaded",
+            "parameters": [],
+            "message": "The كود الدولة  failed to upload."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "url"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Url",
+            "parameters": [],
+            "message": "The كود الدولة  format is invalid."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "uuid"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Uuid",
+            "parameters": [],
+            "message": "The كود الدولة  must be a valid UUID."
+        },
+        {
+            "locale": "en",
+            "attribute": "amount",
+            "rules": {
+                "amount": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "The مقدار المال  field is required."
+        },
+        {
+            "locale": "en",
+            "attribute": "someFieldName",
+            "rules": {
+                "someFieldName": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "The some field name field is required."
+        },
+        {
+            "locale": "en",
+            "attribute": "ar.name",
+            "rules": {
+                "ar.name": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "The field dashboard.ar.name field is required."
+        },
+        {
+            "locale": "en",
+            "attribute": "en.name",
+            "rules": {
+                "en.name": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "The field dashboard.en.name field is required."
+        },
+        {
+            "locale": "en",
+            "attribute": "items.0.quantity",
+            "rules": {
+                "items.*.quantity": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "The quantity field is required."
+        },
+        {
+            "locale": "en",
+            "attribute": "items.0.unknown_x",
+            "rules": {
+                "items.*.unknown_x": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "The items.0.unknown_x field is required."
+        },
+        {
+            "locale": "en",
+            "attribute": "name",
+            "rules": {
+                "name": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "The حقل الاسم field is required."
+        },
+        {
+            "locale": "en",
+            "attribute": "not_translated_field",
+            "rules": {
+                "not_translated_field": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "The not translated field field is required."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "in"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {
+                "phone_code.in": ":Attribute (:ATTRIBUTE) got :input"
+            },
+            "attributes": {},
+            "rule": "In",
+            "parameters": [
+                "a",
+                "b"
+            ],
+            "message": "كود الدولة  (كود الدولة ) got abc"
+        },
+        {
+            "locale": "en",
+            "attribute": "someFieldName",
+            "rules": {
+                "someFieldName": "in"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {
+                "in": ":Attribute :ATTRIBUTE :input"
+            },
+            "attributes": {},
+            "rule": "In",
+            "parameters": [
+                "a"
+            ],
+            "message": "Some field name SOME FIELD NAME v"
+        },
+        {
+            "locale": "en",
+            "attribute": "flag",
+            "rules": {
+                "flag": "required_if"
+            },
+            "data": {
+                "flag": true
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "RequiredIf",
+            "parameters": [
+                "flag",
+                "1"
+            ],
+            "message": "The flag field is required when flag is true."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_if"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "RequiredIf",
+            "parameters": [
+                "email",
+                "x"
+            ],
+            "message": "The كود الدولة  field is required when email is empty."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_if"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {
+                "required_if": ":other=:value :input"
+            },
+            "attributes": {},
+            "rule": "RequiredIf",
+            "parameters": [
+                "tags",
+                "x"
+            ],
+            "message": {
+                "exception": "ErrorException",
+                "text": "Array to string conversion"
+            }
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {
+                "phone_code.required": "custom :attribute"
+            },
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "custom كود الدولة "
+        },
+        {
+            "locale": "en",
+            "attribute": "items.0.quantity",
+            "rules": {
+                "items.*.quantity": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {
+                "items.*.quantity.required": "wild :attribute"
+            },
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "wild quantity"
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|max"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {
+                "max": {
+                    "string": "S:max",
+                    "numeric": "N:max"
+                }
+            },
+            "attributes": {},
+            "rule": "Max",
+            "parameters": [
+                "3"
+            ],
+            "message": "S3"
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {
+                "phone_code": "My Code"
+            },
+            "rule": "Required",
+            "parameters": [],
+            "message": "The My Code field is required."
+        },
+        {
+            "locale": "en",
+            "attribute": "items.0.quantity",
+            "rules": {
+                "items.*.quantity": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {
+                "items.*.quantity": "Qty"
+            },
+            "rule": "Required",
+            "parameters": [],
+            "message": "The Qty field is required."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_with"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {
+                "email": "Mail"
+            },
+            "rule": "RequiredWith",
+            "parameters": [
+                "email",
+                "phone_code"
+            ],
+            "message": "The كود الدولة  field is required when Mail / كود الدولة  is present."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|gt"
+            },
+            "data": {
+                "phone_code": "3"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gt",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The كود الدولة  must be greater than 7.50."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|gte"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gte",
+            "parameters": [
+                "someFieldName"
+            ],
+            "message": "The كود الدولة  must be greater than or equal 1 characters."
+        },
+        {
+            "locale": "en",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|lt"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lt",
+            "parameters": [
+                "tags"
+            ],
+            "message": "The tags must have less than 3 items."
+        },
+        {
+            "locale": "en",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|lte"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120,
+                "doc2": 300
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Lte",
+            "parameters": [
+                "doc2"
+            ],
+            "message": "The doc must be less than or equal 300 kilobytes."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "before"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Before",
+            "parameters": [
+                "tomorrow"
+            ],
+            "message": "The كود الدولة  must be a date before tomorrow."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "after"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "After",
+            "parameters": [
+                "start_at"
+            ],
+            "message": "The كود الدولة  must be a date after تاريخ البدء."
+        },
+        {
+            "locale": "en",
+            "attribute": "start_at",
+            "rules": {
+                "start_at": "date|after_or_equal"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "AfterOrEqual",
+            "parameters": [
+                "2026-12-04 15:30:00"
+            ],
+            "message": "The تاريخ البدء must be a date after or equal to 2026-12-04 15:30:00."
+        },
+        {
+            "locale": "en",
+            "attribute": "start_at",
+            "rules": {
+                "start_at": "date|before"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Before",
+            "parameters": [
+                "+1 day"
+            ],
+            "message": "The تاريخ البدء must be a date before +1 day."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "int|max"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Max",
+            "parameters": [
+                "10"
+            ],
+            "message": "The كود الدولة  must not be greater than 10."
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|gt"
+            },
+            "data": {
+                "phone_code": 5,
+                "amount": 1234567.891
+            },
+            "filesKb": {},
+            "messages": {
+                "gt": ":input > :value"
+            },
+            "attributes": {},
+            "rule": "Gt",
+            "parameters": [
+                "amount"
+            ],
+            "message": "5 > 1234567.891"
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "in"
+            },
+            "data": {
+                "phone_code": null
+            },
+            "filesKb": {},
+            "messages": {
+                "in": "[:input]"
+            },
+            "attributes": {},
+            "rule": "In",
+            "parameters": [
+                "a"
+            ],
+            "message": "[empty]"
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "in"
+            },
+            "data": {
+                "phone_code": 2.5
+            },
+            "filesKb": {},
+            "messages": {
+                "in": "[:input] :values"
+            },
+            "attributes": {},
+            "rule": "In",
+            "parameters": [
+                "a",
+                "1"
+            ],
+            "message": "[2.5] a, 1"
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "in"
+            },
+            "data": {
+                "phone_code": false
+            },
+            "filesKb": {},
+            "messages": {
+                "in": "[:input] :values"
+            },
+            "attributes": {},
+            "rule": "In",
+            "parameters": [
+                "a",
+                "1"
+            ],
+            "message": "[false] a, 1"
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "no_such_rule"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "NoSuchRule",
+            "parameters": [],
+            "message": "validation.no_such_rule"
+        },
+        {
+            "locale": "en",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "dimensions"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {
+                "dimensions": ":min_width x :max_height x :ratio"
+            },
+            "attributes": {},
+            "rule": "Dimensions",
+            "parameters": [
+                "min_width=100",
+                "max_height=50"
+            ],
+            "message": "100 x 50 x :ratio"
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "currency"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Currency",
+            "parameters": [],
+            "message": "currency"
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "accepted"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Accepted",
+            "parameters": [],
+            "message": "The كود الدولة  must be accepted."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "active_url"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "ActiveUrl",
+            "parameters": [],
+            "message": "The كود الدولة  is not a valid URL."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "after"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "After",
+            "parameters": [
+                "2026-01-01"
+            ],
+            "message": "The كود الدولة  must be a date after 2026-01-01."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "after_or_equal"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "AfterOrEqual",
+            "parameters": [
+                "start_at"
+            ],
+            "message": "The كود الدولة  must be a date after or equal to تاريخ البدء."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "alpha"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Alpha",
+            "parameters": [],
+            "message": "The كود الدولة  must only contain letters."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "alpha_dash"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "AlphaDash",
+            "parameters": [],
+            "message": "The كود الدولة  must only contain letters, numbers, dashes and underscores."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "alpha_num"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "AlphaNum",
+            "parameters": [],
+            "message": "The كود الدولة  must only contain letters and numbers."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "array"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Array",
+            "parameters": [],
+            "message": "The كود الدولة  must be an array."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "before"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Before",
+            "parameters": [
+                "end_at"
+            ],
+            "message": "The كود الدولة  must be a date before تاريخ الانتهاء."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "before_or_equal"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "BeforeOrEqual",
+            "parameters": [
+                "2026-01-01"
+            ],
+            "message": "The كود الدولة  must be a date before or equal to 2026-01-01."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|between"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Between",
+            "parameters": [
+                "1",
+                "10"
+            ],
+            "message": "The كود الدولة  must be between 1 and 10."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|between"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Between",
+            "parameters": [
+                "1",
+                "10"
+            ],
+            "message": "The كود الدولة  must be between 1 and 10 characters."
+        },
+        {
+            "locale": "fr",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|between"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Between",
+            "parameters": [
+                "1",
+                "10"
+            ],
+            "message": "The tags must have between 1 and 10 items."
+        },
+        {
+            "locale": "fr",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|between"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Between",
+            "parameters": [
+                "1",
+                "10"
+            ],
+            "message": "The doc must be between 1 and 10 kilobytes."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer|between"
+            },
+            "data": {
+                "phone_code": "12"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Between",
+            "parameters": [
+                "1",
+                "10"
+            ],
+            "message": "The كود الدولة  must be between 1 and 10."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "boolean"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Boolean",
+            "parameters": [],
+            "message": "The كود الدولة  field must be true or false."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "confirmed"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Confirmed",
+            "parameters": [],
+            "message": "The كود الدولة  confirmation does not match."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "date"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Date",
+            "parameters": [],
+            "message": "The كود الدولة  is not a valid date."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "date_equals"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "DateEquals",
+            "parameters": [
+                "tomorrow"
+            ],
+            "message": "The كود الدولة  must be a date equal to tomorrow."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "date_format"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "DateFormat",
+            "parameters": [
+                "Y-m-d"
+            ],
+            "message": "The كود الدولة  does not match the format Y-m-d."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "different"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Different",
+            "parameters": [
+                "password"
+            ],
+            "message": "The كود الدولة  and حقل كلمة المرور must be different."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "digits"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Digits",
+            "parameters": [
+                "4"
+            ],
+            "message": "The كود الدولة  must be 4 digits."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "digits_between"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "DigitsBetween",
+            "parameters": [
+                "4",
+                "6"
+            ],
+            "message": "The كود الدولة  must be between 4 and 6 digits."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "dimensions"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Dimensions",
+            "parameters": [
+                "min_width=100",
+                "max_height=50"
+            ],
+            "message": "The كود الدولة  has invalid image dimensions."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "distinct"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Distinct",
+            "parameters": [],
+            "message": "The كود الدولة  field has a duplicate value."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "email"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Email",
+            "parameters": [],
+            "message": "The كود الدولة  must be a valid email address."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "ends_with"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "EndsWith",
+            "parameters": [
+                "a",
+                "b"
+            ],
+            "message": "The كود الدولة  must end with one of the following: a, b."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "exists"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Exists",
+            "parameters": [
+                "users",
+                "id"
+            ],
+            "message": "The selected كود الدولة  is invalid."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "file"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "File",
+            "parameters": [],
+            "message": "The كود الدولة  must be a file."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "filled"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Filled",
+            "parameters": [],
+            "message": "The كود الدولة  field must have a value."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|gt"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gt",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The كود الدولة  must be greater than 7.50."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|gt"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gt",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The كود الدولة  must be greater than 4 characters."
+        },
+        {
+            "locale": "fr",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|gt"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gt",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The tags must have more than 4 items."
+        },
+        {
+            "locale": "fr",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|gt"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Gt",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The doc must be greater than 4 kilobytes."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer|gt"
+            },
+            "data": {
+                "phone_code": "12"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gt",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The كود الدولة  must be greater than 7.50."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|gte"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The كود الدولة  must be greater than or equal 7.50."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|gte"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The كود الدولة  must be greater than or equal 4 characters."
+        },
+        {
+            "locale": "fr",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|gte"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The tags must have 4 items or more."
+        },
+        {
+            "locale": "fr",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|gte"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Gte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The doc must be greater than or equal 4 kilobytes."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer|gte"
+            },
+            "data": {
+                "phone_code": "12"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The كود الدولة  must be greater than or equal 7.50."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "image"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Image",
+            "parameters": [],
+            "message": "The كود الدولة  must be an image."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "in"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "In",
+            "parameters": [
+                "admin",
+                "client"
+            ],
+            "message": "The selected كود الدولة  is invalid."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "in_array"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "InArray",
+            "parameters": [
+                "items.*.quantity"
+            ],
+            "message": "The كود الدولة  field does not exist in quantity."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Integer",
+            "parameters": [],
+            "message": "The كود الدولة  must be an integer."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "ip"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Ip",
+            "parameters": [],
+            "message": "The كود الدولة  must be a valid IP address."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "ipv4"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Ipv4",
+            "parameters": [],
+            "message": "The كود الدولة  must be a valid IPv4 address."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "ipv6"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Ipv6",
+            "parameters": [],
+            "message": "The كود الدولة  must be a valid IPv6 address."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "json"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Json",
+            "parameters": [],
+            "message": "The كود الدولة  must be a valid JSON string."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|lt"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lt",
+            "parameters": [
+                "missing_field"
+            ],
+            "message": "The كود الدولة  must be less than missing field."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|lt"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lt",
+            "parameters": [
+                "missing_field"
+            ],
+            "message": "The كود الدولة  must be less than missing field characters."
+        },
+        {
+            "locale": "fr",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|lt"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lt",
+            "parameters": [
+                "missing_field"
+            ],
+            "message": "The tags must have less than missing field items."
+        },
+        {
+            "locale": "fr",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|lt"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Lt",
+            "parameters": [
+                "missing_field"
+            ],
+            "message": "The doc must be less than missing field kilobytes."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer|lt"
+            },
+            "data": {
+                "phone_code": "12"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lt",
+            "parameters": [
+                "missing_field"
+            ],
+            "message": "The كود الدولة  must be less than missing field."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|lte"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The كود الدولة  must be less than or equal 7.50."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|lte"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The كود الدولة  must be less than or equal 4 characters."
+        },
+        {
+            "locale": "fr",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|lte"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The tags must not have more than 4 items."
+        },
+        {
+            "locale": "fr",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|lte"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Lte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The doc must be less than or equal 4 kilobytes."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer|lte"
+            },
+            "data": {
+                "phone_code": "12"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lte",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The كود الدولة  must be less than or equal 7.50."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|max"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Max",
+            "parameters": [
+                "10"
+            ],
+            "message": "The كود الدولة  must not be greater than 10."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|max"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Max",
+            "parameters": [
+                "10"
+            ],
+            "message": "The كود الدولة  must not be greater than 10 characters."
+        },
+        {
+            "locale": "fr",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|max"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Max",
+            "parameters": [
+                "10"
+            ],
+            "message": "The tags must not have more than 10 items."
+        },
+        {
+            "locale": "fr",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|max"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Max",
+            "parameters": [
+                "10"
+            ],
+            "message": "The doc must not be greater than 10 kilobytes."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer|max"
+            },
+            "data": {
+                "phone_code": "12"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Max",
+            "parameters": [
+                "10"
+            ],
+            "message": "The كود الدولة  must not be greater than 10."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "mimes"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Mimes",
+            "parameters": [
+                "jpg",
+                "png"
+            ],
+            "message": "The كود الدولة  must be a file of type: jpg, png."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "mimetypes"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Mimetypes",
+            "parameters": [
+                "image/jpeg",
+                "image/png"
+            ],
+            "message": "The كود الدولة  must be a file of type: image/jpeg, image/png."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|min"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Min",
+            "parameters": [
+                "2"
+            ],
+            "message": "The كود الدولة  must be at least 2."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|min"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Min",
+            "parameters": [
+                "2"
+            ],
+            "message": "The كود الدولة  must be at least 2 characters."
+        },
+        {
+            "locale": "fr",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|min"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Min",
+            "parameters": [
+                "2"
+            ],
+            "message": "The tags must have at least 2 items."
+        },
+        {
+            "locale": "fr",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|min"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Min",
+            "parameters": [
+                "2"
+            ],
+            "message": "The doc must be at least 2 kilobytes."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer|min"
+            },
+            "data": {
+                "phone_code": "12"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Min",
+            "parameters": [
+                "2"
+            ],
+            "message": "The كود الدولة  must be at least 2."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "multiple_of"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "MultipleOf",
+            "parameters": [
+                "5"
+            ],
+            "message": "The كود الدولة  must be a multiple of 5."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "not_in"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "NotIn",
+            "parameters": [
+                "x",
+                "y"
+            ],
+            "message": "The selected كود الدولة  is invalid."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "not_regex"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "NotRegex",
+            "parameters": [
+                "/x/"
+            ],
+            "message": "The كود الدولة  format is invalid."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Numeric",
+            "parameters": [],
+            "message": "The كود الدولة  must be a number."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "password"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Password",
+            "parameters": [],
+            "message": "The password is incorrect."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "present"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Present",
+            "parameters": [],
+            "message": "The كود الدولة  field must be present."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "regex"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Regex",
+            "parameters": [
+                "/x/"
+            ],
+            "message": "The كود الدولة  format is invalid."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "The كود الدولة  field is required."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_if"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "RequiredIf",
+            "parameters": [
+                "type",
+                "admin"
+            ],
+            "message": "The كود الدولة  field is required when device type is admin."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_unless"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "RequiredUnless",
+            "parameters": [
+                "type",
+                "admin",
+                "client"
+            ],
+            "message": "The كود الدولة  field is required unless device type is in admin, client."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_with"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "RequiredWith",
+            "parameters": [
+                "email",
+                "phone"
+            ],
+            "message": "The كود الدولة  field is required when email / phone is present."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_with_all"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "RequiredWithAll",
+            "parameters": [
+                "email",
+                "phone"
+            ],
+            "message": "The كود الدولة  field is required when email / phone are present."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_without"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "RequiredWithout",
+            "parameters": [
+                "email"
+            ],
+            "message": "The كود الدولة  field is required when email is not present."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_without_all"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "RequiredWithoutAll",
+            "parameters": [
+                "email",
+                "phone"
+            ],
+            "message": "The كود الدولة  field is required when none of email / phone are present."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "prohibited"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Prohibited",
+            "parameters": [],
+            "message": "The كود الدولة  field is prohibited."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "prohibited_if"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "ProhibitedIf",
+            "parameters": [
+                "type",
+                "admin"
+            ],
+            "message": "The كود الدولة  field is prohibited when device type is admin."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "prohibited_unless"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "ProhibitedUnless",
+            "parameters": [
+                "type",
+                "admin"
+            ],
+            "message": "The كود الدولة  field is prohibited unless device type is in admin."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "same"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Same",
+            "parameters": [
+                "password_confirmation"
+            ],
+            "message": "The كود الدولة  and حقل تأكيد كلمة المرور must match."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|size"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Size",
+            "parameters": [
+                "5"
+            ],
+            "message": "The كود الدولة  must be 5."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|size"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Size",
+            "parameters": [
+                "5"
+            ],
+            "message": "The كود الدولة  must be 5 characters."
+        },
+        {
+            "locale": "fr",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|size"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Size",
+            "parameters": [
+                "5"
+            ],
+            "message": "The tags must contain 5 items."
+        },
+        {
+            "locale": "fr",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|size"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Size",
+            "parameters": [
+                "5"
+            ],
+            "message": "The doc must be 5 kilobytes."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "integer|size"
+            },
+            "data": {
+                "phone_code": "12"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Size",
+            "parameters": [
+                "5"
+            ],
+            "message": "The كود الدولة  must be 5."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "starts_with"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "StartsWith",
+            "parameters": [
+                "a"
+            ],
+            "message": "The كود الدولة  must start with one of the following: a."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "String",
+            "parameters": [],
+            "message": "The كود الدولة  must be a string."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "timezone"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Timezone",
+            "parameters": [],
+            "message": "The كود الدولة  must be a valid zone."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "unique"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Unique",
+            "parameters": [
+                "users",
+                "phone"
+            ],
+            "message": "The كود الدولة  has already been taken."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "uploaded"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Uploaded",
+            "parameters": [],
+            "message": "The كود الدولة  failed to upload."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "url"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Url",
+            "parameters": [],
+            "message": "The كود الدولة  format is invalid."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "uuid"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Uuid",
+            "parameters": [],
+            "message": "The كود الدولة  must be a valid UUID."
+        },
+        {
+            "locale": "fr",
+            "attribute": "amount",
+            "rules": {
+                "amount": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "The مقدار المال  field is required."
+        },
+        {
+            "locale": "fr",
+            "attribute": "someFieldName",
+            "rules": {
+                "someFieldName": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "The some field name field is required."
+        },
+        {
+            "locale": "fr",
+            "attribute": "ar.name",
+            "rules": {
+                "ar.name": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "The field dashboard.ar.name field is required."
+        },
+        {
+            "locale": "fr",
+            "attribute": "en.name",
+            "rules": {
+                "en.name": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "The field dashboard.en.name field is required."
+        },
+        {
+            "locale": "fr",
+            "attribute": "items.0.quantity",
+            "rules": {
+                "items.*.quantity": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "The quantity field is required."
+        },
+        {
+            "locale": "fr",
+            "attribute": "items.0.unknown_x",
+            "rules": {
+                "items.*.unknown_x": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "The items.0.unknown_x field is required."
+        },
+        {
+            "locale": "fr",
+            "attribute": "name",
+            "rules": {
+                "name": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "The حقل الاسم field is required."
+        },
+        {
+            "locale": "fr",
+            "attribute": "not_translated_field",
+            "rules": {
+                "not_translated_field": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "The not translated field field is required."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "in"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {
+                "phone_code.in": ":Attribute (:ATTRIBUTE) got :input"
+            },
+            "attributes": {},
+            "rule": "In",
+            "parameters": [
+                "a",
+                "b"
+            ],
+            "message": "كود الدولة  (كود الدولة ) got abc"
+        },
+        {
+            "locale": "fr",
+            "attribute": "someFieldName",
+            "rules": {
+                "someFieldName": "in"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {
+                "in": ":Attribute :ATTRIBUTE :input"
+            },
+            "attributes": {},
+            "rule": "In",
+            "parameters": [
+                "a"
+            ],
+            "message": "Some field name SOME FIELD NAME v"
+        },
+        {
+            "locale": "fr",
+            "attribute": "flag",
+            "rules": {
+                "flag": "required_if"
+            },
+            "data": {
+                "flag": true
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "RequiredIf",
+            "parameters": [
+                "flag",
+                "1"
+            ],
+            "message": "The flag field is required when flag is true."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_if"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "RequiredIf",
+            "parameters": [
+                "email",
+                "x"
+            ],
+            "message": "The كود الدولة  field is required when email is empty."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_if"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {
+                "required_if": ":other=:value :input"
+            },
+            "attributes": {},
+            "rule": "RequiredIf",
+            "parameters": [
+                "tags",
+                "x"
+            ],
+            "message": {
+                "exception": "ErrorException",
+                "text": "Array to string conversion"
+            }
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {
+                "phone_code.required": "custom :attribute"
+            },
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "custom كود الدولة "
+        },
+        {
+            "locale": "fr",
+            "attribute": "items.0.quantity",
+            "rules": {
+                "items.*.quantity": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {
+                "items.*.quantity.required": "wild :attribute"
+            },
+            "attributes": {},
+            "rule": "Required",
+            "parameters": [],
+            "message": "wild quantity"
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|max"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {
+                "max": {
+                    "string": "S:max",
+                    "numeric": "N:max"
+                }
+            },
+            "attributes": {},
+            "rule": "Max",
+            "parameters": [
+                "3"
+            ],
+            "message": "S3"
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {
+                "phone_code": "My Code"
+            },
+            "rule": "Required",
+            "parameters": [],
+            "message": "The My Code field is required."
+        },
+        {
+            "locale": "fr",
+            "attribute": "items.0.quantity",
+            "rules": {
+                "items.*.quantity": "required"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {
+                "items.*.quantity": "Qty"
+            },
+            "rule": "Required",
+            "parameters": [],
+            "message": "The Qty field is required."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "required_with"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {
+                "email": "Mail"
+            },
+            "rule": "RequiredWith",
+            "parameters": [
+                "email",
+                "phone_code"
+            ],
+            "message": "The كود الدولة  field is required when Mail / كود الدولة  is present."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|gt"
+            },
+            "data": {
+                "phone_code": "3"
+            },
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gt",
+            "parameters": [
+                "amount"
+            ],
+            "message": "The كود الدولة  must be greater than 7.50."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "string|gte"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Gte",
+            "parameters": [
+                "someFieldName"
+            ],
+            "message": "The كود الدولة  must be greater than or equal 1 characters."
+        },
+        {
+            "locale": "fr",
+            "attribute": "tags",
+            "rules": {
+                "tags": "array|lt"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Lt",
+            "parameters": [
+                "tags"
+            ],
+            "message": "The tags must have less than 3 items."
+        },
+        {
+            "locale": "fr",
+            "attribute": "doc",
+            "rules": {
+                "doc": "file|lte"
+            },
+            "data": [],
+            "filesKb": {
+                "doc": 120,
+                "doc2": 300
+            },
+            "messages": {},
+            "attributes": {},
+            "rule": "Lte",
+            "parameters": [
+                "doc2"
+            ],
+            "message": "The doc must be less than or equal 300 kilobytes."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "before"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Before",
+            "parameters": [
+                "tomorrow"
+            ],
+            "message": "The كود الدولة  must be a date before tomorrow."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "after"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "After",
+            "parameters": [
+                "start_at"
+            ],
+            "message": "The كود الدولة  must be a date after تاريخ البدء."
+        },
+        {
+            "locale": "fr",
+            "attribute": "start_at",
+            "rules": {
+                "start_at": "date|after_or_equal"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "AfterOrEqual",
+            "parameters": [
+                "2026-12-04 15:30:00"
+            ],
+            "message": "The تاريخ البدء must be a date after or equal to 2026-12-04 15:30:00."
+        },
+        {
+            "locale": "fr",
+            "attribute": "start_at",
+            "rules": {
+                "start_at": "date|before"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Before",
+            "parameters": [
+                "+1 day"
+            ],
+            "message": "The تاريخ البدء must be a date before +1 day."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "int|max"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "Max",
+            "parameters": [
+                "10"
+            ],
+            "message": "The كود الدولة  must not be greater than 10."
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "numeric|gt"
+            },
+            "data": {
+                "phone_code": 5,
+                "amount": 1234567.891
+            },
+            "filesKb": {},
+            "messages": {
+                "gt": ":input > :value"
+            },
+            "attributes": {},
+            "rule": "Gt",
+            "parameters": [
+                "amount"
+            ],
+            "message": "5 > 1234567.891"
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "in"
+            },
+            "data": {
+                "phone_code": null
+            },
+            "filesKb": {},
+            "messages": {
+                "in": "[:input]"
+            },
+            "attributes": {},
+            "rule": "In",
+            "parameters": [
+                "a"
+            ],
+            "message": "[empty]"
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "in"
+            },
+            "data": {
+                "phone_code": 2.5
+            },
+            "filesKb": {},
+            "messages": {
+                "in": "[:input] :values"
+            },
+            "attributes": {},
+            "rule": "In",
+            "parameters": [
+                "a",
+                "1"
+            ],
+            "message": "[2.5] a, 1"
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "in"
+            },
+            "data": {
+                "phone_code": false
+            },
+            "filesKb": {},
+            "messages": {
+                "in": "[:input] :values"
+            },
+            "attributes": {},
+            "rule": "In",
+            "parameters": [
+                "a",
+                "1"
+            ],
+            "message": "[false] a, 1"
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "no_such_rule"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {},
+            "attributes": {},
+            "rule": "NoSuchRule",
+            "parameters": [],
+            "message": "validation.no_such_rule"
+        },
+        {
+            "locale": "fr",
+            "attribute": "phone_code",
+            "rules": {
+                "phone_code": "dimensions"
+            },
+            "data": [],
+            "filesKb": {},
+            "messages": {
+                "dimensions": ":min_width x :max_height x :ratio"
+            },
+            "attributes": {},
+            "rule": "Dimensions",
+            "parameters": [
+                "min_width=100",
+                "max_height=50"
+            ],
+            "message": "100 x 50 x :ratio"
+        }
+    ]
+}

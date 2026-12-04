@@ -1,0 +1,14 @@
+RD-3 - Case-insensitive literals (/HEALTH served): integration test fails (rule R03)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.IntegrationTests/Ewan.IntegrationTests.csproj --no-build --filter-trait Category=S008
+(exit 2)
+failed Ewan.IntegrationTests.Api.ErrorPipelineTests.Literal_segments_are_case_sensitive (190ms)
+  Expected response.StatusCode to be HttpStatusCode.NotFound {value: 404}, but found HttpStatusCode.OK {value: 200}.
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) failed with 1 error(s) (5s 400ms)
+  total: 7
+  failed: 1
+  succeeded: 6
