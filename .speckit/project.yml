@@ -1,0 +1,50 @@
+# Ewan .NET backend — Spec Kit project config (read by speckit-run, deep-review, speckit-fix, story-loop)
+# No secrets in this file (design D19). Connection strings come from environment / user-secrets.
+
+specs_dir: specs
+story_id_pattern: '^[A-Za-z]+-0*(\d+)'
+
+arch_docs:
+  - docs/superpowers/specs/2026-12-04-ewan-dotnet-backend-design.md
+  - docs/dotnet-migration/analysis/10-contract-reconciliation.md
+  - docs/dotnet-migration/route-story-manifest.md
+  - .specify/memory/constitution.md
+
+src_dirs: [src]
+test_dirs: [tests]
+
+stack: dotnet
+review_profile: dotnet-efcore
+
+# --no-incremental is mandatory: an incremental build can report 0 warnings without recompiling.
+build: dotnet build Ewan.sln --no-incremental
+# Feature-scoped filters are used per story (quickstart.md §1); this is the whole-suite command.
+test: dotnet test Ewan.sln --no-build
+lint: dotnet format Ewan.sln --verify-no-changes
+
+smoke:
+  type: http-get
+  start: dotnet run --project src/Ewan.API/Ewan.API.csproj --no-launch-profile
+  ready_log: "Now listening"
+  endpoint: GET /health
+  success: "status 200 with body ok"
+  environments:
+    - name: local
+      env:
+        ASPNETCORE_ENVIRONMENT: Development
+
+graph_refresh: null
+graph_out_dir: null
+
+default_branch: main
+commit_convention: "S-XXX: <Title> — <summary>"
+remotes:
+  - name: origin
+    repo: ahmedmostafa-cell/Ewan-DotNet
+  # - name: new-origin            # add when AppGenesis-EG/Ewan-DotNet is created by an org admin
+  #   repo: AppGenesis-EG/Ewan-DotNet
+
+ship:
+  auto_commit: true
+  auto_push: true
+  auto_pr: true
