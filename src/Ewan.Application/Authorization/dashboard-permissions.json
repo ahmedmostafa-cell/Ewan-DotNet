@@ -1,0 +1,1395 @@
+[
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/about",
+  "access": "permission",
+  "key": "about.index",
+  "action": "About/AboutController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/about",
+  "access": "permission",
+  "key": "about.store",
+  "action": "About/AboutController@store"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/about/{about}",
+  "access": "permission",
+  "key": "about.destroy",
+  "action": "About/AboutController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/about/{about}",
+  "access": "permission",
+  "key": "about.show",
+  "action": "About/AboutController@show"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/dashboard/about/{about}",
+  "access": "permission",
+  "key": "about.update",
+  "action": "About/AboutController@update"
+ },
+ {
+  "method": "PUT",
+  "uri": "/api/dashboard/about/{about}",
+  "access": "permission",
+  "key": "about.update",
+  "action": "About/AboutController@update"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/admin_side_bar",
+  "access": "staff",
+  "key": null,
+  "action": "Manager/ManagerController@sideBar"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/all_reject_reason",
+  "access": "permission",
+  "key": "reject_reason.index",
+  "action": "RejectReason/RejectReasonController@all_reason"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/category",
+  "access": "permission",
+  "key": "category.index",
+  "action": "Category/CategoryController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/category",
+  "access": "permission",
+  "key": "category.store",
+  "action": "Category/CategoryController@store"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/category/{category}",
+  "access": "permission",
+  "key": "category.destroy",
+  "action": "Category/CategoryController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/category/{category}",
+  "access": "permission",
+  "key": "category.show",
+  "action": "Category/CategoryController@show"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/dashboard/category/{category}",
+  "access": "permission",
+  "key": "category.update",
+  "action": "Category/CategoryController@update"
+ },
+ {
+  "method": "PUT",
+  "uri": "/api/dashboard/category/{category}",
+  "access": "permission",
+  "key": "category.update",
+  "action": "Category/CategoryController@update"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/category/{id}/get_root",
+  "access": "permission",
+  "key": "category.index",
+  "action": "Category/CategoryController@getRoot"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/category/{id}/products",
+  "access": "permission",
+  "key": "products.index",
+  "action": "Product/ProductController@products"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/category_tree",
+  "access": "permission",
+  "key": "category.index",
+  "action": "Category/CategoryController@categoryTree"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/change_password",
+  "access": "staff",
+  "key": null,
+  "action": "Profile/ProfileController@changePassword"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/change_status/{Withdrawal_request_id}",
+  "access": "permission",
+  "key": "withdrawals.update",
+  "action": "Wallet/WithdrawalController@changeStatus"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/charge/{user_id}",
+  "access": "permission",
+  "key": "wallet.update",
+  "action": "Wallet/WalletController@charge"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/cities",
+  "access": "permission",
+  "key": "cities.index",
+  "action": "City/CityController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/cities",
+  "access": "permission",
+  "key": "cities.store",
+  "action": "City/CityController@store"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/cities/{city}",
+  "access": "permission",
+  "key": "cities.destroy",
+  "action": "City/CityController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/cities/{city}",
+  "access": "permission",
+  "key": "cities.show",
+  "action": "City/CityController@show"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/dashboard/cities/{city}",
+  "access": "permission",
+  "key": "cities.update",
+  "action": "City/CityController@update"
+ },
+ {
+  "method": "PUT",
+  "uri": "/api/dashboard/cities/{city}",
+  "access": "permission",
+  "key": "cities.update",
+  "action": "City/CityController@update"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/cities_without_pagination",
+  "access": "permission",
+  "key": "cities.index",
+  "action": "City/CityController@getCitiesWithoutPagination"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/city/{city}/districts",
+  "access": "permission",
+  "key": "cities.index",
+  "action": "City/CityController@getDistricts"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/client",
+  "access": "permission",
+  "key": "client.index",
+  "action": "Client/ClientController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/client",
+  "access": "permission",
+  "key": "client.store",
+  "action": "Client/ClientController@store"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/client/{client}",
+  "access": "permission",
+  "key": "client.destroy",
+  "action": "Client/ClientController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/client/{client}",
+  "access": "permission",
+  "key": "client.show",
+  "action": "Client/ClientController@show"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/dashboard/client/{client}",
+  "access": "permission",
+  "key": "client.update",
+  "action": "Client/ClientController@update"
+ },
+ {
+  "method": "PUT",
+  "uri": "/api/dashboard/client/{client}",
+  "access": "permission",
+  "key": "client.update",
+  "action": "Client/ClientController@update"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/client_orders/{id}",
+  "access": "permission",
+  "key": "client.index",
+  "action": "Client/ClientController@ClientOrders"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/clients_without_pagination",
+  "access": "permission",
+  "key": "client.index",
+  "action": "Client/ClientController@getClientsWithoutPagination"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/color",
+  "access": "permission",
+  "key": "color.index",
+  "action": "Color/ColorController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/color",
+  "access": "permission",
+  "key": "color.store",
+  "action": "Color/ColorController@store"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/color/{color}",
+  "access": "permission",
+  "key": "color.destroy",
+  "action": "Color/ColorController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/color/{color}",
+  "access": "permission",
+  "key": "color.show",
+  "action": "Color/ColorController@show"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/dashboard/color/{color}",
+  "access": "permission",
+  "key": "color.update",
+  "action": "Color/ColorController@update"
+ },
+ {
+  "method": "PUT",
+  "uri": "/api/dashboard/color/{color}",
+  "access": "permission",
+  "key": "color.update",
+  "action": "Color/ColorController@update"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/colors_without_pagination",
+  "access": "permission",
+  "key": "color.index",
+  "action": "Color/ColorController@getColorsWithoutPagination"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/countries",
+  "access": "permission",
+  "key": "countries.index",
+  "action": "Country/CountryController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/countries",
+  "access": "permission",
+  "key": "countries.store",
+  "action": "Country/CountryController@store"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/countries/{country}",
+  "access": "permission",
+  "key": "countries.destroy",
+  "action": "Country/CountryController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/countries/{country}",
+  "access": "permission",
+  "key": "countries.show",
+  "action": "Country/CountryController@show"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/dashboard/countries/{country}",
+  "access": "permission",
+  "key": "countries.update",
+  "action": "Country/CountryController@update"
+ },
+ {
+  "method": "PUT",
+  "uri": "/api/dashboard/countries/{country}",
+  "access": "permission",
+  "key": "countries.update",
+  "action": "Country/CountryController@update"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/countries_without_pagination",
+  "access": "permission",
+  "key": "countries.index",
+  "action": "Country/CountryController@getCountriesWithoutPagination"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/country/{country}/cities",
+  "access": "permission",
+  "key": "countries.index",
+  "action": "Country/CountryController@getCities"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/coupon",
+  "access": "permission",
+  "key": "coupon.index",
+  "action": "Coupon/CouponController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/coupon",
+  "access": "permission",
+  "key": "coupon.store",
+  "action": "Coupon/CouponController@store"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/coupon/{coupon}",
+  "access": "permission",
+  "key": "coupon.destroy",
+  "action": "Coupon/CouponController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/coupon/{coupon}",
+  "access": "permission",
+  "key": "coupon.show",
+  "action": "Coupon/CouponController@show"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/dashboard/coupon/{coupon}",
+  "access": "permission",
+  "key": "coupon.update",
+  "action": "Coupon/CouponController@update"
+ },
+ {
+  "method": "PUT",
+  "uri": "/api/dashboard/coupon/{coupon}",
+  "access": "permission",
+  "key": "coupon.update",
+  "action": "Coupon/CouponController@update"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/delete_provider_category",
+  "access": "permission",
+  "key": "provider.update",
+  "action": "Provider/ProviderController@delete_provider_category"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/districts",
+  "access": "permission",
+  "key": "districts.index",
+  "action": "District/DistrictController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/districts",
+  "access": "permission",
+  "key": "districts.store",
+  "action": "District/DistrictController@store"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/districts/{district}",
+  "access": "permission",
+  "key": "districts.destroy",
+  "action": "District/DistrictController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/districts/{district}",
+  "access": "permission",
+  "key": "districts.show",
+  "action": "District/DistrictController@show"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/dashboard/districts/{district}",
+  "access": "permission",
+  "key": "districts.update",
+  "action": "District/DistrictController@update"
+ },
+ {
+  "method": "PUT",
+  "uri": "/api/dashboard/districts/{district}",
+  "access": "permission",
+  "key": "districts.update",
+  "action": "District/DistrictController@update"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/districts_without_pagination",
+  "access": "permission",
+  "key": "districts.index",
+  "action": "District/DistrictController@getDistrictsWithoutPagination"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/feature",
+  "access": "permission",
+  "key": "feature.index",
+  "action": "Feature/FeatureController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/feature",
+  "access": "permission",
+  "key": "feature.store",
+  "action": "Feature/FeatureController@store"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/feature/{feature}",
+  "access": "permission",
+  "key": "feature.destroy",
+  "action": "Feature/FeatureController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/feature/{feature}",
+  "access": "permission",
+  "key": "feature.show",
+  "action": "Feature/FeatureController@show"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/dashboard/feature/{feature}",
+  "access": "permission",
+  "key": "feature.update",
+  "action": "Feature/FeatureController@update"
+ },
+ {
+  "method": "PUT",
+  "uri": "/api/dashboard/feature/{feature}",
+  "access": "permission",
+  "key": "feature.update",
+  "action": "Feature/FeatureController@update"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/feature/{feature}/values",
+  "access": "permission",
+  "key": "feature.update",
+  "action": "Feature/FeatureController@addValueToFeature"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/feature/{feature}/values/{value}",
+  "access": "permission",
+  "key": "feature.destroy",
+  "action": "Feature/FeatureController@deleteValue"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/get_all_category",
+  "access": "permission",
+  "key": "category.index",
+  "action": "Category/CategoryController@getAllCategory"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/get_all_main_category",
+  "access": "permission",
+  "key": "category.index",
+  "action": "Category/CategoryController@getAllMainCategory"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/get_categories_features",
+  "access": "permission",
+  "key": "category.index",
+  "action": "Category/CategoryController@getCategoriesFeatures"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/get_my_control_permissions",
+  "access": "staff",
+  "key": null,
+  "action": "Manager/ManagerController@getMyControlPermissions"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/get_my_permissions",
+  "access": "staff",
+  "key": null,
+  "action": "Manager/ManagerController@getMyPermissions"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/login",
+  "access": "anonymous",
+  "key": null,
+  "action": "Auth/AuthController@login"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/logout",
+  "access": "staff",
+  "key": null,
+  "action": "Auth/AuthController@logout"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/managers",
+  "access": "permission",
+  "key": "managers.index",
+  "action": "Manager/ManagerController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/managers",
+  "access": "permission",
+  "key": "managers.store",
+  "action": "Manager/ManagerController@store"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/managers/{manager}",
+  "access": "permission",
+  "key": "managers.destroy",
+  "action": "Manager/ManagerController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/managers/{manager}",
+  "access": "permission",
+  "key": "managers.show",
+  "action": "Manager/ManagerController@show"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/dashboard/managers/{manager}",
+  "access": "permission",
+  "key": "managers.update",
+  "action": "Manager/ManagerController@update"
+ },
+ {
+  "method": "PUT",
+  "uri": "/api/dashboard/managers/{manager}",
+  "access": "permission",
+  "key": "managers.update",
+  "action": "Manager/ManagerController@update"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/managers/{manager}/active",
+  "access": "permission",
+  "key": "managers.update",
+  "action": "Manager/ManagerController@active"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/managers_without_pagination",
+  "access": "permission",
+  "key": "managers.index",
+  "action": "Manager/ManagerController@getManagersWithoutPagination"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/notifications",
+  "access": "staff",
+  "key": null,
+  "action": "Notification/NotificationController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/notifications",
+  "access": "permission",
+  "key": "notifications.store",
+  "action": "Notification/NotificationController@store"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/notifications/{notification}",
+  "access": "staff",
+  "key": null,
+  "action": "Notification/NotificationController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/notifications/{notification}",
+  "access": "staff",
+  "key": null,
+  "action": "Notification/NotificationController@show"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/orders",
+  "access": "permission",
+  "key": "orders.index",
+  "action": "Order/OrderController@index"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/orders/{order}",
+  "access": "permission",
+  "key": "orders.destroy",
+  "action": "Order/OrderController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/orders/{order}",
+  "access": "permission",
+  "key": "orders.show",
+  "action": "Order/OrderController@show"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/permission",
+  "access": "permission",
+  "key": "permission.index",
+  "action": "Permission/PermissionController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/permission",
+  "access": "permission",
+  "key": "permission.store",
+  "action": "Permission/PermissionController@store"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/permission/{permission}",
+  "access": "permission",
+  "key": "permission.destroy",
+  "action": "Permission/PermissionController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/permission/{permission}",
+  "access": "permission",
+  "key": "permission.show",
+  "action": "Permission/PermissionController@show"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/dashboard/permission/{permission}",
+  "access": "permission",
+  "key": "permission.update",
+  "action": "Permission/PermissionController@update"
+ },
+ {
+  "method": "PUT",
+  "uri": "/api/dashboard/permission/{permission}",
+  "access": "permission",
+  "key": "permission.update",
+  "action": "Permission/PermissionController@update"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/permission_category",
+  "access": "permission",
+  "key": "permission_category.index",
+  "action": "Permission/PermissionCategoryController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/permission_category",
+  "access": "permission",
+  "key": "permission_category.store",
+  "action": "Permission/PermissionCategoryController@store"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/permission_category/{permission_category}",
+  "access": "permission",
+  "key": "permission_category.destroy",
+  "action": "Permission/PermissionCategoryController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/permission_category/{permission_category}",
+  "access": "permission",
+  "key": "permission_category.show",
+  "action": "Permission/PermissionCategoryController@show"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/dashboard/permission_category/{permission_category}",
+  "access": "permission",
+  "key": "permission_category.update",
+  "action": "Permission/PermissionCategoryController@update"
+ },
+ {
+  "method": "PUT",
+  "uri": "/api/dashboard/permission_category/{permission_category}",
+  "access": "permission",
+  "key": "permission_category.update",
+  "action": "Permission/PermissionCategoryController@update"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/permission_category_not_paginated",
+  "access": "permission",
+  "key": "permission_category.index",
+  "action": "Permission/PermissionCategoryController@indexNotPaginated"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/permission_label",
+  "access": "permission",
+  "key": "permission_label.index",
+  "action": "Permission/PermissionLabelController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/permission_label",
+  "access": "permission",
+  "key": "permission_label.store",
+  "action": "Permission/PermissionLabelController@store"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/permission_label/{permission_label}",
+  "access": "permission",
+  "key": "permission_label.destroy",
+  "action": "Permission/PermissionLabelController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/permission_label/{permission_label}",
+  "access": "permission",
+  "key": "permission_label.show",
+  "action": "Permission/PermissionLabelController@show"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/dashboard/permission_label/{permission_label}",
+  "access": "permission",
+  "key": "permission_label.update",
+  "action": "Permission/PermissionLabelController@update"
+ },
+ {
+  "method": "PUT",
+  "uri": "/api/dashboard/permission_label/{permission_label}",
+  "access": "permission",
+  "key": "permission_label.update",
+  "action": "Permission/PermissionLabelController@update"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/permission_label_not_paginated",
+  "access": "permission",
+  "key": "permission_label.index",
+  "action": "Permission/PermissionLabelController@indexNotPaginated"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/permission_not_paginated",
+  "access": "permission",
+  "key": "permission.index",
+  "action": "Permission/PermissionController@indexNotPaginated"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/privacy",
+  "access": "permission",
+  "key": "privacy.index",
+  "action": "Privacy/PrivacyController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/privacy",
+  "access": "permission",
+  "key": "privacy.store",
+  "action": "Privacy/PrivacyController@store"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/privacy/{privacy}",
+  "access": "permission",
+  "key": "privacy.destroy",
+  "action": "Privacy/PrivacyController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/privacy/{privacy}",
+  "access": "permission",
+  "key": "privacy.show",
+  "action": "Privacy/PrivacyController@show"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/dashboard/privacy/{privacy}",
+  "access": "permission",
+  "key": "privacy.update",
+  "action": "Privacy/PrivacyController@update"
+ },
+ {
+  "method": "PUT",
+  "uri": "/api/dashboard/privacy/{privacy}",
+  "access": "permission",
+  "key": "privacy.update",
+  "action": "Privacy/PrivacyController@update"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/products",
+  "access": "permission",
+  "key": "products.index",
+  "action": "Product/ProductController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/products",
+  "access": "permission",
+  "key": "products.store",
+  "action": "Product/ProductController@store"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/products/images/{image}",
+  "access": "permission",
+  "key": "products.destroy",
+  "action": "Product/ProductController@deleteProductDetailsImage"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/products/{product}",
+  "access": "permission",
+  "key": "products.destroy",
+  "action": "Product/ProductController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/products/{product}",
+  "access": "permission",
+  "key": "products.show",
+  "action": "Product/ProductController@show"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/dashboard/products/{product}",
+  "access": "permission",
+  "key": "products.update",
+  "action": "Product/ProductController@update"
+ },
+ {
+  "method": "PUT",
+  "uri": "/api/dashboard/products/{product}",
+  "access": "permission",
+  "key": "products.update",
+  "action": "Product/ProductController@update"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/products/{product}/details/{detail}",
+  "access": "permission",
+  "key": "products.destroy",
+  "action": "Product/ProductController@deleteProductDetail"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/dashboard/products/{product}/details/{detail}",
+  "access": "permission",
+  "key": "products.update",
+  "action": "Product/ProductController@updateQuantity"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/products_without_paginate",
+  "access": "permission",
+  "key": "products.index",
+  "action": "Product/ProductController@productsWithoutPaginate"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/profile",
+  "access": "staff",
+  "key": null,
+  "action": "Profile/ProfileController@show"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/provider",
+  "access": "permission",
+  "key": "provider.index",
+  "action": "Provider/ProviderController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/provider",
+  "access": "permission",
+  "key": "provider.store",
+  "action": "Provider/ProviderController@store"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/provider/{provider}",
+  "access": "permission",
+  "key": "provider.destroy",
+  "action": "Provider/ProviderController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/provider/{provider}",
+  "access": "permission",
+  "key": "provider.show",
+  "action": "Provider/ProviderController@show"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/dashboard/provider/{provider}",
+  "access": "permission",
+  "key": "provider.update",
+  "action": "Provider/ProviderController@update"
+ },
+ {
+  "method": "PUT",
+  "uri": "/api/dashboard/provider/{provider}",
+  "access": "permission",
+  "key": "provider.update",
+  "action": "Provider/ProviderController@update"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/provider_orders/{id}",
+  "access": "permission",
+  "key": "provider.index",
+  "action": "Provider/ProviderController@providerOrders"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/provider_products/{id}",
+  "access": "permission",
+  "key": "provider.index",
+  "action": "Provider/ProviderController@products"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/providers_without_pagination",
+  "access": "permission",
+  "key": "provider.index",
+  "action": "Provider/ProviderController@getProvidersWithoutPagination"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/rate_titles",
+  "access": "permission",
+  "key": "rate_titles.index",
+  "action": "RateTitle/RateTitleController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/rate_titles",
+  "access": "permission",
+  "key": "rate_titles.store",
+  "action": "RateTitle/RateTitleController@store"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/rate_titles/{rate_title}",
+  "access": "permission",
+  "key": "rate_titles.destroy",
+  "action": "RateTitle/RateTitleController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/rate_titles/{rate_title}",
+  "access": "permission",
+  "key": "rate_titles.show",
+  "action": "RateTitle/RateTitleController@show"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/dashboard/rate_titles/{rate_title}",
+  "access": "permission",
+  "key": "rate_titles.update",
+  "action": "RateTitle/RateTitleController@update"
+ },
+ {
+  "method": "PUT",
+  "uri": "/api/dashboard/rate_titles/{rate_title}",
+  "access": "permission",
+  "key": "rate_titles.update",
+  "action": "RateTitle/RateTitleController@update"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/rates",
+  "access": "permission",
+  "key": "rates.index",
+  "action": "Rate/RateController@index"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/rates/{rate}",
+  "access": "permission",
+  "key": "rates.destroy",
+  "action": "Rate/RateController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/rates/{rate}",
+  "access": "permission",
+  "key": "rates.show",
+  "action": "Rate/RateController@show"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/reject_reason",
+  "access": "permission",
+  "key": "reject_reason.index",
+  "action": "RejectReason/RejectReasonController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/reject_reason",
+  "access": "permission",
+  "key": "reject_reason.store",
+  "action": "RejectReason/RejectReasonController@store"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/reject_reason/{reject_reason}",
+  "access": "permission",
+  "key": "reject_reason.destroy",
+  "action": "RejectReason/RejectReasonController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/reject_reason/{reject_reason}",
+  "access": "permission",
+  "key": "reject_reason.show",
+  "action": "RejectReason/RejectReasonController@show"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/dashboard/reject_reason/{reject_reason}",
+  "access": "permission",
+  "key": "reject_reason.update",
+  "action": "RejectReason/RejectReasonController@update"
+ },
+ {
+  "method": "PUT",
+  "uri": "/api/dashboard/reject_reason/{reject_reason}",
+  "access": "permission",
+  "key": "reject_reason.update",
+  "action": "RejectReason/RejectReasonController@update"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/return_orders",
+  "access": "permission",
+  "key": "return_orders.index",
+  "action": "Order/ReturnOrderController@index"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/return_orders/{return_order}",
+  "access": "permission",
+  "key": "return_orders.show",
+  "action": "Order/ReturnOrderController@show"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/role",
+  "access": "permission",
+  "key": "role.index",
+  "action": "Role/RoleController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/role",
+  "access": "permission",
+  "key": "role.store",
+  "action": "Role/RoleController@store"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/role/{role}",
+  "access": "permission",
+  "key": "role.destroy",
+  "action": "Role/RoleController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/role/{role}",
+  "access": "permission",
+  "key": "role.show",
+  "action": "Role/RoleController@show"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/dashboard/role/{role}",
+  "access": "permission",
+  "key": "role.update",
+  "action": "Role/RoleController@update"
+ },
+ {
+  "method": "PUT",
+  "uri": "/api/dashboard/role/{role}",
+  "access": "permission",
+  "key": "role.update",
+  "action": "Role/RoleController@update"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/role_not_paginated",
+  "access": "permission",
+  "key": "role.index",
+  "action": "Role/RoleController@indexNotPaginated"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/settings",
+  "access": "permission",
+  "key": "settings.index",
+  "action": "Setting/SettingController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/settings",
+  "access": "permission",
+  "key": "settings.store",
+  "action": "Setting/SettingController@store"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/size",
+  "access": "permission",
+  "key": "size.index",
+  "action": "Size/SizeController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/size",
+  "access": "permission",
+  "key": "size.store",
+  "action": "Size/SizeController@store"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/size/{size}",
+  "access": "permission",
+  "key": "size.destroy",
+  "action": "Size/SizeController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/size/{size}",
+  "access": "permission",
+  "key": "size.show",
+  "action": "Size/SizeController@show"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/dashboard/size/{size}",
+  "access": "permission",
+  "key": "size.update",
+  "action": "Size/SizeController@update"
+ },
+ {
+  "method": "PUT",
+  "uri": "/api/dashboard/size/{size}",
+  "access": "permission",
+  "key": "size.update",
+  "action": "Size/SizeController@update"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/sizes_without_pagination",
+  "access": "permission",
+  "key": "size.index",
+  "action": "Size/SizeController@getSizesWithoutPagination"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/slider",
+  "access": "permission",
+  "key": "slider.index",
+  "action": "Slider/SliderController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/slider",
+  "access": "permission",
+  "key": "slider.store",
+  "action": "Slider/SliderController@store"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/slider/{slider}",
+  "access": "permission",
+  "key": "slider.destroy",
+  "action": "Slider/SliderController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/slider/{slider}",
+  "access": "permission",
+  "key": "slider.show",
+  "action": "Slider/SliderController@show"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/dashboard/slider/{slider}",
+  "access": "permission",
+  "key": "slider.update",
+  "action": "Slider/SliderController@update"
+ },
+ {
+  "method": "PUT",
+  "uri": "/api/dashboard/slider/{slider}",
+  "access": "permission",
+  "key": "slider.update",
+  "action": "Slider/SliderController@update"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/statistics",
+  "access": "staff",
+  "key": null,
+  "action": "Home/HomeController@index"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/terms",
+  "access": "permission",
+  "key": "terms.index",
+  "action": "Term/TermController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/terms",
+  "access": "permission",
+  "key": "terms.store",
+  "action": "Term/TermController@store"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/terms/{term}",
+  "access": "permission",
+  "key": "terms.destroy",
+  "action": "Term/TermController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/terms/{term}",
+  "access": "permission",
+  "key": "terms.show",
+  "action": "Term/TermController@show"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/dashboard/terms/{term}",
+  "access": "permission",
+  "key": "terms.update",
+  "action": "Term/TermController@update"
+ },
+ {
+  "method": "PUT",
+  "uri": "/api/dashboard/terms/{term}",
+  "access": "permission",
+  "key": "terms.update",
+  "action": "Term/TermController@update"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/transactions/{user_id}",
+  "access": "permission",
+  "key": "wallet.index",
+  "action": "Wallet/WalletController@transactions"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/unread-notification-count",
+  "access": "staff",
+  "key": null,
+  "action": "Notification/NotificationController@unreadNotificationCount"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/update_profile",
+  "access": "staff",
+  "key": null,
+  "action": "Profile/ProfileController@update"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/users",
+  "access": "permission",
+  "key": "users.index",
+  "action": "User/UserController@index"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/withdrawals",
+  "access": "permission",
+  "key": "withdrawals.index",
+  "action": "Wallet/WithdrawalController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/withdrawals",
+  "access": "permission",
+  "key": "withdrawals.store",
+  "action": "Wallet/WithdrawalController@store"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/withdrawals/{withdrawal}",
+  "access": "permission",
+  "key": "withdrawals.destroy",
+  "action": "Wallet/WithdrawalController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/withdrawals/{withdrawal}",
+  "access": "permission",
+  "key": "withdrawals.show",
+  "action": "Wallet/WithdrawalController@show"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/dashboard/withdrawals/{withdrawal}",
+  "access": "permission",
+  "key": "withdrawals.update",
+  "action": "Wallet/WithdrawalController@update"
+ },
+ {
+  "method": "PUT",
+  "uri": "/api/dashboard/withdrawals/{withdrawal}",
+  "access": "permission",
+  "key": "withdrawals.update",
+  "action": "Wallet/WithdrawalController@update"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/{notification}/read_notification",
+  "access": "staff",
+  "key": null,
+  "action": "Notification/NotificationController@readNotification"
+ }
+]

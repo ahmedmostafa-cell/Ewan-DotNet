@@ -14,6 +14,7 @@
   <ItemGroup>
     <EmbeddedResource Include="Localization/Lang/ar.json" LogicalName="Ewan.Application.Localization.Lang.ar.json" />
     <EmbeddedResource Include="Localization/Lang/en.json" LogicalName="Ewan.Application.Localization.Lang.en.json" />
+    <EmbeddedResource Include="Authorization/dashboard-permissions.json" LogicalName="Ewan.Application.Authorization.dashboard-permissions.json" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Ewan.UnitTests" />

@@ -1,0 +1,34 @@
+Running tests from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+failed Ewan.UnitTests.Authorization.DashboardAuthorizationFilterTests.Requests_without_a_catalogued_endpoint_are_refused (145ms)
+  from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+  Expected a <Ewan.Application.Errors.HttpStatusException> to be thrown, but no exception was thrown.
+    at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at AwesomeAssertions.Specialized.DelegateAssertionsBase`2.<>c__DisplayClass8_0`1.<ThrowInternal>b__0(AssertionChain chain)
+    at AwesomeAssertions.Execution.AssertionChain.WithExpectation(String message, Action`1 chain, Object[] args)
+    at AwesomeAssertions.Execution.AssertionChain.WithExpectation(String message, Object arg1, Action`1 chain)
+    at AwesomeAssertions.Specialized.DelegateAssertionsBase`2.ThrowInternal[TException](Exception exception, String because, Object[] becauseArgs)
+    at AwesomeAssertions.Specialized.AsyncFunctionAssertions`2.ThrowAsync[TException](String because, Object[] becauseArgs)
+    at Ewan.UnitTests.Authorization.DashboardAuthorizationFilterTests.Requests_without_a_catalogued_endpoint_are_refused() in D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\Authorization\DashboardAuthorizationFilterTests.cs:43
+    --- End of stack trace from previous location ---
+failed Ewan.UnitTests.Authorization.DashboardAuthorizationTests.The_gate_refuses_unmapped_routes_and_unpermitted_users_and_authenticates_only_when_needed (186ms)
+  from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+  Expected a <Ewan.Application.Errors.HttpStatusException> to be thrown, but no exception was thrown.
+    at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at AwesomeAssertions.Specialized.DelegateAssertionsBase`2.<>c__DisplayClass8_0`1.<ThrowInternal>b__0(AssertionChain chain)
+    at AwesomeAssertions.Execution.AssertionChain.WithExpectation(String message, Action`1 chain, Object[] args)
+    at AwesomeAssertions.Execution.AssertionChain.WithExpectation(String message, Object arg1, Action`1 chain)
+    at AwesomeAssertions.Specialized.DelegateAssertionsBase`2.ThrowInternal[TException](Exception exception, String because, Object[] becauseArgs)
+    at AwesomeAssertions.Specialized.AsyncFunctionAssertions`2.ThrowAsync[TException](String because, Object[] becauseArgs)
+    at Ewan.UnitTests.Authorization.DashboardAuthorizationTests.Refused(Func`1 act) in D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\Authorization\DashboardAuthorizationTests.cs:130
+    at Ewan.UnitTests.Authorization.DashboardAuthorizationTests.The_gate_refuses_unmapped_routes_and_unpermitted_users_and_authenticates_only_when_needed() in D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\Authorization\DashboardAuthorizationTests.cs:124
+    --- End of stack trace from previous location ---
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 2 error(s) (3s 308ms)
+Exit code: 2
+
+Test run summary: Failed!
+  total: 34
+  failed: 2
+  succeeded: 32
+  skipped: 0
+  duration: 5s 503ms
+Test run completed with non-success exit code: 2 (see: https://aka.ms/testingplatform/exitcodes)

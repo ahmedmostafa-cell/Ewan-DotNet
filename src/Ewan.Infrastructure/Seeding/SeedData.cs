@@ -62,4 +62,69 @@ internal static class SeedData
     public static readonly (string Ar, string En)[] RateTitles = [("ممتاز", "Excellent"), ("جيد", "Good"), ("سيئ", "Poor")];
 
     public static readonly string[] AgentNames = ["Saeed", "Majed", "Hamad", "Turki", "Nasser", "Bandar", "Rakan", "Zayed"];
+
+    /// <summary>Permission labels (sidebar groups) and the catalog resources under each (R-03).</summary>
+    public static readonly (string Key, string Icon, string Ar, string En, string[] Resources)[] PermissionLabels =
+    [
+        ("settings", "fa-cog", "الإعدادات", "Settings", ["countries", "cities", "districts", "settings", "about", "terms", "privacy", "slider", "reject_reason", "rate_titles"]),
+        ("catalogue", "fa-box", "الكتالوج", "Catalogue", ["category", "color", "size", "feature", "products"]),
+        ("users", "fa-users", "المستخدمون", "Users", ["client", "provider", "users", "managers"]),
+        ("orders", "fa-shopping-cart", "الطلبات", "Orders", ["orders", "return_orders", "rates", "coupon", "notifications"]),
+        ("finance", "fa-wallet", "المالية", "Finance", ["wallet", "withdrawals"]),
+        ("access", "fa-lock", "الصلاحيات", "Access", ["role", "permission", "permission_category", "permission_label"]),
+    ];
+
+    /// <summary>The accountant: orders and money, read-only except withdrawal decisions.</summary>
+    public static readonly HashSet<string> AccountantKeys = new(StringComparer.Ordinal)
+    {
+        "orders.index", "orders.show", "return_orders.index", "return_orders.show", "rates.index", "client.index", "client.show",
+        "provider.index", "provider.show", "wallet.index", "withdrawals.index", "withdrawals.show", "withdrawals.update",
+    };
+
+    private static readonly Dictionary<string, (string Ar, string En)> Resources = new(StringComparer.Ordinal)
+    {
+        ["countries"] = ("الدول", "Countries"),
+        ["cities"] = ("المدن", "Cities"),
+        ["districts"] = ("الأحياء", "Districts"),
+        ["settings"] = ("الإعدادات", "Settings"),
+        ["about"] = ("من نحن", "About"),
+        ["terms"] = ("الشروط", "Terms"),
+        ["privacy"] = ("الخصوصية", "Privacy"),
+        ["slider"] = ("البنرات", "Sliders"),
+        ["reject_reason"] = ("أسباب الرفض", "Reject reasons"),
+        ["rate_titles"] = ("عناوين التقييم", "Rating titles"),
+        ["category"] = ("الأقسام", "Categories"),
+        ["color"] = ("الألوان", "Colors"),
+        ["size"] = ("المقاسات", "Sizes"),
+        ["feature"] = ("الخصائص", "Features"),
+        ["products"] = ("المنتجات", "Products"),
+        ["client"] = ("العملاء", "Clients"),
+        ["provider"] = ("المتاجر", "Providers"),
+        ["users"] = ("المستخدمون", "Users"),
+        ["managers"] = ("المشرفون", "Managers"),
+        ["orders"] = ("الطلبات", "Orders"),
+        ["return_orders"] = ("المرتجعات", "Returns"),
+        ["rates"] = ("التقييمات", "Ratings"),
+        ["coupon"] = ("الكوبونات", "Coupons"),
+        ["notifications"] = ("الإشعارات", "Notifications"),
+        ["wallet"] = ("المحافظ", "Wallets"),
+        ["withdrawals"] = ("طلبات السحب", "Withdrawals"),
+        ["role"] = ("الأدوار", "Roles"),
+        ["permission"] = ("الصلاحيات", "Permissions"),
+        ["permission_category"] = ("أقسام الصلاحيات", "Permission categories"),
+        ["permission_label"] = ("مجموعات الصلاحيات", "Permission groups"),
+    };
+
+    public static (string Ar, string En) ResourceTitle(string resource) =>
+        Resources.TryGetValue(resource, out var title) ? title : (resource, resource);
+
+    public static (string Ar, string En) ActionTitle(string action) => action switch
+    {
+        "index" => ("عرض", "View"),
+        "show" => ("تفاصيل", "Details of"),
+        "store" => ("إضافة", "Add"),
+        "update" => ("تعديل", "Edit"),
+        "destroy" => ("حذف", "Delete"),
+        _ => (action, action),
+    };
 }

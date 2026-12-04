@@ -57,7 +57,8 @@ public sealed class NewSchemaTests(NewSchemaFixture db) : IClassFixture<NewSchem
         await using var context = db.CreateContext();
 
         (await context.Database.GetPendingMigrationsAsync(Ct)).Should().BeEmpty();
-        (await context.Database.GetAppliedMigrationsAsync(Ct)).Should().ContainSingle().Which.Should().EndWith("_InitialSchema");
+        (await context.Database.GetAppliedMigrationsAsync(Ct)).Should().Equal(context.Database.GetMigrations())
+            .And.Contain(m => m.EndsWith("_InitialSchema", StringComparison.Ordinal));
         context.Database.HasPendingModelChanges().Should().BeFalse("every model change needs a migration");
         var tables = await context.Database.SqlQueryRaw<string>(
             "SELECT TABLE_NAME AS Value FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME <> '__EFMigrationsHistory'")

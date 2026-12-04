@@ -2003,6 +2003,11 @@ namespace Ewan.Infrastructure.Data.Migrations
                         .HasColumnType("varchar(255)")
                         .HasColumnName("icon");
 
+                    b.Property<string>("Key")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)")
+                        .HasColumnName("key");
+
                     b.Property<int>("Ordering")
                         .HasColumnType("int")
                         .HasColumnName("ordering");
@@ -2073,6 +2078,11 @@ namespace Ewan.Infrastructure.Data.Migrations
                         .HasColumnType("varchar(255)")
                         .HasColumnName("icon");
 
+                    b.Property<string>("Key")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)")
+                        .HasColumnName("key");
+
                     b.Property<int>("Ordering")
                         .HasColumnType("int")
                         .HasColumnName("ordering");
@@ -2134,15 +2144,15 @@ namespace Ewan.Infrastructure.Data.Migrations
                         .HasColumnType("varchar(8)")
                         .HasColumnName("locale");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("varchar(255)")
-                        .HasColumnName("name");
-
                     b.Property<long>("PermissionId")
                         .HasColumnType("bigint")
                         .HasColumnName("permission_id");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)")
+                        .HasColumnName("title");
 
                     b.HasKey("Id");
 
