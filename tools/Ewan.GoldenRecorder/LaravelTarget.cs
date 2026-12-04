@@ -33,6 +33,8 @@ internal sealed class LaravelTarget : IScenarioTarget, IAsyncDisposable
     private IContainer _capture = null!;
     private IContainer _laravel = null!;
     private int _captureLinesSeen;
+    private string _context = "";
+    private string _imageTag = "";
 
     private LaravelTarget(string schemaSql) => _schemaSql = schemaSql;
 
@@ -65,14 +67,9 @@ internal sealed class LaravelTarget : IScenarioTarget, IAsyncDisposable
             File.Delete(tar);
         }
 
-        Console.WriteLine($"building Laravel image from {LaravelRef} …");
-        var image = new ImageFromDockerfileBuilder()
-            .WithDockerfileDirectory(context)
-            .WithDockerfile("Dockerfile")
-            .WithName($"ewan-laravel-golden:{sha[..12]}")
-            .WithCleanUp(false)
-            .Build();
-        await image.CreateAsync(ct).ConfigureAwait(false);
+        _context = context;
+        _imageTag = $"ewan-laravel-golden:{sha[..12]}";
+        var image = await BuildImageAsync(context, _imageTag, ct).ConfigureAwait(false);
 
         _network = new NetworkBuilder().Build();
         await _network.CreateAsync(ct).ConfigureAwait(false);
@@ -90,41 +87,107 @@ internal sealed class LaravelTarget : IScenarioTarget, IAsyncDisposable
             .Build();
         await Task.WhenAll(_mysql.StartAsync(ct), _redis.StartAsync(ct), _capture.StartAsync(ct)).ConfigureAwait(false);
 
-        var dbPassword = new MySqlConnectionStringBuilder(_mysql.GetConnectionString()).Password;
-        _laravel = new ContainerBuilder(image)
-            .WithNetwork(_network)
-            .WithPortBinding(LaravelPort, true)
-            .WithEnvironment(new Dictionary<string, string>
-            {
-                ["PORT"] = LaravelPort.ToString(System.Globalization.CultureInfo.InvariantCulture),
-                ["APP_ENV"] = "production",
-                ["APP_DEBUG"] = "false",
-                ["APP_URL"] = RecordingEnvironment.AppUrl,
-                ["APP_KEY"] = RecordingEnvironment.LaravelAppKey,
-                ["JWT_SECRET"] = RecordingEnvironment.JwtSecret,
-                ["DB_CONNECTION"] = "mysql",
-                ["DB_HOST"] = "mysql",
-                ["DB_PORT"] = "3306",
-                ["DB_DATABASE"] = "ewan",
-                ["DB_USERNAME"] = "root",
-                ["DB_PASSWORD"] = dbPassword,
-                ["REDIS_HOST"] = "redis",
-                ["CACHE_DRIVER"] = "file",
-                ["QUEUE_CONNECTION"] = "sync",
-                ["LOG_CHANNEL"] = "stderr",
-                ["FIREBASE_CREDENTIALS"] = FakeFirebaseCredentials(),
-            })
-            .WithWaitStrategy(Wait.ForUnixContainer().UntilHttpRequestIsSucceeded(r => r.ForPort(LaravelPort).ForPath("/health")))
-            .Build();
-        await _laravel.StartAsync(ct).ConfigureAwait(false);
-
-        Http = new HttpClient { BaseAddress = new Uri($"http://localhost:{_laravel.GetMappedPublicPort(LaravelPort)}/") };
+        await StartLaravelAsync(image, new Dictionary<string, string>(), ct).ConfigureAwait(false);
         Redis = await ConnectionMultiplexer.ConnectAsync(_redis.GetConnectionString() + ",allowAdmin=true").ConfigureAwait(false);
 
         await using var connection = await OpenDatabaseAsync(ct).ConfigureAwait(false);
         await using var command = connection.CreateCommand();
         command.CommandText = "SELECT @@version";
         MySqlVersion = (string)(await command.ExecuteScalarAsync(ct).ConfigureAwait(false))!;
+    }
+
+    /// <summary>
+    /// Container replacement (design D11 test): stops the running Laravel container and starts one built from the
+    /// same source with <paramref name="patch"/> applied to a copy of the build context (Laravel's own Dockerfile,
+    /// so the autoloader sees new classes), on the same network, MySQL and Redis.
+    /// </summary>
+    public async Task ReplaceLaravelAsync(string patchName, Action<string> patch, IReadOnlyDictionary<string, string> environment, CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(patch);
+        var patched = _context + "-" + patchName;
+        if (Directory.Exists(patched))
+        {
+            Directory.Delete(patched, recursive: true);
+        }
+
+        CopyDirectory(_context, patched);
+        patch(patched);
+        var image = await BuildImageAsync(patched, _imageTag + "-" + patchName, ct).ConfigureAwait(false);
+        await _laravel.StopAsync(ct).ConfigureAwait(false);
+        await _laravel.DisposeAsync().ConfigureAwait(false);
+        Http.Dispose();
+        await StartLaravelAsync(image, environment, ct).ConfigureAwait(false);
+    }
+
+    public Task<ExecResult> ExecAsync(IList<string> command, CancellationToken ct) => _laravel.ExecAsync(command, ct);
+
+    public Task CopyAsync(byte[] content, string path, CancellationToken ct) => _laravel.CopyAsync(content, path, ct: ct);
+
+    public string RedisConnectionString => _redis.GetConnectionString();
+
+    private static async Task<IFutureDockerImage> BuildImageAsync(string context, string tag, CancellationToken ct)
+    {
+        Console.WriteLine($"building Laravel image {tag} …");
+        var image = new ImageFromDockerfileBuilder()
+            .WithDockerfileDirectory(context)
+            .WithDockerfile("Dockerfile")
+            .WithName(tag)
+            .WithCleanUp(false)
+            .Build();
+        await image.CreateAsync(ct).ConfigureAwait(false);
+        return image;
+    }
+
+    private async Task StartLaravelAsync(IImage image, IReadOnlyDictionary<string, string> overrides, CancellationToken ct)
+    {
+        var dbPassword = new MySqlConnectionStringBuilder(_mysql.GetConnectionString()).Password;
+        var environment = new Dictionary<string, string>
+        {
+            ["PORT"] = LaravelPort.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            ["APP_ENV"] = "production",
+            ["APP_DEBUG"] = "false",
+            ["APP_URL"] = RecordingEnvironment.AppUrl,
+            ["APP_KEY"] = RecordingEnvironment.LaravelAppKey,
+            ["JWT_SECRET"] = RecordingEnvironment.JwtSecret,
+            ["DB_CONNECTION"] = "mysql",
+            ["DB_HOST"] = "mysql",
+            ["DB_PORT"] = "3306",
+            ["DB_DATABASE"] = "ewan",
+            ["DB_USERNAME"] = "root",
+            ["DB_PASSWORD"] = dbPassword,
+            ["REDIS_HOST"] = "redis",
+            ["CACHE_DRIVER"] = "file",
+            ["QUEUE_CONNECTION"] = "sync",
+            ["LOG_CHANNEL"] = "stderr",
+            ["FIREBASE_CREDENTIALS"] = FakeFirebaseCredentials(),
+        };
+        foreach (var (name, value) in overrides)
+        {
+            environment[name] = value;
+        }
+
+        _laravel = new ContainerBuilder(image)
+            .WithNetwork(_network)
+            .WithPortBinding(LaravelPort, true)
+            .WithEnvironment(environment)
+            .WithWaitStrategy(Wait.ForUnixContainer().UntilHttpRequestIsSucceeded(r => r.ForPort(LaravelPort).ForPath("/health")))
+            .Build();
+        await _laravel.StartAsync(ct).ConfigureAwait(false);
+        Http = new HttpClient { BaseAddress = new Uri($"http://localhost:{_laravel.GetMappedPublicPort(LaravelPort)}/") };
+    }
+
+    private static void CopyDirectory(string source, string destination)
+    {
+        foreach (var directory in Directory.EnumerateDirectories(source, "*", SearchOption.AllDirectories))
+        {
+            Directory.CreateDirectory(directory.Replace(source, destination, StringComparison.Ordinal));
+        }
+
+        Directory.CreateDirectory(destination);
+        foreach (var file in Directory.EnumerateFiles(source, "*", SearchOption.AllDirectories))
+        {
+            File.Copy(file, file.Replace(source, destination, StringComparison.Ordinal), overwrite: true);
+        }
     }
 
     public async Task<DbConnection> OpenDatabaseAsync(CancellationToken cancellationToken)

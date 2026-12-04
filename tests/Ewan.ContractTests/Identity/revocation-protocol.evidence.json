@@ -1,0 +1,112 @@
+{
+  "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+  "recordedAtUtc": "2026-12-04",
+  "export": {
+    "scanned": 5,
+    "revocations": 1,
+    "setSize": 1
+  },
+  "redisKeysDb1": [
+    "laravel_database_laravel_cache:ewan:jwt:legacy-sha1",
+    "laravel_database_laravel_cache:ewan:jwt:revoked:{jti}"
+  ],
+  "checks": [
+    {
+      "check": "old: fresh token accepted",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "check": "old: logout",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "check": "old: logged-out token rejected (file blacklist)",
+      "expected": 401,
+      "actual": 401,
+      "pass": true
+    },
+    {
+      "check": "export: exit code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "check": "export: idempotent",
+      "expected": "{\u0022scanned\u0022:5,\u0022revocations\u0022:1,\u0022setSize\u0022:1}",
+      "actual": "{\u0022scanned\u0022:5,\u0022revocations\u0022:1,\u0022setSize\u0022:1}",
+      "pass": true
+    },
+    {
+      "check": ".NET: legacy revocation visible after export",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "check": "new: legacy-revoked token rejected",
+      "expected": 401,
+      "actual": 401,
+      "pass": true
+    },
+    {
+      "check": "new: fresh token accepted",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "check": ".NET: fresh Laravel token not revoked",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "check": "new: logout",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "check": "new: logged-out token rejected",
+      "expected": 401,
+      "actual": 401,
+      "pass": true
+    },
+    {
+      "check": ".NET: Laravel revocation visible",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "check": "\u00A75.4: physical value of Laravel\u0027s revocation",
+      "expected": "s:7:\u0022forever\u0022;",
+      "actual": "s:7:\u0022forever\u0022;",
+      "pass": true
+    },
+    {
+      "check": "new: token revoked by .NET rejected by Laravel",
+      "expected": 401,
+      "actual": 401,
+      "pass": true
+    },
+    {
+      "check": "new: .NET-issued token accepted by Laravel",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "check": ".NET: Laravel-issued token valid",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "failures": 0
+}

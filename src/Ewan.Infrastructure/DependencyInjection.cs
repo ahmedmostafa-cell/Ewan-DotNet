@@ -1,4 +1,6 @@
+using Ewan.Application.Identity;
 using Ewan.Application.Persistence;
+using Ewan.Infrastructure.Identity;
 using Ewan.Infrastructure.Persistence;
 using Ewan.Infrastructure.Persistence.Connection;
 using Ewan.Infrastructure.Persistence.Session;
@@ -6,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using StackExchange.Redis;
 
 namespace Ewan.Infrastructure;
 
@@ -33,6 +36,20 @@ public static class DependencyInjection
                 provider.GetRequiredService<EwanConnectionString>(),
                 provider.GetRequiredService<LaravelSessionInterceptor>()));
         }
+
+        // Identity (design D10/D11): settings from env; Redis connects on first use, so hosts without Redis start.
+        var laravel = configuration.GetSection(LaravelRedisOptions.Section);
+        services.TryAddSingleton(new LaravelIdentityOptions { JwtSecret = laravel["JwtSecret"] ?? "" });
+        services.TryAddSingleton(new LaravelRedisOptions
+        {
+            RedisPrefix = laravel["RedisPrefix"] ?? "",
+            CachePrefix = laravel["CachePrefix"] ?? "",
+            CacheDatabase = int.TryParse(laravel["CacheDatabase"], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var db) ? db : 1,
+        });
+        services.TryAddSingleton<IConnectionMultiplexer>(_ => ConnectionMultiplexer.Connect(
+            configuration.GetConnectionString("Redis") ?? throw new InvalidOperationException("ConnectionStrings:Redis is not configured.")));
+        services.TryAddSingleton<IRevocationStore, RedisRevocationStore>();
+        services.TryAddScoped<IUserDirectory, UserDirectory>();
 
         return services;
     }

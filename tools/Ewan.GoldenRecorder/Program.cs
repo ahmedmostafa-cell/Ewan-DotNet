@@ -2,7 +2,7 @@ using Ewan.Golden;
 using Ewan.Golden.Model;
 using Ewan.GoldenRecorder;
 
-// Usage: dotnet run --project tools/Ewan.GoldenRecorder -- --laravel <path> [--ref origin/release] [--story S-016] [--scenario <file>]
+// Usage: dotnet run --project tools/Ewan.GoldenRecorder -- --laravel <path> [--ref origin/release] [--story S-016] [--scenario <file>] [--identity-protocol]
 var options = Args.Parse(args);
 var repo = RepoRoot.Find();
 var schema = await File.ReadAllTextAsync(Path.Combine(repo, "db", "schema", "ewan-schema.provisional.sql")).ConfigureAwait(false);
@@ -16,6 +16,12 @@ var scenarios = options.Scenario is not null
 Console.WriteLine($"{scenarios.Length} scenario(s)");
 
 await using var laravel = await LaravelTarget.StartAsync(options.Laravel, options.Ref, schema, CancellationToken.None).ConfigureAwait(false);
+if (options.IdentityProtocol)
+{
+    // Design D11 container-replacement test (S-009); see laravel-compat/README.md.
+    return await IdentityProtocol.RunAsync(laravel, repo, SeedLoader.Read(seeds, "full"), CancellationToken.None).ConfigureAwait(false);
+}
+
 foreach (var path in scenarios)
 {
     var scenario = GoldenFiles.ReadScenario(path);
@@ -28,7 +34,9 @@ foreach (var path in scenarios)
     Console.WriteLine($"recorded {Path.GetRelativePath(repo, path)}: {string.Join(", ", steps.Select(s => s.Status))}");
 }
 
-internal sealed record Args(string Laravel, string Ref, string? Story, string? Scenario)
+return 0;
+
+internal sealed record Args(string Laravel, string Ref, string? Story, string? Scenario, bool IdentityProtocol)
 {
     public static Args Parse(string[] args)
     {
@@ -37,7 +45,8 @@ internal sealed record Args(string Laravel, string Ref, string? Story, string? S
             Value("--laravel") ?? throw new ArgumentException("--laravel <path to Ewan-Laravel checkout> is required"),
             Value("--ref") ?? "origin/release",
             Value("--story"),
-            Value("--scenario"));
+            Value("--scenario"),
+            args.Contains("--identity-protocol"));
     }
 }
 

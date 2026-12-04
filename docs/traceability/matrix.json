@@ -270,7 +270,15 @@
     {
       "id": "compat:R23",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:IdentityParityTests.From_user_tokens_are_byte_identical",
+        "test:IdentityParityTests.Provider_encoding_is_byte_identical",
+        "test:IdentityParityTests.Validation_matches_tymon",
+        "test:IdentityParityTests.Token_parsing_matches_tymon",
+        "test:RevocationContractTests.Container_replacement_run_passed_and_recorded_the_shared_key_layout",
+        "test:RevocationContractTests.Revocations_are_written_as_laravel_writes_them",
+        "test:RevocationContractTests.Revocations_written_by_laravel_and_the_export_are_honoured"
+      ],
       "owner": "S-009",
       "source": "analysis/10-contract-reconciliation.md §7 rule 23",
       "description": "JWT compatibility: HS256, tymon claims, no exp, blacklist"
@@ -278,7 +286,10 @@
     {
       "id": "compat:R24",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:LaravelAuthTests.Login_mints_a_laravel_token_for_the_request_url_and_logout_revokes_it",
+        "golden:S-026/client-login/login-phone-ok"
+      ],
       "owner": "S-009",
       "source": "analysis/10-contract-reconciliation.md §7 rule 24",
       "description": "Every user-returning endpoint includes token"
@@ -286,7 +297,12 @@
     {
       "id": "compat:R25",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:LaravelAuthTests.No_token_is_a_guest_and_auth_api_rejects_it",
+        "test:LaravelAuthTests.Invalid_foreign_and_orphan_tokens_are_guests",
+        "test:LaravelAuthTests.Revoked_tokens_are_guests_and_tokens_without_jti_skip_the_blacklist",
+        "test:LaravelAuthTests.Auth_api_filter_lets_users_through_and_rejects_guests"
+      ],
       "owner": "S-009",
       "source": "analysis/10-contract-reconciliation.md §7 rule 25",
       "description": "Authorization parity + optional-auth guest"
