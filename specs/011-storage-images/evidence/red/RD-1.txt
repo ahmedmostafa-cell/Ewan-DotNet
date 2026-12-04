@@ -1,0 +1,16 @@
+RD-1 - Extension from the client name instead of the content: hash-name parity fails (D13)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-trait Category=S011
+(exit 2)
+failed Ewan.UnitTests.Storage.StorageParityTests.Images_are_stored_like_upload_img(disk: "local", original: "wrong-ext.png") (173ms)
+  Expected name to match regex "^[A-Za-z0-9]{40}\.jpg$", but "gdDytOa0hAmnWQiKvwlwyKPCvsZIFEeAO19PC9yk.png" does not match.
+failed Ewan.UnitTests.Storage.StorageParityTests.Images_are_stored_like_upload_img(disk: "public", original: "wrong-ext.png") (4ms)
+  Expected name to match regex "^[A-Za-z0-9]{40}\.jpg$", but "6wnXt4ZM5iFonjUR5JxVVnFUWY5SbcKBU15B3gjT.png" does not match.
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 2 error(s) (2s 413ms)
+  total: 52
+  failed: 2
+  succeeded: 50

@@ -10,10 +10,44 @@ namespace Ewan.API.Compat.Input;
 /// </summary>
 public sealed class LaravelInput
 {
-    public LaravelInput(PhpMap all, PhpMap? query = null)
+    public LaravelInput(PhpMap all, PhpMap? query = null, PhpMap? files = null)
     {
-        All = all ?? throw new ArgumentNullException(nameof(all));
+        ArgumentNullException.ThrowIfNull(all);
         Query = query ?? new PhpMap();
+        Files = files ?? new PhpMap();
+        All = ReplaceRecursive(all, Files);
+    }
+
+    /// <summary>The files bag (<c>$request-&gt;allFiles()</c>): <see cref="Ewan.Application.Storage.UploadedFileContent"/> leaves.</summary>
+    public PhpMap Files { get; }
+
+    /// <summary>
+    /// <c>$request-&gt;hasFile($key)</c>: a file that reached PHP's temp storage (error 0), or a list holding one.
+    /// </summary>
+    public bool HasFile(string path) => TryResolveIn(Files, path, out var value) && value switch
+    {
+        Ewan.Application.Storage.UploadedFileContent file => file.IsValid,
+        PhpMap list => list.Entries.Any(e => e.Value is Ewan.Application.Storage.UploadedFileContent { IsValid: true }),
+        _ => false,
+    };
+
+    /// <summary>PHP <c>array_replace_recursive($input, $files)</c> — how <c>$request-&gt;all()</c> adds files (files win).</summary>
+    internal static PhpMap ReplaceRecursive(PhpMap target, PhpMap replacement)
+    {
+        var result = new PhpMap();
+        foreach (var (key, value) in target.Entries)
+        {
+            result.Set(key, value);
+        }
+
+        foreach (var (key, value) in replacement.Entries)
+        {
+            result.Set(key, result.TryGet(key, out var existing) && existing is PhpMap left && value is PhpMap right
+                ? ReplaceRecursive(left, right)
+                : value);
+        }
+
+        return result;
     }
 
     public PhpMap All { get; }
@@ -79,10 +113,12 @@ public sealed class LaravelInput
         }
     }
 
-    private bool TryResolve(string path, out object? value)
+    private bool TryResolve(string path, out object? value) => TryResolveIn(All, path, out value);
+
+    private static bool TryResolveIn(PhpMap root, string path, out object? value)
     {
         ArgumentException.ThrowIfNullOrEmpty(path);
-        object? current = All;
+        object? current = root;
         foreach (var segment in path.Split('.'))
         {
             if (current is not PhpMap map || !map.TryGet(segment, out current))

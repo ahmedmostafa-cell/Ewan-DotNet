@@ -1,0 +1,18 @@
+RD-5 - Input wins over files in all(): multipart parity fails (R32)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-trait Category=S011
+(exit 2)
+failed Ewan.UnitTests.Compat.MultipartParityTests.Files_bag_and_all_match_laravel(name: "nested") (600ms)
+  Expected JsonNode.DeepEquals(Describe(input.All), c["laravel"]!["all"]) to be True because nested: {"array":[["files",{"array":[[0,{"array":[["file",{"file":"x.png","clientMime":"image/png","size":70,"error":0,"valid":true}],["title",{"scalar":"caption"}]]}]]}]]} vs {"array":[["files",{"array":[[0,{"array":[["title",{"scalar":"caption"}],["file",{"file":"x.png","clientMime":"image/png","size":70,"error":0,"valid":true}]]}]]}]]}, but found False.
+failed Ewan.UnitTests.Compat.MultipartParityTests.Files_bag_and_all_match_laravel(name: "text-then-file") (2ms)
+  Expected JsonNode.DeepEquals(Describe(input.All), c["laravel"]!["all"]) to be True because text-then-file: {"array":[["image",{"scalar":"text-value"}]]} vs {"array":[["image",{"file":"photo.png","clientMime":"image/png","size":70,"error":0,"valid":true}]]}, but found False.
+failed Ewan.UnitTests.Compat.MultipartParityTests.Files_bag_and_all_match_laravel(name: "file-then-text") (0ms)
+  Expected JsonNode.DeepEquals(Describe(input.All), c["laravel"]!["all"]) to be True because file-then-text: {"array":[["image",{"scalar":"text-value"}]]} vs {"array":[["image",{"file":"photo.png","clientMime":"image/png","size":70,"error":0,"valid":true}]]}, but found False.
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 3 error(s) (2s 420ms)
+  total: 52
+  failed: 3
+  succeeded: 49

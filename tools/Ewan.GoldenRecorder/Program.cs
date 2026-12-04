@@ -2,7 +2,7 @@ using Ewan.Golden;
 using Ewan.Golden.Model;
 using Ewan.GoldenRecorder;
 
-// Usage: dotnet run --project tools/Ewan.GoldenRecorder -- --laravel <path> [--ref origin/release] [--story S-016] [--scenario <file>] [--identity-protocol | --rate-limit-protocol]
+// Usage: dotnet run --project tools/Ewan.GoldenRecorder -- --laravel <path> [--ref origin/release] [--story S-016] [--scenario <file>] [--identity-protocol | --rate-limit-protocol | --storage-protocol]
 var options = Args.Parse(args);
 var repo = RepoRoot.Find();
 var schema = await File.ReadAllTextAsync(Path.Combine(repo, "db", "schema", "ewan-schema.provisional.sql")).ConfigureAwait(false);
@@ -16,6 +16,12 @@ var scenarios = options.Scenario is not null
 Console.WriteLine($"{scenarios.Length} scenario(s)");
 
 await using var laravel = await LaravelTarget.StartAsync(options.Laravel, options.Ref, schema, CancellationToken.None).ConfigureAwait(false);
+if (args.Contains("--storage-protocol"))
+{
+    // Design D13/D25 cross-runtime storage test (S-011).
+    return await StorageProtocol.RunAsync(laravel, repo, CancellationToken.None).ConfigureAwait(false);
+}
+
 if (args.Contains("--rate-limit-protocol"))
 {
     // Design D26 alternating-runtime test (S-010); see laravel-compat/README.md.

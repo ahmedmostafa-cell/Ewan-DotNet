@@ -1,0 +1,69 @@
+{
+  "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+  "recordedAtUtc": "2026-12-04",
+  "filesystemDriver": "public",
+  "laravelModes": "images, images/sliders, file (mode owner): 777 root;755 www-data;644 www-data",
+  "checks": [
+    {
+      "check": "laravel serves .NET upload (photo.jpg)",
+      "expected": "200 bytes-equal",
+      "actual": "200 bytes-equal",
+      "pass": true
+    },
+    {
+      "check": "URL agrees (photo.jpg)",
+      "expected": "http://ewan.test/storage/images/categories/yEGTfUZm95u9qGT1xR7N9anqfCwZIBzwPDEbyDpK.jpg",
+      "actual": "http://ewan.test/storage/images/categories/yEGTfUZm95u9qGT1xR7N9anqfCwZIBzwPDEbyDpK.jpg",
+      "pass": true
+    },
+    {
+      "check": "laravel serves .NET upload (anim.gif)",
+      "expected": "200 bytes-equal",
+      "actual": "200 bytes-equal",
+      "pass": true
+    },
+    {
+      "check": "URL agrees (anim.gif)",
+      "expected": "http://ewan.test/storage/images/categories/76c8f0da-4193-4574-8e13-bc5f6bf0fb70___anim.gif",
+      "actual": "http://ewan.test/storage/images/categories/76c8f0da-4193-4574-8e13-bc5f6bf0fb70___anim.gif",
+      "pass": true
+    },
+    {
+      "check": "laravel upload name shape",
+      "expected": "True",
+      "actual": "True",
+      "pass": true
+    },
+    {
+      "check": ".NET sees Laravel upload",
+      "expected": "True",
+      "actual": "True",
+      "pass": true
+    },
+    {
+      "check": ".NET deletes Laravel upload",
+      "expected": "True",
+      "actual": "True",
+      "pass": true
+    },
+    {
+      "check": "laravel sees the deletion",
+      "expected": "no",
+      "actual": "no",
+      "pass": true
+    },
+    {
+      "check": "laravel deletes .NET upload",
+      "expected": "1",
+      "actual": "1",
+      "pass": true
+    },
+    {
+      "check": ".NET sees the deletion",
+      "expected": "False",
+      "actual": "False",
+      "pass": true
+    }
+  ],
+  "failures": 0
+}

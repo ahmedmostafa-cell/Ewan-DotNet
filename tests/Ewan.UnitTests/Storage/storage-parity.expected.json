@@ -1,0 +1,448 @@
+{
+    "php": "8.2.31",
+    "laravel": "8.83.29",
+    "gd": "bundled (2.1.0 compatible)",
+    "files": {
+        "photo.jpg": {
+            "bytesBase64": "/9j/4AAQSkZJRgABAQEAYABgAAD//gA7Q1JFQVRPUjogZ2QtanBlZyB2MS4wICh1c2luZyBJSkcgSlBFRyB2ODApLCBxdWFsaXR5ID0gOTUK/9sAQwACAQEBAQECAQEBAgICAgIEAwICAgIFBAQDBAYFBgYGBQYGBgcJCAYHCQcGBggLCAkKCgoKCgYICwwLCgwJCgoK/9sAQwECAgICAgIFAwMFCgcGBwoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoK/8AAEQgAFAAeAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/aAAwDAQACEQMRAD8A/DGKL/hcv7uP/kcv4V/6GL2H/T9/6Vf9fH/H1xtFd3FF/wAL2/dxj/iu/wCFf+hn9h/1Ef8A0s/6+v8Aj87W/rur/if+l/8A2/8A6X/j+Plp0/qvux+Dov5fJf3ey+zsvdso43gDx8PCRu9D17SP7X8Oat5a63ojXHleds3eXPDJtb7PdRb3MU4Vtu90dZYZZoZX/EL4eHweLPxBoWrf2x4a1jzG0LXUt/K8/Zt823mj3N9nuot6CWAs23fG6NLDLDNLzVdN8Ofi944+Fn2yLwrNpk1tqHlm803XvD1lqtlLJHu8uY219DLD5qCSVUl2eYizSqrBZHDYRnGUeSey2fVf5ry6PVdb90HTek9u63/S/wB/+T5miiisTM9C+Jqjxh8J/DXxp1r5/EOr+IdX0nWrxOP7Q+xwadNHdyj+K5f7c6yyDHm+UkjgytNLL57RRXVjNa1+6i/m4pt/N6sS0R//2Q==",
+            "mime": "image/jpeg",
+            "clientExtension": "jpg",
+            "guessedExtension": "jpg",
+            "hashNameShape": "{40}.jpg"
+        },
+        "photo.png": {
+            "bytesBase64": "iVBORw0KGgoAAAANSUhEUgAAABEAAAAJCAYAAADU6McMAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAASElEQVQokWNgqDjxn4EAsCdCDQM7EYrciDGIjwhFvsQYJEqEohBiDJIhQlE0MQYpE6EoiRiDtIhQlEmMQYZEKCogxiALIhQBAJ7cKegRsVphAAAAAElFTkSuQmCC",
+            "mime": "image/png",
+            "clientExtension": "png",
+            "guessedExtension": "png",
+            "hashNameShape": "{40}.png"
+        },
+        "photo.webp": {
+            "bytesBase64": "UklGRmQAAABXRUJQVlA4IFgAAACwAgCdASoMAAwAAUAmJQBOnKApo4dIAYKU+3YVr8AA/v6JSf/QRx/8ExW/JKv3zEfEXTOtcyqoVgkw8kg3MhNgVG0Dd+BGHy1OSiBWk8B9aYKMlyZvLQAA",
+            "mime": "image/webp",
+            "clientExtension": "webp",
+            "guessedExtension": "webp",
+            "hashNameShape": "{40}.webp"
+        },
+        "anim.gif": {
+            "bytesBase64": "R0lGODdhCAAIAKIAAAQCBAR6zCR6zBR6zDR6zAx6zCx6zBx6zCwAAAAACAAIAAADDhiwvNqsQDbmOhZgK7JJADs=",
+            "mime": "image/gif",
+            "clientExtension": "gif",
+            "guessedExtension": "gif",
+            "hashNameShape": "{40}.gif"
+        },
+        "photo.bmp": {
+            "bytesBase64": "Qk1yAAAAAAAAADYAAAAoAAAABQAAAAQAAAABABgAAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAyHgVAAAAAAAAAAAAAMh4DgAAAAAAAAAAAADIeAcAAAAAAAAAAAAAyHgAAAAAAAAAAAAAyHgcAA==",
+            "mime": "image/x-ms-bmp",
+            "clientExtension": "bmp",
+            "guessedExtension": "bmp",
+            "hashNameShape": "{40}.bmp"
+        },
+        "wrong-ext.png": {
+            "bytesBase64": "/9j/4AAQSkZJRgABAQEAYABgAAD//gA+Q1JFQVRPUjogZ2QtanBlZyB2MS4wICh1c2luZyBJSkcgSlBFRyB2ODApLCBkZWZhdWx0IHF1YWxpdHkK/9sAQwAIBgYHBgUIBwcHCQkICgwUDQwLCwwZEhMPFB0aHx4dGhwcICQuJyAiLCMcHCg3KSwwMTQ0NB8nOT04MjwuMzQy/9sAQwEJCQkMCwwYDQ0YMiEcITIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIy/8AAEQgABgAGAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/aAAwDAQACEQMRAD8A8VsLCXxBO0UTIl4q73dyQsi5AycZ+bJH16nkEsUUV3UqUJwUpLU4qlSUJOMXof/Z",
+            "mime": "image/jpeg",
+            "clientExtension": "png",
+            "guessedExtension": "jpg",
+            "hashNameShape": "{40}.jpg"
+        },
+        "doc.pdf": {
+            "bytesBase64": "JVBERi0xLjQKMSAwIG9iajw8Pj5lbmRvYmoKdHJhaWxlcjw8Pj4KJSVFT0YK",
+            "mime": "application/pdf",
+            "clientExtension": "pdf",
+            "guessedExtension": "pdf",
+            "hashNameShape": "{40}.pdf"
+        },
+        "notes.txt": {
+            "bytesBase64": "cGxhaW4gdGV4dAo=",
+            "mime": "text/plain",
+            "clientExtension": "txt",
+            "guessedExtension": "txt",
+            "hashNameShape": "{40}.txt"
+        },
+        "icon.svg": {
+            "bytesBase64": "PD94bWwgdmVyc2lvbj0iMS4wIj8+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjQiLz48L3N2Zz4=",
+            "mime": "image/svg+xml",
+            "clientExtension": "svg",
+            "guessedExtension": "svg",
+            "hashNameShape": "{40}.svg"
+        },
+        "empty.dat": {
+            "bytesBase64": "",
+            "mime": "application/x-empty",
+            "clientExtension": "dat",
+            "guessedExtension": null,
+            "hashNameShape": "{40}"
+        },
+        "random.bin": {
+            "bytesBase64": "AAEC//4QYmluYXJ5AAA=",
+            "mime": "application/octet-stream",
+            "clientExtension": "bin",
+            "guessedExtension": "bin",
+            "hashNameShape": "{40}.bin"
+        }
+    },
+    "uploads": {
+        "local": {
+            "photo.jpg": {
+                "nameShape": "{40}.jpg",
+                "storedMime": "image/jpeg",
+                "width": 30,
+                "height": 20,
+                "bytesIdentical": false
+            },
+            "photo.png": {
+                "nameShape": "{40}.png",
+                "storedMime": "image/png",
+                "width": 17,
+                "height": 9,
+                "bytesIdentical": false
+            },
+            "photo.webp": {
+                "nameShape": "{40}.webp",
+                "storedMime": "image/webp",
+                "width": 12,
+                "height": 12,
+                "bytesIdentical": false
+            },
+            "anim.gif": {
+                "nameShape": "{uuid}___anim.gif",
+                "storedMime": "image/gif",
+                "width": 8,
+                "height": 8,
+                "bytesIdentical": true
+            },
+            "photo.bmp": {
+                "nameShape": "{40}.bmp",
+                "storedMime": "image/bmp",
+                "width": 5,
+                "height": 4,
+                "bytesIdentical": true
+            },
+            "wrong-ext.png": {
+                "nameShape": "{40}.jpg",
+                "storedMime": "image/jpeg",
+                "width": 6,
+                "height": 6,
+                "bytesIdentical": false
+            },
+            "icon.svg": {
+                "exception": "ErrorException"
+            },
+            "doc.pdf": {
+                "exception": "ErrorException"
+            },
+            "photo.jpg resized width=15": {
+                "width": 15,
+                "height": 10
+            },
+            "array": [
+                {
+                    "key": "media",
+                    "nameShape": "{40}.png"
+                },
+                {
+                    "key": "media",
+                    "nameShape": "{uuid}___anim.gif"
+                }
+            ],
+            "uploadFile": {
+                "nameShape": "{time}___file_Doc Name.pdf",
+                "exists": true
+            }
+        },
+        "public": {
+            "photo.jpg": {
+                "nameShape": "{40}.jpg",
+                "storedMime": "image/jpeg",
+                "width": 30,
+                "height": 20,
+                "bytesIdentical": false
+            },
+            "photo.png": {
+                "nameShape": "{40}.png",
+                "storedMime": "image/png",
+                "width": 17,
+                "height": 9,
+                "bytesIdentical": false
+            },
+            "photo.webp": {
+                "nameShape": "{40}.webp",
+                "storedMime": "image/webp",
+                "width": 12,
+                "height": 12,
+                "bytesIdentical": false
+            },
+            "anim.gif": {
+                "nameShape": "{uuid}___anim.gif",
+                "storedMime": "image/gif",
+                "width": 8,
+                "height": 8,
+                "bytesIdentical": true
+            },
+            "photo.bmp": {
+                "nameShape": "{40}.bmp",
+                "storedMime": "image/bmp",
+                "width": 5,
+                "height": 4,
+                "bytesIdentical": true
+            },
+            "wrong-ext.png": {
+                "nameShape": "{40}.jpg",
+                "storedMime": "image/jpeg",
+                "width": 6,
+                "height": 6,
+                "bytesIdentical": false
+            },
+            "icon.svg": {
+                "exception": "ErrorException"
+            },
+            "doc.pdf": {
+                "exception": "ErrorException"
+            },
+            "photo.jpg resized width=15": {
+                "width": 15,
+                "height": 10
+            },
+            "array": [
+                {
+                    "key": "media",
+                    "nameShape": "{40}.png"
+                },
+                {
+                    "key": "media",
+                    "nameShape": "{uuid}___anim.gif"
+                }
+            ],
+            "uploadFile": {
+                "nameShape": "{time}___file_Doc Name.pdf",
+                "exists": true
+            }
+        }
+    },
+    "modes": {
+        "local": [
+            [
+                "files",
+                "dir",
+                "0777"
+            ],
+            [
+                "files/user",
+                "dir",
+                "0777"
+            ],
+            [
+                "files/user/1796392917___file_Doc Name.pdf",
+                "file",
+                "0666"
+            ],
+            [
+                "images",
+                "dir",
+                "0777"
+            ],
+            [
+                "images/categories",
+                "dir",
+                "0777"
+            ],
+            [
+                "images/categories/8448107f-bb5e-41bc-b190-8806b86d3f61___anim.gif",
+                "file",
+                "0666"
+            ],
+            [
+                "images/categories/9gkaKgoZy4XGFagGK9voXcoQAJYahyKoEql6gKDt.bmp",
+                "file",
+                "0666"
+            ],
+            [
+                "images/categories/l68YUYDbIsGhR1Cn1FVDcGbXK36Q6yTHNyn4upU9.png",
+                "file",
+                "0666"
+            ],
+            [
+                "images/categories/LGy0caEw3dgNGKIfEFgioUPj1a32mefM5xJNlGHT.jpg",
+                "file",
+                "0666"
+            ],
+            [
+                "images/categories/SCypY3Dp6SQZLRtir9asYejdNZkhNFBlwKdKAMGK.jpg",
+                "file",
+                "0666"
+            ],
+            [
+                "images/categories/w2p8BULRaqLHNRiIjrJEWnMBzHqKAjDNZ9n8qfdc.webp",
+                "file",
+                "0666"
+            ],
+            [
+                "images/products",
+                "dir",
+                "0777"
+            ],
+            [
+                "images/products/7",
+                "dir",
+                "0777"
+            ],
+            [
+                "images/products/7/5AK7SmEhK9PnASjzN9Fxw9J0k4KBsYjq0k16k6K0.jpg",
+                "file",
+                "0666"
+            ],
+            [
+                "images/sliders",
+                "dir",
+                "0777"
+            ],
+            [
+                "images/sliders/5f1d37cb-9ef8-4b77-91cf-125951f3902a___anim.gif",
+                "file",
+                "0666"
+            ],
+            [
+                "images/sliders/j8d8qZYgmebqe35Tggx9PTOUbrMcGPKnqb0kMH0r.png",
+                "file",
+                "0666"
+            ]
+        ],
+        "public": [
+            [
+                "files",
+                "dir",
+                "0777"
+            ],
+            [
+                "files/user",
+                "dir",
+                "0777"
+            ],
+            [
+                "files/user/1796392917___file_Doc Name.pdf",
+                "file",
+                "0666"
+            ],
+            [
+                "images",
+                "dir",
+                "0777"
+            ],
+            [
+                "images/categories",
+                "dir",
+                "0777"
+            ],
+            [
+                "images/categories/6doGtEgu1E3xao7EgcgAZ8pJIn4F0i1suvEKBNlx.webp",
+                "file",
+                "0666"
+            ],
+            [
+                "images/categories/7cSMWmac61rFVGiRBAR9qsOggIMWK9V5pi9YGzSQ.png",
+                "file",
+                "0666"
+            ],
+            [
+                "images/categories/7f954b01-c512-4337-8572-414378fc03e3___anim.gif",
+                "file",
+                "0666"
+            ],
+            [
+                "images/categories/Bhi8qdDPiLxgD6KXg1ScyXq7lQh1QYVQ7vfsrfsZ.jpg",
+                "file",
+                "0666"
+            ],
+            [
+                "images/categories/mhYDkMzqjaY2QOfsI5aCYSqbLC8Dzux01u7mN6vs.bmp",
+                "file",
+                "0666"
+            ],
+            [
+                "images/categories/wDqAs2M4IER7GWdF60bp4ExMr4LXw1fp2QpDkZBd.jpg",
+                "file",
+                "0666"
+            ],
+            [
+                "images/products",
+                "dir",
+                "0777"
+            ],
+            [
+                "images/products/7",
+                "dir",
+                "0777"
+            ],
+            [
+                "images/products/7/UC3BQowdVCBlyeagEOVQJy2PXkExJ0oyst6d1kRZ.jpg",
+                "file",
+                "0666"
+            ],
+            [
+                "images/sliders",
+                "dir",
+                "0777"
+            ],
+            [
+                "images/sliders/1dbe6cba-468c-4bd8-afc5-864e45aa844b___anim.gif",
+                "file",
+                "0666"
+            ],
+            [
+                "images/sliders/Rsxyu49dVIheuiq4Q0l3bAigEFyq5q1Z1kdecexq.png",
+                "file",
+                "0666"
+            ]
+        ]
+    },
+    "urls": [
+        {
+            "disk": "local",
+            "appUrl": "http://ewan.test",
+            "path": "images/categories/x.png",
+            "url": "https://api.ewan.example/storage/images/categories/x.png"
+        },
+        {
+            "disk": "local",
+            "appUrl": "http://ewan.test",
+            "path": "/images/products/7/y.jpg",
+            "url": "https://api.ewan.example/storage/images/products/7/y.jpg"
+        },
+        {
+            "disk": "local",
+            "appUrl": "http://ewan.test/",
+            "path": "images/categories/x.png",
+            "url": "https://api.ewan.example/storage/images/categories/x.png"
+        },
+        {
+            "disk": "local",
+            "appUrl": "http://ewan.test/",
+            "path": "/images/products/7/y.jpg",
+            "url": "https://api.ewan.example/storage/images/products/7/y.jpg"
+        },
+        {
+            "disk": "public",
+            "appUrl": "http://ewan.test",
+            "path": "images/categories/x.png",
+            "url": "http://ewan.test/storage/images/categories/x.png"
+        },
+        {
+            "disk": "public",
+            "appUrl": "http://ewan.test",
+            "path": "/images/products/7/y.jpg",
+            "url": "http://ewan.test/storage/images/products/7/y.jpg"
+        },
+        {
+            "disk": "public",
+            "appUrl": "http://ewan.test/",
+            "path": "images/categories/x.png",
+            "url": "http://ewan.test//storage/images/categories/x.png"
+        },
+        {
+            "disk": "public",
+            "appUrl": "http://ewan.test/",
+            "path": "/images/products/7/y.jpg",
+            "url": "http://ewan.test//storage/images/products/7/y.jpg"
+        }
+    ]
+}

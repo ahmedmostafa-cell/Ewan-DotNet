@@ -8,6 +8,8 @@
     <PackageReference Include="Microting.EntityFrameworkCore.MySql.NetTopologySuite" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" />
     <PackageReference Include="StackExchange.Redis" />
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Ewan.UnitTests" />

@@ -372,7 +372,12 @@
     {
       "id": "compat:R31",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:StorageParityTests.Urls_match_public_storage_url",
+        "test:StorageParityTests.Images_are_stored_like_upload_img",
+        "test:StorageParityTests.Types_and_hash_names_match_laravel",
+        "test:StorageContractTests.Shared_storage_run_passed_both_ways"
+      ],
       "owner": "S-011",
       "source": "analysis/10-contract-reconciliation.md §7 rule 31",
       "description": "Image URLs absolute, same layout and file names"
@@ -380,7 +385,12 @@
     {
       "id": "compat:R32",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:MultipartParityTests.Files_bag_and_all_match_laravel",
+        "test:StorageParityTests.Arrays_and_files_follow_the_release_helpers",
+        "test:StorageParityTests.Edge_paths_fail_like_laravel",
+        "test:StorageContractTests.Shared_storage_run_passed_both_ways"
+      ],
       "owner": "S-011",
       "source": "analysis/10-contract-reconciliation.md §7 rule 32",
       "description": "Upload handling in write handlers, same validation"
