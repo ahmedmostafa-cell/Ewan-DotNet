@@ -1,0 +1,21 @@
+{
+  "story": "S-006",
+  "routeId": "POST /api/client/login (body over 25 MB)",
+  "name": "body-over-limit",
+  "seed": "minimal",
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/client/login",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "form": [
+        {
+          "name": "padding",
+          "value": "{{repeat:x:27262976}}"
+        }
+      ]
+    }
+  ]
+}

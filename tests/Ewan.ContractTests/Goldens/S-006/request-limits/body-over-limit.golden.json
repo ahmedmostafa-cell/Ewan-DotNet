@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-04",
+    "seed": "minimal"
+  },
+  "steps": [
+    {
+      "status": 413,
+      "headers": {
+        "Content-Type": "text/html"
+      },
+      "textBody": "<html>\r\n<head><title>413 Request Entity Too Large</title></head>\r\n<body>\r\n<center><h1>413 Request Entity Too Large</h1></center>\r\n<hr><center>nginx/1.30.8</center>\r\n</body>\r\n</html>\r\n",
+      "db": [],
+      "redis": [],
+      "sideEffects": []
+    }
+  ]
+}

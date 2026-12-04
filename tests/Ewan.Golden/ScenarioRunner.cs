@@ -10,7 +10,7 @@ using Ewan.Golden.Normalisation;
 namespace Ewan.Golden;
 
 /// <summary>Runs a scenario's steps against a target and returns normalised observations (shared by record + replay).</summary>
-public static class ScenarioRunner
+public static partial class ScenarioRunner
 {
     public static async Task<IReadOnlyList<StepResult>> RunAsync(
         Scenario scenario,
@@ -87,6 +87,10 @@ public static class ScenarioRunner
         return request;
     }
 
+    /// <summary>
+    /// Replaces <c>{{capture}}</c> values and the <c>{{repeat:&lt;char&gt;:&lt;count&gt;}}</c> macro (large bodies without
+    /// committing large files).
+    /// </summary>
     internal static string Substitute(string value, IReadOnlyDictionary<string, string> captures)
     {
         foreach (var (name, captured) in captures)
@@ -94,8 +98,11 @@ public static class ScenarioRunner
             value = value.Replace("{{" + name + "}}", captured, StringComparison.Ordinal);
         }
 
-        return value;
+        return RepeatMacro().Replace(value, m => new string(m.Groups[1].Value[0], int.Parse(m.Groups[2].Value, System.Globalization.CultureInfo.InvariantCulture)));
     }
+
+    [System.Text.RegularExpressions.GeneratedRegex(@"\{\{repeat:(.):(\d+)\}\}")]
+    private static partial System.Text.RegularExpressions.Regex RepeatMacro();
 
     internal static void Capture(ScenarioStep step, JsonNode? body, Dictionary<string, string> captures)
     {
