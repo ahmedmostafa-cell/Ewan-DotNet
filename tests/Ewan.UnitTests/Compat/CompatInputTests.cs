@@ -158,6 +158,8 @@ public sealed class CompatInputTests
         input.GetList("bad").Should().BeEmpty();
         input.GetList("obj").Should().BeEmpty();
         input.GetList("s").Should().BeEmpty();
+        input.GetList("n").Should().BeEmpty("a number is neither a list nor a JSON-array string");
+        input.GetList("missing").Should().BeEmpty();
         new LaravelInput(RequestInputReader.FromJson("""{"o":"[{}]"}""")).GetList("o").Should().Equal("{}");
         new LaravelInput(RequestInputReader.FromJson("""{"o":" {\"a\":1}"}""")).GetList("o").Should().BeEmpty();
         FluentActions.Invoking(() => input.Get("")).Should().Throw<ArgumentException>();
