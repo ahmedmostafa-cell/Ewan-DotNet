@@ -1,0 +1,27 @@
+Running tests from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+failed Ewan.UnitTests.Seeding.SeedGuardTests.Production_is_refused_for_every_command(environment: "Production") (189ms)
+  from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+  Expected SeedGuard.Refusal("reset", yes: true, environment) <null> to contain "Production".
+    at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at AwesomeAssertions.Primitives.StringAssertions`1.Contain(String expected, String because, Object[] becauseArgs)
+    at Ewan.UnitTests.Seeding.SeedGuardTests.Production_is_refused_for_every_command(String environment) in D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\Seeding\SeedGuardTests.cs:14
+    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+    at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+failed Ewan.UnitTests.Seeding.SeedGuardTests.Production_is_refused_for_every_command(environment: "production") (1ms)
+  from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+  Expected SeedGuard.Refusal("reset", yes: true, environment) <null> to contain "Production".
+    at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at AwesomeAssertions.Primitives.StringAssertions`1.Contain(String expected, String because, Object[] becauseArgs)
+    at Ewan.UnitTests.Seeding.SeedGuardTests.Production_is_refused_for_every_command(String environment) in D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\Seeding\SeedGuardTests.cs:14
+    at InvokeStub_SeedGuardTests.Production_is_refused_for_every_command(Object, Span`1)
+    at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 2 error(s) (2s 109ms)
+Exit code: 2
+
+Test run summary: Failed!
+  total: 9
+  failed: 2
+  succeeded: 7
+  skipped: 0
+  duration: 4s 341ms
+Test run completed with non-success exit code: 2 (see: https://aka.ms/testingplatform/exitcodes)

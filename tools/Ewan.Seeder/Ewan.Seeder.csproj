@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- R-02: one command to reset and fill a local/dev database with simulation data. Never production. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Ewan.Infrastructure\Ewan.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>
