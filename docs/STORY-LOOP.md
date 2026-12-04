@@ -64,6 +64,7 @@ dotnet test --solution Ewan.sln --no-build --filter-trait "Category=S0NN" --igno
 - **Expected deltas**: every intentional difference from Laravel is an entry in `tests/Ewan.ContractTests/deltas/` citing its design §4 item. Never edit a recorded Laravel golden.
 
 ### Test database
+One MySQL container per test run (`Ewan.Golden.SharedMySql`), removed by the Testcontainers resource reaper — never disable Ryuk. Seeds: `full` (+ overlays `sms-on`, `shipping-city`, `no-commission`, `verification-email`), `minimal`.
 Each test class is one isolated scenario; Respawn reset + Redis/files/fakes cleared per class; classes sharing a container are serialised (design D17). Diff failing test sets **by name** against a baseline taken on untouched code.
 
 ## 5. House rules

@@ -8,7 +8,7 @@ namespace Ewan.Golden;
 /// One MySQL 8.0 container per test run with the schema of record loaded once (design D17, spec S-004). Each test
 /// class / scenario calls <see cref="ResetAsync"/>: Respawn deletes every row, then the requested seed is loaded.
 /// Classes that use it must be serialised (one xUnit collection per project). The container is removed by the
-/// Testcontainers resource reaper when the test process exits.
+/// Testcontainers resource reaper (Ryuk) when the test process exits — do not set TESTCONTAINERS_RYUK_DISABLED.
 /// </summary>
 public static class SharedMySql
 {

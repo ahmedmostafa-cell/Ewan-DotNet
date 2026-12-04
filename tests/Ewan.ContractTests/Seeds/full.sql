@@ -4,6 +4,8 @@
 -- Users:  1 superadmin · 2 admin (role 1) · 3 client Ahmed · 4 client Sara · 5 provider Store One
 --         6 provider Store Two · 7 provider (registration step 1) · 8 banned client · 9 inactive client
 -- Orders (client 3 / provider 5): one per stored status. Overlays (full+<name>.sql) switch setting branches.
+-- NOTE: the notifications.data layouts below are ILLUSTRATIVE (from analysis 06 §4). Read-side goldens (S-051)
+--       must use notifications created by recorded Laravel actions, not these rows.
 -- =====================================================================================================
 SET FOREIGN_KEY_CHECKS=0;
 SET @pw = '$2y$10$0gBk3xATLHHmUDf01fMJH.v2twxDiR/k2oVwl5u69s14Skag4yA06';

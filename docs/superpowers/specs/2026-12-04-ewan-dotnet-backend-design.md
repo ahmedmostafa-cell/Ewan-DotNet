@@ -218,7 +218,7 @@ Stories are `S-NNN` in the new repo. **Route membership and counts come from `do
 
 | Order | Story | Scope | Routes | Depends on |
 |---|---|---|---|---|
-| 26 | S-026 | Client auth: register (incl. phone-only OTP path), verify, resend, login (402), forgot/check_code/reset, logout, guest merge (S-014) | 9 | S-009, S-014 |
+| 26 | S-026 | Client auth: register (incl. phone-only OTP path), verify, resend, login (402), forgot/check_code/reset, logout, guest merge (S-014); reproduce: login sets `users.locale` to NULL when no `locale` is sent (golden `client-login/login-phone-ok`) | 9 | S-009, S-014 |
 | 27 | S-027 | Client account: profile GET/POST (token minting), phone/password, locale, notification toggle, delete account, FCM token; addresses | 15 | S-026 |
 | 28 | S-028 | Provider auth: multi-step register, login, verify, phone | 10 | S-009 |
 | 29 | S-029 | Provider account: profile (token minting), store data, lang (401 failure), password, delete account | 11 | S-028 |
@@ -258,7 +258,7 @@ Stories are `S-NNN` in the new repo. **Route membership and counts come from `do
 
 | Order | Story | Scope | Routes | Depends on |
 |---|---|---|---|---|
-| 51 | S-051 | Notifications client + provider (GETs that mark read) | 9 | S-012 |
+| 51 | S-051 | Notifications client + provider (GETs that mark read); read-side goldens use notifications created by recorded Laravel actions, not the seed's illustrative rows | 9 | S-012 |
 | 52 | S-052 | Notifications admin: list/unread/read/broadcast (creates rows + sync FCM), delete-all | 6 | S-051 |
 | 53 | S-053 | Admin statistics (Dapper), provider home | 3 | S-046, S-049 |
 | 54 | S-054 | Web routes: per-route port/404 decision, `broadcasting/auth` dropped, `GET /test` kept | 12 | all |
