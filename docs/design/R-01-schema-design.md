@@ -170,3 +170,87 @@ Every table has `id` (bigint), `created_at`, `updated_at`.
 1. **Accountant** sees vendor statements **and** records payouts to providers.
 2. **Delivery cost** is only the shipping charged to the client; no per-order courier fee for now (can be added later).
 3. **Cash on delivery** is collected by the delivery man; the print sheet shows the amount to collect and the accountant records the collected cash.
+
+## 7. Revision after Codex review round 1 (2026-12-04)
+
+Codex (read-only, gpt-6-astra high) returned CHANGES REQUIRED with 13 findings, all checked against the frontend code
+and **all accepted**. These rules override §3–§4 where they differ.
+
+### 7.1 Product identity and pending edits (finding 1, BLOCKER)
+- Pending edits stay **rows of `products`** (`revision_of_product_id` → the original, `verification_status` pending /
+  rejected), so the dashboards keep using one product id space for list, show, edit, delete, verify and reject.
+  A revision row carries its own translations, variants and images (copied on edit, edited in place); approval copies
+  them onto the original and deletes the revision (as today); rejection keeps it with `rejected_reason`,
+  `reviewed_by`, `reviewed_at`. Customer queries exclude revision rows. `product_change_requests` is dropped.
+
+### 7.2 Multi-provider checkout payment (finding 2, BLOCKER)
+- Checkout still creates one order per provider under one `checkouts` row and the create-order response still returns
+  one order (the app's unchanged contract). For **card / Tabby / Tamara** the response's top-level `total_price` is the
+  **checkout total payable** (Laravel's bug charged only one provider's order); `price_details` stay that order's own.
+- `client/orders/{id}/is_payment` resolves the order's checkout; the gateway's **captured amount** is verified and
+  allocated (`payment_allocations`) to the checkout's unpaid orders oldest-first; an order becomes `paid` only when fully
+  allocated. A later retry for one order pays only that order's outstanding amount. Visible effect: the confirmation
+  screen shows the checkout total — recorded as a reviewed bug-fix delta.
+
+### 7.3 Media (finding 3)
+- New `return_images` (return id, file, sort). Sliders and content blocks keep per-language images on their
+  translation rows (`<table>_translations.image`), projected as `images.ar/en`. Complete owner map from `app_media`:
+  user avatar + health certificate → `users`/`providers` file columns; country/category/color/coupon/provider image →
+  owner file column; about/term/privacy/slider ar+en → translation `image`; product images → `product_images`; rating
+  images → `rating_images`; return images → `return_images`.
+
+### 7.4 Permissions (findings 4, 5)
+- Keep the existing three levels as tables: `permission_labels` → `permission_categories` → `permissions` (+ translations),
+  with every attribute the admin editor sends: `back_route_name`, `front_route_name`, `icon`, `show_in_side_bar`,
+  `is_control_permission`, category membership. `permission_groups` is dropped. Enforcement maps each API route to its
+  `back_route_name`; superadmin bypasses.
+- **One role per staff user** (`users.role_id`), as the admin screen expects; `user_roles` is dropped. The accountant is a
+  role whose permissions cover accounting routes.
+
+### 7.5 Uniqueness (finding 6)
+- Phone: unique per (`account_type`, `phone_code`, normalized `phone`) among non-deleted users. Email: unique among
+  non-deleted users, case-insensitive, NULL allowed. MySQL has no partial indexes, so uniqueness uses a generated
+  `active_key` column (0 when active, the row id when soft-deleted) in each unique index. Normalization = Laravel's
+  (strip leading 0, Arabic-Indic digits to ASCII).
+
+### 7.6 Payments, refunds, idempotency (findings 7, 8)
+- `payments`: purpose (`checkout`, `order`, `wallet_topup`), owner (checkout/order/wallet), method, currency (SAR),
+  amount, status (`initiated → authorized → captured → failed / cancelled`), provider-scoped gateway id (unique per
+  provider), `idempotency_key` (unique).
+- `payment_allocations` (payment, order, amount; sum ≤ captured; unique payment+order).
+- Wallet top-up = a `wallet_topup` payment linked to the credited `wallet_transactions` row (type `charge`, as the app
+  shows).
+- `payment_events` (provider, event id unique, payload, processed_at) — each webhook/callback applied once.
+- `refunds` (payment, allocation/order, return id nullable, amount, reason, status, gateway refund id); cumulative refunds
+  ≤ captured; every financial effect is posted in the same transaction as the status change that causes it.
+
+### 7.7 Vendor balance (finding 9)
+- **The vendor ledger is the single authority for what Ewan owes a provider.** Posting rules (signed, unique per
+  source): order delivered → `+sale` (items total); `−commission` (app %); refund/return → `−refund`; payout →
+  `−payout`. Shipping stays Ewan's (no vendor posting). Cash collection affects Ewan's cash position
+  (`cash_collections`), not the vendor's entitlement.
+- The provider "wallet" endpoints project the vendor ledger balance; an accepted provider withdrawal **is** a payout
+  (same row, same balance). Client wallets keep `wallets` / `wallet_transactions` with the legacy types the app shows.
+
+### 7.8 Cash on delivery (finding 10)
+- `cash_collections` (order, expected amount, collected amount, currency, delivery agent at collection time, collected
+  at, recorded by accountant, note) + correction rows. Expected cash = outstanding unpaid amount of the order; separate
+  from delivery confirmation and from payouts.
+
+### 7.9 Delivery state (finding 11)
+- Orders **with a delivery agent**: `in_the_way` → `delivered` only by client confirmation (code or QR, authenticated
+  ordering client, current code; repeated confirmation returns success without changes) or by an admin override; status,
+  history and `delivered_at` change in one transaction. The provider's existing "delivered" action is refused for these
+  orders (handoff FE for the provider dashboard); orders **without** an agent keep today's provider flow.
+
+### 7.10 Coupons (finding 12)
+- Audience and merchandise are separate: `coupons.audience` = everyone / specific users (`coupon_users`) / segments
+  (`coupon_segments`: new customers, clients, providers — the earlier S-CPN spec), exactly one mode per coupon.
+  Merchandise scope stays `apply_coupon_on` (all / special products / special categories) with `coupon_targets`
+  (product or category ids). Redemptions are counted per checkout and per user; the usage limit is enforced with a
+  conditional update so concurrent checkouts cannot exceed it; the discount is allocated to orders in proportion to their
+  eligible items. Existing untargeted coupon requests stay valid.
+
+### 7.11 Handoffs (finding 13)
+- A frontend handoff does **not** authorize breaking an unrelated URL, request or response. Allowed visible changes:
+  permission refusals, the new features, and reviewed bug-fix deltas listed in the delta registry.
