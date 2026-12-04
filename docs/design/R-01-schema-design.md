@@ -254,3 +254,49 @@ and **all accepted**. These rules override §3–§4 where they differ.
 ### 7.11 Handoffs (finding 13)
 - A frontend handoff does **not** authorize breaking an unrelated URL, request or response. Allowed visible changes:
   permission refusals, the new features, and reviewed bug-fix deltas listed in the delta registry.
+
+## 8. Revision after Codex review round 2 (2026-12-04)
+
+Round 2: findings 1, 3, 4, 5, 7, 10, 11, 12, 13 resolved; 2, 6, 8, 9 partial; new N1–N6 — **all accepted**. These rules
+override §7 where they differ.
+
+### 8.1 Payment scope on `client/orders/{id}/is_payment` (finding 2, N1)
+- The request carries only the order id and the gateway transaction id. The backend fetches the gateway's **captured
+  amount** and resolves an **immutable scope** for that payment:
+  1. amount = the outstanding total of the order's checkout **and** the order is the checkout's representative order
+     (the one returned at creation) → **checkout scope**: allocated to each unpaid order of the checkout for exactly its
+     outstanding amount;
+  2. otherwise amount = this order's outstanding amount → **order scope**: allocated to this order only;
+  3. otherwise → payment stored `captured` with no allocation and flagged for the accountant; no order changes state.
+- The same gateway transaction id is unique: a repeated call returns the same result and posts nothing again.
+
+### 8.2 Create-order response for a multi-provider checkout (N2)
+- The create response is a **checkout projection** in the unchanged order shape: `id` = representative order,
+  `items` = all checkout items, `price_details` = checkout sums, top-level `total_price` = checkout total. The app's
+  charge and its confirmation screen therefore show the same total. Order list/detail endpoints stay order-local.
+  Single-provider checkouts are unchanged.
+
+### 8.3 Uniqueness without partial indexes (N3)
+- Generated column `is_live` = `CASE WHEN deleted_at IS NULL THEN 1 ELSE NULL END`; unique indexes
+  (`account_type`, `phone_code`, `phone`, `is_live`) and (`email`, `is_live`). Deleted rows hold NULL and never collide.
+  No dependency on the AUTO_INCREMENT id.
+
+### 8.4 Refunds (finding 8)
+- `refunds.operation_key` unique (idempotent requests). Limits enforced atomically: per allocation, refunds ≤ allocated
+  amount; per payment, refunds ≤ captured amount.
+
+### 8.5 Payment states (N6)
+- `initiated → authorized → captured`; `initiated|authorized → failed|cancelled`. Captured is final; later money
+  movement is a refund; stale events that would move a captured payment backwards are recorded and ignored.
+
+### 8.6 Vendor earnings and provider wallet (finding 9, N4, N5)
+- **Provider wallet stays as today**: deposits (provider top-up endpoint), its history, its withdrawals, and the
+  `min_provider_wallet` availability rule all keep working on `wallets` / `wallet_transactions` — the provider
+  dashboard's wallet screens are unchanged.
+- **Vendor earnings are a separate ledger** shown in the accountant's statement: on delivery `+sale` (items total after
+  provider-level offer prices; coupons are Ewan-funded so they do not reduce the vendor's sale) and `−commission`
+  (app % of that sale). Shipping and VAT belong to Ewan, not the vendor.
+- A customer refund and a vendor reversal are separate: a refund before delivery touches only the customer side; after
+  delivery a return reverses the **recognized** sale proportionally (linked to the original entry) together with the
+  matching share of commission. Payouts debit vendor earnings only; withdrawals debit the deposit wallet only — no
+  balance can be paid twice.
