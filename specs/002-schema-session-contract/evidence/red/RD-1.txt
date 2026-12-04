@@ -1,4 +1,4 @@
-RD-1 - Mapped column renamed in the EF model (districts -> districts_x): schema drift test fails
+RD-1 - Table mapping renamed in the EF model (districts -> districts_x): schema drift test fails
 
 $ dotnet build Ewan.sln --no-incremental
 (exit 0)

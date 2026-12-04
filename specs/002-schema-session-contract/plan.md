@@ -14,7 +14,7 @@ Commit the reconstructed schema (80 tables) with a regeneration script; scaffold
 
 ## Technical Context
 
-**New packages**: `Microting.EntityFrameworkCore.MySql.NetTopologySuite` 10.0.14 (Infrastructure), `NetTopologySuite` (Domain; version resolved transitively by the plugin, pinned centrally), `Dapper` 2.1.100 (Infrastructure, used by the factory test path).
+**New packages**: `Microting.EntityFrameworkCore.MySql.NetTopologySuite` 10.0.14 (Infrastructure), `NetTopologySuite` 2.6.0 (Domain; the plugin's dependency, pinned centrally). Dapper stays centrally pinned only until the first registered raw query (D24).
 **Schema source**: Laravel `origin/release` (application code identical to the analysed tree), `php artisan migrate --force` into `mysql:8.0` (8.0.46), `mysqldump --no-data --skip-comments --skip-add-drop-table --skip-set-charset --compact`, `AUTO_INCREMENT=n` stripped.
 **Testing**: Testcontainers MySQL 8.0; `SchemaDatabaseFixture` creates the DB from the schema file (`SET FOREIGN_KEY_CHECKS=0` during load).
 
@@ -45,6 +45,9 @@ tests/Ewan.IntegrationTests/Persistence/{SchemaDriftTests,EntityQueryTests,Sessi
 tests/Ewan.UnitTests/Domain/EntityConstructionTests.cs
 tests/Ewan.UnitTests/Persistence/LaravelConnectionOptionsTests.cs
 ```
+
+## Deviations
+- **Test containers**: each integration test class takes its own `SchemaDatabaseFixture` (one MySQL container per class) instead of D17's one container per run with a Respawn reset per class. Acceptable for S-002's five classes; the shared container + Respawn reset moves into **S-004**, which builds the seed snapshot Respawn must reload (design §6.1 row S-004 updated).
 
 ## Complexity Tracking
 None.

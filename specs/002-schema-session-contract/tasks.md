@@ -5,7 +5,7 @@ Tests required; every test class `[Trait("Category","S002")]`.
 ## Phase 1: Setup
 - [x] T001 Commit `db/schema/ewan-schema.provisional.sql` (from ground-check) with a `SET FOREIGN_KEY_CHECKS=0` / `=1` wrapper and `db/schema/README.md` (provenance, regeneration, S-015 replacement) (FR-001)
 - [x] T002 [P] `tools/schema/regenerate-provisional-schema.sh`: runs Laravel migrations into a throw-away `mysql:8.0` and dumps the schema exactly as T001 (SC-004)
-- [x] T003 [P] Central packages: `Microting.EntityFrameworkCore.MySql.NetTopologySuite` 10.0.14, `NetTopologySuite` (version resolved by the plugin); references: Domain → NetTopologySuite; Infrastructure → NTS plugin, Dapper
+- [x] T003 [P] Central packages: `Microting.EntityFrameworkCore.MySql.NetTopologySuite` 10.0.14, `NetTopologySuite` (version resolved by the plugin); references: Domain → NetTopologySuite; Infrastructure → NTS plugin (Dapper stays pinned centrally and is referenced with the first registered raw query, D24)
 
 ## Phase 2: Foundational
 - [x] T004 Move scaffolded entities to `src/Ewan.Domain/Entities/` (namespace `Ewan.Domain.Entities`) and the context to `src/Ewan.Infrastructure/Persistence/EwanDbContext.cs`; remove the database-level `UseCollation/HasCharSet` (server default of the recon container, not ours); keep table-level charsets (FR-002, FR-003)
@@ -20,8 +20,8 @@ Tests required; every test class `[Trait("Category","S002")]`.
 ## Phase 4: US2 — Laravel session parity (P1)
 - [x] T010 [US2] `src/Ewan.Infrastructure/Persistence/Connection/LaravelConnectionOptions.cs`: one declaration of the connection-string options (`TreatTinyAsBoolean=false`, `GuidFormat=None`, `ConvertZeroDateTime=true`) applied with `MySqlConnectionStringBuilder` (FR-003, FR-004)
 - [x] T011 [US2] `IEwanConnectionFactory` (Application, `Persistence` folder) + `EwanConnectionFactory` (Infrastructure): `OpenAsync()` returns an open `DbConnection` with options + session statements applied; `AddInfrastructure` registers it and `EwanDbContext` (`UseMySql(..., MySqlServerVersion 8.0, o => o.UseNetTopologySuite())` + `LaravelSessionInterceptor`) from `ConnectionStrings:Ewan` (FR-004, FR-005)
-- [x] T012 [US2] `tools/schema/session-parity-probe.php`: PDO with Laravel's `mysql` connection settings (charset utf8, collation utf8_unicode_ci, `sql_mode=NO_ENGINE_SUBSTITUTION`, emulated prepares as Laravel default) runs the 7 cases against the T006 schema in a disposable container; writes `tests/Ewan.IntegrationTests/Persistence/session-parity.expected.json` (FR-008)
-- [x] T013 [US2] `SessionParityTests`: run the 7 cases via EF (`EwanDbContext`) and via the factory (Dapper); assert equality with the JSON (SC-003); raw tinyint (value 2) and non-GUID char(36) reads (US2-AS3/4)
+- [x] T012 [US2] `tools/schema/session-parity-probe.php`: PDO with Laravel's `mysql` connection settings (charset utf8, collation utf8_unicode_ci, `sql_mode=NO_ENGINE_SUBSTITUTION`, `PDO::ATTR_EMULATE_PREPARES => false`, as Laravel's Connector defaults) runs the 7 cases against the T006 schema in a disposable container; writes `tests/Ewan.IntegrationTests/Persistence/session-parity.expected.json` (FR-008)
+- [x] T013 [US2] `SessionParityTests`: run the 7 cases via EF (`EwanDbContext`) and via the factory (raw `DbCommand`); assert equality with the JSON (SC-003); raw tinyint (value 2) and non-GUID char(36) reads (US2-AS3/4)
 - [x] T014 [US2] `ConnectionFactoryTests`: session state on fresh open and on pooled reuse after a mutation; `LaravelConnectionOptionsTests` (unit) for the option values
 
 ## Phase 5: Polish

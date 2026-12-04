@@ -42,4 +42,4 @@ Machine: Windows 10, .NET SDK 10.0.401, Docker 28.3.0, PHP 8.2.31. Date 2026-12-
 4. The scaffolder's database-level `UseCollation/HasCharSet` (recon server default `utf8mb4_0900_ai_ci`) was removed — not ours; table-level charsets kept.
 
 ## Success criteria
-SC-001 drift 0 differences (79/79 tables, all columns, PKs, keyless set) · SC-002 79/79 sets queried · SC-003 7/7 cases × 2 paths + session · SC-004 regeneration script reproduces the dump procedure (same commands; byte equality to be re-confirmed in S-015 against production) · SC-005 no DDL outside `db/schema/` and test fixtures (no-migrations fence green).
+SC-001 drift 0 differences (79/79 tables, all columns, PKs, keyless set) · SC-002 79/79 sets queried · SC-003 7/7 cases × 2 paths + session · SC-004 **verified**: `tools/schema/regenerate-provisional-schema.sh D:/Ewan-Laravel/Ewan-Laravel` regenerated the file and `git diff` showed it byte-identical (80 tables) · SC-005 no DDL outside `db/schema/` and test fixtures (no-migrations fence green).
