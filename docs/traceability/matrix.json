@@ -146,7 +146,10 @@
     {
       "id": "compat:R13",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:ResponseParityTests.Json_encoding_is_byte_identical",
+        "test:CompatOutputTests.Float_formatting_follows_php"
+      ],
       "owner": "S-007",
       "source": "analysis/10-contract-reconciliation.md §7 rule 13",
       "description": "Numbers: whole floats without .0; ids integers"
@@ -154,7 +157,9 @@
     {
       "id": "compat:R14",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:ResponseParityTests.Json_encoding_is_byte_identical"
+      ],
       "owner": "S-007",
       "source": "analysis/10-contract-reconciliation.md §7 rule 14",
       "description": "Booleans exactly as Laravel per field (true/false vs 0/1)"
@@ -162,7 +167,9 @@
     {
       "id": "compat:R15",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:ResponseParityTests.Json_encoding_is_byte_identical"
+      ],
       "owner": "S-007",
       "source": "analysis/10-contract-reconciliation.md §7 rule 15",
       "description": "Objects never [] when single; object-keyed image maps reproduced"
@@ -170,7 +177,10 @@
     {
       "id": "compat:R16",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:CompatOutputTests.Json_result_writes_status_content_type_and_php_bytes",
+        "test:ResponseParityTests.Json_content_type_matches"
+      ],
       "owner": "S-007",
       "source": "analysis/10-contract-reconciliation.md §7 rule 16",
       "description": "Success = 2xx; every body a JSON object; status kept"
@@ -178,7 +188,10 @@
     {
       "id": "compat:R17",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:ResponseParityTests.Json_encoding_is_byte_identical",
+        "test:CompatOutputTests.Json_result_writes_status_content_type_and_php_bytes"
+      ],
       "owner": "S-007",
       "source": "analysis/10-contract-reconciliation.md §7 rule 17",
       "description": "message vs messages per endpoint"
@@ -210,7 +223,10 @@
     {
       "id": "compat:R21",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:ResponseParityTests.Paginated_resource_collections_are_byte_identical",
+        "test:CompatOutputTests.Paginator_defaults_unknown_locales_to_english_and_omits_missing_additional"
+      ],
       "owner": "S-007",
       "source": "analysis/10-contract-reconciliation.md §7 rule 21",
       "description": "Pagination shapes per endpoint (links/meta, page sizes, none)"
@@ -218,7 +234,9 @@
     {
       "id": "compat:R22",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:ResponseParityTests.Paginated_resource_collections_are_byte_identical"
+      ],
       "owner": "S-007",
       "source": "analysis/10-contract-reconciliation.md §7 rule 22",
       "description": "Extra top-level siblings of data"
@@ -258,7 +276,9 @@
     {
       "id": "compat:R27",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:ResponseParityTests.Json_encoding_is_byte_identical"
+      ],
       "owner": "S-007",
       "source": "analysis/10-contract-reconciliation.md §7 rule 27",
       "description": "Bilingual payloads ar/en/urd objects vs flattened"
@@ -266,7 +286,9 @@
     {
       "id": "compat:R28",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:ResponseParityTests.Json_encoding_is_byte_identical"
+      ],
       "owner": "S-007",
       "source": "analysis/10-contract-reconciliation.md §7 rule 28",
       "description": "Enum strings unchanged"
@@ -274,7 +296,9 @@
     {
       "id": "compat:R29",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:ResponseParityTests.Json_encoding_is_byte_identical"
+      ],
       "owner": "S-007",
       "source": "analysis/10-contract-reconciliation.md §7 rule 29",
       "description": "Typo'd keys and formats are contract"
@@ -282,7 +306,11 @@
     {
       "id": "compat:R30",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "test:ResponseParityTests.Formats_and_toJson_match_carbon",
+        "test:ResponseParityTests.Diff_for_humans_matches_carbon",
+        "test:CompatOutputTests.Calendar_diff_borrows_days_and_months_like_php"
+      ],
       "owner": "S-007",
       "source": "analysis/10-contract-reconciliation.md §7 rule 30",
       "description": "Dates: Riyadh formats, ISO micros Z, diffForHumans"

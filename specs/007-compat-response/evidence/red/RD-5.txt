@@ -1,0 +1,20 @@
+RD-5 - Month arithmetic clamps instead of overflowing: calendar diff parity fails (rule 30)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-trait Category=S007
+(exit 2)
+failed Ewan.UnitTests.Compat.CompatOutputTests.Calendar_diff_borrows_days_and_months_like_php(from: "2026-03-31 00:00:00", now: "2026-04-30 00:00:00", locale: "en", expected: "4 weeks ago") (186ms)
+  Expected LaravelDates.DiffForHumans(DateTime.Parse(from, System.Globalization.CultureInfo.InvariantCulture), DateTime.Parse(now, System.Globalization.CultureInfo.InvariantCulture), locale) to be the same string, but they differ at index 0:
+failed Ewan.UnitTests.Compat.CompatOutputTests.Calendar_diff_borrows_days_and_months_like_php(from: "2026-01-31 10:00:00", now: "2026-03-01 09:00:00", locale: "ar", expected: "منذ 4 أسابيع") (2ms)
+  Expected LaravelDates.DiffForHumans(DateTime.Parse(from, System.Globalization.CultureInfo.InvariantCulture), DateTime.Parse(now, System.Globalization.CultureInfo.InvariantCulture), locale) to be the same string, but they differ at index 4:
+failed Ewan.UnitTests.Compat.CompatOutputTests.Calendar_diff_borrows_days_and_months_like_php(from: "2026-01-31 10:00:00", now: "2026-03-01 09:00:00", locale: "en", expected: "4 weeks ago") (0ms)
+  Expected LaravelDates.DiffForHumans(DateTime.Parse(from, System.Globalization.CultureInfo.InvariantCulture), DateTime.Parse(now, System.Globalization.CultureInfo.InvariantCulture), locale) to be the same string, but they differ at index 0:
+failed Ewan.UnitTests.Compat.CompatOutputTests.Calendar_diff_borrows_days_and_months_like_php(from: "2026-03-31 00:00:00", now: "2026-04-30 00:00:00", locale: "ar", expected: "منذ 4 أسابيع") (0ms)
+  Expected LaravelDates.DiffForHumans(DateTime.Parse(from, System.Globalization.CultureInfo.InvariantCulture), DateTime.Parse(now, System.Globalization.CultureInfo.InvariantCulture), locale) to be the same string, but they differ at index 4:
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 4 error(s) (2s 075ms)
+  total: 108
+  failed: 4
+  succeeded: 104

@@ -1,0 +1,28 @@
+RD-4 - Paginator window of 2 each side instead of 3: parity fails (rule 21)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-trait Category=S007
+(exit 2)
+failed Ewan.UnitTests.Compat.ResponseParityTests.Paginated_resource_collections_are_byte_identical(key: "t200_pp10_p10_ar") (171ms)
+  Expected PhpJson.Serialize(response) to be the same string, but they differ at index 798:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Paginated_resource_collections_are_byte_identical(key: "t200_pp10_p1_en") (1ms)
+  Expected PhpJson.Serialize(response) to be the same string, but they differ at index 1084:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Paginated_resource_collections_are_byte_identical(key: "t200_pp10_p10_en") (0ms)
+  Expected PhpJson.Serialize(response) to be the same string, but they differ at index 770:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Paginated_resource_collections_are_byte_identical(key: "t200_pp10_p1_ar") (0ms)
+  Expected PhpJson.Serialize(response) to be the same string, but they differ at index 1112:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Paginated_resource_collections_are_byte_identical(key: "t130_pp10_p7_ar") (0ms)
+  Expected PhpJson.Serialize(response) to be the same string, but they differ at index 707:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Paginated_resource_collections_are_byte_identical(key: "t200_pp10_p20_ar") (0ms)
+  Expected PhpJson.Serialize(response) to be the same string, but they differ at index 766:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Paginated_resource_collections_are_byte_identical(key: "t130_pp10_p7_en") (0ms)
+  Expected PhpJson.Serialize(response) to be the same string, but they differ at index 679:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Paginated_resource_collections_are_byte_identical(key: "t200_pp10_p20_en") (0ms)
+  Expected PhpJson.Serialize(response) to be the same string, but they differ at index 738:
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 8 error(s) (1s 951ms)
+  total: 108
+  failed: 8
+  succeeded: 100

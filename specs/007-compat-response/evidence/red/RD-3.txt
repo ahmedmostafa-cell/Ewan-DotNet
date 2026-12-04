@@ -1,0 +1,16 @@
+RD-3 - Sparse/keyed maps encoded as lists: parity fails (rule 15)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-trait Category=S007
+(exit 2)
+failed Ewan.UnitTests.Compat.ResponseParityTests.Json_encoding_is_byte_identical(name: "keyed_from_one") (168ms)
+  Expected PhpJson.Serialize(JsonCorpus[name]) to be the same string, but they differ at index 0:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Json_encoding_is_byte_identical(name: "sparse") (1ms)
+  Expected PhpJson.Serialize(JsonCorpus[name]) to be the same string, but they differ at index 0:
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 2 error(s) (1s 979ms)
+  total: 108
+  failed: 2
+  succeeded: 106

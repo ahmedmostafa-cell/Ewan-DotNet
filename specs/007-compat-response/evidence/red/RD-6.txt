@@ -1,0 +1,26 @@
+RD-6 - Arabic 11+ uses the plural form: diffForHumans parity fails
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-trait Category=S007
+(exit 2)
+failed Ewan.UnitTests.Compat.ResponseParityTests.Diff_for_humans_matches_carbon(locale: "ar", delta: "30s") (172ms)
+  Expected LaravelDates.DiffForHumans(now.AddSeconds(seconds), now, locale) to be the same string, but they differ at index 8:
+failed Ewan.UnitTests.Compat.CompatOutputTests.Calendar_diff_borrows_days_and_months_like_php(from: "2024-02-29 12:00:00", now: "2025-02-28 11:00:00", locale: "ar", expected: "منذ 11 شهر") (159ms)
+  Expected LaravelDates.DiffForHumans(DateTime.Parse(from, System.Globalization.CultureInfo.InvariantCulture), DateTime.Parse(now, System.Globalization.CultureInfo.InvariantCulture), locale) to be the same string, but they differ at index 7:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Diff_for_humans_matches_carbon(locale: "ar", delta: "23h") (1ms)
+  Expected LaravelDates.DiffForHumans(now.AddSeconds(seconds), now, locale) to be the same string, but they differ at index 10:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Diff_for_humans_matches_carbon(locale: "ar", delta: "364d") (0ms)
+  Expected LaravelDates.DiffForHumans(now.AddSeconds(seconds), now, locale) to be the same string, but they differ at index 7:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Diff_for_humans_matches_carbon(locale: "ar", delta: "59s") (0ms)
+  Expected LaravelDates.DiffForHumans(now.AddSeconds(seconds), now, locale) to be the same string, but they differ at index 8:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Diff_for_humans_matches_carbon(locale: "ar", delta: "11m") (0ms)
+  Expected LaravelDates.DiffForHumans(now.AddSeconds(seconds), now, locale) to be the same string, but they differ at index 9:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Diff_for_humans_matches_carbon(locale: "ar", delta: "59m") (3ms)
+  Expected LaravelDates.DiffForHumans(now.AddSeconds(seconds), now, locale) to be the same string, but they differ at index 9:
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 7 error(s) (1s 939ms)
+  total: 108
+  failed: 7
+  succeeded: 101
