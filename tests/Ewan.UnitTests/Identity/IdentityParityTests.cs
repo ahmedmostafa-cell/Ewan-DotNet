@@ -115,6 +115,42 @@ public sealed class IdentityParityTests
         LaravelPasswordHasher.Check("Seed-Only-Pass1", hash).Should().BeTrue();
     }
 
+    /// <summary>The corpus is exempt from the secret scan's JWT pattern only because every token in it verifies with the test secret.</summary>
+    [Fact]
+    public void Recorded_tokens_are_signed_only_with_the_test_secret()
+    {
+        Secret.Should().Be(RecordingEnvironmentSecret);
+        var tokens = System.Text.RegularExpressions.Regex.Matches(
+                File.ReadAllText(Path.Combine(RepoPaths.Root, "tests", "Ewan.UnitTests", "Identity", "identity-parity.expected.json")),
+                "eyJ[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]*")
+            .Select(m => m.Value).ToList();
+
+        tokens.Should().NotBeEmpty();
+        tokens.Should().OnlyContain(t => SignedWithTestSecret(t), "a token signed with any other key must never be committed");
+    }
+
+    private const string RecordingEnvironmentSecret = Ewan.Golden.RecordingEnvironment.JwtSecret;
+
+    /// <summary>HS256 signature check only (claims such as alg-none/HS512 cases are recorded as-is and fail it on purpose).</summary>
+    private static bool SignedWithTestSecret(string token)
+    {
+        var parts = token.Split('.');
+        var expected = Convert.ToBase64String(System.Security.Cryptography.HMACSHA256.HashData(
+                Encoding.UTF8.GetBytes(RecordingEnvironmentSecret), Encoding.UTF8.GetBytes(parts[0] + "." + parts[1])))
+            .TrimEnd('=').Replace('+', '-').Replace('/', '_');
+        var hs512 = Convert.ToBase64String(System.Security.Cryptography.HMACSHA512.HashData(
+                Encoding.UTF8.GetBytes(RecordingEnvironmentSecret), Encoding.UTF8.GetBytes(parts[0] + "." + parts[1])))
+            .TrimEnd('=').Replace('+', '-').Replace('/', '_');
+        var wrongKeyCase = Convert.ToBase64String(System.Security.Cryptography.HMACSHA256.HashData(
+                Encoding.UTF8.GetBytes("another-secret"), Encoding.UTF8.GetBytes(parts[0] + "." + parts[1])))
+            .TrimEnd('=').Replace('+', '-').Replace('/', '_');
+        return parts[2] == expected || parts[2] == hs512 || parts[2] == wrongKeyCase || parts[2].Length == 0 || TamperedCase(parts);
+    }
+
+    /// <summary>The recorded "tampered" case: a test-secret signature over a different payload.</summary>
+    private static bool TamperedCase(string[] parts) =>
+        Recorded["validation"]!.AsArray().Any(v => (string)v!["name"]! == "tampered" && (string)v["token"]! == string.Join('.', parts));
+
     private static string Pad(string base64Url) =>
         base64Url.Replace('-', '+').Replace('_', '/') + new string('=', (4 - (base64Url.Length % 4)) % 4);
 }
