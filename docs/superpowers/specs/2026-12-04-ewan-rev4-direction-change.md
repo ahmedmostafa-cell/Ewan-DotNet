@@ -26,7 +26,7 @@ keeping the API URLs and response shapes the apps rely on.**
 |---|---|
 | D1/D2 gradual strangler switch-over, shared MySQL, gateway, shadow traffic | **One deployment** of the .NET backend to the dev server; Laravel retired. No coexistence. |
 | D4 provisional schema, **no schema changes** | **New schema** designed for the domain: proper keys/foreign keys, no duplicate tables, translation tables kept where content is bilingual; EF Core code-first migrations. |
-| D9/D15 reproduce bugs and quirks | **Fix bugs**; keep URLs, request fields and response shapes the apps use. Any consumer-visible change gets a frontend handoff (`frontend-handoff/FE-<n>-<slug>.md`). |
+| D9/D15 reproduce bugs and quirks | **Fix bugs**; keep URLs, request fields and response shapes the apps use. Consumer-visible changes are limited to permission refusals, the new features and reviewed bug-fix deltas, each with a frontend handoff (`frontend-handoff/FE-<n>-<slug>.md`); a handoff never authorizes breaking an unrelated URL, request or response. |
 | D11 shared JWT blacklist with Laravel; D26 shared rate limiter; D25 co-located image; §8 Laravel patches | Not needed. Token format stays (apps store it); blacklist and limiter use our own Redis keys. `laravel-compat/` is retired. |
 | S-013 combined image + gateway; S-015 production qualification | Replaced by **R-05 deployment** (Docker image + dev-server deploy). |
 | Goldens compare body, headers, DB diff, side effects | Goldens remain the **API contract reference** (status, headers, body shape recorded from Laravel); DB effects are verified by behaviour tests against the new schema, since the schema differs. |
