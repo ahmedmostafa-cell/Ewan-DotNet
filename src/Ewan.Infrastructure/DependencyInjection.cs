@@ -62,6 +62,20 @@ public static class DependencyInjection
         services.TryAddSingleton<Application.Storage.IPublicDisk, Storage.LocalPublicDisk>();
         services.TryAddSingleton<Application.Storage.IImageReencoder, Storage.SkiaImageReencoder>();
 
+        // Side effects (S-012): FCM, OurSMS, settings, database notifications.
+        services.TryAddSingleton(new SideEffects.LaravelServicesOptions
+        {
+            FirebaseCredentials = laravel["FirebaseCredentials"] ?? "",
+            SmsApiUrl = laravel["SmsApiUrl"] ?? "https://api.oursms.com/api-a/msgs",
+            SmsToken = laravel["SmsToken"] ?? "",
+            SmsSource = laravel["SmsSource"] ?? "Ewan-Q",
+        });
+        services.AddHttpClient(SideEffects.LaravelServicesOptions.HttpClientName);
+        services.TryAddScoped<Application.SideEffects.IPushNotifier, SideEffects.FcmPushNotifier>();
+        services.TryAddScoped<Application.SideEffects.ISmsSender, SideEffects.OurSmsSender>();
+        services.TryAddScoped<Application.SideEffects.ISettings, SideEffects.LaravelSettings>();
+        services.TryAddScoped<Application.SideEffects.INotificationWriter, SideEffects.NotificationWriter>();
+
         return services;
     }
 

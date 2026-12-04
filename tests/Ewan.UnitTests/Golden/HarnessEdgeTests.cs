@@ -103,3 +103,25 @@ public sealed class HarnessEdgeTests
     public void Recording_environment_lists_every_captured_external_host() =>
         RecordingEnvironment.CapturedHosts.Should().Equal("fcm.googleapis.com", "oauth2.googleapis.com", "api.oursms.com");
 }
+
+/// <summary>Spec S-012: rows inserted under random UUID keys are ordered by content, so goldens are stable.</summary>
+[Trait("Category", "S012")]
+public sealed class UuidRowOrderTests
+{
+    [Fact]
+    public void Added_uuid_rows_are_ordered_by_content_and_other_keys_by_key()
+    {
+        static Dictionary<string, string?> Row(string id, string user) => new(StringComparer.Ordinal) { ["id"] = id, ["notifiable_id"] = user };
+        var before = Ewan.Golden.Database.DatabaseSnapshot.FromTables(new() { ["notifications"] = [], ["users"] = new() { ["2"] = new() { ["id"] = "2" } } });
+        var first = Ewan.Golden.Database.DatabaseSnapshot.FromTables(new()
+        {
+            ["notifications"] = new() { ["ffffffff-0000-4000-8000-000000000000"] = Row("ffffffff-0000-4000-8000-000000000000", "3"), ["00000000-0000-4000-8000-000000000000"] = Row("00000000-0000-4000-8000-000000000000", "4") },
+            ["users"] = new() { ["2"] = new() { ["id"] = "2" }, ["10"] = new() { ["id"] = "10" } },
+        });
+
+        var changes = Ewan.Golden.Database.DbDiffer.Diff(before, first);
+
+        changes.Where(c => c.Table == "notifications").Select(c => c.After!["notifiable_id"]).Should().Equal("3", "4");
+        changes.Where(c => c.Table == "users").Select(c => c.Key).Should().Equal("10");
+    }
+}

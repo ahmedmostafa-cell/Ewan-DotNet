@@ -1,0 +1,26 @@
+{
+  "story": "S-052",
+  "routeId": "POST /api/dashboard/notifications",
+  "name": "store-push-all",
+  "seed": "full",
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/dashboard/login",
+      "headers": { "Accept": "application/json" },
+      "form": [ { "name": "email", "value": "super@ewan.test" }, { "name": "password", "value": "Seed-Only-Pass1" } ],
+      "captures": { "token": "data.token" }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/notifications",
+      "headers": { "Accept": "application/json", "Authorization": "Bearer {{token}}" },
+      "form": [
+        { "name": "type", "value": "all" },
+        { "name": "title", "value": "Weekend offer" },
+        { "name": "body", "value": "Free delivery this weekend" }
+      ]
+    }
+  ],
+  "rules": [ { "path": "data.token", "kind": "jwt", "step": 0 } ]
+}

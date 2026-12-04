@@ -21,4 +21,9 @@ public static class RecordingEnvironment
 
     public const string MySqlImage = "mysql:8.0";
     public const string RedisImage = "redis:7-alpine";
+
+    /// <summary>OurSMS endpoint as recorded (plain HTTP to the capture host; production is https) and a test-only token.</summary>
+    public const string SmsApiUrl = "http://api.oursms.com/api-a/msgs";
+
+    public const string SmsToken = "golden-recording-only-sms-token";
 }

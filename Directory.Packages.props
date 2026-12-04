@@ -8,6 +8,7 @@
   <ItemGroup Label="Abstractions">
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15" />
     <PackageVersion Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.Http" Version="10.0.15" />
   </ItemGroup>
   <ItemGroup Label="Application">
     <PackageVersion Include="Mediator.Abstractions" Version="3.0.2" />
