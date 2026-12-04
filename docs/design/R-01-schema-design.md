@@ -312,3 +312,11 @@ Round 3: all items resolved except one edge case (R3-N1, accepted). §8.1 is tig
 - A new capture against an already-paid or cancelled order is stored `captured`, **unallocated**, and flagged for the
   accountant (reconciliation/refund) — it is never redirected to sibling orders. (Laravel's existing already-paid guard
   is preserved.)
+
+## 10. Review log
+| Round | Reviewer | Verdict | Outcome |
+|---|---|---|---|
+| 1 | Codex (gpt-6-astra, high, read-only) | CHANGES REQUIRED (2 blockers, 10 major, 1 minor) | 13/13 accepted → §7 |
+| 2 | Codex, same session | CHANGES REQUIRED (4 partial, N1 blocker, N2–N5 major, N6 minor) | all accepted → §8 |
+| 3 | Codex, same session | CHANGES REQUIRED (R3-N1 major) | accepted → §9 |
+| 4 | Codex, same session | **SIGN-OFF** (2026-12-04) | — |
