@@ -1,0 +1,9 @@
+{
+  "story": "S-003",
+  "routeId": "GET /health",
+  "name": "get-health",
+  "seed": "minimal",
+  "steps": [
+    { "method": "GET", "path": "/health" }
+  ]
+}

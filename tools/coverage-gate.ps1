@@ -22,7 +22,7 @@ foreach ($package in $merged.coverage.packages.package) {
     foreach ($class in $package.classes.class) {
         # Only our own code: source generators (e.g. Mediator) emit types into these assemblies under their own namespaces.
         $ownCode = $class.name -like "Ewan.*"
-        $isScoped = $ownCode -and ($package.name -eq "Ewan.Domain" -or $package.name -eq "Ewan.Application" -or $class.name -like "Ewan.API.Compat*")
+        $isScoped = $ownCode -and ($package.name -eq "Ewan.Domain" -or $package.name -eq "Ewan.Application" -or $package.name -eq "Ewan.Golden" -or $class.name -like "Ewan.API.Compat*")
         if ($isScoped) { $inScope += [pscustomobject]@{ Name = $class.name; Line = [double]$class.'line-rate'; Branch = [double]$class.'branch-rate' } }
     }
 }
