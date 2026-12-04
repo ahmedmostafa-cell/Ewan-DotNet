@@ -1,0 +1,14 @@
+RD-4 - No NetTopologySuite plugin: the polygon column cannot be mapped
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.IntegrationTests/Ewan.IntegrationTests.csproj --no-build --filter-class Ewan.IntegrationTests.Persistence.EntityQueryTests
+(exit 2)
+failed Ewan.IntegrationTests.Persistence.EntityQueryTests.District_polygon_round_trips (2s 638ms)
+failed Ewan.IntegrationTests.Persistence.EntityQueryTests.Every_entity_set_can_be_queried (493ms)
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) failed with 2 error(s) (30s 512ms)
+  total: 2
+  failed: 2
+  succeeded: 0

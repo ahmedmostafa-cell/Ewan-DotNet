@@ -1,0 +1,19 @@
+RD-3 - Factory skips the Laravel session statements: parity tests fail on the factory path
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.IntegrationTests/Ewan.IntegrationTests.csproj --no-build --filter-class Ewan.IntegrationTests.Persistence.SessionParityTests
+(exit 2)
+failed Ewan.IntegrationTests.Persistence.SessionParityTests.Recorded_laravel_session_equals_the_dotnet_session (363ms)
+  Expected reader.GetString(0) to be the same string, but they differ at index 0:
+failed Ewan.IntegrationTests.Persistence.SessionParityTests.Factory_connection_matches_laravel(caseId: "emoji_in_utf8") (110ms)
+failed Ewan.IntegrationTests.Persistence.SessionParityTests.Factory_connection_matches_laravel(caseId: "invalid_enum") (101ms)
+failed Ewan.IntegrationTests.Persistence.SessionParityTests.Factory_connection_matches_laravel(caseId: "truncation") (101ms)
+failed Ewan.IntegrationTests.Persistence.SessionParityTests.Factory_connection_matches_laravel(caseId: "loose_group_by") (118ms)
+failed Ewan.IntegrationTests.Persistence.SessionParityTests.Factory_connection_matches_laravel(caseId: "zero_date") (98ms)
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) failed with 6 error(s) (33s 788ms)
+  total: 15
+  failed: 6
+  succeeded: 9

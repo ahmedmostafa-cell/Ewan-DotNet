@@ -930,3 +930,12 @@ Columns:
 | [11-coverage-audit.md](analysis/11-coverage-audit.md) | Coverage audit; the 168/193 missing-route finding; web routes; Flutter signing material | Scope of the missing backend; completeness |
 
 **Suggested reading order.** Architects: this document → 10 → 06 → 05 → 02/03/04. Business analysts: this document → 09 → 07/08 → 10§2.
+
+---
+
+## Findings added during implementation
+
+### S-002 (2026-12-04) — measured on a reconstructed schema with Laravel's own PDO settings
+- **Emoji are truncated in production.** Laravel connects with charset `utf8` (3-byte) and every table is `utf8mb3`; with strict mode off, a 4-byte character ends the stored value (`ab😀cd` → `ab`). Any name, address, note or review containing an emoji is silently cut today. The .NET port reproduces this (parity); fixing it requires a charset migration (schema change, out of scope during the port — D3) → post-port decision.
+- **No FLOAT columns.** Coordinates and money are `double` / `double(p,s)`; the earlier hedge about "FLOAT lat/lng printing" does not apply.
+- **One keyless table**: `password_resets` (no primary key) — only the Laravel web password routes use it.
