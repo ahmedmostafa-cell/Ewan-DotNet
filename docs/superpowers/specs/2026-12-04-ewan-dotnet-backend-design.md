@@ -13,6 +13,8 @@
 
 ---
 
+> **Revision 4 (2026-12-04): direction change — see `2026-12-04-ewan-rev4-direction-change.md`. Ewan is not in production; coexistence, schema freeze and bug reproduction are superseded there.**
+
 ## 1. Intent and why
 
 The manager asked to move Ewan's backend from Laravel 8 / PHP to the latest .NET, using current best practice. Ewan is live: a Flutter client app already installed on phones (cannot be force-updated), a Vue admin portal and a Vue provider portal. Their behaviour is the **contract**. The rewrite succeeds only if every consumer keeps working with **no change at all**: same hosts, URLs, verbs, request encodings, response JSON (keys, types, nesting, nulls), status codes, error bodies, tokens, passwords, image URLs.
