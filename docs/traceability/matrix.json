@@ -1,0 +1,3202 @@
+{
+  "rows": [
+    {
+      "id": "compat:R01",
+      "kind": "compat",
+      "evidence": [
+        "test:RouteTableGateTests.Every_route_of_a_delivered_story_is_served_with_laravels_verbs",
+        "test:RouteTableGateTests.Dotnet_serves_no_route_outside_laravels_table_or_the_approved_additions"
+      ],
+      "owner": "S-005",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 1",
+      "description": "Same hosts, /api prefixes, paths and verbs incl. typos"
+    },
+    {
+      "id": "compat:R02",
+      "kind": "compat",
+      "evidence": [
+        "test:RouteTableGateTests.Dotnet_serves_no_route_outside_laravels_table_or_the_approved_additions",
+        "test:RouteTableGateTests.Approved_additions_are_not_laravel_routes"
+      ],
+      "owner": "S-005",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 2",
+      "description": "Add, never rename: approved additions only"
+    },
+    {
+      "id": "compat:R03",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-008",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 3",
+      "description": "Unknown route 404 JSON; 405/429 -> 403 Arabic"
+    },
+    {
+      "id": "compat:R04",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-008",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 4",
+      "description": "CORS any origin/method/header, no credentials"
+    },
+    {
+      "id": "compat:R05",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-010",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 5",
+      "description": "Throttle 60/min per user or IP with X-RateLimit headers"
+    },
+    {
+      "id": "compat:R06",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-006",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 6",
+      "description": "_method override (POST; header, body, query; GET/PUT/PATCH/DELETE)"
+    },
+    {
+      "id": "compat:R07",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-006",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 7",
+      "description": "multipart, urlencoded and JSON bound on every action"
+    },
+    {
+      "id": "compat:R08",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-006",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 8",
+      "description": "PHP bracket keys, last-wins, sparse indexes"
+    },
+    {
+      "id": "compat:R09",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-006",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 9",
+      "description": "Unknown fields ignored"
+    },
+    {
+      "id": "compat:R10",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-006",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 10",
+      "description": "TrimStrings (except passwords) + empty string to null"
+    },
+    {
+      "id": "compat:R11",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-006",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 11",
+      "description": "color_ids/size_ids/features as bracket arrays or JSON-array strings"
+    },
+    {
+      "id": "compat:R12",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-006",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 12",
+      "description": "Bodies on DELETE/PATCH/PUT multipart accepted and ignored"
+    },
+    {
+      "id": "compat:R13",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-007",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 13",
+      "description": "Numbers: whole floats without .0; ids integers"
+    },
+    {
+      "id": "compat:R14",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-007",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 14",
+      "description": "Booleans exactly as Laravel per field (true/false vs 0/1)"
+    },
+    {
+      "id": "compat:R15",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-007",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 15",
+      "description": "Objects never [] when single; object-keyed image maps reproduced"
+    },
+    {
+      "id": "compat:R16",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-007",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 16",
+      "description": "Success = 2xx; every body a JSON object; status kept"
+    },
+    {
+      "id": "compat:R17",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-007",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 17",
+      "description": "message vs messages per endpoint"
+    },
+    {
+      "id": "compat:R18",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-008",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 18",
+      "description": "Validation 422 shape with translated messages"
+    },
+    {
+      "id": "compat:R19",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-008",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 19",
+      "description": "Per-endpoint odd status codes are contract"
+    },
+    {
+      "id": "compat:R20",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-008",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 20",
+      "description": "Never an exception key or HTML on 4xx; 500 body"
+    },
+    {
+      "id": "compat:R21",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-007",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 21",
+      "description": "Pagination shapes per endpoint (links/meta, page sizes, none)"
+    },
+    {
+      "id": "compat:R22",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-007",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 22",
+      "description": "Extra top-level siblings of data"
+    },
+    {
+      "id": "compat:R23",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-009",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 23",
+      "description": "JWT compatibility: HS256, tymon claims, no exp, blacklist"
+    },
+    {
+      "id": "compat:R24",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-009",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 24",
+      "description": "Every user-returning endpoint includes token"
+    },
+    {
+      "id": "compat:R25",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-009",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 25",
+      "description": "Authorization parity + optional-auth guest"
+    },
+    {
+      "id": "compat:R26",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-008",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 26",
+      "description": "Language from raw Accept-Language; fixed Arabic strings"
+    },
+    {
+      "id": "compat:R27",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-007",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 27",
+      "description": "Bilingual payloads ar/en/urd objects vs flattened"
+    },
+    {
+      "id": "compat:R28",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-007",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 28",
+      "description": "Enum strings unchanged"
+    },
+    {
+      "id": "compat:R29",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-007",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 29",
+      "description": "Typo'd keys and formats are contract"
+    },
+    {
+      "id": "compat:R30",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-007",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 30",
+      "description": "Dates: Riyadh formats, ISO micros Z, diffForHumans"
+    },
+    {
+      "id": "compat:R31",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-011",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 31",
+      "description": "Image URLs absolute, same layout and file names"
+    },
+    {
+      "id": "compat:R32",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-011",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 32",
+      "description": "Upload handling in write handlers, same validation"
+    },
+    {
+      "id": "compat:R33",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-051",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 33",
+      "description": "GETs that mutate stay GETs (cart read, notification reads, search, profile, managers active)"
+    },
+    {
+      "id": "compat:R34",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-012",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 34",
+      "description": "Notifications storage and FCM payload shapes"
+    },
+    {
+      "id": "compat:R35",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-014",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 35",
+      "description": "Guest identity via guest_token, merge on login"
+    },
+    {
+      "id": "compat:R36",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-008",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 36",
+      "description": "Known 500s and 200-with-fail bodies reproduced unless signed off"
+    },
+    {
+      "id": "compat:R37",
+      "kind": "compat",
+      "evidence": [],
+      "owner": "S-043",
+      "source": "analysis/10-contract-reconciliation.md §7 rule 37",
+      "description": "Payment trust model unchanged (escalation E1)"
+    },
+    {
+      "id": "route:DELETE /api/client/addresses/{address}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-027",
+      "source": "Api/Client/Address/AddressController@destroy",
+      "description": "DELETE /api/client/addresses/{address} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/client/carts",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-041",
+      "source": "Api/Client/Cart/CartController@deleteAllCart",
+      "description": "DELETE /api/client/carts behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/client/carts/{item_id}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-041",
+      "source": "Api/Client/Cart/CartController@deleteItem",
+      "description": "DELETE /api/client/carts/{item_id} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/client/delete_all_notifications",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-051",
+      "source": "Api/Client/Notification/NotificationController@delete_all_notifications",
+      "description": "DELETE /api/client/delete_all_notifications behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/client/delete_my_account",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-027",
+      "source": "Api/Client/User/UserController@deleteMyAccount",
+      "description": "DELETE /api/client/delete_my_account behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/client/notifications/{notification}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-051",
+      "source": "Api/Client/Notification/NotificationController@destroy",
+      "description": "DELETE /api/client/notifications/{notification} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/about/{about}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-019",
+      "source": "Api/Dashboard/About/AboutController@destroy",
+      "description": "DELETE /api/dashboard/about/{about} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/category/{category}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-022",
+      "source": "Api/Dashboard/Category/CategoryController@destroy",
+      "description": "DELETE /api/dashboard/category/{category} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/cities/{city}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-017",
+      "source": "Api/Dashboard/City/CityController@destroy",
+      "description": "DELETE /api/dashboard/cities/{city} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/client/{client}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-033",
+      "source": "Api/Dashboard/Client/ClientController@destroy",
+      "description": "DELETE /api/dashboard/client/{client} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/color/{color}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-023",
+      "source": "Api/Dashboard/Color/ColorController@destroy",
+      "description": "DELETE /api/dashboard/color/{color} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/countries/{country}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-016",
+      "source": "Api/Dashboard/Country/CountryController@destroy",
+      "description": "DELETE /api/dashboard/countries/{country} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/coupon/{coupon}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-042",
+      "source": "Api/Dashboard/Coupon/CouponController@destroy",
+      "description": "DELETE /api/dashboard/coupon/{coupon} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/districts/{district}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-018",
+      "source": "Api/Dashboard/District/DistrictController@destroy",
+      "description": "DELETE /api/dashboard/districts/{district} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/feature/{feature}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-024",
+      "source": "Api/Dashboard/Feature/FeatureController@destroy",
+      "description": "DELETE /api/dashboard/feature/{feature} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/feature/{feature}/values/{value}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-024",
+      "source": "Api/Dashboard/Feature/FeatureController@deleteValue",
+      "description": "DELETE /api/dashboard/feature/{feature}/values/{value} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/managers/{manager}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-030",
+      "source": "Api/Dashboard/Manager/ManagerController@destroy",
+      "description": "DELETE /api/dashboard/managers/{manager} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/notifications/{notification}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-052",
+      "source": "Api/Dashboard/Notification/NotificationController@destroy",
+      "description": "DELETE /api/dashboard/notifications/{notification} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/orders/{order}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-046",
+      "source": "Api/Dashboard/Order/OrderController@destroy",
+      "description": "DELETE /api/dashboard/orders/{order} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/permission/{permission}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-031",
+      "source": "Api/Dashboard/Permission/PermissionController@destroy",
+      "description": "DELETE /api/dashboard/permission/{permission} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/permission_category/{permission_category}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-032",
+      "source": "Api/Dashboard/Permission/PermissionCategoryController@destroy",
+      "description": "DELETE /api/dashboard/permission_category/{permission_category} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/permission_label/{permission_label}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-032",
+      "source": "Api/Dashboard/Permission/PermissionLabelController@destroy",
+      "description": "DELETE /api/dashboard/permission_label/{permission_label} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/privacy/{privacy}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-019",
+      "source": "Api/Dashboard/Privacy/PrivacyController@destroy",
+      "description": "DELETE /api/dashboard/privacy/{privacy} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/products/images/{image}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-036",
+      "source": "Api/Dashboard/Product/ProductController@deleteProductDetailsImage",
+      "description": "DELETE /api/dashboard/products/images/{image} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/products/{product}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-036",
+      "source": "Api/Dashboard/Product/ProductController@destroy",
+      "description": "DELETE /api/dashboard/products/{product} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/products/{product}/details/{detail}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-036",
+      "source": "Api/Dashboard/Product/ProductController@deleteProductDetail",
+      "description": "DELETE /api/dashboard/products/{product}/details/{detail} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/provider/{provider}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-033",
+      "source": "Api/Dashboard/Provider/ProviderController@destroy",
+      "description": "DELETE /api/dashboard/provider/{provider} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/rate_titles/{rate_title}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-025",
+      "source": "Api/Dashboard/RateTitle/RateTitleController@destroy",
+      "description": "DELETE /api/dashboard/rate_titles/{rate_title} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/rates/{rate}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-048",
+      "source": "Api/Dashboard/Rate/RateController@destroy",
+      "description": "DELETE /api/dashboard/rates/{rate} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/reject_reason/{reject_reason}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-025",
+      "source": "Api/Dashboard/RejectReason/RejectReasonController@destroy",
+      "description": "DELETE /api/dashboard/reject_reason/{reject_reason} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/role/{role}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-031",
+      "source": "Api/Dashboard/Role/RoleController@destroy",
+      "description": "DELETE /api/dashboard/role/{role} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/size/{size}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-023",
+      "source": "Api/Dashboard/Size/SizeController@destroy",
+      "description": "DELETE /api/dashboard/size/{size} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/slider/{slider}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-021",
+      "source": "Api/Dashboard/Slider/SliderController@destroy",
+      "description": "DELETE /api/dashboard/slider/{slider} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/terms/{term}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-019",
+      "source": "Api/Dashboard/Term/TermController@destroy",
+      "description": "DELETE /api/dashboard/terms/{term} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/dashboard/withdrawals/{withdrawal}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-050",
+      "source": "Api/Dashboard/Wallet/WithdrawalController@destroy",
+      "description": "DELETE /api/dashboard/withdrawals/{withdrawal} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/provider/delete_all_notifications",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-051",
+      "source": "Api/Provider/Notification/NotificationController@delete_all_notifications",
+      "description": "DELETE /api/provider/delete_all_notifications behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/provider/delete_my_account",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-029",
+      "source": "Api/Provider/User/UserController@deleteMyAccount",
+      "description": "DELETE /api/provider/delete_my_account behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/provider/notifications/{notification}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-051",
+      "source": "Api/Provider/Notification/NotificationController@destroy",
+      "description": "DELETE /api/provider/notifications/{notification} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/provider/orders/{order}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-045",
+      "source": "Api/Provider/Order/OrderController@destroy",
+      "description": "DELETE /api/provider/orders/{order} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/provider/own_products/{own_product}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-035",
+      "source": "Api/Provider/Product/OwnProductsController@destroy",
+      "description": "DELETE /api/provider/own_products/{own_product} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/provider/product_detail/{id}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-034",
+      "source": "Api/Provider/Product/ProductController@deleteProductDetail",
+      "description": "DELETE /api/provider/product_detail/{id} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/provider/products/images/{image}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-034",
+      "source": "Api/Provider/Product/ProductController@deleteProductDetailsImage",
+      "description": "DELETE /api/provider/products/images/{image} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/provider/products/{product}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-034",
+      "source": "Api/Provider/Product/ProductController@destroy",
+      "description": "DELETE /api/provider/products/{product} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/v2/dashboard/products/images/{image}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-037",
+      "source": "Api/V2/Dashboard/Product/ProductController@deleteProductDetailsImage",
+      "description": "DELETE /api/v2/dashboard/products/images/{image} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/v2/dashboard/products/{product}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-037",
+      "source": "Api/V2/Dashboard/Product/ProductController@destroy",
+      "description": "DELETE /api/v2/dashboard/products/{product} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/v2/dashboard/products/{product}/details/{detail}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-037",
+      "source": "Api/V2/Dashboard/Product/ProductController@deleteProductDetail",
+      "description": "DELETE /api/v2/dashboard/products/{product}/details/{detail} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:DELETE /api/v2/provider/own_products/{own_product}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-035",
+      "source": "Api/V2/Provider/Product/OwnProductsController@destroy",
+      "description": "DELETE /api/v2/provider/own_products/{own_product} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-054",
+      "source": "Illuminate/Routing/ViewController",
+      "description": "GET / behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /activate/{confirmationCode}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-054",
+      "source": "Auth/LoginController@confirm",
+      "description": "GET /activate/{confirmationCode} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/about",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-020",
+      "source": "Api/Client/Help/SettingController@getAbout",
+      "description": "GET /api/client/about behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/addresses",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-027",
+      "source": "Api/Client/Address/AddressController@index",
+      "description": "GET /api/client/addresses behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/addresses/{address}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-027",
+      "source": "Api/Client/Address/AddressController@show",
+      "description": "GET /api/client/addresses/{address} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/all_cities",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-017",
+      "source": "Api/Client/Help/CityController@all_cities",
+      "description": "GET /api/client/all_cities behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/all_transations",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-049",
+      "source": "Api/Client/Wallet/WalletController@transactions",
+      "description": "GET /api/client/all_transations behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/carts",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-041",
+      "source": "Api/Client/Cart/CartController@index",
+      "description": "GET /api/client/carts behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/categories/{id}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-039",
+      "source": "Api/Client/Home/HomeController@categories",
+      "description": "GET /api/client/categories/{id} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/category/{category_id}/filter",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-039",
+      "source": "Api/Client/Filter/FilterController@getCategoryFeatures",
+      "description": "GET /api/client/category/{category_id}/filter behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/category/{id}/products",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-039",
+      "source": "Api/Client/Product/ProductController@index",
+      "description": "GET /api/client/category/{id}/products behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/clear_search_history",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-039",
+      "source": "Api/Client/Product/ProductController@deleteSearchHistory",
+      "description": "GET /api/client/clear_search_history behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/contact",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-020",
+      "source": "Api/Client/Help/SettingController@getContact",
+      "description": "GET /api/client/contact behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/count_of_values",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-027",
+      "source": "Api/Client/User/UserController@countValues",
+      "description": "GET /api/client/count_of_values behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/countries",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-016",
+      "source": "Api/Client/Help/CountryController@index",
+      "description": "GET /api/client/countries behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/country/{country_id}/cities",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-017",
+      "source": "Api/Client/Help/CityController@index",
+      "description": "GET /api/client/country/{country_id}/cities behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/coupons",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-042",
+      "source": "Api/Client/Coupon/CouponController@index",
+      "description": "GET /api/client/coupons behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/favourites",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-040",
+      "source": "Api/Client/Favourite/FavouriteController@index",
+      "description": "GET /api/client/favourites behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/get_categories",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-039",
+      "source": "Api/Client/Home/HomeController@main_categories",
+      "description": "GET /api/client/get_categories behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/get_search_history",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-039",
+      "source": "Api/Client/Product/ProductController@getSearchHistory",
+      "description": "GET /api/client/get_search_history behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/home",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-039",
+      "source": "Api/Client/Home/HomeController@index",
+      "description": "GET /api/client/home behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/main_category",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-022",
+      "source": "Api/Client/Help/CategoryController@index",
+      "description": "GET /api/client/main_category behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/my_rates",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-048",
+      "source": "Api/Client/Rate/RateController@myRates",
+      "description": "GET /api/client/my_rates behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/notifications",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-051",
+      "source": "Api/Client/Notification/NotificationController@index",
+      "description": "GET /api/client/notifications behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/notifications/unread_notifications_count",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-051",
+      "source": "Api/Client/Notification/NotificationController@getUnreadNotificationsCount",
+      "description": "GET /api/client/notifications/unread_notifications_count behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/notifications/{notification}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-051",
+      "source": "Api/Client/Notification/NotificationController@show",
+      "description": "GET /api/client/notifications/{notification} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/orders",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-044",
+      "source": "Api/Client/Order/OrderController@index",
+      "description": "GET /api/client/orders behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/orders/{id}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-044",
+      "source": "Api/Client/Order/OrderController@show",
+      "description": "GET /api/client/orders/{id} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/policy",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-020",
+      "source": "Api/Client/Help/SettingController@getPrivacy",
+      "description": "GET /api/client/policy behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/products/search",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-039",
+      "source": "Api/Client/Product/ProductController@search",
+      "description": "GET /api/client/products/search behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/products/{id}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-039",
+      "source": "Api/Client/Product/ProductController@show",
+      "description": "GET /api/client/products/{id} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/profile",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-027",
+      "source": "Api/Client/User/UserController@profile",
+      "description": "GET /api/client/profile behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/provider/{user}/category/{category}/products",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-039",
+      "source": "Api/Client/Product/ProductController@getCategoryProducts",
+      "description": "GET /api/client/provider/{user}/category/{category}/products behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/provider_categories/{provider_id}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-022",
+      "source": "Api/Client/Help/CategoryController@providerCategories",
+      "description": "GET /api/client/provider_categories/{provider_id} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/providers",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-039",
+      "source": "Api/Client/Home/HomeController@providers",
+      "description": "GET /api/client/providers behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/providers/{user}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-039",
+      "source": "Api/Client/Home/HomeController@showProviderDetails",
+      "description": "GET /api/client/providers/{user} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/rate_titles",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-039",
+      "source": "Api/Client/Home/HomeController@rateTitle",
+      "description": "GET /api/client/rate_titles behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/rates/show/{rate_id}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-048",
+      "source": "Api/Client/Rate/RateController@show",
+      "description": "GET /api/client/rates/show/{rate_id} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/rates/{provider_product_detail_id}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-048",
+      "source": "Api/Client/Rate/RateController@index",
+      "description": "GET /api/client/rates/{provider_product_detail_id} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/reject_reasons",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-039",
+      "source": "Api/Client/Home/HomeController@getRejectReason",
+      "description": "GET /api/client/reject_reasons behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/return_policy",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-020",
+      "source": "Api/Client/Help/SettingController@getReturnPolicy",
+      "description": "GET /api/client/return_policy behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/terms",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-020",
+      "source": "Api/Client/Help/SettingController@getTerms",
+      "description": "GET /api/client/terms behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/client/wallet_transations",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-049",
+      "source": "Api/Client/Wallet/WalletController@index",
+      "description": "GET /api/client/wallet_transations behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/about",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-019",
+      "source": "Api/Dashboard/About/AboutController@index",
+      "description": "GET /api/dashboard/about behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/about/{about}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-019",
+      "source": "Api/Dashboard/About/AboutController@show",
+      "description": "GET /api/dashboard/about/{about} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/admin_side_bar",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-030",
+      "source": "Api/Dashboard/Manager/ManagerController@sideBar",
+      "description": "GET /api/dashboard/admin_side_bar behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/all_reject_reason",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-025",
+      "source": "Api/Dashboard/RejectReason/RejectReasonController@all_reason",
+      "description": "GET /api/dashboard/all_reject_reason behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/category",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-022",
+      "source": "Api/Dashboard/Category/CategoryController@index",
+      "description": "GET /api/dashboard/category behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/category/{category}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-022",
+      "source": "Api/Dashboard/Category/CategoryController@show",
+      "description": "GET /api/dashboard/category/{category} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/category/{id}/get_root",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-022",
+      "source": "Api/Dashboard/Category/CategoryController@getRoot",
+      "description": "GET /api/dashboard/category/{id}/get_root behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/category/{id}/products",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-036",
+      "source": "Api/Dashboard/Product/ProductController@products",
+      "description": "GET /api/dashboard/category/{id}/products behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/category_tree",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-022",
+      "source": "Api/Dashboard/Category/CategoryController@categoryTree",
+      "description": "GET /api/dashboard/category_tree behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/cities",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-017",
+      "source": "Api/Dashboard/City/CityController@index",
+      "description": "GET /api/dashboard/cities behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/cities/{city}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-017",
+      "source": "Api/Dashboard/City/CityController@show",
+      "description": "GET /api/dashboard/cities/{city} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/cities_without_pagination",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-017",
+      "source": "Api/Dashboard/City/CityController@getCitiesWithoutPagination",
+      "description": "GET /api/dashboard/cities_without_pagination behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/city/{city}/districts",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-017",
+      "source": "Api/Dashboard/City/CityController@getDistricts",
+      "description": "GET /api/dashboard/city/{city}/districts behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/client",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-033",
+      "source": "Api/Dashboard/Client/ClientController@index",
+      "description": "GET /api/dashboard/client behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/client/{client}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-033",
+      "source": "Api/Dashboard/Client/ClientController@show",
+      "description": "GET /api/dashboard/client/{client} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/client_orders/{id}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-033",
+      "source": "Api/Dashboard/Client/ClientController@ClientOrders",
+      "description": "GET /api/dashboard/client_orders/{id} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/clients_without_pagination",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-033",
+      "source": "Api/Dashboard/Client/ClientController@getClientsWithoutPagination",
+      "description": "GET /api/dashboard/clients_without_pagination behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/color",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-023",
+      "source": "Api/Dashboard/Color/ColorController@index",
+      "description": "GET /api/dashboard/color behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/color/{color}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-023",
+      "source": "Api/Dashboard/Color/ColorController@show",
+      "description": "GET /api/dashboard/color/{color} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/colors_without_pagination",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-023",
+      "source": "Api/Dashboard/Color/ColorController@getColorsWithoutPagination",
+      "description": "GET /api/dashboard/colors_without_pagination behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/countries",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-016",
+      "source": "Api/Dashboard/Country/CountryController@index",
+      "description": "GET /api/dashboard/countries behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/countries/{country}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-016",
+      "source": "Api/Dashboard/Country/CountryController@show",
+      "description": "GET /api/dashboard/countries/{country} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/countries_without_pagination",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-016",
+      "source": "Api/Dashboard/Country/CountryController@getCountriesWithoutPagination",
+      "description": "GET /api/dashboard/countries_without_pagination behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/country/{country}/cities",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-016",
+      "source": "Api/Dashboard/Country/CountryController@getCities",
+      "description": "GET /api/dashboard/country/{country}/cities behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/coupon",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-042",
+      "source": "Api/Dashboard/Coupon/CouponController@index",
+      "description": "GET /api/dashboard/coupon behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/coupon/{coupon}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-042",
+      "source": "Api/Dashboard/Coupon/CouponController@show",
+      "description": "GET /api/dashboard/coupon/{coupon} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/districts",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-018",
+      "source": "Api/Dashboard/District/DistrictController@index",
+      "description": "GET /api/dashboard/districts behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/districts/{district}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-018",
+      "source": "Api/Dashboard/District/DistrictController@show",
+      "description": "GET /api/dashboard/districts/{district} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/districts_without_pagination",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-018",
+      "source": "Api/Dashboard/District/DistrictController@getDistrictsWithoutPagination",
+      "description": "GET /api/dashboard/districts_without_pagination behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/feature",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-024",
+      "source": "Api/Dashboard/Feature/FeatureController@index",
+      "description": "GET /api/dashboard/feature behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/feature/{feature}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-024",
+      "source": "Api/Dashboard/Feature/FeatureController@show",
+      "description": "GET /api/dashboard/feature/{feature} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/get_all_category",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-022",
+      "source": "Api/Dashboard/Category/CategoryController@getAllCategory",
+      "description": "GET /api/dashboard/get_all_category behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/get_all_main_category",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-022",
+      "source": "Api/Dashboard/Category/CategoryController@getAllMainCategory",
+      "description": "GET /api/dashboard/get_all_main_category behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/get_categories_features",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-022",
+      "source": "Api/Dashboard/Category/CategoryController@getCategoriesFeatures",
+      "description": "GET /api/dashboard/get_categories_features behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/get_my_control_permissions",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-030",
+      "source": "Api/Dashboard/Manager/ManagerController@getMyControlPermissions",
+      "description": "GET /api/dashboard/get_my_control_permissions behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/get_my_permissions",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-030",
+      "source": "Api/Dashboard/Manager/ManagerController@getMyPermissions",
+      "description": "GET /api/dashboard/get_my_permissions behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/managers",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-030",
+      "source": "Api/Dashboard/Manager/ManagerController@index",
+      "description": "GET /api/dashboard/managers behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/managers/{manager}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-030",
+      "source": "Api/Dashboard/Manager/ManagerController@show",
+      "description": "GET /api/dashboard/managers/{manager} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/managers/{manager}/active",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-030",
+      "source": "Api/Dashboard/Manager/ManagerController@active",
+      "description": "GET /api/dashboard/managers/{manager}/active behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/managers_without_pagination",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-030",
+      "source": "Api/Dashboard/Manager/ManagerController@getManagersWithoutPagination",
+      "description": "GET /api/dashboard/managers_without_pagination behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/notifications",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-052",
+      "source": "Api/Dashboard/Notification/NotificationController@index",
+      "description": "GET /api/dashboard/notifications behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/notifications/{notification}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-052",
+      "source": "Api/Dashboard/Notification/NotificationController@show",
+      "description": "GET /api/dashboard/notifications/{notification} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/orders",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-046",
+      "source": "Api/Dashboard/Order/OrderController@index",
+      "description": "GET /api/dashboard/orders behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/orders/{order}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-046",
+      "source": "Api/Dashboard/Order/OrderController@show",
+      "description": "GET /api/dashboard/orders/{order} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/permission",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-031",
+      "source": "Api/Dashboard/Permission/PermissionController@index",
+      "description": "GET /api/dashboard/permission behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/permission/{permission}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-031",
+      "source": "Api/Dashboard/Permission/PermissionController@show",
+      "description": "GET /api/dashboard/permission/{permission} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/permission_category",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-032",
+      "source": "Api/Dashboard/Permission/PermissionCategoryController@index",
+      "description": "GET /api/dashboard/permission_category behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/permission_category/{permission_category}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-032",
+      "source": "Api/Dashboard/Permission/PermissionCategoryController@show",
+      "description": "GET /api/dashboard/permission_category/{permission_category} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/permission_category_not_paginated",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-032",
+      "source": "Api/Dashboard/Permission/PermissionCategoryController@indexNotPaginated",
+      "description": "GET /api/dashboard/permission_category_not_paginated behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/permission_label",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-032",
+      "source": "Api/Dashboard/Permission/PermissionLabelController@index",
+      "description": "GET /api/dashboard/permission_label behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/permission_label/{permission_label}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-032",
+      "source": "Api/Dashboard/Permission/PermissionLabelController@show",
+      "description": "GET /api/dashboard/permission_label/{permission_label} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/permission_label_not_paginated",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-032",
+      "source": "Api/Dashboard/Permission/PermissionLabelController@indexNotPaginated",
+      "description": "GET /api/dashboard/permission_label_not_paginated behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/permission_not_paginated",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-031",
+      "source": "Api/Dashboard/Permission/PermissionController@indexNotPaginated",
+      "description": "GET /api/dashboard/permission_not_paginated behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/privacy",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-019",
+      "source": "Api/Dashboard/Privacy/PrivacyController@index",
+      "description": "GET /api/dashboard/privacy behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/privacy/{privacy}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-019",
+      "source": "Api/Dashboard/Privacy/PrivacyController@show",
+      "description": "GET /api/dashboard/privacy/{privacy} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/products",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-036",
+      "source": "Api/Dashboard/Product/ProductController@index",
+      "description": "GET /api/dashboard/products behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/products/{product}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-036",
+      "source": "Api/Dashboard/Product/ProductController@show",
+      "description": "GET /api/dashboard/products/{product} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/products_without_paginate",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-036",
+      "source": "Api/Dashboard/Product/ProductController@productsWithoutPaginate",
+      "description": "GET /api/dashboard/products_without_paginate behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/profile",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-030",
+      "source": "Api/Dashboard/Profile/ProfileController@show",
+      "description": "GET /api/dashboard/profile behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/provider",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-033",
+      "source": "Api/Dashboard/Provider/ProviderController@index",
+      "description": "GET /api/dashboard/provider behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/provider/{provider}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-033",
+      "source": "Api/Dashboard/Provider/ProviderController@show",
+      "description": "GET /api/dashboard/provider/{provider} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/provider_orders/{id}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-033",
+      "source": "Api/Dashboard/Provider/ProviderController@providerOrders",
+      "description": "GET /api/dashboard/provider_orders/{id} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/provider_products/{id}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-033",
+      "source": "Api/Dashboard/Provider/ProviderController@products",
+      "description": "GET /api/dashboard/provider_products/{id} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/providers_without_pagination",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-033",
+      "source": "Api/Dashboard/Provider/ProviderController@getProvidersWithoutPagination",
+      "description": "GET /api/dashboard/providers_without_pagination behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/rate_titles",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-025",
+      "source": "Api/Dashboard/RateTitle/RateTitleController@index",
+      "description": "GET /api/dashboard/rate_titles behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/rate_titles/{rate_title}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-025",
+      "source": "Api/Dashboard/RateTitle/RateTitleController@show",
+      "description": "GET /api/dashboard/rate_titles/{rate_title} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/rates",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-048",
+      "source": "Api/Dashboard/Rate/RateController@index",
+      "description": "GET /api/dashboard/rates behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/rates/{rate}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-048",
+      "source": "Api/Dashboard/Rate/RateController@show",
+      "description": "GET /api/dashboard/rates/{rate} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/reject_reason",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-025",
+      "source": "Api/Dashboard/RejectReason/RejectReasonController@index",
+      "description": "GET /api/dashboard/reject_reason behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/reject_reason/{reject_reason}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-025",
+      "source": "Api/Dashboard/RejectReason/RejectReasonController@show",
+      "description": "GET /api/dashboard/reject_reason/{reject_reason} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/return_orders",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-047",
+      "source": "Api/Dashboard/Order/ReturnOrderController@index",
+      "description": "GET /api/dashboard/return_orders behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/return_orders/{return_order}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-047",
+      "source": "Api/Dashboard/Order/ReturnOrderController@show",
+      "description": "GET /api/dashboard/return_orders/{return_order} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/role",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-031",
+      "source": "Api/Dashboard/Role/RoleController@index",
+      "description": "GET /api/dashboard/role behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/role/{role}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-031",
+      "source": "Api/Dashboard/Role/RoleController@show",
+      "description": "GET /api/dashboard/role/{role} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/role_not_paginated",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-031",
+      "source": "Api/Dashboard/Role/RoleController@indexNotPaginated",
+      "description": "GET /api/dashboard/role_not_paginated behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/settings",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-020",
+      "source": "Api/Dashboard/Setting/SettingController@index",
+      "description": "GET /api/dashboard/settings behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/size",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-023",
+      "source": "Api/Dashboard/Size/SizeController@index",
+      "description": "GET /api/dashboard/size behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/size/{size}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-023",
+      "source": "Api/Dashboard/Size/SizeController@show",
+      "description": "GET /api/dashboard/size/{size} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/sizes_without_pagination",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-023",
+      "source": "Api/Dashboard/Size/SizeController@getSizesWithoutPagination",
+      "description": "GET /api/dashboard/sizes_without_pagination behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/slider",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-021",
+      "source": "Api/Dashboard/Slider/SliderController@index",
+      "description": "GET /api/dashboard/slider behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/slider/{slider}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-021",
+      "source": "Api/Dashboard/Slider/SliderController@show",
+      "description": "GET /api/dashboard/slider/{slider} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/statistics",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-053",
+      "source": "Api/Dashboard/Home/HomeController@index",
+      "description": "GET /api/dashboard/statistics behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/terms",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-019",
+      "source": "Api/Dashboard/Term/TermController@index",
+      "description": "GET /api/dashboard/terms behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/terms/{term}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-019",
+      "source": "Api/Dashboard/Term/TermController@show",
+      "description": "GET /api/dashboard/terms/{term} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/transactions/{user_id}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-049",
+      "source": "Api/Dashboard/Wallet/WalletController@transactions",
+      "description": "GET /api/dashboard/transactions/{user_id} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/unread-notification-count",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-052",
+      "source": "Api/Dashboard/Notification/NotificationController@unreadNotificationCount",
+      "description": "GET /api/dashboard/unread-notification-count behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/users",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-030",
+      "source": "Api/Dashboard/User/UserController@index",
+      "description": "GET /api/dashboard/users behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/withdrawals",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-050",
+      "source": "Api/Dashboard/Wallet/WithdrawalController@index",
+      "description": "GET /api/dashboard/withdrawals behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/dashboard/withdrawals/{withdrawal}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-050",
+      "source": "Api/Dashboard/Wallet/WithdrawalController@show",
+      "description": "GET /api/dashboard/withdrawals/{withdrawal} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/about",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-020",
+      "source": "Api/Provider/Help/SettingController@getAbout",
+      "description": "GET /api/provider/about behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/all_transations",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-049",
+      "source": "Api/Provider/Wallet/WalletController@transactions",
+      "description": "GET /api/provider/all_transations behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/categories/{category_id?}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-022",
+      "source": "Api/Provider/Help/CategoryController@index",
+      "description": "GET /api/provider/categories/{category_id?} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/category/{category_id}/filter",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-034",
+      "source": "Api/Provider/Filter/FilterController@getCategoryFeatures",
+      "description": "GET /api/provider/category/{category_id}/filter behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/category/{category_id}/products",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-034",
+      "source": "Api/Provider/Help/ProductController@index",
+      "description": "GET /api/provider/category/{category_id}/products behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/category_tree",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-034",
+      "source": "Api/Provider/Category/CategoryController@categoryTree",
+      "description": "GET /api/provider/category_tree behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/city/{city_id}/districts",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-018",
+      "source": "Api/Provider/Help/DistrictController@index",
+      "description": "GET /api/provider/city/{city_id}/districts behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/clear_search_history",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-034",
+      "source": "Api/Provider/Help/ProductController@deleteSearchHistory",
+      "description": "GET /api/provider/clear_search_history behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/contact",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-020",
+      "source": "Api/Provider/Help/SettingController@getContact",
+      "description": "GET /api/provider/contact behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/count_of_values",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-029",
+      "source": "Api/Provider/User/UserController@countValues",
+      "description": "GET /api/provider/count_of_values behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/countries",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-016",
+      "source": "Api/Provider/Help/CountryController@index",
+      "description": "GET /api/provider/countries behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/country/{country_id}/cities",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-017",
+      "source": "Api/Provider/Help/CityController@index",
+      "description": "GET /api/provider/country/{country_id}/cities behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/get_search_history",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-034",
+      "source": "Api/Provider/Help/ProductController@getSearchHistory",
+      "description": "GET /api/provider/get_search_history behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/home",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-053",
+      "source": "Api/Provider/Home/HomeController@index",
+      "description": "GET /api/provider/home behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/my_rates",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-048",
+      "source": "Api/Provider/Rate/RateController@index",
+      "description": "GET /api/provider/my_rates behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/notifications",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-051",
+      "source": "Api/Provider/Notification/NotificationController@index",
+      "description": "GET /api/provider/notifications behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/notifications/{notification}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-051",
+      "source": "Api/Provider/Notification/NotificationController@show",
+      "description": "GET /api/provider/notifications/{notification} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/orders",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-045",
+      "source": "Api/Provider/Order/OrderController@index",
+      "description": "GET /api/provider/orders behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/orders/{order}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-045",
+      "source": "Api/Provider/Order/OrderController@show",
+      "description": "GET /api/provider/orders/{order} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/own_products",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-035",
+      "source": "Api/Provider/Product/OwnProductsController@index",
+      "description": "GET /api/provider/own_products behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/own_products/{own_product}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-035",
+      "source": "Api/Provider/Product/OwnProductsController@show",
+      "description": "GET /api/provider/own_products/{own_product} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/policy",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-020",
+      "source": "Api/Provider/Help/SettingController@getPrivacy",
+      "description": "GET /api/provider/policy behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/product_categories",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-034",
+      "source": "Api/Provider/Category/CategoryController@index",
+      "description": "GET /api/provider/product_categories behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/products",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-034",
+      "source": "Api/Provider/Product/ProductController@index",
+      "description": "GET /api/provider/products behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/products/{product}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-034",
+      "source": "Api/Provider/Product/ProductController@show",
+      "description": "GET /api/provider/products/{product} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/profile",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-029",
+      "source": "Api/Provider/User/UserController@profile",
+      "description": "GET /api/provider/profile behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/provider/categories",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-022",
+      "source": "Api/Provider/Help/CategoryController@providerAvailableCategories",
+      "description": "GET /api/provider/provider/categories behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/provider/categories/{category_id}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-022",
+      "source": "Api/Provider/Help/CategoryController@subcategory",
+      "description": "GET /api/provider/provider/categories/{category_id} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/provider_clients",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-022",
+      "source": "Api/Provider/Help/CategoryController@provider_clients",
+      "description": "GET /api/provider/provider_clients behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/provider_data",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-029",
+      "source": "Api/Provider/User/UserController@provider",
+      "description": "GET /api/provider/provider_data behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/reject_reasons",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-053",
+      "source": "Api/Provider/Home/HomeController@getRejectReason",
+      "description": "GET /api/provider/reject_reasons behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/return_orders",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-047",
+      "source": "Api/Provider/Order/ReturnOrderController@index",
+      "description": "GET /api/provider/return_orders behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/return_orders/{id}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-047",
+      "source": "Api/Provider/Order/ReturnOrderController@show",
+      "description": "GET /api/provider/return_orders/{id} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/search",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-034",
+      "source": "Api/Provider/Help/ProductController@search",
+      "description": "GET /api/provider/search behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/terms",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-020",
+      "source": "Api/Provider/Help/SettingController@getTerms",
+      "description": "GET /api/provider/terms behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/provider/wallet_transations",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-049",
+      "source": "Api/Provider/Wallet/WalletController@index",
+      "description": "GET /api/provider/wallet_transations behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/v2/client/favourites",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-040",
+      "source": "Api/V2/Client/Favourite/FavouriteController@index",
+      "description": "GET /api/v2/client/favourites behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/v2/dashboard/category/{id}/products",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-037",
+      "source": "Api/V2/Dashboard/Product/ProductController@products",
+      "description": "GET /api/v2/dashboard/category/{id}/products behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/v2/dashboard/products",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-037",
+      "source": "Api/V2/Dashboard/Product/ProductController@index",
+      "description": "GET /api/v2/dashboard/products behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/v2/dashboard/products/{product}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-037",
+      "source": "Api/V2/Dashboard/Product/ProductController@show",
+      "description": "GET /api/v2/dashboard/products/{product} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/v2/dashboard/products_without_paginate",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-037",
+      "source": "Api/V2/Dashboard/Product/ProductController@productsWithoutPaginate",
+      "description": "GET /api/v2/dashboard/products_without_paginate behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/v2/dashboard/verification/products/{id}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-038",
+      "source": "Api/V2/Dashboard/Product/ProductVerificationController@show",
+      "description": "GET /api/v2/dashboard/verification/products/{id} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/v2/dashboard/verification/stats",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-038",
+      "source": "Api/V2/Dashboard/Product/ProductVerificationController@stats",
+      "description": "GET /api/v2/dashboard/verification/stats behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/v2/provider/own_products",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-035",
+      "source": "Api/V2/Provider/Product/OwnProductsController@index",
+      "description": "GET /api/v2/provider/own_products behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /api/v2/provider/own_products/{own_product}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-035",
+      "source": "Api/V2/Provider/Product/OwnProductsController@show",
+      "description": "GET /api/v2/provider/own_products/{own_product} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /broadcasting/auth",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-054",
+      "source": "Illuminate/Broadcasting/BroadcastController@authenticate",
+      "description": "GET /broadcasting/auth behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /dashboard/login",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-054",
+      "source": "Auth/LoginController@showLoginForm",
+      "description": "GET /dashboard/login behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /password/reset",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-054",
+      "source": "Auth/ForgotPasswordController@showLinkRequestForm",
+      "description": "GET /password/reset behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /password/reset/{token}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-054",
+      "source": "Auth/ResetPasswordController@showResetForm",
+      "description": "GET /password/reset/{token} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:GET /test",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-054",
+      "source": "Closure",
+      "description": "GET /test behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PATCH /api/dashboard/products/{product}/details/{detail}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-036",
+      "source": "Api/Dashboard/Product/ProductController@updateQuantity",
+      "description": "PATCH /api/dashboard/products/{product}/details/{detail} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PATCH /api/v2/dashboard/products/{product}/details/{detail}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-037",
+      "source": "Api/V2/Dashboard/Product/ProductController@updateQuantity",
+      "description": "PATCH /api/v2/dashboard/products/{product}/details/{detail} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/add_phone",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-027",
+      "source": "Api/Client/User/UserController@addPhone",
+      "description": "POST /api/client/add_phone behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/addresses",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-027",
+      "source": "Api/Client/Address/AddressController@store",
+      "description": "POST /api/client/addresses behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/addresses/{address_id}/is_default",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-027",
+      "source": "Api/Client/Address/AddressController@is_default",
+      "description": "POST /api/client/addresses/{address_id}/is_default behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/carts",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-041",
+      "source": "Api/Client/Cart/CartController@store",
+      "description": "POST /api/client/carts behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/carts/reorder/{order_id}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-041",
+      "source": "Api/Client/Cart/CartController@reOrder",
+      "description": "POST /api/client/carts/reorder/{order_id} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/charge",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-049",
+      "source": "Api/Client/Wallet/WalletController@charge",
+      "description": "POST /api/client/charge behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/check_code",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-026",
+      "source": "Api/Client/Auth/AuthController@checkCode",
+      "description": "POST /api/client/check_code behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/check_coupon",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-042",
+      "source": "Api/Client/Coupon/CouponController@checkCoupon",
+      "description": "POST /api/client/check_coupon behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/contact",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-020",
+      "source": "Api/Client/Help/SettingController@contact",
+      "description": "POST /api/client/contact behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/edit_number",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-026",
+      "source": "Api/Client/Auth/AuthController@editNumber",
+      "description": "POST /api/client/edit_number behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/edit_password",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-027",
+      "source": "Api/Client/User/UserController@editPassword",
+      "description": "POST /api/client/edit_password behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/forgot_password",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-026",
+      "source": "Api/Client/Auth/AuthController@forgotPassword",
+      "description": "POST /api/client/forgot_password behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/is_allow_notification",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-027",
+      "source": "Api/Client/User/UserController@isNotification",
+      "description": "POST /api/client/is_allow_notification behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/login",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-026",
+      "source": "Api/Client/Auth/AuthController@login",
+      "description": "POST /api/client/login behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/logout",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-026",
+      "source": "Api/Client/Auth/AuthController@logout",
+      "description": "POST /api/client/logout behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/orders",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-043",
+      "source": "Api/Client/Order/OrderController@store",
+      "description": "POST /api/client/orders behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/orders/cancel_order/{order_id}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-044",
+      "source": "Api/Client/Order/OrderController@changeStatus",
+      "description": "POST /api/client/orders/cancel_order/{order_id} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/orders/{id}/is_payment",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-043",
+      "source": "Api/Client/Order/OrderController@isPayment",
+      "description": "POST /api/client/orders/{id}/is_payment behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/products/{provider_product_detail_id}/fav",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-040",
+      "source": "Api/Client/Favourite/FavouriteController@fav",
+      "description": "POST /api/client/products/{provider_product_detail_id}/fav behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/profile",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-027",
+      "source": "Api/Client/User/UserController@updateProfile",
+      "description": "POST /api/client/profile behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/rates",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-048",
+      "source": "Api/Client/Rate/RateController@store",
+      "description": "POST /api/client/rates behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/register",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-026",
+      "source": "Api/Client/Auth/AuthController@register",
+      "description": "POST /api/client/register behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/resend_code",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-026",
+      "source": "Api/Client/Auth/AuthController@resendCode",
+      "description": "POST /api/client/resend_code behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/reset_password",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-026",
+      "source": "Api/Client/Auth/AuthController@resetPassword",
+      "description": "POST /api/client/reset_password behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/return_orders",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-047",
+      "source": "Api/Client/Order/ReturnOrderController@store",
+      "description": "POST /api/client/return_orders behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/update_lang",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-027",
+      "source": "Api/Client/User/UserController@updateLang",
+      "description": "POST /api/client/update_lang behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/verify",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-026",
+      "source": "Api/Client/Auth/AuthController@verify",
+      "description": "POST /api/client/verify behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/verify_phone",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-027",
+      "source": "Api/Client/User/UserController@verifyPhone",
+      "description": "POST /api/client/verify_phone behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/client/withdrawals",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-049",
+      "source": "Api/Client/Wallet/WalletController@cacheOutRequest",
+      "description": "POST /api/client/withdrawals behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/about",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-019",
+      "source": "Api/Dashboard/About/AboutController@store",
+      "description": "POST /api/dashboard/about behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/category",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-022",
+      "source": "Api/Dashboard/Category/CategoryController@store",
+      "description": "POST /api/dashboard/category behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/change_password",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-030",
+      "source": "Api/Dashboard/Profile/ProfileController@changePassword",
+      "description": "POST /api/dashboard/change_password behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/change_status/{Withdrawal_request_id}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-050",
+      "source": "Api/Dashboard/Wallet/WithdrawalController@changeStatus",
+      "description": "POST /api/dashboard/change_status/{Withdrawal_request_id} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/charge/{user_id}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-049",
+      "source": "Api/Dashboard/Wallet/WalletController@charge",
+      "description": "POST /api/dashboard/charge/{user_id} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/cities",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-017",
+      "source": "Api/Dashboard/City/CityController@store",
+      "description": "POST /api/dashboard/cities behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/client",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-033",
+      "source": "Api/Dashboard/Client/ClientController@store",
+      "description": "POST /api/dashboard/client behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/color",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-023",
+      "source": "Api/Dashboard/Color/ColorController@store",
+      "description": "POST /api/dashboard/color behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/countries",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-016",
+      "source": "Api/Dashboard/Country/CountryController@store",
+      "description": "POST /api/dashboard/countries behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/coupon",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-042",
+      "source": "Api/Dashboard/Coupon/CouponController@store",
+      "description": "POST /api/dashboard/coupon behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/delete_provider_category",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-033",
+      "source": "Api/Dashboard/Provider/ProviderController@delete_provider_category",
+      "description": "POST /api/dashboard/delete_provider_category behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/districts",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-018",
+      "source": "Api/Dashboard/District/DistrictController@store",
+      "description": "POST /api/dashboard/districts behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/feature",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-024",
+      "source": "Api/Dashboard/Feature/FeatureController@store",
+      "description": "POST /api/dashboard/feature behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/feature/{feature}/values",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-024",
+      "source": "Api/Dashboard/Feature/FeatureController@addValueToFeature",
+      "description": "POST /api/dashboard/feature/{feature}/values behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/login",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-030",
+      "source": "Api/Dashboard/Auth/AuthController@login",
+      "description": "POST /api/dashboard/login behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/logout",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-030",
+      "source": "Api/Dashboard/Auth/AuthController@logout",
+      "description": "POST /api/dashboard/logout behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/managers",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-030",
+      "source": "Api/Dashboard/Manager/ManagerController@store",
+      "description": "POST /api/dashboard/managers behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/notifications",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-052",
+      "source": "Api/Dashboard/Notification/NotificationController@store",
+      "description": "POST /api/dashboard/notifications behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/permission",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-031",
+      "source": "Api/Dashboard/Permission/PermissionController@store",
+      "description": "POST /api/dashboard/permission behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/permission_category",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-032",
+      "source": "Api/Dashboard/Permission/PermissionCategoryController@store",
+      "description": "POST /api/dashboard/permission_category behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/permission_label",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-032",
+      "source": "Api/Dashboard/Permission/PermissionLabelController@store",
+      "description": "POST /api/dashboard/permission_label behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/privacy",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-019",
+      "source": "Api/Dashboard/Privacy/PrivacyController@store",
+      "description": "POST /api/dashboard/privacy behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/products",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-036",
+      "source": "Api/Dashboard/Product/ProductController@store",
+      "description": "POST /api/dashboard/products behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/provider",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-033",
+      "source": "Api/Dashboard/Provider/ProviderController@store",
+      "description": "POST /api/dashboard/provider behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/rate_titles",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-025",
+      "source": "Api/Dashboard/RateTitle/RateTitleController@store",
+      "description": "POST /api/dashboard/rate_titles behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/reject_reason",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-025",
+      "source": "Api/Dashboard/RejectReason/RejectReasonController@store",
+      "description": "POST /api/dashboard/reject_reason behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/role",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-031",
+      "source": "Api/Dashboard/Role/RoleController@store",
+      "description": "POST /api/dashboard/role behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/settings",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-020",
+      "source": "Api/Dashboard/Setting/SettingController@store",
+      "description": "POST /api/dashboard/settings behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/size",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-023",
+      "source": "Api/Dashboard/Size/SizeController@store",
+      "description": "POST /api/dashboard/size behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/slider",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-021",
+      "source": "Api/Dashboard/Slider/SliderController@store",
+      "description": "POST /api/dashboard/slider behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/terms",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-019",
+      "source": "Api/Dashboard/Term/TermController@store",
+      "description": "POST /api/dashboard/terms behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/update_profile",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-030",
+      "source": "Api/Dashboard/Profile/ProfileController@update",
+      "description": "POST /api/dashboard/update_profile behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/withdrawals",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-050",
+      "source": "Api/Dashboard/Wallet/WithdrawalController@store",
+      "description": "POST /api/dashboard/withdrawals behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/dashboard/{notification}/read_notification",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-052",
+      "source": "Api/Dashboard/Notification/NotificationController@readNotification",
+      "description": "POST /api/dashboard/{notification}/read_notification behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/provider/add_phone",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-029",
+      "source": "Api/Provider/User/UserController@addPhone",
+      "description": "POST /api/provider/add_phone behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/provider/change_return_status/{item_id}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-047",
+      "source": "Api/Provider/Order/ReturnOrderController@changeStatus",
+      "description": "POST /api/provider/change_return_status/{item_id} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/provider/change_status/{order_id}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-045",
+      "source": "Api/Provider/Order/OrderController@changeStatus",
+      "description": "POST /api/provider/change_status/{order_id} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/provider/charge",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-049",
+      "source": "Api/Provider/Wallet/WalletController@charge",
+      "description": "POST /api/provider/charge behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/provider/check_code",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-028",
+      "source": "Api/Provider/Auth/AuthController@checkCode",
+      "description": "POST /api/provider/check_code behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/provider/contact",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-020",
+      "source": "Api/Provider/Help/SettingController@contact",
+      "description": "POST /api/provider/contact behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/provider/delete_return_order/{id}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-047",
+      "source": "Api/Provider/Order/ReturnOrderController@delete",
+      "description": "POST /api/provider/delete_return_order/{id} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/provider/edit_number",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-028",
+      "source": "Api/Provider/Auth/AuthController@editNumber",
+      "description": "POST /api/provider/edit_number behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/provider/edit_password",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-029",
+      "source": "Api/Provider/User/UserController@editPassword",
+      "description": "POST /api/provider/edit_password behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/provider/first_step_for_register",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-028",
+      "source": "Api/Provider/Auth/AuthController@firstStepForRegister",
+      "description": "POST /api/provider/first_step_for_register behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/provider/forgot_password",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-028",
+      "source": "Api/Provider/Auth/AuthController@forgotPassword",
+      "description": "POST /api/provider/forgot_password behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/provider/is_allow_notification",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-029",
+      "source": "Api/Provider/User/UserController@isNotification",
+      "description": "POST /api/provider/is_allow_notification behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/provider/login",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-028",
+      "source": "Api/Provider/Auth/AuthController@login",
+      "description": "POST /api/provider/login behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/provider/logout",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-028",
+      "source": "Api/Provider/Auth/AuthController@logout",
+      "description": "POST /api/provider/logout behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/provider/orders",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-045",
+      "source": "Api/Provider/Order/OrderController@store",
+      "description": "POST /api/provider/orders behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/provider/own_products",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-035",
+      "source": "Api/Provider/Product/OwnProductsController@store",
+      "description": "POST /api/provider/own_products behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/provider/products",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-034",
+      "source": "Api/Provider/Product/ProductController@store",
+      "description": "POST /api/provider/products behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/provider/profile",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-029",
+      "source": "Api/Provider/User/UserController@updateProfile",
+      "description": "POST /api/provider/profile behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/provider/provider_data",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-029",
+      "source": "Api/Provider/User/UserController@updateProviderData",
+      "description": "POST /api/provider/provider_data behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/provider/resend_code",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-028",
+      "source": "Api/Provider/Auth/AuthController@resendCode",
+      "description": "POST /api/provider/resend_code behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/provider/reset_password",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-028",
+      "source": "Api/Provider/Auth/AuthController@resetPassword",
+      "description": "POST /api/provider/reset_password behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/provider/second_step_for_register",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-028",
+      "source": "Api/Provider/Auth/AuthController@secondStepForRegister",
+      "description": "POST /api/provider/second_step_for_register behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/provider/update_lang",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-029",
+      "source": "Api/Provider/User/UserController@updateLang",
+      "description": "POST /api/provider/update_lang behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/provider/verify",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-028",
+      "source": "Api/Provider/Auth/AuthController@verify",
+      "description": "POST /api/provider/verify behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/provider/verify_phone",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-029",
+      "source": "Api/Provider/User/UserController@verifyPhone",
+      "description": "POST /api/provider/verify_phone behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/provider/withdrawals",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-049",
+      "source": "Api/Provider/Wallet/WalletController@cacheOutRequest",
+      "description": "POST /api/provider/withdrawals behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/v2/client/products/{provider_product_detail_id}/fav",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-040",
+      "source": "Api/V2/Client/Favourite/FavouriteController@fav",
+      "description": "POST /api/v2/client/products/{provider_product_detail_id}/fav behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/v2/dashboard/products",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-037",
+      "source": "Api/V2/Dashboard/Product/ProductController@store",
+      "description": "POST /api/v2/dashboard/products behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/v2/dashboard/slider",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-021",
+      "source": "Api/V2/Dashboard/Slider/SliderController@store",
+      "description": "POST /api/v2/dashboard/slider behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/v2/dashboard/verification/products/{id}/reject",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-038",
+      "source": "Api/V2/Dashboard/Product/ProductVerificationController@reject",
+      "description": "POST /api/v2/dashboard/verification/products/{id}/reject behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/v2/dashboard/verification/products/{id}/verify",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-038",
+      "source": "Api/V2/Dashboard/Product/ProductVerificationController@verify",
+      "description": "POST /api/v2/dashboard/verification/products/{id}/verify behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /api/v2/provider/own_products",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-035",
+      "source": "Api/V2/Provider/Product/OwnProductsController@store",
+      "description": "POST /api/v2/provider/own_products behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /dashboard/login",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-054",
+      "source": "Auth/LoginController@login",
+      "description": "POST /dashboard/login behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /logout",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-054",
+      "source": "Auth/LoginController@logout",
+      "description": "POST /logout behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /password/email",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-054",
+      "source": "Auth/ForgotPasswordController@sendResetLinkEmail",
+      "description": "POST /password/email behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /password/reset",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-054",
+      "source": "Auth/ResetPasswordController@reset",
+      "description": "POST /password/reset behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:POST /setPassword",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-054",
+      "source": "Auth/LoginController@storePassword",
+      "description": "POST /setPassword behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/client/addresses/{address}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-027",
+      "source": "Api/Client/Address/AddressController@update",
+      "description": "PUT /api/client/addresses/{address} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/client/carts/update_count",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-041",
+      "source": "Api/Client/Cart/CartController@cartProductCount",
+      "description": "PUT /api/client/carts/update_count behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/dashboard/about/{about}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-019",
+      "source": "Api/Dashboard/About/AboutController@update",
+      "description": "PUT /api/dashboard/about/{about} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/dashboard/category/{category}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-022",
+      "source": "Api/Dashboard/Category/CategoryController@update",
+      "description": "PUT /api/dashboard/category/{category} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/dashboard/cities/{city}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-017",
+      "source": "Api/Dashboard/City/CityController@update",
+      "description": "PUT /api/dashboard/cities/{city} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/dashboard/client/{client}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-033",
+      "source": "Api/Dashboard/Client/ClientController@update",
+      "description": "PUT /api/dashboard/client/{client} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/dashboard/color/{color}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-023",
+      "source": "Api/Dashboard/Color/ColorController@update",
+      "description": "PUT /api/dashboard/color/{color} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/dashboard/countries/{country}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-016",
+      "source": "Api/Dashboard/Country/CountryController@update",
+      "description": "PUT /api/dashboard/countries/{country} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/dashboard/coupon/{coupon}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-042",
+      "source": "Api/Dashboard/Coupon/CouponController@update",
+      "description": "PUT /api/dashboard/coupon/{coupon} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/dashboard/districts/{district}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-018",
+      "source": "Api/Dashboard/District/DistrictController@update",
+      "description": "PUT /api/dashboard/districts/{district} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/dashboard/feature/{feature}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-024",
+      "source": "Api/Dashboard/Feature/FeatureController@update",
+      "description": "PUT /api/dashboard/feature/{feature} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/dashboard/managers/{manager}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-030",
+      "source": "Api/Dashboard/Manager/ManagerController@update",
+      "description": "PUT /api/dashboard/managers/{manager} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/dashboard/permission/{permission}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-031",
+      "source": "Api/Dashboard/Permission/PermissionController@update",
+      "description": "PUT /api/dashboard/permission/{permission} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/dashboard/permission_category/{permission_category}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-032",
+      "source": "Api/Dashboard/Permission/PermissionCategoryController@update",
+      "description": "PUT /api/dashboard/permission_category/{permission_category} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/dashboard/permission_label/{permission_label}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-032",
+      "source": "Api/Dashboard/Permission/PermissionLabelController@update",
+      "description": "PUT /api/dashboard/permission_label/{permission_label} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/dashboard/privacy/{privacy}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-019",
+      "source": "Api/Dashboard/Privacy/PrivacyController@update",
+      "description": "PUT /api/dashboard/privacy/{privacy} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/dashboard/products/{product}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-036",
+      "source": "Api/Dashboard/Product/ProductController@update",
+      "description": "PUT /api/dashboard/products/{product} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/dashboard/provider/{provider}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-033",
+      "source": "Api/Dashboard/Provider/ProviderController@update",
+      "description": "PUT /api/dashboard/provider/{provider} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/dashboard/rate_titles/{rate_title}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-025",
+      "source": "Api/Dashboard/RateTitle/RateTitleController@update",
+      "description": "PUT /api/dashboard/rate_titles/{rate_title} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/dashboard/reject_reason/{reject_reason}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-025",
+      "source": "Api/Dashboard/RejectReason/RejectReasonController@update",
+      "description": "PUT /api/dashboard/reject_reason/{reject_reason} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/dashboard/role/{role}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-031",
+      "source": "Api/Dashboard/Role/RoleController@update",
+      "description": "PUT /api/dashboard/role/{role} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/dashboard/size/{size}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-023",
+      "source": "Api/Dashboard/Size/SizeController@update",
+      "description": "PUT /api/dashboard/size/{size} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/dashboard/slider/{slider}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-021",
+      "source": "Api/Dashboard/Slider/SliderController@update",
+      "description": "PUT /api/dashboard/slider/{slider} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/dashboard/terms/{term}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-019",
+      "source": "Api/Dashboard/Term/TermController@update",
+      "description": "PUT /api/dashboard/terms/{term} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/dashboard/withdrawals/{withdrawal}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-050",
+      "source": "Api/Dashboard/Wallet/WithdrawalController@update",
+      "description": "PUT /api/dashboard/withdrawals/{withdrawal} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/provider/orders/{order}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-045",
+      "source": "Api/Provider/Order/OrderController@update",
+      "description": "PUT /api/provider/orders/{order} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/provider/own_products/{own_product}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-035",
+      "source": "Api/Provider/Product/OwnProductsController@update",
+      "description": "PUT /api/provider/own_products/{own_product} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/provider/products/{product}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-034",
+      "source": "Api/Provider/Product/ProductController@update",
+      "description": "PUT /api/provider/products/{product} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/v2/dashboard/products/{product}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-037",
+      "source": "Api/V2/Dashboard/Product/ProductController@update",
+      "description": "PUT /api/v2/dashboard/products/{product} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/v2/dashboard/slider/{id}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-021",
+      "source": "Api/V2/Dashboard/Slider/SliderController@update",
+      "description": "PUT /api/v2/dashboard/slider/{id} behaves as Laravel (all branches)"
+    },
+    {
+      "id": "route:PUT /api/v2/provider/own_products/{own_product}",
+      "kind": "route",
+      "evidence": [],
+      "owner": "S-035",
+      "source": "Api/V2/Provider/Product/OwnProductsController@update",
+      "description": "PUT /api/v2/provider/own_products/{own_product} behaves as Laravel (all branches)"
+    }
+  ]
+}
