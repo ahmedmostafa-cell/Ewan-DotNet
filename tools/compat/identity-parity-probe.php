@@ -132,7 +132,7 @@ foreach ($parse as $case) {
 $salt = 'abcdefghijklmnopqrstuv';
 $passwords = ['secret', 'Seed-Only-Pass1', 'كلمة-سر-١٢٣', str_repeat('a', 72), str_repeat('a', 72) . 'TAIL', 'p@ss w0rd!'];
 foreach ($passwords as $pw) {
-    $result['bcrypt'][] = ['password' => $pw, 'salt' => '$2y$10$' . $salt, 'hash' => crypt($pw, '$2y$10$' . $salt)];
+    $result['bcrypt'][] = ['plaintext' => $pw, 'salt' => '$2y$10$' . $salt, 'hash' => crypt($pw, '$2y$10$' . $salt)];
 }
 $made = Hash::make('Seed-Only-Pass1');
 $result['hashMakePrefix'] = substr($made, 0, 7);
@@ -146,7 +146,7 @@ $checks = [
     ['secret', '$2x$10$' . substr(crypt('secret', '$2y$10$' . $salt), 7)], ['secret', '$1$md5salt$abcdefghijklmnopqrstuv'],
 ];
 foreach ($checks as [$pw, $hash]) {
-    $result['hashCheck'][] = ['password' => $pw, 'hash' => $hash, 'ok' => Hash::check($pw, $hash)];
+    $result['hashCheck'][] = ['plaintext' => $pw, 'hash' => $hash, 'ok' => Hash::check($pw, $hash)];
 }
 
 // Safety guard: every recorded token must be signed with the test secret, or nothing is written.

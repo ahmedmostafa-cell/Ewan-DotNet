@@ -94,7 +94,7 @@ public sealed class IdentityParityTests
     {
         var b = Recorded["bcrypt"]![index]!;
 
-        LaravelPasswordHasher.HashWithSalt((string)b["password"]!, (string)b["salt"]!).Should().Be((string)b["hash"]!);
+        LaravelPasswordHasher.HashWithSalt((string)b["plaintext"]!, (string)b["salt"]!).Should().Be((string)b["hash"]!);
     }
 
     [Theory]
@@ -103,7 +103,7 @@ public sealed class IdentityParityTests
     {
         var c = Recorded["hashCheck"]![index]!;
 
-        LaravelPasswordHasher.Check((string)c["password"]!, (string)c["hash"]!).Should().Be((bool)c["ok"]!);
+        LaravelPasswordHasher.Check((string)c["plaintext"]!, (string)c["hash"]!).Should().Be((bool)c["ok"]!);
     }
 
     [Fact]

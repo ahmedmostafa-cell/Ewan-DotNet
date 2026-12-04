@@ -7,23 +7,23 @@
         {
             "url": "http://ewan.test/api/client/login",
             "userId": 5,
-            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZXdhbi50ZXN0L2FwaS9jbGllbnQvbG9naW4iLCJpYXQiOjE3NjQ4NTE0MDAsIm5iZiI6MTc2NDg1MTQwMCwianRpIjoiT2xBNjBsZHc2Q2ZjcnQ1ayIsInN1YiI6IjUiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.cqZsTSdPGhjGBsRSbIFfcXeCaRGrWiycJP4j51axFBg",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZXdhbi50ZXN0L2FwaS9jbGllbnQvbG9naW4iLCJpYXQiOjE3NjQ4NTE0MDAsIm5iZiI6MTc2NDg1MTQwMCwianRpIjoiOTFMVEV0eUtkODM2VDJEUSIsInN1YiI6IjUiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.72YgxDJzSqzq4QdcgvAYPslfqM9Z-pj5VfnGXQbgSWk",
             "header": "{\"typ\":\"JWT\",\"alg\":\"HS256\"}",
-            "payload": "{\"iss\":\"http://ewan.test/api/client/login\",\"iat\":1764851400,\"nbf\":1764851400,\"jti\":\"OlA60ldw6Cfcrt5k\",\"sub\":\"5\",\"prv\":\"23bd5c8949f600adb39e701c400872db7a5976f7\"}"
+            "payload": "{\"iss\":\"http://ewan.test/api/client/login\",\"iat\":1764851400,\"nbf\":1764851400,\"jti\":\"91LTEtyKd836T2DQ\",\"sub\":\"5\",\"prv\":\"23bd5c8949f600adb39e701c400872db7a5976f7\"}"
         },
         {
             "url": "http://ewan.test/api/v2/provider/login?x=1",
             "userId": 123456,
-            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZXdhbi50ZXN0L2FwaS92Mi9wcm92aWRlci9sb2dpbiIsImlhdCI6MTc2NDg1MTQwMCwibmJmIjoxNzY0ODUxNDAwLCJqdGkiOiJhNnVsRkN3NVAxZnlObDRhIiwic3ViIjoiMTIzNDU2IiwicHJ2IjoiMjNiZDVjODk0OWY2MDBhZGIzOWU3MDFjNDAwODcyZGI3YTU5NzZmNyJ9.QpkJrQmdp7GgA5Pnre9RuN3nSBypzyGm9O3I8Q6IG_A",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZXdhbi50ZXN0L2FwaS92Mi9wcm92aWRlci9sb2dpbiIsImlhdCI6MTc2NDg1MTQwMCwibmJmIjoxNzY0ODUxNDAwLCJqdGkiOiJRSlZwTjVYV1g2TzRJSnN3Iiwic3ViIjoiMTIzNDU2IiwicHJ2IjoiMjNiZDVjODk0OWY2MDBhZGIzOWU3MDFjNDAwODcyZGI3YTU5NzZmNyJ9.pjhAdk7nJq9CWel_G0t69GMnAkzQ80q_MNZL1JXxeYY",
             "header": "{\"typ\":\"JWT\",\"alg\":\"HS256\"}",
-            "payload": "{\"iss\":\"http://ewan.test/api/v2/provider/login\",\"iat\":1764851400,\"nbf\":1764851400,\"jti\":\"a6ulFCw5P1fyNl4a\",\"sub\":\"123456\",\"prv\":\"23bd5c8949f600adb39e701c400872db7a5976f7\"}"
+            "payload": "{\"iss\":\"http://ewan.test/api/v2/provider/login\",\"iat\":1764851400,\"nbf\":1764851400,\"jti\":\"QJVpN5XWX6O4IJsw\",\"sub\":\"123456\",\"prv\":\"23bd5c8949f600adb39e701c400872db7a5976f7\"}"
         },
         {
             "url": "https://api.ewan.example/api/dashboard/login",
             "userId": 1,
-            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2FwaS5ld2FuLmV4YW1wbGUvYXBpL2Rhc2hib2FyZC9sb2dpbiIsImlhdCI6MTc2NDg1MTQwMCwibmJmIjoxNzY0ODUxNDAwLCJqdGkiOiJYNlFHN0JaQldoaXVGOElJIiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.F1RpVyuYg8O17aBZv-5ihMPBsulWwj1jDoxIu-FhrXM",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2FwaS5ld2FuLmV4YW1wbGUvYXBpL2Rhc2hib2FyZC9sb2dpbiIsImlhdCI6MTc2NDg1MTQwMCwibmJmIjoxNzY0ODUxNDAwLCJqdGkiOiJMMEVTUlM2YUxISzdGTW5lIiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.Gj-9Lfkw8wMfPiqXNNo2c_WkVh6VfX1L_FnRDfKTd9I",
             "header": "{\"typ\":\"JWT\",\"alg\":\"HS256\"}",
-            "payload": "{\"iss\":\"https://api.ewan.example/api/dashboard/login\",\"iat\":1764851400,\"nbf\":1764851400,\"jti\":\"X6QG7BZBWhiuF8II\",\"sub\":\"1\",\"prv\":\"23bd5c8949f600adb39e701c400872db7a5976f7\"}"
+            "payload": "{\"iss\":\"https://api.ewan.example/api/dashboard/login\",\"iat\":1764851400,\"nbf\":1764851400,\"jti\":\"L0ESRS6aLHK7FMne\",\"sub\":\"1\",\"prv\":\"23bd5c8949f600adb39e701c400872db7a5976f7\"}"
         }
     ],
     "encoded": [
@@ -184,7 +184,7 @@
             "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZXdhbi50ZXN0L2FwaS9jbGllbnQvbG9naW4iLCJpYXQiOjE3NjQ4NTE0MDAsIm5iZiI6MTc2NDg1MTQwMCwic3ViIjoiNSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.QN4DojkvlutamwqquTVV4a8CCCbCSaoa0RBKzMp8sGw",
             "ok": true,
             "sub": "5",
-            "jti": "WlQNJxnBv1aKLlsH",
+            "jti": "NcCFU6pnv9f6DHOc",
             "prvOk": true
         },
         {
@@ -345,32 +345,32 @@
     ],
     "bcrypt": [
         {
-            "password": "secret",
+            "plaintext": "secret",
             "salt": "$2y$10$abcdefghijklmnopqrstuv",
             "hash": "$2y$10$abcdefghijklmnopqrstuuqflPDzB6gcMhKa1rZqKiun2YGL5sa2u"
         },
         {
-            "password": "Seed-Only-Pass1",
+            "plaintext": "Seed-Only-Pass1",
             "salt": "$2y$10$abcdefghijklmnopqrstuv",
             "hash": "$2y$10$abcdefghijklmnopqrstuuP.m6gvlB5hGyAqSTm8VGN8v/L81PlkC"
         },
         {
-            "password": "كلمة-سر-١٢٣",
+            "plaintext": "كلمة-سر-١٢٣",
             "salt": "$2y$10$abcdefghijklmnopqrstuv",
             "hash": "$2y$10$abcdefghijklmnopqrstuulBZXkKrF4CYUIXHV4M5pm92vPES7FtW"
         },
         {
-            "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "plaintext": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
             "salt": "$2y$10$abcdefghijklmnopqrstuv",
             "hash": "$2y$10$abcdefghijklmnopqrstuuiYfj.JCH/8Hff5KmeyaPABzfEqwvS.a"
         },
         {
-            "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaTAIL",
+            "plaintext": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaTAIL",
             "salt": "$2y$10$abcdefghijklmnopqrstuv",
             "hash": "$2y$10$abcdefghijklmnopqrstuuiYfj.JCH/8Hff5KmeyaPABzfEqwvS.a"
         },
         {
-            "password": "p@ss w0rd!",
+            "plaintext": "p@ss w0rd!",
             "salt": "$2y$10$abcdefghijklmnopqrstuv",
             "hash": "$2y$10$abcdefghijklmnopqrstuuMjK4q6wW4daldFiuhUYHwB4A.kLqUhW"
         }
@@ -379,62 +379,62 @@
     "hashMakeLength": 60,
     "hashCheck": [
         {
-            "password": "secret",
+            "plaintext": "secret",
             "hash": "$2y$10$abcdefghijklmnopqrstuuqflPDzB6gcMhKa1rZqKiun2YGL5sa2u",
             "ok": true
         },
         {
-            "password": "wrong",
+            "plaintext": "wrong",
             "hash": "$2y$10$abcdefghijklmnopqrstuuqflPDzB6gcMhKa1rZqKiun2YGL5sa2u",
             "ok": false
         },
         {
-            "password": "secret",
+            "plaintext": "secret",
             "hash": "$2a$10$abcdefghijklmnopqrstuuqflPDzB6gcMhKa1rZqKiun2YGL5sa2u",
             "ok": true
         },
         {
-            "password": "secret",
+            "plaintext": "secret",
             "hash": "$2b$10$abcdefghijklmnopqrstuuqflPDzB6gcMhKa1rZqKiun2YGL5sa2u",
             "ok": true
         },
         {
-            "password": "secret",
+            "plaintext": "secret",
             "hash": "$2y$04$abcdefghijklmnopqrstuu2r9OfJnfCsdneAXAGHnS4UpFFP8WIrW",
             "ok": true
         },
         {
-            "password": "secret",
+            "plaintext": "secret",
             "hash": "",
             "ok": false
         },
         {
-            "password": "secret",
+            "plaintext": "secret",
             "hash": "plain-text-not-a-hash",
             "ok": false
         },
         {
-            "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaDIFFERENT",
+            "plaintext": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaDIFFERENT",
             "hash": "$2y$10$abcdefghijklmnopqrstuuiYfj.JCH/8Hff5KmeyaPABzfEqwvS.a",
             "ok": true
         },
         {
-            "password": "secret",
+            "plaintext": "secret",
             "hash": "$2y$10$short",
             "ok": false
         },
         {
-            "password": "secret",
+            "plaintext": "secret",
             "hash": "$2y$03$abcdefghijklmnopqrstuuqflPDzB6gcMhKa1rZqKiun2YGL5sa2u",
             "ok": false
         },
         {
-            "password": "secret",
+            "plaintext": "secret",
             "hash": "$2x$10$abcdefghijklmnopqrstuuqflPDzB6gcMhKa1rZqKiun2YGL5sa2u",
             "ok": true
         },
         {
-            "password": "secret",
+            "plaintext": "secret",
             "hash": "$1$md5salt$abcdefghijklmnopqrstuv",
             "ok": false
         }
