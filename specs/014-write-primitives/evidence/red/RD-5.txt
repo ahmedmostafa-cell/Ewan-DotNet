@@ -1,0 +1,14 @@
+RD-5 - Replay DB without AUTO_INCREMENT reseed: ids drift from Laravel's (harness)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.ContractTests/Ewan.ContractTests.csproj --no-build --filter-trait Category=S014
+(exit 2)
+failed Ewan.ContractTests.Writes.WritePrimitivesParityTests.Primitive_matches_laravel(name: "wallet-charge-creates-wallet") (910ms)
+  Expected Normalise(JsonSerializer.SerializeToNode(DbDiffer.Diff(before, after), CanonicalJson.Options)!) to be the same string because wallet-charge-creates-wallet, but they differ on line 5 and column 13 (index 75):
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.ContractTests\bin\Debug\net10.0\Ewan.ContractTests.dll (net10.0|x64) failed with 1 error(s) (41s 893ms)
+  total: 11
+  failed: 1
+  succeeded: 10

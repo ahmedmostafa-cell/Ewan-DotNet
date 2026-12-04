@@ -1,0 +1,14 @@
+RD-1 - Merged quantity not capped by stock: merge parity fails (R35)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.ContractTests/Ewan.ContractTests.csproj --no-build --filter-trait Category=S014
+(exit 2)
+failed Ewan.ContractTests.Writes.WritePrimitivesParityTests.Primitive_matches_laravel(name: "merge-cart-capped-by-stock") (2s 868ms)
+  Expected statements.Select(s => Placeholder().Replace(s, "?")) to be equal to {"select * from `carts` where (`guest_token` = ? and `user_id` is null) limit 1", "select * from `carts` where (`user_id` = ? and `guest_token` is null) limit 1", "select * from `cart_products` where `cart_products`.`cart_id` = ? and `cart_products`.`cart_id` is not null", "select * from `cart_products` where `cart_products`.`cart_id` = ? and `cart_products`.`cart_id` is not null and (`provider_product_detail_id` = ?) limit 1", "select * from `provider_product_details` where `provider_product_details`.`id` = ? limit 1", "delete from `cart_products` where `id` = ?", "delete from `carts` where `id` = ?"} because merge-cart-capped-by-stock, but {"select * from `carts` where (`guest_token` = ? and `user_id` is null) limit 1", "select * from `carts` where (`user_id` = ? and `guest_token` is null) limit 1", "select * from `cart_products` where `cart_products`.`cart_id` = ? and `cart_products`.`cart_id` is not null", "select * from `cart_products` where `cart_products`.`cart_id` = ? and `cart_products`.`cart_id` is not null and (`provider_product_detail_id` = ?) limit 1", "select * from `provider_product_details` where `provider_product_details`.`id` = ? limit 1", "update `cart_products` set `quantity` = ?, `cart_products`.`updated_at` = ? where `id` = ?", "delete from `cart_products` where `id` = ?", "delete from `carts` where `id` = ?"} contains 1 item(s) too many.
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.ContractTests\bin\Debug\net10.0\Ewan.ContractTests.dll (net10.0|x64) failed with 1 error(s) (1m 00s 125ms)
+  total: 11
+  failed: 1
+  succeeded: 10

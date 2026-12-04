@@ -75,6 +75,7 @@ public static class DependencyInjection
         services.TryAddScoped<Application.SideEffects.ISmsSender, SideEffects.OurSmsSender>();
         services.TryAddScoped<Application.SideEffects.ISettings, SideEffects.LaravelSettings>();
         services.TryAddScoped<Application.SideEffects.INotificationWriter, SideEffects.NotificationWriter>();
+        services.TryAddScoped<Application.Writes.ILaravelWrites, Writes.LaravelWrites>();
 
         return services;
     }
