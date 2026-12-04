@@ -1,0 +1,44 @@
+RD-1 - '/' no longer escaped: byte-identical JSON parity fails
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-trait Category=S007
+(exit 2)
+failed Ewan.UnitTests.Compat.CompatOutputTests.Json_result_writes_status_content_type_and_php_bytes (475ms)
+  Expected (new StreamReader(context.Response.Body).ReadToEndAsync(TestContext.Current.CancellationToken)) to be the same string, but they differ at index 13:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Json_encoding_is_byte_identical(name: "strings") (148ms)
+  Expected PhpJson.Serialize(JsonCorpus[name]) to be the same string, but they differ at index 44:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Paginated_resource_collections_are_byte_identical(key: "t0_pp15_p1_ar") (4ms)
+  Expected PhpJson.Serialize(response) to be the same string, but they differ at index 34:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Paginated_resource_collections_are_byte_identical(key: "t200_pp10_p10_ar") (3ms)
+  Expected PhpJson.Serialize(response) to be the same string, but they differ at index 134:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Paginated_resource_collections_are_byte_identical(key: "t0_pp15_p1_en") (0ms)
+  Expected PhpJson.Serialize(response) to be the same string, but they differ at index 34:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Paginated_resource_collections_are_byte_identical(key: "t200_pp10_p1_en") (1ms)
+  Expected PhpJson.Serialize(response) to be the same string, but they differ at index 124:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Paginated_resource_collections_are_byte_identical(key: "t200_pp10_p10_en") (0ms)
+  Expected PhpJson.Serialize(response) to be the same string, but they differ at index 134:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Paginated_resource_collections_are_byte_identical(key: "t200_pp10_p1_ar") (0ms)
+  Expected PhpJson.Serialize(response) to be the same string, but they differ at index 124:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Paginated_resource_collections_are_byte_identical(key: "t130_pp10_p7_ar") (0ms)
+  Expected PhpJson.Serialize(response) to be the same string, but they differ at index 133:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Paginated_resource_collections_are_byte_identical(key: "t23_pp10_p2_ar") (0ms)
+  Expected PhpJson.Serialize(response) to be the same string, but they differ at index 133:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Paginated_resource_collections_are_byte_identical(key: "t200_pp10_p20_ar") (0ms)
+  Expected PhpJson.Serialize(response) to be the same string, but they differ at index 143:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Paginated_resource_collections_are_byte_identical(key: "t23_pp10_p2_en") (0ms)
+  Expected PhpJson.Serialize(response) to be the same string, but they differ at index 133:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Paginated_resource_collections_are_byte_identical(key: "t130_pp10_p7_en") (0ms)
+  Expected PhpJson.Serialize(response) to be the same string, but they differ at index 133:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Paginated_resource_collections_are_byte_identical(key: "t200_pp10_p20_en") (0ms)
+  Expected PhpJson.Serialize(response) to be the same string, but they differ at index 143:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Paginated_resource_collections_are_byte_identical(key: "t3_pp15_p1_ar") (0ms)
+  Expected PhpJson.Serialize(response) to be the same string, but they differ at index 60:
+failed Ewan.UnitTests.Compat.ResponseParityTests.Paginated_resource_collections_are_byte_identical(key: "t3_pp15_p1_en") (0ms)
+  Expected PhpJson.Serialize(response) to be the same string, but they differ at index 60:
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 16 error(s) (1s 933ms)
+  total: 108
+  failed: 16
+  succeeded: 92
