@@ -1,0 +1,14 @@
+RD-4 - A route story declared delivered without serving its routes: route-table gate fails
+
+$ dotnet test --project tests/Ewan.ContractTests/Ewan.ContractTests.csproj --no-build --filter-trait Category=S005
+(exit 2)
+failed Ewan.ContractTests.Traceability.MatrixTests.Rows_of_delivered_stories_have_evidence_that_resolves (178ms)
+  Expected unproven to be empty because a delivered story must point every row at a golden or test that exists, but found at least one item {"route:DELETE /api/dashboard/countries/{country} (S-016): no evidence"}.
+failed Ewan.ContractTests.Traceability.RouteTableGateTests.Every_route_of_a_delivered_story_is_served_with_laravels_verbs (318ms)
+  Expected missing to be empty, but found at least one item
+failed Ewan.ContractTests.Traceability.RouteTableGateTests.Dotnet_serves_no_route_outside_laravels_table_or_the_approved_additions (15ms)
+  Expected DotNetRoutes().Where(route => !allowed.Contains(route)) to be empty, but found at least one item
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.ContractTests\bin\Debug\net10.0\Ewan.ContractTests.dll (net10.0|x64) failed with 3 error(s) (1s 409ms)
+  total: 16
+  failed: 3
+  succeeded: 13

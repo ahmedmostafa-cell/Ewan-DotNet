@@ -1,0 +1,10 @@
+RD-1 - A manifest route loses its matrix row: matrix test fails
+
+$ dotnet test --project tests/Ewan.ContractTests/Ewan.ContractTests.csproj --no-build --filter-trait Category=S005
+(exit 2)
+failed Ewan.ContractTests.Traceability.MatrixTests.Every_manifest_route_has_a_row_owned_by_the_same_story (197ms)
+  Expected routeRows {["route:DELETE /api/client/addresses/{address}"] = Ewan.ContractTests.Traceability.TraceabilityMatrix+Row
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.ContractTests\bin\Debug\net10.0\Ewan.ContractTests.dll (net10.0|x64) failed with 1 error(s) (1s 442ms)
+  total: 16
+  failed: 1
+  succeeded: 15

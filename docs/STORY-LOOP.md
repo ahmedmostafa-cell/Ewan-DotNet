@@ -49,6 +49,7 @@ Finishing a story is not finishing the task. Stop only for a genuinely blocking 
 2. Read the consumer side for those routes (Flutter / Vue call sites, fields read, types expected).
 3. Scan this repo: exists-vs-missing table; classify greenfield / hybrid / extend-only.
 4. Measure, don't assume: every count and "doesn't exist" has a command behind it.
+5. **Traceability** (`docs/traceability/README.md`): add one `branch:` row per reachable Laravel branch behind the story's routes to `docs/traceability/matrix.json`; every row the story owns must end with resolving evidence (golden or test). When shipping, append the story to `tests/Ewan.ContractTests/active-stories.txt` — that activates its goldens and the route-table gate for its routes.
 
 ## 4. Implementing
 
