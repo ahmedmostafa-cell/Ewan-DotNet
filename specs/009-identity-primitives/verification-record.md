@@ -1,0 +1,8 @@
+# Verification Record — S-009
+Date 2026-12-04 · Branch `009-identity-primitives`.
+- **Safety incident caught before commit**: the first probe run signed tokens with the Laravel checkout's own `.env` JWT secret (tymon's provider was built during bootstrap). Detected by verifying signatures against the test secret; the output file was deleted unread and uncommitted. The probe now injects the test secret before bootstrap and refuses to write unless every recorded token verifies with it.
+- Laravel facts recorded (not assumed): missing iss/iat/nbf are filled by tymon's factory (valid); missing jti gets a random one (never revocable); missing sub invalid; exp == now valid; prv mismatch → guest; header parse uses the LAST `bearer`; `$2x$` hashes verify, malformed/low-cost hashes do not; tymon's payload factory keeps claims between decodes in one process (probe resets per case, as a request does).
+- Defect found by tests and fixed: BCrypt.Net throws on malformed hashes where PHP returns false (would have been a 500) — format pre-check added and recorded from PHP.
+- Container replacement against Laravel origin/release@9be73a5: **16/16** (file revocation → export ×2 idempotent → patched container with Redis cache → legacy + new revocations honoured by Laravel and .NET both ways; .NET token accepted by Laravel; physical value `s:7:"forever";`; keys `laravel_database_laravel_cache:ewan:jwt:{revoked:{jti},legacy-sha1}`).
+- Gates: 0 warnings · **921/921** · coverage gate PASS (151 classes) · format clean.
+- Red demos RD-1…RD-7 all RED (claim order, exp boundary, first-bearer, $2b$ hashes, unserialized value, legacy ignored, guard skips blacklist).

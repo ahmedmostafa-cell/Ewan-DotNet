@@ -1,0 +1,14 @@
+RD-2 - exp equal to now treated as expired: validation parity fails (D10)
+
+$ dotnet build Ewan.sln --no-incremental
+(exit 0)
+    0 Error(s)
+
+$ dotnet test --project tests/Ewan.UnitTests/Ewan.UnitTests.csproj --no-build --filter-trait Category=S009
+(exit 2)
+failed Ewan.UnitTests.Identity.IdentityParityTests.Validation_matches_tymon(name: "expired-now") (617ms)
+  Expected result.Valid to be True because expired-now, but found False.
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 1 error(s) (4s 653ms)
+  total: 95
+  failed: 1
+  succeeded: 94
