@@ -1,6 +1,6 @@
 # EWAN .NET Backend — Revision 4: Direction Change
 
-**Date:** 2026-12-04 · **Status:** DRAFT — awaiting owner approval · **Supersedes:** the coexistence parts of
+**Date:** 2026-12-04 · **Status:** APPROVED by the owner 2026-12-04 · **Supersedes:** the coexistence parts of
 `2026-12-04-ewan-dotnet-backend-design.md` (rev 3). Everything in rev 3 not contradicted here still applies.
 
 ## 1. What changed and why
@@ -60,13 +60,13 @@ contract golden, behaviour tests on the new schema, permission rules, frontend h
 | F-05 | Wallet and cash payment flows in the ledger. |
 | F-06 | Tabby integration (needs sandbox credentials). |
 | F-07 | Tamara integration (needs sandbox credentials). |
-| F-08 | Targeted coupons (from rev 3 Phase 6) — when the owner confirms it is still wanted. |
+| F-08 | Targeted coupons (from rev 3 Phase 6) — confirmed wanted (2026-12-04). |
 
 Frontend handoffs expected: admin pages for delivery men, assignment/printing, accounting; client app receipt
 confirmation (code entry / QR scan).
 
 ## 4. Open items for the owner
 1. Tabby and Tamara sandbox accounts and keys (needed for F-06/F-07 only).
-2. Targeted coupons (F-08): still wanted?
-3. Print sheet: the backend provides the data; the admin page prints it (assumption — a server-generated PDF can be added if wanted).
+2. ~~Targeted coupons still wanted?~~ — yes (2026-12-04).
+3. ~~Print sheet~~ — confirmed: the backend provides the data, the admin page prints it (2026-12-04).
 4. Railway access when we reach R-05 deployment.
