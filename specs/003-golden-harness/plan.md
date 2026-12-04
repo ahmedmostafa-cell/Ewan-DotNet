@@ -25,5 +25,8 @@ tests/Ewan.UnitTests/Golden/*            # harness self-tests (S003)
 ```
 Golden/harness code lives under `tests/` and `tools/`, outside the production coverage gate; its own logic is covered by `Ewan.UnitTests` (FR-008) — gate scope extended to package `Ewan.Golden`.
 
+## Verification of the recorder
+`tools/Ewan.GoldenRecorder` needs Docker, network and a Laravel checkout, so it is outside the unit coverage gate. It is verified by its outputs: goldens recorded twice from the same seed are identical (SC-002), and they replay through the gated harness against .NET.
+
 ## Constitution Check
 I/II PASS (this is the proof mechanism) · III PASS (DDL only in disposable containers) · IV PASS (no production code change except none) · V PASS (self-tests + gate scope) · VII PASS.
