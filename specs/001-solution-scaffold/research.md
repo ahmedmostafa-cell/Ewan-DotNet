@@ -73,4 +73,25 @@ Decision rule: a candidate failing any criterion is rejected (FR-015). If both p
 
 ### Spike results
 
-*(filled during implementation — 8 results, versions, chosen provider, rejected provider and reason)*
+Run 2026-12-04, `mysql:8.0` via Testcontainers 4.17.0 (`--default-authentication-plugin=mysql_native_password`), Docker 28.3.0 / WSL2, EF Core 10.0.15. Connection strings: pooled `Pooling=true;Maximum Pool Size=1;Convert Zero Datetime=true`; control unpooled `Pooling=false`.
+
+| Criterion | A — Microting.EntityFrameworkCore.MySql 10.0.14 | B — MySql.EntityFrameworkCore 10.0.12 |
+|---|---|---|
+| C1 EF Core 10 maps + queries an entity | PASS | PASS |
+| C2 session contract on open (`NO_ENGINE_SUBSTITUTION`, utf8mb3, utf8mb3_unicode_ci) | PASS | PASS |
+| C3 contract re-applied on pooled reuse after a session mutation | PASS | PASS |
+| C4 zero date read with `Convert Zero Datetime=true` → `DateTime.MinValue`, no throw | PASS | PASS |
+| Control: without the interceptor a fresh session shows the server default (proves C2/C3 are the interceptor's doing) | PASS | PASS (unpooled; see finding) |
+
+**Finding (measured)**: with B, the first control run used a pooled connection and read `NO_ENGINE_SUBSTITUTION` *without* the interceptor — the session state applied by an earlier test survived on the pooled connection. MySql.Data does **not reset session state on pooled reuse** by default, whereas MySqlConnector (A) resets it on checkout. Under B, any session change made by one request would leak into the next request on that pooled connection. The control was corrected to use an unpooled session for both candidates.
+
+**Decision**: **A — Microting.EntityFrameworkCore.MySql 10.0.14** (now referenced by `Ewan.Infrastructure`).
+**Rationale**: both candidates pass C1–C4, so research R8's decision rule applies (prefer A); the pooled-session-leak finding is an independent reason against B (D28 depends on every connection starting from a known session).
+**Rejected**: B — `MySql.EntityFrameworkCore`; its spike class and package entries were removed (FR-016); results kept here. `MicrotingProviderSpikeTests` stays as the permanent D28 regression test.
+
+## Deviation recorded during implementation
+
+- **Test runner / coverage** (plan said `coverlet.collector`): xUnit v3 4.x runs on Microsoft.Testing.Platform, and the .NET 10 SDK no longer runs MTP projects through the VSTest target (`dotnet test` error, aka.ms/dotnet-test-mtp-error). `global.json` opts into the MTP runner (`"test": {"runner": "Microsoft.Testing.Platform"}`); `xunit.runner.visualstudio`, `Microsoft.NET.Test.Sdk` and `coverlet.collector` (a VSTest data collector) were removed and coverage uses **Microsoft.Testing.Extensions.CodeCoverage 18.12.0** with Cobertura output. The coverage gate design (R4) is unchanged — it consumes Cobertura. Commands: `dotnet test --solution Ewan.sln --filter-trait "Category=S001" --coverage --coverage-output-format cobertura`.
+- **Test hosting**: .NET 10 generates a public `Program` for each web project, so the API and Gateway collide when tests name `Program`; tests host them through `Ewan.API.ApiAssemblyMarker` and `Ewan.Gateway.GatewayAssemblyMarker`.
+- **Coverage scope**: the first gate run failed on `Mediator.AssemblyReference` and `Mediator.MediatorOptionsAttribute` - types the Mediator source generator emits into `Ewan.Application`. The gate now scopes to classes named `Ewan.*` inside the gated assemblies; generated library code is not our logic.
+- **NuGet**: the machine has DevExpress `fallbackPackageFolders` pointing to missing folders; a repo `NuGet.config` clears sources **and** fallback folders and uses nuget.org only.
