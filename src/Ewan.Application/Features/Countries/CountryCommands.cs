@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Globalization;
 using Ewan.Application.Errors;
+using Ewan.Application.Features.Common;
 using Ewan.Application.Persistence;
 using Ewan.Application.Storage;
 using Ewan.Application.Validation;
@@ -8,7 +9,6 @@ using Ewan.Domain.Model;
 using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-using NetTopologySuite.Geometries;
 
 namespace Ewan.Application.Features.Countries;
 
@@ -31,7 +31,6 @@ public sealed partial class CountryCommandHandlers(IAppDb db, IDbErrors errors, 
     public const string Continents = "africa,europe,asia,south_america,north_america,australia";
 
     private static readonly string[] TextFields = ["name", "nationality", "currency", "slug"];
-    private static readonly GeometryFactory Geometry = new();
 
     /// <summary>CountryRequest::rules() in declaration order (<c>$status</c> = required on store, nullable on update).</summary>
     public static IReadOnlyList<KeyValuePair<string, string>> Rules(bool update)
@@ -78,7 +77,7 @@ public sealed partial class CountryCommandHandlers(IAppDb db, IDbErrors errors, 
 
         var input = request.Input;
         await LaravelValidator.ValidateAsync(input, Rules(request.Id is not null), request.Locale, cancellationToken,
-            async (_, value, _, ct) => !await db.Countries.AnyAsync(c => c.PhoneCode == Text(value) && c.Id != country.Id, ct).ConfigureAwait(false))
+            async (_, value, _, ct) => !await db.Countries.AnyAsync(c => c.PhoneCode == PhpInput.Text(value) && c.Id != country.Id, ct).ConfigureAwait(false))
             .ConfigureAwait(false);
 
         var oldCode = country.PhoneCode;
@@ -91,8 +90,8 @@ public sealed partial class CountryCommandHandlers(IAppDb db, IDbErrors errors, 
         {
             await using var transaction = await db.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
             await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
-            var newCode = Text(input.Value("phone_code"));
-            if (request.Id is not null && PhpTruthy(newCode) && newCode != oldCode)
+            var newCode = PhpInput.Text(input.Value("phone_code"));
+            if (request.Id is not null && PhpInput.Truthy(newCode) && newCode != oldCode)
             {
                 await db.Users.IgnoreQueryFilters().Where(u => u.PhoneCode == oldCode)
                     .ExecuteUpdateAsync(u => u.SetProperty(x => x.PhoneCode, newCode), cancellationToken).ConfigureAwait(false);
@@ -145,7 +144,7 @@ public sealed partial class CountryCommandHandlers(IAppDb db, IDbErrors errors, 
     {
         if (input.Has("phone_code") && input.Value("phone_code") is { } code)
         {
-            country.PhoneCode = Text(code);
+            country.PhoneCode = PhpInput.Text(code);
         }
 
         if (input.Has("short_name"))
@@ -156,7 +155,7 @@ public sealed partial class CountryCommandHandlers(IAppDb db, IDbErrors errors, 
         if (input.Has("phone_number_limit"))
         {
             country.PhoneNumberLimit = input.Value("phone_number_limit") is { } limit
-                ? (int)Math.Round(double.Parse(Text(limit).Trim(), NumberStyles.Float, CultureInfo.InvariantCulture), MidpointRounding.AwayFromZero)
+                ? (int)Math.Round(double.Parse(PhpInput.Text(limit).Trim(), NumberStyles.Float, CultureInfo.InvariantCulture), MidpointRounding.AwayFromZero)
                 : null;
         }
 
@@ -167,7 +166,7 @@ public sealed partial class CountryCommandHandlers(IAppDb db, IDbErrors errors, 
 
         if (input.Has("area"))
         {
-            country.Area = input.Value("area") is IDictionary points ? Polygon(points) : null;
+            country.Area = input.Value("area") is IDictionary points ? PhpInput.Polygon(points) : null;
         }
 
         foreach (var locale in Locales)
@@ -198,18 +197,7 @@ public sealed partial class CountryCommandHandlers(IAppDb db, IDbErrors errors, 
         }
     }
 
-    /// <summary>Country::setAreaAttribute: Point(lat, lng) per entry, closed with the first point.</summary>
-    private static Polygon Polygon(IDictionary points)
-    {
-        var coordinates = points.Values.Cast<object?>().Select(p => p is IDictionary point
-            ? new Coordinate(Number(point["lng"]), Number(point["lat"]))
-            : new Coordinate(0, 0)).ToList();
-        coordinates.Add(coordinates[0].Copy());
-        return Geometry.CreatePolygon(coordinates.ToArray());
-    }
 
-    private static double Number(object? value) =>
-        value is null ? 0 : double.Parse(Text(value).Trim(), NumberStyles.Float, CultureInfo.InvariantCulture);
 
     private void Remove(string? file)
     {
@@ -232,12 +220,5 @@ public sealed partial class CountryCommandHandlers(IAppDb db, IDbErrors errors, 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not delete country image {File}")]
     private static partial void ImageNotDeleted(ILogger logger, Exception exception, string file);
 
-    private static bool PhpTruthy(string value) => value.Length > 0 && value != "0";
 
-    private static string Text(object? value) => value switch
-    {
-        null => "",
-        IFormattable formattable => formattable.ToString(null, CultureInfo.InvariantCulture),
-        _ => value.ToString()!,
-    };
 }

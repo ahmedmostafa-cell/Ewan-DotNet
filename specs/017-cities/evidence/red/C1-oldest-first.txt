@@ -1,0 +1,7 @@
+failed Ewan.IntegrationTests.Cities.CityEndpointTests.Apps_list_cities_of_a_country_and_all_cities (598ms)
+  Expected saudi.Body["data"]!.AsArray().Select(c => c!["id"]!.GetValue<long>()).Where(id => id <= 4) to be in descending order because latest() — seeded together, so ties go to the higher id, but found {1L, 2L, 3L, 4L} where item at index 0 is in wrong order.
+Test run summary: Failed!
+  total: 13
+  failed: 1
+  succeeded: 12
+Exit code: 2

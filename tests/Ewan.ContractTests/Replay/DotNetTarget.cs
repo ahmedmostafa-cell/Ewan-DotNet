@@ -77,6 +77,14 @@ public sealed class DotNetTarget : IScenarioTarget, IAsyncLifetime
             case "full":
                 await SimulationSeeder.ResetAndSeedAsync(ConnectionString, FullSeed, cancellationToken).ConfigureAwait(false);
                 break;
+            case "full+shipping-city":
+                await SimulationSeeder.ResetAndSeedAsync(ConnectionString, FullSeed, cancellationToken).ConfigureAwait(false);
+                await using (var db = CreateContext())
+                {
+                    await db.Settings.Where(x => x.Key == "shipping_on").ExecuteUpdateAsync(u => u.SetProperty(x => x.Value, "city"), cancellationToken).ConfigureAwait(false);
+                }
+
+                break;
             default:
                 // Laravel's setting overlays (full+sms-on, …) get a new-schema equivalent in the Phase P story that needs one.
                 throw new NotSupportedException($"seed '{seed}' has no new-schema equivalent yet");

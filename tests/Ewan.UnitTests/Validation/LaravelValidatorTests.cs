@@ -101,7 +101,37 @@ public sealed class LaravelValidatorTests
         (await Errors(new() { ["phone_code"] = "966" }, ("phone_code", "required|numeric|unique:countries,1"))).Should().BeEmpty("the ignored row");
         (await Errors(new() { ["phone_code"] = "9661x" }, ("phone_code", "numeric|unique:countries"))).Should().ContainSingle().Which.Should().EndWith("must be a number.");
         await FluentActions.Awaiting(() => LaravelValidator.ValidateAsync(new Data(new() { ["p"] = "1" }), [KeyValuePair.Create("p", "unique:countries")], "en", CancellationToken.None))
-            .Should().ThrowAsync<InvalidOperationException>().WithMessage("*unique check*");
+            .Should().ThrowAsync<InvalidOperationException>().WithMessage("*unique on*database check*");
+    }
+
+    [Fact]
+    public async Task Exists_uses_its_own_check_and_runs_only_while_clean()
+    {
+        static Task<string[]> Run(Dictionary<string, object?> data, string rules)
+        {
+            return Collect(() => LaravelValidator.ValidateAsync(new Data(data), [KeyValuePair.Create("country_id", rules)], "en", CancellationToken.None,
+                unique: (_, _, _, _) => throw new InvalidOperationException("unique must not run"),
+                exists: (_, value, parameters, _) => Task.FromResult(parameters.SequenceEqual(["countries", "id"]) && Equals(value, "1"))));
+        }
+
+        (await Run(new() { ["country_id"] = "1" }, "required|exists:countries,id")).Should().BeEmpty();
+        (await Run(new() { ["country_id"] = "9" }, "required|exists:countries,id")).Should().Equal("country_id: The selected حقل الدولة is invalid.");
+        (await Run(new() { ["country_id"] = "x" }, "numeric|exists:countries,id")).Should().ContainSingle().Which.Should().EndWith("must be a number.");
+        await FluentActions.Awaiting(() => LaravelValidator.ValidateAsync(new Data(new() { ["c"] = "1" }), [KeyValuePair.Create("c", "exists:countries,id")], "en", CancellationToken.None))
+            .Should().ThrowAsync<InvalidOperationException>().WithMessage("*exists on*");
+    }
+
+    private static async Task<string[]> Collect(Func<Task> validate)
+    {
+        try
+        {
+            await validate();
+            return [];
+        }
+        catch (LaravelValidationException failure)
+        {
+            return failure.Errors.SelectMany(e => e.Value.Select(m => $"{e.Key}: {m}")).ToArray();
+        }
     }
 
     [Fact]

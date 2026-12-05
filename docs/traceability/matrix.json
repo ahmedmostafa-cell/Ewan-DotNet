@@ -511,7 +511,10 @@
     {
       "id": "route:DELETE /api/dashboard/cities/{city}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "test:CityEndpointTests.Destroy_removes_unused_cities_and_refuses_used_ones",
+        "test:CityEndpointTests.Dashboard_routes_need_staff_with_the_cities_permission"
+      ],
       "owner": "S-017",
       "source": "Api/Dashboard/City/CityController@destroy",
       "description": "DELETE /api/dashboard/cities/{city} behaves as Laravel (all branches)"
@@ -866,7 +869,10 @@
     {
       "id": "route:GET /api/client/all_cities",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-017/app-cities/lists",
+        "test:CityEndpointTests.Apps_list_cities_of_a_country_and_all_cities"
+      ],
       "owner": "S-017",
       "source": "Api/Client/Help/CityController@all_cities",
       "description": "GET /api/client/all_cities behaves as Laravel (all branches)"
@@ -951,7 +957,10 @@
     {
       "id": "route:GET /api/client/country/{country_id}/cities",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-017/app-cities/lists",
+        "test:CityEndpointTests.Apps_list_cities_of_a_country_and_all_cities"
+      ],
       "owner": "S-017",
       "source": "Api/Client/Help/CityController@index",
       "description": "GET /api/client/country/{country_id}/cities behaves as Laravel (all branches)"
@@ -1247,7 +1256,11 @@
     {
       "id": "route:GET /api/dashboard/cities",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-017/dashboard-cities/reads",
+        "test:CityEndpointTests.Dashboard_reads_page_by_ten_show_with_country_and_list_districts",
+        "test:CityEndpointTests.Dashboard_routes_need_staff_with_the_cities_permission"
+      ],
       "owner": "S-017",
       "source": "Api/Dashboard/City/CityController@index",
       "description": "GET /api/dashboard/cities behaves as Laravel (all branches)"
@@ -1255,7 +1268,11 @@
     {
       "id": "route:GET /api/dashboard/cities/{city}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-017/dashboard-cities/reads",
+        "test:CityEndpointTests.Dashboard_reads_page_by_ten_show_with_country_and_list_districts",
+        "test:CityEndpointTests.Dashboard_routes_need_staff_with_the_cities_permission"
+      ],
       "owner": "S-017",
       "source": "Api/Dashboard/City/CityController@show",
       "description": "GET /api/dashboard/cities/{city} behaves as Laravel (all branches)"
@@ -1263,7 +1280,11 @@
     {
       "id": "route:GET /api/dashboard/cities_without_pagination",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-017/dashboard-cities/reads",
+        "test:CityEndpointTests.Dashboard_reads_page_by_ten_show_with_country_and_list_districts",
+        "test:CityEndpointTests.Dashboard_routes_need_staff_with_the_cities_permission"
+      ],
       "owner": "S-017",
       "source": "Api/Dashboard/City/CityController@getCitiesWithoutPagination",
       "description": "GET /api/dashboard/cities_without_pagination behaves as Laravel (all branches)"
@@ -1271,7 +1292,11 @@
     {
       "id": "route:GET /api/dashboard/city/{city}/districts",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-017/dashboard-cities/reads",
+        "test:CityEndpointTests.Dashboard_reads_page_by_ten_show_with_country_and_list_districts",
+        "test:CityEndpointTests.Dashboard_routes_need_staff_with_the_cities_permission"
+      ],
       "owner": "S-017",
       "source": "Api/Dashboard/City/CityController@getDistricts",
       "description": "GET /api/dashboard/city/{city}/districts behaves as Laravel (all branches)"
@@ -1993,7 +2018,10 @@
     {
       "id": "route:GET /api/provider/country/{country_id}/cities",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-017/app-cities/lists",
+        "test:CityEndpointTests.Apps_list_cities_of_a_country_and_all_cities"
+      ],
       "owner": "S-017",
       "source": "Api/Provider/Help/CityController@index",
       "description": "GET /api/provider/country/{country_id}/cities behaves as Laravel (all branches)"
@@ -2593,7 +2621,12 @@
     {
       "id": "route:POST /api/dashboard/cities",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-017/dashboard-cities/validation",
+        "test:CityEndpointTests.Store_and_update_apply_validated_fields",
+        "test:CityEndpointTests.Shipping_price_is_required_only_when_shipping_is_per_city_and_on",
+        "test:CityEndpointTests.Dashboard_routes_need_staff_with_the_cities_permission"
+      ],
       "owner": "S-017",
       "source": "Api/Dashboard/City/CityController@store",
       "description": "POST /api/dashboard/cities behaves as Laravel (all branches)"
@@ -3158,7 +3191,12 @@
     {
       "id": "route:PUT /api/dashboard/cities/{city}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-017/dashboard-cities/update",
+        "golden:S-017/dashboard-cities/validation",
+        "test:CityEndpointTests.Store_and_update_apply_validated_fields",
+        "test:CityEndpointTests.Dashboard_routes_need_staff_with_the_cities_permission"
+      ],
       "owner": "S-017",
       "source": "Api/Dashboard/City/CityController@update",
       "description": "PUT /api/dashboard/cities/{city} behaves as Laravel (all branches)"

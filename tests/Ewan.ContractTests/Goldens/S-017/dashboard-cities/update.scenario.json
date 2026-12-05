@@ -1,0 +1,12 @@
+{
+  "story": "S-017",
+  "routeId": "PUT /api/dashboard/cities/{city}",
+  "name": "dashboard-city-update",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": ["status", "message", "data.short_name", "data.en.name", "data.country.id"],
+  "steps": [
+    { "method": "PATCH", "path": "/api/dashboard/cities/1", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "short_name": "RUH2", "en": { "name": "Riyadh City" } } },
+    { "method": "PUT", "path": "/api/dashboard/cities/1", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "is_shipping": 0 } }
+  ]
+}

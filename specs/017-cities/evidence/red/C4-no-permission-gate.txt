@@ -1,0 +1,21 @@
+failed Ewan.IntegrationTests.Cities.CityEndpointTests.Dashboard_routes_need_staff_with_the_cities_permission(method: "GET", path: "/api/dashboard/cities_without_pagination") (92ms)
+  Expected (api.SendJsonAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.OK {value: 200}.
+failed Ewan.IntegrationTests.Cities.CityEndpointTests.Dashboard_routes_need_staff_with_the_cities_permission(method: "DELETE", path: "/api/dashboard/cities/1") (68ms)
+  Expected (api.SendJsonAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.UnprocessableEntity {value: 422}.
+failed Ewan.IntegrationTests.Cities.CityEndpointTests.Dashboard_routes_need_staff_with_the_cities_permission(method: "GET", path: "/api/dashboard/cities") (47ms)
+  Expected (api.SendJsonAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.OK {value: 200}.
+failed Ewan.IntegrationTests.Cities.CityEndpointTests.Dashboard_routes_need_staff_with_the_cities_permission(method: "PUT", path: "/api/dashboard/cities/1") (97ms)
+  Expected (api.SendJsonAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.OK {value: 200}.
+failed Ewan.IntegrationTests.Cities.CityEndpointTests.Dashboard_routes_need_staff_with_the_cities_permission(method: "PATCH", path: "/api/dashboard/cities/1") (18ms)
+  Expected (api.SendJsonAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.OK {value: 200}.
+failed Ewan.IntegrationTests.Cities.CityEndpointTests.Dashboard_routes_need_staff_with_the_cities_permission(method: "GET", path: "/api/dashboard/cities/1") (14ms)
+  Expected (api.SendJsonAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.OK {value: 200}.
+failed Ewan.IntegrationTests.Cities.CityEndpointTests.Dashboard_routes_need_staff_with_the_cities_permission(method: "GET", path: "/api/dashboard/city/1/districts") (45ms)
+  Expected (api.SendJsonAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.OK {value: 200}.
+failed Ewan.IntegrationTests.Cities.CityEndpointTests.Dashboard_routes_need_staff_with_the_cities_permission(method: "POST", path: "/api/dashboard/cities") (46ms)
+  Expected (api.SendJsonAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.UnprocessableEntity {value: 422}.
+Test run summary: Failed!
+  total: 13
+  failed: 8
+  succeeded: 5
+Exit code: 2

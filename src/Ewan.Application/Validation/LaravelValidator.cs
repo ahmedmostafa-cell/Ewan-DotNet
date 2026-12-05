@@ -29,7 +29,7 @@ public delegate Task<bool> UniqueCheck(string attribute, object? value, IReadOnl
 /// Laravel 8 <c>Validator::passes</c> for the rules Ewan's FormRequests use (S-016 FR-005): rules are the FormRequest's
 /// rule strings verbatim (<c>required|string|between:2,45</c>), in declaration order; wildcard keys expand over the data.
 /// Semantics follow <c>validateAttribute</c>: non-implicit rules skip absent or blank values, <c>nullable</c> skips
-/// null, <c>unique</c> runs only while the attribute has no failure, and a failed implicit rule stops the attribute.
+/// null, <c>unique</c>/<c>exists</c> run only while the attribute has no failure, and a failed implicit rule stops the attribute.
 /// Failures are formatted by <see cref="LaravelValidationMessages"/> and thrown as <see cref="LaravelValidationException"/>.
 /// </summary>
 public static partial class LaravelValidator
@@ -40,7 +40,7 @@ public static partial class LaravelValidator
     private static readonly HashSet<string> Implicit = new(StringComparer.Ordinal) { "Required" };
     private static readonly HashSet<string> Known = new(StringComparer.Ordinal)
     {
-        "Required", "Nullable", "String", "Numeric", "DigitsBetween", "In", "File", "Array", "Min", "Between", "Unique",
+        "Required", "Nullable", "String", "Numeric", "DigitsBetween", "In", "File", "Array", "Min", "Between", "Unique", "Exists",
     };
 
     public static async Task ValidateAsync(
@@ -48,7 +48,8 @@ public static partial class LaravelValidator
         IReadOnlyList<KeyValuePair<string, string>> rules,
         string locale,
         CancellationToken cancellationToken,
-        UniqueCheck? unique = null)
+        UniqueCheck? unique = null,
+        UniqueCheck? exists = null)
     {
         ArgumentNullException.ThrowIfNull(data);
         ArgumentNullException.ThrowIfNull(rules);
@@ -74,7 +75,7 @@ public static partial class LaravelValidator
 
                 var value = data.Value(attribute);
                 if (!Validatable(data, attribute, value, rule, parsed, failures.Count > 0)
-                    || await PassesAsync(attribute, value, rule, parameters, parsed, unique, cancellationToken).ConfigureAwait(false))
+                    || await PassesAsync(attribute, value, rule, parameters, parsed, rule == "Exists" ? exists : unique, cancellationToken).ConfigureAwait(false))
                 {
                     continue;
                 }
@@ -101,10 +102,10 @@ public static partial class LaravelValidator
         var isImplicit = Implicit.Contains(rule);
         var present = value is string text && text.Trim(PhpTrim).Length == 0 ? isImplicit : data.Has(attribute) || isImplicit;
         var nullableOk = isImplicit || !rules.Any(r => r.Rule == "Nullable") || value is not null;
-        return present && nullableOk && !(rule == "Unique" && failedBefore);
+        return present && nullableOk && !(rule is "Unique" or "Exists" && failedBefore);
     }
 
-    private static async Task<bool> PassesAsync(string attribute, object? value, string rule, string[] parameters, List<(string Rule, string[] Parameters)> rules, UniqueCheck? unique, CancellationToken cancellationToken) => rule switch
+    private static async Task<bool> PassesAsync(string attribute, object? value, string rule, string[] parameters, List<(string Rule, string[] Parameters)> rules, UniqueCheck? check, CancellationToken cancellationToken) => rule switch
     {
         "Required" => value switch
         {
@@ -124,9 +125,9 @@ public static partial class LaravelValidator
         "Array" => IsArray(value),
         "Min" => Size(value, rules) >= Number(parameters, 0),
         "Between" => Size(value, rules) is var size && size >= Number(parameters, 0) && size <= Number(parameters, 1),
-        _ => unique is null // Unique: Parse admits only the known rules
-            ? throw new InvalidOperationException($"rule unique on '{attribute}' needs a unique check")
-            : await unique(attribute, value, parameters, cancellationToken).ConfigureAwait(false),
+        _ => check is null // Unique / Exists: Parse admits only the known rules
+            ? throw new InvalidOperationException($"rule {rule.ToLowerInvariant()} on '{attribute}' needs a database check")
+            : await check(attribute, value, parameters, cancellationToken).ConfigureAwait(false),
     };
 
     /// <summary><c>getSize</c>: numeric value under a numeric rule, array count, file KB, else string length.</summary>

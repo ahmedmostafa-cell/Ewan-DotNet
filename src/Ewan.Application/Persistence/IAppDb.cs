@@ -16,6 +16,8 @@ public interface IAppDb
 
     DbSet<City> Cities { get; }
 
+    DbSet<District> Districts { get; }
+
     DbSet<Provider> Providers { get; }
 
     /// <summary>A database transaction (country + cascade writes are atomic).</summary>

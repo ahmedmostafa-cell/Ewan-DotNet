@@ -1,0 +1,14 @@
+{
+  "story": "S-017",
+  "routeId": "GET /api/client/country/{country_id}/cities",
+  "name": "app-city-lists",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": ["status", "message"],
+  "steps": [
+    { "method": "GET", "path": "/api/client/country/1/cities", "headers": { "Accept": "application/json", "Accept-Language": "en" } },
+    { "method": "GET", "path": "/api/provider/country/1/cities", "headers": { "Accept": "application/json", "Accept-Language": "en" } },
+    { "method": "GET", "path": "/api/client/all_cities", "headers": { "Accept": "application/json", "Accept-Language": "en" } },
+    { "method": "GET", "path": "/api/client/country/999/cities", "headers": { "Accept": "application/json", "Accept-Language": "en" } }
+  ]
+}
