@@ -3,7 +3,7 @@
     "source": "laravel",
     "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
     "mySqlVersion": "8.0.46",
-    "recordedAtUtc": "2026-12-04",
+    "recordedAtUtc": "2026-12-05",
     "seed": "full"
   },
   "steps": [
@@ -16,13 +16,60 @@
         "X-RateLimit-Remaining": "59"
       },
       "body": {
+        "status": "success",
+        "data": null,
+        "message": "تم التسجيل بنجاح",
+        "dev_message": 1111
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
         "data": {
-          "id": 3,
-          "full_name": "Ahmed Client",
-          "email": "ahmed@ewan.test",
+          "id": 10,
+          "full_name": "Golden Client",
+          "email": "login-ok@ewan.test",
           "phone_code": "966",
-          "phone": "500000003",
-          "avatar": "http://ewan.test/storage/images/user/ahmedavatarahmedavatarahmedavatar0000001.jpg",
+          "phone": "512350002",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "السعودية",
+            "nationality": "سعودي",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "token": "<jwt>",
+          "is_allow_notification": true
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "data": {
+          "id": 10,
+          "full_name": "Golden Client",
+          "email": "login-ok@ewan.test",
+          "phone_code": "966",
+          "phone": "512350002",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
           "country": {
             "id": 1,
             "name": "السعودية",

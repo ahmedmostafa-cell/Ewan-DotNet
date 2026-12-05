@@ -1,0 +1,23 @@
+# R3: src/Ewan.Application/Validation/LaravelValidator.cs
+# mutation: 'rule == "Regex" ? [text[(colon + 1)..]] :' -> 'rule == "RegexX" ? [text[(colon + 1)..]] :'
+
+Running tests from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+failed Ewan.UnitTests.Validation.AuthRuleTests.Regex_keeps_commas_and_matches_strings_and_numbers_only (132ms)
+  from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+  Xunit.MicrosoftTestingPlatform.XunitException: System.InvalidOperationException : regex flag '^' is not supported
+    at Ewan.Application.Validation.LaravelValidator.PhpRegex(String pattern) in D:\Ewan-DotNet\Ewan-DotNet\src\Ewan.Application\Validation\LaravelValidator.cs:177
+    at Ewan.Application.Validation.LaravelValidator.PassesAsync(String attribute, Object value, String rule, String[] parameters, List`1 rules, UniqueCheck check, CancellationToken cancellationToken) in D:\Ewan-DotNet\Ewan-DotNet\src\Ewan.Application\Validation\LaravelValidator.cs:143
+    at Ewan.Application.Validation.LaravelValidator.ValidateAsync(IValidationData data, IReadOnlyList`1 rules, String locale, CancellationToken cancellationToken, UniqueCheck unique, UniqueCheck exists) in D:\Ewan-DotNet\Ewan-DotNet\src\Ewan.Application\Validation\LaravelValidator.cs:89
+    at Ewan.UnitTests.Validation.AuthRuleTests.Errors(Dictionary`2 data, ValueTuple`2[] rules) in D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\Validation\AuthRuleTests.cs:16
+    at Ewan.UnitTests.Validation.AuthRuleTests.Regex_keeps_commas_and_matches_strings_and_numbers_only() in D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\Validation\AuthRuleTests.cs:28
+    --- End of stack trace from previous location ---
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 1 error(s) (2s 016ms)
+Exit code: 2
+
+Test run summary: Failed!
+  total: 1
+  failed: 1
+  succeeded: 0
+  skipped: 0
+  duration: 4s 542ms
+Test run completed with non-success exit code: 2 (see: https://aka.ms/testingplatform/exitcodes)

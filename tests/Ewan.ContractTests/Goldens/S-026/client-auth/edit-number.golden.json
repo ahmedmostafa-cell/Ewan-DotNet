@@ -1,0 +1,182 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-05",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "you are registered successfully",
+        "dev_message": 1111
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "old_country_id": [
+            "The old country id field is required."
+          ],
+          "country_id": [
+            "The حقل الدولة field is required."
+          ],
+          "old_phone": [
+            "The old phone field is required."
+          ],
+          "phone": [
+            "The phone field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "change phone successfully",
+        "dev_message": "1111"
+      },
+      "sideEffects": [
+        {
+          "host": "api.oursms.com",
+          "method": "POST",
+          "path": "/api-a/msgs",
+          "textBody": "token=golden-recording-only-sms-token&src=Ewan-Q&dests=966512340003&body=%D9%83%D9%88%D8%AF+%D8%A7%D9%84%D8%AA%D8%AD%D9%82%D9%82+%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9+%D8%A7%D9%8A%D9%88%D8%A7%D9%86+%D8%A7%D9%84%D9%82%D8%B5%D9%8A%D9%85+%D9%87%D9%88+1111"
+        }
+      ]
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "old_phone": [
+            "The selected old phone is invalid."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "phone": [
+            "The phone has already been taken."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "status": "success",
+        "message": "code sent successfully",
+        "data": null,
+        "dev_message": "1111"
+      },
+      "sideEffects": [
+        {
+          "host": "api.oursms.com",
+          "method": "POST",
+          "path": "/api-a/msgs",
+          "textBody": "token=golden-recording-only-sms-token&src=Ewan-Q&dests=966512340003&body=%D9%83%D9%88%D8%AF+%D8%A7%D9%84%D8%AA%D8%AD%D9%82%D9%82+%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9+%D8%A7%D9%8A%D9%88%D8%A7%D9%86+%D8%A7%D9%84%D9%82%D8%B5%D9%8A%D9%85+%D9%87%D9%88+1111"
+        }
+      ]
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "id": 10,
+          "full_name": "Flow Two",
+          "email": "flow2@ewan.test",
+          "phone_code": "966",
+          "phone": "512340003",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "token": "<jwt>",
+          "is_allow_notification": true
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    }
+  ]
+}

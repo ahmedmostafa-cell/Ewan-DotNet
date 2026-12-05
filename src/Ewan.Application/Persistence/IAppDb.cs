@@ -54,6 +54,18 @@ public interface IAppDb
 
     DbSet<Rating> Ratings { get; }
 
+    DbSet<Wallet> Wallets { get; }
+
+    DbSet<Device> Devices { get; }
+
+    DbSet<Favourite> Favourites { get; }
+
+    DbSet<Cart> Carts { get; }
+
+    DbSet<ProviderListing> ProviderListings { get; }
+
+    DbSet<ProviderListingVariant> ProviderListingVariants { get; }
+
     /// <summary>A database transaction (country + cascade writes are atomic).</summary>
     Task<IDbContextTransaction> BeginTransactionAsync(CancellationToken cancellationToken);
 

@@ -1,0 +1,555 @@
+# R1: src/Ewan.API/Endpoints/Auth/ClientAuthEndpoints.cs
+# mutation: '("dev_message", value))\n            : Json(422, ("status", "fail"), ("data", null), ("message", T("api.auth.not_register' -> '("dev_message", value.ToString(System.Globalization.CultureInfo.InvariantCulture)))\n            : Json(422, ("status", "'
+
+Running tests from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+failed Ewan.IntegrationTests.Auth.ClientAuthEndpointTests.Register_stores_the_client_location_avatar_wallet_and_code (3s 165ms)
+  from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Xunit.MicrosoftTestingPlatform.XunitException: System.InvalidOperationException : An element of type 'String' cannot be converted to a 'System.Int64'.
+    at System.Text.Json.ThrowHelper.ThrowInvalidOperationException_NodeUnableToConvertElement(JsonValueKind valueKind, Type destinationType)
+    at System.Text.Json.Nodes.JsonValueOfElement.GetValue[TypeToConvert]()
+    at Ewan.IntegrationTests.Auth.ClientAuthEndpointTests.Register_stores_the_client_location_avatar_wallet_and_code() in D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\Auth\ClientAuthEndpointTests.cs:70
+    --- End of stack trace from previous location ---
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) failed with 1 error(s) (1m 01s 169ms)
+Exit code: 2
+    Host: npipe://./pipe/docker_engine
+    Server Version: 28.3.0
+    Kernel Version: 6.18.33.2-microsoft-standard-WSL2
+    API Version: 1.51
+    Operating System: Docker Desktop
+    Total Memory: 9.67 GB
+    Labels: 
+      com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+  dbug: Microsoft.Extensions.Hosting.Internal.Host[1]
+        Hosting starting
+  info: Microsoft.Hosting.Lifetime[0]
+        Application started. Press Ctrl+C to shut down.
+  info: Microsoft.Hosting.Lifetime[0]
+        Hosting environment: Development
+  info: Microsoft.Hosting.Lifetime[0]
+        Content root path: D:\Ewan-DotNet\Ewan-DotNet\src\Ewan.API
+  dbug: Microsoft.Extensions.Hosting.Internal.Host[2]
+        Hosting started
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+        Request starting HTTP/1.1 POST http://ewan.test/api/client/register - multipart/form-data;+boundary="ed8e2dc5-faf2-4811-809c-2964017a9372" 1408
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+        Executing endpoint 'HTTP: POST /api/client/register => Register'
+  dbug: Microsoft.EntityFrameworkCore.Infrastructure[10403]
+        Entity Framework Core 10.0.15 initialized 'AppDbContext' using provider 'Microting.EntityFrameworkCore.MySql:10.0.14' with options: MigrationsAssembly=Ewan.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null ParameterizedCollectionTranslationMode=Constant ServerVersion=8.0.0-mysql using NetTopologySuite 
+  dbug: Microsoft.EntityFrameworkCore.Query[10111]
+        Compiling query expression: 
+        'DbSet<Country>()
+            .Where(c => c.Id == @id)
+            .Select(c => c.PhoneCode)
+            .FirstOrDefault()'
+  dbug: Microsoft.EntityFrameworkCore.Query[10107]
+        Generated query execution expression: 
+        'queryContext => ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync<string>(
+            asyncEnumerable: SingleQueryingEnumerable.Create<string>(
+                relationalQueryContext: (RelationalQueryContext)queryContext, 
+                relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+                    Projection Mapping:
+                        EmptyProjectionMember -> 0
+                    SELECT TOP(1) c.phone_code
+                    FROM countries AS c
+                    WHERE c.id == @id) | Resolver: c => new RelationalCommandCache(
+                    c.Dependencies.MemoryCache, 
+                    c.RelationalDependencies.QuerySqlGeneratorFactory, 
+                    c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+                    Projection Mapping:
+                        EmptyProjectionMember -> 0
+                    SELECT TOP(1) c.phone_code
+                    FROM countries AS c
+                    WHERE c.id == @id, 
+                    False, 
+                    Constant
+                )].GetRelationalCommandTemplate(parameters), 
+                readerColumns: null, 
+                shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+                {
+                    string value1;
+                    value1 = dataReader.GetString(0);
+                    return value1;
+                }, 
+                contextType: Ewan.Infrastructure.Data.AppDbContext, 
+                standAloneStateManager: False, 
+                detailedErrorsEnabled: False, 
+                threadSafetyChecksEnabled: True), 
+            cancellationToken: queryContext.CancellationToken)'
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20005]
+        Creating DbConnection.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20006]
+        Created DbConnection. (3ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+        Opening connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+        Opened connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20103]
+        Creating DbCommand for 'ExecuteReader'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20104]
+        Created DbCommand for 'ExecuteReader' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20106]
+        Initialized DbCommand for 'ExecuteReader' (4ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20100]
+        Executing DbCommand [Parameters=[@id='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+        SELECT `c`.`phone_code`
+        FROM `countries` AS `c`
+        WHERE `c`.`id` = @id
+        LIMIT 1
+  info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+        Executed DbCommand (7ms) [Parameters=[@id='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+        SELECT `c`.`phone_code`
+        FROM `countries` AS `c`
+        WHERE `c`.`id` = @id
+        LIMIT 1
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20301]
+        Closing data reader to 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20300]
+        A data reader for 'test' on server '127.0.0.1' is being disposed after spending 0ms reading results.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+        Closing connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+        Closed connection to database 'test' on server '127.0.0.1' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Query[10111]
+        Compiling query expression: 
+        'DbSet<User>()
+            .Any(u => u.Email == @Text)'
+  dbug: Microsoft.EntityFrameworkCore.Query[10107]
+        Generated query execution expression: 
+        'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<bool>(
+            asyncEnumerable: SingleQueryingEnumerable.Create<bool>(
+                relationalQueryContext: (RelationalQueryContext)queryContext, 
+                relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+                    Projection Mapping:
+                        EmptyProjectionMember -> 0
+                    SELECT EXISTS (
+                        SELECT 1
+                        FROM users AS u
+                        WHERE (u.deleted_at == NULL) && (u.email == @Text))) | Resolver: c => new RelationalCommandCache(
+                    c.Dependencies.MemoryCache, 
+                    c.RelationalDependencies.QuerySqlGeneratorFactory, 
+                    c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+                    Projection Mapping:
+                        EmptyProjectionMember -> 0
+                    SELECT EXISTS (
+                        SELECT 1
+                        FROM users AS u
+                        WHERE (u.deleted_at == NULL) && (u.email == @Text)), 
+                    False, 
+                    Constant
+                )].GetRelationalCommandTemplate(parameters), 
+                readerColumns: null, 
+                shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+                {
+                    bool? value1;
+                    value1 = dataReader.IsDBNull(0) ? default(bool?) : (bool?)dataReader.GetBoolean(0);
+                    return (bool)value1;
+                }, 
+                contextType: Ewan.Infrastructure.Data.AppDbContext, 
+                standAloneStateManager: False, 
+                detailedErrorsEnabled: False, 
+                threadSafetyChecksEnabled: True), 
+            cancellationToken: queryContext.CancellationToken)'
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+        Opening connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+        Opened connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20103]
+        Creating DbCommand for 'ExecuteReader'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20104]
+        Created DbCommand for 'ExecuteReader' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20106]
+        Initialized DbCommand for 'ExecuteReader' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20100]
+        Executing DbCommand [Parameters=[@Text='?' (Size = 255)], CommandType='Text', CommandTimeout='30']
+        SELECT EXISTS (
+            SELECT 1
+            FROM `users` AS `u`
+            WHERE `u`.`deleted_at` IS NULL AND (`u`.`email` = @Text))
+  info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+        Executed DbCommand (1ms) [Parameters=[@Text='?' (Size = 255)], CommandType='Text', CommandTimeout='30']
+        SELECT EXISTS (
+            SELECT 1
+            FROM `users` AS `u`
+            WHERE `u`.`deleted_at` IS NULL AND (`u`.`email` = @Text))
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20301]
+        Closing data reader to 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20300]
+        A data reader for 'test' on server '127.0.0.1' is being disposed after spending 2ms reading results.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+        Closing connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+        Closed connection to database 'test' on server '127.0.0.1' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Query[10111]
+        Compiling query expression: 
+        'DbSet<User>()
+            .Any(u => u.Phone == @phone && u.AccountType == "client" && u.PhoneCode == @phoneCode)'
+  dbug: Microsoft.EntityFrameworkCore.Query[10107]
+        Generated query execution expression: 
+        'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<bool>(
+            asyncEnumerable: SingleQueryingEnumerable.Create<bool>(
+                relationalQueryContext: (RelationalQueryContext)queryContext, 
+                relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+                    Projection Mapping:
+                        EmptyProjectionMember -> 0
+                    SELECT EXISTS (
+                        SELECT 1
+                        FROM users AS u
+                        WHERE (u.deleted_at == NULL) && (((u.phone == @phone) && (u.account_type == 'client')) && (u.phone_code == @phoneCode)))) | Resolver: c => new RelationalCommandCache(
+                    c.Dependencies.MemoryCache, 
+                    c.RelationalDependencies.QuerySqlGeneratorFactory, 
+                    c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+                    Projection Mapping:
+                        EmptyProjectionMember -> 0
+                    SELECT EXISTS (
+                        SELECT 1
+                        FROM users AS u
+                        WHERE (u.deleted_at == NULL) && (((u.phone == @phone) && (u.account_type == 'client')) && (u.phone_code == @phoneCode))), 
+                    False, 
+                    Constant
+                )].GetRelationalCommandTemplate(parameters), 
+                readerColumns: null, 
+                shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+                {
+                    bool? value1;
+                    value1 = dataReader.IsDBNull(0) ? default(bool?) : (bool?)dataReader.GetBoolean(0);
+                    return (bool)value1;
+                }, 
+                contextType: Ewan.Infrastructure.Data.AppDbContext, 
+                standAloneStateManager: False, 
+                detailedErrorsEnabled: False, 
+                threadSafetyChecksEnabled: True), 
+            cancellationToken: queryContext.CancellationToken)'
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+        Opening connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+        Opened connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20103]
+        Creating DbCommand for 'ExecuteReader'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20104]
+        Created DbCommand for 'ExecuteReader' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20106]
+        Initialized DbCommand for 'ExecuteReader' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20100]
+        Executing DbCommand [Parameters=[@phone='?' (Size = 30), @phoneCode='?' (Size = 8)], CommandType='Text', CommandTimeout='30']
+        SELECT EXISTS (
+            SELECT 1
+            FROM `users` AS `u`
+            WHERE `u`.`deleted_at` IS NULL AND (((`u`.`phone` = @phone) AND (`u`.`account_type` = 'client')) AND (`u`.`phone_code` = @phoneCode)))
+  info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+        Executed DbCommand (1ms) [Parameters=[@phone='?' (Size = 30), @phoneCode='?' (Size = 8)], CommandType='Text', CommandTimeout='30']
+        SELECT EXISTS (
+            SELECT 1
+            FROM `users` AS `u`
+            WHERE `u`.`deleted_at` IS NULL AND (((`u`.`phone` = @phone) AND (`u`.`account_type` = 'client')) AND (`u`.`phone_code` = @phoneCode)))
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20301]
+        Closing data reader to 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20300]
+        A data reader for 'test' on server '127.0.0.1' is being disposed after spending 0ms reading results.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+        Closing connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+        Closed connection to database 'test' on server '127.0.0.1' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Query[10111]
+        Compiling query expression: 
+        'DbSet<Country>()
+            .Any(c => c.Id == @id)'
+  dbug: Microsoft.EntityFrameworkCore.Query[10107]
+        Generated query execution expression: 
+        'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<bool>(
+            asyncEnumerable: SingleQueryingEnumerable.Create<bool>(
+                relationalQueryContext: (RelationalQueryContext)queryContext, 
+                relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+                    Projection Mapping:
+                        EmptyProjectionMember -> 0
+                    SELECT EXISTS (
+                        SELECT 1
+                        FROM countries AS c
+                        WHERE c.id == @id)) | Resolver: c => new RelationalCommandCache(
+                    c.Dependencies.MemoryCache, 
+                    c.RelationalDependencies.QuerySqlGeneratorFactory, 
+                    c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+                    Projection Mapping:
+                        EmptyProjectionMember -> 0
+                    SELECT EXISTS (
+                        SELECT 1
+                        FROM countries AS c
+                        WHERE c.id == @id), 
+                    False, 
+                    Constant
+                )].GetRelationalCommandTemplate(parameters), 
+                readerColumns: null, 
+                shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+                {
+                    bool? value1;
+                    value1 = dataReader.IsDBNull(0) ? default(bool?) : (bool?)dataReader.GetBoolean(0);
+                    return (bool)value1;
+                }, 
+                contextType: Ewan.Infrastructure.Data.AppDbContext, 
+                standAloneStateManager: False, 
+                detailedErrorsEnabled: False, 
+                threadSafetyChecksEnabled: True), 
+            cancellationToken: queryContext.CancellationToken)'
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+        Opening connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+        Opened connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20103]
+        Creating DbCommand for 'ExecuteReader'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20104]
+        Created DbCommand for 'ExecuteReader' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20106]
+        Initialized DbCommand for 'ExecuteReader' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20100]
+        Executing DbCommand [Parameters=[@id='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+        SELECT EXISTS (
+            SELECT 1
+            FROM `countries` AS `c`
+            WHERE `c`.`id` = @id)
+  info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+        Executed DbCommand (1ms) [Parameters=[@id='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+        SELECT EXISTS (
+            SELECT 1
+            FROM `countries` AS `c`
+            WHERE `c`.`id` = @id)
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20301]
+        Closing data reader to 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20300]
+        A data reader for 'test' on server '127.0.0.1' is being disposed after spending 0ms reading results.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+        Closing connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+        Closed connection to database 'test' on server '127.0.0.1' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Query[10111]
+        Compiling query expression: 
+        'DbSet<Setting>()
+            .AsNoTracking()
+            .Where(s => s.Key == @lookup)
+            .OrderBy(s => s.Id)
+            .Select(s => new { Value = s.Value })
+            .FirstOrDefault()'
+  dbug: Microsoft.EntityFrameworkCore.Query[10107]
+        Generated query execution expression: 
+        'queryContext => ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync<<>f__AnonymousType107<string>>(
+            asyncEnumerable: SingleQueryingEnumerable.Create<<>f__AnonymousType107<string>>(
+                relationalQueryContext: (RelationalQueryContext)queryContext, 
+                relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+                    Projection Mapping:
+                        Value -> 0
+                    SELECT TOP(1) s.value AS Value
+                    FROM settings AS s
+                    WHERE s.key == @lookup
+                    ORDER BY s.id ASC) | Resolver: c => new RelationalCommandCache(
+                    c.Dependencies.MemoryCache, 
+                    c.RelationalDependencies.QuerySqlGeneratorFactory, 
+                    c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+                    Projection Mapping:
+                        Value -> 0
+                    SELECT TOP(1) s.value AS Value
+                    FROM settings AS s
+                    WHERE s.key == @lookup
+                    ORDER BY s.id ASC, 
+                    False, 
+                    Constant
+                )].GetRelationalCommandTemplate(parameters), 
+                readerColumns: null, 
+                shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+                {
+                    string value1;
+                    value1 = dataReader.IsDBNull(0) ? default(string) : dataReader.GetString(0);
+                    return new { Value = value1 };
+                }, 
+                contextType: Ewan.Infrastructure.Data.AppDbContext, 
+                standAloneStateManager: False, 
+                detailedErrorsEnabled: False, 
+                threadSafetyChecksEnabled: True), 
+            cancellationToken: queryContext.CancellationToken)'
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+        Opening connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+        Opened connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20103]
+        Creating DbCommand for 'ExecuteReader'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20104]
+        Created DbCommand for 'ExecuteReader' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20106]
+        Initialized DbCommand for 'ExecuteReader' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20100]
+        Executing DbCommand [Parameters=[@lookup='?' (Size = 255)], CommandType='Text', CommandTimeout='30']
+        SELECT `s`.`value` AS `Value`
+        FROM `settings` AS `s`
+        WHERE `s`.`key` = @lookup
+        ORDER BY `s`.`id`
+        LIMIT 1
+  info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+        Executed DbCommand (1ms) [Parameters=[@lookup='?' (Size = 255)], CommandType='Text', CommandTimeout='30']
+        SELECT `s`.`value` AS `Value`
+        FROM `settings` AS `s`
+        WHERE `s`.`key` = @lookup
+        ORDER BY `s`.`id`
+        LIMIT 1
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20301]
+        Closing data reader to 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20300]
+        A data reader for 'test' on server '127.0.0.1' is being disposed after spending 0ms reading results.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+        Closing connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+        Closed connection to database 'test' on server '127.0.0.1' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+        Opening connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+        Opened connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Transaction[20209]
+        Beginning transaction with isolation level 'Unspecified'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Transaction[20200]
+        Began transaction with isolation level 'Unspecified'.
+  dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10808]
+        'AppDbContext' generated a temporary value for the property 'User.Id'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+  dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10806]
+        Context 'AppDbContext' started tracking 'User' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+  dbug: Microsoft.EntityFrameworkCore.Update[10004]
+        SaveChanges starting for 'AppDbContext'.
+  dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10800]
+        DetectChanges starting for 'AppDbContext'.
+  dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10801]
+        DetectChanges completed for 'AppDbContext'.
+  dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10800]
+        DetectChanges starting for 'AppDbContext'.
+  dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10802]
+        The unchanged property 'User.CreatedAt' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+  dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10802]
+        The unchanged property 'User.UpdatedAt' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+  dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10801]
+        DetectChanges completed for 'AppDbContext'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Transaction[20212]
+        Creating transaction savepoint.
+  dbug: Microsoft.EntityFrameworkCore.Database.Transaction[20213]
+        Created transaction savepoint.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20103]
+        Creating DbCommand for 'ExecuteReader'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20104]
+        Created DbCommand for 'ExecuteReader' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20106]
+        Initialized DbCommand for 'ExecuteReader' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20100]
+        Executing DbCommand [Parameters=[@p0='?' (Size = 20), @p1='?' (Size = 255), @p2='?' (Size = 4000), @p3='?' (DbType = Int64), @p4='?' (DbType = Int64), @p5='?' (DbType = DateTime), @p6='?' (DbType = DateTime), @p7='?' (Size = 255), @p8='?' (DbType = DateTime), @p9='?' (Size = 255), @p10='?' (Size = 255), @p11='?' (DbType = Boolean), @p12='?' (DbType = Boolean), @p13='?' (DbType = Boolean), @p14='?' (DbType = DateTime), @p15='?' (DbType = Double), @p16='?' (DbType = Double), @p17='?' (Size = 8), @p18='?' (Size = 4000), @p19='?' (Size = 255), @p20='?' (Size = 30), @p21='?' (Size = 8), @p22='?' (DbType = DateTime), @p23='?' (Size = 255), @p24='?' (DbType = Int64), @p25='?' (DbType = DateTime), @p26='?' (Size = 255)], CommandType='Text', CommandTimeout='30']
+        INSERT INTO `users` (`account_type`, `avatar_file`, `ban_reason`, `city_id`, `country_id`, `created_at`, `deleted_at`, `email`, `email_verified_at`, `full_name`, `gender`, `is_active`, `is_allow_notification`, `is_banned`, `last_login_at`, `lat`, `lng`, `locale`, `location_description`, `password`, `phone`, `phone_code`, `phone_verified_at`, `reset_code`, `role_id`, `updated_at`, `verified_code`)
+        VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23, @p24, @p25, @p26);
+        SELECT `id`, `is_live`
+        FROM `users`
+        WHERE ROW_COUNT() = 1 AND `id` = LAST_INSERT_ID();
+  info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+        Executed DbCommand (2ms) [Parameters=[@p0='?' (Size = 20), @p1='?' (Size = 255), @p2='?' (Size = 4000), @p3='?' (DbType = Int64), @p4='?' (DbType = Int64), @p5='?' (DbType = DateTime), @p6='?' (DbType = DateTime), @p7='?' (Size = 255), @p8='?' (DbType = DateTime), @p9='?' (Size = 255), @p10='?' (Size = 255), @p11='?' (DbType = Boolean), @p12='?' (DbType = Boolean), @p13='?' (DbType = Boolean), @p14='?' (DbType = DateTime), @p15='?' (DbType = Double), @p16='?' (DbType = Double), @p17='?' (Size = 8), @p18='?' (Size = 4000), @p19='?' (Size = 255), @p20='?' (Size = 30), @p21='?' (Size = 8), @p22='?' (DbType = DateTime), @p23='?' (Size = 255), @p24='?' (DbType = Int64), @p25='?' (DbType = DateTime), @p26='?' (Size = 255)], CommandType='Text', CommandTimeout='30']
+        INSERT INTO `users` (`account_type`, `avatar_file`, `ban_reason`, `city_id`, `country_id`, `created_at`, `deleted_at`, `email`, `email_verified_at`, `full_name`, `gender`, `is_active`, `is_allow_notification`, `is_banned`, `last_login_at`, `lat`, `lng`, `locale`, `location_description`, `password`, `phone`, `phone_code`, `phone_verified_at`, `reset_code`, `role_id`, `updated_at`, `verified_code`)
+        VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23, @p24, @p25, @p26);
+        SELECT `id`, `is_live`
+        FROM `users`
+        WHERE ROW_COUNT() = 1 AND `id` = LAST_INSERT_ID();
+  dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10803]
+        The foreign key property 'User.Id' was detected as changed. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20301]
+        Closing data reader to 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20300]
+        A data reader for 'test' on server '127.0.0.1' is being disposed after spending 0ms reading results.
+  dbug: Microsoft.EntityFrameworkCore.Database.Transaction[20216]
+        Releasing transaction savepoint.
+  dbug: Microsoft.EntityFrameworkCore.Database.Transaction[20217]
+        Released transaction savepoint.
+  dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10807]
+        An entity of type 'User' tracked by 'AppDbContext' changed state from 'Added' to 'Unchanged'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+  dbug: Microsoft.EntityFrameworkCore.Update[10005]
+        SaveChanges completed for 'AppDbContext' with 1 entities written to the database.
+  dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10808]
+        'AppDbContext' generated a temporary value for the property 'Wallet.Id'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+  dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10806]
+        Context 'AppDbContext' started tracking 'Wallet' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+  dbug: Microsoft.EntityFrameworkCore.Update[10004]
+        SaveChanges starting for 'AppDbContext'.
+  dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10800]
+        DetectChanges starting for 'AppDbContext'.
+  dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10801]
+        DetectChanges completed for 'AppDbContext'.
+  dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10800]
+        DetectChanges starting for 'AppDbContext'.
+  dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10802]
+        The unchanged property 'Wallet.CreatedAt' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+  dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10802]
+        The unchanged property 'Wallet.UpdatedAt' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+  dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10801]
+        DetectChanges completed for 'AppDbContext'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Transaction[20212]
+        Creating transaction savepoint.
+  dbug: Microsoft.EntityFrameworkCore.Database.Transaction[20213]
+        Created transaction savepoint.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20103]
+        Creating DbCommand for 'ExecuteReader'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20104]
+        Created DbCommand for 'ExecuteReader' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20106]
+        Initialized DbCommand for 'ExecuteReader' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20100]
+        Executing DbCommand [Parameters=[@p0='?' (DbType = Decimal), @p1='?' (DbType = DateTime), @p2='?' (DbType = DateTime), @p3='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+        INSERT INTO `wallets` (`balance`, `created_at`, `updated_at`, `user_id`)
+        VALUES (@p0, @p1, @p2, @p3);
+        SELECT `id`
+        FROM `wallets`
+        WHERE ROW_COUNT() = 1 AND `id` = LAST_INSERT_ID();
+  info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+        Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Decimal), @p1='?' (DbType = DateTime), @p2='?' (DbType = DateTime), @p3='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+        INSERT INTO `wallets` (`balance`, `created_at`, `updated_at`, `user_id`)
+        VALUES (@p0, @p1, @p2, @p3);
+        SELECT `id`
+        FROM `wallets`
+        WHERE ROW_COUNT() = 1 AND `id` = LAST_INSERT_ID();
+  dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10803]
+        The foreign key property 'Wallet.Id' was detected as changed. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20301]
+        Closing data reader to 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20300]
+        A data reader for 'test' on server '127.0.0.1' is being disposed after spending 0ms reading results.
+  dbug: Microsoft.EntityFrameworkCore.Database.Transaction[20216]
+        Releasing transaction savepoint.
+  dbug: Microsoft.EntityFrameworkCore.Database.Transaction[20217]
+        Released transaction savepoint.
+  dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10807]
+        An entity of type 'Wallet' tracked by 'AppDbContext' changed state from 'Added' to 'Unchanged'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+  dbug: Microsoft.EntityFrameworkCore.Update[10005]
+        SaveChanges completed for 'AppDbContext' with 1 entities written to the database.
+  dbug: Microsoft.EntityFrameworkCore.Database.Transaction[20210]
+        Committing transaction.
+  dbug: Microsoft.EntityFrameworkCore.Database.Transaction[20202]
+        Committed transaction.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+        Closing connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+        Closed connection to database 'test' on server '127.0.0.1' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Transaction[20204]
+        Disposing transaction.
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+        Executed endpoint 'HTTP: POST /api/client/register => Register'
+  dbug: Microsoft.EntityFrameworkCore.Infrastructure[10407]
+        'AppDbContext' disposed.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20007]
+        Disposing connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20008]
+        Disposed connection to database 'test' on server '127.0.0.1' (0ms).
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+        Request finished HTTP/1.1 POST http://ewan.test/api/client/register - 200 - application/json 996.3059ms
+  dbug: Microsoft.Extensions.Hosting.Internal.Host[3]
+        Hosting stopping
+  info: Microsoft.Hosting.Lifetime[0]
+        Application is shutting down...
+  dbug: Microsoft.Extensions.Hosting.Internal.Host[3]
+        Hosting stopping
+  dbug: Microsoft.Extensions.Hosting.Internal.Host[4]
+        Hosting stopped
+  dbug: Microsoft.Extensions.Hosting.Internal.Host[4]
+        Hosting stopped
+
+Test run summary: Failed!
+  total: 1
+  failed: 1
+  succeeded: 0
+  skipped: 0
+  duration: 1m 03s 494ms
+Test run completed with non-success exit code: 2 (see: https://aka.ms/testingplatform/exitcodes)

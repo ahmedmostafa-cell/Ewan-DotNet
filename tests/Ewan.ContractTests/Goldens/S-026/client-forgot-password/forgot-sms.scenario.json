@@ -3,15 +3,73 @@
   "routeId": "POST /api/client/forgot_password",
   "name": "forgot-sms",
   "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "errors",
+    "dev_message",
+    "is_active",
+    "is_ban",
+    "data.code",
+    "data.full_name",
+    "data.email",
+    "data.phone_code",
+    "data.phone",
+    "data.country",
+    "data.is_allow_notification"
+  ],
   "steps": [
     {
       "method": "POST",
-      "path": "/api/client/forgot_password",
-      "headers": { "Accept": "application/json", "Accept-Language": "ar" },
+      "path": "/api/client/register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar"
+      },
       "form": [
-        { "name": "phone_code", "value": "966" },
-        { "name": "country_id", "value": "1" },
-        { "name": "phone", "value": "500000003" }
+        {
+          "name": "full_name",
+          "value": "Golden Client"
+        },
+        {
+          "name": "email",
+          "value": "forgot-sms@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "Seed-Only-Pass1"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512350001"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/forgot_password",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar"
+      },
+      "form": [
+        {
+          "name": "phone_code",
+          "value": "966"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512350001"
+        }
       ]
     }
   ]

@@ -1,0 +1,483 @@
+{
+  "story": "S-026",
+  "routeId": "POST /api/client/register",
+  "name": "register-verify-login",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "errors",
+    "dev_message",
+    "is_active",
+    "is_ban",
+    "is_verify",
+    "data.code",
+    "data.full_name",
+    "data.email",
+    "data.phone_code",
+    "data.phone",
+    "data.country",
+    "data.is_allow_notification"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/client/register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Flow One"
+        },
+        {
+          "name": "email",
+          "value": "flow1@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "secret1"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "٠٥١٢٣٤٠٠٠١"
+        },
+        {
+          "name": "lat",
+          "value": "24.71234567"
+        },
+        {
+          "name": "lng",
+          "value": "46.6"
+        },
+        {
+          "name": "location_description",
+          "value": "Riyadh home"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Flow One"
+        },
+        {
+          "name": "email",
+          "value": "flow1@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "secret1"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "٠٥١٢٣٤٠٠٠١"
+        },
+        {
+          "name": "lat",
+          "value": "24.71234567"
+        },
+        {
+          "name": "lng",
+          "value": "46.6"
+        },
+        {
+          "name": "location_description",
+          "value": "Riyadh home"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "full_name": "F",
+        "email": "bad@x",
+        "password": "123",
+        "country_id": 1,
+        "phone": "51234000"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "full_name": "Flow X",
+        "email": "flowx@ewan.test",
+        "password": "secret1",
+        "country_id": 999999,
+        "phone": "1234567"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/login",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512340001",
+        "password": "secret1",
+        "country_id": 1,
+        "device_token": "golden-device-1",
+        "type": "android"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/login",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "0512340001",
+        "password": "wrong-pass",
+        "country_id": "1",
+        "device_token": "golden-device-1",
+        "type": "android"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/login",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/resend_code",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512340001",
+        "country_id": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/check_code",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512340001",
+        "country_id": 1,
+        "code": "1111"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/check_code",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512340001",
+        "country_id": 1,
+        "code": "zz9"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512340001",
+        "phone_code": "966",
+        "country_id": 1,
+        "code": 1111
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512340001",
+        "country_id": 1,
+        "code": 1111,
+        "device_token": "golden-device-1",
+        "type": "android"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512340001",
+        "phone_code": "966",
+        "country_id": 1,
+        "code": 1111,
+        "device_token": "golden-device-1",
+        "type": "android"
+      },
+      "captures": {
+        "t1": "data.token"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/check_code",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512340001",
+        "country_id": 1,
+        "code": "1111"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/login",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512340001",
+        "password": "secret1",
+        "country_id": 1,
+        "locale": "ar",
+        "device_token": "golden-device-1",
+        "type": "android"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/login",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar"
+      },
+      "json": {
+        "phone": "flow1@ewan.test",
+        "password": "secret1",
+        "type": "ios",
+        "device_token": "golden-device-2"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/forgot_password",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512340001",
+        "country_id": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/forgot_password",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "599999999",
+        "country_id": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/check_code",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512340001",
+        "country_id": 1,
+        "code": "1111"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/reset_password",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512340001",
+        "country_id": 1,
+        "code": "1111",
+        "password": "abcdefgh"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/reset_password",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512340001",
+        "country_id": 1,
+        "code": "1111",
+        "password": "secret1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/reset_password",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512340001",
+        "country_id": 1,
+        "code": "1111",
+        "password": "Newpass1!"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/login",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512340001",
+        "password": "secret1",
+        "country_id": 1,
+        "device_token": "golden-device-1",
+        "type": "android"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/login",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512340001",
+        "password": "Newpass1!",
+        "country_id": 1,
+        "device_token": "golden-device-1",
+        "type": "android"
+      },
+      "captures": {
+        "t2": "data.token"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/logout",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t2}}"
+      },
+      "json": {
+        "device_token": "nope",
+        "type": "android"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/logout",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t2}}"
+      },
+      "json": {
+        "device_token": "golden-device-1",
+        "type": "android"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/logout",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t2}}"
+      },
+      "json": {
+        "device_token": "golden-device-1",
+        "type": "android"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/logout",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t1}}"
+      },
+      "json": {}
+    }
+  ],
+  "rules": [
+    {
+      "path": "data.token",
+      "kind": "jwt"
+    }
+  ]
+}
