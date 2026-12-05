@@ -495,7 +495,12 @@
     {
       "id": "route:DELETE /api/dashboard/about/{about}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-019/dashboard-content/validation",
+        "test:ContentEndpointTests.Images_are_stored_per_locale_replaced_after_save_and_removed_with_the_block",
+        "test:ContentImageCleanupTests.Failed_deletes_are_logged_and_the_block_is_still_removed",
+        "test:ContentEndpointTests.Routes_need_staff_with_the_kinds_permission"
+      ],
       "owner": "S-019",
       "source": "Api/Dashboard/About/AboutController@destroy",
       "description": "DELETE /api/dashboard/about/{about} behaves as Laravel (all branches)"
@@ -632,7 +637,12 @@
     {
       "id": "route:DELETE /api/dashboard/privacy/{privacy}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-019/dashboard-content/validation",
+        "test:ContentEndpointTests.Images_are_stored_per_locale_replaced_after_save_and_removed_with_the_block",
+        "test:ContentImageCleanupTests.Failed_deletes_are_logged_and_the_block_is_still_removed",
+        "test:ContentEndpointTests.Routes_need_staff_with_the_kinds_permission"
+      ],
       "owner": "S-019",
       "source": "Api/Dashboard/Privacy/PrivacyController@destroy",
       "description": "DELETE /api/dashboard/privacy/{privacy} behaves as Laravel (all branches)"
@@ -720,7 +730,12 @@
     {
       "id": "route:DELETE /api/dashboard/terms/{term}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-019/dashboard-content/validation",
+        "test:ContentEndpointTests.Images_are_stored_per_locale_replaced_after_save_and_removed_with_the_block",
+        "test:ContentImageCleanupTests.Failed_deletes_are_logged_and_the_block_is_still_removed",
+        "test:ContentEndpointTests.Routes_need_staff_with_the_kinds_permission"
+      ],
       "owner": "S-019",
       "source": "Api/Dashboard/Term/TermController@destroy",
       "description": "DELETE /api/dashboard/terms/{term} behaves as Laravel (all branches)"
@@ -1187,7 +1202,12 @@
     {
       "id": "route:GET /api/dashboard/about",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-019/dashboard-content/about-reads",
+        "test:ContentEndpointTests.Each_kind_lists_latest_first_and_shows_only_its_own_blocks",
+        "test:ContentEndpointTests.Resources_differ_per_kind_as_in_laravel",
+        "test:ContentEndpointTests.Routes_need_staff_with_the_kinds_permission"
+      ],
       "owner": "S-019",
       "source": "Api/Dashboard/About/AboutController@index",
       "description": "GET /api/dashboard/about behaves as Laravel (all branches)"
@@ -1195,7 +1215,12 @@
     {
       "id": "route:GET /api/dashboard/about/{about}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-019/dashboard-content/about-reads",
+        "test:ContentEndpointTests.Each_kind_lists_latest_first_and_shows_only_its_own_blocks",
+        "test:ContentEndpointTests.Resources_differ_per_kind_as_in_laravel",
+        "test:ContentEndpointTests.Routes_need_staff_with_the_kinds_permission"
+      ],
       "owner": "S-019",
       "source": "Api/Dashboard/About/AboutController@show",
       "description": "GET /api/dashboard/about/{about} behaves as Laravel (all branches)"
@@ -1655,7 +1680,12 @@
     {
       "id": "route:GET /api/dashboard/privacy",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-019/dashboard-content/privacy-reads",
+        "test:ContentEndpointTests.Each_kind_lists_latest_first_and_shows_only_its_own_blocks",
+        "test:ContentEndpointTests.Resources_differ_per_kind_as_in_laravel",
+        "test:ContentEndpointTests.Routes_need_staff_with_the_kinds_permission"
+      ],
       "owner": "S-019",
       "source": "Api/Dashboard/Privacy/PrivacyController@index",
       "description": "GET /api/dashboard/privacy behaves as Laravel (all branches)"
@@ -1663,7 +1693,12 @@
     {
       "id": "route:GET /api/dashboard/privacy/{privacy}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-019/dashboard-content/privacy-reads",
+        "test:ContentEndpointTests.Each_kind_lists_latest_first_and_shows_only_its_own_blocks",
+        "test:ContentEndpointTests.Resources_differ_per_kind_as_in_laravel",
+        "test:ContentEndpointTests.Routes_need_staff_with_the_kinds_permission"
+      ],
       "owner": "S-019",
       "source": "Api/Dashboard/Privacy/PrivacyController@show",
       "description": "GET /api/dashboard/privacy/{privacy} behaves as Laravel (all branches)"
@@ -1887,7 +1922,12 @@
     {
       "id": "route:GET /api/dashboard/terms",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-019/dashboard-content/terms-reads",
+        "test:ContentEndpointTests.Each_kind_lists_latest_first_and_shows_only_its_own_blocks",
+        "test:ContentEndpointTests.Resources_differ_per_kind_as_in_laravel",
+        "test:ContentEndpointTests.Routes_need_staff_with_the_kinds_permission"
+      ],
       "owner": "S-019",
       "source": "Api/Dashboard/Term/TermController@index",
       "description": "GET /api/dashboard/terms behaves as Laravel (all branches)"
@@ -1895,7 +1935,12 @@
     {
       "id": "route:GET /api/dashboard/terms/{term}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-019/dashboard-content/terms-reads",
+        "test:ContentEndpointTests.Each_kind_lists_latest_first_and_shows_only_its_own_blocks",
+        "test:ContentEndpointTests.Resources_differ_per_kind_as_in_laravel",
+        "test:ContentEndpointTests.Routes_need_staff_with_the_kinds_permission"
+      ],
       "owner": "S-019",
       "source": "Api/Dashboard/Term/TermController@show",
       "description": "GET /api/dashboard/terms/{term} behaves as Laravel (all branches)"
@@ -2599,7 +2644,12 @@
     {
       "id": "route:POST /api/dashboard/about",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-019/dashboard-content/validation",
+        "test:ContentEndpointTests.Validation_follows_each_request_class",
+        "test:ContentEndpointTests.Images_are_stored_per_locale_replaced_after_save_and_removed_with_the_block",
+        "test:ContentEndpointTests.Routes_need_staff_with_the_kinds_permission"
+      ],
       "owner": "S-019",
       "source": "Api/Dashboard/About/AboutController@store",
       "description": "POST /api/dashboard/about behaves as Laravel (all branches)"
@@ -2781,7 +2831,12 @@
     {
       "id": "route:POST /api/dashboard/privacy",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-019/dashboard-content/validation",
+        "test:ContentEndpointTests.Validation_follows_each_request_class",
+        "test:ContentEndpointTests.Images_are_stored_per_locale_replaced_after_save_and_removed_with_the_block",
+        "test:ContentEndpointTests.Routes_need_staff_with_the_kinds_permission"
+      ],
       "owner": "S-019",
       "source": "Api/Dashboard/Privacy/PrivacyController@store",
       "description": "POST /api/dashboard/privacy behaves as Laravel (all branches)"
@@ -2853,7 +2908,12 @@
     {
       "id": "route:POST /api/dashboard/terms",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-019/dashboard-content/validation",
+        "test:ContentEndpointTests.Validation_follows_each_request_class",
+        "test:ContentEndpointTests.Images_are_stored_per_locale_replaced_after_save_and_removed_with_the_block",
+        "test:ContentEndpointTests.Routes_need_staff_with_the_kinds_permission"
+      ],
       "owner": "S-019",
       "source": "Api/Dashboard/Term/TermController@store",
       "description": "POST /api/dashboard/terms behaves as Laravel (all branches)"
@@ -3197,7 +3257,12 @@
     {
       "id": "route:PUT /api/dashboard/about/{about}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-019/dashboard-content/about-reads",
+        "test:ContentEndpointTests.Updates_keep_required_titles_clear_optional_fields_and_a_missing_id_is_laravels_422",
+        "test:ContentEndpointTests.Images_are_stored_per_locale_replaced_after_save_and_removed_with_the_block",
+        "test:ContentEndpointTests.Routes_need_staff_with_the_kinds_permission"
+      ],
       "owner": "S-019",
       "source": "Api/Dashboard/About/AboutController@update",
       "description": "PUT /api/dashboard/about/{about} behaves as Laravel (all branches)"
@@ -3317,7 +3382,12 @@
     {
       "id": "route:PUT /api/dashboard/privacy/{privacy}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-019/dashboard-content/privacy-reads",
+        "test:ContentEndpointTests.Updates_keep_required_titles_clear_optional_fields_and_a_missing_id_is_laravels_422",
+        "test:ContentEndpointTests.Images_are_stored_per_locale_replaced_after_save_and_removed_with_the_block",
+        "test:ContentEndpointTests.Routes_need_staff_with_the_kinds_permission"
+      ],
       "owner": "S-019",
       "source": "Api/Dashboard/Privacy/PrivacyController@update",
       "description": "PUT /api/dashboard/privacy/{privacy} behaves as Laravel (all branches)"
@@ -3381,7 +3451,12 @@
     {
       "id": "route:PUT /api/dashboard/terms/{term}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-019/dashboard-content/terms-reads",
+        "test:ContentEndpointTests.Updates_keep_required_titles_clear_optional_fields_and_a_missing_id_is_laravels_422",
+        "test:ContentEndpointTests.Images_are_stored_per_locale_replaced_after_save_and_removed_with_the_block",
+        "test:ContentEndpointTests.Routes_need_staff_with_the_kinds_permission"
+      ],
       "owner": "S-019",
       "source": "Api/Dashboard/Term/TermController@update",
       "description": "PUT /api/dashboard/terms/{term} behaves as Laravel (all branches)"

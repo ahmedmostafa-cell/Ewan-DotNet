@@ -19,6 +19,8 @@ public class ContentBlockTranslation : Translation
 
     public string? Desc { get; set; }
 
+    public string? Slug { get; set; }
+
     public string? ImageFile { get; set; }
 }
 

@@ -1,0 +1,14 @@
+{
+  "story": "S-019",
+  "routeId": "GET /api/dashboard/about",
+  "name": "dashboard-about-reads",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": ["status", "message", "meta.per_page", "meta.current_page"],
+  "steps": [
+    { "method": "GET", "path": "/api/dashboard/about", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "captures": { "id": "data.0.id" } },
+    { "method": "GET", "path": "/api/dashboard/about/{{id}}", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "GET", "path": "/api/dashboard/about/999999", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "PATCH", "path": "/api/dashboard/about/{{id}}", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "en": { "title": "Updated about", "slug": "updated-about" } } }
+  ]
+}

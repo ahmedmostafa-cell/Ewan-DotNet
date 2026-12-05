@@ -1,0 +1,7 @@
+failed Ewan.IntegrationTests.Content.ContentEndpointTests.Images_are_stored_per_locale_replaced_after_save_and_removed_with_the_block (126ms)
+  Expected File.Exists(oldAr) to be False because the replaced file is removed, but found True.
+Test run summary: Failed!
+  total: 12
+  failed: 1
+  succeeded: 11
+Exit code: 2

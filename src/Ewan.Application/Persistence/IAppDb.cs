@@ -20,6 +20,8 @@ public interface IAppDb
 
     DbSet<Provider> Providers { get; }
 
+    DbSet<ContentBlock> ContentBlocks { get; }
+
     /// <summary>A database transaction (country + cascade writes are atomic).</summary>
     Task<IDbContextTransaction> BeginTransactionAsync(CancellationToken cancellationToken);
 

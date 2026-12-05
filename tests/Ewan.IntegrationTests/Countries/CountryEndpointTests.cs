@@ -94,6 +94,41 @@ public sealed class CountriesApiFixture : IAsyncLifetime
         return (response.StatusCode, JsonNode.Parse(await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken))!);
     }
 
+    /// <summary>A multipart request (form fields + PNG uploads by field name), as the dashboard sends files.</summary>
+    public async Task<(HttpStatusCode Status, JsonNode Body)> SendFormAsync(HttpMethod method, string path, string? token, IEnumerable<(string Name, string Value)> fields, params string[] pngFields)
+    {
+        using var client = Factory.CreateClient();
+        using var request = new HttpRequestMessage(method, path);
+        request.Headers.Host = "ewan.test";
+        request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+        request.Headers.AcceptLanguage.ParseAdd("en");
+        if (token is not null)
+        {
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        }
+
+        var form = new MultipartFormDataContent();
+        foreach (var (name, value) in fields)
+        {
+            form.Add(new StringContent(value, Encoding.UTF8), name);
+        }
+
+        foreach (var name in pngFields)
+        {
+            var file = new ByteArrayContent(Convert.FromBase64String("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="));
+            file.Headers.ContentType = new MediaTypeHeaderValue("image/png");
+            form.Add(file, name, "image.png");
+        }
+
+        request.Content = form;
+        using var response = await client.SendAsync(request, TestContext.Current.CancellationToken);
+        return (response.StatusCode, JsonNode.Parse(await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken))!);
+    }
+
+    /// <summary>The temp public disk path of a URL the API returned.</summary>
+    public string StoredPath(string url) =>
+        Path.Combine(StorageRoot, "public", url[(url.IndexOf("/storage/", StringComparison.Ordinal) + "/storage/".Length)..].Replace('/', Path.DirectorySeparatorChar));
+
     private sealed class NoLimits : IRateLimitStore
     {
         public Task<long> AttemptsAsync(string key, CancellationToken cancellationToken) => Task.FromResult(0L);

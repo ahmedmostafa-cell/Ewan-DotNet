@@ -1,0 +1,11 @@
+failed Ewan.IntegrationTests.Content.ContentEndpointTests.Each_kind_lists_latest_first_and_shows_only_its_own_blocks(prefix: "terms", type: "terms") (224ms)
+  Expected ids {11L, 10L, 9L, 8L, 7L, 6L, 5L, 4L, 3L, 2L, 1L} to not contain 1L.
+failed Ewan.IntegrationTests.Content.ContentEndpointTests.Each_kind_lists_latest_first_and_shows_only_its_own_blocks(prefix: "privacy", type: "privacy") (25ms)
+  Expected ids {11L, 10L, 9L, 8L, 7L, 6L, 5L, 4L, 3L, 2L, 1L} to not contain 1L.
+failed Ewan.IntegrationTests.Content.ContentEndpointTests.Each_kind_lists_latest_first_and_shows_only_its_own_blocks(prefix: "about", type: "about") (27ms)
+  Expected ids {11L, 10L, 9L, 8L, 7L, 6L, 5L, 4L, 3L, 2L, 1L} to not contain 3L.
+Test run summary: Failed!
+  total: 12
+  failed: 3
+  succeeded: 9
+Exit code: 2
