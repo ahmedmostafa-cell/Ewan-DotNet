@@ -214,7 +214,7 @@ public sealed class SimulationSeeder
             _db.Sizes.Add(size);
         }
 
-        var material = new Feature();
+        var material = new Feature { Ordering = 1 };
         material.Translations.Add(new FeatureTranslation { Locale = "ar", Name = "الخامة" });
         material.Translations.Add(new FeatureTranslation { Locale = "en", Name = "Material" });
         foreach (var (ar, en) in new[] { ("قطن", "Cotton"), ("حرير", "Silk"), ("صوف", "Wool") })

@@ -94,6 +94,10 @@ public class SizeTranslation : Translation
 
 public class Feature : Entity
 {
+    public bool IsActive { get; set; } = true;
+
+    public int Ordering { get; set; }
+
     public List<FeatureTranslation> Translations { get; } = [];
 
     public List<FeatureValue> Values { get; } = [];

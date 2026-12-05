@@ -1,0 +1,154 @@
+{
+  "story": "S-024",
+  "routeId": "POST /api/dashboard/feature",
+  "name": "features-writes",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "messages",
+    "data.is_active",
+    "data.ordering",
+    "data.ar",
+    "data.en",
+    "data.categories[*].id"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/dashboard/feature",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "category_ids": [
+          2
+        ],
+        "is_active": 1,
+        "ordering": 41,
+        "values": [
+          {
+            "ar": {
+              "value": "قطن"
+            },
+            "en": {
+              "value": "Cotton"
+            }
+          }
+        ],
+        "ar": {
+          "name": "النسيج"
+        },
+        "en": {
+          "name": "Fabric"
+        }
+      },
+      "captures": {
+        "feature": "data.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/feature/{{feature}}/values",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "values": [
+          {
+            "ar": {
+              "value": "صوف"
+            },
+            "en": {
+              "value": "Wool"
+            }
+          }
+        ]
+      },
+      "captures": {
+        "value": "data.values.0.id"
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dashboard/feature/{{feature}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "values": [
+          {
+            "value_id": "{{value}}",
+            "en": {
+              "value": "Pure Cotton"
+            }
+          }
+        ],
+        "en": {
+          "name": "Cloth"
+        }
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dashboard/feature/{{feature}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "is_active": 0,
+        "ar": {
+          "name": "القماش"
+        }
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dashboard/feature/{{feature}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "values": []
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/feature/{{feature}}/values/{{value}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/feature/{{feature}}/values/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/feature/{{feature}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    }
+  ]
+}

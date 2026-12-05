@@ -28,7 +28,24 @@ public sealed class LaravelValidationData(LaravelInput input) : IValidationData
                 : paths.Select(prefix => Join(prefix, segment));
         }
 
-        return paths.Where(input.Has).ToList();
+        // Laravel's initializeAttributeOnData: data_set($data, $pattern, null, false) fills the segments after the last
+        // wildcard, so 'values.*.en.value' exists (null) under every values item that is an array.
+        var segments = pattern.Split('.');
+        var lastWildcard = Array.LastIndexOf(segments, "*");
+        return paths.Where(path => input.Has(path) || Filled(path, lastWildcard)).ToList();
+    }
+
+    private bool Filled(string path, int lastWildcard)
+    {
+        // Walk up to the nearest existing ancestor (at worst the wildcard item itself): the tail is filled only under an array.
+        var segments = path.Split('.');
+        var depth = segments.Length - 1;
+        while (depth > lastWildcard + 1 && !input.Has(string.Join('.', segments.Take(depth))))
+        {
+            depth--;
+        }
+
+        return input.Get(string.Join('.', segments.Take(depth))) is PhpMap;
     }
 
     private static object? View(object? value)

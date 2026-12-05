@@ -9,6 +9,7 @@ using Ewan.API.Endpoints.ColorsSizes;
 using Ewan.API.Endpoints.Content;
 using Ewan.API.Endpoints.Countries;
 using Ewan.API.Endpoints.Districts;
+using Ewan.API.Endpoints.Features;
 using Ewan.API.Endpoints.Help;
 using Ewan.Application;
 using Ewan.Domain;
@@ -44,6 +45,7 @@ app.MapContent();
 app.MapHelp();
 app.MapCategories();
 app.MapColorsAndSizes();
+app.MapFeatures();
 
 await app.RunAsync().ConfigureAwait(false);
 
