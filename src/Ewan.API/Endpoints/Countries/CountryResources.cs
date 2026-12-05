@@ -55,21 +55,25 @@ internal static class CountryResources
         foreach (var locale in CountryCommandHandlers.Locales)
         {
             var text = country.Text(locale);
-            resource.Set(locale, Php.Obj(("name", Nullable(text.Name)), ("slug", Nullable(text.Slug)), ("currency", Nullable(text.Currency)), ("nationality", text.Nationality)));
+            resource.Set(locale, Php.Obj(("name", Nullable(text.Name)), ("slug", Nullable(text.Slug)), ("currency", Nullable(text.Currency)), ("nationality", Nullable(text.Nationality))));
         }
 
         return resource;
     }
 
-    /// <summary><c>Api/Dashboard/City/SimpleCityResource</c> (the <c>is_shapping</c> spelling is the contract).</summary>
+    /// <summary>
+    /// <c>Api/Dashboard/City/SimpleCityResource</c> (the <c>is_shapping</c> spelling is the contract). <c>slug</c> is always
+    /// null: the City model translates only <c>name</c>, so <c>$this-&gt;slug</c> reads a <c>cities.slug</c> column that does
+    /// not exist (recorded from Laravel).
+    /// </summary>
     public static PhpMap SimpleCity(CityView city, string locale)
     {
-        var (name, slug) = city.Texts.GetValueOrDefault(locale);
+        var (name, _) = city.Texts.GetValueOrDefault(locale);
         return Php.Obj(
             ("id", city.Id),
             ("name", Nullable(name)),
             ("short_name", Nullable(city.ShortName)),
-            ("slug", Nullable(slug)),
+            ("slug", null),
             ("postal_code", Nullable(city.PostalCode)),
             ("is_shapping", city.IsShipping),
             ("shipping_price", (double)city.ShippingPrice),

@@ -139,6 +139,7 @@ public sealed class CountryEndpointTests(CountriesApiFixture api) : IClassFixtur
         var cities = (await SendAsync(HttpMethod.Get, "/api/dashboard/country/1/cities", token, locale: "en")).Body["data"]!.AsArray();
         cities.Select(c => c!["name"]!.GetValue<string>()).Should().Equal("Riyadh", "Jeddah", "Dammam", "Makkah");
         cities[0]!["is_shapping"]!.GetValue<bool>().Should().BeTrue();
+        cities[0]!["slug"].Should().BeNull("Laravel reads a non-existent cities.slug column");
         cities[0]!["shipping_price"]!.ToJsonString().Should().Be("25");
         (await SendAsync(HttpMethod.Get, "/api/dashboard/countries/999", token)).Status.Should().Be(HttpStatusCode.NotFound);
         (await SendAsync(HttpMethod.Get, "/api/dashboard/countries/abc", token)).Status.Should().Be(HttpStatusCode.NotFound);
