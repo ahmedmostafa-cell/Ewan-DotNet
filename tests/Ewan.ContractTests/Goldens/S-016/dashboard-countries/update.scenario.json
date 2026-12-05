@@ -1,0 +1,12 @@
+{
+  "story": "S-016",
+  "routeId": "PUT /api/dashboard/countries/{country}",
+  "name": "dashboard-update",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": ["status", "message", "data.short_name", "data.en.name", "data.ar.name", "data.phone_code"],
+  "steps": [
+    { "method": "PATCH", "path": "/api/dashboard/countries/1", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "short_name": "KSA", "en": { "name": "Saudi" } } },
+    { "method": "PUT", "path": "/api/dashboard/countries/1", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "continent": "asia" } }
+  ]
+}

@@ -31,6 +31,9 @@ public static class DependencyInjection
                 .AddInterceptors(new Data.TimestampInterceptor(provider.GetRequiredService<TimeProvider>())));
         }
 
+        services.TryAddScoped<Application.Persistence.IAppDb>(provider => provider.GetRequiredService<Data.AppDbContext>());
+        services.TryAddSingleton<Application.Persistence.IDbErrors, Data.MySqlDbErrors>();
+
         // Identity (design D10): settings from env; Redis connects on first use, so hosts without Redis start.
         var laravel = configuration.GetSection(LaravelIdentityOptions.Section);
         services.TryAddSingleton(new LaravelIdentityOptions { JwtSecret = laravel["JwtSecret"] ?? "", TrustedProxies = laravel["TrustedProxies"] });

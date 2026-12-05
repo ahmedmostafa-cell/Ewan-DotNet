@@ -24,11 +24,17 @@ internal static class SeedData
     ];
 
     /// <summary>(country ar, en, phone code, short name, phone digits) with its cities (ar, en, shipping price).</summary>
+    public static readonly Dictionary<string, ((string Ar, string En) Nationality, string Continent)> CountryFacts = new(StringComparer.Ordinal)
+    {
+        ["SA"] = (("سعودي", "Saudi"), "asia"),
+        ["EG"] = (("مصري", "Egyptian"), "africa"),
+    };
+
     public static readonly ((string Ar, string En) Name, string PhoneCode, string ShortName, int PhoneDigits, (string Ar, string En, decimal Shipping)[] Cities)[] Countries =
     [
-        (("السعودية", "Saudi Arabia"), "+966", "SA", 9,
+        (("السعودية", "Saudi Arabia"), "966", "SA", 9,
             [("الرياض", "Riyadh", 25m), ("جدة", "Jeddah", 30m), ("الدمام", "Dammam", 30m), ("مكة المكرمة", "Makkah", 35m)]),
-        (("مصر", "Egypt"), "+20", "EG", 10, [("القاهرة", "Cairo", 40m), ("الإسكندرية", "Alexandria", 45m)]),
+        (("مصر", "Egypt"), "20", "EG", 10, [("القاهرة", "Cairo", 40m), ("الإسكندرية", "Alexandria", 45m)]),
     ];
 
     public static readonly (string Ar, string En)[] Districts = [("حي النخيل", "Al Nakheel"), ("حي الروضة", "Al Rawdah"), ("حي العليا", "Al Olaya")];

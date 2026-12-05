@@ -535,7 +535,10 @@
     {
       "id": "route:DELETE /api/dashboard/countries/{country}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "test:CountryEndpointTests.Destroy_removes_unused_countries_and_refuses_used_ones",
+        "test:CountryEndpointTests.Dashboard_routes_need_staff_with_the_countries_permission"
+      ],
       "owner": "S-016",
       "source": "Api/Dashboard/Country/CountryController@destroy",
       "description": "DELETE /api/dashboard/countries/{country} behaves as Laravel (all branches)"
@@ -935,7 +938,12 @@
     {
       "id": "route:GET /api/client/countries",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-016/client-countries/list-en",
+        "golden:S-016/client-countries/list-ar",
+        "golden:S-016/client-countries/list-en-full",
+        "test:CountryEndpointTests.Apps_list_countries_latest_first_in_the_request_language"
+      ],
       "owner": "S-016",
       "source": "Api/Client/Help/CountryController@index",
       "description": "GET /api/client/countries behaves as Laravel (all branches)"
@@ -1327,7 +1335,11 @@
     {
       "id": "route:GET /api/dashboard/countries",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-016/dashboard-countries/reads",
+        "test:CountryEndpointTests.Dashboard_index_searches_and_pages",
+        "test:CountryEndpointTests.Dashboard_routes_need_staff_with_the_countries_permission"
+      ],
       "owner": "S-016",
       "source": "Api/Dashboard/Country/CountryController@index",
       "description": "GET /api/dashboard/countries behaves as Laravel (all branches)"
@@ -1335,7 +1347,11 @@
     {
       "id": "route:GET /api/dashboard/countries/{country}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-016/dashboard-countries/reads",
+        "test:CountryEndpointTests.Show_and_cities_use_laravels_resources_and_404s",
+        "test:CountryEndpointTests.Dashboard_routes_need_staff_with_the_countries_permission"
+      ],
       "owner": "S-016",
       "source": "Api/Dashboard/Country/CountryController@show",
       "description": "GET /api/dashboard/countries/{country} behaves as Laravel (all branches)"
@@ -1343,7 +1359,11 @@
     {
       "id": "route:GET /api/dashboard/countries_without_pagination",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-016/dashboard-countries/reads",
+        "test:CountryEndpointTests.Dashboard_index_searches_and_pages",
+        "test:CountryEndpointTests.Dashboard_routes_need_staff_with_the_countries_permission"
+      ],
       "owner": "S-016",
       "source": "Api/Dashboard/Country/CountryController@getCountriesWithoutPagination",
       "description": "GET /api/dashboard/countries_without_pagination behaves as Laravel (all branches)"
@@ -1351,7 +1371,11 @@
     {
       "id": "route:GET /api/dashboard/country/{country}/cities",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-016/dashboard-countries/reads",
+        "test:CountryEndpointTests.Show_and_cities_use_laravels_resources_and_404s",
+        "test:CountryEndpointTests.Dashboard_routes_need_staff_with_the_countries_permission"
+      ],
       "owner": "S-016",
       "source": "Api/Dashboard/Country/CountryController@getCities",
       "description": "GET /api/dashboard/country/{country}/cities behaves as Laravel (all branches)"
@@ -1959,7 +1983,9 @@
     {
       "id": "route:GET /api/provider/countries",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "test:CountryEndpointTests.Apps_list_countries_latest_first_in_the_request_language"
+      ],
       "owner": "S-016",
       "source": "Api/Provider/Help/CountryController@index",
       "description": "GET /api/provider/countries behaves as Laravel (all branches)"
@@ -2591,7 +2617,12 @@
     {
       "id": "route:POST /api/dashboard/countries",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-016/dashboard-countries/validation",
+        "test:CountryEndpointTests.Store_creates_translations_area_and_image",
+        "test:CountryEndpointTests.Store_validation_matches_laravels_rules",
+        "test:CountryEndpointTests.Dashboard_routes_need_staff_with_the_countries_permission"
+      ],
       "owner": "S-016",
       "source": "Api/Dashboard/Country/CountryController@store",
       "description": "POST /api/dashboard/countries behaves as Laravel (all branches)"
@@ -3151,7 +3182,14 @@
     {
       "id": "route:PUT /api/dashboard/countries/{country}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-016/dashboard-countries/update",
+        "golden:S-016/dashboard-countries/validation",
+        "test:CountryEndpointTests.Update_cascades_the_phone_code_and_handles_nulls_and_rounding",
+        "test:CountryEndpointTests.A_cascade_that_breaks_account_uniqueness_rolls_back_and_keeps_files",
+        "test:CountryEndpointTests.A_new_image_replaces_the_old_one_after_commit",
+        "test:CountryEndpointTests.Dashboard_routes_need_staff_with_the_countries_permission"
+      ],
       "owner": "S-016",
       "source": "Api/Dashboard/Country/CountryController@update",
       "description": "PUT /api/dashboard/countries/{country} behaves as Laravel (all branches)"

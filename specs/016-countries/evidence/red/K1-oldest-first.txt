@@ -1,0 +1,14 @@
+failed Ewan.ContractTests.Replay.GoldenReplayTests.Golden_replays_identically_on_dotnet(relativePath: "S-016\\client-countries\\throttle-61.scenario.json") (16s 509ms)
+  Expected outcome.Unexplained to be empty because S-016\client-countries\throttle-61.scenario.json must match Laravel (or a registered delta), but found at least one item
+failed Ewan.ContractTests.Replay.GoldenReplayTests.Golden_replays_identically_on_dotnet(relativePath: "S-016\\client-countries\\list-en.scenario.json") (15s 515ms)
+  Expected outcome.Unexplained to be empty because S-016\client-countries\list-en.scenario.json must match Laravel (or a registered delta), but found at least one item
+failed Ewan.ContractTests.Replay.GoldenReplayTests.Golden_replays_identically_on_dotnet(relativePath: "S-016\\client-countries\\list-ar.scenario.json") (14s 827ms)
+  Expected outcome.Unexplained to be empty because S-016\client-countries\list-ar.scenario.json must match Laravel (or a registered delta), but found at least one item
+failed Ewan.ContractTests.Replay.GoldenReplayTests.Golden_replays_identically_on_dotnet(relativePath: "S-016\\client-countries\\list-en-full.scenario.json") (21s 488ms)
+  Expected outcome.Unexplained to be empty because S-016\client-countries\list-en-full.scenario.json must match Laravel (or a registered delta), but found at least one item
+Exit code: 2
+Test run summary: Failed!
+  total: 15
+  failed: 4
+  succeeded: 11
+Exit code: 2

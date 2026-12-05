@@ -126,6 +126,9 @@ public sealed class HarnessCoreTests
 
         ScenarioRunner.BuildRequest(new ScenarioStep("GET", "/g"), captures).Content.Should().BeNull();
         ScenarioRunner.Substitute("a{{repeat:x:3}}b{{token}}", captures).Should().Be("axxxbT");
+        var token = ScenarioRunner.Substitute("{{jwt:1}}", captures);
+        FluentActions.Invoking(() => JwtValidator.Validate(token, RecordingEnvironment.JwtSecret)).Should().NotThrow("fixture tokens are valid Laravel tokens");
+        ScenarioRunner.Substitute("{{jwt:1}}", captures).Should().Be(token, "deterministic");
     }
 
     [Fact]

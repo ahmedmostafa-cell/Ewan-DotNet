@@ -1,0 +1,12 @@
+failed Ewan.IntegrationTests.Countries.CountryEndpointTests.Unclassified_write_failures_propagate_and_failed_old_image_deletes_are_only_logged (269ms)
+  Expected a <System.Exception> to be thrown because only a classified unique violation becomes the 422 body, but no exception was thrown.
+failed Ewan.IntegrationTests.Countries.CountryEndpointTests.A_cascade_that_breaks_account_uniqueness_rolls_back_and_keeps_files (96ms)
+  Expected refused.Status to be HttpStatusCode.UnprocessableEntity {value: 422}, but found HttpStatusCode.OK {value: 200}.
+failed Ewan.IntegrationTests.Countries.CountryEndpointTests.Update_cascades_the_phone_code_and_handles_nulls_and_rounding (105ms)
+  Expected (check.Users.SingleAsync(u => u.Id == userId, Ct)).PhoneCode to be the same string, but they differ at index 2:
+Exit code: 2
+Test run summary: Failed!
+  total: 19
+  failed: 3
+  succeeded: 16
+Exit code: 2

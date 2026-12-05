@@ -78,8 +78,8 @@ public static partial class ScenarioRunner
     }
 
     /// <summary>
-    /// Replaces <c>{{capture}}</c> values and the <c>{{repeat:&lt;char&gt;:&lt;count&gt;}}</c> macro (large bodies without
-    /// committing large files).
+    /// Replaces <c>{{capture}}</c> values, the <c>{{jwt:&lt;userId&gt;}}</c> fixture-token macro and the
+    /// <c>{{repeat:&lt;char&gt;:&lt;count&gt;}}</c> macro (large bodies without committing large files).
     /// </summary>
     internal static string Substitute(string value, IReadOnlyDictionary<string, string> captures)
     {
@@ -88,8 +88,12 @@ public static partial class ScenarioRunner
             value = value.Replace("{{" + name + "}}", captured, StringComparison.Ordinal);
         }
 
+        value = JwtMacro().Replace(value, m => JwtValidator.Mint(m.Groups[1].Value, RecordingEnvironment.JwtSecret));
         return RepeatMacro().Replace(value, m => new string(m.Groups[1].Value[0], int.Parse(m.Groups[2].Value, System.Globalization.CultureInfo.InvariantCulture)));
     }
+
+    [System.Text.RegularExpressions.GeneratedRegex(@"\{\{jwt:(\d+)\}\}")]
+    private static partial System.Text.RegularExpressions.Regex JwtMacro();
 
     [System.Text.RegularExpressions.GeneratedRegex(@"\{\{repeat:(.):(\d+)\}\}")]
     private static partial System.Text.RegularExpressions.Regex RepeatMacro();

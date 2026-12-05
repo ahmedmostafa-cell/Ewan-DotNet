@@ -1,6 +1,7 @@
 using Ewan.Application.Authorization;
 using Ewan.Application.Errors;
 using Ewan.Infrastructure.Authorization;
+using Ewan.IntegrationTests.Infrastructure;
 using Ewan.IntegrationTests.Seeding;
 using Microsoft.EntityFrameworkCore;
 
@@ -8,6 +9,7 @@ namespace Ewan.IntegrationTests.Authorization;
 
 /// <summary>R-03: staff facts and the gate on the seeded new schema (roles, permission tree, grants).</summary>
 [Trait("Category", "R03")]
+[Collection(SeededDatabaseGroup.Name)]
 public sealed class StaffDirectoryTests(SeededDatabaseFixture db) : IClassFixture<SeededDatabaseFixture>
 {
     private static CancellationToken Ct => TestContext.Current.CancellationToken;

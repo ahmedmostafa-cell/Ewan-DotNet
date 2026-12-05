@@ -1,4 +1,5 @@
 using Ewan.API;
+using Ewan.Domain.Model;
 using Ewan.Golden;
 using Ewan.Golden.Model;
 using Ewan.Infrastructure.Data;
@@ -17,7 +18,8 @@ namespace Ewan.ContractTests.Replay;
 /// <summary>
 /// The .NET side of a replay (spec S-003 FR-007, R-04 FR-005): the API hosted in-process against a disposable MySQL with
 /// the new schema (migrations) and a disposable Redis, with the same fixed values the recorder gave Laravel. Seed names
-/// resolve for the new schema: <c>minimal</c> = empty migrated schema; <c>full</c> = the R-02 simulation (small, seed 42).
+/// resolve for the new schema: <c>minimal</c> = the legacy minimal seed's two countries (same ids, codes, translations and
+/// times; S-016 clarification 5); <c>full</c> = the R-02 simulation (small, seed 42).
 /// </summary>
 public sealed class DotNetTarget : IScenarioTarget, IAsyncLifetime
 {
@@ -67,6 +69,8 @@ public sealed class DotNetTarget : IScenarioTarget, IAsyncLifetime
                 {
                     await db.Database.EnsureDeletedAsync(cancellationToken).ConfigureAwait(false);
                     await db.Database.MigrateAsync(cancellationToken).ConfigureAwait(false);
+                    db.Countries.AddRange(MinimalCountries());
+                    await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
                 }
 
                 break;
@@ -79,6 +83,25 @@ public sealed class DotNetTarget : IScenarioTarget, IAsyncLifetime
         }
 
         await _redisClient.GetServers()[0].FlushAllDatabasesAsync().ConfigureAwait(false);
+    }
+
+    /// <summary>Seeds/minimal.sql on the new schema (Laravel stored Asia/Riyadh wall time; the new schema stores UTC).</summary>
+    private static IEnumerable<Country> MinimalCountries()
+    {
+        static Country Make(long id, string code, string shortName, string continent, DateTime riyadh, (string Name, string Slug, string Currency, string Nationality) ar, (string Name, string Slug, string Currency, string Nationality) en)
+        {
+            var utc = DateTime.SpecifyKind(riyadh.AddHours(-3), DateTimeKind.Utc);
+            var country = new Country { Id = id, PhoneCode = code, ShortName = shortName, ShowPhoneCode = "+" + code, Continent = continent, CreatedAt = utc, UpdatedAt = utc };
+            foreach (var (locale, t) in new[] { ("ar", ar), ("en", en) })
+            {
+                country.Translations.Add(new CountryTranslation { Locale = locale, Name = t.Name, Slug = t.Slug, Currency = t.Currency, Nationality = t.Nationality });
+            }
+
+            return country;
+        }
+
+        yield return Make(1, "966", "SA", "asia", new DateTime(2025, 1, 1, 10, 0, 0), ("السعودية", "saudi", "ريال", "سعودي"), ("Saudi Arabia", "saudi", "SAR", "Saudi"));
+        yield return Make(2, "20", "EG", "africa", new DateTime(2025, 1, 2, 10, 0, 0), ("مصر", "egypt", "جنيه", "مصري"), ("Egypt", "egypt", "EGP", "Egyptian"));
     }
 
     /// <summary>A context on the replay database (tests arrange extra rows with it).</summary>

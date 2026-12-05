@@ -1,0 +1,22 @@
+failed Ewan.IntegrationTests.Countries.CountryEndpointTests.Dashboard_routes_need_staff_with_the_countries_permission(method: "GET", path: "/api/dashboard/countries") (63ms)
+  Expected (SendAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.OK {value: 200}.
+failed Ewan.IntegrationTests.Countries.CountryEndpointTests.Dashboard_routes_need_staff_with_the_countries_permission(method: "GET", path: "/api/dashboard/countries_without_pagination") (16ms)
+  Expected (SendAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.OK {value: 200}.
+failed Ewan.IntegrationTests.Countries.CountryEndpointTests.Dashboard_routes_need_staff_with_the_countries_permission(method: "DELETE", path: "/api/dashboard/countries/1") (85ms)
+  Expected (SendAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.UnprocessableEntity {value: 422}.
+failed Ewan.IntegrationTests.Countries.CountryEndpointTests.Dashboard_routes_need_staff_with_the_countries_permission(method: "PUT", path: "/api/dashboard/countries/1") (58ms)
+  Expected (SendAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.OK {value: 200}.
+failed Ewan.IntegrationTests.Countries.CountryEndpointTests.Dashboard_routes_need_staff_with_the_countries_permission(method: "POST", path: "/api/dashboard/countries") (23ms)
+  Expected (SendAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.UnprocessableEntity {value: 422}.
+failed Ewan.IntegrationTests.Countries.CountryEndpointTests.Dashboard_routes_need_staff_with_the_countries_permission(method: "GET", path: "/api/dashboard/countries/1") (27ms)
+  Expected (SendAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.OK {value: 200}.
+failed Ewan.IntegrationTests.Countries.CountryEndpointTests.Dashboard_routes_need_staff_with_the_countries_permission(method: "PATCH", path: "/api/dashboard/countries/1") (29ms)
+  Expected (SendAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.OK {value: 200}.
+failed Ewan.IntegrationTests.Countries.CountryEndpointTests.Dashboard_routes_need_staff_with_the_countries_permission(method: "GET", path: "/api/dashboard/country/1/cities") (57ms)
+  Expected (SendAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.OK {value: 200}.
+Exit code: 2
+Test run summary: Failed!
+  total: 19
+  failed: 8
+  succeeded: 11
+Exit code: 2

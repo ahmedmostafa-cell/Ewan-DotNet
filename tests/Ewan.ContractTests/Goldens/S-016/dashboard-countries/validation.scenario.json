@@ -1,0 +1,12 @@
+{
+  "story": "S-016",
+  "routeId": "POST /api/dashboard/countries",
+  "name": "dashboard-validation",
+  "seed": "full",
+  "steps": [
+    { "method": "POST", "path": "/api/dashboard/countries", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": {} },
+    { "method": "POST", "path": "/api/dashboard/countries", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "phone_code": "966", "continent": "mars", "short_name": 5, "area": [{ "lat": "x", "lng": 1 }], "ar": { "name": "س" }, "en": { "name": "Oman", "nationality": "Omani", "currency": "OMR", "slug": "o" } } },
+    { "method": "PATCH", "path": "/api/dashboard/countries/2", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "phone_code": "20a1", "phone_number_limit": "ten" } },
+    { "method": "PATCH", "path": "/api/dashboard/countries/999", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "short_name": "X" } }
+  ]
+}
