@@ -1,0 +1,162 @@
+{
+  "story": "S-025",
+  "routeId": "POST /api/dashboard/rate_titles",
+  "name": "rate-titles-writes",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "messages",
+    "errors",
+    "data.ar",
+    "data.en"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/dashboard/rate_titles",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "ar": {
+          "title": "السعر"
+        },
+        "en": {
+          "title": "Price"
+        }
+      },
+      "captures": {
+        "created": "data.id"
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dashboard/rate_titles/{{created}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "ar": {
+          "title": "القيمة"
+        },
+        "en": {
+          "title": "Value"
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/rate_titles/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "ar": {
+          "title": "القيمة"
+        },
+        "en": {
+          "title": "Value"
+        }
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dashboard/rate_titles/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/rate_titles",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/rate_titles",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "ar": {
+          "title": "س"
+        },
+        "en": {
+          "title": 5
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/rate_titles",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "ar": {
+          "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "en": "Price"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/rate_titles/{{created}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/rate_titles/{{created}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/rate_titles",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "captures": {
+        "used": "data.0.id"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/rate_titles/{{used}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    }
+  ]
+}

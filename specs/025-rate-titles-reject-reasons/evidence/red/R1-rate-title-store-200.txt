@@ -1,0 +1,6 @@
+failed Ewan.IntegrationTests.RateTitles.RateTitleEndpointTests.Rate_titles_store_201_update_200_and_delete_keeps_ratings (308ms)
+  from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Expected created.Status to be HttpStatusCode.Created {value: 201} because RateTitleResource::make of a model created in this request, but found HttpStatusCode.OK {value: 200}.
+  total: 14
+  failed: 1
+  succeeded: 13

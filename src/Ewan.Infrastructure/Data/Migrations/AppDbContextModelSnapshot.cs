@@ -2972,12 +2972,15 @@ namespace Ewan.Infrastructure.Data.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
 
+                    b.Property<long?>("CategoryId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("category_id");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime(6)")
                         .HasColumnName("created_at");
 
                     b.Property<string>("Type")
-                        .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("varchar(255)")
                         .HasColumnName("type");
@@ -2987,6 +2990,8 @@ namespace Ewan.Infrastructure.Data.Migrations
                         .HasColumnName("updated_at");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CategoryId");
 
                     b.ToTable("reject_reasons");
                 });
@@ -2999,6 +3004,10 @@ namespace Ewan.Infrastructure.Data.Migrations
                         .HasColumnName("id");
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Desc")
+                        .HasColumnType("text")
+                        .HasColumnName("desc");
 
                     b.Property<string>("Locale")
                         .IsRequired()
@@ -4598,6 +4607,14 @@ namespace Ewan.Infrastructure.Data.Migrations
                     b.HasOne("Ewan.Domain.Model.OrderReturn", null)
                         .WithMany()
                         .HasForeignKey("ReturnId")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("Ewan.Domain.Model.RejectReason", b =>
+                {
+                    b.HasOne("Ewan.Domain.Model.Category", null)
+                        .WithMany()
+                        .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Restrict);
                 });
 

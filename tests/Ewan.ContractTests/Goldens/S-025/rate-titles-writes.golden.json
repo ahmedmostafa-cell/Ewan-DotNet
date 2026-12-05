@@ -1,0 +1,272 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-05",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 201,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": {
+          "id": 3,
+          "created_at": "2026-12-05",
+          "ar": {
+            "title": "السعر"
+          },
+          "en": {
+            "title": "Price"
+          }
+        },
+        "status": "success",
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "data": {
+          "id": 3,
+          "created_at": "2026-12-05",
+          "ar": {
+            "title": "القيمة"
+          },
+          "en": {
+            "title": "Value"
+          }
+        },
+        "status": "success",
+        "message": "update successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "status": "fail",
+        "data": null,
+        "messages": "لم يتم حفظ البيانات رجاء المحاولة مره أخرى"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "ar.title": [
+            "The field dashboard.ar.title field is required."
+          ],
+          "en.title": [
+            "The field dashboard.en.title field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "ar.title": [
+            "The field dashboard.ar.title field is required."
+          ],
+          "en.title": [
+            "The field dashboard.en.title field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "ar.title": [
+            "The field dashboard.ar.title must be between 2 and 45 characters."
+          ],
+          "en.title": [
+            "The field dashboard.en.title must be a string.",
+            "The field dashboard.en.title must be between 2 and 45 characters."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "ar.title": [
+            "The field dashboard.ar.title must be between 2 and 45 characters."
+          ],
+          "en.title": [
+            "The field dashboard.en.title field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "messages": "deleted successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "50"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "created_at": "2025-03-01",
+            "ar": {
+              "title": "جودة المنتج"
+            },
+            "en": {
+              "title": "Product quality"
+            }
+          },
+          {
+            "id": 2,
+            "created_at": "2025-03-01",
+            "ar": {
+              "title": "سرعة التوصيل"
+            },
+            "en": {
+              "title": "Delivery speed"
+            }
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/rate_titles?page=1",
+          "last": "http://ewan.test/api/dashboard/rate_titles?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/rate_titles?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/rate_titles",
+          "per_page": 15,
+          "to": 2,
+          "total": 2
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "49"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "messages": "deleted successfully"
+      },
+      "sideEffects": []
+    }
+  ]
+}

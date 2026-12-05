@@ -1,0 +1,6 @@
+failed Ewan.IntegrationTests.RejectReasons.RejectReasonEndpointTests.Writes_are_partial_nest_the_category_and_delete_keeps_orders (584ms)
+  from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Expected deleted.Body.AsObject().Select(p => p.Key) to be equal to {"data", "status", "message"}, but {"message"} contains 2 item(s) less.
+  total: 14
+  failed: 1
+  succeeded: 13

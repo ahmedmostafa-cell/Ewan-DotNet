@@ -11,6 +11,8 @@ using Ewan.API.Endpoints.Countries;
 using Ewan.API.Endpoints.Districts;
 using Ewan.API.Endpoints.Features;
 using Ewan.API.Endpoints.Help;
+using Ewan.API.Endpoints.RateTitles;
+using Ewan.API.Endpoints.RejectReasons;
 using Ewan.Application;
 using Ewan.Domain;
 using Ewan.Infrastructure;
@@ -46,6 +48,8 @@ app.MapHelp();
 app.MapCategories();
 app.MapColorsAndSizes();
 app.MapFeatures();
+app.MapRateTitles();
+app.MapRejectReasons();
 
 await app.RunAsync().ConfigureAwait(false);
 

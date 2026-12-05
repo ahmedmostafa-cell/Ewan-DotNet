@@ -209,8 +209,11 @@ public class OrderStatusHistory : Entity
 
 public class RejectReason : Entity
 {
-    /// <summary>client, provider.</summary>
-    public string Type { get; set; } = "";
+    /// <summary>client, provider; null when not set (Laravel's nullable type).</summary>
+    public string? Type { get; set; }
+
+    /// <summary>Optional category the reason applies to (Laravel: ON DELETE SET NULL; categories are soft-deleted here).</summary>
+    public long? CategoryId { get; set; }
 
     public List<RejectReasonTranslation> Translations { get; } = [];
 }
@@ -220,6 +223,8 @@ public class RejectReasonTranslation : Translation
     public long RejectReasonId { get; set; }
 
     public string? Name { get; set; }
+
+    public string? Desc { get; set; }
 }
 
 public class OrderReturn : Entity
