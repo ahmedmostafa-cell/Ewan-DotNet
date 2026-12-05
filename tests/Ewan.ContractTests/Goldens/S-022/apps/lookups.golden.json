@@ -1,0 +1,304 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-05",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "name": "Electronics",
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "sub_categories": [
+              {
+                "id": 2,
+                "name": "Phones",
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "sub_categories": [],
+                "name_ar": "جوالات",
+                "name_en": "Phones"
+              }
+            ],
+            "name_ar": "إلكترونيات",
+            "name_en": "Electronics"
+          },
+          {
+            "id": 3,
+            "name": "Clothes",
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "sub_categories": [
+              {
+                "id": 4,
+                "name": "T-Shirts",
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "sub_categories": [],
+                "name_ar": "تيشيرتات",
+                "name_en": "T-Shirts"
+              }
+            ],
+            "name_ar": "ملابس",
+            "name_en": "Clothes"
+          }
+        ],
+        "status": "success",
+        "message": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 2,
+            "name": "Phones",
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "sub_categories": [],
+            "name_ar": "جوالات",
+            "name_en": "Phones"
+          }
+        ],
+        "status": "success",
+        "message": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "name": "Electronics",
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "sub_categories": [
+              {
+                "id": 2,
+                "name": "Phones",
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "sub_categories": [],
+                "name_ar": "جوالات",
+                "name_en": "Phones"
+              }
+            ],
+            "name_ar": "إلكترونيات",
+            "name_en": "Electronics"
+          },
+          {
+            "id": 3,
+            "name": "Clothes",
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "sub_categories": [
+              {
+                "id": 4,
+                "name": "T-Shirts",
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "sub_categories": [],
+                "name_ar": "تيشيرتات",
+                "name_en": "T-Shirts"
+              }
+            ],
+            "name_ar": "ملابس",
+            "name_en": "Clothes"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 2,
+            "name": "Phones",
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "sub_categories": [],
+            "name_ar": "جوالات",
+            "name_en": "Phones"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "name": "Electronics",
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "sub_categories": [
+              {
+                "id": 2,
+                "name": "Phones",
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "sub_categories": [],
+                "name_ar": "جوالات",
+                "name_en": "Phones"
+              }
+            ],
+            "name_ar": "إلكترونيات",
+            "name_en": "Electronics"
+          }
+        ],
+        "status": "success",
+        "message": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "name": "Electronics",
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "sub_categories": [
+              {
+                "id": 2,
+                "name": "Phones",
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "sub_categories": [],
+                "name_ar": "جوالات",
+                "name_en": "Phones"
+              }
+            ],
+            "name_ar": "إلكترونيات",
+            "name_en": "Electronics"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 2,
+            "name": "Phones",
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "sub_categories": [],
+            "name_ar": "جوالات",
+            "name_en": "Phones"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 3,
+            "full_name": "Ahmed Client",
+            "email": "ahmed@ewan.test",
+            "phone_code": "966",
+            "phone": "500000003",
+            "avatar": "http://ewan.test/storage/images/user/ahmedavatarahmedavatarahmedavatar0000001.jpg",
+            "number_of_orders": 9,
+            "user_type": "client",
+            "is_active": true,
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            }
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    }
+  ]
+}

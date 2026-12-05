@@ -1,0 +1,728 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-05",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "is_active": true,
+            "provider_add_product": true,
+            "have_size": false,
+            "have_color": true,
+            "parent": null,
+            "ordering": 1,
+            "label": "Electronics",
+            "slug": "electronics",
+            "desc": null,
+            "tag": null,
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "count_of_children": 1,
+            "count_of_products": 0
+          },
+          {
+            "id": 3,
+            "is_active": true,
+            "provider_add_product": true,
+            "have_size": true,
+            "have_color": true,
+            "parent": null,
+            "ordering": 2,
+            "label": "Clothes",
+            "slug": "clothes",
+            "desc": null,
+            "tag": null,
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "count_of_children": 1,
+            "count_of_products": 0
+          },
+          {
+            "id": 5,
+            "is_active": false,
+            "provider_add_product": false,
+            "have_size": false,
+            "have_color": false,
+            "parent": null,
+            "ordering": 3,
+            "label": "Archived",
+            "slug": "archived",
+            "desc": null,
+            "tag": null,
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "count_of_children": 0,
+            "count_of_products": 0
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/category?page=1",
+          "last": "http://ewan.test/api/dashboard/category?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/category?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/category",
+          "per_page": 15,
+          "to": 3,
+          "total": 3
+        },
+        "status": "success",
+        "message": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 2,
+            "is_active": true,
+            "provider_add_product": true,
+            "have_size": false,
+            "have_color": true,
+            "parent": {
+              "id": 1,
+              "is_active": true,
+              "provider_add_product": true,
+              "have_size": false,
+              "have_color": true,
+              "parent": null,
+              "ordering": 1,
+              "label": "Electronics",
+              "slug": "electronics",
+              "desc": null,
+              "tag": null,
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 1,
+              "count_of_products": 0
+            },
+            "ordering": 1,
+            "label": "Phones",
+            "slug": "phones",
+            "desc": null,
+            "tag": null,
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "count_of_children": 0,
+            "count_of_products": 3
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/category?page=1",
+          "last": "http://ewan.test/api/dashboard/category?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/category?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/category",
+          "per_page": 15,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "is_active": true,
+            "provider_add_product": true,
+            "have_size": false,
+            "have_color": true,
+            "parent": null,
+            "ordering": 1,
+            "label": "Electronics",
+            "slug": "electronics",
+            "desc": null,
+            "tag": null,
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "count_of_children": 1,
+            "count_of_products": 0
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/category?page=1",
+          "last": "http://ewan.test/api/dashboard/category?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/category?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/category",
+          "per_page": 15,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "is_active": true,
+            "provider_add_product": true,
+            "have_size": false,
+            "have_color": true,
+            "parent": null,
+            "ordering": 1,
+            "label": "Electronics",
+            "slug": "electronics",
+            "desc": null,
+            "tag": null,
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "count_of_children": 1,
+            "count_of_products": 0
+          },
+          {
+            "id": 3,
+            "is_active": true,
+            "provider_add_product": true,
+            "have_size": true,
+            "have_color": true,
+            "parent": null,
+            "ordering": 2,
+            "label": "Clothes",
+            "slug": "clothes",
+            "desc": null,
+            "tag": null,
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "count_of_children": 1,
+            "count_of_products": 0
+          },
+          {
+            "id": 5,
+            "is_active": false,
+            "provider_add_product": false,
+            "have_size": false,
+            "have_color": false,
+            "parent": null,
+            "ordering": 3,
+            "label": "Archived",
+            "slug": "archived",
+            "desc": null,
+            "tag": null,
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "count_of_children": 0,
+            "count_of_products": 0
+          }
+        ],
+        "status": "success",
+        "message": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "data": {
+          "id": 2,
+          "is_active": true,
+          "provider_add_product": true,
+          "have_size": false,
+          "have_color": true,
+          "parent": {
+            "id": 1,
+            "is_active": true,
+            "provider_add_product": true,
+            "have_size": false,
+            "have_color": true,
+            "parent": null,
+            "ordering": 1,
+            "label": "Electronics",
+            "slug": "electronics",
+            "desc": null,
+            "tag": null,
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "count_of_children": 1,
+            "count_of_products": 0
+          },
+          "ordering": 1,
+          "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+          "count_of_children": 0,
+          "count_of_products": 3,
+          "ar": {
+            "label": "جوالات",
+            "desc": null,
+            "slug": "phones",
+            "tag": null
+          },
+          "en": {
+            "label": "Phones",
+            "desc": null,
+            "slug": "phones",
+            "tag": null
+          }
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "is_active": true,
+            "provider_add_product": true,
+            "have_size": false,
+            "have_color": true,
+            "parent": null,
+            "ordering": 1,
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "count_of_children": 1,
+            "count_of_products": 3,
+            "ar": {
+              "label": "إلكترونيات",
+              "desc": null,
+              "slug": "electronics",
+              "tag": null
+            },
+            "en": {
+              "label": "Electronics",
+              "desc": null,
+              "slug": "electronics",
+              "tag": null
+            }
+          },
+          {
+            "id": 2,
+            "is_active": true,
+            "provider_add_product": true,
+            "have_size": false,
+            "have_color": true,
+            "parent": {
+              "id": 1,
+              "is_active": true,
+              "provider_add_product": true,
+              "have_size": false,
+              "have_color": true,
+              "parent": null,
+              "ordering": 1,
+              "label": "Electronics",
+              "slug": "electronics",
+              "desc": null,
+              "tag": null,
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 1,
+              "count_of_products": 0
+            },
+            "ordering": 1,
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "count_of_children": 0,
+            "count_of_products": 3,
+            "ar": {
+              "label": "جوالات",
+              "desc": null,
+              "slug": "phones",
+              "tag": null
+            },
+            "en": {
+              "label": "Phones",
+              "desc": null,
+              "slug": "phones",
+              "tag": null
+            }
+          },
+          {
+            "id": 3,
+            "is_active": true,
+            "provider_add_product": true,
+            "have_size": true,
+            "have_color": true,
+            "parent": null,
+            "ordering": 2,
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "count_of_children": 1,
+            "count_of_products": 1,
+            "ar": {
+              "label": "ملابس",
+              "desc": null,
+              "slug": "clothes",
+              "tag": null
+            },
+            "en": {
+              "label": "Clothes",
+              "desc": null,
+              "slug": "clothes",
+              "tag": null
+            }
+          },
+          {
+            "id": 4,
+            "is_active": true,
+            "provider_add_product": true,
+            "have_size": true,
+            "have_color": true,
+            "parent": {
+              "id": 3,
+              "is_active": true,
+              "provider_add_product": true,
+              "have_size": true,
+              "have_color": true,
+              "parent": null,
+              "ordering": 2,
+              "label": "Clothes",
+              "slug": "clothes",
+              "desc": null,
+              "tag": null,
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 1,
+              "count_of_products": 0
+            },
+            "ordering": 1,
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "count_of_children": 0,
+            "count_of_products": 1,
+            "ar": {
+              "label": "تيشيرتات",
+              "desc": null,
+              "slug": "t-shirts",
+              "tag": null
+            },
+            "en": {
+              "label": "T-Shirts",
+              "desc": null,
+              "slug": "t-shirts",
+              "tag": null
+            }
+          },
+          {
+            "id": 5,
+            "is_active": false,
+            "provider_add_product": false,
+            "have_size": false,
+            "have_color": false,
+            "parent": null,
+            "ordering": 3,
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "count_of_children": 0,
+            "count_of_products": 0,
+            "ar": {
+              "label": "مؤرشف",
+              "desc": null,
+              "slug": "archived",
+              "tag": null
+            },
+            "en": {
+              "label": "Archived",
+              "desc": null,
+              "slug": "archived",
+              "tag": null
+            }
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "have_size": false,
+            "have_color": true,
+            "label": "Electronics",
+            "slug": "electronics",
+            "children": [
+              {
+                "id": 2,
+                "have_size": false,
+                "have_color": true,
+                "label": "Phones",
+                "slug": "phones"
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "have_size": true,
+            "have_color": true,
+            "label": "Clothes",
+            "slug": "clothes",
+            "children": [
+              {
+                "id": 4,
+                "have_size": true,
+                "have_color": true,
+                "label": "T-Shirts",
+                "slug": "t-shirts"
+              }
+            ]
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "colors": [
+            {
+              "id": 1,
+              "name": "Black",
+              "hex": "#000000",
+              "image": "",
+              "ordering": 1
+            },
+            {
+              "id": 2,
+              "name": "White",
+              "hex": "#FFFFFF",
+              "image": "",
+              "ordering": 2
+            }
+          ],
+          "sizes": [],
+          "features": [
+            {
+              "id": 1,
+              "name": "Storage",
+              "is_active": true,
+              "ordering": 1,
+              "categories": [
+                {
+                  "id": 2,
+                  "is_active": true,
+                  "provider_add_product": true,
+                  "have_size": false,
+                  "have_color": true,
+                  "parent": {
+                    "id": 1,
+                    "is_active": true,
+                    "provider_add_product": true,
+                    "have_size": false,
+                    "have_color": true,
+                    "parent": null,
+                    "ordering": 1,
+                    "label": "Electronics",
+                    "slug": "electronics",
+                    "desc": null,
+                    "tag": null,
+                    "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                    "count_of_children": 1,
+                    "count_of_products": 0
+                  },
+                  "ordering": 1,
+                  "label": "Phones",
+                  "slug": "phones",
+                  "desc": null,
+                  "tag": null,
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "count_of_children": 0,
+                  "count_of_products": 3
+                }
+              ],
+              "values": [
+                {
+                  "id": 1,
+                  "value": "128GB",
+                  "ar": {
+                    "value": "128 جيجا"
+                  },
+                  "en": {
+                    "value": "128GB"
+                  }
+                },
+                {
+                  "id": 2,
+                  "value": "256GB",
+                  "ar": {
+                    "value": "256 جيجا"
+                  },
+                  "en": {
+                    "value": "256GB"
+                  }
+                }
+              ],
+              "ar": {
+                "name": "السعة"
+              },
+              "en": {
+                "name": "Storage"
+              }
+            }
+          ]
+        },
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "50"
+      },
+      "body": {
+        "data": {
+          "id": 1,
+          "is_active": true,
+          "provider_add_product": true,
+          "have_size": false,
+          "have_color": true,
+          "parent": null,
+          "ordering": 1,
+          "label": "Electronics",
+          "slug": "electronics",
+          "desc": null,
+          "tag": null,
+          "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+          "count_of_children": 1,
+          "count_of_products": 0
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    }
+  ]
+}

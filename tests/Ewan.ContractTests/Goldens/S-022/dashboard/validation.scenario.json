@@ -1,0 +1,12 @@
+{
+  "story": "S-022",
+  "routeId": "POST /api/dashboard/category",
+  "name": "dashboard-category-validation",
+  "seed": "full",
+  "steps": [
+    { "method": "POST", "path": "/api/dashboard/category", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": {} },
+    { "method": "POST", "path": "/api/dashboard/category", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "is_active": 3, "parent_id": 999, "ordering": "x", "ar": { "name": "ف" }, "en": { "name": "Phones", "desc": "d" } } },
+    { "method": "PATCH", "path": "/api/dashboard/category/1", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "parent_id": 1 } },
+    { "method": "POST", "path": "/api/dashboard/category", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "parent_id": 1, "have_color": 1, "ar": { "name": "فرعي" }, "en": { "name": "Sub" } } }
+  ]
+}

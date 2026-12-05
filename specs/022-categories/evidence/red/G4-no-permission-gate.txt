@@ -1,0 +1,30 @@
+failed Ewan.IntegrationTests.Categories.CategoryEndpointTests.Dashboard_routes_need_staff_with_the_category_permission(method: "GET", path: "/api/dashboard/category_tree") (940ms)
+  Expected (api.SendJsonAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.OK {value: 200}.
+failed Ewan.IntegrationTests.Categories.CategoryEndpointTests.Dashboard_routes_need_staff_with_the_category_permission(method: "POST", path: "/api/dashboard/category") (45ms)
+  Expected (api.SendJsonAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.UnprocessableEntity {value: 422}.
+failed Ewan.IntegrationTests.Categories.CategoryEndpointTests.Dashboard_routes_need_staff_with_the_category_permission(method: "PUT", path: "/api/dashboard/category/1") (47ms)
+  Expected (api.SendJsonAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.OK {value: 200}.
+failed Ewan.IntegrationTests.Categories.CategoryEndpointTests.Dashboard_routes_need_staff_with_the_category_permission(method: "GET", path: "/api/dashboard/get_all_main_category") (22ms)
+  Expected (api.SendJsonAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.OK {value: 200}.
+failed Ewan.IntegrationTests.Categories.CategoryEndpointTests.Dashboard_routes_need_staff_with_the_category_permission(method: "DELETE", path: "/api/dashboard/category/1") (48ms)
+  Expected (api.SendJsonAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.OK {value: 200}.
+failed Ewan.IntegrationTests.Categories.CategoryEndpointTests.Dashboard_routes_need_staff_with_the_category_permission(method: "GET", path: "/api/dashboard/category/1/get_root") (17ms)
+  Expected (api.SendJsonAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.NotFound {value: 404}.
+failed Ewan.IntegrationTests.Categories.CategoryEndpointTests.Dashboard_routes_need_staff_with_the_category_permission(method: "GET", path: "/api/dashboard/get_all_category") (18ms)
+  Expected (api.SendJsonAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.OK {value: 200}.
+failed Ewan.IntegrationTests.Categories.CategoryEndpointTests.Dashboard_routes_need_staff_with_the_category_permission(method: "GET", path: "/api/dashboard/category/1") (14ms)
+  Expected (api.SendJsonAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.NotFound {value: 404}.
+failed Ewan.IntegrationTests.Categories.CategoryEndpointTests.Dashboard_routes_need_staff_with_the_category_permission(method: "GET", path: "/api/dashboard/get_categories_features") (138ms)
+  Expected (api.SendJsonAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.OK {value: 200}.
+failed Ewan.IntegrationTests.Categories.CategoryEndpointTests.Dashboard_routes_need_staff_with_the_category_permission(method: "GET", path: "/api/dashboard/category") (24ms)
+  Expected (api.SendJsonAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.OK {value: 200}.
+failed Ewan.IntegrationTests.Categories.CategoryEndpointTests.Store_update_and_delete_follow_category_request (22ms)
+failed Ewan.IntegrationTests.Categories.CategoryEndpointTests.Show_counts_leaf_products_and_the_tree_root_and_main_lists_follow_laravel (11ms)
+failed Ewan.IntegrationTests.Categories.CategoryEndpointTests.Apps_and_providers_see_their_categories (21ms)
+  Expected main["data"]![0]!["sub_categories"]!.AsArray() not to be empty.
+failed Ewan.IntegrationTests.Categories.CategoryEndpointTests.Dashboard_index_lists_roots_or_children_with_laravels_unparenthesised_keyword (10ms)
+Test run summary: Failed!
+  total: 16
+  failed: 14
+  succeeded: 2
+Exit code: 2

@@ -1,0 +1,6 @@
+failed Ewan.IntegrationTests.Categories.CategoryEndpointTests.Show_counts_leaf_products_and_the_tree_root_and_main_lists_follow_laravel (168ms)
+Test run summary: Failed!
+  total: 16
+  failed: 1
+  succeeded: 15
+Exit code: 2

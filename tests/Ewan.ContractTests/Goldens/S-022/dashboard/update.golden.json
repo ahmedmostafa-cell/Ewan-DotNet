@@ -1,0 +1,49 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-05",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": {
+          "id": 1,
+          "is_active": true,
+          "provider_add_product": true,
+          "have_size": false,
+          "have_color": true,
+          "parent": null,
+          "ordering": 7,
+          "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+          "count_of_children": 1,
+          "count_of_products": 3,
+          "ar": {
+            "label": "إلكترونيات",
+            "desc": null,
+            "slug": "electronics",
+            "tag": null
+          },
+          "en": {
+            "label": "Electronics & More",
+            "desc": null,
+            "slug": "electronics",
+            "tag": null
+          }
+        },
+        "status": "success",
+        "message": "update successfully"
+      },
+      "sideEffects": []
+    }
+  ]
+}

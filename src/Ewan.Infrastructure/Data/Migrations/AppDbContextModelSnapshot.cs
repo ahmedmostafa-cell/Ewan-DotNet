@@ -428,6 +428,11 @@ namespace Ewan.Infrastructure.Data.Migrations
                         .HasColumnType("varchar(255)")
                         .HasColumnName("slug");
 
+                    b.Property<string>("Tag")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)")
+                        .HasColumnName("tag");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CategoryId", "Locale")

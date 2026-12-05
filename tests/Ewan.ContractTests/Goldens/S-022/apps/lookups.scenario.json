@@ -1,0 +1,19 @@
+{
+  "story": "S-022",
+  "routeId": "GET /api/client/main_category",
+  "name": "app-category-lookups",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": ["status", "message"],
+  "steps": [
+    { "method": "GET", "path": "/api/client/main_category", "headers": { "Accept": "application/json", "Accept-Language": "en" } },
+    { "method": "GET", "path": "/api/client/provider_categories/5", "headers": { "Accept": "application/json", "Accept-Language": "en" } },
+    { "method": "GET", "path": "/api/client/provider_categories/999", "headers": { "Accept": "application/json", "Accept-Language": "en" } },
+    { "method": "GET", "path": "/api/provider/categories", "headers": { "Accept": "application/json", "Accept-Language": "en" } },
+    { "method": "GET", "path": "/api/provider/categories/1", "headers": { "Accept": "application/json", "Accept-Language": "en" } },
+    { "method": "GET", "path": "/api/provider/categories", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:5}}" } },
+    { "method": "GET", "path": "/api/provider/provider/categories", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:5}}" } },
+    { "method": "GET", "path": "/api/provider/provider/categories/1", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:5}}" } },
+    { "method": "GET", "path": "/api/provider/provider_clients", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:5}}" } }
+  ]
+}
