@@ -40,7 +40,7 @@ public static partial class LaravelValidator
     private static readonly HashSet<string> Implicit = new(StringComparer.Ordinal) { "Required" };
     private static readonly HashSet<string> Known = new(StringComparer.Ordinal)
     {
-        "Required", "Nullable", "String", "Numeric", "DigitsBetween", "In", "File", "Array", "Min", "Between", "Unique", "Exists",
+        "Required", "Nullable", "String", "Numeric", "Integer", "Url", "Email", "DigitsBetween", "In", "File", "Array", "Min", "Max", "Between", "Unique", "Exists",
     };
 
     public static async Task ValidateAsync(
@@ -118,12 +118,16 @@ public static partial class LaravelValidator
         "Nullable" => true,
         "String" => value is string,
         "Numeric" => IsNumeric(value),
+        "Integer" => value is long or int || (value is string integer && PhpInt().IsMatch(integer)),
+        "Url" => value is string url && Uri.TryCreate(url, UriKind.Absolute, out var uri) && uri.Scheme is "http" or "https" or "ftp" or "ftps" && uri.Host.Length > 0,
+        "Email" => value is string email && IsEmail(email),
         "DigitsBetween" => Text(value) is var digits && !NonDigit().IsMatch(digits)
                            && digits.Length >= Number(parameters, 0) && digits.Length <= Number(parameters, 1),
         "In" => !IsArray(value) && parameters.Contains(Text(value), StringComparer.Ordinal),
         "File" => value is UploadedFileContent { IsValid: true },
         "Array" => IsArray(value),
         "Min" => Size(value, rules) >= Number(parameters, 0),
+        "Max" => Size(value, rules) <= Number(parameters, 0),
         "Between" => Size(value, rules) is var size && size >= Number(parameters, 0) && size <= Number(parameters, 1),
         _ => check is null // Unique / Exists: Parse admits only the known rules
             ? throw new InvalidOperationException($"rule {rule.ToLowerInvariant()} on '{attribute}' needs a database check")
@@ -133,7 +137,7 @@ public static partial class LaravelValidator
     /// <summary><c>getSize</c>: numeric value under a numeric rule, array count, file KB, else string length.</summary>
     private static double Size(object? value, List<(string Rule, string[] Parameters)> rules) => value switch
     {
-        _ when IsNumeric(value) && rules.Any(r => r.Rule == "Numeric") => double.Parse(Text(value).Trim(), NumberStyles.Float, CultureInfo.InvariantCulture),
+        _ when IsNumeric(value) && rules.Any(r => r.Rule is "Numeric" or "Integer") => double.Parse(Text(value).Trim(), NumberStyles.Float, CultureInfo.InvariantCulture),
         UploadedFileContent file => file.Length / 1024.0,
         IEnumerable items and not string => items.Cast<object?>().Count(),
         _ => Text(value).EnumerateRunes().Count(),
@@ -146,6 +150,19 @@ public static partial class LaravelValidator
         string text => NumericString().IsMatch(text),
         _ => false,
     };
+
+    /// <summary>The <c>email</c> rule (RFC validation): one <c>@</c>, a non-empty local part and domain, no spaces.</summary>
+    private static bool IsEmail(string text)
+    {
+        try
+        {
+            return new System.Net.Mail.MailAddress(text).Address == text;
+        }
+        catch (FormatException)
+        {
+            return false;
+        }
+    }
 
     private static bool IsArray(object? value) => value is IEnumerable and not string;
 
@@ -172,6 +189,10 @@ public static partial class LaravelValidator
 
     [GeneratedRegex(@"^[ \t\n\r\v\f]*[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?[ \t\n\r\v\f]*$")]
     private static partial Regex NumericString();
+
+    /// <summary>PHP <c>FILTER_VALIDATE_INT</c>: optional sign, no leading zeros, surrounding whitespace allowed.</summary>
+    [GeneratedRegex(@"^[ \t\n\r\v]*[+-]?(0|[1-9][0-9]*)[ \t\n\r\v]*$")]
+    private static partial Regex PhpInt();
 
     [GeneratedRegex("[^0-9]")]
     private static partial Regex NonDigit();

@@ -1,0 +1,17 @@
+failed Ewan.IntegrationTests.Help.HelpEndpointTests.Help_pages_list_one_kind_by_ordering(app: "provider", page: "about", type: "about") (137ms)
+  Expected list.Body["data"]!.AsArray().Select(b => b!["id"]!.GetValue<long>()) to be equal to {7L, 1L, 2L}, but {1L, 2L, 7L} differs at index 0.
+failed Ewan.IntegrationTests.Help.HelpEndpointTests.Help_pages_list_one_kind_by_ordering(app: "provider", page: "terms", type: "terms") (27ms)
+  Expected list.Body["data"]!.AsArray().Select(b => b!["id"]!.GetValue<long>()) to be equal to {8L, 3L, 4L}, but {3L, 4L, 8L} differs at index 0.
+failed Ewan.IntegrationTests.Help.HelpEndpointTests.Help_pages_list_one_kind_by_ordering(app: "client", page: "terms", type: "terms") (17ms)
+  Expected list.Body["data"]!.AsArray().Select(b => b!["id"]!.GetValue<long>()) to be equal to {8L, 3L, 4L}, but {3L, 4L, 8L} differs at index 0.
+failed Ewan.IntegrationTests.Help.HelpEndpointTests.Help_pages_list_one_kind_by_ordering(app: "client", page: "policy", type: "privacy") (24ms)
+  Expected list.Body["data"]!.AsArray().Select(b => b!["id"]!.GetValue<long>()) to be equal to {9L, 5L, 6L}, but {5L, 6L, 9L} differs at index 0.
+failed Ewan.IntegrationTests.Help.HelpEndpointTests.Help_pages_list_one_kind_by_ordering(app: "provider", page: "policy", type: "privacy") (9ms)
+  Expected list.Body["data"]!.AsArray().Select(b => b!["id"]!.GetValue<long>()) to be equal to {9L, 5L, 6L}, but {5L, 6L, 9L} differs at index 0.
+failed Ewan.IntegrationTests.Help.HelpEndpointTests.Help_pages_list_one_kind_by_ordering(app: "client", page: "about", type: "about") (9ms)
+  Expected list.Body["data"]!.AsArray().Select(b => b!["id"]!.GetValue<long>()) to be equal to {7L, 1L, 2L}, but {1L, 2L, 7L} differs at index 0.
+Test run summary: Failed!
+  total: 12
+  failed: 6
+  succeeded: 6
+Exit code: 2

@@ -72,6 +72,8 @@ public class Contact : Entity
 
     public string? Email { get; set; }
 
+    public string? PhoneCode { get; set; }
+
     public string? Phone { get; set; }
 
     public string? Title { get; set; }

@@ -22,6 +22,10 @@ public interface IAppDb
 
     DbSet<ContentBlock> ContentBlocks { get; }
 
+    DbSet<Setting> Settings { get; }
+
+    DbSet<Contact> Contacts { get; }
+
     /// <summary>A database transaction (country + cascade writes are atomic).</summary>
     Task<IDbContextTransaction> BeginTransactionAsync(CancellationToken cancellationToken);
 

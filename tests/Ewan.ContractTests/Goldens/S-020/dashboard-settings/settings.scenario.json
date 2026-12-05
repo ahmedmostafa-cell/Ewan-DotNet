@@ -1,0 +1,12 @@
+{
+  "story": "S-020",
+  "routeId": "POST /api/dashboard/settings",
+  "name": "dashboard-settings",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": ["status", "message", "meta.per_page", "meta.current_page"],
+  "steps": [
+    { "method": "GET", "path": "/api/dashboard/settings", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "POST", "path": "/api/dashboard/settings", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "app_percentage": 12, "allowed_days_for_return": 7, "min_provider_wallet": 0, "facebook": "https://facebook.com/ewan", "lat": "24.7" } }
+  ]
+}

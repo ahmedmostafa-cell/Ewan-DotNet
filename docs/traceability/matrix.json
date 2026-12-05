@@ -863,7 +863,10 @@
     {
       "id": "route:GET /api/client/about",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-020/help/pages",
+        "test:HelpEndpointTests.Help_pages_list_one_kind_by_ordering"
+      ],
       "owner": "S-020",
       "source": "Api/Client/Help/SettingController@getAbout",
       "description": "GET /api/client/about behaves as Laravel (all branches)"
@@ -946,7 +949,10 @@
     {
       "id": "route:GET /api/client/contact",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-020/help/pages",
+        "test:HelpEndpointTests.Contact_info_and_return_policy_read_settings_as_strings"
+      ],
       "owner": "S-020",
       "source": "Api/Client/Help/SettingController@getContact",
       "description": "GET /api/client/contact behaves as Laravel (all branches)"
@@ -1082,7 +1088,10 @@
     {
       "id": "route:GET /api/client/policy",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-020/help/pages",
+        "test:HelpEndpointTests.Help_pages_list_one_kind_by_ordering"
+      ],
       "owner": "S-020",
       "source": "Api/Client/Help/SettingController@getPrivacy",
       "description": "GET /api/client/policy behaves as Laravel (all branches)"
@@ -1178,7 +1187,10 @@
     {
       "id": "route:GET /api/client/return_policy",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-020/help/pages",
+        "test:HelpEndpointTests.Contact_info_and_return_policy_read_settings_as_strings"
+      ],
       "owner": "S-020",
       "source": "Api/Client/Help/SettingController@getReturnPolicy",
       "description": "GET /api/client/return_policy behaves as Laravel (all branches)"
@@ -1186,7 +1198,10 @@
     {
       "id": "route:GET /api/client/terms",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-020/help/pages",
+        "test:HelpEndpointTests.Help_pages_list_one_kind_by_ordering"
+      ],
       "owner": "S-020",
       "source": "Api/Client/Help/SettingController@getTerms",
       "description": "GET /api/client/terms behaves as Laravel (all branches)"
@@ -1866,7 +1881,12 @@
     {
       "id": "route:GET /api/dashboard/settings",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-020/dashboard-settings/settings",
+        "golden:S-020/dashboard-settings/validation",
+        "test:HelpEndpointTests.Settings_page_and_store_answer_the_previous_settings_refreshed",
+        "test:HelpEndpointTests.Settings_need_staff_with_the_settings_permission"
+      ],
       "owner": "S-020",
       "source": "Api/Dashboard/Setting/SettingController@index",
       "description": "GET /api/dashboard/settings behaves as Laravel (all branches)"
@@ -1988,7 +2008,10 @@
     {
       "id": "route:GET /api/provider/about",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-020/help/pages",
+        "test:HelpEndpointTests.Help_pages_list_one_kind_by_ordering"
+      ],
       "owner": "S-020",
       "source": "Api/Provider/Help/SettingController@getAbout",
       "description": "GET /api/provider/about behaves as Laravel (all branches)"
@@ -2055,7 +2078,10 @@
     {
       "id": "route:GET /api/provider/contact",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-020/help/pages",
+        "test:HelpEndpointTests.Contact_info_and_return_policy_read_settings_as_strings"
+      ],
       "owner": "S-020",
       "source": "Api/Provider/Help/SettingController@getContact",
       "description": "GET /api/provider/contact behaves as Laravel (all branches)"
@@ -2164,7 +2190,10 @@
     {
       "id": "route:GET /api/provider/policy",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-020/help/pages",
+        "test:HelpEndpointTests.Help_pages_list_one_kind_by_ordering"
+      ],
       "owner": "S-020",
       "source": "Api/Provider/Help/SettingController@getPrivacy",
       "description": "GET /api/provider/policy behaves as Laravel (all branches)"
@@ -2268,7 +2297,10 @@
     {
       "id": "route:GET /api/provider/terms",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-020/help/pages",
+        "test:HelpEndpointTests.Help_pages_list_one_kind_by_ordering"
+      ],
       "owner": "S-020",
       "source": "Api/Provider/Help/SettingController@getTerms",
       "description": "GET /api/provider/terms behaves as Laravel (all branches)"
@@ -2476,7 +2508,10 @@
     {
       "id": "route:POST /api/client/contact",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-020/help/contact",
+        "test:HelpEndpointTests.Contact_messages_normalise_the_phone_and_take_the_users_id"
+      ],
       "owner": "S-020",
       "source": "Api/Client/Help/SettingController@contact",
       "description": "POST /api/client/contact behaves as Laravel (all branches)"
@@ -2884,7 +2919,12 @@
     {
       "id": "route:POST /api/dashboard/settings",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-020/dashboard-settings/settings",
+        "golden:S-020/dashboard-settings/validation",
+        "test:HelpEndpointTests.Settings_page_and_store_answer_the_previous_settings_refreshed",
+        "test:HelpEndpointTests.Settings_need_staff_with_the_settings_permission"
+      ],
       "owner": "S-020",
       "source": "Api/Dashboard/Setting/SettingController@store",
       "description": "POST /api/dashboard/settings behaves as Laravel (all branches)"
@@ -2985,7 +3025,10 @@
     {
       "id": "route:POST /api/provider/contact",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-020/help/contact",
+        "test:HelpEndpointTests.Contact_messages_normalise_the_phone_and_take_the_users_id"
+      ],
       "owner": "S-020",
       "source": "Api/Provider/Help/SettingController@contact",
       "description": "POST /api/provider/contact behaves as Laravel (all branches)"

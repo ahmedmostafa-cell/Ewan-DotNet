@@ -1,0 +1,7 @@
+failed Ewan.IntegrationTests.Help.HelpEndpointTests.Settings_page_and_store_answer_the_previous_settings_refreshed (289ms)
+  Expected data {{[id, 11], [key, lat], [value, 24.5]}, {[id, 10], [key, snapchat], [value, https://snapchat.com/ewan]}, {[id, 9], [key, youtube], [value, ]}, {[id, 8], [key, allowed_days_for_return], [value, 3]}, {[id, 7], [key, return_policy_ar], [value, سياسة]}, {[id, 6], [key, facebook], [value, https://facebook.com/ewan]}, {[id, 5], [key, min_provider_wallet], [value, -5]}, {[id, 4], [key, currency], [value, SAR]}, {[id, 3], [key, shipping_on], [value, city]}, {[id, 2], [key, app_percentage], [value, 9]}, {[id, 1], [key, vat_percentage], [value, 15]}} to not have any items matching (s.get_Item("key").GetValue() == "snapchat") because settings created by this request are not listed, but found {{[id, 10], [key, snapchat], [value, https://snapchat.com/ewan]}}.
+Test run summary: Failed!
+  total: 12
+  failed: 1
+  succeeded: 11
+Exit code: 2

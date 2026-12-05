@@ -1,0 +1,10 @@
+{
+  "story": "S-020",
+  "routeId": "POST /api/dashboard/settings",
+  "name": "dashboard-settings-validation",
+  "seed": "full",
+  "steps": [
+    { "method": "POST", "path": "/api/dashboard/settings", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": {} },
+    { "method": "POST", "path": "/api/dashboard/settings", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "app_percentage": "1.5", "allowed_days_for_return": -1, "min_provider_wallet": 5, "facebook": "facebook.com", "whatsapp": [], "lat": "north", "return_policy_ar": "ab" } }
+  ]
+}

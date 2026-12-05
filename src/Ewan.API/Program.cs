@@ -7,6 +7,7 @@ using Ewan.API.Endpoints.Cities;
 using Ewan.API.Endpoints.Content;
 using Ewan.API.Endpoints.Countries;
 using Ewan.API.Endpoints.Districts;
+using Ewan.API.Endpoints.Help;
 using Ewan.Application;
 using Ewan.Domain;
 using Ewan.Infrastructure;
@@ -38,6 +39,7 @@ app.MapCountries();
 app.MapCities();
 app.MapDistricts();
 app.MapContent();
+app.MapHelp();
 
 await app.RunAsync().ConfigureAwait(false);
 
