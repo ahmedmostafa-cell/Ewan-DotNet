@@ -1,0 +1,7 @@
+failed Ewan.IntegrationTests.Districts.DistrictEndpointTests.Provider_lists_a_citys_districts_latest_first (203ms)
+  Expected items.Select(d => d!["id"]!.GetValue<long>()) to be in descending order because latest() — seeded together, ties go to the higher id, but found {1L, 2L, 3L} where item at index 0 is in wrong order.
+Test run summary: Failed!
+  total: 11
+  failed: 1
+  succeeded: 10
+Exit code: 2

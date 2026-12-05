@@ -1,0 +1,89 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-05",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "city_id": [
+            "The حقل المدينة field is required."
+          ],
+          "ar.name": [
+            "The field dashboard.ar.name field is required."
+          ],
+          "en.name": [
+            "The field dashboard.en.name field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "city_id": [
+            "The selected حقل المدينة is invalid."
+          ],
+          "short_name": [
+            "The short name must be a string."
+          ],
+          "postal_code": [
+            "The postal code must be at least 4."
+          ],
+          "area": [
+            "The الاحداثيات must have at least 4 items."
+          ],
+          "ar.name": [
+            "The field dashboard.ar.name must be between 2 and 45 characters."
+          ],
+          "en.slug": [
+            "The en.slug must be between 2 and 45 characters."
+          ],
+          "area.0": [
+            "The area.0 must be an array."
+          ],
+          "area.1": [
+            "The area.1 must be an array."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    }
+  ]
+}

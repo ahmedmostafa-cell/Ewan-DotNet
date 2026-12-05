@@ -80,6 +80,19 @@ internal static class CountryResources
             ("created_at", Date(city.CreatedAtUtc)));
     }
 
+    /// <summary>
+    /// <c>Api/Dashboard/District/SimpleDistrictResource</c>: nested SimpleCityResource; <c>slug</c> always null (District
+    /// translates only <c>name</c>, so <c>$this-&gt;slug</c> reads a column that does not exist).
+    /// </summary>
+    public static PhpMap SimpleDistrict(Ewan.Application.Features.Cities.DistrictView district, string locale) => Php.Obj(
+        ("id", district.Id),
+        ("city", SimpleCity(district.City, locale)),
+        ("name", Nullable(district.Texts.GetValueOrDefault(locale).Name)),
+        ("slug", null),
+        ("short_name", Nullable(district.ShortName)),
+        ("postal_code", Nullable(district.PostalCode)),
+        ("created_at", Date(district.CreatedAtUtc)));
+
     /// <summary><c>getImageAttribute</c>: the stored file's public URL, else the dashboard cover asset.</summary>
     private static string Image(CountryView country, string root, IPublicDisk disk) =>
         country.ImageFile is { } file ? disk.Url("images/country/" + file, root) : root + "/" + DefaultImage;

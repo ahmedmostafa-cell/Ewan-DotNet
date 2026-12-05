@@ -1,0 +1,11 @@
+{
+  "story": "S-018",
+  "routeId": "POST /api/dashboard/districts",
+  "name": "dashboard-district-validation",
+  "seed": "full",
+  "steps": [
+    { "method": "POST", "path": "/api/dashboard/districts", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": {} },
+    { "method": "POST", "path": "/api/dashboard/districts", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "city_id": 999, "short_name": [], "postal_code": "2", "area": [1, 2], "ar": { "name": "ح" }, "en": { "name": "Olaya", "slug": "o" } } },
+    { "method": "PATCH", "path": "/api/dashboard/districts/999", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "short_name": "X", "city_id": 1, "ar": { "name": "حي" }, "en": { "name": "Hay" } } }
+  ]
+}

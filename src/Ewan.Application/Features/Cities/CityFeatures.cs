@@ -15,8 +15,20 @@ namespace Ewan.Application.Features.Cities;
 /// <summary>A city with its country (CityResource nests <c>SimpleCountryResource($this-&gt;country)</c>).</summary>
 public sealed record CityDetail(CityView City, CountryView Country);
 
-/// <summary>A district as <c>SimpleDistrictResource</c> reads it (with its city).</summary>
-public sealed record DistrictView(long Id, CityView City, IReadOnlyDictionary<string, string?> Names, DateTime CreatedAtUtc);
+/// <summary>A district as the district resources read it (with its city).</summary>
+public sealed record DistrictView(
+    long Id,
+    CityView City,
+    string? ShortName,
+    string? PostalCode,
+    IReadOnlyList<(double Lat, double Lng)> Area,
+    IReadOnlyDictionary<string, (string? Name, string? Slug)> Texts,
+    DateTime CreatedAtUtc)
+{
+    internal static DistrictView From(District district, CityView city) => new(
+        district.Id, city, district.ShortName, district.PostalCode, PhpInput.Points(district.Area),
+        district.Translations.ToDictionary(t => t.Locale, t => (t.Name, t.Slug), StringComparer.Ordinal), district.CreatedAt);
+}
 
 /// <summary>One page of cities (<c>paginate(10)</c>).</summary>
 public sealed record CityPage(IReadOnlyList<CityView> Items, long Total, int PerPage, int Page);
@@ -117,7 +129,7 @@ public sealed class CityHandlers(IAppDb db, IDbErrors errors, ISettings settings
         var view = CityView.From(city);
         var districts = await db.Districts.AsNoTracking().Include(d => d.Translations).Where(d => d.CityId == request.CityId).OrderBy(d => d.Id)
             .ToListAsync(cancellationToken).ConfigureAwait(false);
-        return districts.Select(d => new DistrictView(d.Id, view, d.Translations.ToDictionary(t => t.Locale, t => t.Name, StringComparer.Ordinal), d.CreatedAt)).ToList();
+        return districts.Select(d => DistrictView.From(d, view)).ToList();
     }
 
     public async ValueTask<CityDetail> Handle(SaveCity request, CancellationToken cancellationToken)

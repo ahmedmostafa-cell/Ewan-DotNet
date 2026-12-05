@@ -1,0 +1,7 @@
+failed Ewan.IntegrationTests.Districts.DistrictEndpointTests.Dashboard_reads_filter_by_keyword_and_city_and_show_the_new_fields (817ms)
+  Expected (api.SendJsonAsync(HttpMethod.Get, "/api/dashboard/districts?city_id=2", token)).Body["meta"]!["total"]!.GetValue<int>() to be 3, but found 18 (difference of 15).
+Test run summary: Failed!
+  total: 11
+  failed: 1
+  succeeded: 10
+Exit code: 2

@@ -1,0 +1,33 @@
+{
+  "story": "S-018",
+  "routeId": "PUT /api/dashboard/districts/{district}",
+  "name": "dashboard-district-update",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "data.short_name"
+  ],
+  "steps": [
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/districts/1",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "city_id": 1,
+        "short_name": "NR3",
+        "ar": {
+          "name": "شمال"
+        },
+        "en": {
+          "name": "North"
+        }
+      }
+    }
+  ]
+}

@@ -557,7 +557,10 @@
     {
       "id": "route:DELETE /api/dashboard/districts/{district}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "test:DistrictEndpointTests.Destroy_removes_unused_districts_and_refuses_used_ones",
+        "test:DistrictEndpointTests.Dashboard_routes_need_staff_with_the_districts_permission"
+      ],
       "owner": "S-018",
       "source": "Api/Dashboard/District/DistrictController@destroy",
       "description": "DELETE /api/dashboard/districts/{district} behaves as Laravel (all branches)"
@@ -1424,7 +1427,11 @@
     {
       "id": "route:GET /api/dashboard/districts",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-018/dashboard-districts/reads",
+        "test:DistrictEndpointTests.Dashboard_reads_filter_by_keyword_and_city_and_show_the_new_fields",
+        "test:DistrictEndpointTests.Dashboard_routes_need_staff_with_the_districts_permission"
+      ],
       "owner": "S-018",
       "source": "Api/Dashboard/District/DistrictController@index",
       "description": "GET /api/dashboard/districts behaves as Laravel (all branches)"
@@ -1432,7 +1439,11 @@
     {
       "id": "route:GET /api/dashboard/districts/{district}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-018/dashboard-districts/reads",
+        "test:DistrictEndpointTests.Dashboard_reads_filter_by_keyword_and_city_and_show_the_new_fields",
+        "test:DistrictEndpointTests.Dashboard_routes_need_staff_with_the_districts_permission"
+      ],
       "owner": "S-018",
       "source": "Api/Dashboard/District/DistrictController@show",
       "description": "GET /api/dashboard/districts/{district} behaves as Laravel (all branches)"
@@ -1440,7 +1451,11 @@
     {
       "id": "route:GET /api/dashboard/districts_without_pagination",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-018/dashboard-districts/reads",
+        "test:DistrictEndpointTests.Dashboard_reads_filter_by_keyword_and_city_and_show_the_new_fields",
+        "test:DistrictEndpointTests.Dashboard_routes_need_staff_with_the_districts_permission"
+      ],
       "owner": "S-018",
       "source": "Api/Dashboard/District/DistrictController@getDistrictsWithoutPagination",
       "description": "GET /api/dashboard/districts_without_pagination behaves as Laravel (all branches)"
@@ -1976,7 +1991,10 @@
     {
       "id": "route:GET /api/provider/city/{city_id}/districts",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-018/provider-districts/list",
+        "test:DistrictEndpointTests.Provider_lists_a_citys_districts_latest_first"
+      ],
       "owner": "S-018",
       "source": "Api/Provider/Help/DistrictController@index",
       "description": "GET /api/provider/city/{city_id}/districts behaves as Laravel (all branches)"
@@ -2679,7 +2697,11 @@
     {
       "id": "route:POST /api/dashboard/districts",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-018/dashboard-districts/validation",
+        "test:DistrictEndpointTests.Store_partial_update_and_null_handling",
+        "test:DistrictEndpointTests.Dashboard_routes_need_staff_with_the_districts_permission"
+      ],
       "owner": "S-018",
       "source": "Api/Dashboard/District/DistrictController@store",
       "description": "POST /api/dashboard/districts behaves as Laravel (all branches)"
@@ -3243,7 +3265,11 @@
     {
       "id": "route:PUT /api/dashboard/districts/{district}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-018/dashboard-districts/update",
+        "test:DistrictEndpointTests.Store_partial_update_and_null_handling",
+        "test:DistrictEndpointTests.Dashboard_routes_need_staff_with_the_districts_permission"
+      ],
       "owner": "S-018",
       "source": "Api/Dashboard/District/DistrictController@update",
       "description": "PUT /api/dashboard/districts/{district} behaves as Laravel (all branches)"

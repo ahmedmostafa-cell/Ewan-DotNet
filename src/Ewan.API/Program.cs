@@ -5,6 +5,7 @@ using Ewan.API.Compat.Input;
 using Ewan.API.Endpoints;
 using Ewan.API.Endpoints.Cities;
 using Ewan.API.Endpoints.Countries;
+using Ewan.API.Endpoints.Districts;
 using Ewan.Application;
 using Ewan.Domain;
 using Ewan.Infrastructure;
@@ -34,6 +35,7 @@ app.UseMiddleware<LaravelRouteMatchMiddleware>();
 app.MapHealth();
 app.MapCountries();
 app.MapCities();
+app.MapDistricts();
 
 await app.RunAsync().ConfigureAwait(false);
 
