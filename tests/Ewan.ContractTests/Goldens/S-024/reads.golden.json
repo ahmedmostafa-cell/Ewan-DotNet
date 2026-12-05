@@ -1,0 +1,328 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-05",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "name": "Storage",
+            "is_active": true,
+            "ordering": 1,
+            "categories": [
+              {
+                "id": 2,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": {
+                  "id": 1,
+                  "is_active": true,
+                  "provider_add_product": true,
+                  "have_size": false,
+                  "have_color": true,
+                  "parent": null,
+                  "ordering": 1,
+                  "label": "Electronics",
+                  "slug": "electronics",
+                  "desc": null,
+                  "tag": null,
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "count_of_children": 1,
+                  "count_of_products": 0
+                },
+                "ordering": 1,
+                "label": "Phones",
+                "slug": "phones",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 0,
+                "count_of_products": 3
+              }
+            ]
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/feature?page=1",
+          "last": "http://ewan.test/api/dashboard/feature?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/feature?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/feature",
+          "per_page": 15,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "name": "Storage",
+            "is_active": true,
+            "ordering": 1,
+            "categories": [
+              {
+                "id": 2,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": {
+                  "id": 1,
+                  "is_active": true,
+                  "provider_add_product": true,
+                  "have_size": false,
+                  "have_color": true,
+                  "parent": null,
+                  "ordering": 1,
+                  "label": "Electronics",
+                  "slug": "electronics",
+                  "desc": null,
+                  "tag": null,
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "count_of_children": 1,
+                  "count_of_products": 0
+                },
+                "ordering": 1,
+                "label": "Phones",
+                "slug": "phones",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 0,
+                "count_of_products": 3
+              }
+            ]
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/feature?page=1",
+          "last": "http://ewan.test/api/dashboard/feature?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/feature?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/feature",
+          "per_page": 15,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "data": [],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/feature?page=1",
+          "last": "http://ewan.test/api/dashboard/feature?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": null,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/feature?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/feature",
+          "per_page": 15,
+          "to": null,
+          "total": 0
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "data": {
+          "id": 1,
+          "name": "Storage",
+          "is_active": true,
+          "ordering": 1,
+          "categories": [
+            {
+              "id": 2,
+              "is_active": true,
+              "provider_add_product": true,
+              "have_size": false,
+              "have_color": true,
+              "parent": {
+                "id": 1,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": null,
+                "ordering": 1,
+                "label": "Electronics",
+                "slug": "electronics",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 1,
+                "count_of_products": 0
+              },
+              "ordering": 1,
+              "label": "Phones",
+              "slug": "phones",
+              "desc": null,
+              "tag": null,
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 0,
+              "count_of_products": 3
+            }
+          ],
+          "values": [
+            {
+              "id": 1,
+              "value": "128GB",
+              "ar": {
+                "value": "128 جيجا"
+              },
+              "en": {
+                "value": "128GB"
+              }
+            },
+            {
+              "id": 2,
+              "value": "256GB",
+              "ar": {
+                "value": "256 جيجا"
+              },
+              "en": {
+                "value": "256GB"
+              }
+            }
+          ],
+          "ar": {
+            "name": "السعة"
+          },
+          "en": {
+            "name": "Storage"
+          }
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    }
+  ]
+}

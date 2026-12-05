@@ -40,6 +40,8 @@ public interface IAppDb
 
     DbSet<Feature> Features { get; }
 
+    DbSet<FeatureValue> FeatureValues { get; }
+
     DbSet<Product> Products { get; }
 
     DbSet<ProductCategory> ProductCategories { get; }

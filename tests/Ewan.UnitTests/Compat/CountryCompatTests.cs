@@ -10,6 +10,16 @@ namespace Ewan.UnitTests.Compat;
 public sealed class CountryCompatTests
 {
     [Fact]
+    public void Wildcard_tails_are_filled_only_under_arrays()
+    {
+        var data = new LaravelValidationData(new LaravelInput(PhpFormParser.Parse(
+            [new("values[0][ar][value]", "1"), new("values[1][en]", "x"), new("values[2]", "y"), new("values[3][en][value]", "z")])));
+
+        data.Expand("values.*.en.value").Should().Equal("values.0.en.value", "values.3.en.value");
+        data.Expand("values.*.ar.value").Should().Equal("values.0.ar.value", "values.1.ar.value", "values.3.ar.value");
+    }
+
+    [Fact]
     public void Validation_data_reads_scalars_files_and_arrays_and_expands_wildcards()
     {
         var file = new UploadedFileContent("a.png", "image/png", [1]);
@@ -25,7 +35,8 @@ public sealed class CountryCompatTests
         var area = data.Value("area").Should().BeAssignableTo<IDictionary>().Subject;
         ((IDictionary)area["0"]!)["lat"].Should().Be("1");
         data.Expand("area.*.lat").Should().Equal("area.0.lat", "area.1.lat");
-        data.Expand("area.*.lng").Should().Equal("area.0.lng");
+        data.Expand("area.*.lng").Should().Equal(["area.0.lng", "area.1.lng"], "Laravel fills the missing tail of a wildcard with null");
+        data.Expand("tags.*.x").Should().BeEmpty("a scalar element is not filled");
         data.Expand("area.*").Should().Equal("area.0", "area.1");
         data.Expand("*").Should().Equal("name", "area", "tags", "image");
         data.Expand("name.*").Should().BeEmpty("a scalar has no elements");

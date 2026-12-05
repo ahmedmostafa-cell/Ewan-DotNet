@@ -1,0 +1,9 @@
+failed Ewan.UnitTests.Compat.CountryCompatTests.Validation_data_reads_scalars_files_and_arrays_and_expands_wildcards (195ms)
+  Expected data.Expand("area.*.lng") to be equal to {"area.0.lng", "area.1.lng"} because Laravel fills the missing tail of a wildcard with null, but {"area.0.lng"} contains 1 item(s) less.
+failed Ewan.UnitTests.Compat.CountryCompatTests.Wildcard_tails_are_filled_only_under_arrays (3ms)
+  Expected data.Expand("values.*.en.value") to be equal to {"values.0.en.value", "values.3.en.value"}, but {"values.3.en.value"} contains 1 item(s) less.
+Test run summary: Failed!
+  total: 12
+  failed: 2
+  succeeded: 10
+Exit code: 2

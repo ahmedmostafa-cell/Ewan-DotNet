@@ -1,0 +1,7 @@
+failed Ewan.IntegrationTests.Features.FeatureEndpointTests.Writes_follow_feature_request_and_upsert_values (1s 633ms)
+  Expected (api.SendJsonAsync(HttpMethod.Delete, $"/api/dashboard/feature/{id}/values/{foreign}", token)).Status to be HttpStatusCode.NotFound {value: 404} because the value must belong to the feature, but found HttpStatusCode.OK {value: 200}.
+Test run summary: Failed!
+  total: 9
+  failed: 1
+  succeeded: 8
+Exit code: 2

@@ -1,0 +1,7 @@
+failed Ewan.IntegrationTests.Features.FeatureEndpointTests.List_searches_whole_names_and_show_prints_values (300ms)
+  Expected (api.SendJsonAsync(HttpMethod.Get, "/api/dashboard/feature?keyword="+ Uri.EscapeDataString(name[..3]), token)).Body["data"]!.AsArray() to be empty because whereTranslationLike has no wildcards, but found at least one item {{[id, 3], [name, Unordered], [is_active, true], [ordering, 0], [categories, [
+Test run summary: Failed!
+  total: 9
+  failed: 1
+  succeeded: 8
+Exit code: 2

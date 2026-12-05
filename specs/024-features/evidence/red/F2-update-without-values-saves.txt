@@ -1,0 +1,7 @@
+failed Ewan.IntegrationTests.Features.FeatureEndpointTests.Writes_follow_feature_request_and_upsert_values (1s 492ms)
+  Expected noValues.Status to be HttpStatusCode.UnprocessableEntity {value: 422} because Laravel's foreach over a missing list fails the update, but found HttpStatusCode.OK {value: 200}.
+Test run summary: Failed!
+  total: 9
+  failed: 1
+  succeeded: 8
+Exit code: 2

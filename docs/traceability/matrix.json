@@ -583,7 +583,12 @@
     {
       "id": "route:DELETE /api/dashboard/feature/{feature}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-024/writes",
+        "golden:S-024/validation",
+        "test:FeatureEndpointTests.Writes_follow_feature_request_and_upsert_values",
+        "test:FeatureEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-024",
       "source": "Api/Dashboard/Feature/FeatureController@destroy",
       "description": "DELETE /api/dashboard/feature/{feature} behaves as Laravel (all branches)"
@@ -591,7 +596,12 @@
     {
       "id": "route:DELETE /api/dashboard/feature/{feature}/values/{value}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-024/writes",
+        "golden:S-024/validation",
+        "test:FeatureEndpointTests.Writes_follow_feature_request_and_upsert_values",
+        "test:FeatureEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-024",
       "source": "Api/Dashboard/Feature/FeatureController@deleteValue",
       "description": "DELETE /api/dashboard/feature/{feature}/values/{value} behaves as Laravel (all branches)"
@@ -1552,7 +1562,11 @@
     {
       "id": "route:GET /api/dashboard/feature",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-024/reads",
+        "test:FeatureEndpointTests.List_searches_whole_names_and_show_prints_values",
+        "test:FeatureEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-024",
       "source": "Api/Dashboard/Feature/FeatureController@index",
       "description": "GET /api/dashboard/feature behaves as Laravel (all branches)"
@@ -1560,7 +1574,11 @@
     {
       "id": "route:GET /api/dashboard/feature/{feature}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-024/reads",
+        "test:FeatureEndpointTests.List_searches_whole_names_and_show_prints_values",
+        "test:FeatureEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-024",
       "source": "Api/Dashboard/Feature/FeatureController@show",
       "description": "GET /api/dashboard/feature/{feature} behaves as Laravel (all branches)"
@@ -2889,7 +2907,12 @@
     {
       "id": "route:POST /api/dashboard/feature",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-024/writes",
+        "golden:S-024/validation",
+        "test:FeatureEndpointTests.Writes_follow_feature_request_and_upsert_values",
+        "test:FeatureEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-024",
       "source": "Api/Dashboard/Feature/FeatureController@store",
       "description": "POST /api/dashboard/feature behaves as Laravel (all branches)"
@@ -2897,7 +2920,12 @@
     {
       "id": "route:POST /api/dashboard/feature/{feature}/values",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-024/writes",
+        "golden:S-024/validation",
+        "test:FeatureEndpointTests.Writes_follow_feature_request_and_upsert_values",
+        "test:FeatureEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-024",
       "source": "Api/Dashboard/Feature/FeatureController@addValueToFeature",
       "description": "POST /api/dashboard/feature/{feature}/values behaves as Laravel (all branches)"
@@ -3495,7 +3523,12 @@
     {
       "id": "route:PUT /api/dashboard/feature/{feature}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-024/writes",
+        "golden:S-024/validation",
+        "test:FeatureEndpointTests.Writes_follow_feature_request_and_upsert_values",
+        "test:FeatureEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-024",
       "source": "Api/Dashboard/Feature/FeatureController@update",
       "description": "PUT /api/dashboard/feature/{feature} behaves as Laravel (all branches)"
