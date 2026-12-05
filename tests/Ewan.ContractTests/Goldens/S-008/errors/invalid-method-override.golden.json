@@ -16,8 +16,6 @@
       "body": {
         "message": "Bad hostname provided."
       },
-      "db": [],
-      "redis": [],
       "sideEffects": []
     },
     {
@@ -31,8 +29,6 @@
         "message": "الصفحة غير موجودة",
         "data": null
       },
-      "db": [],
-      "redis": [],
       "sideEffects": []
     }
   ]

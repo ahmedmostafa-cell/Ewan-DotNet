@@ -2,7 +2,7 @@ using Ewan.API.Compat.Auth;
 using Ewan.API.Compat.Input;
 using Ewan.Application.Errors;
 using Ewan.Application.Identity;
-using Ewan.Domain.Entities;
+using Ewan.Domain.Model;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 
@@ -32,7 +32,7 @@ public sealed class LaravelAuthTests
         var auth = Guard(Context(header: "Bearer " + Token(3)));
 
         (await auth.UserAsync(CancellationToken.None))!.FullName.Should().Be("Ahmed Client");
-        (await auth.RequireUserAsync(CancellationToken.None)).Id.Should().Be(3UL);
+        (await auth.RequireUserAsync(CancellationToken.None)).Id.Should().Be(3L);
         _users.Lookups.Should().Be(1);
     }
 

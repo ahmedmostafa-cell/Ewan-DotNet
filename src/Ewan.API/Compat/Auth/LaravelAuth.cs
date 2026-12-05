@@ -1,7 +1,7 @@
 using Ewan.API.Compat.Input;
 using Ewan.Application.Errors;
 using Ewan.Application.Identity;
-using Ewan.Domain.Entities;
+using Ewan.Domain.Model;
 
 namespace Ewan.API.Compat.Auth;
 
@@ -9,7 +9,7 @@ namespace Ewan.API.Compat.Auth;
 /// The request's <c>auth('api')</c> guard (tymon JWTGuard, design D10/D11): <see cref="UserAsync"/> is the optional
 /// <c>user()</c> (an absent, invalid, expired, revoked or foreign-subject token is a guest); <see cref="RequireUserAsync"/>
 /// is <c>auth:api</c> (401); <see cref="Login"/> is <c>JWTAuth::fromUser</c> + <c>login</c>; <see cref="LogoutAsync"/>
-/// blacklists the token forever in the store shared with Laravel. The user is resolved once per request.
+/// revokes the token forever (Ewan's own Redis keys, R-04). The user is resolved once per request (new schema).
 /// </summary>
 public sealed class LaravelAuth(
     IHttpContextAccessor accessor,
@@ -65,7 +65,7 @@ public sealed class LaravelAuth(
     {
         ArgumentNullException.ThrowIfNull(user);
         var jti = LaravelJwt.NewJti();
-        var token = LaravelJwt.Encode(LaravelJwt.UserClaims(RequestUrl(Context().Request), user.Id, clock.GetUtcNow(), jti), identity.JwtSecret);
+        var token = LaravelJwt.Encode(LaravelJwt.UserClaims(RequestUrl(Context().Request), checked((ulong)user.Id), clock.GetUtcNow(), jti), identity.JwtSecret);
         _resolved = true;
         _user = user;
         _token = new JwtDecodeResult(true, user.Id.ToString(System.Globalization.CultureInfo.InvariantCulture), jti, true, null);

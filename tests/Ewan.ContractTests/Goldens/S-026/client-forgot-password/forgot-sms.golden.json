@@ -22,22 +22,6 @@
           "code": 1111
         }
       },
-      "db": [
-        {
-          "table": "users",
-          "kind": "changed",
-          "key": "3",
-          "before": {
-            "reset_code": null,
-            "updated_at": "<timestamp>"
-          },
-          "after": {
-            "reset_code": "1111",
-            "updated_at": "<timestamp>"
-          }
-        }
-      ],
-      "redis": [],
       "sideEffects": [
         {
           "host": "api.oursms.com",

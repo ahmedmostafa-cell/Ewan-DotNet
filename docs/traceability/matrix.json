@@ -76,13 +76,12 @@
       "id": "compat:R05",
       "kind": "compat",
       "evidence": [
-        "test:RateLimitContractTests.Alternating_runtime_run_passed_on_the_shared_counter",
-        "test:RateLimitContractTests.Hits_write_laravels_counter_and_timer",
         "test:RateLimiterTests.Public_routes_count_per_client_ip_even_with_a_valid_token",
         "test:RateLimiterTests.Auth_routes_count_per_user_and_unauthenticated_requests_are_not_counted",
         "test:RateLimiterTests.Over_the_limit_is_laravels_429_which_ewan_renders_as_403",
         "test:ClientIpParityTests.Client_ip_matches_laravel",
-        "golden:S-016/client-countries/throttle-61"
+        "golden:S-016/client-countries/throttle-61",
+        "test:RedisKeysTests.Revocation_and_throttle_write_only_ewan_keys"
       ],
       "owner": "S-010",
       "source": "analysis/10-contract-reconciliation.md §7 rule 5",
@@ -283,9 +282,7 @@
         "test:IdentityParityTests.Provider_encoding_is_byte_identical",
         "test:IdentityParityTests.Validation_matches_tymon",
         "test:IdentityParityTests.Token_parsing_matches_tymon",
-        "test:RevocationContractTests.Container_replacement_run_passed_and_recorded_the_shared_key_layout",
-        "test:RevocationContractTests.Revocations_are_written_as_laravel_writes_them",
-        "test:RevocationContractTests.Revocations_written_by_laravel_and_the_export_are_honoured"
+        "test:RedisKeysTests.Revocation_and_throttle_write_only_ewan_keys"
       ],
       "owner": "S-009",
       "source": "analysis/10-contract-reconciliation.md §7 rule 23",
@@ -422,7 +419,6 @@
       "id": "compat:R35",
       "kind": "compat",
       "evidence": [
-        "test:WritePrimitivesParityTests.Primitive_matches_laravel",
         "test:LaravelAuthTests.Tokens_are_read_from_query_and_input_too"
       ],
       "owner": "S-014",

@@ -7,25 +7,16 @@ public sealed record Golden(GoldenMetadata Metadata, IReadOnlyList<StepResult> S
 
 public sealed record GoldenMetadata(string Source, string LaravelRef, string MySqlVersion, string RecordedAtUtc, string Seed);
 
-/// <summary>Everything observable about one request.</summary>
+/// <summary>
+/// What a consumer observes about one request (rev 4: the response contract) — status, contract headers, body and the
+/// push/SMS calls that reach users' phones. Database and Redis effects are verified by behaviour tests instead.
+/// </summary>
 public sealed record StepResult(
     int Status,
     IReadOnlyDictionary<string, string> Headers,
     JsonNode? Body,
     string? TextBody,
-    IReadOnlyList<RowChange> Db,
-    IReadOnlyList<RedisChange> Redis,
     IReadOnlyList<SideEffect> SideEffects);
-
-/// <summary>A row added, removed or changed in one table; values are canonical strings (null = SQL NULL).</summary>
-public sealed record RowChange(
-    string Table,
-    string Kind,
-    string Key,
-    IReadOnlyDictionary<string, string?>? Before,
-    IReadOnlyDictionary<string, string?>? After);
-
-public sealed record RedisChange(int Database, string Key, string Kind, string? Before, string? After);
 
 /// <summary>An outgoing call captured instead of being sent (push, SMS).</summary>
 public sealed record SideEffect(string Host, string Method, string Path, JsonNode? Body, string? TextBody);

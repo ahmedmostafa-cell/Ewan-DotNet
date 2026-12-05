@@ -35,8 +35,6 @@
         "status": "success",
         "message": ""
       },
-      "db": [],
-      "redis": [],
       "sideEffects": []
     }
   ]

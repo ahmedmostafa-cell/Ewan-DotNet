@@ -3,22 +3,20 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using Dapper;
-using Ewan.Application.Persistence;
 using Ewan.Application.SideEffects;
+using Ewan.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace Ewan.Infrastructure.SideEffects;
 
 /// <summary>
 /// origin/release <c>pushFcmNotes</c> + <c>send</c> + <c>getToken</c>: distinct Android then iOS device tokens of the
-/// users (same SQL as Laravel's query builder); per token a fresh Google OAuth token (service-account JWT, RS256) and an
+/// users (new schema <c>devices</c>; tokens are unique there), first-registered first; per token a fresh Google OAuth token (service-account JWT, RS256) and an
 /// FCM v1 POST with Laravel's payload; a send counts only on HTTP 200; network failures count 0. An OAuth network failure
 /// leaves the bearer empty (Laravel's <c>false</c>); an OAuth answer without <c>access_token</c> throws, as PHP does.
 /// </summary>
-public sealed class FcmPushNotifier(IEwanConnectionFactory connections, IHttpClientFactory http, LaravelServicesOptions options, TimeProvider clock) : IPushNotifier
+public sealed class FcmPushNotifier(AppDbContext db, IHttpClientFactory http, LaravelServicesOptions options, TimeProvider clock) : IPushNotifier
 {
-    internal const string DeviceTokensSql = "select distinct `device_token` from `devices` where `user_id` in @Ids and `type` = @Type";
-
     public async Task<int?> PushAsync(string? title, string? body, IReadOnlyCollection<ulong> userIds, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(userIds);
@@ -60,8 +58,12 @@ public sealed class FcmPushNotifier(IEwanConnectionFactory connections, IHttpCli
 
     private async Task<List<string>> TokensAsync(IReadOnlyCollection<ulong> userIds, string type, CancellationToken cancellationToken)
     {
-        await using var connection = await connections.OpenAsync(cancellationToken).ConfigureAwait(false);
-        return (await connection.QueryAsync<string>(new CommandDefinition(DeviceTokensSql, new { Ids = userIds, Type = type }, cancellationToken: cancellationToken)).ConfigureAwait(false)).ToList();
+        var ids = userIds.Where(id => id <= long.MaxValue).Select(id => (long)id).ToList();
+        return await db.Devices.AsNoTracking()
+            .Where(d => ids.Contains(d.UserId) && d.Type == type)
+            .OrderBy(d => d.Id)
+            .Select(d => d.DeviceToken)
+            .ToListAsync(cancellationToken).ConfigureAwait(false);
     }
 
     private async Task<int> SendAsync(JsonObject payload, CancellationToken cancellationToken)

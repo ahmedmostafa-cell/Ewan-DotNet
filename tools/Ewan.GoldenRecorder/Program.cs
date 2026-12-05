@@ -2,7 +2,7 @@ using Ewan.Golden;
 using Ewan.Golden.Model;
 using Ewan.GoldenRecorder;
 
-// Usage: dotnet run --project tools/Ewan.GoldenRecorder -- --laravel <path> [--ref origin/release] [--story S-016] [--scenario <file>] [--identity-protocol | --rate-limit-protocol | --storage-protocol | --primitives-protocol]
+// Usage: dotnet run --project tools/Ewan.GoldenRecorder -- --laravel <path> [--ref origin/release] [--story S-016] [--scenario <file>] [--storage-protocol]
 var options = Args.Parse(args);
 var repo = RepoRoot.Find();
 var schema = await File.ReadAllTextAsync(Path.Combine(repo, "db", "schema", "ewan-schema.provisional.sql")).ConfigureAwait(false);
@@ -15,36 +15,17 @@ var scenarios = options.Scenario is not null
         .Order(StringComparer.Ordinal).ToArray();
 Console.WriteLine($"{scenarios.Length} scenario(s)");
 
-await using var laravel = await LaravelTarget.StartAsync(options.Laravel, options.Ref, schema, CancellationToken.None).ConfigureAwait(false);
-if (args.Contains("--primitives-protocol"))
-{
-    // Design S-014: SQL + effects of the shared write paths.
-    return await PrimitivesProtocol.RunAsync(laravel, repo, SeedLoader.Read(seeds, "full"), CancellationToken.None).ConfigureAwait(false);
-}
-
+await using var laravel = await LaravelTarget.StartAsync(options.Laravel, options.Ref, schema, seeds, CancellationToken.None).ConfigureAwait(false);
 if (args.Contains("--storage-protocol"))
 {
     // Design D13/D25 cross-runtime storage test (S-011).
     return await StorageProtocol.RunAsync(laravel, repo, CancellationToken.None).ConfigureAwait(false);
 }
 
-if (args.Contains("--rate-limit-protocol"))
-{
-    // Design D26 alternating-runtime test (S-010); see laravel-compat/README.md.
-    return await RateLimitProtocol.RunAsync(laravel, repo, SeedLoader.Read(seeds, "full"), CancellationToken.None).ConfigureAwait(false);
-}
-
-if (options.IdentityProtocol)
-{
-    // Design D11 container-replacement test (S-009); see laravel-compat/README.md.
-    return await IdentityProtocol.RunAsync(laravel, repo, SeedLoader.Read(seeds, "full"), CancellationToken.None).ConfigureAwait(false);
-}
-
 foreach (var path in scenarios)
 {
     var scenario = GoldenFiles.ReadScenario(path);
-    var seed = SeedLoader.Read(seeds, scenario.Seed);
-    var steps = await ScenarioRunner.RunAsync(scenario, seed, laravel).ConfigureAwait(false);
+    var steps = await ScenarioRunner.RunAsync(scenario, laravel).ConfigureAwait(false);
     var golden = new Golden(
         new GoldenMetadata("laravel", laravel.LaravelRef, laravel.MySqlVersion, DateTime.UtcNow.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), scenario.Seed),
         steps);
@@ -54,7 +35,7 @@ foreach (var path in scenarios)
 
 return 0;
 
-internal sealed record Args(string Laravel, string Ref, string? Story, string? Scenario, bool IdentityProtocol)
+internal sealed record Args(string Laravel, string Ref, string? Story, string? Scenario)
 {
     public static Args Parse(string[] args)
     {
@@ -63,8 +44,7 @@ internal sealed record Args(string Laravel, string Ref, string? Story, string? S
             Value("--laravel") ?? throw new ArgumentException("--laravel <path to Ewan-Laravel checkout> is required"),
             Value("--ref") ?? "origin/release",
             Value("--story"),
-            Value("--scenario"),
-            args.Contains("--identity-protocol"));
+            Value("--scenario"));
     }
 }
 

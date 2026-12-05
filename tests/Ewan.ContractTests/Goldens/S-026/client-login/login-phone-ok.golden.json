@@ -36,48 +36,6 @@
         "status": "success",
         "message": ""
       },
-      "db": [
-        {
-          "table": "devices",
-          "kind": "added",
-          "key": "<id:devices#1>",
-          "after": {
-            "id": "<id:devices#1>",
-            "device_token": "fcm-token-golden-1",
-            "type": "android",
-            "user_id": "3",
-            "created_at": "<timestamp>",
-            "updated_at": "<timestamp>"
-          }
-        },
-        {
-          "table": "profiles",
-          "kind": "changed",
-          "key": "1",
-          "before": {
-            "last_login_at": "<timestamp>",
-            "updated_at": "<timestamp>"
-          },
-          "after": {
-            "last_login_at": "<timestamp>",
-            "updated_at": "<timestamp>"
-          }
-        },
-        {
-          "table": "users",
-          "kind": "changed",
-          "key": "3",
-          "before": {
-            "updated_at": "<timestamp>",
-            "locale": "ar"
-          },
-          "after": {
-            "updated_at": "<timestamp>",
-            "locale": null
-          }
-        }
-      ],
-      "redis": [],
       "sideEffects": []
     }
   ]

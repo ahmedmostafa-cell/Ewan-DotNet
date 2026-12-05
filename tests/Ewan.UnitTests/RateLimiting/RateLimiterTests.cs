@@ -5,7 +5,7 @@ using Ewan.API.Compat.Throttle;
 using Ewan.Application.Errors;
 using Ewan.Application.Identity;
 using Ewan.Application.RateLimiting;
-using Ewan.Domain.Entities;
+using Ewan.Domain.Model;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Features;

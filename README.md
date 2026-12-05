@@ -1,10 +1,12 @@
 # Ewan — .NET Backend
 
-.NET 10 rewrite of the Ewan marketplace backend (currently Laravel 8), delivered as a gradual, route-group-by-route-group switch-over behind a gateway, with **zero change** to the existing consumers (Flutter client app, Vue Admin, Vue Provider).
+.NET 10 rewrite of the Ewan marketplace backend (currently Laravel 8) on a new, clean database (revision 4: one deployment, no coexistence with Laravel). The existing consumers (Flutter client app, Vue Admin, Vue Provider) keep their URLs, request fields and response shapes; the only visible changes are permission refusals, new features and reviewed bug fixes, each documented in `frontend-handoff/`.
 
 ## Status
 
-Design approved 2026-12-04 (owner + Codex sign-off). Implementation starts with story **S-001** (scaffold).
+Revision 4 ([direction change](docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md)): Phase R (new schema, simulation seeder, roles & permissions, harness cleanup) → Phase P (port the APIs) → Phase F (new features). Work is local; deployment is out of scope for now.
+
+Goldens are recorded from Laravel (legacy schema and SQL seeds under `db/schema` and `tests/Ewan.ContractTests/Seeds` are **recorder inputs only**) and replayed against .NET on the new schema, comparing the response contract (status, contract headers, body — exact or `shape` — and push/SMS payloads).
 
 ## Documentation (source of truth — lives in this repo)
 

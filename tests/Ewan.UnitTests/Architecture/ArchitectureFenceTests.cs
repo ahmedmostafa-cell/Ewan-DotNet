@@ -13,7 +13,6 @@ public sealed class ArchitectureFenceTests
         ["Ewan.Application"] = ["Ewan.Domain"],
         ["Ewan.Infrastructure"] = ["Ewan.Application"],
         ["Ewan.API"] = ["Ewan.Application", "Ewan.Infrastructure"],
-        ["Ewan.Gateway"] = [],
     };
 
     // Transitive closure used for the compiled-assembly check.
@@ -23,7 +22,6 @@ public sealed class ArchitectureFenceTests
         ["Ewan.Application"] = ["Ewan.Domain"],
         ["Ewan.Infrastructure"] = ["Ewan.Application", "Ewan.Domain"],
         ["Ewan.API"] = ["Ewan.Application", "Ewan.Infrastructure", "Ewan.Domain"],
-        ["Ewan.Gateway"] = [],
     };
 
     [Fact]
@@ -41,7 +39,6 @@ public sealed class ArchitectureFenceTests
     [InlineData("Ewan.Application")]
     [InlineData("Ewan.Infrastructure")]
     [InlineData("Ewan.API")]
-    [InlineData("Ewan.Gateway")]
     public void Declared_project_references_follow_the_layer_rules(string project)
     {
         var csproj = Path.Combine(RepoPaths.Src, project, project + ".csproj");
@@ -66,13 +63,5 @@ public sealed class ArchitectureFenceTests
             .ToList();
 
         referenced.Should().OnlyContain(n => AllowedCompiled[project].Contains(n), $"{project} compiled against a forbidden layer");
-    }
-
-    [Fact]
-    public void Gateway_assembly_references_no_ewan_layer()
-    {
-        typeof(Ewan.Gateway.GatewayAssemblyMarker).Assembly.GetReferencedAssemblies()
-            .Select(a => a.Name!)
-            .Should().NotContain(n => n.StartsWith("Ewan.", StringComparison.Ordinal));
     }
 }

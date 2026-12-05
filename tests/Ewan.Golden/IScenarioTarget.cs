@@ -1,6 +1,4 @@
-using System.Data.Common;
 using Ewan.Golden.Model;
-using StackExchange.Redis;
 
 namespace Ewan.Golden;
 
@@ -9,12 +7,8 @@ public interface IScenarioTarget
 {
     HttpClient Http { get; }
 
-    Task<DbConnection> OpenDatabaseAsync(CancellationToken cancellationToken);
-
-    IConnectionMultiplexer Redis { get; }
-
-    /// <summary>Resets database (schema + seed), Redis and per-runtime caches before a scenario.</summary>
-    Task ResetAsync(string seedSql, CancellationToken cancellationToken);
+    /// <summary>Resets the target's data to the scenario's named seed (each side resolves the name for its own schema).</summary>
+    Task ResetAsync(string seed, CancellationToken cancellationToken);
 
     /// <summary>Outgoing calls captured since the previous call to this method.</summary>
     Task<IReadOnlyList<SideEffect>> DrainSideEffectsAsync(CancellationToken cancellationToken);

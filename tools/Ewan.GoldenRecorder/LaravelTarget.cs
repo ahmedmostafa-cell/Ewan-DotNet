@@ -27,6 +27,7 @@ internal sealed class LaravelTarget : IScenarioTarget, IAsyncDisposable
 {
     private const int LaravelPort = 8080;
     private readonly string _schemaSql;
+    private readonly string _seedsDirectory;
     private INetwork _network = null!;
     private MySqlContainer _mysql = null!;
     private RedisContainer _redis = null!;
@@ -36,7 +37,11 @@ internal sealed class LaravelTarget : IScenarioTarget, IAsyncDisposable
     private string _context = "";
     private string _imageTag = "";
 
-    private LaravelTarget(string schemaSql) => _schemaSql = schemaSql;
+    private LaravelTarget(string schemaSql, string seedsDirectory)
+    {
+        _schemaSql = schemaSql;
+        _seedsDirectory = seedsDirectory;
+    }
 
     public HttpClient Http { get; private set; } = null!;
 
@@ -46,9 +51,9 @@ internal sealed class LaravelTarget : IScenarioTarget, IAsyncDisposable
 
     public string MySqlVersion { get; private set; } = "";
 
-    public static async Task<LaravelTarget> StartAsync(string laravelPath, string gitRef, string schemaSql, CancellationToken ct)
+    public static async Task<LaravelTarget> StartAsync(string laravelPath, string gitRef, string schemaSql, string seedsDirectory, CancellationToken ct)
     {
-        var target = new LaravelTarget(schemaSql);
+        var target = new LaravelTarget(schemaSql, seedsDirectory);
         await target.InitializeAsync(laravelPath, gitRef, ct).ConfigureAwait(false);
         return target;
     }
@@ -97,7 +102,7 @@ internal sealed class LaravelTarget : IScenarioTarget, IAsyncDisposable
     }
 
     /// <summary>
-    /// Container replacement (design D11 test): stops the running Laravel container and starts one built from the
+    /// Container replacement (storage protocol): stops the running Laravel container and starts one built from the
     /// same source with <paramref name="patch"/> applied to a copy of the build context (Laravel's own Dockerfile,
     /// so the autoloader sees new classes), on the same network, MySQL and Redis.
     /// </summary>
@@ -200,15 +205,17 @@ internal sealed class LaravelTarget : IScenarioTarget, IAsyncDisposable
         }
     }
 
-    public async Task<DbConnection> OpenDatabaseAsync(CancellationToken cancellationToken)
+    private async Task<DbConnection> OpenDatabaseAsync(CancellationToken cancellationToken)
     {
-        var connection = new MySqlConnection(HarnessConnection.Options(_mysql.GetConnectionString()));
+        var connection = new MySqlConnection(_mysql.GetConnectionString());
         await connection.OpenAsync(cancellationToken).ConfigureAwait(false);
         return connection;
     }
 
-    public async Task ResetAsync(string seedSql, CancellationToken cancellationToken)
+    /// <summary>Recreates Laravel's database: the legacy provisional schema plus the named SQL seed (Laravel recording inputs).</summary>
+    public async Task ResetAsync(string seed, CancellationToken cancellationToken)
     {
+        var seedSql = SeedLoader.Read(_seedsDirectory, seed);
         var admin = new MySqlConnectionStringBuilder(_mysql.GetConnectionString()) { Database = "", AllowUserVariables = true };
         await using (var connection = new MySqlConnection(admin.ConnectionString))
         {

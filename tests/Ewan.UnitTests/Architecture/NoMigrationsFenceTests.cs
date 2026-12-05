@@ -1,5 +1,4 @@
 using Ewan.Infrastructure.Data;
-using Ewan.Infrastructure.Persistence;
 using Ewan.UnitTests.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
@@ -9,7 +8,7 @@ namespace Ewan.UnitTests.Architecture;
 
 /// <summary>
 /// Constitution III (2.0.0, rev 4): migrations exist only for the new schema (<see cref="AppDbContext"/>) and only in
-/// <c>src/Ewan.Infrastructure/Data/Migrations</c>; the legacy Laravel-schema context stays migration-free.
+/// <c>src/Ewan.Infrastructure/Data/Migrations</c>.
 /// </summary>
 [Trait("Category", "S001")]
 [Trait("Category", "R01")]
@@ -24,7 +23,7 @@ public sealed class NoMigrationsFenceTests
     }
 
     [Fact]
-    public void Every_migration_belongs_to_the_new_schema_and_none_to_the_legacy_context()
+    public void Every_migration_belongs_to_the_new_schema()
     {
         var assemblies = new[]
         {
@@ -43,7 +42,7 @@ public sealed class NoMigrationsFenceTests
         {
             t.Namespace.Should().Be("Ewan.Infrastructure.Data.Migrations");
             t.GetCustomAttributes(typeof(DbContextAttribute), false).Cast<DbContextAttribute>()
-                .Should().ContainSingle().Which.ContextType.Should().Be<AppDbContext>().And.NotBe<EwanDbContext>();
+                .Should().ContainSingle().Which.ContextType.Should().Be<AppDbContext>();
         });
     }
 }

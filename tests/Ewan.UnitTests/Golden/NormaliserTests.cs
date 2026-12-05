@@ -10,8 +10,8 @@ namespace Ewan.UnitTests.Golden;
 [Trait("Category", "S003")]
 public sealed class NormaliserTests
 {
-    private static StepResult Step(string body, IReadOnlyList<RowChange>? db = null) =>
-        new(200, new Dictionary<string, string>(), JsonNode.Parse(body), null, db ?? [], [], []);
+    private static StepResult Step(string body) =>
+        new(200, new Dictionary<string, string>(), JsonNode.Parse(body), null, []);
 
     private static string Normalise(StepResult step, params NormalisationRule[] rules) =>
         CanonicalJson.Write(new Normaliser(RecordingEnvironment.JwtSecret).Normalise(step, 0, rules).Body);
@@ -78,44 +78,23 @@ public sealed class NormaliserTests
             .Should().Throw<NormalisationException>();
 
     [Fact]
-    public void New_ids_correlate_between_db_and_body()
+    public void New_ids_are_masked_and_correlated_by_value()
     {
-        var added = new RowChange("orders", "added", "41", null, new Dictionary<string, string?> { ["id"] = "41", ["created_at"] = "2026-12-04 10:00:00" });
-        var normalised = new Normaliser(RecordingEnvironment.JwtSecret)
-            .Normalise(Step("""{"data":{"id":41}}""", [added]), 0, [new NormalisationRule("data.id", "newId", "orders")]);
+        var rules = new[] { new NormalisationRule("data.id", "newId", "orders"), new NormalisationRule("data.again", "newId", "orders"), new NormalisationRule("data.other", "newId", "orders") };
 
-        normalised.Db[0].Key.Should().Be("<id:orders#1>");
-        normalised.Db[0].After!["id"].Should().Be("<id:orders#1>");
-        normalised.Db[0].After!["created_at"].Should().Be("<timestamp>");
-        CanonicalJson.Write(normalised.Body).Should().Contain("\"<id:orders#1>\"");
+        Normalise(Step("""{"data":{"id":41,"again":41,"other":42}}"""), rules)
+            .Should().Contain("\"id\": \"<id:orders#1>\"").And.Contain("\"again\": \"<id:orders#1>\"").And.Contain("\"other\": \"<id:orders#2>\"");
     }
 
-    [Theory]
-    [InlineData("""{"data":{"id":99}}""")]
-    [InlineData("""{"data":{"id":"41"}}""")]
-    public void Uncorrelated_or_retyped_ids_fail(string body)
-    {
-        var added = new RowChange("orders", "added", "41", null, new Dictionary<string, string?> { ["id"] = "41" });
-        var act = () => new Normaliser(RecordingEnvironment.JwtSecret)
-            .Normalise(Step(body, [added]), 0, [new NormalisationRule("data.id", "newId", "orders")]);
-
-        act.Should().Throw<NormalisationException>();
-    }
+    [Fact]
+    public void A_retyped_id_fails() =>
+        FluentActions.Invoking(() => Normalise(Step("""{"data":{"id":"41"}}"""), new NormalisationRule("data.id", "newId", "orders")))
+            .Should().Throw<NormalisationException>();
 
     [Fact]
     public void New_id_rule_requires_a_table() =>
         FluentActions.Invoking(() => Normalise(Step("""{"id":1}"""), new NormalisationRule("id", "newId")))
             .Should().Throw<NormalisationException>();
-
-    [Fact]
-    public void Bad_db_timestamp_fails_and_zero_date_is_accepted()
-    {
-        var bad = new RowChange("t", "changed", "1", new Dictionary<string, string?> { ["updated_at"] = "x" }, new Dictionary<string, string?> { ["updated_at"] = "0000-00-00 00:00:00" });
-        FluentActions.Invoking(() => new Normaliser("s").Normalise(Step("{}", [bad]), 0, [])).Should().Throw<NormalisationException>();
-
-        var zero = bad with { Before = null };
-        new Normaliser("s").Normalise(Step("{}", [zero]), 0, []).Db[0].After!["updated_at"].Should().Be("<timestamp>");
-    }
 
     [Fact]
     public void Generated_file_names_correlate_inside_urls()
@@ -158,11 +137,8 @@ public sealed class NormaliserTests
     }
 
     [Fact]
-    public void Removed_rows_keep_their_key_and_arguments_are_checked()
+    public void Arguments_are_checked()
     {
-        var removed = new RowChange("t", "removed", "5", new Dictionary<string, string?> { ["id"] = "5", ["read_at"] = null }, null);
-        new Normaliser("s").Normalise(Step("{}", [removed]), 0, []).Db[0].Key.Should().Be("5");
-
         FluentActions.Invoking(() => new Normaliser("s").Normalise(null!, 0, [])).Should().Throw<ArgumentNullException>();
         FluentActions.Invoking(() => new Normaliser("s").Normalise(Step("{}"), 0, null!)).Should().Throw<ArgumentNullException>();
     }

@@ -2,7 +2,6 @@ using Ewan.API;
 using Ewan.Application;
 using Ewan.Domain;
 using Ewan.Infrastructure;
-using Ewan.Infrastructure.Persistence.Session;
 using Mediator;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -44,14 +43,14 @@ public sealed class LayerRegistrationTests
     }
 
     [Fact]
-    public void AddInfrastructure_registers_the_session_interceptor_once()
+    public void AddInfrastructure_registers_the_database_context_once()
     {
         var services = new ServiceCollection();
 
         services.AddInfrastructure(EmptyConfig).Should().BeSameAs(services);
         services.AddInfrastructure(EmptyConfig);
 
-        services.Count(d => d.ServiceType == typeof(LaravelSessionInterceptor)).Should().Be(1);
+        services.Count(d => d.ServiceType == typeof(Ewan.Infrastructure.Data.AppDbContext)).Should().Be(1);
     }
 
     [Fact]

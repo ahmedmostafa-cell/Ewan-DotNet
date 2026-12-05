@@ -19,7 +19,7 @@ public sealed class DashboardAuthorizationFilter(DashboardGate gate, LaravelAuth
         await gate.CheckAsync(
             http.Request.Method,
             pattern is null ? null : "/" + pattern.TrimStart('/'),
-            async ct => (await auth.RequireUserAsync(ct)).Id,
+            async ct => checked((ulong)(await auth.RequireUserAsync(ct)).Id),
             http.RequestAborted);
         return await next(context);
     }

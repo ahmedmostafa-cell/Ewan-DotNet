@@ -1,34 +1,21 @@
-using Dapper;
-using Ewan.Application.Persistence;
 using Ewan.Application.SideEffects;
+using Ewan.Domain.Model;
+using Ewan.Infrastructure.Data;
 
 namespace Ewan.Infrastructure.SideEffects;
 
 /// <summary>
-/// Laravel's DatabaseChannel row: uuid v4 id, the notification class, <c>App\Models\User</c>, the user id, the
-/// <c>toDatabase()</c> JSON, unread, created/updated now in the app timezone (Asia/Riyadh).
+/// Laravel's DatabaseChannel row on the new schema: a v4 uuid, the notification class, the user, the
+/// <c>toDatabase()</c> JSON, unread; created/updated are stamped (UTC) by the timestamp interceptor.
 /// </summary>
-public sealed class NotificationWriter(IEwanConnectionFactory connections, TimeProvider clock) : INotificationWriter
+public sealed class NotificationWriter(AppDbContext db) : INotificationWriter
 {
-    internal const string Sql = "insert into `notifications` (`id`, `type`, `notifiable_type`, `notifiable_id`, `data`, `read_at`, `created_at`, `updated_at`) values (@Id, @Type, @NotifiableType, @NotifiableId, @Data, null, @Now, @Now)";
-
-    private static readonly TimeZoneInfo Riyadh = TimeZoneInfo.FindSystemTimeZoneById("Asia/Riyadh");
-
     public async Task WriteAsync(string notificationType, ulong userId, string dataJson, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(notificationType);
         ArgumentNullException.ThrowIfNull(dataJson);
-        var now = TimeZoneInfo.ConvertTime(clock.GetUtcNow(), Riyadh).DateTime;
-        now = now.AddTicks(-(now.Ticks % TimeSpan.TicksPerSecond));
-        await using var connection = await connections.OpenAsync(cancellationToken).ConfigureAwait(false);
-        await connection.ExecuteAsync(new CommandDefinition(Sql, new
-        {
-            Id = Guid.NewGuid().ToString("D"),
-            Type = notificationType,
-            NotifiableType = @"App\Models\User",
-            NotifiableId = userId,
-            Data = dataJson,
-            Now = now,
-        }, cancellationToken: cancellationToken)).ConfigureAwait(false);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(userId, (ulong)long.MaxValue);
+        db.Notifications.Add(new Notification { Uuid = Guid.NewGuid(), UserId = (long)userId, Type = notificationType, Data = dataJson });
+        await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
     }
 }

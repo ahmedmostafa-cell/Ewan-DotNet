@@ -1,0 +1,29 @@
+Running tests from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+failed Ewan.UnitTests.Golden.ShapeComparisonTests.Kinds_and_keys_are_contract (377ms)
+  from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+  Expected Differences(Shape, golden, Json("""{"status":true,"data":{"id":1,"items":[{"n":1}],"extra":0}}""")) to be equal to {"body:data.extra <absent>->present"}, but found empty collection.
+    at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at AwesomeAssertions.Execution.GivenSelector`1.FailWith(String message, Object[] args)
+    at AwesomeAssertions.Execution.GivenSelector`1.FailWith(String message)
+    at AwesomeAssertions.Execution.GivenSelectorExtensions.AssertEitherCollectionIsNotEmpty[T](GivenSelector`1 givenSelector, Int32 length)
+    at AwesomeAssertions.Execution.GivenSelectorExtensions.AssertCollectionsHaveSameCount[T](GivenSelector`1 givenSelector, Int32 length)
+    at AwesomeAssertions.Collections.GenericCollectionAssertions`3.<>c__DisplayClass104_0`1.<AssertSubjectEquality>b__0(AssertionChain chain)
+    at AwesomeAssertions.Execution.AssertionChain.WithExpectation(String message, Action`1 chain, Object[] args)
+    at AwesomeAssertions.Execution.AssertionChain.WithExpectation(String message, Object arg1, Action`1 chain)
+    at AwesomeAssertions.Collections.GenericCollectionAssertions`3.AssertSubjectEquality[TExpectation](IEnumerable`1 expectation, Func`3 equalityComparison, String because, Object[] becauseArgs)
+    at AwesomeAssertions.Collections.GenericCollectionAssertions`3.Equal(IEnumerable`1 expected, String because, Object[] becauseArgs)
+    at AwesomeAssertions.Collections.StringCollectionAssertions`2.Equal(String[] expected)
+    at Ewan.UnitTests.Golden.ShapeComparisonTests.Kinds_and_keys_are_contract() in D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\Golden\ShapeComparisonTests.cs:37
+    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 1 error(s) (1s 767ms)
+Exit code: 2
+
+Test run summary: Failed!
+  total: 4
+  failed: 1
+  succeeded: 3
+  skipped: 0
+  duration: 2s 436ms
+Test run completed with non-success exit code: 2 (see: https://aka.ms/testingplatform/exitcodes)
+Exit code: 2

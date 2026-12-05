@@ -1,47 +1,52 @@
-using System.Data.Common;
 using Ewan.API;
 using Ewan.Golden;
 using Ewan.Golden.Model;
+using Ewan.Infrastructure.Data;
+using Ewan.Infrastructure.Seeding;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using MySqlConnector;
 using StackExchange.Redis;
+using Testcontainers.MySql;
 using Testcontainers.Redis;
 
 namespace Ewan.ContractTests.Replay;
 
 /// <summary>
-/// The .NET side of a replay (spec S-003 FR-007): the API hosted in-process against the run's shared MySQL (schema of
-/// record + the scenario's seed, reset per scenario by Respawn, S-004) and a disposable Redis, with the same fixed values the recorder gave Laravel.
+/// The .NET side of a replay (spec S-003 FR-007, R-04 FR-005): the API hosted in-process against a disposable MySQL with
+/// the new schema (migrations) and a disposable Redis, with the same fixed values the recorder gave Laravel. Seed names
+/// resolve for the new schema: <c>minimal</c> = empty migrated schema; <c>full</c> = the R-02 simulation (small, seed 42).
 /// </summary>
 public sealed class DotNetTarget : IScenarioTarget, IAsyncLifetime
 {
+    public static readonly SeedOptions FullSeed = SeedOptions.For(SeedScale.Small, 42);
+
+    private readonly MySqlContainer _mysql = new MySqlBuilder(RecordingEnvironment.MySqlImage)
+        .WithCommand("--default-authentication-plugin=mysql_native_password")
+        .WithUsername("root")
+        .Build();
+
     private readonly RedisContainer _redis = new RedisBuilder(RecordingEnvironment.RedisImage).Build();
     private readonly SideEffectCapture _capture = new();
     private WebApplicationFactory<ApiAssemblyMarker> _factory = null!;
-    private string _connectionString = null!;
+    private ConnectionMultiplexer _redisClient = null!;
 
     public HttpClient Http { get; private set; } = null!;
 
-    public IConnectionMultiplexer Redis { get; private set; } = null!;
+    public string ConnectionString => _mysql.GetConnectionString();
 
     public async ValueTask InitializeAsync()
     {
-        await _redis.StartAsync().ConfigureAwait(false);
-        var schema = await File.ReadAllTextAsync(Paths.Repo("db", "schema", "ewan-schema.provisional.sql")).ConfigureAwait(false);
-        _connectionString = await SharedMySql.ConnectionStringAsync(schema).ConfigureAwait(false);
-        Redis = await ConnectionMultiplexer.ConnectAsync(_redis.GetConnectionString() + ",allowAdmin=true").ConfigureAwait(false);
+        await Task.WhenAll(_mysql.StartAsync(), _redis.StartAsync()).ConfigureAwait(false);
+        _redisClient = await ConnectionMultiplexer.ConnectAsync(_redis.GetConnectionString() + ",allowAdmin=true").ConfigureAwait(false);
         _factory = new WebApplicationFactory<ApiAssemblyMarker>().WithWebHostBuilder(builder =>
         {
-            builder.UseSetting("ConnectionStrings:Ewan", _connectionString);
+            builder.UseSetting("ConnectionStrings:Ewan", ConnectionString);
             builder.UseSetting("ConnectionStrings:Redis", _redis.GetConnectionString());
-            // What the recorder gives Laravel (APP_NAME unset → Laravel's default Redis prefixes).
             builder.UseSetting("Laravel:AppUrl", RecordingEnvironment.AppUrl);
             builder.UseSetting("Laravel:JwtSecret", RecordingEnvironment.JwtSecret);
-            builder.UseSetting("Laravel:RedisPrefix", "laravel_database_");
-            builder.UseSetting("Laravel:CachePrefix", "laravel_cache");
             builder.UseSetting("Laravel:SmsApiUrl", RecordingEnvironment.SmsApiUrl);
             builder.UseSetting("Laravel:SmsToken", RecordingEnvironment.SmsToken);
             builder.UseSetting("Laravel:FirebaseCredentials", SideEffectCapture.FakeFirebaseCredentials());
@@ -52,17 +57,36 @@ public sealed class DotNetTarget : IScenarioTarget, IAsyncLifetime
         Http = _factory.CreateClient();
     }
 
-    public async Task<DbConnection> OpenDatabaseAsync(CancellationToken cancellationToken)
+    public async Task ResetAsync(string seed, CancellationToken cancellationToken)
     {
-        var connection = new MySqlConnection(HarnessConnection.Options(_connectionString));
-        await connection.OpenAsync(cancellationToken).ConfigureAwait(false);
-        return connection;
+        ArgumentException.ThrowIfNullOrWhiteSpace(seed);
+        switch (seed)
+        {
+            case "minimal":
+                await using (var db = CreateContext())
+                {
+                    await db.Database.EnsureDeletedAsync(cancellationToken).ConfigureAwait(false);
+                    await db.Database.MigrateAsync(cancellationToken).ConfigureAwait(false);
+                }
+
+                break;
+            case "full":
+                await SimulationSeeder.ResetAndSeedAsync(ConnectionString, FullSeed, cancellationToken).ConfigureAwait(false);
+                break;
+            default:
+                // Laravel's setting overlays (full+sms-on, …) get a new-schema equivalent in the Phase P story that needs one.
+                throw new NotSupportedException($"seed '{seed}' has no new-schema equivalent yet");
+        }
+
+        await _redisClient.GetServers()[0].FlushAllDatabasesAsync().ConfigureAwait(false);
     }
 
-    public async Task ResetAsync(string seedSql, CancellationToken cancellationToken)
+    /// <summary>A context on the replay database (tests arrange extra rows with it).</summary>
+    public AppDbContext CreateContext()
     {
-        await SharedMySql.ResetAsync(_connectionString, seedSql).ConfigureAwait(false);
-        await Redis.GetServers()[0].FlushAllDatabasesAsync().ConfigureAwait(false);
+        var options = new DbContextOptionsBuilder<AppDbContext>();
+        AppDbContextFactory.Configure(options, ConnectionString).AddInterceptors(new TimestampInterceptor(TimeProvider.System));
+        return new AppDbContext(options.Options);
     }
 
     /// <summary>Push/SMS calls the API made since the last drain (S-012).</summary>
@@ -75,12 +99,13 @@ public sealed class DotNetTarget : IScenarioTarget, IAsyncLifetime
     public async ValueTask DisposeAsync()
     {
         Http?.Dispose();
-        Redis?.Dispose();
+        _redisClient?.Dispose();
         if (_factory is not null)
         {
             await _factory.DisposeAsync().ConfigureAwait(false);
         }
 
         await _redis.DisposeAsync().ConfigureAwait(false);
+        await _mysql.DisposeAsync().ConfigureAwait(false);
     }
 }
