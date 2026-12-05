@@ -1,0 +1,7 @@
+failed Ewan.IntegrationTests.Help.HelpEndpointTests.Contact_messages_normalise_the_phone_and_take_the_users_id (263ms)
+  Expected sent.Body["message"]!.GetValue<string>() to be the same string, but they differ at index 0:
+Test run summary: Failed!
+  total: 12
+  failed: 1
+  succeeded: 11
+Exit code: 2

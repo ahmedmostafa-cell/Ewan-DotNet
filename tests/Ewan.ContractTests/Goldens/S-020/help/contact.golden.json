@@ -1,0 +1,116 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-05",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "full_name": [
+            "The الاسم field is required."
+          ],
+          "phone": [
+            "The phone field is required."
+          ],
+          "content": [
+            "The حقل المُحتوى field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "full_name": [
+            "The الاسم must be between 2 and 250 characters."
+          ],
+          "phone_code": [
+            "The selected كود الدولة  is invalid."
+          ],
+          "phone": [
+            "The phone must be between 10 and 23 digits."
+          ],
+          "email": [
+            "The email must be a valid email address."
+          ],
+          "content": [
+            "The حقل المُحتوى must be between 2 and 10000 characters."
+          ],
+          "user_id": [
+            "The selected حقل حقل المستخدم is invalid."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "Send successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "content": [
+            "The حقل المُحتوى field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "Send successfully"
+      },
+      "sideEffects": []
+    }
+  ]
+}

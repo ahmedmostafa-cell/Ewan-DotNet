@@ -1,0 +1,13 @@
+{
+  "story": "S-020",
+  "routeId": "POST /api/client/contact",
+  "name": "help-contact",
+  "seed": "full",
+  "steps": [
+    { "method": "POST", "path": "/api/client/contact", "headers": { "Accept": "application/json", "Accept-Language": "en" }, "json": {} },
+    { "method": "POST", "path": "/api/client/contact", "headers": { "Accept": "application/json", "Accept-Language": "en" }, "json": { "full_name": "A", "phone_code": "999", "phone": "١٢٣", "email": "nope", "content": "x", "user_id": 999999 } },
+    { "method": "POST", "path": "/api/client/contact", "headers": { "Accept": "application/json", "Accept-Language": "en" }, "json": { "full_name": "Ahmed", "phone_code": "966", "phone": "0٥٠٠٠٠٠٠٠٠١", "email": "a@ewan.test", "title": "Hello", "content": "I need help" } },
+    { "method": "POST", "path": "/api/provider/contact", "headers": { "Accept": "application/json", "Accept-Language": "en" }, "json": {} },
+    { "method": "POST", "path": "/api/provider/contact", "headers": { "Accept": "application/json", "Accept-Language": "en" }, "json": { "content": "Provider question" } }
+  ]
+}

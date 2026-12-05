@@ -1,0 +1,19 @@
+{
+  "story": "S-020",
+  "routeId": "GET /api/client/about",
+  "name": "help-pages",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": ["status", "message"],
+  "steps": [
+    { "method": "GET", "path": "/api/client/about", "headers": { "Accept": "application/json", "Accept-Language": "en" } },
+    { "method": "GET", "path": "/api/client/terms", "headers": { "Accept": "application/json", "Accept-Language": "ar" } },
+    { "method": "GET", "path": "/api/client/policy", "headers": { "Accept": "application/json", "Accept-Language": "en" } },
+    { "method": "GET", "path": "/api/provider/about", "headers": { "Accept": "application/json", "Accept-Language": "en" } },
+    { "method": "GET", "path": "/api/provider/terms", "headers": { "Accept": "application/json", "Accept-Language": "en" } },
+    { "method": "GET", "path": "/api/provider/policy", "headers": { "Accept": "application/json", "Accept-Language": "en" } },
+    { "method": "GET", "path": "/api/client/contact", "headers": { "Accept": "application/json", "Accept-Language": "en" } },
+    { "method": "GET", "path": "/api/provider/contact", "headers": { "Accept": "application/json", "Accept-Language": "en" } },
+    { "method": "GET", "path": "/api/client/return_policy", "headers": { "Accept": "application/json", "Accept-Language": "en" } }
+  ]
+}

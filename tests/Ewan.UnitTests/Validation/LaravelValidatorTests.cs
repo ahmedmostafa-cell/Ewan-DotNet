@@ -83,6 +83,19 @@ public sealed class LaravelValidatorTests
     }
 
     [Fact]
+    public async Task Integer_url_email_and_max()
+    {
+        (await Errors(new() { ["a"] = 5L, ["b"] = " 12 ", ["c"] = "-3" }, ("a", "integer"), ("b", "integer"), ("c", "integer"))).Should().BeEmpty();
+        (await Errors(new() { ["a"] = "1.5", ["b"] = "012", ["c"] = 2.0 }, ("a", "integer"), ("b", "integer"), ("c", "integer"))).Should().HaveCount(3);
+        (await Errors(new() { ["u"] = "https://ewan.test/x", ["v"] = "ftp://files.test" }, ("u", "url"), ("v", "url"))).Should().BeEmpty();
+        (await Errors(new() { ["u"] = "www.ewan.test", ["v"] = "mailto:a@b.c", ["w"] = 5L }, ("u", "url"), ("v", "url"), ("w", "url"))).Should().HaveCount(3);
+        (await Errors(new() { ["e"] = "a@b.test" }, ("e", "email"))).Should().BeEmpty();
+        (await Errors(new() { ["e"] = "not mail", ["f"] = "Name <a@b.test>", ["g"] = 1L }, ("e", "email"), ("f", "email"), ("g", "email"))).Should().HaveCount(3);
+        (await Errors(new() { ["s"] = "abcd", ["n"] = "5", ["i"] = "7" }, ("s", "string|max:3"), ("n", "numeric|max:0"), ("i", "integer|max:7"))).Should().Equal(
+            "s: The s must not be greater than 3 characters.", "n: The n must not be greater than 0.");
+    }
+
+    [Fact]
     public async Task Wildcards_expand_over_the_data_and_errors_keep_rule_order()
     {
         var area = new List<object?> { new Dictionary<string, object?> { ["lat"] = "x", ["lng"] = 1L }, new Dictionary<string, object?> { ["lat"] = 2L, ["lng"] = "y" } };

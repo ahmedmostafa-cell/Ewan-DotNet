@@ -9,10 +9,11 @@ public static class PhpInput
 {
     private static readonly GeometryFactory Geometry = new();
 
-    /// <summary>The PHP string of a scalar (<c>(string) $value</c>): null → "", numbers invariant.</summary>
+    /// <summary>The PHP string of a scalar (<c>(string) $value</c>): null/false → "", true → "1", numbers invariant.</summary>
     public static string Text(object? value) => value switch
     {
-        null => "",
+        null or false => "",
+        true => "1",
         IFormattable formattable => formattable.ToString(null, CultureInfo.InvariantCulture),
         _ => value.ToString()!,
     };

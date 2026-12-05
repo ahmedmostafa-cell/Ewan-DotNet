@@ -1,0 +1,71 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-05",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "app_percentage": [
+            "The app percentage field is required."
+          ],
+          "allowed_days_for_return": [
+            "The allowed days for return field is required."
+          ],
+          "min_provider_wallet": [
+            "The min provider wallet field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "app_percentage": [
+            "The app percentage must be an integer."
+          ],
+          "allowed_days_for_return": [
+            "The allowed days for return must be at least 0."
+          ],
+          "facebook": [
+            "The facebook format is invalid."
+          ],
+          "whatsapp": [
+            "The whatsapp must be a string."
+          ],
+          "lat": [
+            "The حقل الاحداثيات must be a number."
+          ],
+          "min_provider_wallet": [
+            "The min provider wallet must not be greater than 0."
+          ],
+          "return_policy_ar": [
+            "The return policy ar must be between 3 and 100000 characters."
+          ]
+        }
+      },
+      "sideEffects": []
+    }
+  ]
+}

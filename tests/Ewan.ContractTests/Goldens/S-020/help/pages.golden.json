@@ -1,0 +1,232 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-05",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "title": "About us",
+            "desc": "Ewan is a marketplace",
+            "image": null,
+            "created_at": "2025-03-01"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "title": "الشروط",
+            "desc": "نص الشروط",
+            "image": null,
+            "created_at": "2025-03-01"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "title": "Privacy",
+            "desc": "Privacy text",
+            "image": null,
+            "created_at": "2025-03-01"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "title": "About us",
+            "desc": "Ewan is a marketplace",
+            "image": null,
+            "created_at": "2025-03-01"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "title": "Terms",
+            "desc": "Terms text",
+            "image": null,
+            "created_at": "2025-03-01"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "title": "Privacy",
+            "desc": "Privacy text",
+            "image": null,
+            "created_at": "2025-03-01"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "data": {
+          "lat": "24.7136",
+          "lng": "46.6753",
+          "description_location": "Riyadh",
+          "phone": "0500000000",
+          "email": "info@ewan.test",
+          "whatsapp": "966500000000",
+          "ios_link": "https://apps.apple.com/app/ewan",
+          "android_link": "https://play.google.com/store/apps/details?id=ewan",
+          "social": {
+            "facebook": "https://facebook.com/ewan",
+            "twitter": "https://x.com/ewan",
+            "instagram": "https://instagram.com/ewan",
+            "youtube": "",
+            "pinterest": "",
+            "snapchat": "",
+            "tik_tok": ""
+          }
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "data": {
+          "lat": "24.7136",
+          "lng": "46.6753",
+          "description_location": "Riyadh",
+          "phone": "0500000000",
+          "email": "info@ewan.test",
+          "whatsapp": "966500000000",
+          "ios_link": "https://apps.apple.com/app/ewan",
+          "android_link": "https://play.google.com/store/apps/details?id=ewan",
+          "social": {
+            "facebook": "https://facebook.com/ewan",
+            "twitter": "https://x.com/ewan",
+            "instagram": "https://instagram.com/ewan",
+            "youtube": "",
+            "pinterest": "",
+            "snapchat": "",
+            "tik_tok": ""
+          }
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "data": {
+          "return_policy": ""
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    }
+  ]
+}

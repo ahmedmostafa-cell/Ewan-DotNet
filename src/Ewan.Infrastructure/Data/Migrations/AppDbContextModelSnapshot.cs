@@ -664,6 +664,11 @@ namespace Ewan.Infrastructure.Data.Migrations
                         .HasColumnType("varchar(255)")
                         .HasColumnName("phone");
 
+                    b.Property<string>("PhoneCode")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)")
+                        .HasColumnName("phone_code");
+
                     b.Property<DateTime?>("ReadAt")
                         .HasColumnType("datetime(6)")
                         .HasColumnName("read_at");
