@@ -1,0 +1,12 @@
+{
+  "story": "S-018",
+  "routeId": "GET /api/provider/city/{city_id}/districts",
+  "name": "provider-district-list",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": ["status", "message"],
+  "steps": [
+    { "method": "GET", "path": "/api/provider/city/1/districts", "headers": { "Accept": "application/json", "Accept-Language": "en" } },
+    { "method": "GET", "path": "/api/provider/city/999/districts", "headers": { "Accept": "application/json", "Accept-Language": "en" } }
+  ]
+}

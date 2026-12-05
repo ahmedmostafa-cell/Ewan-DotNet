@@ -1,0 +1,15 @@
+{
+  "story": "S-018",
+  "routeId": "GET /api/dashboard/districts",
+  "name": "dashboard-district-reads",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": ["status", "message", "meta.per_page", "meta.current_page", "data[*].slug", "data[*].city.slug"],
+  "steps": [
+    { "method": "GET", "path": "/api/dashboard/districts", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "GET", "path": "/api/dashboard/districts?keyword=north&city_id=1", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "GET", "path": "/api/dashboard/districts_without_pagination", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "GET", "path": "/api/dashboard/districts/1", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "GET", "path": "/api/dashboard/districts/999", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } }
+  ]
+}

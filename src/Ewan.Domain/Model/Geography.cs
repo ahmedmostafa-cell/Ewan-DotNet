@@ -67,6 +67,10 @@ public class District : Entity
 {
     public long CityId { get; set; }
 
+    public string? ShortName { get; set; }
+
+    public string? PostalCode { get; set; }
+
     public Polygon? Area { get; set; }
 
     public List<DistrictTranslation> Translations { get; } = [];
@@ -77,4 +81,6 @@ public class DistrictTranslation : Translation
     public long DistrictId { get; set; }
 
     public string? Name { get; set; }
+
+    public string? Slug { get; set; }
 }

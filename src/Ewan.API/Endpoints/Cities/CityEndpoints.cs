@@ -63,14 +63,7 @@ public static class CityEndpoints
     private static async Task<IResult> Districts(string city, HttpContext http, IMediator mediator, RequestLocale locale)
     {
         var districts = await mediator.Send(new CityDistricts(Id(city)), http.RequestAborted);
-        return Collection(districts.Select(d => Php.Obj(
-            ("id", d.Id),
-            ("city", CountryResources.SimpleCity(d.City, locale.Value)),
-            ("name", CountryResources.Nullable(d.Names.GetValueOrDefault(locale.Value))),
-            ("slug", null), // District translates only 'name': $this->slug reads a column that does not exist
-            ("short_name", null), // no column in the new schema yet (S-018 adds it)
-            ("postal_code", null),
-            ("created_at", CountryResources.Date(d.CreatedAtUtc)))));
+        return Collection(districts.Select(d => CountryResources.SimpleDistrict(d, locale.Value)));
     }
 
     private static Task<IResult> Store(HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk) =>

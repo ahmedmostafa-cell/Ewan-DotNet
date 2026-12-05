@@ -1,0 +1,71 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-05",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": {
+          "id": 1,
+          "area": [
+            {
+              "lat": 24.7,
+              "lng": 46.6
+            },
+            {
+              "lat": 24.7,
+              "lng": 46.8
+            },
+            {
+              "lat": 24.9,
+              "lng": 46.8
+            },
+            {
+              "lat": 24.9,
+              "lng": 46.6
+            },
+            {
+              "lat": 24.7,
+              "lng": 46.6
+            }
+          ],
+          "city": {
+            "id": 1,
+            "name": "Riyadh",
+            "short_name": "RUH",
+            "slug": null,
+            "postal_code": "11564",
+            "is_shapping": true,
+            "shipping_price": 20,
+            "created_at": "2025-03-01"
+          },
+          "short_name": "NR3",
+          "postal_code": "13321",
+          "created_at": "2025-03-01",
+          "ar": {
+            "name": "شمال",
+            "slug": "north-riyadh"
+          },
+          "en": {
+            "name": "North",
+            "slug": "north-riyadh"
+          }
+        },
+        "status": "success",
+        "message": "update successfully"
+      },
+      "sideEffects": []
+    }
+  ]
+}

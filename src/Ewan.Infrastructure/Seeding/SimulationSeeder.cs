@@ -170,9 +170,9 @@ public sealed class SimulationSeeder
         {
             foreach (var (ar, en) in SeedData.Districts)
             {
-                var district = new District { CityId = city.Id };
-                district.Translations.Add(new DistrictTranslation { Locale = "ar", Name = ar });
-                district.Translations.Add(new DistrictTranslation { Locale = "en", Name = en });
+                var district = new District { CityId = city.Id, ShortName = string.Concat(en.Split(' ').Select(w => w[0])) };
+                district.Translations.Add(new DistrictTranslation { Locale = "ar", Name = ar, Slug = Slug(en) });
+                district.Translations.Add(new DistrictTranslation { Locale = "en", Name = en, Slug = Slug(en) });
                 _db.Districts.Add(district);
             }
         }

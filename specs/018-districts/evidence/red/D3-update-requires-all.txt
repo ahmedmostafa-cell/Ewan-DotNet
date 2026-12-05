@@ -1,0 +1,7 @@
+failed Ewan.IntegrationTests.Districts.DistrictEndpointTests.Store_partial_update_and_null_handling (144ms)
+  Expected partial.Status to be HttpStatusCode.OK {value: 200} because updates no longer resend every field (Laravel answered 422, FE-5), but found HttpStatusCode.UnprocessableEntity {value: 422}.
+Test run summary: Failed!
+  total: 11
+  failed: 1
+  succeeded: 10
+Exit code: 2
