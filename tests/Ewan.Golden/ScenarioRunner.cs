@@ -2,7 +2,6 @@
 using System.Text;
 using System.Text.Json.Nodes;
 using Ewan.Golden.Comparison;
-using Ewan.Golden.Database;
 using Ewan.Golden.Json;
 using Ewan.Golden.Model;
 using Ewan.Golden.Normalisation;
@@ -14,13 +13,12 @@ public static partial class ScenarioRunner
 {
     public static async Task<IReadOnlyList<StepResult>> RunAsync(
         Scenario scenario,
-        string seedSql,
         IScenarioTarget target,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(scenario);
         ArgumentNullException.ThrowIfNull(target);
-        await target.ResetAsync(seedSql, cancellationToken).ConfigureAwait(false);
+        await target.ResetAsync(scenario.Seed, cancellationToken).ConfigureAwait(false);
         await target.DrainSideEffectsAsync(cancellationToken).ConfigureAwait(false);
 
         var normaliser = new Normaliser(RecordingEnvironment.JwtSecret);
@@ -30,16 +28,10 @@ public static partial class ScenarioRunner
         for (var index = 0; index < scenario.Steps.Count; index++)
         {
             var step = scenario.Steps[index];
-            await using var connection = await target.OpenDatabaseAsync(cancellationToken).ConfigureAwait(false);
-            var dbBefore = await DatabaseSnapshot.TakeAsync(connection, cancellationToken).ConfigureAwait(false);
-            var redisBefore = await RedisSnapshot.TakeAsync(target.Redis).ConfigureAwait(false);
-
             using var request = BuildRequest(step, captures);
             using var response = await target.Http.SendAsync(request, cancellationToken).ConfigureAwait(false);
             var text = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
 
-            var dbAfter = await DatabaseSnapshot.TakeAsync(connection, cancellationToken).ConfigureAwait(false);
-            var redisAfter = await RedisSnapshot.TakeAsync(target.Redis).ConfigureAwait(false);
             var sideEffects = await target.DrainSideEffectsAsync(cancellationToken).ConfigureAwait(false);
 
             var isJson = CanonicalJson.TryParse(text, out var body);
@@ -49,8 +41,6 @@ public static partial class ScenarioRunner
                 headers,
                 isJson ? body : null,
                 isJson ? null : text,
-                DbDiffer.Diff(dbBefore, dbAfter),
-                RedisSnapshot.Diff(redisBefore, redisAfter),
                 sideEffects);
 
             Capture(step, body, captures);

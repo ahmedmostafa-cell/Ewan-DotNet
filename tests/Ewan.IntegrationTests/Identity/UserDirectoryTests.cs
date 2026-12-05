@@ -1,26 +1,31 @@
-using Ewan.Golden;
+using Ewan.Domain.Model;
 using Ewan.Infrastructure.Identity;
-using Ewan.IntegrationTests.Infrastructure;
+using Ewan.IntegrationTests.Data;
 
 namespace Ewan.IntegrationTests.Identity;
 
-/// <summary>Spec S-009: the guard's user lookup (<c>User::where('id', $sub)-&gt;first()</c>) on the seeded schema.</summary>
-[Trait("Category", "S009")]
-[Collection(EwanDatabaseGroup.Name)]
-public sealed class UserDirectoryTests(SchemaDatabaseFixture db) : IClassFixture<SchemaDatabaseFixture>
+/// <summary>R-04 US1: the guard's user lookup reads the new schema; a soft-deleted account is not found.</summary>
+[Trait("Category", "R04")]
+public sealed class UserDirectoryTests(NewSchemaFixture db) : IClassFixture<NewSchemaFixture>
 {
     [Fact]
-    public async Task Finds_users_by_id_and_returns_null_for_unknown_ids()
+    public async Task Finds_live_users_by_id_only()
     {
         var ct = TestContext.Current.CancellationToken;
-        await SharedMySql.ResetAsync(db.ConnectionString.Value, SeedLoader.Read(RepoRoot.File("tests", "Ewan.ContractTests", "Seeds"), "full"));
+        var live = new User { FullName = "Ahmed Client", PhoneCode = "966", Phone = "590000001", IsActive = true };
+        var deleted = new User { FullName = "Gone", PhoneCode = "966", Phone = "590000002", DeletedAt = new DateTime(2026, 12, 1, 0, 0, 0, DateTimeKind.Utc) };
+        await using (var arrange = db.CreateContext())
+        {
+            arrange.Users.AddRange(live, deleted);
+            await arrange.SaveChangesAsync(ct);
+        }
+
         await using var context = db.CreateContext();
         var directory = new UserDirectory(context);
 
-        var client = await directory.FindByIdAsync(3, ct);
-
-        client!.FullName.Should().Be("Ahmed Client");
-        client.UserType.Should().Be("client");
+        (await directory.FindByIdAsync((ulong)live.Id, ct))!.FullName.Should().Be("Ahmed Client");
+        (await directory.FindByIdAsync((ulong)deleted.Id, ct)).Should().BeNull("a deleted account's token is a guest (FE-2)");
         (await directory.FindByIdAsync(999_999, ct)).Should().BeNull();
+        (await directory.FindByIdAsync(ulong.MaxValue, ct)).Should().BeNull();
     }
 }

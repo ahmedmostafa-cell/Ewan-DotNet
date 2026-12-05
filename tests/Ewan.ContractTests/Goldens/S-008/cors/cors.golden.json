@@ -18,8 +18,6 @@
         "Vary": "Access-Control-Request-Method, Access-Control-Request-Headers"
       },
       "textBody": "",
-      "db": [],
-      "redis": [],
       "sideEffects": []
     },
     {
@@ -33,8 +31,6 @@
         "Vary": "Access-Control-Request-Method, Access-Control-Request-Headers"
       },
       "textBody": "",
-      "db": [],
-      "redis": [],
       "sideEffects": []
     },
     {
@@ -48,8 +44,6 @@
         "message": "الصفحة غير موجودة",
         "data": null
       },
-      "db": [],
-      "redis": [],
       "sideEffects": []
     }
   ]

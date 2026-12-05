@@ -9,7 +9,6 @@
     <ProjectReference Include="..\..\src\Ewan.Application\Ewan.Application.csproj" />
     <ProjectReference Include="..\..\src\Ewan.Infrastructure\Ewan.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Ewan.API\Ewan.API.csproj" />
-    <ProjectReference Include="..\..\src\Ewan.Gateway\Ewan.Gateway.csproj" />
     <ProjectReference Include="..\Ewan.Golden\Ewan.Golden.csproj" />
   </ItemGroup>
   <ItemGroup>

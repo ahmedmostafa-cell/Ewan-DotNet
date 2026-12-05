@@ -1,9 +1,7 @@
-using System.Data.Common;
 using System.Net;
 using System.Text;
 using Ewan.Golden;
 using Ewan.Golden.Model;
-using StackExchange.Redis;
 
 namespace Ewan.ContractTests.Replay;
 
@@ -23,7 +21,7 @@ public sealed class HarnessRunnerTests(DotNetTarget db) : IClassFixture<DotNetTa
             new ScenarioStep("GET", "/me", new Dictionary<string, string> { ["Authorization"] = "Bearer {{token}}" }),
         ]);
 
-        var results = await ScenarioRunner.RunAsync(scenario, "", target, TestContext.Current.CancellationToken);
+        var results = await ScenarioRunner.RunAsync(scenario, target, TestContext.Current.CancellationToken);
 
         results.Should().HaveCount(2);
         results[0].Body!["data"]!["token"]!.GetValue<string>().Should().Be("T-123");
@@ -42,11 +40,7 @@ public sealed class HarnessRunnerTests(DotNetTarget db) : IClassFixture<DotNetTa
     {
         public HttpClient Http => http;
 
-        public IConnectionMultiplexer Redis => inner.Redis;
-
-        public Task<DbConnection> OpenDatabaseAsync(CancellationToken cancellationToken) => inner.OpenDatabaseAsync(cancellationToken);
-
-        public Task ResetAsync(string seedSql, CancellationToken cancellationToken) => inner.ResetAsync(seedSql, cancellationToken);
+        public Task ResetAsync(string seed, CancellationToken cancellationToken) => inner.ResetAsync(seed, cancellationToken);
 
         public Task<IReadOnlyList<SideEffect>> DrainSideEffectsAsync(CancellationToken cancellationToken) => inner.DrainSideEffectsAsync(cancellationToken);
     }

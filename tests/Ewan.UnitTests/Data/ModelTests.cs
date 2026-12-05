@@ -1,9 +1,6 @@
 using Ewan.Domain.Model;
 using Ewan.Infrastructure;
 using Ewan.Infrastructure.Data;
-using Ewan.Infrastructure.Persistence;
-using Ewan.Infrastructure.Persistence.Connection;
-using Ewan.Infrastructure.Persistence.Session;
 using Microsoft.EntityFrameworkCore;
 
 namespace Ewan.UnitTests.Data;
@@ -50,22 +47,6 @@ public sealed class ModelTests
         new User().AccountType.Should().Be(AccountTypes.Client);
         new Withdrawal().Status.Should().Be("pending");
         new DeliveryAgent().IsActive.Should().BeTrue();
-    }
-
-    [Fact]
-    public void New_and_legacy_contexts_build_their_models_in_either_order_in_one_process()
-    {
-        // Regression: sharing EF's internal services let the first-built context fix the tinyint(1) mapping for both.
-        const string connection = "Server=localhost;Database=model_only;User=u;Password=p";
-        var app = new DbContextOptionsBuilder<AppDbContext>();
-        AppDbContextFactory.Configure(app, connection);
-        var legacy = new DbContextOptionsBuilder<EwanDbContext>();
-        Ewan.Infrastructure.DependencyInjection.ConfigureEwanDbContext(legacy, new EwanConnectionString(connection), new LaravelSessionInterceptor());
-
-        using var newFirst = new AppDbContext(app.Options);
-        newFirst.Model.FindEntityType(typeof(User))!.FindProperty(nameof(User.IsActive))!.GetColumnType().Should().Be("tinyint(1)");
-        using var legacySecond = new EwanDbContext(legacy.Options);
-        legacySecond.Model.GetEntityTypes().Should().NotBeEmpty();
     }
 
     [Theory]

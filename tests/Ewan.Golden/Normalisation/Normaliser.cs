@@ -8,15 +8,10 @@ namespace Ewan.Golden.Normalisation;
 /// <summary>
 /// Applies a scenario's rules to one step's observations (design D16, spec S-003 FR-005). Every rule validates the
 /// value before replacing it; a value that fails validation is a contract difference and throws.
-/// DB diffs are normalised first so new ids correlate between the DB and the body.
+/// Placeholders correlate: the same raw value gets the same placeholder throughout one scenario run.
 /// </summary>
 public sealed partial class Normaliser(string jwtSecret)
 {
-    private static readonly HashSet<string> TimestampColumns = new(StringComparer.Ordinal)
-    {
-        "created_at", "updated_at", "deleted_at", "email_verified_at", "read_at", "verified_at", "last_login_at",
-    };
-
     public CorrelationMap Correlation { get; } = new();
 
     public StepResult Normalise(StepResult step, int stepIndex, IReadOnlyList<NormalisationRule> rules)
@@ -24,7 +19,6 @@ public sealed partial class Normaliser(string jwtSecret)
         ArgumentNullException.ThrowIfNull(step);
         ArgumentNullException.ThrowIfNull(rules);
 
-        var db = step.Db.Select(NormaliseRow).ToList();
         var body = step.Body?.DeepClone();
         foreach (var rule in rules.Where(r => r.Step is null || r.Step == stepIndex))
         {
@@ -34,42 +28,7 @@ public sealed partial class Normaliser(string jwtSecret)
             }
         }
 
-        return step with { Db = db, Body = body };
-    }
-
-    private RowChange NormaliseRow(RowChange row)
-    {
-        var key = row.Kind == "added" ? Correlation.Placeholder("id:" + row.Table, row.Key) : row.Key;
-        return row with { Key = key, Before = NormaliseValues(row.Before), After = NormaliseValues(row.After, row.Kind == "added" ? row.Table : null) };
-    }
-
-    private Dictionary<string, string?>? NormaliseValues(IReadOnlyDictionary<string, string?>? values, string? addedTable = null)
-    {
-        if (values is null)
-        {
-            return null;
-        }
-
-        var result = new Dictionary<string, string?>(values.Count, StringComparer.Ordinal);
-        foreach (var (column, value) in values)
-        {
-            if (value is not null && TimestampColumns.Contains(column))
-            {
-                Require(TimestampFormat.ToRegex(TimestampFormat.Database).IsMatch(value) || value == "0000-00-00 00:00:00",
-                    $"db timestamp {column}='{value}' is not '{TimestampFormat.Database}'");
-                result[column] = "<timestamp>";
-            }
-            else if (addedTable is not null && column == "id" && value is not null)
-            {
-                result[column] = Correlation.Placeholder("id:" + addedTable, value);
-            }
-            else
-            {
-                result[column] = value;
-            }
-        }
-
-        return result;
+        return step with { Body = body };
     }
 
     private void Apply(JsonNode node, string[] segments, int index, NormalisationRule rule)
@@ -143,10 +102,7 @@ public sealed partial class Normaliser(string jwtSecret)
                     Require(value is JsonValue v && v.GetValueKind() == JsonValueKind.Number,
                         $"rule {rule.Path}: newId must be a JSON number (type is contract)");
                     var table = rule.Argument ?? throw new NormalisationException($"rule {rule.Path}: newId needs a table");
-                    var raw = value.ToJsonString();
-                    Require(Correlation.TryGet("id:" + table, raw, out var placeholder),
-                        $"rule {rule.Path}: id {raw} is not a row added to '{table}' in this step");
-                    return JsonValue.Create(placeholder)!;
+                    return JsonValue.Create(Correlation.Placeholder("id:" + table, value.ToJsonString()))!;
                 }
 
             case "generatedFileName":

@@ -1,9 +1,5 @@
 using Ewan.Application.Identity;
-using Ewan.Application.Persistence;
 using Ewan.Infrastructure.Identity;
-using Ewan.Infrastructure.Persistence;
-using Ewan.Infrastructure.Persistence.Connection;
-using Ewan.Infrastructure.Persistence.Session;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -12,10 +8,13 @@ using StackExchange.Redis;
 
 namespace Ewan.Infrastructure;
 
-/// <summary>Service registration entry point for the Infrastructure layer (spec S-001 FR-004, S-002 FR-005).</summary>
+/// <summary>Service registration entry point for the Infrastructure layer (spec S-001 FR-004; R-04: new schema only).</summary>
 public static class DependencyInjection
 {
-    /// <summary>The MySQL server line the mapping targets (provisional, design D4); fixed so startup needs no round-trip.</summary>
+    /// <summary><c>ConnectionStrings:Ewan</c> — the application database.</summary>
+    public const string ConnectionStringKey = "Ewan";
+
+    /// <summary>The MySQL server line the model targets; fixed so startup needs no round-trip.</summary>
     public static readonly MySqlServerVersion ServerVersion = new(new Version(8, 0, 0));
 
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
@@ -23,37 +22,21 @@ public static class DependencyInjection
         ArgumentNullException.ThrowIfNull(services);
         ArgumentNullException.ThrowIfNull(configuration);
 
-        services.TryAddSingleton<LaravelSessionInterceptor>();
-
-        // Resolved lazily: hosts without a database (e.g. /health-only tests) start without a connection string.
-        services.TryAddSingleton(_ => EwanConnectionString.FromConfiguration(configuration));
-        services.TryAddSingleton<IEwanConnectionFactory, EwanConnectionFactory>();
-
-        if (!services.Any(d => d.ServiceType == typeof(EwanDbContext)))
-        {
-            services.AddDbContext<EwanDbContext>((provider, options) => ConfigureEwanDbContext(
-                options,
-                provider.GetRequiredService<EwanConnectionString>(),
-                provider.GetRequiredService<LaravelSessionInterceptor>()));
-        }
-
-        // The new schema (R-01): migrations-owned, utf8mb4, raw connection string (no legacy Laravel options).
+        // The schema (R-01): migrations-owned, utf8mb4. Resolved lazily: hosts without a database (/health-only tests) start.
         if (!services.Any(d => d.ServiceType == typeof(Data.AppDbContext)))
         {
             services.AddDbContext<Data.AppDbContext>((provider, options) => Data.AppDbContextFactory.Configure(
-                options, configuration.GetConnectionString(EwanConnectionString.ConfigurationKey)
-                    ?? throw new InvalidOperationException($"ConnectionStrings:{EwanConnectionString.ConfigurationKey} is not configured."))
+                options, configuration.GetConnectionString(ConnectionStringKey)
+                    ?? throw new InvalidOperationException($"ConnectionStrings:{ConnectionStringKey} is not configured."))
                 .AddInterceptors(new Data.TimestampInterceptor(provider.GetRequiredService<TimeProvider>())));
         }
 
-        // Identity (design D10/D11): settings from env; Redis connects on first use, so hosts without Redis start.
-        var laravel = configuration.GetSection(LaravelRedisOptions.Section);
+        // Identity (design D10): settings from env; Redis connects on first use, so hosts without Redis start.
+        var laravel = configuration.GetSection(LaravelIdentityOptions.Section);
         services.TryAddSingleton(new LaravelIdentityOptions { JwtSecret = laravel["JwtSecret"] ?? "", TrustedProxies = laravel["TrustedProxies"] });
-        services.TryAddSingleton(new LaravelRedisOptions
+        services.TryAddSingleton(new RedisKeys
         {
-            RedisPrefix = laravel["RedisPrefix"] ?? "",
-            CachePrefix = laravel["CachePrefix"] ?? "",
-            CacheDatabase = int.TryParse(laravel["CacheDatabase"], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var db) ? db : 1,
+            Database = int.TryParse(configuration[RedisKeys.Section + ":Database"], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var db) ? db : 0,
         });
         services.TryAddSingleton<IConnectionMultiplexer>(_ => ConnectionMultiplexer.Connect(
             configuration.GetConnectionString("Redis") ?? throw new InvalidOperationException("ConnectionStrings:Redis is not configured.")));
@@ -85,21 +68,7 @@ public static class DependencyInjection
         services.TryAddScoped<Application.SideEffects.ISmsSender, SideEffects.OurSmsSender>();
         services.TryAddScoped<Application.SideEffects.ISettings, SideEffects.LaravelSettings>();
         services.TryAddScoped<Application.SideEffects.INotificationWriter, SideEffects.NotificationWriter>();
-        services.TryAddScoped<Application.Writes.ILaravelWrites, Writes.LaravelWrites>();
 
         return services;
-    }
-
-    /// <summary>The one place the EF context is configured (also used by tests).</summary>
-    public static DbContextOptionsBuilder ConfigureEwanDbContext(
-        DbContextOptionsBuilder options,
-        EwanConnectionString connectionString,
-        LaravelSessionInterceptor interceptor)
-    {
-        ArgumentNullException.ThrowIfNull(options);
-        ArgumentNullException.ThrowIfNull(connectionString);
-        return options
-            .UseMySql(connectionString.Value, ServerVersion, mysql => mysql.UseNetTopologySuite())
-            .AddInterceptors(interceptor);
     }
 }

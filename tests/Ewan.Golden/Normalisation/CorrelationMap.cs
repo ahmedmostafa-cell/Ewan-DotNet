@@ -2,7 +2,7 @@ namespace Ewan.Golden.Normalisation;
 
 /// <summary>
 /// Assigns placeholders in order of first appearance so the same raw value gets the same placeholder everywhere
-/// (body, DB diff, side effects) within one scenario run (design D16 "correlation-preserving").
+/// (body and side effects) within one scenario run (design D16 "correlation-preserving").
 /// </summary>
 public sealed class CorrelationMap
 {
@@ -24,7 +24,4 @@ public sealed class CorrelationMap
         _map[(kind, raw)] = placeholder;
         return placeholder;
     }
-
-    public bool TryGet(string kind, string raw, out string placeholder) =>
-        _map.TryGetValue((kind, raw), out placeholder!);
 }

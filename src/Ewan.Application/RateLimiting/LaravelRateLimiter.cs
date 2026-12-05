@@ -3,7 +3,7 @@ using System.Text;
 
 namespace Ewan.Application.RateLimiting;
 
-/// <summary>Laravel's cache-backed limiter primitives (<c>Illuminate\Cache\RateLimiter</c>) over the shared store.</summary>
+/// <summary>Laravel's cache-backed limiter primitives (<c>Illuminate\Cache\RateLimiter</c>) over Ewan's Redis store.</summary>
 public interface IRateLimitStore
 {
     /// <summary><c>attempts($key)</c>: the counter, 0 when absent.</summary>
@@ -18,7 +18,7 @@ public interface IRateLimitStore
 
 /// <summary>
 /// Design D26: Ewan's <c>throttle:api</c> — <c>Limit::perMinute(60)-&gt;by($userId ?: $ip)</c>, key
-/// <c>md5('api' . $by)</c>, one counter authority shared with Laravel through Redis (§5.4).
+/// <c>md5('api' . $by)</c>, counted in Redis so every API instance shares one counter.
 /// </summary>
 public sealed class LaravelRateLimiter(IRateLimitStore store)
 {

@@ -1,22 +1,21 @@
-using System.Data;
 using System.Text.Json.Nodes;
 using Ewan.Golden;
 using Ewan.Golden.Comparison;
-using Ewan.Golden.Database;
 using Ewan.Golden.Json;
 using Ewan.Golden.Model;
 using Ewan.Golden.Normalisation;
-using MySqlConnector;
 
 namespace Ewan.UnitTests.Golden;
 
-/// <summary>Spec S-003 FR-002/FR-004/FR-006/FR-008: canonical JSON, diffs, comparison, deltas, files, requests.</summary>
+/// <summary>Spec S-003 FR-002/FR-006/FR-008 (R-04: response contracts): canonical JSON, comparison, deltas, files, requests.</summary>
 [Trait("Category", "S003")]
 public sealed class HarnessCoreTests
 {
-    private static StepResult Result(int status = 200, string? body = """{"a":1}""", IReadOnlyList<RowChange>? db = null) =>
+    internal static readonly Scenario S = new("S-1", "GET /x", "s", "minimal", []);
+
+    private static StepResult Result(int status = 200, string? body = """{"a":1}""") =>
         new(status, new Dictionary<string, string> { ["Content-Type"] = "application/json" },
-            body is null ? null : JsonNode.Parse(body), body is null ? "plain" : null, db ?? [], [], []);
+            body is null ? null : JsonNode.Parse(body), body is null ? "plain" : null, []);
 
     [Fact]
     public void Canonical_json_keeps_key_order_and_number_text_but_not_escaping()
@@ -32,71 +31,17 @@ public sealed class HarnessCoreTests
     }
 
     [Fact]
-    public void Db_differ_reports_added_removed_and_changed_rows_deterministically()
-    {
-        var before = DatabaseSnapshot.FromTables(new()
-        {
-            ["users"] = new() { ["1"] = new() { ["id"] = "1", ["name"] = "a" }, ["2"] = new() { ["id"] = "2", ["name"] = "b" } },
-            ["gone"] = new() { ["9"] = new() { ["id"] = "9" } },
-        });
-        var after = DatabaseSnapshot.FromTables(new()
-        {
-            ["users"] = new() { ["1"] = new() { ["id"] = "1", ["name"] = "z" }, ["3"] = new() { ["id"] = "3", ["name"] = "c" } },
-            ["new"] = new() { ["1"] = new() { ["id"] = "1" } },
-        });
-
-        var diff = DbDiffer.Diff(before, after);
-
-        diff.Select(d => $"{d.Table}:{d.Kind}:{d.Key}").Should().Equal("gone:removed:9", "new:added:1", "users:changed:1", "users:removed:2", "users:added:3");
-        diff.Single(d => d.Kind == "changed").Before.Should().ContainKey("name").And.HaveCount(1);
-        FluentActions.Invoking(() => DbDiffer.Diff(null!, after)).Should().Throw<ArgumentNullException>();
-        FluentActions.Invoking(() => DbDiffer.Diff(before, null!)).Should().Throw<ArgumentNullException>();
-    }
-
-    [Fact]
-    public void Redis_diff_reports_changes_and_ignores_equal_values()
-    {
-        var before = RedisSnapshot.FromValues(new() { [(0, "a")] = "1", [(1, "b")] = "x", [(1, "same")] = "s" });
-        var after = RedisSnapshot.FromValues(new() { [(0, "a")] = "2", [(1, "c")] = "y", [(1, "same")] = "s" });
-
-        RedisSnapshot.Diff(before, after).Select(c => $"{c.Database}:{c.Key}:{c.Kind}").Should().Equal("0:a:changed", "1:b:removed", "1:c:added");
-        FluentActions.Invoking(() => RedisSnapshot.Diff(null!, after)).Should().Throw<ArgumentNullException>();
-        FluentActions.Invoking(() => RedisSnapshot.Diff(before, null!)).Should().Throw<ArgumentNullException>();
-        FluentActions.Awaiting(() => RedisSnapshot.TakeAsync(null!)).Should().ThrowAsync<ArgumentNullException>();
-    }
-
-    [Fact]
-    public void Canonical_db_values_are_runtime_independent()
-    {
-        var table = new DataTable();
-        foreach (var (name, type) in new[] { ("dt", typeof(DateTime)), ("zero", typeof(DateTime)), ("d", typeof(double)), ("f", typeof(float)), ("m", typeof(decimal)), ("b", typeof(bool)), ("bf", typeof(bool)), ("bytes", typeof(byte[])), ("n", typeof(long)), ("s", typeof(string)), ("my", typeof(MySqlDateTime)), ("myzero", typeof(MySqlDateTime)), ("g", typeof(Guid)), ("nul", typeof(string)) })
-        {
-            table.Columns.Add(name, type);
-        }
-
-        table.Rows.Add(new DateTime(2026, 12, 4, 10, 11, 12), DateTime.MinValue, 0.1 + 0.2, 1.5f, 12.35m, true, false, new byte[] { 1, 255 }, 42L, "x",
-            new MySqlDateTime(2026, 1, 2, 3, 4, 5, 0), new MySqlDateTime(), Guid.Empty, DBNull.Value);
-        using var reader = table.CreateDataReader();
-        reader.Read();
-
-        Enumerable.Range(0, reader.FieldCount).Select(i => DatabaseSnapshot.Canonical(reader, i)).Should().Equal(
-            "2026-12-04 10:11:12", "0000-00-00 00:00:00", "0.30000000000000004", "1.5", "12.35", "1", "0", "0x01FF", "42", "x",
-            "2026-01-02 03:04:05", "0000-00-00 00:00:00", "00000000-0000-0000-0000-000000000000", null);
-        FluentActions.Awaiting(() => DatabaseSnapshot.TakeAsync(null!)).Should().ThrowAsync<ArgumentNullException>();
-    }
-
-    [Fact]
     public void Comparer_passes_equal_results_and_fails_any_difference()
     {
-        GoldenComparer.Compare("s", [Result()], [Result()], []).Passed.Should().BeTrue();
+        GoldenComparer.Compare(S, [Result()], [Result()], []).Passed.Should().BeTrue();
 
-        var outcome = GoldenComparer.Compare("s", [Result()], [Result(status: 201, body: """{"a":2}""")], []);
+        var outcome = GoldenComparer.Compare(S, [Result()], [Result(status: 201, body: """{"a":2}""")], []);
         outcome.Passed.Should().BeFalse();
         outcome.Unexplained.Select(d => d.Path).Should().Equal("status", "body");
 
-        GoldenComparer.Compare("s", [Result(body: null)], [Result(body: null)], []).Passed.Should().BeTrue();
-        GoldenComparer.Compare("s", [Result()], [], []).Unexplained.Single().Path.Should().Be("steps");
-        var headerDiff = GoldenComparer.Compare("s", [Result()], [Result() with { Headers = new Dictionary<string, string>() }], []);
+        GoldenComparer.Compare(S, [Result(body: null)], [Result(body: null)], []).Passed.Should().BeTrue();
+        GoldenComparer.Compare(S, [Result()], [], []).Unexplained.Single().Path.Should().Be("steps");
+        var headerDiff = GoldenComparer.Compare(S, [Result()], [Result() with { Headers = new Dictionary<string, string>() }], []);
         headerDiff.Unexplained.Single().Path.Should().Be("header:content-type");
     }
 
@@ -104,19 +49,19 @@ public sealed class HarnessCoreTests
     public void Registered_delta_explains_exactly_its_difference_and_is_reported_used()
     {
         var delta = new Delta("S-001", "s", 0, "status", "500", "422", "class-1 fix", "§4 empty cart");
-        var outcome = GoldenComparer.Compare("s", [Result(status: 500)], [Result(status: 422)], [delta]);
+        var outcome = GoldenComparer.Compare(S, [Result(status: 500)], [Result(status: 422)], [delta]);
 
         outcome.Passed.Should().BeTrue();
         outcome.UsedDeltas.Should().Equal(delta);
         DeltaRegistry.Unused([delta], outcome.UsedDeltas).Should().BeEmpty();
 
-        var wrongValue = GoldenComparer.Compare("s", [Result(status: 500)], [Result(status: 404)], [delta]);
+        var wrongValue = GoldenComparer.Compare(S, [Result(status: 500)], [Result(status: 404)], [delta]);
         wrongValue.Passed.Should().BeFalse();
         DeltaRegistry.Unused([delta], wrongValue.UsedDeltas).Should().Equal(delta);
 
-        FluentActions.Invoking(() => GoldenComparer.Compare("s", null!, [], [])).Should().Throw<ArgumentNullException>();
-        FluentActions.Invoking(() => GoldenComparer.Compare("s", [], null!, [])).Should().Throw<ArgumentNullException>();
-        FluentActions.Invoking(() => GoldenComparer.Compare("s", [], [], null!)).Should().Throw<ArgumentNullException>();
+        FluentActions.Invoking(() => GoldenComparer.Compare(S, null!, [], [])).Should().Throw<ArgumentNullException>();
+        FluentActions.Invoking(() => GoldenComparer.Compare(S, [], null!, [])).Should().Throw<ArgumentNullException>();
+        FluentActions.Invoking(() => GoldenComparer.Compare(S, [], [], null!)).Should().Throw<ArgumentNullException>();
         FluentActions.Invoking(() => DeltaRegistry.Unused(null!, [])).Should().Throw<ArgumentNullException>();
         FluentActions.Invoking(() => DeltaRegistry.Unused([], null!)).Should().Throw<ArgumentNullException>();
     }
@@ -190,7 +135,6 @@ public sealed class HarnessCoreTests
         map.Placeholder("id:a", "5").Should().Be("<id:a#1>");
         map.Placeholder("id:a", "5").Should().Be("<id:a#1>");
         map.Placeholder("id:a", "6").Should().Be("<id:a#2>");
-        map.TryGet("id:a", "7", out _).Should().BeFalse();
         FluentActions.Invoking(() => map.Placeholder(null!, "x")).Should().Throw<ArgumentNullException>();
         FluentActions.Invoking(() => map.Placeholder("x", null!)).Should().Throw<ArgumentNullException>();
 
@@ -199,7 +143,5 @@ public sealed class HarnessCoreTests
         FluentActions.Invoking(() => ContractHeaders.Select(null!)).Should().Throw<ArgumentNullException>();
         FluentActions.Invoking(() => TimestampFormat.ToRegex(" ")).Should().Throw<ArgumentException>();
         FluentActions.Invoking(() => JwtValidator.Validate(null!, "s")).Should().Throw<ArgumentNullException>();
-
-        HarnessConnection.Options("Server=x;Database=y").Should().Contain("Treat Tiny As Boolean=False");
     }
 }

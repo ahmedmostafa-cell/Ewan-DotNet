@@ -1,21 +1,43 @@
 using System.Net;
-using System.Text;
-using Dapper;
+using Ewan.Domain.Model;
 using Ewan.Golden;
-using Ewan.Infrastructure.Persistence.Connection;
+using Ewan.Infrastructure.Data;
 using Ewan.Infrastructure.SideEffects;
 using Ewan.Infrastructure.Storage;
-using Ewan.IntegrationTests.Infrastructure;
+using Ewan.IntegrationTests.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace Ewan.IntegrationTests.SideEffects;
 
-/// <summary>Spec S-012 on the seeded schema: settings reader, notification rows, FCM OAuth and failure paths.</summary>
+/// <summary>Spec S-012 on the new schema (R-04 FR-003): settings reader, notification rows, FCM OAuth and failure paths.</summary>
 [Trait("Category", "S012")]
-[Collection(EwanDatabaseGroup.Name)]
-public sealed class SideEffectDatabaseTests(SchemaDatabaseFixture db) : IClassFixture<SchemaDatabaseFixture>, IAsyncLifetime
+[Trait("Category", "R04")]
+public sealed class SideEffectDatabaseTests(NewSchemaFixture db) : IClassFixture<NewSchemaFixture>, IAsyncLifetime
 {
-    public async ValueTask InitializeAsync() =>
-        await SharedMySql.ResetAsync(db.ConnectionString.Value, SeedLoader.Read(RepoRoot.File("tests", "Ewan.ContractTests", "Seeds"), "full"));
+    private long _client;
+    private long _provider;
+
+    public async ValueTask InitializeAsync()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await using var context = db.CreateContext();
+        await context.Settings.ExecuteDeleteAsync(ct);
+        var client = new User { FullName = "Ahmed Client", PhoneCode = "966", Phone = Unique() };
+        var provider = new User { AccountType = AccountTypes.Provider, FullName = "Shop", PhoneCode = "966", Phone = Unique() };
+        context.Users.AddRange(client, provider);
+        await context.SaveChangesAsync(ct);
+        _client = client.Id;
+        _provider = provider.Id;
+        context.Devices.AddRange(
+            new Device { UserId = client.Id, DeviceToken = "android-" + client.Id, Type = "android" },
+            new Device { UserId = provider.Id, DeviceToken = "ios-" + provider.Id, Type = "ios" });
+        context.Settings.AddRange(
+            new Setting { Key = "use_sms_service", Value = "disable" },
+            new Setting { Key = "project_name", Value = "Ewan" },
+            new Setting { Key = "logo", Value = "logo.png", Type = "file" },
+            new Setting { Key = "phones", Value = """["0500000000","0110000000"]""", Type = "json" });
+        await context.SaveChangesAsync(ct);
+    }
 
     public ValueTask DisposeAsync() => ValueTask.CompletedTask;
 
@@ -23,7 +45,8 @@ public sealed class SideEffectDatabaseTests(SchemaDatabaseFixture db) : IClassFi
     public async Task Settings_follow_the_setting_helper()
     {
         var ct = TestContext.Current.CancellationToken;
-        var settings = new LaravelSettings(new EwanConnectionFactory(db.ConnectionString),
+        await using var context = db.CreateContext();
+        var settings = new LaravelSettings(context,
             new LocalPublicDisk(new LaravelStorageOptions { Root = Path.GetTempPath(), Driver = "public", AppUrl = "http://ewan.test" }));
 
         (await settings.GetAsync("use_sms_service", "http://h", ct)).Should().Be("disable");
@@ -33,15 +56,19 @@ public sealed class SideEffectDatabaseTests(SchemaDatabaseFixture db) : IClassFi
         (await settings.GetAsync("phone", "http://h", ct)).Should().Be("0500000000");
         (await settings.GetAsync("phones", "http://h", ct)).Should().Be("0500000000,0110000000");
 
-        await Execute("DELETE FROM settings WHERE `key` IN ('project_name', 'logo', 'phones')");
+        await Change(c => c.Settings.Where(x => x.Key == "project_name" || x.Key == "logo" || x.Key == "phones").ExecuteDeleteAsync(ct));
         (await settings.GetAsync("project_name", "http://h", ct)).Should().Be("Alamyia");
         (await settings.GetAsync("logo", "https://req.example/", ct)).Should().Be("https://req.example/dashboardAssets/images/icons/logo_sm.png");
         (await settings.GetAsync("phone", "http://h", ct)).Should().BeNull();
 
-        await Execute("INSERT INTO settings (`key`, value) VALUES ('phones', '[5, 1.5, true, false, null]')");
+        await Change(c =>
+        {
+            c.Settings.Add(new Setting { Key = "phones", Value = "[5, 1.5, true, false, null]" });
+            return c.SaveChangesAsync(ct);
+        });
         (await settings.GetAsync("phones", "http://h", ct)).Should().Be("5,1.5,1,,");
         (await settings.GetAsync("phone", "http://h", ct)).Should().Be(5L);
-        await Execute("UPDATE settings SET value = '\"x\"' WHERE `key` = 'phones'");
+        await Change(c => c.Settings.Where(x => x.Key == "phones").ExecuteUpdateAsync(u => u.SetProperty(x => x.Value, "\"x\""), ct));
         await FluentActions.Awaiting(() => settings.GetAsync("phones", "http://h", ct)).Should().ThrowAsync<InvalidOperationException>();
         await FluentActions.Awaiting(() => settings.GetAsync(null!, "r", ct)).Should().ThrowAsync<ArgumentNullException>();
         await FluentActions.Awaiting(() => settings.GetAsync("k", null!, ct)).Should().ThrowAsync<ArgumentNullException>();
@@ -51,18 +78,23 @@ public sealed class SideEffectDatabaseTests(SchemaDatabaseFixture db) : IClassFi
     public async Task Notification_rows_are_laravels_database_channel_rows()
     {
         var ct = TestContext.Current.CancellationToken;
-        var writer = new NotificationWriter(new EwanConnectionFactory(db.ConnectionString), new FixedTime(DateTimeOffset.Parse("2026-12-04T12:30:45.789Z", System.Globalization.CultureInfo.InvariantCulture)));
+        await using (var context = db.CreateContext())
+        {
+            await new NotificationWriter(context).WriteAsync(@"App\Notifications\ManagementNotification", (ulong)_client, """{"title":"t"}""", ct);
+        }
 
-        await writer.WriteAsync(@"App\Notifications\ManagementNotification", 3, """{"title":"t"}""", ct);
+        await using var read = db.CreateContext();
+        var row = await read.Notifications.SingleAsync(n => n.UserId == _client, ct);
+        row.Uuid.ToString().Should().MatchRegex("^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$");
+        row.Type.Should().Be(@"App\Notifications\ManagementNotification");
+        row.Data.Should().Be("""{"title":"t"}""");
+        row.ReadAt.Should().BeNull();
+        row.CreatedAt.Should().Be(db.Clock.GetUtcNow().UtcDateTime, "stamped in UTC by the interceptor");
 
-        await using var connection = await new EwanConnectionFactory(db.ConnectionString).OpenAsync(ct);
-        var row = await connection.QuerySingleAsync("SELECT id, type, notifiable_type, notifiable_id, data, read_at, DATE_FORMAT(created_at, '%Y-%m-%d %H:%i:%s') AS created FROM notifications WHERE notifiable_id = 3 AND data = '{\"title\":\"t\"}'");
-        ((string)row.id).Should().MatchRegex("^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$");
-        ((string)row.notifiable_type).Should().Be(@"App\Models\User");
-        ((string)row.created).Should().Be("2026-12-04 15:30:45", "Asia/Riyadh, whole seconds");
-        ((object?)row.read_at).Should().BeNull();
+        var writer = new NotificationWriter(read);
         await FluentActions.Awaiting(() => writer.WriteAsync(null!, 1, "{}", ct)).Should().ThrowAsync<ArgumentNullException>();
         await FluentActions.Awaiting(() => writer.WriteAsync("t", 1, null!, ct)).Should().ThrowAsync<ArgumentNullException>();
+        await FluentActions.Awaiting(() => writer.WriteAsync("t", ulong.MaxValue, "{}", ct)).Should().ThrowAsync<ArgumentOutOfRangeException>();
     }
 
     [Fact]
@@ -79,34 +111,31 @@ public sealed class SideEffectDatabaseTests(SchemaDatabaseFixture db) : IClassFi
                 : new HttpResponseMessage(fcmStatus);
         });
 
-        (await notifier.PushAsync(null, null, [3, 5], ct)).Should().Be(2);
+        (await notifier.PushAsync(null, null, [(ulong)_client, (ulong)_provider, ulong.MaxValue], ct)).Should().Be(2, "one Android and one iOS device; an id beyond the schema range is ignored");
         requests.Where(r => r.RequestUri!.Host == "fcm.googleapis.com").Should().OnlyContain(r => r.Headers.GetValues("Authorization").Single() == "Bearer ya29.test");
 
         fcmStatus = HttpStatusCode.Unauthorized;
-        (await notifier.PushAsync("t", "b", [3], ct)).Should().Be(0);
-        await FluentActions.Awaiting(() => Notifier(r => r.RequestUri!.Host == "oauth2.googleapis.com" ? new HttpResponseMessage { Content = new StringContent("{}") } : new HttpResponseMessage()).PushAsync("t", "b", [3], ct))
+        (await notifier.PushAsync("t", "b", [(ulong)_client], ct)).Should().Be(0);
+        await FluentActions.Awaiting(() => Notifier(r => r.RequestUri!.Host == "oauth2.googleapis.com" ? new HttpResponseMessage { Content = new StringContent("{}") } : new HttpResponseMessage()).PushAsync("t", "b", [(ulong)_client], ct))
             .Should().ThrowAsync<InvalidOperationException>("an OAuth answer without access_token is PHP's undefined array key");
-        await FluentActions.Awaiting(() => Notifier(r => r.RequestUri!.Host == "oauth2.googleapis.com" ? new HttpResponseMessage { Content = new StringContent("not json") } : new HttpResponseMessage()).PushAsync("t", "b", [3], ct))
+        await FluentActions.Awaiting(() => Notifier(r => r.RequestUri!.Host == "oauth2.googleapis.com" ? new HttpResponseMessage { Content = new StringContent("not json") } : new HttpResponseMessage()).PushAsync("t", "b", [(ulong)_client], ct))
             .Should().ThrowAsync<InvalidOperationException>();
-        (await Notifier(r => r.RequestUri!.Host == "oauth2.googleapis.com" ? new HttpResponseMessage { Content = new StringContent("""{"access_token":"x"}""") } : throw new HttpRequestException("down")).PushAsync("t", "b", [3], ct))
+        (await Notifier(r => r.RequestUri!.Host == "oauth2.googleapis.com" ? new HttpResponseMessage { Content = new StringContent("""{"access_token":"x"}""") } : throw new HttpRequestException("down")).PushAsync("t", "b", [(ulong)_client], ct))
             .Should().Be(0, "a transport failure counts as not sent");
-        (await notifier.PushAsync("t", "b", [999], ct)).Should().Be(0, "users without devices");
+        (await notifier.PushAsync("t", "b", [999_999], ct)).Should().Be(0, "users without devices");
         await FluentActions.Awaiting(() => notifier.PushAsync("t", "b", null!, ct)).Should().ThrowAsync<ArgumentNullException>();
     }
 
+    private static string Unique() => "5" + Guid.NewGuid().ToString("N")[..8];
+
     private FcmPushNotifier Notifier(Func<HttpRequestMessage, HttpResponseMessage> respond) =>
-        new(new EwanConnectionFactory(db.ConnectionString), new FakeFactory(respond),
+        new(db.CreateContext(), new FakeFactory(respond),
             new LaravelServicesOptions { FirebaseCredentials = SideEffectCapture.FakeFirebaseCredentials() }, TimeProvider.System);
 
-    private async Task Execute(string sql)
+    private async Task Change(Func<AppDbContext, Task> change)
     {
-        await using var connection = await new EwanConnectionFactory(db.ConnectionString).OpenAsync(TestContext.Current.CancellationToken);
-        await connection.ExecuteAsync(sql);
-    }
-
-    private sealed class FixedTime(DateTimeOffset now) : TimeProvider
-    {
-        public override DateTimeOffset GetUtcNow() => now;
+        await using var context = db.CreateContext();
+        await change(context);
     }
 
     private sealed class FakeFactory(Func<HttpRequestMessage, HttpResponseMessage> respond) : IHttpClientFactory

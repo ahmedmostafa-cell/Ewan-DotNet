@@ -1,23 +1,21 @@
 using System.Text.Json;
-using Dapper;
-using Ewan.Application.Persistence;
 using Ewan.Application.SideEffects;
 using Ewan.Application.Storage;
+using Ewan.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace Ewan.Infrastructure.SideEffects;
 
-/// <summary>origin/release <c>setting($attr)</c> (helpers.php) with the same query and special keys.</summary>
-public sealed class LaravelSettings(IEwanConnectionFactory connections, IPublicDisk disk) : ISettings
+/// <summary>origin/release <c>setting($attr)</c> (helpers.php) over the new schema's <c>settings</c>, same special keys.</summary>
+public sealed class LaravelSettings(AppDbContext db, IPublicDisk disk) : ISettings
 {
-    internal const string Sql = "select * from `settings` where `key` = @Key limit 1";
-
     public async Task<object?> GetAsync(string key, string requestRoot, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(key);
         ArgumentNullException.ThrowIfNull(requestRoot);
         var lookup = key == "phone" ? "phones" : key;
-        await using var connection = await connections.OpenAsync(cancellationToken).ConfigureAwait(false);
-        var row = await connection.QueryFirstOrDefaultAsync<SettingRow>(new CommandDefinition(Sql, new { Key = lookup }, cancellationToken: cancellationToken)).ConfigureAwait(false);
+        var row = await db.Settings.AsNoTracking().Where(s => s.Key == lookup).OrderBy(s => s.Id)
+            .Select(s => new { s.Value }).FirstOrDefaultAsync(cancellationToken).ConfigureAwait(false);
         switch (key)
         {
             case "project_name":
@@ -54,9 +52,4 @@ public sealed class LaravelSettings(IEwanConnectionFactory connections, IPublicD
     }
 
     private static string Text(object? value) => Application.Localization.LaravelStr.PhpString(value);
-
-    private sealed class SettingRow
-    {
-        public string? Value { get; set; }
-    }
 }

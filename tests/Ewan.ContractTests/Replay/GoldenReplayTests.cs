@@ -22,10 +22,9 @@ public sealed class GoldenReplayTests(DotNetTarget target) : IClassFixture<DotNe
         var scenarioPath = Paths.Contract("Goldens", relativePath);
         var scenario = GoldenFiles.ReadScenario(scenarioPath);
         var golden = GoldenFiles.ReadGolden(GoldenFiles.GoldenPathFor(scenarioPath));
-        var seed = SeedLoader.Read(Paths.Contract("Seeds"), scenario.Seed);
 
-        var actual = await ScenarioRunner.RunAsync(scenario, seed, target, TestContext.Current.CancellationToken);
-        var outcome = GoldenComparer.Compare(scenario.Name, golden.Steps, actual, Deltas);
+        var actual = await ScenarioRunner.RunAsync(scenario, target, TestContext.Current.CancellationToken);
+        var outcome = GoldenComparer.Compare(scenario, golden.Steps, actual, Deltas);
 
         outcome.Unexplained.Should().BeEmpty($"{relativePath} must match Laravel (or a registered delta)");
         DeltaRegistry.Unused(Deltas.Where(d => d.Scenario == scenario.Name && d.Story == scenario.Story), outcome.UsedDeltas)

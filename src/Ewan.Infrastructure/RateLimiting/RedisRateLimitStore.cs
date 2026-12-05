@@ -5,14 +5,14 @@ using StackExchange.Redis;
 namespace Ewan.Infrastructure.RateLimiting;
 
 /// <summary>
-/// Laravel's RedisStore operations behind <c>Illuminate\Cache\RateLimiter</c> (design D26, §5.4): numeric values raw,
-/// <c>add</c> = set-if-absent with expiry, <c>increment</c> = INCRBY; keys in the cache database with Laravel's prefixes.
+/// The operations behind Laravel's <c>Illuminate\Cache\RateLimiter</c> on Redis: <c>add</c> = set-if-absent with expiry,
+/// <c>increment</c> = INCRBY; keys <c>ewan:throttle:{key}</c> and <c>…:timer</c> (R-04: Ewan's own keys).
 /// </summary>
-public sealed class RedisRateLimitStore(IConnectionMultiplexer redis, LaravelRedisOptions options, TimeProvider clock) : IRateLimitStore
+public sealed class RedisRateLimitStore(IConnectionMultiplexer redis, RedisKeys keys, TimeProvider clock) : IRateLimitStore
 {
     public async Task<long> AttemptsAsync(string key, CancellationToken cancellationToken)
     {
-        var value = await Db.StringGetAsync(options.CacheKey(key)).ConfigureAwait(false);
+        var value = await Db.StringGetAsync(RedisKeys.Throttle(key)).ConfigureAwait(false);
         return value.IsNull ? 0 : (long)value;
     }
 
@@ -23,12 +23,12 @@ public sealed class RedisRateLimitStore(IConnectionMultiplexer redis, LaravelRed
             return false;
         }
 
-        if (await Db.KeyExistsAsync(options.CacheKey(key + ":timer")).ConfigureAwait(false))
+        if (await Db.KeyExistsAsync(RedisKeys.Throttle(key + ":timer")).ConfigureAwait(false))
         {
             return true;
         }
 
-        await Db.KeyDeleteAsync(options.CacheKey(key)).ConfigureAwait(false);
+        await Db.KeyDeleteAsync(RedisKeys.Throttle(key)).ConfigureAwait(false);
         return false;
     }
 
@@ -36,16 +36,16 @@ public sealed class RedisRateLimitStore(IConnectionMultiplexer redis, LaravelRed
     {
         var decay = TimeSpan.FromSeconds(decaySeconds);
         var availableAt = clock.GetUtcNow().ToUnixTimeSeconds() + decaySeconds;
-        await Db.StringSetAsync(options.CacheKey(key + ":timer"), availableAt, decay, When.NotExists).ConfigureAwait(false);
-        var added = await Db.StringSetAsync(options.CacheKey(key), 0, decay, When.NotExists).ConfigureAwait(false);
-        var hits = await Db.StringIncrementAsync(options.CacheKey(key)).ConfigureAwait(false);
+        await Db.StringSetAsync(RedisKeys.Throttle(key + ":timer"), availableAt, decay, When.NotExists).ConfigureAwait(false);
+        var added = await Db.StringSetAsync(RedisKeys.Throttle(key), 0, decay, When.NotExists).ConfigureAwait(false);
+        var hits = await Db.StringIncrementAsync(RedisKeys.Throttle(key)).ConfigureAwait(false);
         if (!added && hits == 1)
         {
-            await Db.StringSetAsync(options.CacheKey(key), 1, decay).ConfigureAwait(false);
+            await Db.StringSetAsync(RedisKeys.Throttle(key), 1, decay).ConfigureAwait(false);
         }
 
         return hits;
     }
 
-    private IDatabase Db => redis.GetDatabase(options.CacheDatabase);
+    private IDatabase Db => redis.GetDatabase(keys.Database);
 }

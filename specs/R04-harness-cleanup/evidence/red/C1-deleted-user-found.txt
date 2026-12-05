@@ -1,0 +1,86 @@
+Running tests from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+failed Ewan.IntegrationTests.Identity.UserDirectoryTests.Finds_live_users_by_id_only (963ms)
+  from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Expected (directory.FindByIdAsync((ulong)deleted.Id, ct)) to be <null> because a deleted account's token is a guest (FE-2), but found Ewan.Domain.Model.User
+  {
+      AccountType = "client",
+      AvatarFile = <null>,
+      BanReason = <null>,
+      CityId = <null>,
+      CountryId = <null>,
+      CreatedAt = <2026-12-04 10:00:00>,
+      DeletedAt = <2026-12-01>,
+      Email = <null>,
+      EmailVerifiedAt = <null>,
+      FullName = "Gone",
+      Gender = <null>,
+      Id = 2L,
+      IsActive = False,
+      IsAllowNotification = True,
+      IsBanned = False,
+      LastLoginAt = <null>,
+      Locale = "en",
+      Password = <null>,
+      Phone = "590000002",
+      PhoneCode = "966",
+      PhoneVerifiedAt = <null>,
+      Provider = <null>,
+      ResetCode = <null>,
+      Role = <null>,
+      RoleId = <null>,
+      UpdatedAt = <2026-12-04 10:00:00>,
+      VerifiedCode = <null>
+  }.
+    at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at AwesomeAssertions.Primitives.ReferenceTypeAssertions`2.BeNull(String because, Object[] becauseArgs)
+    at Ewan.IntegrationTests.Identity.UserDirectoryTests.Finds_live_users_by_id_only() in D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\Identity\UserDirectoryTests.cs:27
+    at Ewan.IntegrationTests.Identity.UserDirectoryTests.Finds_live_users_by_id_only() in D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\Identity\UserDirectoryTests.cs:29
+    --- End of stack trace from previous location ---
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) failed with 1 error(s) (36s 399ms)
+Exit code: 2
+  Standard output: [testcontainers.org 00:00:00.26] Connected to Docker:
+    Host: npipe://./pipe/docker_engine
+    Server Version: 28.3.0
+    Kernel Version: 6.18.33.2-microsoft-standard-WSL2
+    API Version: 1.51
+    Operating System: Docker Desktop
+    Total Memory: 9.67 GB
+    Labels: 
+      com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+  [testcontainers.org 00:00:00.50] Docker container ef9080134ba1 created
+  [testcontainers.org 00:00:00.57] Start Docker container ef9080134ba1
+  [testcontainers.org 00:00:00.80] Wait for Docker container ef9080134ba1 to complete readiness checks
+  [testcontainers.org 00:00:01.87] Docker container ef9080134ba1 ready
+  [testcontainers.org 00:00:01.97] Docker container fb0a42a0d01e created
+  [testcontainers.org 00:00:01.98] Start Docker container fb0a42a0d01e
+  [testcontainers.org 00:00:02.23] Execute "mkdir /var/lib/mysql-files" at Docker container fb0a42a0d01e
+  [testcontainers.org 00:00:02.25] Add file to tar archive: Content length: 48 byte(s), Target file: "/etc/mysql/my.cnf", UID: 0, GID: 0, Mode: 0600
+  [testcontainers.org 00:00:02.27] Copy tar archive to container: Content length: 48 byte(s), Docker container: fb0a42a0d01e
+  [testcontainers.org 00:00:02.36] Wait for Docker container fb0a42a0d01e to complete readiness checks
+  [testcontainers.org 00:00:02.37] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container fb0a42a0d01e
+  [testcontainers.org 00:00:03.48] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container fb0a42a0d01e
+  [testcontainers.org 00:00:04.61] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container fb0a42a0d01e
+  [testcontainers.org 00:00:05.71] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container fb0a42a0d01e
+  [testcontainers.org 00:00:06.82] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container fb0a42a0d01e
+  [testcontainers.org 00:00:07.95] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container fb0a42a0d01e
+  [testcontainers.org 00:00:09.05] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container fb0a42a0d01e
+  [testcontainers.org 00:00:10.16] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container fb0a42a0d01e
+  [testcontainers.org 00:00:11.26] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container fb0a42a0d01e
+  [testcontainers.org 00:00:12.38] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container fb0a42a0d01e
+  [testcontainers.org 00:00:13.49] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container fb0a42a0d01e
+  [testcontainers.org 00:00:14.59] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container fb0a42a0d01e
+  [testcontainers.org 00:00:15.68] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container fb0a42a0d01e
+  [testcontainers.org 00:00:16.79] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container fb0a42a0d01e
+  [testcontainers.org 00:00:17.89] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container fb0a42a0d01e
+  [testcontainers.org 00:00:19.00] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container fb0a42a0d01e
+  [testcontainers.org 00:00:19.10] Docker container fb0a42a0d01e ready
+  [testcontainers.org 00:00:35.31] Delete Docker container fb0a42a0d01e
+
+Test run summary: Failed!
+  total: 1
+  failed: 1
+  succeeded: 0
+  skipped: 0
+  duration: 36s 822ms
+Test run completed with non-success exit code: 2 (see: https://aka.ms/testingplatform/exitcodes)
+Exit code: 2

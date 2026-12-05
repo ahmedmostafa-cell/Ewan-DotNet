@@ -1,0 +1,59 @@
+Running tests from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+failed Ewan.IntegrationTests.Identity.RedisKeysTests.Revocation_and_throttle_write_only_ewan_keys (3s 150ms)
+  from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Expected server.Keys(2).Select(k => k.ToString())[0] to be the same string, but they differ at index 5:
+          ↓ (actual)
+    "ewan:throttle:k:timer"
+    "ewan:jwt:revoked:jti-1"
+          ↑ (expected).
+  
+  With configuration:
+  - Prefer the declared type of the members
+  - Compare enums by value
+  - Compare tuples by their properties
+  - Compare anonymous types by their properties
+  - Compare records by their members
+  - Include non-browsable members
+  - Include all non-private properties
+  - Include all non-private fields
+  - Match member by name (or throw)
+  - Be strict about the order of items in byte arrays
+  - Without automatic conversion.
+  
+    at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at AwesomeAssertions.Equivalency.EquivalencyValidator.AssertEquality(Comparands comparands, EquivalencyValidationContext context)
+    at AwesomeAssertions.Equivalency.EquivalencyValidator.AssertEquality(Comparands comparands, EquivalencyValidationContext context)
+    at AwesomeAssertions.Collections.StringCollectionAssertions`2.BeEquivalentTo(IEnumerable`1 expectation, Func`2 config, String because, Object[] becauseArgs)
+    at AwesomeAssertions.Collections.StringCollectionAssertions`2.BeEquivalentTo(String[] expectation)
+    at Ewan.IntegrationTests.Identity.RedisKeysTests.Revocation_and_throttle_write_only_ewan_keys() in D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\Identity\RedisKeysTests.cs:43
+    --- End of stack trace from previous location ---
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) failed with 1 error(s) (4s 191ms)
+Exit code: 2
+  Standard output: [testcontainers.org 00:00:00.18] Connected to Docker:
+    Host: npipe://./pipe/docker_engine
+    Server Version: 28.3.0
+    Kernel Version: 6.18.33.2-microsoft-standard-WSL2
+    API Version: 1.51
+    Operating System: Docker Desktop
+    Total Memory: 9.67 GB
+    Labels: 
+      com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+  [testcontainers.org 00:00:00.44] Docker container c93ecfe71f94 created
+  [testcontainers.org 00:00:00.52] Start Docker container c93ecfe71f94
+  [testcontainers.org 00:00:00.76] Wait for Docker container c93ecfe71f94 to complete readiness checks
+  [testcontainers.org 00:00:01.82] Docker container c93ecfe71f94 ready
+  [testcontainers.org 00:00:01.93] Docker container 1e681c761d34 created
+  [testcontainers.org 00:00:01.95] Start Docker container 1e681c761d34
+  [testcontainers.org 00:00:02.18] Wait for Docker container 1e681c761d34 to complete readiness checks
+  [testcontainers.org 00:00:02.19] Execute "redis-cli ping" at Docker container 1e681c761d34
+  [testcontainers.org 00:00:02.32] Docker container 1e681c761d34 ready
+  [testcontainers.org 00:00:02.73] Delete Docker container 1e681c761d34
+
+Test run summary: Failed!
+  total: 1
+  failed: 1
+  succeeded: 0
+  skipped: 0
+  duration: 4s 493ms
+Test run completed with non-success exit code: 2 (see: https://aka.ms/testingplatform/exitcodes)
+Exit code: 2

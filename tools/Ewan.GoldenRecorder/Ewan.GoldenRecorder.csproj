@@ -9,6 +9,7 @@
     <ProjectReference Include="..\..\src\Ewan.Infrastructure\Ewan.Infrastructure.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="MySqlConnector" />
     <PackageReference Include="Testcontainers.MySql" />
     <PackageReference Include="Testcontainers.Redis" />
   </ItemGroup>

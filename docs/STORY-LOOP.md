@@ -31,7 +31,7 @@ Finishing a story is not finishing the task. Stop only for a genuinely blocking 
 | **graphify** | Not used. |
 | **Clarify questions** | Answer with your own recommendation, record it as a decision with its reasoning, and continue — **except** anything touching the consumer contract, the schema rule, money/business outcomes (escalations) or production switching: those stop the loop and go to the owner. |
 | **Between stories** | Merge, `git checkout main`, `git pull`, start the next. |
-| **Production** | The loop never flips a gateway switch unit and never touches production Railway. |
+| **Production** | Work is local (rev 4); the loop never deploys and never touches the Railway server or its database. |
 
 ## 2. Where the work is defined
 

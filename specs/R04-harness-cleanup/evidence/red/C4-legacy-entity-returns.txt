@@ -1,0 +1,24 @@
+Running tests from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+failed Ewan.UnitTests.Architecture.CoexistenceFenceTests.No_retired_namespace_or_type_is_compiled (94ms)
+  from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+  Expected types.Where(t => t.Namespace is "Ewan.Domain.Entities"or "Ewan.Infrastructure.Persistence"|| (t.Namespace ?? "").StartsWith("Ewan.Infrastructure.Persistence.", StringComparison.Ordinal)) to be empty because the legacy Laravel schema mapping is retired; the model is Ewan.Domain.Model, but found at least one item {Ewan.Domain.Entities.Country}.
+    at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at AwesomeAssertions.Execution.GivenSelector`1.FailWith(String message, Object[] args)
+    at AwesomeAssertions.Collections.GenericCollectionAssertions`3.<>c__DisplayClass10_0.<BeEmpty>b__0(AssertionChain chain)
+    at AwesomeAssertions.Execution.AssertionChain.WithExpectation(String message, Action`1 chain, Object[] args)
+    at AwesomeAssertions.Execution.AssertionChain.WithExpectation(String message, Action`1 chain)
+    at AwesomeAssertions.Collections.GenericCollectionAssertions`3.BeEmpty(String because, Object[] becauseArgs)
+    at Ewan.UnitTests.Architecture.CoexistenceFenceTests.No_retired_namespace_or_type_is_compiled() in D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\Architecture\CoexistenceFenceTests.cs:25
+    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 1 error(s) (1s 631ms)
+Exit code: 2
+
+Test run summary: Failed!
+  total: 2
+  failed: 1
+  succeeded: 1
+  skipped: 0
+  duration: 2s 263ms
+Test run completed with non-success exit code: 2 (see: https://aka.ms/testingplatform/exitcodes)
+Exit code: 2

@@ -1,6 +1,5 @@
 # syntax=docker/dockerfile:1
 # Ewan API — multi-stage build, non-root runtime (spec FR-011, design D19).
-# The combined gateway + Laravel + API image for Railway is S-013's scope (design D25).
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src

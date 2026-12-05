@@ -15,7 +15,7 @@ Every route ships with golden scenarios recorded from the real Laravel (`origin/
 production, so the Laravel schema is replaced by a clean schema owned by EF Core code-first migrations in
 `src/Ewan.Infrastructure/Data/Migrations` for `AppDbContext` only. Every model change ships a migration whose generated
 SQL is read before commit; integrity rules the design states (uniqueness, idempotency keys, restrict/cascade) live in
-the database. The legacy `EwanDbContext` stays database-first with no migrations until R-04 removes it. The API
+the database. The legacy Laravel schema mapping was removed in R-04. The API
 contract (principle I) is unaffected by the schema.
 
 ### IV. Clean Architecture, one route ↔ one folder
@@ -40,4 +40,4 @@ building and passing its tests.
 ## Governance
 This constitution and the master design outrank story specs. Changing a principle requires the owner's approval and a design revision recorded in the design's review log. Every deep review checks compliance with I–VII.
 
-**Version**: 2.0.0 | **Ratified**: 2026-12-04 | **Last Amended**: 2026-12-04 (rev 4: III redefined, VII retired)
+**Version**: 2.0.1 | **Ratified**: 2026-12-04 | **Last Amended**: 2026-12-05 (R-04: III wording — legacy mapping removed)

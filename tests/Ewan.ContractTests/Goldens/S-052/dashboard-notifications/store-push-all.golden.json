@@ -29,8 +29,6 @@
         },
         "messages": "تم تسجيل الدخول بنجاح"
       },
-      "db": [],
-      "redis": [],
       "sideEffects": []
     },
     {
@@ -46,114 +44,6 @@
         "data": null,
         "messages": "تم الارسال بنجاح"
       },
-      "db": [
-        {
-          "table": "notifications",
-          "kind": "added",
-          "key": "<id:notifications#1>",
-          "after": {
-            "id": "<id:notifications#1>",
-            "type": "App\\Notifications\\ManagementNotification",
-            "notifiable_type": "App\\Models\\User",
-            "notifiable_id": "3",
-            "data": "{\"sender_data\":\"{\\\"phone\\\":\\\"500000001\\\",\\\"full_name\\\":\\\"Super Admin\\\",\\\"phone_code\\\":\\\"966\\\",\\\"avatar\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"image\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"name\\\":\\\"Super Admin\\\"}\",\"notify_type\":\"management\",\"title\":{\"en\":\"Weekend offer\",\"ar\":\"Weekend offer\"},\"body\":{\"en\":\"Free delivery this weekend\",\"ar\":\"Free delivery this weekend\"}}",
-            "read_at": null,
-            "created_at": "<timestamp>",
-            "updated_at": "<timestamp>"
-          }
-        },
-        {
-          "table": "notifications",
-          "kind": "added",
-          "key": "<id:notifications#2>",
-          "after": {
-            "id": "<id:notifications#2>",
-            "type": "App\\Notifications\\ManagementNotification",
-            "notifiable_type": "App\\Models\\User",
-            "notifiable_id": "4",
-            "data": "{\"sender_data\":\"{\\\"phone\\\":\\\"500000001\\\",\\\"full_name\\\":\\\"Super Admin\\\",\\\"phone_code\\\":\\\"966\\\",\\\"avatar\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"image\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"name\\\":\\\"Super Admin\\\"}\",\"notify_type\":\"management\",\"title\":{\"en\":\"Weekend offer\",\"ar\":\"Weekend offer\"},\"body\":{\"en\":\"Free delivery this weekend\",\"ar\":\"Free delivery this weekend\"}}",
-            "read_at": null,
-            "created_at": "<timestamp>",
-            "updated_at": "<timestamp>"
-          }
-        },
-        {
-          "table": "notifications",
-          "kind": "added",
-          "key": "<id:notifications#3>",
-          "after": {
-            "id": "<id:notifications#3>",
-            "type": "App\\Notifications\\ManagementNotification",
-            "notifiable_type": "App\\Models\\User",
-            "notifiable_id": "5",
-            "data": "{\"sender_data\":\"{\\\"phone\\\":\\\"500000001\\\",\\\"full_name\\\":\\\"Super Admin\\\",\\\"phone_code\\\":\\\"966\\\",\\\"avatar\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"image\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"name\\\":\\\"Super Admin\\\"}\",\"notify_type\":\"management\",\"title\":{\"en\":\"Weekend offer\",\"ar\":\"Weekend offer\"},\"body\":{\"en\":\"Free delivery this weekend\",\"ar\":\"Free delivery this weekend\"}}",
-            "read_at": null,
-            "created_at": "<timestamp>",
-            "updated_at": "<timestamp>"
-          }
-        },
-        {
-          "table": "notifications",
-          "kind": "added",
-          "key": "<id:notifications#4>",
-          "after": {
-            "id": "<id:notifications#4>",
-            "type": "App\\Notifications\\ManagementNotification",
-            "notifiable_type": "App\\Models\\User",
-            "notifiable_id": "6",
-            "data": "{\"sender_data\":\"{\\\"phone\\\":\\\"500000001\\\",\\\"full_name\\\":\\\"Super Admin\\\",\\\"phone_code\\\":\\\"966\\\",\\\"avatar\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"image\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"name\\\":\\\"Super Admin\\\"}\",\"notify_type\":\"management\",\"title\":{\"en\":\"Weekend offer\",\"ar\":\"Weekend offer\"},\"body\":{\"en\":\"Free delivery this weekend\",\"ar\":\"Free delivery this weekend\"}}",
-            "read_at": null,
-            "created_at": "<timestamp>",
-            "updated_at": "<timestamp>"
-          }
-        },
-        {
-          "table": "notifications",
-          "kind": "added",
-          "key": "<id:notifications#5>",
-          "after": {
-            "id": "<id:notifications#5>",
-            "type": "App\\Notifications\\ManagementNotification",
-            "notifiable_type": "App\\Models\\User",
-            "notifiable_id": "7",
-            "data": "{\"sender_data\":\"{\\\"phone\\\":\\\"500000001\\\",\\\"full_name\\\":\\\"Super Admin\\\",\\\"phone_code\\\":\\\"966\\\",\\\"avatar\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"image\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"name\\\":\\\"Super Admin\\\"}\",\"notify_type\":\"management\",\"title\":{\"en\":\"Weekend offer\",\"ar\":\"Weekend offer\"},\"body\":{\"en\":\"Free delivery this weekend\",\"ar\":\"Free delivery this weekend\"}}",
-            "read_at": null,
-            "created_at": "<timestamp>",
-            "updated_at": "<timestamp>"
-          }
-        },
-        {
-          "table": "notifications",
-          "kind": "added",
-          "key": "<id:notifications#6>",
-          "after": {
-            "id": "<id:notifications#6>",
-            "type": "App\\Notifications\\ManagementNotification",
-            "notifiable_type": "App\\Models\\User",
-            "notifiable_id": "8",
-            "data": "{\"sender_data\":\"{\\\"phone\\\":\\\"500000001\\\",\\\"full_name\\\":\\\"Super Admin\\\",\\\"phone_code\\\":\\\"966\\\",\\\"avatar\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"image\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"name\\\":\\\"Super Admin\\\"}\",\"notify_type\":\"management\",\"title\":{\"en\":\"Weekend offer\",\"ar\":\"Weekend offer\"},\"body\":{\"en\":\"Free delivery this weekend\",\"ar\":\"Free delivery this weekend\"}}",
-            "read_at": null,
-            "created_at": "<timestamp>",
-            "updated_at": "<timestamp>"
-          }
-        },
-        {
-          "table": "notifications",
-          "kind": "added",
-          "key": "<id:notifications#7>",
-          "after": {
-            "id": "<id:notifications#7>",
-            "type": "App\\Notifications\\ManagementNotification",
-            "notifiable_type": "App\\Models\\User",
-            "notifiable_id": "9",
-            "data": "{\"sender_data\":\"{\\\"phone\\\":\\\"500000001\\\",\\\"full_name\\\":\\\"Super Admin\\\",\\\"phone_code\\\":\\\"966\\\",\\\"avatar\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"image\\\":\\\"http:\\\\\\/\\\\\\/ewan.test\\\\\\/dashboardAssets\\\\\\/images\\\\\\/backgrounds\\\\\\/avatar.jpg\\\",\\\"name\\\":\\\"Super Admin\\\"}\",\"notify_type\":\"management\",\"title\":{\"en\":\"Weekend offer\",\"ar\":\"Weekend offer\"},\"body\":{\"en\":\"Free delivery this weekend\",\"ar\":\"Free delivery this weekend\"}}",
-            "read_at": null,
-            "created_at": "<timestamp>",
-            "updated_at": "<timestamp>"
-          }
-        }
-      ],
-      "redis": [],
       "sideEffects": [
         {
           "host": "fcm.googleapis.com",
