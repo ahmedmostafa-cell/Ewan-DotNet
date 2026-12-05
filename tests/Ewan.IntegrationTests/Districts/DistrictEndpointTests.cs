@@ -36,7 +36,13 @@ public sealed class DistrictEndpointTests(CountriesApiFixture api) : IClassFixtu
         page.Body["meta"]!["per_page"]!.GetValue<int>().Should().Be(10);
         page.Body["data"]![0]!["slug"].Should().BeNull();
         page.Body["data"]!.AsArray().Should().OnlyContain(d => d!["slug"] == null);
-        (await api.SendJsonAsync(HttpMethod.Get, "/api/dashboard/districts?city_id=2", token)).Body["meta"]!["total"]!.GetValue<int>().Should().Be(3);
+        int inCity3;
+        await using (var db = api.CreateContext())
+        {
+            inCity3 = await db.Districts.CountAsync(d => d.CityId == 3, Ct);
+        }
+
+        (await api.SendJsonAsync(HttpMethod.Get, "/api/dashboard/districts?city_id=3", token)).Body["meta"]!["total"]!.GetValue<int>().Should().Be(inCity3).And.BeGreaterThan(0);
         (await api.SendJsonAsync(HttpMethod.Get, "/api/dashboard/districts?city_id=abc", token)).Body["meta"]!["total"]!.GetValue<int>().Should().Be(0);
         (await api.SendJsonAsync(HttpMethod.Get, "/api/dashboard/districts?city_id=0", token)).Body["meta"]!["total"]!.GetValue<int>().Should().BeGreaterThan(3, "\"0\" is falsy: no filter");
         (await api.SendJsonAsync(HttpMethod.Get, "/api/dashboard/districts?keyword=al-olaya&city_id=1", token)).Body["meta"]!["total"]!.GetValue<int>().Should().Be(1, "slug matches");
