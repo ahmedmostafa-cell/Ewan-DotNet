@@ -1,0 +1,16 @@
+{
+  "story": "S-023",
+  "routeId": "PUT /api/dashboard/color/{color}",
+  "name": "colors-sizes-writes",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": ["status", "message", "data.hex", "data.ordering", "data.en"],
+  "steps": [
+    { "method": "POST", "path": "/api/dashboard/color", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "hex": "#123456", "ordering": 50, "ar": { "name": "أزرق داكن" }, "en": { "name": "Navy Blue" } }, "captures": { "color": "data.id" } },
+    { "method": "PATCH", "path": "/api/dashboard/color/{{color}}", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "hex": "#654321", "en": { "name": "Deep Navy" } } },
+    { "method": "DELETE", "path": "/api/dashboard/color/{{color}}", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "POST", "path": "/api/dashboard/size", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "category_ids": [4], "ordering": 60, "ar": { "name": "كبير جدا", "tag": "XXL" }, "en": { "name": "Huge", "tag": "XXL", "desc": "Very large" } }, "captures": { "size": "data.id" } },
+    { "method": "PATCH", "path": "/api/dashboard/size/{{size}}", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "en": { "tag": "2XL" } } },
+    { "method": "DELETE", "path": "/api/dashboard/size/{{size}}", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } }
+  ]
+}

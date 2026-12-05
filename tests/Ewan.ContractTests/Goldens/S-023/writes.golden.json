@@ -1,0 +1,215 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-05",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 201,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": {
+          "id": 3,
+          "hex": "#123456",
+          "image": "",
+          "ordering": 50,
+          "ar": {
+            "name": "أزرق داكن"
+          },
+          "en": {
+            "name": "Navy Blue"
+          }
+        },
+        "status": "success",
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "data": {
+          "id": 3,
+          "hex": "#654321",
+          "image": "",
+          "ordering": 50,
+          "ar": {
+            "name": "أزرق داكن"
+          },
+          "en": {
+            "name": "Deep Navy"
+          }
+        },
+        "status": "success",
+        "message": "update successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "messages": "deleted successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 201,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "data": {
+          "id": 3,
+          "categories": [
+            {
+              "id": 4,
+              "is_active": true,
+              "provider_add_product": true,
+              "have_size": true,
+              "have_color": true,
+              "parent": {
+                "id": 3,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": true,
+                "have_color": true,
+                "parent": null,
+                "ordering": 2,
+                "label": "Clothes",
+                "slug": "clothes",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 1,
+                "count_of_products": 0
+              },
+              "ordering": 1,
+              "label": "T-Shirts",
+              "slug": "t-shirts",
+              "desc": null,
+              "tag": null,
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 0,
+              "count_of_products": 1
+            }
+          ],
+          "ordering": 60,
+          "ar": {
+            "name": "كبير جدا",
+            "tag": "XXL",
+            "desc": null
+          },
+          "en": {
+            "name": "Huge",
+            "tag": "XXL",
+            "desc": "Very large"
+          }
+        },
+        "status": "success",
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "data": {
+          "id": 3,
+          "categories": [
+            {
+              "id": 4,
+              "is_active": true,
+              "provider_add_product": true,
+              "have_size": true,
+              "have_color": true,
+              "parent": {
+                "id": 3,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": true,
+                "have_color": true,
+                "parent": null,
+                "ordering": 2,
+                "label": "Clothes",
+                "slug": "clothes",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 1,
+                "count_of_products": 0
+              },
+              "ordering": 1,
+              "label": "T-Shirts",
+              "slug": "t-shirts",
+              "desc": null,
+              "tag": null,
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 0,
+              "count_of_products": 1
+            }
+          ],
+          "ordering": 60,
+          "ar": {
+            "name": "كبير جدا",
+            "tag": "XXL",
+            "desc": null
+          },
+          "en": {
+            "name": "Huge",
+            "tag": "2XL",
+            "desc": "Very large"
+          }
+        },
+        "status": "success",
+        "message": "update successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "messages": "deleted successfully"
+      },
+      "sideEffects": []
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+failed Ewan.IntegrationTests.ColorsSizes.ColorSizeEndpointTests.Sizes_filter_by_category_and_keep_category_links (670ms)
+  Expected synced.Body["data"]!["categories"]!.AsArray().Select(c => c!["id"]!.GetValue<long>()) to be equal to {1L}, but {1L, 2L} contains 1 item(s) too many.
+Test run summary: Failed!
+  total: 15
+  failed: 1
+  succeeded: 14
+Exit code: 2

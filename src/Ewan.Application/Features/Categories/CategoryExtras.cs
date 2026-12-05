@@ -6,10 +6,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Ewan.Application.Features.Categories;
 
-public sealed record ColorView(long Id, IReadOnlyDictionary<string, string?> Names, string? Hex, string? ImageFile);
-
-public sealed record SizeView(long Id, IReadOnlyDictionary<string, string?> Names, IReadOnlyList<long> CategoryIds);
-
 public sealed record FeatureValueView(long Id, IReadOnlyDictionary<string, string?> Names);
 
 public sealed record FeatureView(long Id, IReadOnlyDictionary<string, string?> Names, IReadOnlyList<long> CategoryIds, IReadOnlyList<FeatureValueView> Values);
@@ -20,7 +16,7 @@ public sealed record FeatureView(long Id, IReadOnlyDictionary<string, string?> N
 /// </summary>
 public sealed record CategoriesFeatures(IReadOnlyList<long> CategoryIds) : IRequest<CategoryFeatureBundle>;
 
-public sealed record CategoryFeatureBundle(CategoryCatalog Catalog, IReadOnlyList<ColorView> Colors, IReadOnlyList<SizeView> Sizes, IReadOnlyList<FeatureView> Features);
+public sealed record CategoryFeatureBundle(CategoryCatalog Catalog, IReadOnlyList<ColorDetail> Colors, IReadOnlyList<SizeDetail> Sizes, IReadOnlyList<FeatureView> Features);
 
 public sealed record ClientView(long Id, string FullName, string? Email, string PhoneCode, string Phone, string? AvatarFile, int NumberOfOrders, string AccountType, bool IsActive, CountryView? Country);
 
@@ -36,7 +32,7 @@ public sealed class CategoryExtraHandlers(IAppDb db) :
         ArgumentNullException.ThrowIfNull(request);
         var catalog = await CategoryCatalog.LoadAsync(db, cancellationToken).ConfigureAwait(false);
         var colors = (await db.Colors.AsNoTracking().Include(c => c.Translations).OrderBy(c => c.Id).ToListAsync(cancellationToken).ConfigureAwait(false))
-            .Select(c => new ColorView(c.Id, c.Translations.ToDictionary(t => t.Locale, t => t.Name, StringComparer.Ordinal), c.Hex, c.ImageFile)).ToList();
+            .Select(c => new ColorDetail(c.Id, c.Hex, c.ImageFile, c.Ordering, c.Translations.ToDictionary(t => t.Locale, t => t.Name, StringComparer.Ordinal))).ToList();
 
         var first = request.CategoryIds.Select(catalog.Find).OfType<CategoryNode>().OrderBy(n => n.Id).FirstOrDefault();
         var chain = new List<long>();
@@ -57,7 +53,8 @@ public sealed class CategoryExtraHandlers(IAppDb db) :
         return new CategoryFeatureBundle(
             catalog,
             colors,
-            sizeIds.Select(id => sizes.Single(s => s.Id == id)).Select(s => new SizeView(s.Id, Names(s.Translations.Select(t => (t.Locale, t.Name))),
+            sizeIds.Select(id => sizes.Single(s => s.Id == id)).Select(s => new SizeDetail(s.Id, s.Ordering,
+                s.Translations.ToDictionary(t => t.Locale, t => new SizeText(t.Name, t.Tag, t.Desc), StringComparer.Ordinal),
                 sizeLinks.Where(l => l.SizeId == s.Id).Select(l => l.CategoryId).ToList())).ToList(),
             featureIds.Select(id => features.Single(f => f.Id == id)).Select(f => new FeatureView(f.Id, Names(f.Translations.Select(t => (t.Locale, t.Name))),
                 featureLinks.Where(l => l.FeatureId == f.Id).Select(l => l.CategoryId).ToList(),

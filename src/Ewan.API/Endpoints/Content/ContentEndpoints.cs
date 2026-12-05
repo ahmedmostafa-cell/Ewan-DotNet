@@ -59,7 +59,7 @@ public static class ContentEndpoints
         var saved = await mediator.Send(new SaveContent(route.Kind, id, new LaravelValidationData(http.LaravelInput()), locale.Value), http.RequestAborted);
         return saved is null
             ? Fail(locale.Value)
-            : Single(Full(route, saved, locale.Value, Root(http), disk), LaravelTranslator.Default.Get(id is null ? "dashboard.messages.success_add" : "dashboard.messages.success_update", locale.Value));
+            : Single(Full(route, saved, locale.Value, Root(http), disk), LaravelTranslator.Default.Get(id is null ? "dashboard.messages.success_add" : "dashboard.messages.success_update", locale.Value), created: id is null);
     }
 
     private static async Task<IResult> Destroy(Route route, HttpContext http, IMediator mediator, RequestLocale locale)
@@ -121,8 +121,9 @@ public static class ContentEndpoints
     private static long Id(HttpContext http, Route route) =>
         long.TryParse(http.GetRouteValue(route.Parameter) as string, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var id) ? id : -1;
 
-    private static PhpJsonResult Single(PhpMap item, string message) =>
-        new(Php.Obj(("data", item), ("status", "success"), ("message", message)));
+    /// <summary>A resource response; <paramref name="created"/> = Laravel's 201 for a model created in this request.</summary>
+    private static PhpJsonResult Single(PhpMap item, string message, bool created = false) =>
+        new(Php.Obj(("data", item), ("status", "success"), ("message", message)), created ? StatusCodes.Status201Created : StatusCodes.Status200OK);
 
     private static string Root(HttpContext http) => http.Request.Scheme + "://" + http.Request.Host.ToUriComponent();
 }

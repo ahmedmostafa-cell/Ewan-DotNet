@@ -2,6 +2,7 @@ using Ewan.API.Compat.Auth;
 using Ewan.API.Compat.Input;
 using Ewan.API.Compat.Output;
 using Ewan.API.Compat.Throttle;
+using Ewan.API.Endpoints.ColorsSizes;
 using Ewan.API.Endpoints.Countries;
 using Ewan.Application.Features.Categories;
 using Ewan.Application.Features.Countries;
@@ -106,12 +107,8 @@ public static class CategoryEndpoints
         return new PhpJsonResult(Php.Obj(
             ("status", "success"),
             ("data", Php.Obj(
-                ("colors", Php.List(bundle.Colors.Select(c => (object?)Php.Obj(
-                    ("id", c.Id), ("name", c.Names.GetValueOrDefault(code) ?? ""), ("hex", CountryResources.Nullable(c.Hex)),
-                    ("image", c.ImageFile is { } file ? disk.Url("images/colors/" + file, root) : ""), ("ordering", 0L))))),
-                ("sizes", Php.List(bundle.Sizes.Select(s => (object?)Php.Obj(
-                    ("id", s.Id), ("name", CountryResources.Nullable(s.Names.GetValueOrDefault(code))), ("tag", null), ("desc", null),
-                    ("categories", Php.List(CategoriesOf(s.CategoryIds))), ("ordering", 0L))))),
+                ("colors", Php.List(bundle.Colors.Select(c => (object?)ColorSizeResources.SimpleColor(c, code, root, disk)))),
+                ("sizes", Php.List(bundle.Sizes.Select(s => (object?)ColorSizeResources.SimpleSize(bundle.Catalog, s, code, root, disk)))),
                 ("features", Php.List(bundle.Features.Select(f =>
                 {
                     var feature = Php.Obj(
@@ -203,7 +200,7 @@ public static class CategoryEndpoints
         }
 
         return Single(Full(saved.Catalog, saved.Items[0], locale.Value, Root(http), disk),
-            LaravelTranslator.Default.Get(id is null ? "dashboard.messages.success_add" : "dashboard.messages.success_update", locale.Value));
+            LaravelTranslator.Default.Get(id is null ? "dashboard.messages.success_add" : "dashboard.messages.success_update", locale.Value), created: id is null);
     }
 
     private static async Task<IResult> Destroy(string category, HttpContext http, IMediator mediator, RequestLocale locale)
@@ -213,7 +210,7 @@ public static class CategoryEndpoints
     }
 
     /// <summary>SimpleCategoryResource (recursive <c>parent</c>; <c>tag</c> is not a translated attribute, so always null).</summary>
-    private static PhpMap Simple(CategoryCatalog catalog, CategoryNode node, string locale, string root, IPublicDisk disk)
+    internal static PhpMap Simple(CategoryCatalog catalog, CategoryNode node, string locale, string root, IPublicDisk disk)
     {
         var text = node.Text(locale);
         return Php.Obj(
@@ -275,8 +272,9 @@ public static class CategoryEndpoints
     private static PhpJsonResult Collection(IEnumerable<PhpMap> items, string? message) =>
         new(Php.Obj(("data", Php.List(items)), ("status", "success"), ("message", message)));
 
-    private static PhpJsonResult Single(PhpMap item, string message) =>
-        new(Php.Obj(("data", item), ("status", "success"), ("message", message)));
+    /// <summary>A resource response; <paramref name="created"/> = Laravel's 201 for a model created in this request.</summary>
+    private static PhpJsonResult Single(PhpMap item, string message, bool created = false) =>
+        new(Php.Obj(("data", item), ("status", "success"), ("message", message)), created ? StatusCodes.Status201Created : StatusCodes.Status200OK);
 
     private static string Root(HttpContext http) => http.Request.Scheme + "://" + http.Request.Host.ToUriComponent();
 }

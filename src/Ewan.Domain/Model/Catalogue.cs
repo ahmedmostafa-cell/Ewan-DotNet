@@ -62,6 +62,8 @@ public class Color : Entity
 
     public string? ImageFile { get; set; }
 
+    public int Ordering { get; set; }
+
     public List<ColorTranslation> Translations { get; } = [];
 }
 
@@ -74,6 +76,8 @@ public class ColorTranslation : Translation
 
 public class Size : Entity
 {
+    public int Ordering { get; set; }
+
     public List<SizeTranslation> Translations { get; } = [];
 }
 
@@ -82,6 +86,10 @@ public class SizeTranslation : Translation
     public long SizeId { get; set; }
 
     public string? Name { get; set; }
+
+    public string? Tag { get; set; }
+
+    public string? Desc { get; set; }
 }
 
 public class Feature : Entity

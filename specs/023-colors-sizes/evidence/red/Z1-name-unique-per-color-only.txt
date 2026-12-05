@@ -1,0 +1,7 @@
+failed Ewan.IntegrationTests.ColorsSizes.ColorSizeEndpointTests.Color_writes_follow_color_request (366ms)
+  Expected clash.Body["errors"]!.AsObject().Select(e => e.Key) to be equal to {"hex", "ordering", "ar.name"} because hex is case-insensitive; the Arabic name clashes with another color's Arabic name, but {"hex", "ordering"} contains 1 item(s) less.
+Test run summary: Failed!
+  total: 15
+  failed: 1
+  succeeded: 14
+Exit code: 2
