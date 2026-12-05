@@ -63,6 +63,19 @@ public static class JwtValidator
         }
     }
 
+    /// <summary>
+    /// A fixture token for user <paramref name="subject"/> (scenarios write <c>{{jwt:1}}</c>; committing a real-looking
+    /// token is refused by the secret scan): Laravel's claims, fixed times and jti, signed with <paramref name="secret"/>.
+    /// </summary>
+    public static string Mint(string subject, string secret)
+    {
+        var header = Base64Url(Encoding.UTF8.GetBytes("""{"typ":"JWT","alg":"HS256"}"""));
+        var payload = Base64Url(Encoding.UTF8.GetBytes(
+            $$"""{"iss":"http://ewan.test/api/dashboard/login","iat":1764547200,"nbf":1764547200,"jti":"GoldenFixture{{subject}}","sub":"{{subject}}","prv":"{{UserProviderHash}}"}"""));
+        using var hmac = new HMACSHA256(Encoding.UTF8.GetBytes(secret));
+        return header + "." + payload + "." + Base64Url(hmac.ComputeHash(Encoding.ASCII.GetBytes(header + "." + payload)));
+    }
+
     private static string Decode(string segment)
     {
         var padded = segment.Replace('-', '+').Replace('_', '/');

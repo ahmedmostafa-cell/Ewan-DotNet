@@ -6,7 +6,7 @@
   "compare": "shape",
   "exactPaths": ["status", "message", "data.short_name", "data.en.name", "data.ar.name", "data.phone_code"],
   "steps": [
-    { "method": "PATCH", "path": "/api/dashboard/countries/1", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZXdhbi50ZXN0L2FwaS9kYXNoYm9hcmQvbG9naW4iLCJpYXQiOjE3NjQ1NDcyMDAsIm5iZiI6MTc2NDU0NzIwMCwianRpIjoiR29sZGVuU3VwZXJBZG0wMSIsInN1YiI6IjEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.Z9WHTQoVp0LNJdvWKrFUdxzOCzB_54BE1ldnzTSG3mQ" }, "json": { "short_name": "KSA", "en": { "name": "Saudi" } } },
-    { "method": "PUT", "path": "/api/dashboard/countries/1", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZXdhbi50ZXN0L2FwaS9kYXNoYm9hcmQvbG9naW4iLCJpYXQiOjE3NjQ1NDcyMDAsIm5iZiI6MTc2NDU0NzIwMCwianRpIjoiR29sZGVuU3VwZXJBZG0wMSIsInN1YiI6IjEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.Z9WHTQoVp0LNJdvWKrFUdxzOCzB_54BE1ldnzTSG3mQ" }, "json": { "continent": "asia" } }
+    { "method": "PATCH", "path": "/api/dashboard/countries/1", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "short_name": "KSA", "en": { "name": "Saudi" } } },
+    { "method": "PUT", "path": "/api/dashboard/countries/1", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "continent": "asia" } }
   ]
 }
