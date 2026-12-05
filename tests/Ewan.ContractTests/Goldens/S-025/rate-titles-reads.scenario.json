@@ -1,0 +1,54 @@
+{
+  "story": "S-025",
+  "routeId": "GET /api/dashboard/rate_titles",
+  "name": "rate-titles-reads",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "meta.per_page",
+    "meta.current_page"
+  ],
+  "steps": [
+    {
+      "method": "GET",
+      "path": "/api/dashboard/rate_titles",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "captures": {
+        "title": "data.0.id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/rate_titles?page=2",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/rate_titles/{{title}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/rate_titles/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    }
+  ]
+}

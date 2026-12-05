@@ -1,0 +1,6 @@
+failed Ewan.IntegrationTests.RateTitles.RateTitleEndpointTests.Rate_titles_store_201_update_200_and_delete_keeps_ratings (459ms)
+  from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Expected missing.Status to be HttpStatusCode.UnprocessableEntity {value: 422} because Laravel's findOrFail runs inside the try, but found HttpStatusCode.NotFound {value: 404}.
+  total: 14
+  failed: 1
+  succeeded: 13

@@ -48,6 +48,12 @@ public interface IAppDb
 
     DbSet<Order> Orders { get; }
 
+    DbSet<RejectReason> RejectReasons { get; }
+
+    DbSet<RateTitle> RateTitles { get; }
+
+    DbSet<Rating> Ratings { get; }
+
     /// <summary>A database transaction (country + cascade writes are atomic).</summary>
     Task<IDbContextTransaction> BeginTransactionAsync(CancellationToken cancellationToken);
 

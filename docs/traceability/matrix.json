@@ -702,7 +702,11 @@
     {
       "id": "route:DELETE /api/dashboard/rate_titles/{rate_title}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-025/rate-titles-writes",
+        "test:RateTitleEndpointTests.Rate_titles_store_201_update_200_and_delete_keeps_ratings",
+        "test:RateTitleEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-025",
       "source": "Api/Dashboard/RateTitle/RateTitleController@destroy",
       "description": "DELETE /api/dashboard/rate_titles/{rate_title} behaves as Laravel (all branches)"
@@ -718,7 +722,11 @@
     {
       "id": "route:DELETE /api/dashboard/reject_reason/{reject_reason}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-025/reject-reasons-writes",
+        "test:RejectReasonEndpointTests.Writes_are_partial_nest_the_category_and_delete_keeps_orders",
+        "test:RejectReasonEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-025",
       "source": "Api/Dashboard/RejectReason/RejectReasonController@destroy",
       "description": "DELETE /api/dashboard/reject_reason/{reject_reason} behaves as Laravel (all branches)"
@@ -1282,7 +1290,13 @@
     {
       "id": "route:GET /api/dashboard/all_reject_reason",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-025/reject-reasons-reads",
+        "test:RejectReasonEndpointTests.Lists_search_substrings_newest_first_and_all_is_id_order",
+        "golden:S-025/reject-reasons-writes",
+        "test:RejectReasonEndpointTests.Writes_are_partial_nest_the_category_and_delete_keeps_orders",
+        "test:RejectReasonEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-025",
       "source": "Api/Dashboard/RejectReason/RejectReasonController@all_reason",
       "description": "GET /api/dashboard/all_reject_reason behaves as Laravel (all branches)"
@@ -1872,7 +1886,12 @@
     {
       "id": "route:GET /api/dashboard/rate_titles",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-025/rate-titles-reads",
+        "golden:S-025/rate-titles-writes",
+        "test:RateTitleEndpointTests.Rate_titles_store_201_update_200_and_delete_keeps_ratings",
+        "test:RateTitleEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-025",
       "source": "Api/Dashboard/RateTitle/RateTitleController@index",
       "description": "GET /api/dashboard/rate_titles behaves as Laravel (all branches)"
@@ -1880,7 +1899,12 @@
     {
       "id": "route:GET /api/dashboard/rate_titles/{rate_title}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-025/rate-titles-reads",
+        "golden:S-025/rate-titles-writes",
+        "test:RateTitleEndpointTests.Rate_titles_store_201_update_200_and_delete_keeps_ratings",
+        "test:RateTitleEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-025",
       "source": "Api/Dashboard/RateTitle/RateTitleController@show",
       "description": "GET /api/dashboard/rate_titles/{rate_title} behaves as Laravel (all branches)"
@@ -1904,7 +1928,13 @@
     {
       "id": "route:GET /api/dashboard/reject_reason",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-025/reject-reasons-reads",
+        "test:RejectReasonEndpointTests.Lists_search_substrings_newest_first_and_all_is_id_order",
+        "golden:S-025/reject-reasons-writes",
+        "test:RejectReasonEndpointTests.Writes_are_partial_nest_the_category_and_delete_keeps_orders",
+        "test:RejectReasonEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-025",
       "source": "Api/Dashboard/RejectReason/RejectReasonController@index",
       "description": "GET /api/dashboard/reject_reason behaves as Laravel (all branches)"
@@ -1912,7 +1942,13 @@
     {
       "id": "route:GET /api/dashboard/reject_reason/{reject_reason}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-025/reject-reasons-reads",
+        "test:RejectReasonEndpointTests.Lists_search_substrings_newest_first_and_all_is_id_order",
+        "golden:S-025/reject-reasons-writes",
+        "test:RejectReasonEndpointTests.Writes_are_partial_nest_the_category_and_delete_keeps_orders",
+        "test:RejectReasonEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-025",
       "source": "Api/Dashboard/RejectReason/RejectReasonController@show",
       "description": "GET /api/dashboard/reject_reason/{reject_reason} behaves as Laravel (all branches)"
@@ -3018,7 +3054,11 @@
     {
       "id": "route:POST /api/dashboard/rate_titles",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-025/rate-titles-writes",
+        "test:RateTitleEndpointTests.Rate_titles_store_201_update_200_and_delete_keeps_ratings",
+        "test:RateTitleEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-025",
       "source": "Api/Dashboard/RateTitle/RateTitleController@store",
       "description": "POST /api/dashboard/rate_titles behaves as Laravel (all branches)"
@@ -3026,7 +3066,11 @@
     {
       "id": "route:POST /api/dashboard/reject_reason",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-025/reject-reasons-writes",
+        "test:RejectReasonEndpointTests.Writes_are_partial_nest_the_category_and_delete_keeps_orders",
+        "test:RejectReasonEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-025",
       "source": "Api/Dashboard/RejectReason/RejectReasonController@store",
       "description": "POST /api/dashboard/reject_reason behaves as Laravel (all branches)"
@@ -3597,7 +3641,11 @@
     {
       "id": "route:PUT /api/dashboard/rate_titles/{rate_title}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-025/rate-titles-writes",
+        "test:RateTitleEndpointTests.Rate_titles_store_201_update_200_and_delete_keeps_ratings",
+        "test:RateTitleEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-025",
       "source": "Api/Dashboard/RateTitle/RateTitleController@update",
       "description": "PUT /api/dashboard/rate_titles/{rate_title} behaves as Laravel (all branches)"
@@ -3605,7 +3653,11 @@
     {
       "id": "route:PUT /api/dashboard/reject_reason/{reject_reason}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-025/reject-reasons-writes",
+        "test:RejectReasonEndpointTests.Writes_are_partial_nest_the_category_and_delete_keeps_orders",
+        "test:RejectReasonEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-025",
       "source": "Api/Dashboard/RejectReason/RejectReasonController@update",
       "description": "PUT /api/dashboard/reject_reason/{reject_reason} behaves as Laravel (all branches)"

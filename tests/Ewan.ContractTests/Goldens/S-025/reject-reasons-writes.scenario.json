@@ -1,0 +1,198 @@
+{
+  "story": "S-025",
+  "routeId": "POST /api/dashboard/reject_reason",
+  "name": "reject-reasons-writes",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "messages",
+    "errors",
+    "data.type",
+    "data.desc",
+    "data.name",
+    "data.ar",
+    "data.en",
+    "data.category.id"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/dashboard/reject_reason",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "type": "client",
+        "category_id": 2,
+        "ar": {
+          "name": "سبب آخر",
+          "desc": "وصف السبب"
+        },
+        "en": {
+          "name": "Another reason",
+          "desc": "Reason text"
+        }
+      },
+      "captures": {
+        "created": "data.id"
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dashboard/reject_reason/{{created}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "type": null,
+        "en": {
+          "desc": null
+        }
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dashboard/reject_reason/{{created}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "category_id": null,
+        "ar": {
+          "name": "سبب معدل"
+        }
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dashboard/reject_reason/{{created}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/reject_reason",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "ar": {
+          "name": "سبب"
+        },
+        "en": {
+          "name": "Reason only"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/reject_reason",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/reject_reason",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "type": "admin",
+        "category_id": 999999,
+        "ar": {
+          "name": "س",
+          "desc": "و"
+        },
+        "en": {
+          "name": 7,
+          "desc": [
+            "x"
+          ]
+        }
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dashboard/reject_reason/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "type": "admin"
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dashboard/reject_reason/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "type": "provider"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/reject_reason/{{created}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/reject_reason/{{created}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/reject_reason",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "captures": {
+        "used": "data.0.id"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/reject_reason/{{used}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    }
+  ]
+}

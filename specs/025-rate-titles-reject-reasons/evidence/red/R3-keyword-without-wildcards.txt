@@ -1,0 +1,6 @@
+failed Ewan.IntegrationTests.RejectReasons.RejectReasonEndpointTests.Lists_search_substrings_newest_first_and_all_is_id_order (1s 020ms)
+  from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Expected (api.SendJsonAsync(HttpMethod.Get, "/api/dashboard/reject_reason?keyword="+ Uri.EscapeDataString(name[1..^1]), token)).Body["data"]!.AsArray().Select(r => r!["id"]!.GetValue<long>()) {empty} to contain 6L because the keyword is wrapped in %…%.
+  total: 14
+  failed: 1
+  succeeded: 13

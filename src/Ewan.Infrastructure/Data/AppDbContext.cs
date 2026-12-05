@@ -385,6 +385,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             e.HasOne<Order>().WithMany(o => o.StatusHistory).HasForeignKey(h => h.OrderId);
             e.HasOne<User>().WithMany().HasForeignKey(h => h.ChangedByUserId);
         });
+        b.Entity<RejectReason>().HasOne<Category>().WithMany().HasForeignKey(r => r.CategoryId);
         Translated<RejectReason, RejectReasonTranslation>(b, r => r.Translations, t => t.RejectReasonId);
         b.Entity<OrderReturn>(e =>
         {
