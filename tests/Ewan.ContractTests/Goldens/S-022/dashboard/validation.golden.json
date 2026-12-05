@@ -1,0 +1,92 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-05",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "ar.name": [
+            "The field dashboard.ar.name field is required."
+          ],
+          "en.name": [
+            "The field dashboard.en.name field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "is_active": [
+            "The selected حقل الحالة من التفعيل is invalid."
+          ],
+          "parent_id": [
+            "The selected parent id is invalid."
+          ],
+          "ordering": [
+            "The حقل الترتيب must be a number."
+          ],
+          "ar.name": [
+            "The field dashboard.ar.name must be between 2 and 45 characters."
+          ],
+          "en.desc": [
+            "The en.desc must be between 2 and 10000 characters."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "status": "fail",
+        "data": null,
+        "message": "verify the data"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "status": "fail",
+        "data": null,
+        "message": "It is not possible to specify a color or size with a sub category"
+      },
+      "sideEffects": []
+    }
+  ]
+}

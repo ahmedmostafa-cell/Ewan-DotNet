@@ -30,6 +30,8 @@ public class CategoryTranslation : Translation
     public string? Desc { get; set; }
 
     public string? Slug { get; set; }
+
+    public string? Tag { get; set; }
 }
 
 public class CategoryFeature

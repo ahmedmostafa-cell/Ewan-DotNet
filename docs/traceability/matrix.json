@@ -508,7 +508,12 @@
     {
       "id": "route:DELETE /api/dashboard/category/{category}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-022/dashboard/validation",
+        "golden:S-022/dashboard/update",
+        "test:CategoryEndpointTests.Store_update_and_delete_follow_category_request",
+        "test:CategoryEndpointTests.Dashboard_routes_need_staff_with_the_category_permission"
+      ],
       "owner": "S-022",
       "source": "Api/Dashboard/Category/CategoryController@destroy",
       "description": "DELETE /api/dashboard/category/{category} behaves as Laravel (all branches)"
@@ -1032,7 +1037,10 @@
     {
       "id": "route:GET /api/client/main_category",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-022/apps/lookups",
+        "test:CategoryEndpointTests.Apps_and_providers_see_their_categories"
+      ],
       "owner": "S-022",
       "source": "Api/Client/Help/CategoryController@index",
       "description": "GET /api/client/main_category behaves as Laravel (all branches)"
@@ -1131,7 +1139,10 @@
     {
       "id": "route:GET /api/client/provider_categories/{provider_id}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-022/apps/lookups",
+        "test:CategoryEndpointTests.Apps_and_providers_see_their_categories"
+      ],
       "owner": "S-022",
       "source": "Api/Client/Help/CategoryController@providerCategories",
       "description": "GET /api/client/provider_categories/{provider_id} behaves as Laravel (all branches)"
@@ -1259,7 +1270,11 @@
     {
       "id": "route:GET /api/dashboard/category",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-022/dashboard/reads",
+        "test:CategoryEndpointTests.Dashboard_index_lists_roots_or_children_with_laravels_unparenthesised_keyword",
+        "test:CategoryEndpointTests.Dashboard_routes_need_staff_with_the_category_permission"
+      ],
       "owner": "S-022",
       "source": "Api/Dashboard/Category/CategoryController@index",
       "description": "GET /api/dashboard/category behaves as Laravel (all branches)"
@@ -1267,7 +1282,11 @@
     {
       "id": "route:GET /api/dashboard/category/{category}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-022/dashboard/reads",
+        "test:CategoryEndpointTests.Show_counts_leaf_products_and_the_tree_root_and_main_lists_follow_laravel",
+        "test:CategoryEndpointTests.Dashboard_routes_need_staff_with_the_category_permission"
+      ],
       "owner": "S-022",
       "source": "Api/Dashboard/Category/CategoryController@show",
       "description": "GET /api/dashboard/category/{category} behaves as Laravel (all branches)"
@@ -1275,7 +1294,11 @@
     {
       "id": "route:GET /api/dashboard/category/{id}/get_root",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-022/dashboard/reads",
+        "test:CategoryEndpointTests.Show_counts_leaf_products_and_the_tree_root_and_main_lists_follow_laravel",
+        "test:CategoryEndpointTests.Dashboard_routes_need_staff_with_the_category_permission"
+      ],
       "owner": "S-022",
       "source": "Api/Dashboard/Category/CategoryController@getRoot",
       "description": "GET /api/dashboard/category/{id}/get_root behaves as Laravel (all branches)"
@@ -1291,7 +1314,11 @@
     {
       "id": "route:GET /api/dashboard/category_tree",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-022/dashboard/reads",
+        "test:CategoryEndpointTests.Show_counts_leaf_products_and_the_tree_root_and_main_lists_follow_laravel",
+        "test:CategoryEndpointTests.Dashboard_routes_need_staff_with_the_category_permission"
+      ],
       "owner": "S-022",
       "source": "Api/Dashboard/Category/CategoryController@categoryTree",
       "description": "GET /api/dashboard/category_tree behaves as Laravel (all branches)"
@@ -1519,7 +1546,11 @@
     {
       "id": "route:GET /api/dashboard/get_all_category",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-022/dashboard/reads",
+        "test:CategoryEndpointTests.Show_counts_leaf_products_and_the_tree_root_and_main_lists_follow_laravel",
+        "test:CategoryEndpointTests.Dashboard_routes_need_staff_with_the_category_permission"
+      ],
       "owner": "S-022",
       "source": "Api/Dashboard/Category/CategoryController@getAllCategory",
       "description": "GET /api/dashboard/get_all_category behaves as Laravel (all branches)"
@@ -1527,7 +1558,11 @@
     {
       "id": "route:GET /api/dashboard/get_all_main_category",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-022/dashboard/reads",
+        "test:CategoryEndpointTests.Show_counts_leaf_products_and_the_tree_root_and_main_lists_follow_laravel",
+        "test:CategoryEndpointTests.Dashboard_routes_need_staff_with_the_category_permission"
+      ],
       "owner": "S-022",
       "source": "Api/Dashboard/Category/CategoryController@getAllMainCategory",
       "description": "GET /api/dashboard/get_all_main_category behaves as Laravel (all branches)"
@@ -1535,7 +1570,11 @@
     {
       "id": "route:GET /api/dashboard/get_categories_features",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-022/dashboard/reads",
+        "test:CategoryEndpointTests.Features_bundle_uses_only_the_first_category",
+        "test:CategoryEndpointTests.Dashboard_routes_need_staff_with_the_category_permission"
+      ],
       "owner": "S-022",
       "source": "Api/Dashboard/Category/CategoryController@getCategoriesFeatures",
       "description": "GET /api/dashboard/get_categories_features behaves as Laravel (all branches)"
@@ -2027,7 +2066,10 @@
     {
       "id": "route:GET /api/provider/categories/{category_id?}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-022/apps/lookups",
+        "test:CategoryEndpointTests.Apps_and_providers_see_their_categories"
+      ],
       "owner": "S-022",
       "source": "Api/Provider/Help/CategoryController@index",
       "description": "GET /api/provider/categories/{category_id?} behaves as Laravel (all branches)"
@@ -2233,7 +2275,10 @@
     {
       "id": "route:GET /api/provider/provider/categories",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-022/apps/lookups",
+        "test:CategoryEndpointTests.Apps_and_providers_see_their_categories"
+      ],
       "owner": "S-022",
       "source": "Api/Provider/Help/CategoryController@providerAvailableCategories",
       "description": "GET /api/provider/provider/categories behaves as Laravel (all branches)"
@@ -2241,7 +2286,10 @@
     {
       "id": "route:GET /api/provider/provider/categories/{category_id}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-022/apps/lookups",
+        "test:CategoryEndpointTests.Apps_and_providers_see_their_categories"
+      ],
       "owner": "S-022",
       "source": "Api/Provider/Help/CategoryController@subcategory",
       "description": "GET /api/provider/provider/categories/{category_id} behaves as Laravel (all branches)"
@@ -2249,7 +2297,10 @@
     {
       "id": "route:GET /api/provider/provider_clients",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-022/apps/lookups",
+        "test:CategoryEndpointTests.Apps_and_providers_see_their_categories"
+      ],
       "owner": "S-022",
       "source": "Api/Provider/Help/CategoryController@provider_clients",
       "description": "GET /api/provider/provider_clients behaves as Laravel (all branches)"
@@ -2692,7 +2743,12 @@
     {
       "id": "route:POST /api/dashboard/category",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-022/dashboard/validation",
+        "golden:S-022/dashboard/update",
+        "test:CategoryEndpointTests.Store_update_and_delete_follow_category_request",
+        "test:CategoryEndpointTests.Dashboard_routes_need_staff_with_the_category_permission"
+      ],
       "owner": "S-022",
       "source": "Api/Dashboard/Category/CategoryController@store",
       "description": "POST /api/dashboard/category behaves as Laravel (all branches)"
@@ -3313,7 +3369,12 @@
     {
       "id": "route:PUT /api/dashboard/category/{category}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-022/dashboard/validation",
+        "golden:S-022/dashboard/update",
+        "test:CategoryEndpointTests.Store_update_and_delete_follow_category_request",
+        "test:CategoryEndpointTests.Dashboard_routes_need_staff_with_the_category_permission"
+      ],
       "owner": "S-022",
       "source": "Api/Dashboard/Category/CategoryController@update",
       "description": "PUT /api/dashboard/category/{category} behaves as Laravel (all branches)"

@@ -1,0 +1,11 @@
+{
+  "story": "S-022",
+  "routeId": "PUT /api/dashboard/category/{category}",
+  "name": "dashboard-category-update",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": ["status", "message", "data.en.label", "data.ordering"],
+  "steps": [
+    { "method": "PATCH", "path": "/api/dashboard/category/1", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "ordering": 7, "en": { "name": "Electronics & More" } } }
+  ]
+}

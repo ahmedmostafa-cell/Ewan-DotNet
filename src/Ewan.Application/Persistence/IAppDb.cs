@@ -26,6 +26,26 @@ public interface IAppDb
 
     DbSet<Contact> Contacts { get; }
 
+    DbSet<Category> Categories { get; }
+
+    DbSet<CategoryFeature> CategoryFeatures { get; }
+
+    DbSet<CategorySize> CategorySizes { get; }
+
+    DbSet<ProviderCategory> ProviderCategories { get; }
+
+    DbSet<Color> Colors { get; }
+
+    DbSet<Size> Sizes { get; }
+
+    DbSet<Feature> Features { get; }
+
+    DbSet<Product> Products { get; }
+
+    DbSet<ProductCategory> ProductCategories { get; }
+
+    DbSet<Order> Orders { get; }
+
     /// <summary>A database transaction (country + cascade writes are atomic).</summary>
     Task<IDbContextTransaction> BeginTransactionAsync(CancellationToken cancellationToken);
 

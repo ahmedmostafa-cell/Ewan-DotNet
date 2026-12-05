@@ -1,0 +1,20 @@
+{
+  "story": "S-022",
+  "routeId": "GET /api/dashboard/category",
+  "name": "dashboard-category-reads",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": ["status", "message", "meta.per_page", "meta.current_page", "data[*].tag"],
+  "steps": [
+    { "method": "GET", "path": "/api/dashboard/category", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "GET", "path": "/api/dashboard/category?category_id=1", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "GET", "path": "/api/dashboard/category?keyword=Elec", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "GET", "path": "/api/dashboard/get_all_main_category", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "GET", "path": "/api/dashboard/category/2", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "GET", "path": "/api/dashboard/category/999", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "GET", "path": "/api/dashboard/get_all_category", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "GET", "path": "/api/dashboard/category_tree", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "GET", "path": "/api/dashboard/get_categories_features?category_ids[]=2", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "GET", "path": "/api/dashboard/category/2/get_root", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } }
+  ]
+}

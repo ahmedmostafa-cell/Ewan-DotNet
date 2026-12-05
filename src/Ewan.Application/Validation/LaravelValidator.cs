@@ -40,7 +40,7 @@ public static partial class LaravelValidator
     private static readonly HashSet<string> Implicit = new(StringComparer.Ordinal) { "Required" };
     private static readonly HashSet<string> Known = new(StringComparer.Ordinal)
     {
-        "Required", "Nullable", "String", "Numeric", "Integer", "Url", "Email", "DigitsBetween", "In", "File", "Array", "Min", "Max", "Between", "Unique", "Exists",
+        "Required", "Nullable", "String", "Numeric", "Integer", "Url", "Email", "DigitsBetween", "In", "File", "Image", "Mimes", "Array", "Min", "Max", "Between", "Unique", "Exists",
     };
 
     public static async Task ValidateAsync(
@@ -125,6 +125,9 @@ public static partial class LaravelValidator
                            && digits.Length >= Number(parameters, 0) && digits.Length <= Number(parameters, 1),
         "In" => !IsArray(value) && parameters.Contains(Text(value), StringComparer.Ordinal),
         "File" => value is UploadedFileContent { IsValid: true },
+        "Image" => value is UploadedFileContent { IsValid: true } image && ImageExtension(image) is not null,
+        "Mimes" => value is UploadedFileContent { IsValid: true } upload && ImageExtension(upload) is { } extension
+                   && (parameters.Contains(extension, StringComparer.Ordinal) || (extension == "jpg" && parameters.Contains("jpeg", StringComparer.Ordinal))),
         "Array" => IsArray(value),
         "Min" => Size(value, rules) >= Number(parameters, 0),
         "Max" => Size(value, rules) <= Number(parameters, 0),
@@ -163,6 +166,16 @@ public static partial class LaravelValidator
             return false;
         }
     }
+
+    /// <summary>Symfony's <c>guessExtension()</c> for the image types Laravel's <c>image</c> rule accepts; null otherwise.</summary>
+    private static string? ImageExtension(UploadedFileContent file) => LaravelFileTypes.MimeType(file.Content) switch
+    {
+        "image/jpeg" => "jpg",
+        "image/png" => "png",
+        "image/gif" => "gif",
+        "image/webp" => "webp",
+        _ => null,
+    };
 
     private static bool IsArray(object? value) => value is IEnumerable and not string;
 

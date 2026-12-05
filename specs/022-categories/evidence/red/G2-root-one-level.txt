@@ -1,0 +1,7 @@
+failed Ewan.UnitTests.Features.CategoryCatalogTests.Root_is_the_child_of_the_top_level_ancestor (188ms)
+  Expected Catalog.Root(Catalog.Find(3)!).Id to be 1L because 3 → 2 → 1: the ancestor whose parent has no parent, but found 2L.
+Test run summary: Failed!
+  total: 3
+  failed: 1
+  succeeded: 2
+Exit code: 2

@@ -505,6 +505,8 @@ public sealed class SimulationSeeder
             var first = leaves[(p * 2) % leaves.Count];
             var second = leaves[((p * 2) + 1) % leaves.Count];
             providerCategories[_providers[p].Id] = [first.Key.Id, second.Key.Id];
+            // Laravel: one main category per provider (provider_categories) plus its sub-categories (category_provider).
+            _db.ProviderCategories.Add(new ProviderCategory { ProviderUserId = _providers[p].Id, CategoryId = first.Key.ParentId!.Value });
             _db.ProviderCategories.Add(new ProviderCategory { ProviderUserId = _providers[p].Id, CategoryId = first.Key.Id });
             _db.ProviderCategories.Add(new ProviderCategory { ProviderUserId = _providers[p].Id, CategoryId = second.Key.Id });
             catalogue.Add((NewProduct(first.Value, ++productNumber, _providers[p].Id, featureValues), first.Key.Id));
