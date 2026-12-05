@@ -3,6 +3,7 @@ using Ewan.API.Compat.Errors;
 using Ewan.API.Compat.Http;
 using Ewan.API.Compat.Input;
 using Ewan.API.Endpoints;
+using Ewan.API.Endpoints.Countries;
 using Ewan.Application;
 using Ewan.Domain;
 using Ewan.Infrastructure;
@@ -30,6 +31,7 @@ app.UseRouting();
 app.UseMiddleware<LaravelRouteMatchMiddleware>();
 
 app.MapHealth();
+app.MapCountries();
 
 await app.RunAsync().ConfigureAwait(false);
 

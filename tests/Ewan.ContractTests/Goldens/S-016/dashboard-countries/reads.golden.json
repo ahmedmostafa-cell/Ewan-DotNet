@@ -1,0 +1,275 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-05",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 2,
+            "name": "Egypt",
+            "nationality": "Egyptian",
+            "currency": "EGP",
+            "slug": "egypt",
+            "continent": "africa",
+            "phone_code": "20",
+            "phone_number_limit": 10,
+            "short_name": "EG",
+            "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+            "created_at": "2025-01-02"
+          },
+          {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "currency": "SAR",
+            "slug": "saudi",
+            "continent": "asia",
+            "phone_code": "966",
+            "phone_number_limit": 9,
+            "short_name": "SA",
+            "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+            "created_at": "2025-01-01"
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/countries?page=1",
+          "last": "http://ewan.test/api/dashboard/countries?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/countries?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/countries",
+          "per_page": 15,
+          "to": 2,
+          "total": 2
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 2,
+            "name": "Egypt",
+            "nationality": "Egyptian",
+            "currency": "EGP",
+            "slug": "egypt",
+            "continent": "africa",
+            "phone_code": "20",
+            "phone_number_limit": 10,
+            "short_name": "EG",
+            "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+            "created_at": "2025-01-02"
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/countries?page=1",
+          "last": "http://ewan.test/api/dashboard/countries?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/countries?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/countries",
+          "per_page": 15,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 2,
+            "name": "Egypt",
+            "nationality": "Egyptian",
+            "currency": "EGP",
+            "slug": "egypt",
+            "continent": "africa",
+            "phone_code": "20",
+            "phone_number_limit": 10,
+            "short_name": "EG",
+            "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+            "created_at": "2025-01-02"
+          },
+          {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "currency": "SAR",
+            "slug": "saudi",
+            "continent": "asia",
+            "phone_code": "966",
+            "phone_number_limit": 9,
+            "short_name": "SA",
+            "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+            "created_at": "2025-01-01"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "data": {
+          "id": 1,
+          "continent": "asia",
+          "phone_code": "966",
+          "phone_number_limit": 9,
+          "short_name": "SA",
+          "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+          "area": [],
+          "created_at": "2025-01-01",
+          "ar": {
+            "name": "السعودية",
+            "slug": "saudi",
+            "currency": "ريال",
+            "nationality": "سعودي"
+          },
+          "en": {
+            "name": "Saudi Arabia",
+            "slug": "saudi",
+            "currency": "SAR",
+            "nationality": "Saudi"
+          }
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "name": "Riyadh",
+            "short_name": "RUH",
+            "slug": null,
+            "postal_code": "11564",
+            "is_shapping": true,
+            "shipping_price": 20,
+            "created_at": "2025-03-01"
+          },
+          {
+            "id": 2,
+            "name": "Jeddah",
+            "short_name": "JED",
+            "slug": null,
+            "postal_code": "21577",
+            "is_shapping": true,
+            "shipping_price": 35,
+            "created_at": "2025-03-01"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    }
+  ]
+}

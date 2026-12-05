@@ -1,0 +1,177 @@
+using System.Collections;
+using System.Globalization;
+using System.Text.RegularExpressions;
+using Ewan.Application.Errors;
+using Ewan.Application.Storage;
+
+namespace Ewan.Application.Validation;
+
+/// <summary>
+/// The request data a validator reads (<c>$request-&gt;all()</c>, files included). Arrays are non-string
+/// <see cref="IEnumerable"/> values; files are <see cref="UploadedFileContent"/>.
+/// </summary>
+public interface IValidationData
+{
+    /// <summary><c>Arr::has</c> by dotted path.</summary>
+    bool Has(string path);
+
+    /// <summary><c>Arr::get</c> by dotted path (null when absent).</summary>
+    object? Value(string path);
+
+    /// <summary>The concrete attributes a wildcard pattern (<c>area.*.lat</c>) expands to, in data order.</summary>
+    IReadOnlyList<string> Expand(string pattern);
+}
+
+/// <summary>A <c>unique</c> rule check: true when no other row holds the value (Laravel's <c>Rule::unique</c>).</summary>
+public delegate Task<bool> UniqueCheck(string attribute, object? value, IReadOnlyList<string> parameters, CancellationToken cancellationToken);
+
+/// <summary>
+/// Laravel 8 <c>Validator::passes</c> for the rules Ewan's FormRequests use (S-016 FR-005): rules are the FormRequest's
+/// rule strings verbatim (<c>required|string|between:2,45</c>), in declaration order; wildcard keys expand over the data.
+/// Semantics follow <c>validateAttribute</c>: non-implicit rules skip absent or blank values, <c>nullable</c> skips
+/// null, <c>unique</c> runs only while the attribute has no failure, and a failed implicit rule stops the attribute.
+/// Failures are formatted by <see cref="LaravelValidationMessages"/> and thrown as <see cref="LaravelValidationException"/>.
+/// </summary>
+public static partial class LaravelValidator
+{
+    /// <summary>PHP <c>trim()</c>'s default characters.</summary>
+    private static readonly char[] PhpTrim = [' ', '\t', '\n', '\r', '\0', '\v'];
+
+    private static readonly HashSet<string> Implicit = new(StringComparer.Ordinal) { "Required" };
+    private static readonly HashSet<string> Known = new(StringComparer.Ordinal)
+    {
+        "Required", "Nullable", "String", "Numeric", "DigitsBetween", "In", "File", "Array", "Min", "Between", "Unique",
+    };
+
+    public static async Task ValidateAsync(
+        IValidationData data,
+        IReadOnlyList<KeyValuePair<string, string>> rules,
+        string locale,
+        CancellationToken cancellationToken,
+        UniqueCheck? unique = null)
+    {
+        ArgumentNullException.ThrowIfNull(data);
+        ArgumentNullException.ThrowIfNull(rules);
+        var ruleMap = rules.ToDictionary(r => r.Key, r => r.Value, StringComparer.Ordinal);
+        var messages = new LaravelValidationMessages(new ValidationScope(locale, data.Value, ruleMap));
+        var errors = new List<KeyValuePair<string, IReadOnlyList<string>>>();
+
+        // ValidationRuleParser::explode: explicit attributes keep their place; wildcard expansions are appended after
+        // them (array_merge_recursive), in wildcard-rule order.
+        var expanded = rules.Where(r => !r.Key.Contains('*', StringComparison.Ordinal)).Select(r => (Attribute: r.Key, Rules: r.Value))
+            .Concat(rules.Where(r => r.Key.Contains('*', StringComparison.Ordinal)).SelectMany(r => data.Expand(r.Key).Select(a => (Attribute: a, Rules: r.Value))));
+        foreach (var (attribute, text) in expanded)
+        {
+            var parsed = text.Split('|', StringSplitOptions.RemoveEmptyEntries).Select(Parse).ToList();
+            var failures = new List<string>();
+            var failedImplicit = false;
+            foreach (var (rule, parameters) in parsed)
+            {
+                if (failedImplicit)
+                {
+                    break;
+                }
+
+                var value = data.Value(attribute);
+                if (!Validatable(data, attribute, value, rule, parsed, failures.Count > 0)
+                    || await PassesAsync(attribute, value, rule, parameters, parsed, unique, cancellationToken).ConfigureAwait(false))
+                {
+                    continue;
+                }
+
+                failures.Add(messages.Format(attribute, rule, parameters));
+                failedImplicit = Implicit.Contains(rule);
+            }
+
+            if (failures.Count > 0)
+            {
+                errors.Add(new KeyValuePair<string, IReadOnlyList<string>>(attribute, failures));
+            }
+        }
+
+        if (errors.Count > 0)
+        {
+            throw new LaravelValidationException(errors);
+        }
+    }
+
+    /// <summary><c>presentOrRuleIsImplicit</c> + <c>isNotNullIfMarkedAsNullable</c> + <c>hasNotFailedPreviousRuleIfPresenceRule</c>.</summary>
+    private static bool Validatable(IValidationData data, string attribute, object? value, string rule, List<(string Rule, string[] Parameters)> rules, bool failedBefore)
+    {
+        var isImplicit = Implicit.Contains(rule);
+        var present = value is string text && text.Trim(PhpTrim).Length == 0 ? isImplicit : data.Has(attribute) || isImplicit;
+        var nullableOk = isImplicit || !rules.Any(r => r.Rule == "Nullable") || value is not null;
+        return present && nullableOk && !(rule == "Unique" && failedBefore);
+    }
+
+    private static async Task<bool> PassesAsync(string attribute, object? value, string rule, string[] parameters, List<(string Rule, string[] Parameters)> rules, UniqueCheck? unique, CancellationToken cancellationToken) => rule switch
+    {
+        "Required" => value switch
+        {
+            null => false,
+            string text => text.Trim(PhpTrim).Length > 0,
+            UploadedFileContent file => file.IsValid,
+            IEnumerable items => items.Cast<object?>().Any(),
+            _ => true,
+        },
+        "Nullable" => true,
+        "String" => value is string,
+        "Numeric" => IsNumeric(value),
+        "DigitsBetween" => Text(value) is var digits && !NonDigit().IsMatch(digits)
+                           && digits.Length >= Number(parameters, 0) && digits.Length <= Number(parameters, 1),
+        "In" => !IsArray(value) && parameters.Contains(Text(value), StringComparer.Ordinal),
+        "File" => value is UploadedFileContent { IsValid: true },
+        "Array" => IsArray(value),
+        "Min" => Size(value, rules) >= Number(parameters, 0),
+        "Between" => Size(value, rules) is var size && size >= Number(parameters, 0) && size <= Number(parameters, 1),
+        _ => unique is null // Unique: Parse admits only the known rules
+            ? throw new InvalidOperationException($"rule unique on '{attribute}' needs a unique check")
+            : await unique(attribute, value, parameters, cancellationToken).ConfigureAwait(false),
+    };
+
+    /// <summary><c>getSize</c>: numeric value under a numeric rule, array count, file KB, else string length.</summary>
+    private static double Size(object? value, List<(string Rule, string[] Parameters)> rules) => value switch
+    {
+        _ when IsNumeric(value) && rules.Any(r => r.Rule == "Numeric") => double.Parse(Text(value).Trim(), NumberStyles.Float, CultureInfo.InvariantCulture),
+        UploadedFileContent file => file.Length / 1024.0,
+        IEnumerable items and not string => items.Cast<object?>().Count(),
+        _ => Text(value).EnumerateRunes().Count(),
+    };
+
+    /// <summary>PHP 8 <c>is_numeric</c>: ints and floats, or a numeric string (surrounding whitespace allowed).</summary>
+    internal static bool IsNumeric(object? value) => value switch
+    {
+        long or int or double => true,
+        string text => NumericString().IsMatch(text),
+        _ => false,
+    };
+
+    private static bool IsArray(object? value) => value is IEnumerable and not string;
+
+    private static string Text(object? value) => value switch
+    {
+        null => "",
+        bool flag => flag ? "1" : "",
+        double number => number.ToString("R", CultureInfo.InvariantCulture),
+        IFormattable formattable => formattable.ToString(null, CultureInfo.InvariantCulture),
+        _ => value.ToString()!,
+    };
+
+    private static double Number(string[] parameters, int index) =>
+        double.Parse(parameters[index], NumberStyles.Float, CultureInfo.InvariantCulture);
+
+    private static (string Rule, string[] Parameters) Parse(string text)
+    {
+        var colon = text.IndexOf(':', StringComparison.Ordinal);
+        var name = colon < 0 ? text : text[..colon];
+        var parameters = colon < 0 ? [] : text[(colon + 1)..].Split(',');
+        var rule = string.Concat(name.Split('_').Select(p => p.Length == 0 ? p : char.ToUpperInvariant(p[0]) + p[1..]));
+        return Known.Contains(rule) ? (rule, parameters) : throw new InvalidOperationException($"rule '{name}' is not supported");
+    }
+
+    [GeneratedRegex(@"^[ \t\n\r\v\f]*[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?[ \t\n\r\v\f]*$")]
+    private static partial Regex NumericString();
+
+    [GeneratedRegex("[^0-9]")]
+    private static partial Regex NonDigit();
+}

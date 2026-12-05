@@ -20,7 +20,7 @@ public sealed class SimulationSeeder
 
     private const decimal VatPercentage = 15m;
     private const decimal AppPercentage = 10m;
-    private const string SaudiCode = "+966";
+    private const string SaudiCode = "966";
 
     private static readonly DateTime SeedNow = SeedOptions.Origin.AddDays(30);
     private static readonly string[] PayTypes = ["card", "cash", "wallet", "tabby", "tamara"];
@@ -148,9 +148,11 @@ public sealed class SimulationSeeder
 
         foreach (var (name, phoneCode, shortName, digits, cities) in SeedData.Countries)
         {
-            var country = new Country { PhoneCode = phoneCode, ShortName = shortName, ShowPhoneCode = phoneCode, PhoneNumberLimit = digits };
-            country.Translations.Add(new CountryTranslation { Locale = "ar", Name = name.Ar, Slug = shortName.ToLowerInvariant(), Currency = "ر.س" });
-            country.Translations.Add(new CountryTranslation { Locale = "en", Name = name.En, Slug = shortName.ToLowerInvariant(), Currency = "SAR" });
+            // Laravel stores the bare dialling code (validation: numeric, 1-3 digits); show_phonecode carries the "+".
+            var (nationality, continent) = SeedData.CountryFacts[shortName];
+            var country = new Country { PhoneCode = phoneCode, ShortName = shortName, ShowPhoneCode = "+" + phoneCode, PhoneNumberLimit = digits, Continent = continent };
+            country.Translations.Add(new CountryTranslation { Locale = "ar", Name = name.Ar, Nationality = nationality.Ar, Slug = shortName.ToLowerInvariant(), Currency = "ر.س" });
+            country.Translations.Add(new CountryTranslation { Locale = "en", Name = name.En, Nationality = nationality.En, Slug = shortName.ToLowerInvariant(), Currency = "SAR" });
             foreach (var (ar, en, shipping) in cities)
             {
                 var city = new City { ShortName = en[..3].ToUpperInvariant(), IsShipping = true, ShippingPrice = shipping };

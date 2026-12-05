@@ -10,7 +10,7 @@ namespace Ewan.Infrastructure.Data;
 /// MySQL 8, utf8mb4, snake_case names, decimal money, no cascading deletes except a parent's own translations and
 /// cart lines, soft delete only on users, products, variants and categories.
 /// </summary>
-public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options), Application.Persistence.IAppDb
 {
     public DbSet<User> Users => Set<User>();
     public DbSet<Provider> Providers => Set<Provider>();
@@ -23,6 +23,9 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<Address> Addresses => Set<Address>();
     public DbSet<PhoneChangeRequest> PhoneChangeRequests => Set<PhoneChangeRequest>();
     public DbSet<Search> Searches => Set<Search>();
+    public Task<Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction> BeginTransactionAsync(CancellationToken cancellationToken) =>
+        Database.BeginTransactionAsync(cancellationToken);
+
     public DbSet<Country> Countries => Set<Country>();
     public DbSet<City> Cities => Set<City>();
     public DbSet<District> Districts => Set<District>();

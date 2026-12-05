@@ -1,0 +1,83 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-05",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": {
+          "id": 1,
+          "continent": "asia",
+          "phone_code": "966",
+          "phone_number_limit": 9,
+          "short_name": "KSA",
+          "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+          "area": [],
+          "created_at": "2025-01-01",
+          "ar": {
+            "name": "السعودية",
+            "slug": "saudi",
+            "currency": "ريال",
+            "nationality": "سعودي"
+          },
+          "en": {
+            "name": "Saudi",
+            "slug": "saudi",
+            "currency": "SAR",
+            "nationality": "Saudi"
+          }
+        },
+        "status": "success",
+        "message": "update successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "data": {
+          "id": 1,
+          "continent": "asia",
+          "phone_code": "966",
+          "phone_number_limit": 9,
+          "short_name": "KSA",
+          "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+          "area": [],
+          "created_at": "2025-01-01",
+          "ar": {
+            "name": "السعودية",
+            "slug": "saudi",
+            "currency": "ريال",
+            "nationality": "سعودي"
+          },
+          "en": {
+            "name": "Saudi",
+            "slug": "saudi",
+            "currency": "SAR",
+            "nationality": "Saudi"
+          }
+        },
+        "status": "success",
+        "message": "update successfully"
+      },
+      "sideEffects": []
+    }
+  ]
+}

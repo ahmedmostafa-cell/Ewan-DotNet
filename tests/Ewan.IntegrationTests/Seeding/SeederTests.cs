@@ -34,6 +34,7 @@ public sealed class SeededDatabaseFixture : IAsyncLifetime
 
 /// <summary>R-02: the seeded system is complete and its numbers add up (spec FR-004…FR-008).</summary>
 [Trait("Category", "R02")]
+[Collection(SeededDatabaseGroup.Name)]
 public sealed class SeederTests(SeededDatabaseFixture db) : IClassFixture<SeededDatabaseFixture>
 {
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
@@ -194,6 +195,7 @@ public sealed class SeederTests(SeededDatabaseFixture db) : IClassFixture<Seeded
 
 /// <summary>R-02 FR-003: the same seed reproduces the same rows; another seed does not.</summary>
 [Trait("Category", "R02")]
+[Collection(SeededDatabaseGroup.Name)]
 public sealed class SeederDeterminismTests(SeededDatabaseFixture db) : IClassFixture<SeededDatabaseFixture>
 {
     [Fact]

@@ -8,7 +8,7 @@ namespace Ewan.API.Compat.Output;
 /// (analysis 10 §7 rule 21): <c>data</c>, <c>links</c>, <c>meta</c> (with <c>UrlWindow</c> page links, 3 each side,
 /// localised previous/next labels), then the additional keys. Page URLs are <c>{path}?page=N</c> only.
 /// </summary>
-public static class LaravelPaginator
+public static partial class LaravelPaginator
 {
     private const int OnEachSide = 3;
 
@@ -17,6 +17,23 @@ public static class LaravelPaginator
         ["ar"] = ("&laquo; السابق", "التالي &raquo;"),
         ["en"] = ("&laquo; Previous", "Next &raquo;"),
     };
+
+    /// <summary>
+    /// <c>Paginator::resolveCurrentPage()</c>: <c>input('page')</c> when PHP's <c>FILTER_VALIDATE_INT</c> accepts it and it
+    /// is at least 1, else 1.
+    /// </summary>
+    public static int CurrentPage(object? page)
+    {
+        var text = page switch
+        {
+            string value => value.Trim(' ', '\t', '\n', '\r', '\v'),
+            long number => number.ToString(CultureInfo.InvariantCulture),
+            double real when real == Math.Floor(real) && Math.Abs(real) < 1e15 => ((long)real).ToString(CultureInfo.InvariantCulture),
+            true => "1",
+            _ => "",
+        };
+        return ValidInt().IsMatch(text) && int.TryParse(text, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var current) && current >= 1 ? current : 1;
+    }
 
     public static PhpMap ResourceCollection(
         IReadOnlyList<object?> items,
@@ -104,4 +121,7 @@ public static class LaravelPaginator
     }
 
     private static int[] Range(int from, int to) => Enumerable.Range(from, to - from + 1).ToArray();
+
+    [System.Text.RegularExpressions.GeneratedRegex(@"^[+-]?(0|[1-9][0-9]*)$")]
+    private static partial System.Text.RegularExpressions.Regex ValidInt();
 }

@@ -1,0 +1,16 @@
+{
+  "story": "S-016",
+  "routeId": "GET /api/dashboard/countries",
+  "name": "dashboard-reads",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": ["status", "message", "meta.per_page", "meta.current_page"],
+  "steps": [
+    { "method": "GET", "path": "/api/dashboard/countries", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZXdhbi50ZXN0L2FwaS9kYXNoYm9hcmQvbG9naW4iLCJpYXQiOjE3NjQ1NDcyMDAsIm5iZiI6MTc2NDU0NzIwMCwianRpIjoiR29sZGVuU3VwZXJBZG0wMSIsInN1YiI6IjEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.Z9WHTQoVp0LNJdvWKrFUdxzOCzB_54BE1ldnzTSG3mQ" } },
+    { "method": "GET", "path": "/api/dashboard/countries?keyword=Egy&page=1", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZXdhbi50ZXN0L2FwaS9kYXNoYm9hcmQvbG9naW4iLCJpYXQiOjE3NjQ1NDcyMDAsIm5iZiI6MTc2NDU0NzIwMCwianRpIjoiR29sZGVuU3VwZXJBZG0wMSIsInN1YiI6IjEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.Z9WHTQoVp0LNJdvWKrFUdxzOCzB_54BE1ldnzTSG3mQ" } },
+    { "method": "GET", "path": "/api/dashboard/countries_without_pagination", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZXdhbi50ZXN0L2FwaS9kYXNoYm9hcmQvbG9naW4iLCJpYXQiOjE3NjQ1NDcyMDAsIm5iZiI6MTc2NDU0NzIwMCwianRpIjoiR29sZGVuU3VwZXJBZG0wMSIsInN1YiI6IjEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.Z9WHTQoVp0LNJdvWKrFUdxzOCzB_54BE1ldnzTSG3mQ" } },
+    { "method": "GET", "path": "/api/dashboard/countries/1", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZXdhbi50ZXN0L2FwaS9kYXNoYm9hcmQvbG9naW4iLCJpYXQiOjE3NjQ1NDcyMDAsIm5iZiI6MTc2NDU0NzIwMCwianRpIjoiR29sZGVuU3VwZXJBZG0wMSIsInN1YiI6IjEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.Z9WHTQoVp0LNJdvWKrFUdxzOCzB_54BE1ldnzTSG3mQ" } },
+    { "method": "GET", "path": "/api/dashboard/country/1/cities", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZXdhbi50ZXN0L2FwaS9kYXNoYm9hcmQvbG9naW4iLCJpYXQiOjE3NjQ1NDcyMDAsIm5iZiI6MTc2NDU0NzIwMCwianRpIjoiR29sZGVuU3VwZXJBZG0wMSIsInN1YiI6IjEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.Z9WHTQoVp0LNJdvWKrFUdxzOCzB_54BE1ldnzTSG3mQ" } },
+    { "method": "GET", "path": "/api/dashboard/countries/999", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZXdhbi50ZXN0L2FwaS9kYXNoYm9hcmQvbG9naW4iLCJpYXQiOjE3NjQ1NDcyMDAsIm5iZiI6MTc2NDU0NzIwMCwianRpIjoiR29sZGVuU3VwZXJBZG0wMSIsInN1YiI6IjEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.Z9WHTQoVp0LNJdvWKrFUdxzOCzB_54BE1ldnzTSG3mQ" } }
+  ]
+}
