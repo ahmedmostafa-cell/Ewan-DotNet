@@ -198,7 +198,7 @@ public sealed class SimulationSeeder
 
         foreach (var (ar, en, hex) in SeedData.Colors)
         {
-            var color = new Color { Hex = hex };
+            var color = new Color { Hex = hex, Ordering = _colors.Count + 1 };
             color.Translations.Add(new ColorTranslation { Locale = "ar", Name = ar });
             color.Translations.Add(new ColorTranslation { Locale = "en", Name = en });
             _colors.Add(color);
@@ -207,9 +207,9 @@ public sealed class SimulationSeeder
 
         foreach (var name in SeedData.Sizes)
         {
-            var size = new Size();
-            size.Translations.Add(new SizeTranslation { Locale = "ar", Name = name });
-            size.Translations.Add(new SizeTranslation { Locale = "en", Name = name });
+            var size = new Size { Ordering = _sizes.Count + 1 };
+            size.Translations.Add(new SizeTranslation { Locale = "ar", Name = name, Tag = name });
+            size.Translations.Add(new SizeTranslation { Locale = "en", Name = name, Tag = name });
             _sizes.Add(size);
             _db.Sizes.Add(size);
         }

@@ -1,0 +1,19 @@
+{
+  "story": "S-023",
+  "routeId": "GET /api/dashboard/color",
+  "name": "colors-sizes-reads",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": ["status", "message", "meta.per_page", "meta.current_page", "data[*].categories[*].tag"],
+  "steps": [
+    { "method": "GET", "path": "/api/dashboard/color", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "captures": { "color": "data.0.id" } },
+    { "method": "GET", "path": "/api/dashboard/color?keyword=Bla", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "GET", "path": "/api/dashboard/colors_without_pagination", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "GET", "path": "/api/dashboard/color/{{color}}", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "GET", "path": "/api/dashboard/color/999999", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "GET", "path": "/api/dashboard/size", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "captures": { "size": "data.0.id" } },
+    { "method": "GET", "path": "/api/dashboard/sizes_without_pagination", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "GET", "path": "/api/dashboard/size/{{size}}", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "GET", "path": "/api/dashboard/size/999999", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } }
+  ]
+}

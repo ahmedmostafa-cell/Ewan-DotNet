@@ -1,0 +1,127 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-05",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "image": [
+            "The حقل الصوره field is required when كود اللون is not present."
+          ],
+          "ar.name": [
+            "The field dashboard.ar.name field is required."
+          ],
+          "en.name": [
+            "The field dashboard.en.name field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "hex": [
+            "The كود اللون has already been taken."
+          ],
+          "ordering": [
+            "The حقل الترتيب has already been taken."
+          ],
+          "ar.name": [
+            "The field dashboard.ar.name must be between 2 and 45 characters."
+          ],
+          "en.name": [
+            "The field dashboard.en.name has already been taken."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "category_ids": [
+            "The القسم field is required."
+          ],
+          "ar.name": [
+            "The field dashboard.ar.name field is required."
+          ],
+          "ar.tag": [
+            "The field dashboard.ar.tag field is required."
+          ],
+          "en.name": [
+            "The field dashboard.en.name field is required."
+          ],
+          "en.tag": [
+            "The field dashboard.en.tag field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "ordering": [
+            "The حقل الترتيب has already been taken."
+          ],
+          "ar.desc": [
+            "The ar.desc must be at least 3 characters."
+          ],
+          "en.tag": [
+            "The field dashboard.en.tag field is required."
+          ],
+          "category_ids.0": [
+            "The selected category is invalid."
+          ],
+          "category_ids.1": [
+            "The selected category is invalid.",
+            "The category field has a duplicate value."
+          ],
+          "category_ids.2": [
+            "The selected category is invalid.",
+            "The category field has a duplicate value."
+          ]
+        }
+      },
+      "sideEffects": []
+    }
+  ]
+}

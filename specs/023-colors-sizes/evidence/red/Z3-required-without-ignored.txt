@@ -1,0 +1,7 @@
+failed Ewan.UnitTests.Validation.LaravelValidatorTests.Required_without_and_distinct (177ms)
+  Expected (Errors([], ("image", "required_without:hex|file"))) to contain a single item, but the collection is empty.
+Test run summary: Failed!
+  total: 13
+  failed: 1
+  succeeded: 12
+Exit code: 2

@@ -74,7 +74,7 @@ public static class CountryEndpoints
         var saved = await mediator.Send(new SaveCountry(id, new LaravelValidationData(http.LaravelInput()), locale.Value), http.RequestAborted);
         return saved is null
             ? new PhpJsonResult(Php.Obj(("status", "fail"), ("data", null), ("message", Trans("dashboard/api.update.fail", locale.Value))), StatusCodes.Status422UnprocessableEntity)
-            : Single(CountryResources.Full(saved, Root(http), disk), Trans(messageKey, locale.Value));
+            : Single(CountryResources.Full(saved, Root(http), disk), Trans(messageKey, locale.Value), created: id is null);
     }
 
     private static async Task<IResult> Destroy(string country, HttpContext http, IMediator mediator, RequestLocale locale) =>
@@ -89,8 +89,9 @@ public static class CountryEndpoints
     private static PhpJsonResult Collection(IEnumerable<PhpMap> items) =>
         new PhpJsonResult(Php.Obj(("data", Php.List(items)), ("status", "success"), ("message", "")));
 
-    private static PhpJsonResult Single(PhpMap item, string message) =>
-        new PhpJsonResult(Php.Obj(("data", item), ("status", "success"), ("message", message)));
+    /// <summary>A resource response; <paramref name="created"/> = Laravel's 201 for a model created in this request.</summary>
+    private static PhpJsonResult Single(PhpMap item, string message, bool created = false) =>
+        new(Php.Obj(("data", item), ("status", "success"), ("message", message)), created ? StatusCodes.Status201Created : StatusCodes.Status200OK);
 
     private static PhpMap Success(string message) => Php.Obj(("status", "success"), ("message", message));
 

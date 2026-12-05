@@ -208,7 +208,7 @@ public sealed class CountryEndpointTests(CountriesApiFixture api) : IClassFixtur
     {
         var created = await StoreAsync("971", "AE");
 
-        created.Status.Should().Be(HttpStatusCode.OK);
+        created.Status.Should().Be(HttpStatusCode.Created, "Laravel answers 201 for a model created in the request");
         created.Body["message"]!.GetValue<string>().Should().Be("added successfully");
         var data = created.Body["data"]!;
         data["en"]!["name"]!.GetValue<string>().Should().Be("Country AE");

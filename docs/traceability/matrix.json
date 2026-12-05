@@ -540,7 +540,12 @@
     {
       "id": "route:DELETE /api/dashboard/color/{color}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-023/writes",
+        "golden:S-023/validation",
+        "test:ColorSizeEndpointTests.Color_writes_follow_color_request",
+        "test:ColorSizeEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-023",
       "source": "Api/Dashboard/Color/ColorController@destroy",
       "description": "DELETE /api/dashboard/color/{color} behaves as Laravel (all branches)"
@@ -719,7 +724,12 @@
     {
       "id": "route:DELETE /api/dashboard/size/{size}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-023/writes",
+        "golden:S-023/validation",
+        "test:ColorSizeEndpointTests.Sizes_filter_by_category_and_keep_category_links",
+        "test:ColorSizeEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-023",
       "source": "Api/Dashboard/Size/SizeController@destroy",
       "description": "DELETE /api/dashboard/size/{size} behaves as Laravel (all branches)"
@@ -1406,7 +1416,11 @@
     {
       "id": "route:GET /api/dashboard/color",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-023/reads",
+        "test:ColorSizeEndpointTests.Colors_list_search_and_show",
+        "test:ColorSizeEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-023",
       "source": "Api/Dashboard/Color/ColorController@index",
       "description": "GET /api/dashboard/color behaves as Laravel (all branches)"
@@ -1414,7 +1428,11 @@
     {
       "id": "route:GET /api/dashboard/color/{color}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-023/reads",
+        "test:ColorSizeEndpointTests.Colors_list_search_and_show",
+        "test:ColorSizeEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-023",
       "source": "Api/Dashboard/Color/ColorController@show",
       "description": "GET /api/dashboard/color/{color} behaves as Laravel (all branches)"
@@ -1422,7 +1440,11 @@
     {
       "id": "route:GET /api/dashboard/colors_without_pagination",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-023/reads",
+        "test:ColorSizeEndpointTests.Colors_list_search_and_show",
+        "test:ColorSizeEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-023",
       "source": "Api/Dashboard/Color/ColorController@getColorsWithoutPagination",
       "description": "GET /api/dashboard/colors_without_pagination behaves as Laravel (all branches)"
@@ -1933,7 +1955,11 @@
     {
       "id": "route:GET /api/dashboard/size",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-023/reads",
+        "test:ColorSizeEndpointTests.Sizes_filter_by_category_and_keep_category_links",
+        "test:ColorSizeEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-023",
       "source": "Api/Dashboard/Size/SizeController@index",
       "description": "GET /api/dashboard/size behaves as Laravel (all branches)"
@@ -1941,7 +1967,11 @@
     {
       "id": "route:GET /api/dashboard/size/{size}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-023/reads",
+        "test:ColorSizeEndpointTests.Sizes_filter_by_category_and_keep_category_links",
+        "test:ColorSizeEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-023",
       "source": "Api/Dashboard/Size/SizeController@show",
       "description": "GET /api/dashboard/size/{size} behaves as Laravel (all branches)"
@@ -1949,7 +1979,11 @@
     {
       "id": "route:GET /api/dashboard/sizes_without_pagination",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-023/reads",
+        "test:ColorSizeEndpointTests.Sizes_filter_by_category_and_keep_category_links",
+        "test:ColorSizeEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-023",
       "source": "Api/Dashboard/Size/SizeController@getSizesWithoutPagination",
       "description": "GET /api/dashboard/sizes_without_pagination behaves as Laravel (all branches)"
@@ -2801,7 +2835,12 @@
     {
       "id": "route:POST /api/dashboard/color",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-023/writes",
+        "golden:S-023/validation",
+        "test:ColorSizeEndpointTests.Color_writes_follow_color_request",
+        "test:ColorSizeEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-023",
       "source": "Api/Dashboard/Color/ColorController@store",
       "description": "POST /api/dashboard/color behaves as Laravel (all branches)"
@@ -2988,7 +3027,12 @@
     {
       "id": "route:POST /api/dashboard/size",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-023/writes",
+        "golden:S-023/validation",
+        "test:ColorSizeEndpointTests.Sizes_filter_by_category_and_keep_category_links",
+        "test:ColorSizeEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-023",
       "source": "Api/Dashboard/Size/SizeController@store",
       "description": "POST /api/dashboard/size behaves as Laravel (all branches)"
@@ -3403,7 +3447,12 @@
     {
       "id": "route:PUT /api/dashboard/color/{color}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-023/writes",
+        "golden:S-023/validation",
+        "test:ColorSizeEndpointTests.Color_writes_follow_color_request",
+        "test:ColorSizeEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-023",
       "source": "Api/Dashboard/Color/ColorController@update",
       "description": "PUT /api/dashboard/color/{color} behaves as Laravel (all branches)"
@@ -3539,7 +3588,12 @@
     {
       "id": "route:PUT /api/dashboard/size/{size}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-023/writes",
+        "golden:S-023/validation",
+        "test:ColorSizeEndpointTests.Sizes_filter_by_category_and_keep_category_links",
+        "test:ColorSizeEndpointTests.Routes_need_staff_with_the_permission"
+      ],
       "owner": "S-023",
       "source": "Api/Dashboard/Size/SizeController@update",
       "description": "PUT /api/dashboard/size/{size} behaves as Laravel (all branches)"

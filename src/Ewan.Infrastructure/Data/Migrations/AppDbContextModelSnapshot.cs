@@ -595,6 +595,10 @@ namespace Ewan.Infrastructure.Data.Migrations
                         .HasColumnType("varchar(255)")
                         .HasColumnName("image_file");
 
+                    b.Property<int>("Ordering")
+                        .HasColumnType("int")
+                        .HasColumnName("ordering");
+
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime(6)")
                         .HasColumnName("updated_at");
@@ -3268,6 +3272,10 @@ namespace Ewan.Infrastructure.Data.Migrations
                         .HasColumnType("datetime(6)")
                         .HasColumnName("created_at");
 
+                    b.Property<int>("Ordering")
+                        .HasColumnType("int")
+                        .HasColumnName("ordering");
+
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime(6)")
                         .HasColumnName("updated_at");
@@ -3286,6 +3294,10 @@ namespace Ewan.Infrastructure.Data.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
 
+                    b.Property<string>("Desc")
+                        .HasColumnType("text")
+                        .HasColumnName("desc");
+
                     b.Property<string>("Locale")
                         .IsRequired()
                         .HasMaxLength(8)
@@ -3300,6 +3312,11 @@ namespace Ewan.Infrastructure.Data.Migrations
                     b.Property<long>("SizeId")
                         .HasColumnType("bigint")
                         .HasColumnName("size_id");
+
+                    b.Property<string>("Tag")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)")
+                        .HasColumnName("tag");
 
                     b.HasKey("Id");
 

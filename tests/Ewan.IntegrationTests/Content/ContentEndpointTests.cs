@@ -57,6 +57,7 @@ public sealed class ContentEndpointTests(CountriesApiFixture api) : IClassFixtur
         var terms = await StoreAsync("terms", token, image: false);
         var privacy = await StoreAsync("privacy", token, image: false);
 
+        about.Status.Should().Be(HttpStatusCode.Created);
         about.Body["data"]!.AsObject().ContainsKey("image").Should().BeFalse("AboutResource has no image");
         terms.Body["data"]!["image"].Should().BeNull("TermResource returns the raw accessor");
         privacy.Body["data"]!["image"]!.GetValue<string>().Should().BeEmpty("PrivacyResource casts to string");
@@ -86,7 +87,7 @@ public sealed class ContentEndpointTests(CountriesApiFixture api) : IClassFixtur
 
         var taken = await api.SendJsonAsync(HttpMethod.Post, "/api/dashboard/privacy", token, Block(ordering));
         taken.Body["errors"]!["ordering"]![0]!.GetValue<string>().Should().EndWith("has already been taken.");
-        (await api.SendJsonAsync(HttpMethod.Post, "/api/dashboard/about", token, Block(ordering))).Status.Should().Be(HttpStatusCode.OK, "orderings are unique within a kind only");
+        (await api.SendJsonAsync(HttpMethod.Post, "/api/dashboard/about", token, Block(ordering))).Status.Should().Be(HttpStatusCode.Created, "orderings are unique within a kind only");
         (await api.SendJsonAsync(HttpMethod.Post, "/api/dashboard/privacy", token, Block("x"))).Status.Should().Be(HttpStatusCode.UnprocessableEntity);
     }
 

@@ -37,10 +37,10 @@ public static partial class LaravelValidator
     /// <summary>PHP <c>trim()</c>'s default characters.</summary>
     private static readonly char[] PhpTrim = [' ', '\t', '\n', '\r', '\0', '\v'];
 
-    private static readonly HashSet<string> Implicit = new(StringComparer.Ordinal) { "Required" };
+    private static readonly HashSet<string> Implicit = new(StringComparer.Ordinal) { "Required", "RequiredWithout" };
     private static readonly HashSet<string> Known = new(StringComparer.Ordinal)
     {
-        "Required", "Nullable", "String", "Numeric", "Integer", "Url", "Email", "DigitsBetween", "In", "File", "Image", "Mimes", "Array", "Min", "Max", "Between", "Unique", "Exists",
+        "Required", "RequiredWithout", "Distinct", "Nullable", "String", "Numeric", "Integer", "Url", "Email", "DigitsBetween", "In", "File", "Image", "Mimes", "Array", "Min", "Max", "Between", "Unique", "Exists",
     };
 
     public static async Task ValidateAsync(
@@ -59,9 +59,9 @@ public static partial class LaravelValidator
 
         // ValidationRuleParser::explode: explicit attributes keep their place; wildcard expansions are appended after
         // them (array_merge_recursive), in wildcard-rule order.
-        var expanded = rules.Where(r => !r.Key.Contains('*', StringComparison.Ordinal)).Select(r => (Attribute: r.Key, Rules: r.Value))
-            .Concat(rules.Where(r => r.Key.Contains('*', StringComparison.Ordinal)).SelectMany(r => data.Expand(r.Key).Select(a => (Attribute: a, Rules: r.Value))));
-        foreach (var (attribute, text) in expanded)
+        var expanded = rules.Where(r => !r.Key.Contains('*', StringComparison.Ordinal)).Select(r => (Attribute: r.Key, Rules: r.Value, Pattern: r.Key))
+            .Concat(rules.Where(r => r.Key.Contains('*', StringComparison.Ordinal)).SelectMany(r => data.Expand(r.Key).Select(a => (Attribute: a, Rules: r.Value, Pattern: r.Key))));
+        foreach (var (attribute, text, pattern) in expanded)
         {
             var parsed = text.Split('|', StringSplitOptions.RemoveEmptyEntries).Select(Parse).ToList();
             var failures = new List<string>();
@@ -75,7 +75,12 @@ public static partial class LaravelValidator
 
                 var value = data.Value(attribute);
                 if (!Validatable(data, attribute, value, rule, parsed, failures.Count > 0)
-                    || await PassesAsync(attribute, value, rule, parameters, parsed, rule == "Exists" ? exists : unique, cancellationToken).ConfigureAwait(false))
+                    || (rule switch
+                    {
+                        "RequiredWithout" => parameters.All(other => Present(data.Value(other))) || Present(value),
+                        "Distinct" => !data.Expand(pattern).Where(other => other != attribute).Any(other => PhpEquals(data.Value(other), value)),
+                        _ => await PassesAsync(attribute, value, rule, parameters, parsed, rule == "Exists" ? exists : unique, cancellationToken).ConfigureAwait(false),
+                    }))
                 {
                     continue;
                 }
@@ -107,14 +112,7 @@ public static partial class LaravelValidator
 
     private static async Task<bool> PassesAsync(string attribute, object? value, string rule, string[] parameters, List<(string Rule, string[] Parameters)> rules, UniqueCheck? check, CancellationToken cancellationToken) => rule switch
     {
-        "Required" => value switch
-        {
-            null => false,
-            string text => text.Trim(PhpTrim).Length > 0,
-            UploadedFileContent file => file.IsValid,
-            IEnumerable items => items.Cast<object?>().Any(),
-            _ => true,
-        },
+        "Required" => Present(value),
         "Nullable" => true,
         "String" => value is string,
         "Numeric" => IsNumeric(value),
@@ -176,6 +174,19 @@ public static partial class LaravelValidator
         "image/webp" => "webp",
         _ => null,
     };
+
+    /// <summary><c>validateRequired</c> as <c>required_without</c> uses it for the other fields and the attribute.</summary>
+    private static bool Present(object? value) => value switch
+    {
+        null => false,
+        string text => text.Trim(PhpTrim).Length > 0,
+        UploadedFileContent file => file.IsValid,
+        IEnumerable items => items.Cast<object?>().Any(),
+        _ => true,
+    };
+
+    /// <summary><c>distinct</c>'s loose <c>in_array</c>: scalars compared as PHP strings.</summary>
+    private static bool PhpEquals(object? one, object? other) => !IsArray(one) && !IsArray(other) && Text(one) == Text(other);
 
     private static bool IsArray(object? value) => value is IEnumerable and not string;
 

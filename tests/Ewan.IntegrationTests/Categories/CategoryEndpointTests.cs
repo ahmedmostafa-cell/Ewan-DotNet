@@ -112,6 +112,7 @@ public sealed class CategoryEndpointTests(CountriesApiFixture api) : IClassFixtu
 
         var created = await api.SendFormAsync(HttpMethod.Post, "/api/dashboard/category", token,
             [("parent_id", women.ToString(System.Globalization.CultureInfo.InvariantCulture)), ("ordering", "4"), ("ar[name]", "تنانير"), ("en[name]", "Skirts"), ("en[tag]", "summer"), ("en[slug]", "skirts")], "image");
+        created.Status.Should().Be(HttpStatusCode.Created);
         created.Body["message"]!.GetValue<string>().Should().Be("added successfully");
         var data = created.Body["data"]!;
         data["parent"]!["id"]!.GetValue<long>().Should().Be(women);

@@ -1,0 +1,12 @@
+{
+  "story": "S-023",
+  "routeId": "POST /api/dashboard/color",
+  "name": "colors-sizes-validation",
+  "seed": "full",
+  "steps": [
+    { "method": "POST", "path": "/api/dashboard/color", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": {} },
+    { "method": "POST", "path": "/api/dashboard/color", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "hex": "#000000", "ordering": 1, "ar": { "name": "أ" }, "en": { "name": "Black" } } },
+    { "method": "POST", "path": "/api/dashboard/size", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": {} },
+    { "method": "POST", "path": "/api/dashboard/size", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "category_ids": [999999, "x", "x"], "ordering": 1, "ar": { "name": "س", "tag": "S", "desc": "ab" }, "en": { "name": "S", "tag": "" } } }
+  ]
+}
