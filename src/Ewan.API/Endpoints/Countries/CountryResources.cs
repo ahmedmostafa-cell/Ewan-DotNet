@@ -85,8 +85,8 @@ internal static class CountryResources
         country.ImageFile is { } file ? disk.Url("images/country/" + file, root) : root + "/" + DefaultImage;
 
     /// <summary><c>$x != null ? (string) $x : null</c> — PHP 8's loose comparison makes "" null too.</summary>
-    private static string? Nullable(string? value) => string.IsNullOrEmpty(value) ? null : value;
+    internal static string? Nullable(string? value) => string.IsNullOrEmpty(value) ? null : value;
 
-    private static string Date(DateTime utc) =>
+    internal static string Date(DateTime utc) =>
         LaravelDates.Format(TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(utc, DateTimeKind.Utc), LaravelDates.Riyadh), "Y-m-d");
 }

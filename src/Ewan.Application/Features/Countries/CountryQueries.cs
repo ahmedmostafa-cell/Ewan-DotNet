@@ -32,12 +32,27 @@ public sealed record CountryView(
         country.PhoneNumberLimit,
         country.ImageFile,
         country.CreatedAt,
-        country.Area is null ? [] : country.Area.ExteriorRing.Coordinates.Select(c => (c.Y, c.X)).ToList(),
+        Common.PhpInput.Points(country.Area),
         country.Translations.ToDictionary(t => t.Locale, t => new CountryText(t.Name, t.Nationality, t.Slug, t.Currency), StringComparer.Ordinal));
 }
 
-/// <summary>A city as <c>SimpleCityResource</c> reads it.</summary>
-public sealed record CityView(long Id, string? ShortName, string? PostalCode, bool IsShipping, decimal ShippingPrice, DateTime CreatedAtUtc, IReadOnlyDictionary<string, (string? Name, string? Slug)> Texts);
+/// <summary>A city as the city resources read it (S-016 SimpleCity, S-017 City/app resources).</summary>
+public sealed record CityView(
+    long Id,
+    long CountryId,
+    string? ShortName,
+    string? PostalCode,
+    bool IsShipping,
+    decimal ShippingPrice,
+    DateTime CreatedAtUtc,
+    IReadOnlyList<(double Lat, double Lng)> Area,
+    IReadOnlyDictionary<string, (string? Name, string? Slug)> Texts)
+{
+    internal static CityView From(City city) => new(
+        city.Id, city.CountryId, city.ShortName, city.PostalCode, city.IsShipping, city.ShippingPrice, city.CreatedAt,
+        Common.PhpInput.Points(city.Area),
+        city.Translations.ToDictionary(t => t.Locale, t => (t.Name, t.Slug), StringComparer.Ordinal));
+}
 
 /// <summary>One page of countries (<c>paginate()</c>, 15 per page).</summary>
 public sealed record CountryPage(IReadOnlyList<CountryView> Items, long Total, int PerPage, int Page);
@@ -99,8 +114,7 @@ public sealed class CountryQueryHandlers(IAppDb db) :
 
         var cities = await db.Cities.AsNoTracking().Include(c => c.Translations).Where(c => c.CountryId == request.CountryId).OrderBy(c => c.Id)
             .ToListAsync(cancellationToken).ConfigureAwait(false);
-        return cities.Select(c => new CityView(c.Id, c.ShortName, c.PostalCode, c.IsShipping, c.ShippingPrice, c.CreatedAt,
-            c.Translations.ToDictionary(t => t.Locale, t => (t.Name, t.Slug), StringComparer.Ordinal))).ToList();
+        return cities.Select(CityView.From).ToList();
     }
 
     private IQueryable<Country> Countries() => db.Countries.AsNoTracking().Include(c => c.Translations);

@@ -1,0 +1,16 @@
+{
+  "story": "S-017",
+  "routeId": "GET /api/dashboard/cities",
+  "name": "dashboard-city-reads",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": ["status", "message", "meta.per_page", "meta.current_page", "data[*].slug", "data[*].city.slug"],
+  "steps": [
+    { "method": "GET", "path": "/api/dashboard/cities", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "GET", "path": "/api/dashboard/cities?keyword=Riy", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "GET", "path": "/api/dashboard/cities_without_pagination", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "GET", "path": "/api/dashboard/cities/1", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "GET", "path": "/api/dashboard/city/1/districts", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "GET", "path": "/api/dashboard/cities/999", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } }
+  ]
+}

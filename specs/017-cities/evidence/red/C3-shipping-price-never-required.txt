@@ -1,0 +1,7 @@
+failed Ewan.IntegrationTests.Cities.CityEndpointTests.Shipping_price_is_required_only_when_shipping_is_per_city_and_on (203ms)
+  Expected refused.Status to be HttpStatusCode.UnprocessableEntity {value: 422}, but found HttpStatusCode.OK {value: 200}.
+Test run summary: Failed!
+  total: 13
+  failed: 1
+  succeeded: 12
+Exit code: 2

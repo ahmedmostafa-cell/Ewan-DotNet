@@ -72,6 +72,28 @@ public sealed class CountriesApiFixture : IAsyncLifetime
         return LaravelJwt.Encode(LaravelJwt.UserClaims("http://ewan.test", (ulong)user.Id, DateTimeOffset.UtcNow, LaravelJwt.NewJti()), Secret);
     }
 
+    /// <summary>A JSON request as the dashboard and apps send it (host ewan.test, Accept-Language, optional bearer).</summary>
+    public async Task<(HttpStatusCode Status, JsonNode Body)> SendJsonAsync(HttpMethod method, string path, string? token = null, JsonNode? json = null, string locale = "en")
+    {
+        using var client = Factory.CreateClient();
+        using var request = new HttpRequestMessage(method, path);
+        request.Headers.Host = "ewan.test";
+        request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+        request.Headers.AcceptLanguage.ParseAdd(locale);
+        if (token is not null)
+        {
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        }
+
+        if (json is not null)
+        {
+            request.Content = new StringContent(json.ToJsonString(), Encoding.UTF8, "application/json");
+        }
+
+        using var response = await client.SendAsync(request, TestContext.Current.CancellationToken);
+        return (response.StatusCode, JsonNode.Parse(await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken))!);
+    }
+
     private sealed class NoLimits : IRateLimitStore
     {
         public Task<long> AttemptsAsync(string key, CancellationToken cancellationToken) => Task.FromResult(0L);

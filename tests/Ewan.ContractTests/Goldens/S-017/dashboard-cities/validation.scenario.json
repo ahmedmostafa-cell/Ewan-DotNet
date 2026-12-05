@@ -1,0 +1,12 @@
+{
+  "story": "S-017",
+  "routeId": "POST /api/dashboard/cities",
+  "name": "dashboard-city-validation",
+  "seed": "full+shipping-city",
+  "steps": [
+    { "method": "POST", "path": "/api/dashboard/cities", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": {} },
+    { "method": "POST", "path": "/api/dashboard/cities", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "country_id": 999, "is_shipping": 2, "shipping_price": "x", "postal_code": "3", "area": [{ "lat": 1, "lng": 1 }], "ar": { "name": "ر" }, "en": { "name": "Tabuk", "slug": "t" } } },
+    { "method": "POST", "path": "/api/dashboard/cities", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "country_id": 1, "is_shipping": "1", "ar": { "name": "تبوك" }, "en": { "name": "Tabuk" } } },
+    { "method": "PATCH", "path": "/api/dashboard/cities/999", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "short_name": "X" } }
+  ]
+}

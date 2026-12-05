@@ -1,0 +1,7 @@
+failed Ewan.UnitTests.Validation.LaravelValidatorTests.Exists_uses_its_own_check_and_runs_only_while_clean (183ms)
+  Expected (Run(new() { ["country_id"] = "9"}, "required|exists:countries,id")) to be equal to {"country_id: The selected حقل الدولة is invalid."}, but found empty collection.
+Test run summary: Failed!
+  total: 10
+  failed: 1
+  succeeded: 9
+Exit code: 2
