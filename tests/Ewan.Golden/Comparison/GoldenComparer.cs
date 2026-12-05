@@ -85,7 +85,8 @@ public static class GoldenComparer
     }
 
     /// <summary>
-    /// Shape mode: same keys and value kinds; <c>null</c> on either side matches any kind (nullable data); array elements
+    /// Shape mode: same keys and value kinds; <c>null</c> on either side matches any kind (nullable data); an empty array
+    /// matches an object (PHP's empty map); array elements
     /// are compared with the first recorded element and an empty array on either side matches (row counts are data);
     /// a path listed in <paramref name="exactPaths"/> (dotted, <c>[*]</c> for elements; side effects under
     /// <c>sideEffects[*]</c>) must match exactly.
@@ -105,6 +106,11 @@ public static class GoldenComparer
         }
 
         var (gKind, aKind) = (Kind(golden), Kind(actual));
+        if (EmptyPhpArray(golden, actual) || EmptyPhpArray(actual, golden))
+        {
+            return; // PHP encodes an empty array as [] even when it is a key → value map
+        }
+
         if (gKind != aKind)
         {
             differences.Add(new Difference(step, where, gKind, aKind));
@@ -134,6 +140,8 @@ public static class GoldenComparer
             }
         }
     }
+
+    private static bool EmptyPhpArray(JsonNode one, JsonNode other) => one is JsonArray { Count: 0 } && other is JsonObject;
 
     private static string Where(string path, bool effects) => effects ? path : path.Length == 0 ? "body" : "body:" + path;
 

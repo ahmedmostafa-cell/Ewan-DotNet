@@ -105,7 +105,12 @@ public static partial class ScenarioRunner
             JsonNode? node = body;
             foreach (var segment in path.Split('.'))
             {
-                node = node is JsonObject obj && obj.TryGetPropertyValue(segment, out var child) ? child : null;
+                node = node switch
+                {
+                    JsonObject obj when obj.TryGetPropertyValue(segment, out var child) => child,
+                    JsonArray list when int.TryParse(segment, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var index) && index < list.Count => list[index],
+                    _ => null,
+                };
             }
 
             captures[name] = node is JsonValue value ? value.ToString() : throw new InvalidOperationException($"capture {name}: path '{path}' not found");

@@ -126,6 +126,11 @@ public sealed class HarnessCoreTests
 
         ScenarioRunner.BuildRequest(new ScenarioStep("GET", "/g"), captures).Content.Should().BeNull();
         ScenarioRunner.Substitute("a{{repeat:x:3}}b{{token}}", captures).Should().Be("axxxbT");
+        var listed = new Dictionary<string, string>();
+        ScenarioRunner.Capture(new ScenarioStep("GET", "/l", Captures: new Dictionary<string, string> { ["first"] = "data.1.id" }), JsonNode.Parse("""{"data":[{"id":4},{"id":7}]}"""), listed);
+        listed["first"].Should().Be("7", "captures index into arrays");
+        FluentActions.Invoking(() => ScenarioRunner.Capture(new ScenarioStep("GET", "/l", Captures: new Dictionary<string, string> { ["x"] = "data.5.id" }), JsonNode.Parse("""{"data":[]}"""), listed))
+            .Should().Throw<InvalidOperationException>();
         var token = ScenarioRunner.Substitute("{{jwt:1}}", captures);
         FluentActions.Invoking(() => JwtValidator.Validate(token, RecordingEnvironment.JwtSecret)).Should().NotThrow("fixture tokens are valid Laravel tokens");
         ScenarioRunner.Substitute("{{jwt:1}}", captures).Should().Be(token, "deterministic");

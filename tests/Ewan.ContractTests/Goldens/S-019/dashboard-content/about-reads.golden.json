@@ -1,0 +1,143 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-05",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "title": "About us",
+            "desc": "Ewan is a marketplace",
+            "slug": "about",
+            "ordering": 1,
+            "image": "",
+            "created_at": "2025-03-01"
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/about?page=1",
+          "last": "http://ewan.test/api/dashboard/about?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/about?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/about",
+          "per_page": 15,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "data": {
+          "id": 1,
+          "ordering": 1,
+          "images": [],
+          "created_at": "2025-03-01",
+          "ar": {
+            "title": "من نحن",
+            "desc": "إيوان منصة تسوق",
+            "slug": "about"
+          },
+          "en": {
+            "title": "About us",
+            "desc": "Ewan is a marketplace",
+            "slug": "about"
+          }
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "data": {
+          "id": 1,
+          "ordering": 1,
+          "images": [],
+          "created_at": "2025-03-01",
+          "ar": {
+            "title": "من نحن",
+            "desc": "إيوان منصة تسوق",
+            "slug": "about"
+          },
+          "en": {
+            "title": "Updated about",
+            "desc": "Ewan is a marketplace",
+            "slug": "updated-about"
+          }
+        },
+        "status": "success",
+        "message": "update successfully"
+      },
+      "sideEffects": []
+    }
+  ]
+}

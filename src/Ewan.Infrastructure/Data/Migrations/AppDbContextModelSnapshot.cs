@@ -748,6 +748,11 @@ namespace Ewan.Infrastructure.Data.Migrations
                         .HasColumnType("varchar(8)")
                         .HasColumnName("locale");
 
+                    b.Property<string>("Slug")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)")
+                        .HasColumnName("slug");
+
                     b.Property<string>("Title")
                         .HasMaxLength(255)
                         .HasColumnType("varchar(255)")

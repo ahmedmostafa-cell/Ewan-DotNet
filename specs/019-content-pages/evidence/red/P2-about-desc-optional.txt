@@ -1,0 +1,7 @@
+failed Ewan.IntegrationTests.Content.ContentEndpointTests.Validation_follows_each_request_class (91ms)
+  Expected about.Body["errors"]!.AsObject().Select(e => e.Key) to be equal to {"ar.title", "ar.desc", "en.title", "en.desc"}, but {"ar.title", "en.title"} contains 2 item(s) less.
+Test run summary: Failed!
+  total: 12
+  failed: 1
+  succeeded: 11
+Exit code: 2

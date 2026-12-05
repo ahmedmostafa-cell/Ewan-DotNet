@@ -1,0 +1,14 @@
+{
+  "story": "S-019",
+  "routeId": "POST /api/dashboard/about",
+  "name": "dashboard-content-validation",
+  "seed": "full",
+  "steps": [
+    { "method": "POST", "path": "/api/dashboard/about", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": {} },
+    { "method": "POST", "path": "/api/dashboard/terms", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": {} },
+    { "method": "POST", "path": "/api/dashboard/privacy", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "ordering": "x", "ar": { "title": 5 }, "en": { "title": "P", "desc": [] } } },
+    { "method": "POST", "path": "/api/dashboard/about", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "ordering": 1, "ar": { "title": "ع", "desc": "د" }, "en": { "title": "A", "desc": "D" } } },
+    { "method": "PATCH", "path": "/api/dashboard/terms/999999", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "en": { "title": "T" } } },
+    { "method": "DELETE", "path": "/api/dashboard/privacy/999999", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } }
+  ]
+}

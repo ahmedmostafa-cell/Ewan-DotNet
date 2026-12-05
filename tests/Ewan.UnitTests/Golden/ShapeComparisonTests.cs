@@ -26,6 +26,9 @@ public sealed class ShapeComparisonTests
         Differences(Shape, golden, Json("""{"status":false,"data":[{"id":7,"name":"Egypt","type":"b","flag":null}]}"""))
             .Should().Equal("body:status true->false", "body:data[*].type \"a\"->\"b\"");
         Differences(Shape, golden, Json("""{"status":true,"data":[]}""")).Should().BeEmpty("an empty list is data");
+        Differences(Shape, Json("""{"images":[]}"""), Json("""{"images":{"ar":"u"}}""")).Should().BeEmpty("PHP's empty map is []");
+        Differences(Shape, Json("""{"images":{"ar":"u"}}"""), Json("""{"images":[]}""")).Should().BeEmpty();
+        Differences(Shape, Json("""{"images":[1]}"""), Json("""{"images":{"ar":"u"}}""")).Should().Equal("body:images array->object");
     }
 
     [Fact]

@@ -1,0 +1,14 @@
+{
+  "story": "S-019",
+  "routeId": "GET /api/dashboard/privacy",
+  "name": "dashboard-privacy-reads",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": ["status", "message", "meta.per_page", "meta.current_page"],
+  "steps": [
+    { "method": "GET", "path": "/api/dashboard/privacy", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "captures": { "id": "data.0.id" } },
+    { "method": "GET", "path": "/api/dashboard/privacy/{{id}}", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "GET", "path": "/api/dashboard/privacy/999999", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" } },
+    { "method": "PATCH", "path": "/api/dashboard/privacy/{{id}}", "headers": { "Accept": "application/json", "Accept-Language": "en", "Authorization": "Bearer {{jwt:1}}" }, "json": { "en": { "title": "Updated privacy", "slug": "updated-privacy" } } }
+  ]
+}
