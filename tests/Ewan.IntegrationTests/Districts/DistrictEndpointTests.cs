@@ -35,7 +35,7 @@ public sealed class DistrictEndpointTests(CountriesApiFixture api) : IClassFixtu
         var page = await api.SendJsonAsync(HttpMethod.Get, "/api/dashboard/districts", token);
         page.Body["meta"]!["per_page"]!.GetValue<int>().Should().Be(10);
         page.Body["data"]![0]!["slug"].Should().BeNull();
-        page.Body["data"]![0]!["short_name"]!.GetValue<string>().Should().NotBeEmpty("seeded short names");
+        page.Body["data"]!.AsArray().Should().OnlyContain(d => d!["slug"] == null);
         (await api.SendJsonAsync(HttpMethod.Get, "/api/dashboard/districts?city_id=2", token)).Body["meta"]!["total"]!.GetValue<int>().Should().Be(3);
         (await api.SendJsonAsync(HttpMethod.Get, "/api/dashboard/districts?city_id=abc", token)).Body["meta"]!["total"]!.GetValue<int>().Should().Be(0);
         (await api.SendJsonAsync(HttpMethod.Get, "/api/dashboard/districts?city_id=0", token)).Body["meta"]!["total"]!.GetValue<int>().Should().BeGreaterThan(3, "\"0\" is falsy: no filter");
@@ -45,6 +45,7 @@ public sealed class DistrictEndpointTests(CountriesApiFixture api) : IClassFixtu
         var shown = (await api.SendJsonAsync(HttpMethod.Get, "/api/dashboard/districts/1", token)).Body["data"]!;
         shown["city"]!["id"]!.GetValue<long>().Should().Be(1);
         shown["en"]!["slug"]!.GetValue<string>().Should().Be("al-nakheel");
+        shown["short_name"]!.GetValue<string>().Should().Be("AN", "seeded short name, stored in the new column");
         (await api.SendJsonAsync(HttpMethod.Get, "/api/dashboard/districts/999", token)).Status.Should().Be(HttpStatusCode.NotFound);
         (await api.SendJsonAsync(HttpMethod.Get, "/api/dashboard/city/1/districts", token)).Body["data"]![0]!["short_name"].Should().NotBeNull("S-017's list now prints the stored short name");
     }
