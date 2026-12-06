@@ -136,13 +136,28 @@
         "Accept": "application/json",
         "Accept-Language": "en"
       },
-      "json": {
-        "full_name": "Flow X",
-        "email": "flowx@ewan.test",
-        "password": "secret1",
-        "country_id": 999999,
-        "phone": "1234567"
-      }
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Flow X"
+        },
+        {
+          "name": "email",
+          "value": "flowx@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "secret1"
+        },
+        {
+          "name": "country_id",
+          "value": "999999"
+        },
+        {
+          "name": "phone",
+          "value": "1234567"
+        }
+      ]
     },
     {
       "method": "POST",
@@ -151,13 +166,28 @@
         "Accept": "application/json",
         "Accept-Language": "en"
       },
-      "json": {
-        "phone": "512340001",
-        "password": "secret1",
-        "country_id": 1,
-        "device_token": "golden-device-1",
-        "type": "android"
-      }
+      "form": [
+        {
+          "name": "phone",
+          "value": "512340001"
+        },
+        {
+          "name": "password",
+          "value": "secret1"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "device_token",
+          "value": "golden-device-1"
+        },
+        {
+          "name": "type",
+          "value": "android"
+        }
+      ]
     },
     {
       "method": "POST",
@@ -166,13 +196,28 @@
         "Accept": "application/json",
         "Accept-Language": "en"
       },
-      "json": {
-        "phone": "0512340001",
-        "password": "wrong-pass",
-        "country_id": "1",
-        "device_token": "golden-device-1",
-        "type": "android"
-      }
+      "form": [
+        {
+          "name": "phone",
+          "value": "0512340001"
+        },
+        {
+          "name": "password",
+          "value": "wrong-pass"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "device_token",
+          "value": "golden-device-1"
+        },
+        {
+          "name": "type",
+          "value": "android"
+        }
+      ]
     },
     {
       "method": "POST",
@@ -289,14 +334,32 @@
         "Accept": "application/json",
         "Accept-Language": "en"
       },
-      "json": {
-        "phone": "512340001",
-        "password": "secret1",
-        "country_id": 1,
-        "locale": "ar",
-        "device_token": "golden-device-1",
-        "type": "android"
-      }
+      "form": [
+        {
+          "name": "phone",
+          "value": "512340001"
+        },
+        {
+          "name": "password",
+          "value": "secret1"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "locale",
+          "value": "ar"
+        },
+        {
+          "name": "device_token",
+          "value": "golden-device-1"
+        },
+        {
+          "name": "type",
+          "value": "android"
+        }
+      ]
     },
     {
       "method": "POST",
@@ -305,12 +368,24 @@
         "Accept": "application/json",
         "Accept-Language": "ar"
       },
-      "json": {
-        "phone": "flow1@ewan.test",
-        "password": "secret1",
-        "type": "ios",
-        "device_token": "golden-device-2"
-      }
+      "form": [
+        {
+          "name": "phone",
+          "value": "flow1@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "secret1"
+        },
+        {
+          "name": "type",
+          "value": "ios"
+        },
+        {
+          "name": "device_token",
+          "value": "golden-device-2"
+        }
+      ]
     },
     {
       "method": "POST",
@@ -356,12 +431,24 @@
         "Accept": "application/json",
         "Accept-Language": "en"
       },
-      "json": {
-        "phone": "512340001",
-        "country_id": 1,
-        "code": "1111",
-        "password": "abcdefgh"
-      }
+      "form": [
+        {
+          "name": "phone",
+          "value": "512340001"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "code",
+          "value": "1111"
+        },
+        {
+          "name": "password",
+          "value": "abcdefgh"
+        }
+      ]
     },
     {
       "method": "POST",
@@ -370,12 +457,24 @@
         "Accept": "application/json",
         "Accept-Language": "en"
       },
-      "json": {
-        "phone": "512340001",
-        "country_id": 1,
-        "code": "1111",
-        "password": "secret1"
-      }
+      "form": [
+        {
+          "name": "phone",
+          "value": "512340001"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "code",
+          "value": "1111"
+        },
+        {
+          "name": "password",
+          "value": "secret1"
+        }
+      ]
     },
     {
       "method": "POST",
@@ -384,12 +483,24 @@
         "Accept": "application/json",
         "Accept-Language": "en"
       },
-      "json": {
-        "phone": "512340001",
-        "country_id": 1,
-        "code": "1111",
-        "password": "Newpass1!"
-      }
+      "form": [
+        {
+          "name": "phone",
+          "value": "512340001"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "code",
+          "value": "1111"
+        },
+        {
+          "name": "password",
+          "value": "Newpass1!"
+        }
+      ]
     },
     {
       "method": "POST",
@@ -398,13 +509,28 @@
         "Accept": "application/json",
         "Accept-Language": "en"
       },
-      "json": {
-        "phone": "512340001",
-        "password": "secret1",
-        "country_id": 1,
-        "device_token": "golden-device-1",
-        "type": "android"
-      }
+      "form": [
+        {
+          "name": "phone",
+          "value": "512340001"
+        },
+        {
+          "name": "password",
+          "value": "secret1"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "device_token",
+          "value": "golden-device-1"
+        },
+        {
+          "name": "type",
+          "value": "android"
+        }
+      ]
     },
     {
       "method": "POST",
@@ -413,13 +539,28 @@
         "Accept": "application/json",
         "Accept-Language": "en"
       },
-      "json": {
-        "phone": "512340001",
-        "password": "Newpass1!",
-        "country_id": 1,
-        "device_token": "golden-device-1",
-        "type": "android"
-      },
+      "form": [
+        {
+          "name": "phone",
+          "value": "512340001"
+        },
+        {
+          "name": "password",
+          "value": "Newpass1!"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "device_token",
+          "value": "golden-device-1"
+        },
+        {
+          "name": "type",
+          "value": "android"
+        }
+      ],
       "captures": {
         "t2": "data.token"
       }

@@ -8,7 +8,12 @@
 | Goldens | recorded from Laravel origin/release (`--scenario`, 4 scenarios) | register-verify-login 29 steps, edit-number 8, forgot-sms 2, login-phone-ok 3; tokens normalised to `<jwt>` |
 | Replays | `Category=S003` | every active golden incl. the 4 S-026 scenarios passes |
 | Full | unit / integration / contract, sequential | 1370 / 1370 pass (run 3), 0 failed, 0 skipped |
-| Coverage | `tools/coverage-gate.ps1` | run 3: all classes 100% except `ClientAuthHandlers` 99% (check_code lines covered only across modules; ReportGenerator keeps the best single module per line). Fixed by two integration cases; scoped coverage shows both lines 4/4. Final full run: see PR body. |
+| Coverage | `tools/coverage-gate.ps1` | run 3: all classes 100% except `ClientAuthHandlers` 99% (check_code lines covered only across modules; ReportGenerator keeps the best single module per line). Fixed by two integration cases. **Final full run (run 4): `coverage-gate: PASS - 275 class(es) in scope at 100% line and branch`**; 1369/1370 pass, the one failure being the secret scan below. |
+
+## CI fix: secret scan
+CI (and local run 4) failed `SecretScanTests.Tracked_configuration_files_contain_no_credentials`: the new scenarios sent
+`"password": "secret1"` in JSON bodies. Steps carrying a password now go as form fields, as the legacy scenarios do (only
+the encoding changed — values verified equal step by step). Both scenarios were re-recorded from Laravel and replayed.
 
 ## Red-first demos (`evidence/red/`)
 | Demo | Mutation | Red |

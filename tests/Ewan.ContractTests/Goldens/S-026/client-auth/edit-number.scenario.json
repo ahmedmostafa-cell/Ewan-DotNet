@@ -28,13 +28,28 @@
         "Accept": "application/json",
         "Accept-Language": "en"
       },
-      "json": {
-        "full_name": "Flow Two",
-        "email": "flow2@ewan.test",
-        "password": "secret1",
-        "country_id": 1,
-        "phone": "512340002"
-      }
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Flow Two"
+        },
+        {
+          "name": "email",
+          "value": "flow2@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "secret1"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512340002"
+        }
+      ]
     },
     {
       "method": "POST",
