@@ -1,0 +1,28 @@
+# R1: src/Ewan.Application/Validation/LaravelValidator.cs
+# mutation: '"Custom" => messages.FormatCustom(attribute, customMessage!),' -> '"Custom" => customMessage!,'
+
+Running tests from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+failed Ewan.UnitTests.Validation.AuthRuleTests.Custom_closure_rules_fail_with_their_own_message_after_the_string_rules (418ms)
+  from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+  Expected (Run("abc")) to be equal to {"The pass word must be at least 6 characters.", "The old pass word is incorrect"}, but {"The pass word must be at least 6 characters.", "The old :attribute is incorrect"} differs at index 1.
+    at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at AwesomeAssertions.Execution.GivenSelector`1.FailWith(String message, Func`2[] args)
+    at AwesomeAssertions.Execution.GivenSelectorExtensions.AssertCollectionsHaveSameItems[TActual,TExpected](GivenSelector`1 givenSelector, ICollection`1 expected, Func`3 findIndex)
+    at AwesomeAssertions.Collections.GenericCollectionAssertions`3.<>c__DisplayClass104_0`1.<AssertSubjectEquality>b__0(AssertionChain chain)
+    at AwesomeAssertions.Execution.AssertionChain.WithExpectation(String message, Action`1 chain, Object[] args)
+    at AwesomeAssertions.Execution.AssertionChain.WithExpectation(String message, Object arg1, Action`1 chain)
+    at AwesomeAssertions.Collections.GenericCollectionAssertions`3.AssertSubjectEquality[TExpectation](IEnumerable`1 expectation, Func`3 equalityComparison, String because, Object[] becauseArgs)
+    at AwesomeAssertions.Collections.GenericCollectionAssertions`3.Equal(IEnumerable`1 expected, String because, Object[] becauseArgs)
+    at AwesomeAssertions.Collections.StringCollectionAssertions`2.Equal(String[] expected)
+    at Ewan.UnitTests.Validation.AuthRuleTests.Custom_closure_rules_fail_with_their_own_message_after_the_string_rules() in D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\Validation\AuthRuleTests.cs:90
+    --- End of stack trace from previous location ---
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 1 error(s) (2s 325ms)
+Exit code: 2
+
+Test run summary: Failed!
+  total: 1
+  failed: 1
+  succeeded: 0
+  skipped: 0
+  duration: 4s 972ms
+Test run completed with non-success exit code: 2 (see: https://aka.ms/testingplatform/exitcodes)

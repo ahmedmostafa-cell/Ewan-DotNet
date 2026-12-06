@@ -123,6 +123,19 @@ public static class ClientAuthEndpoints
     /// </summary>
     internal static async Task<PhpMap> SimpleUser(User user, string? token, HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk)
     {
+        var map = await UserHead(user, http, mediator, locale, disk);
+        if (!string.IsNullOrEmpty(token))
+        {
+            map.Set("token", token);
+        }
+
+        map.Set("is_allow_notification", user.IsAllowNotification);
+        return map;
+    }
+
+    /// <summary>The fields SimpleUserResource and UserResource share: id … country.</summary>
+    internal static async Task<PhpMap> UserHead(User user, HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk)
+    {
         ArgumentNullException.ThrowIfNull(user);
         ArgumentNullException.ThrowIfNull(http);
         ArgumentNullException.ThrowIfNull(mediator);
@@ -141,7 +154,7 @@ public static class ClientAuthEndpoints
             }
         }
 
-        var map = Php.Obj(
+        return Php.Obj(
             ("id", user.Id),
             ("full_name", user.FullName ?? ""),
             ("email", CountryResources.Nullable(user.Email)),
@@ -149,13 +162,6 @@ public static class ClientAuthEndpoints
             ("phone", CountryResources.Nullable(user.Phone)),
             ("avatar", user.AvatarFile is { } avatar ? disk.Url("images/user/" + avatar, root) : root + "/dashboardAssets/images/backgrounds/avatar.jpg"),
             ("country", country));
-        if (!string.IsNullOrEmpty(token))
-        {
-            map.Set("token", token);
-        }
-
-        map.Set("is_allow_notification", user.IsAllowNotification);
-        return map;
     }
 
     private static LaravelValidationData Input(HttpContext http) => new(http.LaravelInput());

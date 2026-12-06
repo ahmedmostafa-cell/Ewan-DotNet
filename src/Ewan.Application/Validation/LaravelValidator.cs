@@ -25,6 +25,9 @@ public interface IValidationData
 /// <summary>A <c>unique</c> rule check: true when no other row holds the value (Laravel's <c>Rule::unique</c>).</summary>
 public delegate Task<bool> UniqueCheck(string attribute, object? value, IReadOnlyList<string> parameters, CancellationToken cancellationToken);
 
+/// <summary>A closure rule (<c>function ($attribute, $value, $fail)</c>): the message it fails with, or null when it passes.</summary>
+public delegate Task<string?> CustomRule(string attribute, object? value, CancellationToken cancellationToken);
+
 /// <summary>
 /// Laravel 8 <c>Validator::passes</c> for the rules Ewan's FormRequests use (S-016 FR-005): rules are the FormRequest's
 /// rule strings verbatim (<c>required|string|between:2,45</c>), in declaration order; wildcard keys expand over the data.
@@ -47,7 +50,7 @@ public static partial class LaravelValidator
     private static readonly HashSet<string> Known = new(StringComparer.Ordinal)
     {
         "Required", "RequiredWith", "RequiredWithout", "Distinct", "Nullable", "String", "Numeric", "Integer", "Url", "Email", "DigitsBetween", "In", "File", "Image", "Mimes", "Array", "Min", "Max", "Between", "Regex", "Unique", "Exists",
-        PhoneNumberByCountry,
+        "Custom", PhoneNumberByCountry,
     };
 
     public static async Task ValidateAsync(
@@ -56,7 +59,8 @@ public static partial class LaravelValidator
         string locale,
         CancellationToken cancellationToken,
         UniqueCheck? unique = null,
-        UniqueCheck? exists = null)
+        UniqueCheck? exists = null,
+        CustomRule? custom = null)
     {
         ArgumentNullException.ThrowIfNull(data);
         ArgumentNullException.ThrowIfNull(rules);
@@ -73,6 +77,7 @@ public static partial class LaravelValidator
             var parsed = text.Split('|', StringSplitOptions.RemoveEmptyEntries).Select(Parse).ToList();
             var failures = new List<string>();
             var failedImplicit = false;
+            string? customMessage = null;
             foreach (var (rule, parameters) in parsed)
             {
                 if (failedImplicit)
@@ -87,15 +92,20 @@ public static partial class LaravelValidator
                         "RequiredWith" => !parameters.Any(other => Present(data.Value(other))) || Present(value),
                         "RequiredWithout" => parameters.All(other => Present(data.Value(other))) || Present(value),
                         "Distinct" => !data.Expand(pattern).Where(other => other != attribute).Any(other => PhpEquals(data.Value(other), value)),
+                        "Custom" => (customMessage = await (custom ?? throw new InvalidOperationException($"rule custom on '{attribute}' needs a closure"))(attribute, value, cancellationToken)
+                            .ConfigureAwait(false)) is null,
                         _ => await PassesAsync(attribute, value, rule, parameters, parsed, rule == "Exists" ? exists : unique, cancellationToken).ConfigureAwait(false),
                     }))
                 {
                     continue;
                 }
 
-                failures.Add(rule == PhoneNumberByCountry
-                    ? messages.FormatCustom(attribute, PhoneMessage(parameters[0]))
-                    : messages.Format(attribute, rule, parameters));
+                failures.Add(rule switch
+                {
+                    PhoneNumberByCountry => messages.FormatCustom(attribute, PhoneMessage(parameters[0])),
+                    "Custom" => messages.FormatCustom(attribute, customMessage!),
+                    _ => messages.Format(attribute, rule, parameters),
+                });
                 failedImplicit = Implicit.Contains(rule);
             }
 

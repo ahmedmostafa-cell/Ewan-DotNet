@@ -1,0 +1,268 @@
+{
+  "story": "S-027",
+  "routeId": "POST /api/client/add_phone",
+  "name": "phone-and-delete",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "errors",
+    "data.full_name",
+    "data.email",
+    "data.phone_code",
+    "data.phone",
+    "data.country",
+    "data.lat",
+    "data.lng",
+    "data.location_description",
+    "data.is_allow_notification",
+    "data.count_of_cart",
+    "data.count_of_notification",
+    "data.name",
+    "data.city",
+    "data.desc",
+    "data.postal_code",
+    "data.is_default",
+    "data.0.is_default",
+    "data.1.is_default",
+    "data.0.lat",
+    "data.0.city"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/client/register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Account 2"
+        },
+        {
+          "name": "email",
+          "value": "acct2@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "secret1"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512360002"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512360002",
+        "phone_code": "966",
+        "country_id": 1,
+        "code": "1111",
+        "device_token": "acct-device-2",
+        "type": "android"
+      },
+      "captures": {
+        "t": "data.token"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/add_phone",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/add_phone",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "phone": "512360002",
+        "phone_code": "966"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/add_phone",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "phone": "5123600020",
+        "phone_code": "999"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/add_phone",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "phone": "05123600299",
+        "phone_code": "966"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/add_phone",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "phone": "5123600299",
+        "phone_code": "966"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/verify_phone",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "phone": "5123600299",
+        "phone_code": "966"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/verify_phone",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "phone": "5123600299",
+        "phone_code": "966",
+        "code": "2222"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/verify_phone",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "phone": "5123600299",
+        "phone_code": "966",
+        "code": "1111"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/verify_phone",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "phone": "5123600299",
+        "phone_code": "966",
+        "code": "1111"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/add_phone",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "phone": "5123600299",
+        "phone_code": "966"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/profile",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/client/delete_my_account",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/profile",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/login",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "phone",
+          "value": "5123600299"
+        },
+        {
+          "name": "password",
+          "value": "secret1"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "path": "data.token",
+      "kind": "jwt"
+    }
+  ]
+}

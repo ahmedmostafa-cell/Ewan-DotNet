@@ -66,10 +66,14 @@ public sealed class ClientAuthFixture : IAsyncLifetime
     }
 
     /// <summary>A JSON POST as the app sends it (host ewan.test, Accept-Language, optional bearer).</summary>
-    public async Task<(HttpStatusCode Status, JsonNode Body)> PostAsync(string path, JsonNode? json = null, string? token = null, string locale = "en")
+    public Task<(HttpStatusCode Status, JsonNode Body)> PostAsync(string path, JsonNode? json = null, string? token = null, string locale = "en") =>
+        SendAsync(HttpMethod.Post, path, json, token, locale);
+
+    /// <summary>Any verb with a JSON body (empty object when none).</summary>
+    public async Task<(HttpStatusCode Status, JsonNode Body)> SendAsync(HttpMethod method, string path, JsonNode? json = null, string? token = null, string locale = "en")
     {
         using var client = Factory.CreateClient();
-        using var request = new HttpRequestMessage(HttpMethod.Post, path);
+        using var request = new HttpRequestMessage(method, path);
         request.Headers.Host = "ewan.test";
         request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
         request.Headers.AcceptLanguage.ParseAdd(locale);
@@ -84,11 +88,16 @@ public sealed class ClientAuthFixture : IAsyncLifetime
     }
 
     /// <summary>A multipart POST with a PNG under <paramref name="pngField"/>.</summary>
-    public async Task<(HttpStatusCode Status, JsonNode Body)> PostFormAsync(string path, IEnumerable<(string Name, string Value)> fields, string pngField)
+    public async Task<(HttpStatusCode Status, JsonNode Body)> PostFormAsync(string path, IEnumerable<(string Name, string Value)> fields, string pngField, string? token = null)
     {
         using var client = Factory.CreateClient();
         using var request = new HttpRequestMessage(HttpMethod.Post, path);
         request.Headers.Host = "ewan.test";
+        if (token is not null)
+        {
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        }
+
         request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
         var form = new MultipartFormDataContent();
         foreach (var (name, value) in fields)

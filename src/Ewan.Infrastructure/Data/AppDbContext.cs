@@ -122,13 +122,14 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
 
             foreach (var key in entity.GetForeignKeys())
             {
-                // Translations and cart lines go with their parent; nothing else cascades (R-01 §2).
+                // Translations and cart lines go with their parent; nothing else cascades (R-01 §2). An order forgets a
+                // deleted address like Laravel's onDelete('set null') — its address_data snapshot stays (S-027 decision 2).
                 var parent = key.PrincipalEntityType.ClrType;
                 key.DeleteBehavior = typeof(Translation).IsAssignableFrom(entity.ClrType)
                     || (entity.ClrType == typeof(CartItem) && parent == typeof(Cart))
                     || (entity.ClrType == typeof(RolePermission) && parent == typeof(Role))
                     ? DeleteBehavior.Cascade
-                    : DeleteBehavior.Restrict;
+                    : entity.ClrType == typeof(Order) && parent == typeof(Address) ? DeleteBehavior.SetNull : DeleteBehavior.Restrict;
             }
         }
 

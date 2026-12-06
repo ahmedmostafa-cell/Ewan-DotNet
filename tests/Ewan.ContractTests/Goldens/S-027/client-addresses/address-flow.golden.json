@@ -1,0 +1,741 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-06",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "you are registered successfully",
+        "dev_message": 1111
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "id": 10,
+          "full_name": "Account 3",
+          "email": "acct3@ewan.test",
+          "phone_code": "966",
+          "phone": "512360003",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "token": "<jwt>",
+          "is_allow_notification": true
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "status": "fail",
+        "message": "قم بتسجيل الدخول أولا",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": [],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "lat": [
+            "The حقل الاحداثيات field is required."
+          ],
+          "lng": [
+            "The حقل الاحداثيات field is required."
+          ],
+          "is_default": [
+            "The الافتراضي field is required."
+          ],
+          "full_name": [
+            "The الاسم field is required."
+          ],
+          "country_id": [
+            "The حقل الدولة field is required."
+          ],
+          "city_id": [
+            "The حقل المدينة field is required."
+          ],
+          "phone_code": [
+            "The كود الدولة  field is required."
+          ],
+          "phone": [
+            "The phone field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "lat": [
+            "The حقل الاحداثيات must be a number."
+          ],
+          "is_default": [
+            "The selected الافتراضي is invalid."
+          ],
+          "country_id": [
+            "The selected حقل الدولة is invalid."
+          ],
+          "city_id": [
+            "The selected حقل المدينة is invalid."
+          ],
+          "phone": [
+            "The phone must be exactly 9 digits for Saudi Arabia."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "phone": [
+            "The phone must be exactly 10 digits and cannot start with 0 for Egypt."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "data": {
+          "id": 4,
+          "name": "Main",
+          "full_name": "Home",
+          "phone_code": "966",
+          "phone": "512360003",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "city": {
+            "id": 1,
+            "name": "Riyadh"
+          },
+          "lat": 24.71234567,
+          "lng": 46.6,
+          "location_description": "Olaya",
+          "desc": null,
+          "postal_code": "11564",
+          "is_default": true
+        },
+        "status": "success",
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "data": {
+          "id": 5,
+          "name": null,
+          "full_name": "Work",
+          "phone_code": "966",
+          "phone": "512360003",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "city": {
+            "id": 2,
+            "name": "Jeddah"
+          },
+          "lat": 24.71234567,
+          "lng": 46.6,
+          "location_description": "Olaya",
+          "desc": null,
+          "postal_code": null,
+          "is_default": true
+        },
+        "status": "success",
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 4,
+            "name": "Main",
+            "full_name": "Home",
+            "phone_code": "966",
+            "phone": "512360003",
+            "country": {
+              "id": 1,
+              "name": "السعودية",
+              "nationality": "سعودي",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "city": {
+              "id": 1,
+              "name": "الرياض"
+            },
+            "lat": 24.7123,
+            "lng": 46.6,
+            "location_description": "Olaya",
+            "desc": null,
+            "postal_code": "11564",
+            "is_default": false
+          },
+          {
+            "id": 5,
+            "name": null,
+            "full_name": "Work",
+            "phone_code": "966",
+            "phone": "512360003",
+            "country": {
+              "id": 1,
+              "name": "السعودية",
+              "nationality": "سعودي",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "city": {
+              "id": 2,
+              "name": "جدة"
+            },
+            "lat": 24.7123,
+            "lng": 46.6,
+            "location_description": "Olaya",
+            "desc": null,
+            "postal_code": null,
+            "is_default": true
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "data": {
+          "id": 4,
+          "name": "Main",
+          "full_name": "Home",
+          "phone_code": "966",
+          "phone": "512360003",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "city": {
+            "id": 1,
+            "name": "Riyadh"
+          },
+          "lat": 24.7123,
+          "lng": 46.6,
+          "location_description": "Olaya",
+          "desc": null,
+          "postal_code": "11564",
+          "is_default": false
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "50"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "49"
+      },
+      "body": {
+        "data": {
+          "id": 4,
+          "name": "Renamed",
+          "full_name": "Home",
+          "phone_code": "966",
+          "phone": "512360003",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "city": {
+            "id": 1,
+            "name": "Riyadh"
+          },
+          "lat": null,
+          "lng": 46.6,
+          "location_description": "Olaya",
+          "desc": null,
+          "postal_code": "11564",
+          "is_default": true
+        },
+        "status": "success",
+        "message": " Updated Successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "48"
+      },
+      "body": {
+        "data": {
+          "id": 4,
+          "name": "Renamed",
+          "full_name": "Home",
+          "phone_code": "966",
+          "phone": "512360003",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "city": {
+            "id": 1,
+            "name": "Riyadh"
+          },
+          "lat": null,
+          "lng": 46.6,
+          "location_description": "Olaya",
+          "desc": null,
+          "postal_code": "11564",
+          "is_default": false
+        },
+        "status": "success",
+        "message": " Updated Successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "47"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "46"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "is_default": [
+            "The selected الافتراضي is invalid."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "45"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "is_default": [
+            "The selected الافتراضي is invalid."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "44"
+      },
+      "body": {
+        "data": {
+          "id": 5,
+          "name": null,
+          "full_name": "Work",
+          "phone_code": "966",
+          "phone": "512360003",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "city": {
+            "id": 2,
+            "name": "Jeddah"
+          },
+          "lat": 24.7123,
+          "lng": 46.6,
+          "location_description": "Olaya",
+          "desc": null,
+          "postal_code": null,
+          "is_default": false
+        },
+        "status": "success",
+        "message": " Updated Successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "43"
+      },
+      "body": {
+        "data": {
+          "id": 5,
+          "name": null,
+          "full_name": "Work",
+          "phone_code": "966",
+          "phone": "512360003",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "city": {
+            "id": 2,
+            "name": "Jeddah"
+          },
+          "lat": 24.7123,
+          "lng": 46.6,
+          "location_description": "Olaya",
+          "desc": null,
+          "postal_code": null,
+          "is_default": true
+        },
+        "status": "success",
+        "message": " Updated Successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "42"
+      },
+      "body": {
+        "data": {
+          "id": 5,
+          "name": null,
+          "full_name": "Work",
+          "phone_code": "966",
+          "phone": "512360003",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "city": {
+            "id": 2,
+            "name": "Jeddah"
+          },
+          "lat": 24.7123,
+          "lng": 46.6,
+          "location_description": "Olaya",
+          "desc": null,
+          "postal_code": null,
+          "is_default": false
+        },
+        "status": "success",
+        "message": " Updated Successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "41"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 4,
+            "name": "Renamed",
+            "full_name": "Home",
+            "phone_code": "966",
+            "phone": "512360003",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "city": {
+              "id": 1,
+              "name": "Riyadh"
+            },
+            "lat": null,
+            "lng": 46.6,
+            "location_description": "Olaya",
+            "desc": null,
+            "postal_code": "11564",
+            "is_default": false
+          },
+          {
+            "id": 5,
+            "name": null,
+            "full_name": "Work",
+            "phone_code": "966",
+            "phone": "512360003",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "city": {
+              "id": 2,
+              "name": "Jeddah"
+            },
+            "lat": 24.7123,
+            "lng": 46.6,
+            "location_description": "Olaya",
+            "desc": null,
+            "postal_code": null,
+            "is_default": false
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "40"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 4,
+            "name": "Renamed",
+            "full_name": "Home",
+            "phone_code": "966",
+            "phone": "512360003",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "city": {
+              "id": 1,
+              "name": "Riyadh"
+            },
+            "lat": null,
+            "lng": 46.6,
+            "location_description": "Olaya",
+            "desc": null,
+            "postal_code": "11564",
+            "is_default": false
+          }
+        ],
+        "status": "success",
+        "message": "deleted successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "39"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    }
+  ]
+}
