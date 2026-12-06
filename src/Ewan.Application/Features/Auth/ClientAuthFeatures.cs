@@ -312,11 +312,10 @@ public sealed class ClientAuthHandlers(IAppDb db, ISmsSender sms, ISettings sett
             new("locale", "nullable|in:ar,en"),
             new("user_type", "nullable|in:client"),
         ], request.Locale, cancellationToken,
-            exists: async (attribute, value, _, ct) => attribute switch
-            {
-                "phone" when !phoneMode => await db.Users.AnyAsync(u => u.Email == identifier, ct).ConfigureAwait(false),
-                _ => await PhoneExistsAsync(attribute, value, identifier, ct).ConfigureAwait(false),
-            }).ConfigureAwait(false);
+            // No await inside the expression: an awaiter's completed-synchronously path is timing-dependent coverage.
+            exists: (attribute, value, _, ct) => attribute == "phone" && !phoneMode
+                ? db.Users.AnyAsync(u => u.Email == identifier, ct)
+                : PhoneExistsAsync(attribute, value, identifier, ct)).ConfigureAwait(false);
 
         // auth('api')->attempt(): the first account with that phone (or email) — neither phone_code nor user_type is part of it.
         // The exists rule above guarantees the account, so only the password can fail.
