@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-06",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "fail",
+        "data": null,
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "status": "fail",
+        "data": null,
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": [],
+      "sideEffects": []
+    }
+  ]
+}

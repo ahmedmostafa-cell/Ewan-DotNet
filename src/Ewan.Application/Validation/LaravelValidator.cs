@@ -50,7 +50,7 @@ public static partial class LaravelValidator
     private static readonly HashSet<string> Known = new(StringComparer.Ordinal)
     {
         "Required", "RequiredWith", "RequiredWithout", "Distinct", "Nullable", "String", "Numeric", "Integer", "Url", "Email", "Digits", "DigitsBetween", "In", "File", "Image", "Mimes", "Array", "Min", "Max", "Between", "Regex", "Unique", "Exists",
-        "Custom", PhoneNumberByCountry,
+        "Confirmed", "Same", "Boolean", "Custom", PhoneNumberByCountry,
     };
 
     public static async Task ValidateAsync(
@@ -92,6 +92,9 @@ public static partial class LaravelValidator
                     {
                         "RequiredWith" => !parameters.Any(other => Present(data.Value(other))) || Present(value),
                         "RequiredWithout" => parameters.All(other => Present(data.Value(other))) || Present(value),
+                        // validateSame / validateConfirmed: strict (===) comparison with the other field.
+                        "Same" => StrictEquals(value, data.Value(parameters[0])),
+                        "Confirmed" => StrictEquals(value, data.Value(attribute + "_confirmation")),
                         "Distinct" => !data.Expand(pattern).Where(other => other != attribute).Any(other => PhpEquals(data.Value(other), value)),
                         "Custom" => (customMessage = await (custom ?? throw new InvalidOperationException($"rule custom on '{attribute}' needs a closure"))(attribute, value, cancellationToken)
                             .ConfigureAwait(false)) is null,
@@ -155,6 +158,7 @@ public static partial class LaravelValidator
         "Min" => Size(value, rules) >= Number(parameters, 0),
         "Max" => Size(value, rules) <= Number(parameters, 0),
         "Between" => Size(value, rules) is var size && size >= Number(parameters, 0) && size <= Number(parameters, 1),
+        "Boolean" => value is bool or 0L or 1L or 0 or 1 or "0" or "1",
         "Regex" => (value is string || IsNumeric(value)) && PhpRegex(parameters[0]).IsMatch(Text(value)),
         PhoneNumberByCountry => NonDigit().Replace(Text(value), "").Length is var length && parameters[0] switch
         {
@@ -266,6 +270,9 @@ public static partial class LaravelValidator
     private static double Number(string[] parameters, int index) =>
         double.Parse(parameters[index], NumberStyles.Float, CultureInfo.InvariantCulture);
 
+    /// <summary>PHP <c>===</c> on decoded input: same type and value (a JSON number never equals its string).</summary>
+    private static bool StrictEquals(object? value, object? other) => Equals(value, other);
+
     /// <summary><c>DigitsBetween</c> → <c>digits_between</c>.</summary>
     private static string Snake(string rule) => string.Concat(rule.Select((c, i) => char.IsUpper(c) ? (i == 0 ? "" : "_") + char.ToLowerInvariant(c) : c.ToString()));
 
@@ -273,7 +280,12 @@ public static partial class LaravelValidator
     {
         var colon = text.IndexOf(':', StringComparison.Ordinal);
         var name = colon < 0 ? text : text[..colon];
-        var rule = string.Concat(name.Split('_').Select(p => p.Length == 0 ? p : char.ToUpperInvariant(p[0]) + p[1..]));
+        var rule = string.Concat(name.Split('_').Select(p => p.Length == 0 ? p : char.ToUpperInvariant(p[0]) + p[1..])) switch
+        {
+            "Bool" => "Boolean", // ValidationRuleParser::normalizeRule
+            "Int" => "Integer",
+            var studly => studly,
+        };
 
         // ValidationRuleParser::parseParameters: a regex keeps its commas.
         var parameters = colon < 0 ? [] : rule == "Regex" ? [text[(colon + 1)..]] : text[(colon + 1)..].Split(',');

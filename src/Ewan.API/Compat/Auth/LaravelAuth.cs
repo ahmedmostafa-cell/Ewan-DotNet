@@ -63,13 +63,21 @@ public sealed class LaravelAuth(
     /// <summary>Mints a token for <paramref name="user"/> (iss = this request's URL) and makes it the request's user.</summary>
     public string Login(User user)
     {
-        ArgumentNullException.ThrowIfNull(user);
-        var jti = LaravelJwt.NewJti();
-        var token = LaravelJwt.Encode(LaravelJwt.UserClaims(RequestUrl(Context().Request), checked((ulong)user.Id), clock.GetUtcNow(), jti), identity.JwtSecret);
+        var (token, jti) = Encode(user);
         _resolved = true;
         _user = user;
         _token = new JwtDecodeResult(true, user.Id.ToString(System.Globalization.CultureInfo.InvariantCulture), jti, true, null);
         return token;
+    }
+
+    /// <summary><c>JWTAuth::fromUser($user)</c>: a token for <paramref name="user"/>; the request's own user is unchanged.</summary>
+    public string Mint(User user) => Encode(user).Token;
+
+    private (string Token, string Jti) Encode(User user)
+    {
+        ArgumentNullException.ThrowIfNull(user);
+        var jti = LaravelJwt.NewJti();
+        return (LaravelJwt.Encode(LaravelJwt.UserClaims(RequestUrl(Context().Request), checked((ulong)user.Id), clock.GetUtcNow(), jti), identity.JwtSecret), jti);
     }
 
     /// <summary><c>auth('api')-&gt;logout()</c>: revokes the current token (a token without jti cannot be revoked, as in Laravel).</summary>

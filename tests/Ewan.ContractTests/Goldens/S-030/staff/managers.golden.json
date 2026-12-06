@@ -1,0 +1,912 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-06",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": {
+          "id": 10,
+          "full_name": "Manager 3",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "phone_code": "966",
+          "phone": "512830003",
+          "email": "mgr3@ewan.test",
+          "user_type": "admin",
+          "gender": "female",
+          "is_active": true,
+          "is_ban": false,
+          "ban_reason": null,
+          "role": {
+            "id": 2,
+            "name": "Support",
+            "permission": [
+              {
+                "id": 3,
+                "front_route_name": "clients.index",
+                "back_route_name": "clients.index",
+                "icon": "fa-list",
+                "is_control_permission": 0,
+                "show_in_side_bar": 1,
+                "permission_category": "Clients",
+                "ar": {
+                  "title": "عرض العملاء"
+                },
+                "en": {
+                  "title": "View clients"
+                }
+              }
+            ]
+          },
+          "token": "<jwt>",
+          "created_at": "2026-12-06"
+        },
+        "status": "success",
+        "message": "app/driver.auth.personal_info_added_successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 10,
+            "full_name": "Manager 3",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "phone_code": "966",
+            "phone": "512830003",
+            "email": "mgr3@ewan.test",
+            "user_type": "admin",
+            "gender": "female",
+            "is_active": true,
+            "is_ban": false,
+            "ban_reason": null,
+            "role": {
+              "id": 2,
+              "name": "Support",
+              "permission": [
+                {
+                  "id": 3,
+                  "front_route_name": "clients.index",
+                  "back_route_name": "clients.index",
+                  "icon": "fa-list",
+                  "is_control_permission": 0,
+                  "show_in_side_bar": 1,
+                  "permission_category": "Clients",
+                  "ar": {
+                    "title": "عرض العملاء"
+                  },
+                  "en": {
+                    "title": "View clients"
+                  }
+                }
+              ]
+            },
+            "created_at": "2026-12-06"
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/managers?page=1",
+          "last": "http://ewan.test/api/dashboard/managers?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/managers?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/managers",
+          "per_page": 25,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 10,
+            "full_name": "Manager 3",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "phone_code": "966",
+            "phone": "512830003",
+            "email": "mgr3@ewan.test",
+            "user_type": "admin",
+            "gender": "female",
+            "is_active": true,
+            "is_ban": false,
+            "ban_reason": null,
+            "role": {
+              "id": 2,
+              "name": "Support",
+              "permission": [
+                {
+                  "id": 3,
+                  "front_route_name": "clients.index",
+                  "back_route_name": "clients.index",
+                  "icon": "fa-list",
+                  "is_control_permission": 0,
+                  "show_in_side_bar": 1,
+                  "permission_category": "Clients",
+                  "ar": {
+                    "title": "عرض العملاء"
+                  },
+                  "en": {
+                    "title": "View clients"
+                  }
+                }
+              ]
+            },
+            "created_at": "2026-12-06"
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/managers?page=1",
+          "last": "http://ewan.test/api/dashboard/managers?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/managers?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/managers",
+          "per_page": 25,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 10,
+            "full_name": "Manager 3",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "phone_code": "966",
+            "phone": "512830003",
+            "email": "mgr3@ewan.test",
+            "user_type": "admin",
+            "gender": "female",
+            "is_active": true,
+            "is_ban": false,
+            "ban_reason": null,
+            "role": {
+              "id": 2,
+              "name": "Support",
+              "permission": [
+                {
+                  "id": 3,
+                  "front_route_name": "clients.index",
+                  "back_route_name": "clients.index",
+                  "icon": "fa-list",
+                  "is_control_permission": 0,
+                  "show_in_side_bar": 1,
+                  "permission_category": "Clients",
+                  "ar": {
+                    "title": "عرض العملاء"
+                  },
+                  "en": {
+                    "title": "View clients"
+                  }
+                }
+              ]
+            },
+            "created_at": "2026-12-06"
+          },
+          {
+            "id": 2,
+            "full_name": "Mona Admin",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "phone_code": "966",
+            "phone": "500000002",
+            "email": "mona@ewan.test",
+            "user_type": "admin",
+            "gender": "female",
+            "is_active": true,
+            "is_ban": false,
+            "ban_reason": null,
+            "role": {
+              "id": 1,
+              "name": "Manager",
+              "permission": [
+                {
+                  "id": 1,
+                  "front_route_name": "countries.index",
+                  "back_route_name": "countries.index",
+                  "icon": "fa-list",
+                  "is_control_permission": 0,
+                  "show_in_side_bar": 1,
+                  "permission_category": "Countries",
+                  "ar": {
+                    "title": "عرض الدول"
+                  },
+                  "en": {
+                    "title": "View countries"
+                  }
+                },
+                {
+                  "id": 2,
+                  "front_route_name": "countries.create",
+                  "back_route_name": "countries.store",
+                  "icon": "fa-plus",
+                  "is_control_permission": 1,
+                  "show_in_side_bar": 0,
+                  "permission_category": "Countries",
+                  "ar": {
+                    "title": "إضافة دولة"
+                  },
+                  "en": {
+                    "title": "Add country"
+                  }
+                },
+                {
+                  "id": 3,
+                  "front_route_name": "clients.index",
+                  "back_route_name": "clients.index",
+                  "icon": "fa-list",
+                  "is_control_permission": 0,
+                  "show_in_side_bar": 1,
+                  "permission_category": "Clients",
+                  "ar": {
+                    "title": "عرض العملاء"
+                  },
+                  "en": {
+                    "title": "View clients"
+                  }
+                }
+              ]
+            },
+            "created_at": "2025-03-01"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "data": {
+          "id": 10,
+          "full_name": "Manager 3",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "phone_code": "966",
+          "phone": "512830003",
+          "email": "mgr3@ewan.test",
+          "user_type": "admin",
+          "gender": "female",
+          "is_active": true,
+          "is_ban": false,
+          "ban_reason": null,
+          "role": {
+            "id": 2,
+            "name": "Support",
+            "permission": [
+              {
+                "id": 3,
+                "front_route_name": "clients.index",
+                "back_route_name": "clients.index",
+                "icon": "fa-list",
+                "is_control_permission": 0,
+                "show_in_side_bar": 1,
+                "permission_category": "Clients",
+                "ar": {
+                  "title": "عرض العملاء"
+                },
+                "en": {
+                  "title": "View clients"
+                }
+              }
+            ]
+          },
+          "created_at": "2026-12-06"
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "is_active": [
+            "The حقل الحالة من التفعيل field is required."
+          ],
+          "deactivate_reason": [
+            "The deactivate reason field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "deactivate_reason": [
+            "The deactivate reason field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "50"
+      },
+      "body": {
+        "data": {
+          "id": 10,
+          "full_name": "Manager 3",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "phone_code": "966",
+          "phone": "512830003",
+          "email": "mgr3@ewan.test",
+          "user_type": "admin",
+          "gender": "female",
+          "is_active": false,
+          "is_ban": false,
+          "ban_reason": null,
+          "role": {
+            "id": 2,
+            "name": "Support",
+            "permission": [
+              {
+                "id": 3,
+                "front_route_name": "clients.index",
+                "back_route_name": "clients.index",
+                "icon": "fa-list",
+                "is_control_permission": 0,
+                "show_in_side_bar": 1,
+                "permission_category": "Clients",
+                "ar": {
+                  "title": "عرض العملاء"
+                },
+                "en": {
+                  "title": "View clients"
+                }
+              }
+            ]
+          },
+          "created_at": "2026-12-06"
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 403,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "fail",
+        "data": {
+          "id": 10,
+          "full_name": "Manager 3",
+          "email": "mgr3@ewan.test",
+          "phone_code": "966",
+          "phone": "512830003",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "user_type": "admin"
+        },
+        "messages": "The account is not activated"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "49"
+      },
+      "body": {
+        "status": "fail",
+        "data": null,
+        "message": "No query results for model [App\\Models\\User] 999999"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "48"
+      },
+      "body": {
+        "data": {
+          "id": 10,
+          "full_name": "Manager 3",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "phone_code": "966",
+          "phone": "512830003",
+          "email": "mgr3@ewan.test",
+          "user_type": "admin",
+          "gender": "female",
+          "is_active": true,
+          "is_ban": false,
+          "ban_reason": null,
+          "role": {
+            "id": 2,
+            "name": "Support",
+            "permission": [
+              {
+                "id": 3,
+                "front_route_name": "clients.index",
+                "back_route_name": "clients.index",
+                "icon": "fa-list",
+                "is_control_permission": 0,
+                "show_in_side_bar": 1,
+                "permission_category": "Clients",
+                "ar": {
+                  "title": "عرض العملاء"
+                },
+                "en": {
+                  "title": "View clients"
+                }
+              }
+            ]
+          },
+          "created_at": "2026-12-06"
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "47"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "full_name": [
+            "The الاسم field is required."
+          ],
+          "phone": [
+            "The phone field is required."
+          ],
+          "email": [
+            "The email field is required."
+          ],
+          "is_active": [
+            "The حقل الحالة من التفعيل field is required."
+          ],
+          "gender": [
+            "The حقل النوع field is required."
+          ],
+          "role_id": [
+            "The حقل المستوى الاداري field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "46"
+      },
+      "body": {
+        "data": {
+          "id": 10,
+          "full_name": "Manager Three",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "phone_code": "966",
+          "phone": "512830033",
+          "email": "mgr3.new@ewan.test",
+          "user_type": "admin",
+          "gender": "male",
+          "is_active": true,
+          "is_ban": false,
+          "ban_reason": null,
+          "role": {
+            "id": 2,
+            "name": "Support",
+            "permission": [
+              {
+                "id": 3,
+                "front_route_name": "clients.index",
+                "back_route_name": "clients.index",
+                "icon": "fa-list",
+                "is_control_permission": 0,
+                "show_in_side_bar": 1,
+                "permission_category": "Clients",
+                "ar": {
+                  "title": "عرض العملاء"
+                },
+                "en": {
+                  "title": "View clients"
+                }
+              }
+            ]
+          },
+          "token": "<jwt>",
+          "created_at": "2026-12-06"
+        },
+        "status": "success",
+        "message": "app/driver.auth.personal_info_added_successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "45"
+      },
+      "body": {
+        "status": "fail",
+        "data": null,
+        "message": "app/driver.auth.not_registered_try_again"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "44"
+      },
+      "body": {
+        "status": "fail",
+        "data": null,
+        "message": "dashboard.messages.this_user_not_store"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "43"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "messages": "dashboard/api.delete.city"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "42"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "41"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 3,
+            "full_name": "Ahmed Client",
+            "email": "ahmed@ewan.test",
+            "phone_code": "966",
+            "phone": "500000003",
+            "avatar": "http://ewan.test/storage/images/user/ahmedavatarahmedavatarahmedavatar0000001.jpg",
+            "number_of_orders": 9,
+            "user_type": "client",
+            "is_active": true,
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            }
+          },
+          {
+            "id": 4,
+            "full_name": "Sara Client",
+            "email": null,
+            "phone_code": "966",
+            "phone": "500000004",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 0,
+            "user_type": "client",
+            "is_active": true,
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            }
+          },
+          {
+            "id": 5,
+            "full_name": "Store One Owner",
+            "email": "store1@ewan.test",
+            "phone_code": "966",
+            "phone": "500000005",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 9,
+            "user_type": "provider",
+            "is_active": true,
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            }
+          },
+          {
+            "id": 6,
+            "full_name": "Store Two Owner",
+            "email": "store2@ewan.test",
+            "phone_code": "966",
+            "phone": "500000006",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 0,
+            "user_type": "provider",
+            "is_active": true,
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            }
+          },
+          {
+            "id": 7,
+            "full_name": "Pending Store",
+            "email": "pending@ewan.test",
+            "phone_code": "966",
+            "phone": "500000007",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 0,
+            "user_type": "provider",
+            "is_active": false,
+            "country": null
+          },
+          {
+            "id": 8,
+            "full_name": "Banned Client",
+            "email": null,
+            "phone_code": "966",
+            "phone": "500000008",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 0,
+            "user_type": "client",
+            "is_active": true,
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            }
+          },
+          {
+            "id": 9,
+            "full_name": "Inactive Client",
+            "email": null,
+            "phone_code": "966",
+            "phone": "500000009",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 0,
+            "user_type": "client",
+            "is_active": false,
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            }
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    }
+  ]
+}

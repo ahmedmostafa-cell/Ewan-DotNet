@@ -72,6 +72,14 @@ public interface IAppDb
 
     DbSet<Notification> Notifications { get; }
 
+    DbSet<Role> Roles { get; }
+
+    DbSet<PermissionLabel> PermissionLabels { get; }
+
+    DbSet<PermissionCategory> PermissionCategories { get; }
+
+    DbSet<Permission> Permissions { get; }
+
     /// <summary>A database transaction (country + cascade writes are atomic).</summary>
     Task<IDbContextTransaction> BeginTransactionAsync(CancellationToken cancellationToken);
 

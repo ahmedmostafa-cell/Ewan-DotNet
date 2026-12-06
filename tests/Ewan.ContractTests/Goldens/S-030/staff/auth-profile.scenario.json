@@ -1,0 +1,523 @@
+{
+  "story": "S-030",
+  "routeId": "POST /api/dashboard/login",
+  "name": "auth-profile",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "messages",
+    "errors",
+    "data.full_name",
+    "data.email",
+    "data.phone_code",
+    "data.phone",
+    "data.user_type",
+    "data.gender",
+    "data.is_active",
+    "data.is_ban",
+    "data.ban_reason",
+    "meta.total"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/dashboard/login",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/login",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar"
+      },
+      "form": [
+        {
+          "name": "email",
+          "value": "nobody@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "whatever"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/managers",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/managers",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "a"
+        },
+        {
+          "name": "password",
+          "value": "12345"
+        },
+        {
+          "name": "password_confirmation",
+          "value": "54321"
+        },
+        {
+          "name": "phone",
+          "value": "123"
+        },
+        {
+          "name": "email",
+          "value": "bad"
+        },
+        {
+          "name": "is_active",
+          "value": "5"
+        },
+        {
+          "name": "gender",
+          "value": "x"
+        },
+        {
+          "name": "role_id",
+          "value": "999999"
+        },
+        {
+          "name": "lat",
+          "value": "x"
+        },
+        {
+          "name": "location",
+          "value": "ab"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/managers",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Manager 1"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "password_confirmation",
+          "value": "Secret12!"
+        },
+        {
+          "name": "phone_code",
+          "value": "999"
+        },
+        {
+          "name": "phone",
+          "value": "0512830001"
+        },
+        {
+          "name": "email",
+          "value": "mgr1@ewan.test"
+        },
+        {
+          "name": "is_active",
+          "value": "1"
+        },
+        {
+          "name": "gender",
+          "value": "female"
+        },
+        {
+          "name": "role_id",
+          "value": "2"
+        },
+        {
+          "name": "lat",
+          "value": "24.5"
+        },
+        {
+          "name": "lng",
+          "value": "46.6"
+        },
+        {
+          "name": "location",
+          "value": "Riyadh HQ"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/managers",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Manager 1"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "password_confirmation",
+          "value": "Secret12!"
+        },
+        {
+          "name": "phone_code",
+          "value": "966"
+        },
+        {
+          "name": "phone",
+          "value": "0512830001"
+        },
+        {
+          "name": "email",
+          "value": "mgr1@ewan.test"
+        },
+        {
+          "name": "is_active",
+          "value": "1"
+        },
+        {
+          "name": "gender",
+          "value": "female"
+        },
+        {
+          "name": "role_id",
+          "value": "2"
+        },
+        {
+          "name": "lat",
+          "value": "24.5"
+        },
+        {
+          "name": "lng",
+          "value": "46.6"
+        },
+        {
+          "name": "location",
+          "value": "Riyadh HQ"
+        }
+      ],
+      "captures": {
+        "mid": "data.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/managers",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Manager 2"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "password_confirmation",
+          "value": "Secret12!"
+        },
+        {
+          "name": "phone_code",
+          "value": ""
+        },
+        {
+          "name": "phone",
+          "value": "0512830001"
+        },
+        {
+          "name": "email",
+          "value": "mgr1@ewan.test"
+        },
+        {
+          "name": "is_active",
+          "value": "1"
+        },
+        {
+          "name": "gender",
+          "value": "female"
+        },
+        {
+          "name": "role_id",
+          "value": "2"
+        },
+        {
+          "name": "lat",
+          "value": "24.5"
+        },
+        {
+          "name": "lng",
+          "value": "46.6"
+        },
+        {
+          "name": "location",
+          "value": "Riyadh HQ"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/login",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "email",
+          "value": "mgr1@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "Wrong-Pass1"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/login",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "email",
+          "value": "mgr1@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        }
+      ],
+      "captures": {
+        "t": "data.token"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/profile",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/get_my_permissions",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/get_my_control_permissions",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/admin_side_bar",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/change_password",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/change_password",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "form": [
+        {
+          "name": "password",
+          "value": "Wrong-Pass1"
+        },
+        {
+          "name": "new_password",
+          "value": "Newpass12"
+        },
+        {
+          "name": "new_password_confirmation",
+          "value": "Other123"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/change_password",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "form": [
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "new_password",
+          "value": "Newpass12"
+        },
+        {
+          "name": "new_password_confirmation",
+          "value": "Newpass12"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/update_profile",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/update_profile",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{t}}"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "a"
+        },
+        {
+          "name": "email",
+          "value": "x@y.org"
+        },
+        {
+          "name": "phone",
+          "value": "12"
+        },
+        {
+          "name": "gender",
+          "value": "x"
+        },
+        {
+          "name": "password",
+          "value": "12345"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/update_profile",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "full_name": "Manager Renamed",
+        "email": "mgr1.renamed@ewan.com",
+        "phone": "0512830009",
+        "phone_code": "966",
+        "gender": "male"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/login",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "email",
+          "value": "mgr1.renamed@ewan.com"
+        },
+        {
+          "name": "password",
+          "value": "Newpass12"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/logout",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/profile",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "path": "data.token",
+      "kind": "jwt"
+    }
+  ]
+}

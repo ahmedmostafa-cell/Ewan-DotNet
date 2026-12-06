@@ -15,6 +15,7 @@ using Ewan.API.Endpoints.Features;
 using Ewan.API.Endpoints.Help;
 using Ewan.API.Endpoints.RateTitles;
 using Ewan.API.Endpoints.RejectReasons;
+using Ewan.API.Endpoints.Staff;
 using Ewan.Application;
 using Ewan.Domain;
 using Ewan.Infrastructure;
@@ -56,6 +57,7 @@ app.MapClientAuth();
 app.MapClientAccount();
 app.MapProviderAuth();
 app.MapProviderAccount();
+app.MapStaff();
 
 await app.RunAsync().ConfigureAwait(false);
 
