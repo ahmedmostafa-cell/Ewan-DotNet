@@ -1,0 +1,611 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-06",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "full_name": [
+            "The الاسم field is required."
+          ],
+          "password": [
+            "The حقل كلمة المرور field is required."
+          ],
+          "email": [
+            "The email field is required."
+          ],
+          "phone": [
+            "The phone field is required."
+          ],
+          "country_id": [
+            "The حقل الدولة field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "you are registered successfully",
+        "dev_message": 1111
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "email": [
+            "قيمة  البريد الإلكتروني مُستخدمة من قبل."
+          ],
+          "phone": [
+            "قيمة  الهاتف مُستخدمة من قبل."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "full_name": [
+            "The الاسم must be between 2 and 250 characters."
+          ],
+          "password": [
+            "The حقل كلمة المرور must be at least 6 characters."
+          ],
+          "email": [
+            "The email format is invalid."
+          ],
+          "phone": [
+            "The phone must be exactly 9 digits for Saudi Arabia."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "phone": [
+            "The phone format is invalid for the selected country."
+          ],
+          "country_id": [
+            "The selected حقل الدولة is invalid."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 403,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "status": "fail",
+        "data": null,
+        "message": "The account is not activated",
+        "is_active": false,
+        "is_ban": false,
+        "is_verify": false,
+        "dev_message": 1111
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 402,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "status": "fail",
+        "data": null,
+        "is_active": false,
+        "is_ban": false,
+        "message": "These credentials do not match our registered data."
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "phone": [
+            "The phone field is required."
+          ],
+          "password": [
+            "The حقل كلمة المرور field is required."
+          ],
+          "device_token": [
+            "The device token field is required."
+          ],
+          "type": [
+            "The device type field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "status": "success",
+        "message": "code sent successfully",
+        "data": null,
+        "dev_message": "1111"
+      },
+      "sideEffects": [
+        {
+          "host": "api.oursms.com",
+          "method": "POST",
+          "path": "/api-a/msgs",
+          "textBody": "token=golden-recording-only-sms-token&src=Ewan-Q&dests=966512340001&body=%D9%83%D9%88%D8%AF+%D8%A7%D9%84%D8%AA%D8%AD%D9%82%D9%82+%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9+%D8%A7%D9%8A%D9%88%D8%A7%D9%86+%D8%A7%D9%84%D9%82%D8%B5%D9%8A%D9%85+%D9%87%D9%88+1111"
+        }
+      ]
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "50"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "api.auth.code_is_true",
+        "is_active": false
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "49"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "code": [
+            "The selected حقل الكود is invalid."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "48"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "device_token": [
+            "The device token field is required."
+          ],
+          "type": [
+            "The device type field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "47"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "46"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "id": 10,
+          "full_name": "Flow One",
+          "email": "flow1@ewan.test",
+          "phone_code": "966",
+          "phone": "512340001",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "token": "<jwt>",
+          "is_allow_notification": true
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "45"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "code": [
+            "The selected حقل الكود is invalid."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "44"
+      },
+      "body": {
+        "data": {
+          "id": 10,
+          "full_name": "Flow One",
+          "email": "flow1@ewan.test",
+          "phone_code": "966",
+          "phone": "512340001",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "token": "<jwt>",
+          "is_allow_notification": true
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "43"
+      },
+      "body": {
+        "data": {
+          "id": 10,
+          "full_name": "Flow One",
+          "email": "flow1@ewan.test",
+          "phone_code": "966",
+          "phone": "512340001",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "السعودية",
+            "nationality": "سعودي",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "token": "<jwt>",
+          "is_allow_notification": true
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "42"
+      },
+      "body": {
+        "status": "success",
+        "message": "code sent successfully",
+        "data": {
+          "code": 1111
+        }
+      },
+      "sideEffects": [
+        {
+          "host": "api.oursms.com",
+          "method": "POST",
+          "path": "/api-a/msgs",
+          "textBody": "token=golden-recording-only-sms-token&src=Ewan-Q&dests=966512340001&body=%D9%83%D9%88%D8%AF+%D8%A7%D9%84%D8%AA%D8%AD%D9%82%D9%82+%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9+%D8%A7%D9%8A%D9%88%D8%A7%D9%86+%D8%A7%D9%84%D9%82%D8%B5%D9%8A%D9%85+%D9%87%D9%88+1111"
+        }
+      ]
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "41"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "phone": [
+            "The selected phone is invalid."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "40"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "api.auth.code_is_true",
+        "is_active": true
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "39"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "password": [
+            "The حقل كلمة المرور format is invalid."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "38"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "password": [
+            "The حقل كلمة المرور format is invalid."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "37"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "password changed successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 402,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "36"
+      },
+      "body": {
+        "status": "fail",
+        "data": null,
+        "is_active": false,
+        "is_ban": false,
+        "message": "These credentials do not match our registered data."
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "35"
+      },
+      "body": {
+        "data": {
+          "id": 10,
+          "full_name": "Flow One",
+          "email": "flow1@ewan.test",
+          "phone_code": "966",
+          "phone": "512340001",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "token": "<jwt>",
+          "is_allow_notification": true
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "device_token": [
+            "The selected device token is invalid."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "signed out successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "status": "fail",
+        "message": "قم بتسجيل الدخول أولا",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "signed out successfully"
+      },
+      "sideEffects": []
+    }
+  ]
+}

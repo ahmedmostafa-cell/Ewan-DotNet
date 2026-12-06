@@ -48,6 +48,14 @@ public sealed partial class LaravelValidationMessages(ValidationScope scope, Lar
         return MakeReplacements(GetMessage(attribute, rule), attribute, rule, parameters);
     }
 
+    /// <summary><c>validateUsingCustomRule</c>: a rule object's own <c>message()</c> with the attribute replacements.</summary>
+    public string FormatCustom(string attribute, string message)
+    {
+        ArgumentNullException.ThrowIfNull(attribute);
+        ArgumentNullException.ThrowIfNull(message);
+        return MakeReplacements(message, attribute, "Custom", []);
+    }
+
     /// <summary><c>getDisplayableAttribute</c>: custom attributes, then <c>validation.attributes</c>, else raw (implicit) or snake → spaces.</summary>
     public string DisplayableAttribute(string attribute)
     {

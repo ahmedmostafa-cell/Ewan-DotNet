@@ -1,0 +1,77 @@
+using Ewan.Application.Errors;
+using Ewan.Application.Validation;
+
+namespace Ewan.UnitTests.Validation;
+
+/// <summary>S-026: the rules the client auth FormRequests add — regex (commas kept), required_with, PhoneNumberByCountry.</summary>
+[Trait("Category", "S026")]
+public sealed class AuthRuleTests
+{
+    private const string StrongPassword = "regex:/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/";
+
+    private static async Task<string[]> Errors(Dictionary<string, object?> data, params (string Attribute, string Rules)[] rules)
+    {
+        try
+        {
+            await LaravelValidator.ValidateAsync(new Data(data), rules.Select(r => KeyValuePair.Create(r.Attribute, r.Rules)).ToList(), "en", CancellationToken.None);
+            return [];
+        }
+        catch (LaravelValidationException failure)
+        {
+            return failure.Errors.SelectMany(e => e.Value.Select(m => $"{e.Key}: {m}")).ToArray();
+        }
+    }
+
+    [Fact]
+    public async Task Regex_keeps_commas_and_matches_strings_and_numbers_only()
+    {
+        (await Errors(new() { ["password"] = "Abcdef1!" }, ("password", "required|min:6|" + StrongPassword))).Should().BeEmpty();
+        (await Errors(new() { ["password"] = "abcdefg1" }, ("password", "required|min:6|" + StrongPassword)))
+            .Should().Equal("password: The حقل كلمة المرور format is invalid.");
+        (await Errors(new() { ["e"] = "a@b.co", ["f"] = "a@b", ["n"] = 12L, ["l"] = new List<object?> { "a@b.co" } },
+                ("e", "regex:/^\\S+@\\S+\\.\\S+$/"), ("f", "regex:/^\\S+@\\S+\\.\\S+$/"), ("n", "regex:/^\\d+$/"), ("l", "regex:/./")))
+            .Should().Equal("f: The f format is invalid.", "l: The l format is invalid.");
+        (await Errors(new() { ["c"] = "ABC" }, ("c", "regex:/^abc$/i"))).Should().BeEmpty();
+        LaravelValidator.PhpRegex("#a.b#ms").Options.Should().HaveFlag(System.Text.RegularExpressions.RegexOptions.Multiline)
+            .And.HaveFlag(System.Text.RegularExpressions.RegexOptions.Singleline);
+        LaravelValidator.PhpRegex("/a b/xu").Options.Should().HaveFlag(System.Text.RegularExpressions.RegexOptions.IgnorePatternWhitespace);
+        foreach (var flag in "AejnotvwzX")
+        {
+            FluentActions.Invoking(() => LaravelValidator.PhpRegex("/a/" + flag)).Should().Throw<InvalidOperationException>().WithMessage($"*'{flag}'*");
+        }
+    }
+
+    [Fact]
+    public async Task Required_with_is_implicit_only_when_another_field_is_present()
+    {
+        (await Errors([], ("country_id", "required_with:city_id"))).Should().BeEmpty();
+        (await Errors(new() { ["city_id"] = "  " }, ("country_id", "required_with:city_id"))).Should().BeEmpty("a blank other field is not present");
+        (await Errors(new() { ["city_id"] = 3L }, ("country_id", "required_with:city_id|exists:countries,id")))
+            .Should().Equal("country_id: The حقل الدولة field is required when حقل المدينة is present.");
+        (await Errors(new() { ["city_id"] = 3L, ["country_id"] = 1L }, ("country_id", "required_with:city_id"))).Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task Phone_number_by_country_counts_digits_per_code()
+    {
+        (await Errors(new() { ["a"] = "512345678", ["b"] = "1012345678", ["c"] = "12345678", ["d"] = 512345678L },
+            ("a", "phone_number_by_country:966"), ("b", "phone_number_by_country:20"), ("c", "phone_number_by_country:"), ("d", "phone_number_by_country:966"))).Should().BeEmpty();
+        (await Errors(new() { ["phone"] = "5123456789" }, ("phone", "required|numeric|phone_number_by_country:966")))
+            .Should().Equal("phone: The phone must be exactly 9 digits for Saudi Arabia.");
+        (await Errors(new() { ["phone"] = "0123456789", ["p2"] = "101234567" }, ("phone", "phone_number_by_country:20"), ("p2", "phone_number_by_country:20")))
+            .Should().Equal("phone: The phone must be exactly 10 digits and cannot start with 0 for Egypt.", "p2: The p2 must be exactly 10 digits and cannot start with 0 for Egypt.");
+        (await Errors(new() { ["phone"] = "1234567", ["p2"] = "1234567890123456" }, ("phone", "phone_number_by_country:44"), ("p2", "phone_number_by_country:")))
+            .Should().Equal("phone: The phone format is invalid for the selected country.", "p2: The p2 format is invalid for the selected country.");
+        (await Errors(new() { ["phone"] = "51234567a" }, ("phone", "numeric|phone_number_by_country:966")))
+            .Should().Equal("phone: The phone must be a number.", "phone: The phone must be exactly 9 digits for Saudi Arabia.");
+    }
+
+    private sealed class Data(Dictionary<string, object?> values) : IValidationData
+    {
+        public bool Has(string path) => values.ContainsKey(path);
+
+        public object? Value(string path) => values.GetValueOrDefault(path);
+
+        public IReadOnlyList<string> Expand(string pattern) => [];
+    }
+}

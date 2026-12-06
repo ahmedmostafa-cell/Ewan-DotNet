@@ -1,0 +1,158 @@
+{
+  "story": "S-026",
+  "routeId": "POST /api/client/edit_number",
+  "name": "edit-number",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "errors",
+    "dev_message",
+    "is_active",
+    "is_ban",
+    "is_verify",
+    "data.code",
+    "data.full_name",
+    "data.email",
+    "data.phone_code",
+    "data.phone",
+    "data.country",
+    "data.is_allow_notification"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/client/register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Flow Two"
+        },
+        {
+          "name": "email",
+          "value": "flow2@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "secret1"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512340002"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/edit_number",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/edit_number",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "old_country_id": 1,
+        "old_phone": "512340002",
+        "country_id": 1,
+        "phone": "512340003",
+        "phone_code": "966"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/edit_number",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "old_country_id": 1,
+        "old_phone": "512340002",
+        "country_id": 1,
+        "phone": "512340004",
+        "phone_code": "966"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/edit_number",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "old_country_id": 1,
+        "old_phone": "512340003",
+        "country_id": 1,
+        "phone": "512340003",
+        "phone_code": "966"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/resend_code",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512340003",
+        "country_id": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512340003",
+        "phone_code": "966",
+        "country_id": 1,
+        "code": "1111",
+        "device_token": "golden-device-1",
+        "type": "android"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/edit_number",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "old_country_id": 1,
+        "old_phone": "512340003",
+        "country_id": 1,
+        "phone": "512340005",
+        "phone_code": "966"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "path": "data.token",
+      "kind": "jwt"
+    }
+  ]
+}

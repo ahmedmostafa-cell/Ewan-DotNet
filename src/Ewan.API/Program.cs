@@ -3,6 +3,7 @@ using Ewan.API.Compat.Errors;
 using Ewan.API.Compat.Http;
 using Ewan.API.Compat.Input;
 using Ewan.API.Endpoints;
+using Ewan.API.Endpoints.Auth;
 using Ewan.API.Endpoints.Categories;
 using Ewan.API.Endpoints.Cities;
 using Ewan.API.Endpoints.ColorsSizes;
@@ -50,6 +51,7 @@ app.MapColorsAndSizes();
 app.MapFeatures();
 app.MapRateTitles();
 app.MapRejectReasons();
+app.MapClientAuth();
 
 await app.RunAsync().ConfigureAwait(false);
 

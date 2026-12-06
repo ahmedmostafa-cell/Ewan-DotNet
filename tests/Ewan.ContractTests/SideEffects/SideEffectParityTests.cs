@@ -52,10 +52,10 @@ public sealed class SideEffectParityTests(DotNetTarget target) : IClassFixture<D
         await target.DrainSideEffectsAsync(ct);
         await using var scope = target.Services.CreateAsyncScope();
 
-        var result = await scope.ServiceProvider.GetRequiredService<ISmsSender>().SendAsync("500000003", "كود التحقق لمشروع ايوان القصيم هو " + 1111, ct);
+        var result = await scope.ServiceProvider.GetRequiredService<ISmsSender>().SendAsync("512350001", "كود التحقق لمشروع ايوان القصيم هو " + 1111, ct);
 
         result.Should().Be((true, "SMS sent successfully."));
-        Canonical(await target.DrainSideEffectsAsync(ct)).Should().Be(Canonical(Recorded("S-026/client-forgot-password/forgot-sms", 0)));
+        Canonical(await target.DrainSideEffectsAsync(ct)).Should().Be(Canonical(Recorded("S-026/client-forgot-password/forgot-sms", 1)));
     }
 
     [Fact]

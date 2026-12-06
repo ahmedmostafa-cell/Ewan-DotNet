@@ -43,6 +43,13 @@ public class User : Entity, ISoftDeletable
 
     public long? CityId { get; set; }
 
+    /// <summary>A client's own location (Laravel <c>profiles.lat/lng</c>: FLOAT(8,4), so 4 decimals are kept).</summary>
+    public double? Lat { get; set; }
+
+    public double? Lng { get; set; }
+
+    public string? LocationDescription { get; set; }
+
     /// <summary>The staff user's single role (R-01 §7.4).</summary>
     public long? RoleId { get; set; }
 

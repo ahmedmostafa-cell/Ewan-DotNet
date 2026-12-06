@@ -3518,11 +3518,23 @@ namespace Ewan.Infrastructure.Data.Migrations
                         .HasColumnType("datetime(6)")
                         .HasColumnName("last_login_at");
 
+                    b.Property<double?>("Lat")
+                        .HasColumnType("double")
+                        .HasColumnName("lat");
+
+                    b.Property<double?>("Lng")
+                        .HasColumnType("double")
+                        .HasColumnName("lng");
+
                     b.Property<string>("Locale")
                         .IsRequired()
                         .HasMaxLength(8)
                         .HasColumnType("varchar(8)")
                         .HasColumnName("locale");
+
+                    b.Property<string>("LocationDescription")
+                        .HasColumnType("text")
+                        .HasColumnName("location_description");
 
                     b.Property<string>("Password")
                         .HasMaxLength(255)

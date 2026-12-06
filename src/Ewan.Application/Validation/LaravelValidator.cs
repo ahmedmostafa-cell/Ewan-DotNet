@@ -37,10 +37,17 @@ public static partial class LaravelValidator
     /// <summary>PHP <c>trim()</c>'s default characters.</summary>
     private static readonly char[] PhpTrim = [' ', '\t', '\n', '\r', '\0', '\v'];
 
-    private static readonly HashSet<string> Implicit = new(StringComparer.Ordinal) { "Required", "RequiredWithout" };
+    /// <summary>
+    /// Ewan's <c>App\Rules\PhoneNumberByCountry</c> rule object, written <c>phone_number_by_country:&lt;phone code&gt;</c> (the
+    /// caller resolves the code as the rule does: the given code, else the country's). Its message is the object's own text.
+    /// </summary>
+    public const string PhoneNumberByCountry = "PhoneNumberByCountry";
+
+    private static readonly HashSet<string> Implicit = new(StringComparer.Ordinal) { "Required", "RequiredWith", "RequiredWithout" };
     private static readonly HashSet<string> Known = new(StringComparer.Ordinal)
     {
-        "Required", "RequiredWithout", "Distinct", "Nullable", "String", "Numeric", "Integer", "Url", "Email", "DigitsBetween", "In", "File", "Image", "Mimes", "Array", "Min", "Max", "Between", "Unique", "Exists",
+        "Required", "RequiredWith", "RequiredWithout", "Distinct", "Nullable", "String", "Numeric", "Integer", "Url", "Email", "DigitsBetween", "In", "File", "Image", "Mimes", "Array", "Min", "Max", "Between", "Regex", "Unique", "Exists",
+        PhoneNumberByCountry,
     };
 
     public static async Task ValidateAsync(
@@ -77,6 +84,7 @@ public static partial class LaravelValidator
                 if (!Validatable(data, attribute, value, rule, parsed, failures.Count > 0)
                     || (rule switch
                     {
+                        "RequiredWith" => !parameters.Any(other => Present(data.Value(other))) || Present(value),
                         "RequiredWithout" => parameters.All(other => Present(data.Value(other))) || Present(value),
                         "Distinct" => !data.Expand(pattern).Where(other => other != attribute).Any(other => PhpEquals(data.Value(other), value)),
                         _ => await PassesAsync(attribute, value, rule, parameters, parsed, rule == "Exists" ? exists : unique, cancellationToken).ConfigureAwait(false),
@@ -85,7 +93,9 @@ public static partial class LaravelValidator
                     continue;
                 }
 
-                failures.Add(messages.Format(attribute, rule, parameters));
+                failures.Add(rule == PhoneNumberByCountry
+                    ? messages.FormatCustom(attribute, PhoneMessage(parameters[0]))
+                    : messages.Format(attribute, rule, parameters));
                 failedImplicit = Implicit.Contains(rule);
             }
 
@@ -130,10 +140,46 @@ public static partial class LaravelValidator
         "Min" => Size(value, rules) >= Number(parameters, 0),
         "Max" => Size(value, rules) <= Number(parameters, 0),
         "Between" => Size(value, rules) is var size && size >= Number(parameters, 0) && size <= Number(parameters, 1),
+        "Regex" => (value is string || IsNumeric(value)) && PhpRegex(parameters[0]).IsMatch(Text(value)),
+        PhoneNumberByCountry => NonDigit().Replace(Text(value), "").Length is var length && parameters[0] switch
+        {
+            "20" => length == 10 && !NonDigit().Replace(Text(value), "").StartsWith('0'),
+            "966" => length == 9,
+            _ => length is >= 8 and <= 15,
+        },
         _ => check is null // Unique / Exists: Parse admits only the known rules
             ? throw new InvalidOperationException($"rule {rule.ToLowerInvariant()} on '{attribute}' needs a database check")
             : await check(attribute, value, parameters, cancellationToken).ConfigureAwait(false),
     };
+
+    /// <summary><c>PhoneNumberByCountry::message()</c>.</summary>
+    private static string PhoneMessage(string phoneCode) => phoneCode switch
+    {
+        "20" => "The :attribute must be exactly 10 digits and cannot start with 0 for Egypt.",
+        "966" => "The :attribute must be exactly 9 digits for Saudi Arabia.",
+        _ => "The :attribute format is invalid for the selected country.",
+    };
+
+    /// <summary>A PHP PCRE pattern (<c>/…/flags</c>) as a .NET regex; Ewan's patterns use only the <c>i</c>, <c>m</c>, <c>s</c>, <c>u</c> and <c>x</c> flags.</summary>
+    internal static Regex PhpRegex(string pattern)
+    {
+        var end = pattern.LastIndexOf(pattern[0]);
+        var options = RegexOptions.CultureInvariant;
+        foreach (var flag in pattern[(end + 1)..])
+        {
+            options |= flag switch
+            {
+                'i' => RegexOptions.IgnoreCase,
+                'm' => RegexOptions.Multiline,
+                's' => RegexOptions.Singleline,
+                'x' => RegexOptions.IgnorePatternWhitespace,
+                'u' => RegexOptions.None,
+                _ => throw new InvalidOperationException($"regex flag '{flag}' is not supported"),
+            };
+        }
+
+        return new Regex(pattern[1..end], options, TimeSpan.FromSeconds(1));
+    }
 
     /// <summary><c>getSize</c>: numeric value under a numeric rule, array count, file KB, else string length.</summary>
     private static double Size(object? value, List<(string Rule, string[] Parameters)> rules) => value switch
@@ -151,6 +197,9 @@ public static partial class LaravelValidator
         string text => NumericString().IsMatch(text),
         _ => false,
     };
+
+    /// <summary><c>filter_var($value, FILTER_VALIDATE_EMAIL)</c> as the auth requests use it (same check as the rule).</summary>
+    internal static bool IsEmailAddress(string text) => IsEmail(text);
 
     /// <summary>The <c>email</c> rule (RFC validation): one <c>@</c>, a non-empty local part and domain, no spaces.</summary>
     private static bool IsEmail(string text)
@@ -206,8 +255,10 @@ public static partial class LaravelValidator
     {
         var colon = text.IndexOf(':', StringComparison.Ordinal);
         var name = colon < 0 ? text : text[..colon];
-        var parameters = colon < 0 ? [] : text[(colon + 1)..].Split(',');
         var rule = string.Concat(name.Split('_').Select(p => p.Length == 0 ? p : char.ToUpperInvariant(p[0]) + p[1..]));
+
+        // ValidationRuleParser::parseParameters: a regex keeps its commas.
+        var parameters = colon < 0 ? [] : rule == "Regex" ? [text[(colon + 1)..]] : text[(colon + 1)..].Split(',');
         return Known.Contains(rule) ? (rule, parameters) : throw new InvalidOperationException($"rule '{name}' is not supported");
     }
 
