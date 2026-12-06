@@ -65,7 +65,7 @@ public static class FeatureEndpoints
     }
 
     /// <summary>FeatureValueResource: id, value, then <c>{value}</c> per locale.</summary>
-    private static PhpMap Value(FeatureValueDetail value, string locale)
+    internal static PhpMap Value(FeatureValueDetail value, string locale)
     {
         var map = Php.Obj(("id", value.Id), ("value", value.Values.GetValueOrDefault(locale)));
         foreach (var code in CountryCommandHandlers.Locales)

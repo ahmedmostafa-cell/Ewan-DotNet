@@ -1,0 +1,324 @@
+{
+  "story": "S-036",
+  "routeId": "route:GET /api/dashboard/provider/{provider}",
+  "name": "dashboard-provider",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "messages",
+    "errors"
+  ],
+  "steps": [
+    {
+      "method": "GET",
+      "path": "/api/dashboard/provider",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "captures": {
+        "pv": "data.0.id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/provider/{{pv}}?provider_id={{pv}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/provider/{{pv}}?provider_id={{pv}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/provider/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/provider_products/{{pv}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/provider_products/{{pv}}?page=2",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/provider_products/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/provider",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/provider",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/provider",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "ab"
+        },
+        {
+          "name": "password",
+          "value": "weakpass"
+        },
+        {
+          "name": "email",
+          "value": "bad"
+        },
+        {
+          "name": "country_id",
+          "value": "999999"
+        },
+        {
+          "name": "phone",
+          "value": "12"
+        },
+        {
+          "name": "is_active",
+          "value": "3"
+        },
+        {
+          "name": "store_name",
+          "value": "s"
+        },
+        {
+          "name": "category_ids",
+          "value": "x"
+        },
+        {
+          "name": "provider_country_id",
+          "value": "999999"
+        },
+        {
+          "name": "city_id",
+          "value": "999999"
+        },
+        {
+          "name": "district_id",
+          "value": "999999"
+        },
+        {
+          "name": "location_instruction",
+          "value": "x"
+        },
+        {
+          "name": "lat",
+          "value": "n"
+        },
+        {
+          "name": "lng",
+          "value": "e"
+        },
+        {
+          "name": "location_description",
+          "value": "x"
+        },
+        {
+          "name": "is_open",
+          "value": "5"
+        },
+        {
+          "name": "provider_email",
+          "value": "bad"
+        },
+        {
+          "name": "provider_phone",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/provider",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Dashboard Provider"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "email",
+          "value": "dashprov036@ewan.test"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512903601"
+        },
+        {
+          "name": "is_active",
+          "value": "1"
+        },
+        {
+          "name": "store_name",
+          "value": "Dash Store"
+        },
+        {
+          "name": "category_ids[0]",
+          "value": "2"
+        },
+        {
+          "name": "provider_country_id",
+          "value": "1"
+        },
+        {
+          "name": "city_id",
+          "value": "1"
+        },
+        {
+          "name": "district_id",
+          "value": "1"
+        },
+        {
+          "name": "location_instruction",
+          "value": "Near the gate"
+        },
+        {
+          "name": "lat",
+          "value": "24.7"
+        },
+        {
+          "name": "lng",
+          "value": "46.6"
+        },
+        {
+          "name": "location_description",
+          "value": "Main street"
+        },
+        {
+          "name": "is_open",
+          "value": "1"
+        },
+        {
+          "name": "provider_email",
+          "value": "dashstore036@ewan.test"
+        },
+        {
+          "name": "provider_phone",
+          "value": "512903602"
+        }
+      ],
+      "captures": {
+        "np": "data.id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/provider/{{np}}?provider_id={{np}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/provider/{{np}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "category_ids": [
+          2
+        ],
+        "email": "bad",
+        "phone": "1"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/provider/{{np}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "category_ids": [
+          2,
+          4
+        ],
+        "country_id": 1,
+        "full_name": "Dashboard Provider Two",
+        "store_name": "Dash Store Two",
+        "is_open": 0,
+        "lat": "21.5"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/provider/{{np}}?provider_id={{np}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    }
+  ]
+}

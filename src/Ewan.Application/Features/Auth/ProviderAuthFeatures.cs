@@ -529,7 +529,11 @@ public sealed class ProviderAuthHandlers(IAppDb db, ISmsSender sms, ISettings se
     /// <c>category_provider</c> sync) while every parent stays linked (Laravel's <c>provider_categories</c> updateOrCreate
     /// never removes one) — a root row is a parent link, any other row a chosen category.
     /// </summary>
-    private async Task LinkCategoriesAsync(long userId, List<long> chosen, CancellationToken cancellationToken)
+    private Task LinkCategoriesAsync(long userId, List<long> chosen, CancellationToken cancellationToken) =>
+        LinkCategoriesAsync(db, userId, chosen, cancellationToken);
+
+    /// <summary>Also the dashboard provider store/update (S-036).</summary>
+    internal static async Task LinkCategoriesAsync(IAppDb db, long userId, List<long> chosen, CancellationToken cancellationToken)
     {
         var parents = await db.Categories.Where(c => chosen.Contains(c.Id) && c.ParentId != null).Select(c => c.ParentId!.Value).ToListAsync(cancellationToken)
             .ConfigureAwait(false);

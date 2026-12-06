@@ -145,6 +145,9 @@ public class Product : Entity, ISoftDeletable
 
     public bool IsActive { get; set; } = true;
 
+    /// <summary>The dashboard's display order (<c>products.ordering</c>, nullable; S-036).</summary>
+    public int? Ordering { get; set; }
+
     public string? Code { get; set; }
 
     public DateTime? DeletedAt { get; set; }
