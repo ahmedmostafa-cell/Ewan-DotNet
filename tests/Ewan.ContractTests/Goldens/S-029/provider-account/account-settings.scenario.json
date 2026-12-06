@@ -1,0 +1,323 @@
+{
+  "story": "S-029",
+  "routeId": "POST /api/provider/update_lang",
+  "name": "account-settings",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "errors",
+    "data.is_allow_notification",
+    "data.count_of_notification",
+    "data.count_of_new_orders",
+    "data.full_name",
+    "data.email",
+    "data.phone_code",
+    "data.phone",
+    "data.country",
+    "data.is_pay_his_arrears",
+    "data.store_name",
+    "data.location_instruction",
+    "data.lat",
+    "data.lng",
+    "data.location_description",
+    "data.is_open",
+    "data.provider_data.store_name",
+    "data.provider_data.email",
+    "data.provider_data.phone",
+    "data.provider_data.lat",
+    "data.provider_data.lng",
+    "data.provider_data.is_open"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/provider/first_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Account Flow 3"
+        },
+        {
+          "name": "email",
+          "value": "acct3@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512810003"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512810003",
+        "country_id": 1,
+        "code": "1111"
+      },
+      "captures": {
+        "v3": "data.token"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/second_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{v3}}"
+      },
+      "json": {
+        "store_name": "Acct Store 3",
+        "email": "acctstore3@ewan.test",
+        "country_id": 1,
+        "phone": "512820003",
+        "category_ids": [
+          2
+        ],
+        "city_id": 1,
+        "district_id": 1
+      },
+      "captures": {
+        "t3": "data.token"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/update_lang",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t3}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/update_lang",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{t3}}"
+      },
+      "json": {
+        "locale": "fr"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/update_lang",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t3}}"
+      },
+      "json": {
+        "locale": "en"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/is_allow_notification",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t3}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/is_allow_notification",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t3}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/edit_password",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t3}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/edit_password",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t3}}"
+      },
+      "form": [
+        {
+          "name": "old_password",
+          "value": "Wrong123!"
+        },
+        {
+          "name": "password",
+          "value": "Newpass1!"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/edit_password",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t3}}"
+      },
+      "form": [
+        {
+          "name": "old_password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "password",
+          "value": "weakpass"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/edit_password",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t3}}"
+      },
+      "form": [
+        {
+          "name": "old_password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "password",
+          "value": "Newpass1!"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/add_phone",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t3}}"
+      },
+      "json": {
+        "phone": "512810033",
+        "phone_code": "966"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/add_phone",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t3}}"
+      },
+      "json": {
+        "phone": "05128100333",
+        "phone_code": "999"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/add_phone",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t3}}"
+      },
+      "json": {
+        "phone": "05128100333",
+        "phone_code": "966"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/verify_phone",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t3}}"
+      },
+      "json": {
+        "phone": "5128100333",
+        "phone_code": "966",
+        "code": "2222"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/verify_phone",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t3}}"
+      },
+      "json": {
+        "phone": "5128100333",
+        "phone_code": "966",
+        "code": "1111"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/profile",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t3}}"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/provider/delete_my_account",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t3}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/profile",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t3}}"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "path": "data.token",
+      "kind": "jwt"
+    }
+  ]
+}

@@ -26,8 +26,11 @@ public sealed record EditClientPassword(long UserId, IValidationData Input, stri
 /// <summary><c>updateProfile</c>: the updated user (the endpoint mints the token), or null = Laravel's 422 catch.</summary>
 public sealed record UpdateClientProfile(long UserId, IValidationData Input, string Locale) : IRequest<User?>;
 
-/// <summary><c>addPhone</c>: false = 422 <c>phone_used_before</c>.</summary>
-public sealed record AddClientPhone(long UserId, IValidationData Input, string Locale) : IRequest<bool>;
+/// <summary>
+/// <c>addPhone</c> (client and provider controllers): false = 422 <c>phone_used_before</c> when an account of
+/// <paramref name="AccountType"/> already holds the phone.
+/// </summary>
+public sealed record AddClientPhone(long UserId, IValidationData Input, string Locale, string AccountType = AccountTypes.Client) : IRequest<bool>;
 
 /// <summary><c>verifyPhone</c>: false = 422 <c>code_not_true</c>.</summary>
 public sealed record VerifyClientPhone(long UserId, IValidationData Input, string Locale) : IRequest<bool>;
@@ -161,7 +164,7 @@ public sealed class ClientAccountHandlers(IAppDb db, LaravelUploads uploads, IPu
     {
         ArgumentNullException.ThrowIfNull(request);
         var (_, phone, phoneCode) = await PhoneInputAsync(request.Input, [], request.Locale, cancellationToken).ConfigureAwait(false);
-        if (await db.Users.AnyAsync(u => u.Phone == phone && u.PhoneCode == phoneCode && u.AccountType == AccountTypes.Client, cancellationToken).ConfigureAwait(false))
+        if (await db.Users.AnyAsync(u => u.Phone == phone && u.PhoneCode == phoneCode && u.AccountType == request.AccountType, cancellationToken).ConfigureAwait(false))
         {
             return false;
         }

@@ -1,0 +1,524 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-06",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "you are registered successfully",
+        "dev_message": 1111
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "id": 10,
+          "full_name": "Account Flow 3",
+          "email": "acct3@ewan.test",
+          "phone_code": "966",
+          "phone": "512810003",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "is_pay_his_arrears": false,
+          "token": "<jwt>"
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 10,
+          "full_name": "Account Flow 3",
+          "email": "acct3@ewan.test",
+          "phone_code": "966",
+          "phone": "512810003",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "token": "<jwt>",
+          "is_pay_his_arrears": false,
+          "is_allow_notification": true,
+          "categories": [
+            {
+              "id": 1,
+              "name": "Electronics",
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "sub_categories": [
+                {
+                  "id": 2,
+                  "name": "Phones",
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "sub_categories": [],
+                  "name_ar": "جوالات",
+                  "name_en": "Phones"
+                }
+              ],
+              "name_ar": "إلكترونيات",
+              "name_en": "Electronics"
+            }
+          ],
+          "provider_data": {
+            "id": 4,
+            "user_id": 10,
+            "store_name": "Acct Store 3",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "email": "acctstore3@ewan.test",
+            "phone_code": "966",
+            "phone": "512820003",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "city": {
+              "id": 1,
+              "name": "Riyadh"
+            },
+            "district": {
+              "id": 1,
+              "name": "North Riyadh"
+            },
+            "location_instruction": null,
+            "lat": null,
+            "lng": null,
+            "location_description": null,
+            "categories": [
+              {
+                "id": 1,
+                "name": "Electronics",
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "sub_categories": [
+                  {
+                    "id": 2,
+                    "name": "Phones",
+                    "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                    "sub_categories": [],
+                    "name_ar": "جوالات",
+                    "name_en": "Phones"
+                  }
+                ],
+                "name_ar": "إلكترونيات",
+                "name_en": "Electronics"
+              }
+            ],
+            "is_open": true,
+            "is_pay_his_arrears": false
+          }
+        },
+        "message": "you are registered successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "locale": [
+            "The locale field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "locale": [
+            "locale غير موجود."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": " Updated Successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "data": {
+          "is_allow_notification": false
+        },
+        "status": "success",
+        "message": " Updated Successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "data": {
+          "is_allow_notification": true
+        },
+        "status": "success",
+        "message": " Updated Successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "old_password": [
+            "The حقل كلمة المرور القديمة field is required."
+          ],
+          "password": [
+            "The حقل كلمة المرور field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "old_password": [
+            "the old password is incorrect"
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "password": [
+            "The حقل كلمة المرور format is invalid."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "50"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": " Updated Successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "49"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "phone": [
+            "The phone must be between 10 and 23 digits."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "48"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "phone_code": [
+            "The selected كود الدولة  is invalid."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "47"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "verified code send successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "46"
+      },
+      "body": {
+        "status": "fail",
+        "data": null,
+        "message": "The code is incorrect"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "45"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "correct code your phone updated successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "44"
+      },
+      "body": {
+        "data": {
+          "id": 10,
+          "full_name": "Account Flow 3",
+          "email": "acct3@ewan.test",
+          "phone_code": "966",
+          "phone": "5128100333",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "token": "<jwt>",
+          "is_pay_his_arrears": false,
+          "is_allow_notification": true,
+          "categories": [
+            {
+              "id": 1,
+              "name": "Electronics",
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "sub_categories": [
+                {
+                  "id": 2,
+                  "name": "Phones",
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "sub_categories": [],
+                  "name_ar": "جوالات",
+                  "name_en": "Phones"
+                }
+              ],
+              "name_ar": "إلكترونيات",
+              "name_en": "Electronics"
+            }
+          ],
+          "provider_data": {
+            "id": 4,
+            "user_id": 10,
+            "store_name": "Acct Store 3",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "email": "acctstore3@ewan.test",
+            "phone_code": "966",
+            "phone": "512820003",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "city": {
+              "id": 1,
+              "name": "Riyadh"
+            },
+            "district": {
+              "id": 1,
+              "name": "North Riyadh"
+            },
+            "location_instruction": null,
+            "lat": null,
+            "lng": null,
+            "location_description": null,
+            "categories": [
+              {
+                "id": 1,
+                "name": "Electronics",
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "sub_categories": [
+                  {
+                    "id": 2,
+                    "name": "Phones",
+                    "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                    "sub_categories": [],
+                    "name_ar": "جوالات",
+                    "name_en": "Phones"
+                  }
+                ],
+                "name_ar": "إلكترونيات",
+                "name_en": "Electronics"
+              }
+            ],
+            "is_open": true,
+            "is_pay_his_arrears": false
+          }
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "43"
+      },
+      "body": {
+        "data": null,
+        "status": "success",
+        "message": "deleted successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "status": "fail",
+        "message": "قم بتسجيل الدخول أولا",
+        "data": null
+      },
+      "sideEffects": []
+    }
+  ]
+}

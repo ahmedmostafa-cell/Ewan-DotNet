@@ -1,0 +1,308 @@
+{
+  "story": "S-029",
+  "routeId": "GET /api/provider/profile",
+  "name": "profile-and-store",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "errors",
+    "data.is_allow_notification",
+    "data.count_of_notification",
+    "data.count_of_new_orders",
+    "data.full_name",
+    "data.email",
+    "data.phone_code",
+    "data.phone",
+    "data.country",
+    "data.is_pay_his_arrears",
+    "data.store_name",
+    "data.location_instruction",
+    "data.lat",
+    "data.lng",
+    "data.location_description",
+    "data.is_open",
+    "data.provider_data.store_name",
+    "data.provider_data.email",
+    "data.provider_data.phone",
+    "data.provider_data.lat",
+    "data.provider_data.lng",
+    "data.provider_data.is_open"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/provider/first_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Account Flow 1"
+        },
+        {
+          "name": "email",
+          "value": "acct1@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512810001"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512810001",
+        "country_id": 1,
+        "code": "1111"
+      },
+      "captures": {
+        "v1": "data.token"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/first_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Account Flow 2"
+        },
+        {
+          "name": "email",
+          "value": "acct2@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512810002"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512810002",
+        "country_id": 1,
+        "code": "1111"
+      },
+      "captures": {
+        "v2": "data.token"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/second_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{v2}}"
+      },
+      "json": {
+        "store_name": "Acct Store 2",
+        "email": "acctstore2@ewan.test",
+        "country_id": 1,
+        "phone": "512820002",
+        "category_ids": [
+          2
+        ],
+        "city_id": 1,
+        "district_id": 1
+      },
+      "captures": {
+        "t2": "data.token"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/profile",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{t2}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/profile",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t2}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/profile",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t2}}"
+      },
+      "json": {
+        "full_name": "a",
+        "email": "bad",
+        "phone": "123",
+        "country_id": 999999,
+        "category_id": [
+          999999
+        ],
+        "type": "web"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/profile",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t2}}"
+      },
+      "json": {
+        "phone": "0512810001",
+        "phone_code": "966"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/profile",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t2}}"
+      },
+      "json": {
+        "full_name": "Account Renamed",
+        "email": "renamed2@ewan.test",
+        "phone_code": "966",
+        "phone": "0512810022",
+        "country_id": 1,
+        "device_token": "acct-device-2",
+        "type": "ios"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/provider_data",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t2}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/provider_data",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t2}}"
+      },
+      "json": {
+        "store_name": "a",
+        "email": "x",
+        "phone": "123",
+        "is_open": 5,
+        "lat": "x",
+        "city_id": 999999,
+        "category_id": [
+          999999
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/provider_data",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{t2}}"
+      },
+      "json": {
+        "store_name": "Renamed Store",
+        "email": "renamedstore2@ewan.test",
+        "phone": "05128200999",
+        "lat": "24.71234567",
+        "lng": 46.65,
+        "is_open": "0",
+        "location_instruction": "Back door",
+        "location_description": "New HQ",
+        "category_id": [
+          2
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/provider_data",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t2}}"
+      },
+      "json": {
+        "store_name": null,
+        "location_instruction": null,
+        "category_id": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/provider_data",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t2}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/count_of_values",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t2}}"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "path": "data.token",
+      "kind": "jwt"
+    }
+  ]
+}

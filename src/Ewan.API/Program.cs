@@ -55,6 +55,7 @@ app.MapRejectReasons();
 app.MapClientAuth();
 app.MapClientAccount();
 app.MapProviderAuth();
+app.MapProviderAccount();
 
 await app.RunAsync().ConfigureAwait(false);
 

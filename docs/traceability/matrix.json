@@ -800,7 +800,9 @@
     {
       "id": "route:DELETE /api/provider/delete_my_account",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-029/provider-account/account-settings"
+      ],
       "owner": "S-029",
       "source": "Api/Provider/User/UserController@deleteMyAccount",
       "description": "DELETE /api/provider/delete_my_account behaves as Laravel (all branches)"
@@ -2239,7 +2241,11 @@
     {
       "id": "route:GET /api/provider/count_of_values",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-029/provider-account/store-less",
+        "golden:S-029/provider-account/profile-and-store",
+        "test:ProviderAccountEndpointTests.Counts_report_all_notifications_and_pending_orders"
+      ],
       "owner": "S-029",
       "source": "Api/Provider/User/UserController@countValues",
       "description": "GET /api/provider/count_of_values behaves as Laravel (all branches)"
@@ -2375,7 +2381,12 @@
     {
       "id": "route:GET /api/provider/profile",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-029/provider-account/store-less",
+        "golden:S-029/provider-account/profile-and-store",
+        "golden:S-029/provider-account/account-settings",
+        "test:ProviderAccountEndpointTests.A_store_less_account_has_a_null_store_and_the_store_routes_fail"
+      ],
       "owner": "S-029",
       "source": "Api/Provider/User/UserController@profile",
       "description": "GET /api/provider/profile behaves as Laravel (all branches)"
@@ -2416,7 +2427,11 @@
     {
       "id": "route:GET /api/provider/provider_data",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-029/provider-account/store-less",
+        "golden:S-029/provider-account/profile-and-store",
+        "test:ProviderAccountEndpointTests.A_store_less_account_has_a_null_store_and_the_store_routes_fail"
+      ],
       "owner": "S-029",
       "source": "Api/Provider/User/UserController@provider",
       "description": "GET /api/provider/provider_data behaves as Laravel (all branches)"
@@ -3251,7 +3266,10 @@
     {
       "id": "route:POST /api/provider/add_phone",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-029/provider-account/account-settings",
+        "test:ProviderAccountEndpointTests.Add_phone_refuses_a_phone_another_provider_holds"
+      ],
       "owner": "S-029",
       "source": "Api/Provider/User/UserController@addPhone",
       "description": "POST /api/provider/add_phone behaves as Laravel (all branches)"
@@ -3324,7 +3342,9 @@
     {
       "id": "route:POST /api/provider/edit_password",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-029/provider-account/account-settings"
+      ],
       "owner": "S-029",
       "source": "Api/Provider/User/UserController@editPassword",
       "description": "POST /api/provider/edit_password behaves as Laravel (all branches)"
@@ -3358,7 +3378,9 @@
     {
       "id": "route:POST /api/provider/is_allow_notification",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-029/provider-account/account-settings"
+      ],
       "owner": "S-029",
       "source": "Api/Provider/User/UserController@isNotification",
       "description": "POST /api/provider/is_allow_notification behaves as Laravel (all branches)"
@@ -3415,7 +3437,11 @@
     {
       "id": "route:POST /api/provider/profile",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-029/provider-account/profile-and-store",
+        "test:ProviderAccountEndpointTests.Profile_update_writes_sent_columns_clears_nulls_and_replaces_the_avatar",
+        "test:ProviderAccountEndpointTests.Profile_update_rejects_taken_values_and_unknown_ids"
+      ],
       "owner": "S-029",
       "source": "Api/Provider/User/UserController@updateProfile",
       "description": "POST /api/provider/profile behaves as Laravel (all branches)"
@@ -3423,7 +3449,12 @@
     {
       "id": "route:POST /api/provider/provider_data",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-029/provider-account/store-less",
+        "golden:S-029/provider-account/profile-and-store",
+        "test:ProviderAccountEndpointTests.Store_update_writes_sent_columns_answers_sent_coordinates_raw_and_replaces_categories",
+        "test:ProviderAccountEndpointTests.Store_update_keeps_the_store_phone_code_without_a_known_country_and_rejects_taken_values"
+      ],
       "owner": "S-029",
       "source": "Api/Provider/User/UserController@updateProviderData",
       "description": "POST /api/provider/provider_data behaves as Laravel (all branches)"
@@ -3466,7 +3497,9 @@
     {
       "id": "route:POST /api/provider/update_lang",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-029/provider-account/account-settings"
+      ],
       "owner": "S-029",
       "source": "Api/Provider/User/UserController@updateLang",
       "description": "POST /api/provider/update_lang behaves as Laravel (all branches)"
@@ -3486,7 +3519,9 @@
     {
       "id": "route:POST /api/provider/verify_phone",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-029/provider-account/account-settings"
+      ],
       "owner": "S-029",
       "source": "Api/Provider/User/UserController@verifyPhone",
       "description": "POST /api/provider/verify_phone behaves as Laravel (all branches)"
