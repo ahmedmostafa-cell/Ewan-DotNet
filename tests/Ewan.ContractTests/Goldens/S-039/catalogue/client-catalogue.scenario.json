@@ -406,5 +406,11 @@
         "Accept-Language": "en"
       }
     }
+  ],
+  "rules": [
+    {
+      "path": "data.token",
+      "kind": "jwt"
+    }
   ]
 }

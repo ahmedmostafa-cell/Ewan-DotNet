@@ -49,7 +49,7 @@
             "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
           },
           "is_pay_his_arrears": false,
-          "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZXdhbi50ZXN0L2FwaS9wcm92aWRlci92ZXJpZnkiLCJpYXQiOjE3OTY1OTUzMTEsIm5iZiI6MTc5NjU5NTMxMSwianRpIjoiTDluMFpyZDJRNTdCUWdJaCIsInN1YiI6IjEwIiwicHJ2IjoiMjNiZDVjODk0OWY2MDBhZGIzOWU3MDFjNDAwODcyZGI3YTU5NzZmNyJ9.SE1SB6tAqc8t8cP5w5hRqtxyODPeMI0Z0_KNmxtS3gQ"
+          "token": "<jwt>"
         }
       },
       "sideEffects": []
@@ -78,7 +78,7 @@
             "phone_code": "966",
             "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
           },
-          "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZXdhbi50ZXN0L2FwaS9wcm92aWRlci9zZWNvbmRfc3RlcF9mb3JfcmVnaXN0ZXIiLCJpYXQiOjE3OTY1OTUzMTEsIm5iZiI6MTc5NjU5NTMxMSwianRpIjoiWGhGYW10c1RLVG90Nm9lSCIsInN1YiI6IjEwIiwicHJ2IjoiMjNiZDVjODk0OWY2MDBhZGIzOWU3MDFjNDAwODcyZGI3YTU5NzZmNyJ9.8OOV9EUnrCA8iLV2WWnEq19BEgTt-zaRgIZ9OIXaMfc",
+          "token": "<jwt>",
           "is_pay_his_arrears": false,
           "is_allow_notification": true,
           "categories": [
@@ -361,6 +361,42 @@
             "text": "Most Orders",
             "data": [
               {
+                "id": 3,
+                "user_id": 5,
+                "provider": {
+                  "id": 5,
+                  "user_id": 5,
+                  "full_name": "Store One Owner",
+                  "phone_code": "966",
+                  "phone": "500000005",
+                  "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "store": {
+                  "id": 1,
+                  "store_name": "Store One",
+                  "is_open": 1,
+                  "phone_code": "966",
+                  "phone": "500000005",
+                  "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "name": "Headset",
+                "media": [],
+                "product_details": [
+                  {
+                    "id": 4,
+                    "quantity": 5,
+                    "price": 150,
+                    "is_offer": false,
+                    "currency": "SAR",
+                    "percentage": 0,
+                    "price_after": 0,
+                    "media": [],
+                    "is_fav": false,
+                    "rate": 0
+                  }
+                ]
+              },
+              {
                 "id": 2,
                 "user_id": 6,
                 "provider": {
@@ -399,6 +435,42 @@
                     "currency": "SAR",
                     "percentage": 0,
                     "price_after": 0,
+                    "media": [],
+                    "is_fav": false,
+                    "rate": 0
+                  }
+                ]
+              },
+              {
+                "id": 4,
+                "user_id": 10,
+                "provider": {
+                  "id": 10,
+                  "user_id": 10,
+                  "full_name": "Catalogue Flow",
+                  "phone_code": "966",
+                  "phone": "512870039",
+                  "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "store": {
+                  "id": 4,
+                  "store_name": "Catalogue Store",
+                  "is_open": 1,
+                  "phone_code": "966",
+                  "phone": "512880039",
+                  "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "name": "Catalogue Product",
+                "media": [],
+                "product_details": [
+                  {
+                    "id": 5,
+                    "quantity": 4,
+                    "price": 100,
+                    "is_offer": true,
+                    "currency": "SAR",
+                    "percentage": 20,
+                    "price_after": 80,
                     "media": [],
                     "is_fav": false,
                     "rate": 0
@@ -461,78 +533,6 @@
                     "currency": "SAR",
                     "percentage": 0,
                     "price_after": 0,
-                    "media": [],
-                    "is_fav": false,
-                    "rate": 0
-                  }
-                ]
-              },
-              {
-                "id": 3,
-                "user_id": 5,
-                "provider": {
-                  "id": 5,
-                  "user_id": 5,
-                  "full_name": "Store One Owner",
-                  "phone_code": "966",
-                  "phone": "500000005",
-                  "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
-                },
-                "store": {
-                  "id": 1,
-                  "store_name": "Store One",
-                  "is_open": 1,
-                  "phone_code": "966",
-                  "phone": "500000005",
-                  "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
-                },
-                "name": "Headset",
-                "media": [],
-                "product_details": [
-                  {
-                    "id": 4,
-                    "quantity": 5,
-                    "price": 150,
-                    "is_offer": false,
-                    "currency": "SAR",
-                    "percentage": 0,
-                    "price_after": 0,
-                    "media": [],
-                    "is_fav": false,
-                    "rate": 0
-                  }
-                ]
-              },
-              {
-                "id": 4,
-                "user_id": 10,
-                "provider": {
-                  "id": 10,
-                  "user_id": 10,
-                  "full_name": "Catalogue Flow",
-                  "phone_code": "966",
-                  "phone": "512870039",
-                  "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
-                },
-                "store": {
-                  "id": 4,
-                  "store_name": "Catalogue Store",
-                  "is_open": 1,
-                  "phone_code": "966",
-                  "phone": "512880039",
-                  "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
-                },
-                "name": "Catalogue Product",
-                "media": [],
-                "product_details": [
-                  {
-                    "id": 5,
-                    "quantity": 4,
-                    "price": 100,
-                    "is_offer": true,
-                    "currency": "SAR",
-                    "percentage": 20,
-                    "price_after": 80,
                     "media": [],
                     "is_fav": false,
                     "rate": 0
@@ -615,6 +615,78 @@
             "type": "products",
             "text": "الأكثر طلبا",
             "data": [
+              {
+                "id": 4,
+                "user_id": 10,
+                "provider": {
+                  "id": 10,
+                  "user_id": 10,
+                  "full_name": "Catalogue Flow",
+                  "phone_code": "966",
+                  "phone": "512870039",
+                  "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "store": {
+                  "id": 4,
+                  "store_name": "Catalogue Store",
+                  "is_open": 1,
+                  "phone_code": "966",
+                  "phone": "512880039",
+                  "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "name": "منتج الكتالوج",
+                "media": [],
+                "product_details": [
+                  {
+                    "id": 5,
+                    "quantity": 4,
+                    "price": 100,
+                    "is_offer": true,
+                    "currency": "ر.س",
+                    "percentage": 20,
+                    "price_after": 80,
+                    "media": [],
+                    "is_fav": false,
+                    "rate": 0
+                  }
+                ]
+              },
+              {
+                "id": 3,
+                "user_id": 5,
+                "provider": {
+                  "id": 5,
+                  "user_id": 5,
+                  "full_name": "Store One Owner",
+                  "phone_code": "966",
+                  "phone": "500000005",
+                  "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "store": {
+                  "id": 1,
+                  "store_name": "Store One",
+                  "is_open": 1,
+                  "phone_code": "966",
+                  "phone": "500000005",
+                  "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "name": "سماعة",
+                "media": [],
+                "product_details": [
+                  {
+                    "id": 4,
+                    "quantity": 5,
+                    "price": 150,
+                    "is_offer": false,
+                    "currency": "ر.س",
+                    "percentage": 0,
+                    "price_after": 0,
+                    "media": [],
+                    "is_fav": false,
+                    "rate": 0
+                  }
+                ]
+              },
               {
                 "id": 2,
                 "user_id": 6,
@@ -716,78 +788,6 @@
                     "currency": "ر.س",
                     "percentage": 0,
                     "price_after": 0,
-                    "media": [],
-                    "is_fav": false,
-                    "rate": 0
-                  }
-                ]
-              },
-              {
-                "id": 3,
-                "user_id": 5,
-                "provider": {
-                  "id": 5,
-                  "user_id": 5,
-                  "full_name": "Store One Owner",
-                  "phone_code": "966",
-                  "phone": "500000005",
-                  "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
-                },
-                "store": {
-                  "id": 1,
-                  "store_name": "Store One",
-                  "is_open": 1,
-                  "phone_code": "966",
-                  "phone": "500000005",
-                  "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
-                },
-                "name": "سماعة",
-                "media": [],
-                "product_details": [
-                  {
-                    "id": 4,
-                    "quantity": 5,
-                    "price": 150,
-                    "is_offer": false,
-                    "currency": "ر.س",
-                    "percentage": 0,
-                    "price_after": 0,
-                    "media": [],
-                    "is_fav": false,
-                    "rate": 0
-                  }
-                ]
-              },
-              {
-                "id": 4,
-                "user_id": 10,
-                "provider": {
-                  "id": 10,
-                  "user_id": 10,
-                  "full_name": "Catalogue Flow",
-                  "phone_code": "966",
-                  "phone": "512870039",
-                  "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
-                },
-                "store": {
-                  "id": 4,
-                  "store_name": "Catalogue Store",
-                  "is_open": 1,
-                  "phone_code": "966",
-                  "phone": "512880039",
-                  "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
-                },
-                "name": "منتج الكتالوج",
-                "media": [],
-                "product_details": [
-                  {
-                    "id": 5,
-                    "quantity": 4,
-                    "price": 100,
-                    "is_offer": true,
-                    "currency": "ر.س",
-                    "percentage": 20,
-                    "price_after": 80,
                     "media": [],
                     "is_fav": false,
                     "rate": 0
