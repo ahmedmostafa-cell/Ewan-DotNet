@@ -1,0 +1,1840 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-06",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "you are registered successfully",
+        "dev_message": 1111
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "id": 10,
+          "full_name": "Verify Flow",
+          "email": "verify038@ewan.test",
+          "phone_code": "966",
+          "phone": "512870038",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "is_pay_his_arrears": false,
+          "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZXdhbi50ZXN0L2FwaS9wcm92aWRlci92ZXJpZnkiLCJpYXQiOjE3OTY1OTMwODgsIm5iZiI6MTc5NjU5MzA4OCwianRpIjoiYVJLRHBoYXVzSzlaT3IwdSIsInN1YiI6IjEwIiwicHJ2IjoiMjNiZDVjODk0OWY2MDBhZGIzOWU3MDFjNDAwODcyZGI3YTU5NzZmNyJ9.SdtB5aMG8pbJZfCKG_ozNnLpB8Fnq-fZ0Qu54LUhFlE"
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 10,
+          "full_name": "Verify Flow",
+          "email": "verify038@ewan.test",
+          "phone_code": "966",
+          "phone": "512870038",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZXdhbi50ZXN0L2FwaS9wcm92aWRlci9zZWNvbmRfc3RlcF9mb3JfcmVnaXN0ZXIiLCJpYXQiOjE3OTY1OTMwODgsIm5iZiI6MTc5NjU5MzA4OCwianRpIjoiaHc5WmROazZWbTJ3WXZHQyIsInN1YiI6IjEwIiwicHJ2IjoiMjNiZDVjODk0OWY2MDBhZGIzOWU3MDFjNDAwODcyZGI3YTU5NzZmNyJ9.11OVLI60D584fpYb91ZJwNSysQEC_1tgl4MWBZCS5Vk",
+          "is_pay_his_arrears": false,
+          "is_allow_notification": true,
+          "categories": [
+            {
+              "id": 1,
+              "name": "Electronics",
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "sub_categories": [
+                {
+                  "id": 2,
+                  "name": "Phones",
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "sub_categories": [],
+                  "name_ar": "جوالات",
+                  "name_en": "Phones"
+                }
+              ],
+              "name_ar": "إلكترونيات",
+              "name_en": "Electronics"
+            }
+          ],
+          "provider_data": {
+            "id": 4,
+            "user_id": 10,
+            "store_name": "Verify Store",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "email": "verifystore038@ewan.test",
+            "phone_code": "966",
+            "phone": "512880038",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "city": {
+              "id": 1,
+              "name": "Riyadh"
+            },
+            "district": {
+              "id": 1,
+              "name": "North Riyadh"
+            },
+            "location_instruction": null,
+            "lat": null,
+            "lng": null,
+            "location_description": null,
+            "categories": [
+              {
+                "id": 1,
+                "name": "Electronics",
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "sub_categories": [
+                  {
+                    "id": 2,
+                    "name": "Phones",
+                    "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                    "sub_categories": [],
+                    "name_ar": "جوالات",
+                    "name_en": "Phones"
+                  }
+                ],
+                "name_ar": "إلكترونيات",
+                "name_en": "Electronics"
+              }
+            ],
+            "is_open": true,
+            "is_pay_his_arrears": false
+          }
+        },
+        "message": "you are registered successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 5,
+          "code": "VER-S038",
+          "size_guide": null,
+          "rate_avg": 0,
+          "number_of_orders": 0,
+          "is_active": true,
+          "ordering": 0,
+          "provider": {
+            "id": 10,
+            "full_name": "Verify Flow",
+            "email": "verify038@ewan.test",
+            "phone_code": "966",
+            "phone": "512870038",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 0,
+            "user_type": "provider",
+            "is_active": true,
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            }
+          },
+          "categories": [
+            {
+              "id": 2,
+              "is_active": true,
+              "provider_add_product": true,
+              "have_size": false,
+              "have_color": true,
+              "parent": {
+                "id": 1,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": null,
+                "ordering": 1,
+                "label": "Electronics",
+                "slug": "electronics",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 1,
+                "count_of_products": 0
+              },
+              "ordering": 1,
+              "label": "Phones",
+              "slug": "phones",
+              "desc": null,
+              "tag": null,
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 0,
+              "count_of_products": 4
+            }
+          ],
+          "product_details": [
+            {
+              "id": 6,
+              "color": null,
+              "size": null,
+              "features": null,
+              "provider": null,
+              "quantity": 4,
+              "limit_num": 2,
+              "rate_avg": 0,
+              "media": []
+            }
+          ],
+          "media": [],
+          "created_at": "2026-12-07",
+          "is_parent": true,
+          "is_child": false,
+          "verification_status": "verified",
+          "verification_date": null,
+          "verification_comment": null,
+          "has_pending_update": false,
+          "pending_child_id": null,
+          "ar": {
+            "name": "منتج التحقق",
+            "desc": "وصف"
+          },
+          "en": {
+            "name": "Verify Product",
+            "desc": "Original"
+          }
+        },
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 6,
+          "name_ar": "منتج التحقق",
+          "name_en": "Verify Product Revised",
+          "desc_ar": "وصف",
+          "desc_en": "Revised",
+          "code": "VER-S038",
+          "media": [],
+          "categories": [
+            {
+              "id": 2,
+              "is_active": true,
+              "provider_add_product": true,
+              "have_size": false,
+              "have_color": true,
+              "parent": {
+                "id": 1,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": null,
+                "ordering": 1,
+                "label": "Electronics",
+                "slug": "electronics",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 1,
+                "count_of_products": 0
+              },
+              "ordering": 1,
+              "label": "Phones",
+              "slug": "phones",
+              "desc": null,
+              "tag": null,
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 0,
+              "count_of_products": 5
+            }
+          ],
+          "product_details": [
+            {
+              "id": 7,
+              "price": 100,
+              "offer_price": 80,
+              "currency": "SAR",
+              "quantity": 4,
+              "color": null,
+              "size": null,
+              "limit_num": 2,
+              "media": []
+            }
+          ],
+          "has_pending_update": false,
+          "pending_child_id": null,
+          "is_parent": false
+        },
+        "message": "Changes submitted for verification",
+        "verification_required": true,
+        "changed_fields": {
+          "basic_info": {
+            "label": "Basic Information",
+            "fields": [
+              "en.name",
+              "en.desc"
+            ]
+          }
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "total_pending": 3,
+          "new_products_pending": 1,
+          "updates_pending": 2,
+          "total_verified_today": 0,
+          "total_rejected_today": 0
+        },
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "product": {
+            "id": 5,
+            "provider_id": 10,
+            "is_active": true,
+            "ordering": null,
+            "number_of_request_for_provider": 0,
+            "number_of_request_for_client": 0,
+            "added_by_id": null,
+            "rate_avg_for_provider": 0,
+            "rate_avg_for_client": 0,
+            "code": "VER-S038",
+            "deleted_at": null,
+            "created_at": "2026-12-06T21:38:09.000000Z",
+            "updated_at": "2026-12-06T21:38:09.000000Z",
+            "parent_id": null,
+            "verification_status": "verified",
+            "verification_date": null,
+            "verification_comment": null,
+            "verified_by": null,
+            "name": "Verify Product",
+            "desc": "Original",
+            "provider": {
+              "id": 10,
+              "full_name": "Verify Flow",
+              "email": "verify038@ewan.test",
+              "email_verified_at": null,
+              "phone_verified_at": "2026-12-06T21:38:08.000000Z",
+              "phone_code": "966",
+              "phone": "512870038",
+              "whatsapp": null,
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "cover": null,
+              "is_active": 1,
+              "is_admin_active_user": 0,
+              "is_ban": 0,
+              "ban_reason": null,
+              "reset_code": null,
+              "verified_code": null,
+              "user_type": "provider",
+              "gender": null,
+              "rate_avg": 0,
+              "referral_code": null,
+              "register_complete_step": 2,
+              "deleted_at": null,
+              "created_at": "2026-12-06T21:38:08.000000Z",
+              "updated_at": "2026-12-06T21:38:08.000000Z",
+              "role_id": null,
+              "locale": "en",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "name": "Verify Flow"
+            },
+            "parent": null,
+            "children": [
+              {
+                "id": 6,
+                "provider_id": 10,
+                "is_active": true,
+                "ordering": null,
+                "number_of_request_for_provider": 0,
+                "number_of_request_for_client": 0,
+                "added_by_id": null,
+                "rate_avg_for_provider": 0,
+                "rate_avg_for_client": 0,
+                "code": "VER-S038",
+                "deleted_at": null,
+                "created_at": "2026-12-06T21:38:09.000000Z",
+                "updated_at": "2026-12-06T21:38:09.000000Z",
+                "parent_id": 5,
+                "verification_status": "pending",
+                "verification_date": null,
+                "verification_comment": null,
+                "verified_by": null,
+                "name": "Verify Product Revised",
+                "desc": "Revised",
+                "product_details": [
+                  {
+                    "id": 7,
+                    "product_id": 6,
+                    "color_id": null,
+                    "color_data": null,
+                    "size_id": null,
+                    "size_data": null,
+                    "features": null,
+                    "quantity": 4,
+                    "limit_num": 2,
+                    "price": 100,
+                    "offer_price": 80,
+                    "rate_avg_for_provider": 0,
+                    "rate_avg_for_client": 0,
+                    "code": null,
+                    "deleted_at": null,
+                    "created_at": "2026-12-06T21:38:09.000000Z",
+                    "updated_at": "2026-12-06T21:38:09.000000Z"
+                  }
+                ],
+                "categories": [
+                  {
+                    "id": 2,
+                    "is_active": 1,
+                    "parent_id": 1,
+                    "ordering": 1,
+                    "added_by_id": 1,
+                    "provider_add_product": 1,
+                    "have_color": 1,
+                    "have_size": 0,
+                    "deleted_at": null,
+                    "created_at": "2025-03-01T06:00:00.000000Z",
+                    "updated_at": "2025-03-01T06:00:00.000000Z",
+                    "name": "Phones",
+                    "slug": "phones",
+                    "desc": null,
+                    "pivot": {
+                      "product_id": 6,
+                      "category_id": 2
+                    },
+                    "translations": [
+                      {
+                        "id": 3,
+                        "category_id": 2,
+                        "name": "جوالات",
+                        "tag": null,
+                        "slug": "phones",
+                        "desc": null,
+                        "locale": "ar"
+                      },
+                      {
+                        "id": 4,
+                        "category_id": 2,
+                        "name": "Phones",
+                        "tag": null,
+                        "slug": "phones",
+                        "desc": null,
+                        "locale": "en"
+                      }
+                    ]
+                  }
+                ],
+                "translations": [
+                  {
+                    "id": 12,
+                    "product_id": 6,
+                    "name": "منتج التحقق",
+                    "desc": "وصف",
+                    "locale": "ar"
+                  },
+                  {
+                    "id": 11,
+                    "product_id": 6,
+                    "name": "Verify Product Revised",
+                    "desc": "Revised",
+                    "locale": "en"
+                  }
+                ]
+              }
+            ],
+            "categories": [
+              {
+                "id": 2,
+                "is_active": 1,
+                "parent_id": 1,
+                "ordering": 1,
+                "added_by_id": 1,
+                "provider_add_product": 1,
+                "have_color": 1,
+                "have_size": 0,
+                "deleted_at": null,
+                "created_at": "2025-03-01T06:00:00.000000Z",
+                "updated_at": "2025-03-01T06:00:00.000000Z",
+                "name": "Phones",
+                "slug": "phones",
+                "desc": null,
+                "pivot": {
+                  "product_id": 5,
+                  "category_id": 2
+                },
+                "translations": [
+                  {
+                    "id": 3,
+                    "category_id": 2,
+                    "name": "جوالات",
+                    "tag": null,
+                    "slug": "phones",
+                    "desc": null,
+                    "locale": "ar"
+                  },
+                  {
+                    "id": 4,
+                    "category_id": 2,
+                    "name": "Phones",
+                    "tag": null,
+                    "slug": "phones",
+                    "desc": null,
+                    "locale": "en"
+                  }
+                ]
+              }
+            ],
+            "product_details": [
+              {
+                "id": 6,
+                "product_id": 5,
+                "color_id": null,
+                "color_data": null,
+                "size_id": null,
+                "size_data": null,
+                "features": null,
+                "quantity": 4,
+                "limit_num": 2,
+                "price": 100,
+                "offer_price": 80,
+                "rate_avg_for_provider": 0,
+                "rate_avg_for_client": 0,
+                "code": null,
+                "deleted_at": null,
+                "created_at": "2026-12-06T21:38:09.000000Z",
+                "updated_at": "2026-12-06T21:38:09.000000Z"
+              }
+            ],
+            "media": [],
+            "translations": [
+              {
+                "id": 9,
+                "product_id": 5,
+                "name": "منتج التحقق",
+                "desc": "وصف",
+                "locale": "ar"
+              },
+              {
+                "id": 10,
+                "product_id": 5,
+                "name": "Verify Product",
+                "desc": "Original",
+                "locale": "en"
+              }
+            ]
+          },
+          "is_child": false,
+          "verification_status": "verified",
+          "changes": {
+            "basic_info": {
+              "label": "Basic Information",
+              "fields": [
+                {
+                  "field": "en.name",
+                  "old_value": "Verify Product",
+                  "new_value": "Verify Product Revised"
+                },
+                {
+                  "field": "en.desc",
+                  "old_value": "Original",
+                  "new_value": "Revised"
+                }
+              ]
+            }
+          },
+          "pending_child": {
+            "id": 6,
+            "provider_id": 10,
+            "is_active": true,
+            "ordering": null,
+            "number_of_request_for_provider": 0,
+            "number_of_request_for_client": 0,
+            "added_by_id": null,
+            "rate_avg_for_provider": 0,
+            "rate_avg_for_client": 0,
+            "code": "VER-S038",
+            "deleted_at": null,
+            "created_at": "2026-12-06T21:38:09.000000Z",
+            "updated_at": "2026-12-06T21:38:09.000000Z",
+            "parent_id": 5,
+            "verification_status": "pending",
+            "verification_date": null,
+            "verification_comment": null,
+            "verified_by": null,
+            "name": "Verify Product Revised",
+            "desc": "Revised",
+            "translations": [
+              {
+                "id": 12,
+                "product_id": 6,
+                "name": "منتج التحقق",
+                "desc": "وصف",
+                "locale": "ar"
+              },
+              {
+                "id": 11,
+                "product_id": 6,
+                "name": "Verify Product Revised",
+                "desc": "Revised",
+                "locale": "en"
+              }
+            ]
+          },
+          "has_pending_children": true
+        },
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "product": {
+            "id": 6,
+            "provider_id": 10,
+            "is_active": true,
+            "ordering": null,
+            "number_of_request_for_provider": 0,
+            "number_of_request_for_client": 0,
+            "added_by_id": null,
+            "rate_avg_for_provider": 0,
+            "rate_avg_for_client": 0,
+            "code": "VER-S038",
+            "deleted_at": null,
+            "created_at": "2026-12-06T21:38:09.000000Z",
+            "updated_at": "2026-12-06T21:38:09.000000Z",
+            "parent_id": 5,
+            "verification_status": "pending",
+            "verification_date": null,
+            "verification_comment": null,
+            "verified_by": null,
+            "name": "Verify Product Revised",
+            "desc": "Revised",
+            "provider": {
+              "id": 10,
+              "full_name": "Verify Flow",
+              "email": "verify038@ewan.test",
+              "email_verified_at": null,
+              "phone_verified_at": "2026-12-06T21:38:08.000000Z",
+              "phone_code": "966",
+              "phone": "512870038",
+              "whatsapp": null,
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "cover": null,
+              "is_active": 1,
+              "is_admin_active_user": 0,
+              "is_ban": 0,
+              "ban_reason": null,
+              "reset_code": null,
+              "verified_code": null,
+              "user_type": "provider",
+              "gender": null,
+              "rate_avg": 0,
+              "referral_code": null,
+              "register_complete_step": 2,
+              "deleted_at": null,
+              "created_at": "2026-12-06T21:38:08.000000Z",
+              "updated_at": "2026-12-06T21:38:08.000000Z",
+              "role_id": null,
+              "locale": "en",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "name": "Verify Flow"
+            },
+            "parent": {
+              "id": 5,
+              "provider_id": 10,
+              "is_active": true,
+              "ordering": null,
+              "number_of_request_for_provider": 0,
+              "number_of_request_for_client": 0,
+              "added_by_id": null,
+              "rate_avg_for_provider": 0,
+              "rate_avg_for_client": 0,
+              "code": "VER-S038",
+              "deleted_at": null,
+              "created_at": "2026-12-06T21:38:09.000000Z",
+              "updated_at": "2026-12-06T21:38:09.000000Z",
+              "parent_id": null,
+              "verification_status": "verified",
+              "verification_date": null,
+              "verification_comment": null,
+              "verified_by": null,
+              "name": "Verify Product",
+              "desc": "Original",
+              "product_details": [
+                {
+                  "id": 6,
+                  "product_id": 5,
+                  "color_id": null,
+                  "color_data": null,
+                  "size_id": null,
+                  "size_data": null,
+                  "features": null,
+                  "quantity": 4,
+                  "limit_num": 2,
+                  "price": 100,
+                  "offer_price": 80,
+                  "rate_avg_for_provider": 0,
+                  "rate_avg_for_client": 0,
+                  "code": null,
+                  "deleted_at": null,
+                  "created_at": "2026-12-06T21:38:09.000000Z",
+                  "updated_at": "2026-12-06T21:38:09.000000Z"
+                }
+              ],
+              "categories": [
+                {
+                  "id": 2,
+                  "is_active": 1,
+                  "parent_id": 1,
+                  "ordering": 1,
+                  "added_by_id": 1,
+                  "provider_add_product": 1,
+                  "have_color": 1,
+                  "have_size": 0,
+                  "deleted_at": null,
+                  "created_at": "2025-03-01T06:00:00.000000Z",
+                  "updated_at": "2025-03-01T06:00:00.000000Z",
+                  "name": "Phones",
+                  "slug": "phones",
+                  "desc": null,
+                  "pivot": {
+                    "product_id": 5,
+                    "category_id": 2
+                  },
+                  "translations": [
+                    {
+                      "id": 3,
+                      "category_id": 2,
+                      "name": "جوالات",
+                      "tag": null,
+                      "slug": "phones",
+                      "desc": null,
+                      "locale": "ar"
+                    },
+                    {
+                      "id": 4,
+                      "category_id": 2,
+                      "name": "Phones",
+                      "tag": null,
+                      "slug": "phones",
+                      "desc": null,
+                      "locale": "en"
+                    }
+                  ]
+                }
+              ],
+              "media": [],
+              "translations": [
+                {
+                  "id": 9,
+                  "product_id": 5,
+                  "name": "منتج التحقق",
+                  "desc": "وصف",
+                  "locale": "ar"
+                },
+                {
+                  "id": 10,
+                  "product_id": 5,
+                  "name": "Verify Product",
+                  "desc": "Original",
+                  "locale": "en"
+                }
+              ]
+            },
+            "children": [],
+            "categories": [
+              {
+                "id": 2,
+                "is_active": 1,
+                "parent_id": 1,
+                "ordering": 1,
+                "added_by_id": 1,
+                "provider_add_product": 1,
+                "have_color": 1,
+                "have_size": 0,
+                "deleted_at": null,
+                "created_at": "2025-03-01T06:00:00.000000Z",
+                "updated_at": "2025-03-01T06:00:00.000000Z",
+                "name": "Phones",
+                "slug": "phones",
+                "desc": null,
+                "pivot": {
+                  "product_id": 6,
+                  "category_id": 2
+                },
+                "translations": [
+                  {
+                    "id": 3,
+                    "category_id": 2,
+                    "name": "جوالات",
+                    "tag": null,
+                    "slug": "phones",
+                    "desc": null,
+                    "locale": "ar"
+                  },
+                  {
+                    "id": 4,
+                    "category_id": 2,
+                    "name": "Phones",
+                    "tag": null,
+                    "slug": "phones",
+                    "desc": null,
+                    "locale": "en"
+                  }
+                ]
+              }
+            ],
+            "product_details": [
+              {
+                "id": 7,
+                "product_id": 6,
+                "color_id": null,
+                "color_data": null,
+                "size_id": null,
+                "size_data": null,
+                "features": null,
+                "quantity": 4,
+                "limit_num": 2,
+                "price": 100,
+                "offer_price": 80,
+                "rate_avg_for_provider": 0,
+                "rate_avg_for_client": 0,
+                "code": null,
+                "deleted_at": null,
+                "created_at": "2026-12-06T21:38:09.000000Z",
+                "updated_at": "2026-12-06T21:38:09.000000Z"
+              }
+            ],
+            "media": [],
+            "translations": [
+              {
+                "id": 12,
+                "product_id": 6,
+                "name": "منتج التحقق",
+                "desc": "وصف",
+                "locale": "ar"
+              },
+              {
+                "id": 11,
+                "product_id": 6,
+                "name": "Verify Product Revised",
+                "desc": "Revised",
+                "locale": "en"
+              }
+            ]
+          },
+          "is_child": true,
+          "verification_status": "pending",
+          "changes": [],
+          "pending_child": null,
+          "has_pending_children": false
+        },
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "rejection_reason": [
+            "The rejection reason field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "rejection_reason": [
+            "rejection reason مطلوب."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "notes": [
+            "The حقل الملاحظات must not be greater than 1000 characters."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "50"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "49"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "Product update has been rejected"
+      },
+      "sideEffects": [
+        {
+          "host": "fcm.googleapis.com",
+          "method": "POST",
+          "path": "/v1/projects/ewanapp-119ff/messages:send",
+          "body": {
+            "message": {
+              "token": "",
+              "notification": {
+                "title": "Product Verification Rejected",
+                "body": "Blurry photos"
+              },
+              "apns": {
+                "payload": {
+                  "aps": {
+                    "sound": "notification_sound.mp3",
+                    "channel_id": "home_food"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "48"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "product": {
+            "id": 6,
+            "provider_id": 10,
+            "is_active": true,
+            "ordering": null,
+            "number_of_request_for_provider": 0,
+            "number_of_request_for_client": 0,
+            "added_by_id": null,
+            "rate_avg_for_provider": 0,
+            "rate_avg_for_client": 0,
+            "code": "VER-S038",
+            "deleted_at": null,
+            "created_at": "2026-12-06T21:38:09.000000Z",
+            "updated_at": "2026-12-06T21:38:12.000000Z",
+            "parent_id": 5,
+            "verification_status": "rejected",
+            "verification_date": "2026-12-06T21:38:12.000000Z",
+            "verification_comment": "Blurry photos",
+            "verified_by": 1,
+            "name": "Verify Product Revised",
+            "desc": "Revised",
+            "provider": {
+              "id": 10,
+              "full_name": "Verify Flow",
+              "email": "verify038@ewan.test",
+              "email_verified_at": null,
+              "phone_verified_at": "2026-12-06T21:38:08.000000Z",
+              "phone_code": "966",
+              "phone": "512870038",
+              "whatsapp": null,
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "cover": null,
+              "is_active": 1,
+              "is_admin_active_user": 0,
+              "is_ban": 0,
+              "ban_reason": null,
+              "reset_code": null,
+              "verified_code": null,
+              "user_type": "provider",
+              "gender": null,
+              "rate_avg": 0,
+              "referral_code": null,
+              "register_complete_step": 2,
+              "deleted_at": null,
+              "created_at": "2026-12-06T21:38:08.000000Z",
+              "updated_at": "2026-12-06T21:38:08.000000Z",
+              "role_id": null,
+              "locale": "en",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "name": "Verify Flow"
+            },
+            "parent": {
+              "id": 5,
+              "provider_id": 10,
+              "is_active": true,
+              "ordering": null,
+              "number_of_request_for_provider": 0,
+              "number_of_request_for_client": 0,
+              "added_by_id": null,
+              "rate_avg_for_provider": 0,
+              "rate_avg_for_client": 0,
+              "code": "VER-S038",
+              "deleted_at": null,
+              "created_at": "2026-12-06T21:38:09.000000Z",
+              "updated_at": "2026-12-06T21:38:09.000000Z",
+              "parent_id": null,
+              "verification_status": "verified",
+              "verification_date": null,
+              "verification_comment": null,
+              "verified_by": null,
+              "name": "Verify Product",
+              "desc": "Original",
+              "product_details": [
+                {
+                  "id": 6,
+                  "product_id": 5,
+                  "color_id": null,
+                  "color_data": null,
+                  "size_id": null,
+                  "size_data": null,
+                  "features": null,
+                  "quantity": 4,
+                  "limit_num": 2,
+                  "price": 100,
+                  "offer_price": 80,
+                  "rate_avg_for_provider": 0,
+                  "rate_avg_for_client": 0,
+                  "code": null,
+                  "deleted_at": null,
+                  "created_at": "2026-12-06T21:38:09.000000Z",
+                  "updated_at": "2026-12-06T21:38:09.000000Z"
+                }
+              ],
+              "categories": [
+                {
+                  "id": 2,
+                  "is_active": 1,
+                  "parent_id": 1,
+                  "ordering": 1,
+                  "added_by_id": 1,
+                  "provider_add_product": 1,
+                  "have_color": 1,
+                  "have_size": 0,
+                  "deleted_at": null,
+                  "created_at": "2025-03-01T06:00:00.000000Z",
+                  "updated_at": "2025-03-01T06:00:00.000000Z",
+                  "name": "Phones",
+                  "slug": "phones",
+                  "desc": null,
+                  "pivot": {
+                    "product_id": 5,
+                    "category_id": 2
+                  },
+                  "translations": [
+                    {
+                      "id": 3,
+                      "category_id": 2,
+                      "name": "جوالات",
+                      "tag": null,
+                      "slug": "phones",
+                      "desc": null,
+                      "locale": "ar"
+                    },
+                    {
+                      "id": 4,
+                      "category_id": 2,
+                      "name": "Phones",
+                      "tag": null,
+                      "slug": "phones",
+                      "desc": null,
+                      "locale": "en"
+                    }
+                  ]
+                }
+              ],
+              "media": [],
+              "translations": [
+                {
+                  "id": 9,
+                  "product_id": 5,
+                  "name": "منتج التحقق",
+                  "desc": "وصف",
+                  "locale": "ar"
+                },
+                {
+                  "id": 10,
+                  "product_id": 5,
+                  "name": "Verify Product",
+                  "desc": "Original",
+                  "locale": "en"
+                }
+              ]
+            },
+            "children": [],
+            "categories": [
+              {
+                "id": 2,
+                "is_active": 1,
+                "parent_id": 1,
+                "ordering": 1,
+                "added_by_id": 1,
+                "provider_add_product": 1,
+                "have_color": 1,
+                "have_size": 0,
+                "deleted_at": null,
+                "created_at": "2025-03-01T06:00:00.000000Z",
+                "updated_at": "2025-03-01T06:00:00.000000Z",
+                "name": "Phones",
+                "slug": "phones",
+                "desc": null,
+                "pivot": {
+                  "product_id": 6,
+                  "category_id": 2
+                },
+                "translations": [
+                  {
+                    "id": 3,
+                    "category_id": 2,
+                    "name": "جوالات",
+                    "tag": null,
+                    "slug": "phones",
+                    "desc": null,
+                    "locale": "ar"
+                  },
+                  {
+                    "id": 4,
+                    "category_id": 2,
+                    "name": "Phones",
+                    "tag": null,
+                    "slug": "phones",
+                    "desc": null,
+                    "locale": "en"
+                  }
+                ]
+              }
+            ],
+            "product_details": [
+              {
+                "id": 7,
+                "product_id": 6,
+                "color_id": null,
+                "color_data": null,
+                "size_id": null,
+                "size_data": null,
+                "features": null,
+                "quantity": 4,
+                "limit_num": 2,
+                "price": 100,
+                "offer_price": 80,
+                "rate_avg_for_provider": 0,
+                "rate_avg_for_client": 0,
+                "code": null,
+                "deleted_at": null,
+                "created_at": "2026-12-06T21:38:09.000000Z",
+                "updated_at": "2026-12-06T21:38:09.000000Z"
+              }
+            ],
+            "media": [],
+            "translations": [
+              {
+                "id": 12,
+                "product_id": 6,
+                "name": "منتج التحقق",
+                "desc": "وصف",
+                "locale": "ar"
+              },
+              {
+                "id": 11,
+                "product_id": 6,
+                "name": "Verify Product Revised",
+                "desc": "Revised",
+                "locale": "en"
+              }
+            ]
+          },
+          "is_child": true,
+          "verification_status": "rejected",
+          "changes": [],
+          "pending_child": null,
+          "has_pending_children": false
+        },
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "47"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "total_pending": 2,
+          "new_products_pending": 1,
+          "updates_pending": 1,
+          "total_verified_today": 0,
+          "total_rejected_today": 1
+        },
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 7,
+          "name_ar": "منتج التحقق",
+          "name_en": "Verify Product Second",
+          "desc_ar": "وصف",
+          "desc_en": "Second try",
+          "code": "VER-S038",
+          "media": [],
+          "categories": [
+            {
+              "id": 2,
+              "is_active": true,
+              "provider_add_product": true,
+              "have_size": false,
+              "have_color": true,
+              "parent": {
+                "id": 1,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": null,
+                "ordering": 1,
+                "label": "Electronics",
+                "slug": "electronics",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 1,
+                "count_of_products": 0
+              },
+              "ordering": 1,
+              "label": "Phones",
+              "slug": "phones",
+              "desc": null,
+              "tag": null,
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 0,
+              "count_of_products": 6
+            }
+          ],
+          "product_details": [
+            {
+              "id": 8,
+              "price": 100,
+              "offer_price": 80,
+              "currency": "SAR",
+              "quantity": 4,
+              "color": null,
+              "size": null,
+              "limit_num": 2,
+              "media": []
+            }
+          ],
+          "has_pending_update": false,
+          "pending_child_id": null,
+          "is_parent": false
+        },
+        "message": "Changes submitted for verification",
+        "verification_required": true,
+        "changed_fields": {
+          "basic_info": {
+            "label": "Basic Information",
+            "fields": [
+              "en.name",
+              "en.desc"
+            ]
+          }
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "46"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "Product update has been verified and applied successfully"
+      },
+      "sideEffects": [
+        {
+          "host": "fcm.googleapis.com",
+          "method": "POST",
+          "path": "/v1/projects/ewanapp-119ff/messages:send",
+          "body": {
+            "message": {
+              "token": "",
+              "notification": {
+                "title": "Product Verification Approved",
+                "body": "Looks good"
+              },
+              "apns": {
+                "payload": {
+                  "aps": {
+                    "sound": "notification_sound.mp3",
+                    "channel_id": "home_food"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "45"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "product": {
+            "id": 5,
+            "provider_id": 10,
+            "is_active": true,
+            "ordering": null,
+            "number_of_request_for_provider": 0,
+            "number_of_request_for_client": 0,
+            "added_by_id": null,
+            "rate_avg_for_provider": 0,
+            "rate_avg_for_client": 0,
+            "code": "VER-S038",
+            "deleted_at": null,
+            "created_at": "2026-12-06T21:38:09.000000Z",
+            "updated_at": "2026-12-06T21:38:13.000000Z",
+            "parent_id": null,
+            "verification_status": "verified",
+            "verification_date": "2026-12-06T18:38:13.000000Z",
+            "verification_comment": "Looks good",
+            "verified_by": null,
+            "name": "Verify Product Second",
+            "desc": "Second try",
+            "provider": {
+              "id": 10,
+              "full_name": "Verify Flow",
+              "email": "verify038@ewan.test",
+              "email_verified_at": null,
+              "phone_verified_at": "2026-12-06T21:38:08.000000Z",
+              "phone_code": "966",
+              "phone": "512870038",
+              "whatsapp": null,
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "cover": null,
+              "is_active": 1,
+              "is_admin_active_user": 0,
+              "is_ban": 0,
+              "ban_reason": null,
+              "reset_code": null,
+              "verified_code": null,
+              "user_type": "provider",
+              "gender": null,
+              "rate_avg": 0,
+              "referral_code": null,
+              "register_complete_step": 2,
+              "deleted_at": null,
+              "created_at": "2026-12-06T21:38:08.000000Z",
+              "updated_at": "2026-12-06T21:38:08.000000Z",
+              "role_id": null,
+              "locale": "en",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "name": "Verify Flow"
+            },
+            "parent": null,
+            "children": [
+              {
+                "id": 6,
+                "provider_id": 10,
+                "is_active": true,
+                "ordering": null,
+                "number_of_request_for_provider": 0,
+                "number_of_request_for_client": 0,
+                "added_by_id": null,
+                "rate_avg_for_provider": 0,
+                "rate_avg_for_client": 0,
+                "code": "VER-S038",
+                "deleted_at": null,
+                "created_at": "2026-12-06T21:38:09.000000Z",
+                "updated_at": "2026-12-06T21:38:12.000000Z",
+                "parent_id": 5,
+                "verification_status": "rejected",
+                "verification_date": "2026-12-06T21:38:12.000000Z",
+                "verification_comment": "Blurry photos",
+                "verified_by": 1,
+                "name": "Verify Product Revised",
+                "desc": "Revised",
+                "product_details": [
+                  {
+                    "id": 7,
+                    "product_id": 6,
+                    "color_id": null,
+                    "color_data": null,
+                    "size_id": null,
+                    "size_data": null,
+                    "features": null,
+                    "quantity": 4,
+                    "limit_num": 2,
+                    "price": 100,
+                    "offer_price": 80,
+                    "rate_avg_for_provider": 0,
+                    "rate_avg_for_client": 0,
+                    "code": null,
+                    "deleted_at": null,
+                    "created_at": "2026-12-06T21:38:09.000000Z",
+                    "updated_at": "2026-12-06T21:38:09.000000Z"
+                  }
+                ],
+                "categories": [
+                  {
+                    "id": 2,
+                    "is_active": 1,
+                    "parent_id": 1,
+                    "ordering": 1,
+                    "added_by_id": 1,
+                    "provider_add_product": 1,
+                    "have_color": 1,
+                    "have_size": 0,
+                    "deleted_at": null,
+                    "created_at": "2025-03-01T06:00:00.000000Z",
+                    "updated_at": "2025-03-01T06:00:00.000000Z",
+                    "name": "Phones",
+                    "slug": "phones",
+                    "desc": null,
+                    "pivot": {
+                      "product_id": 6,
+                      "category_id": 2
+                    },
+                    "translations": [
+                      {
+                        "id": 3,
+                        "category_id": 2,
+                        "name": "جوالات",
+                        "tag": null,
+                        "slug": "phones",
+                        "desc": null,
+                        "locale": "ar"
+                      },
+                      {
+                        "id": 4,
+                        "category_id": 2,
+                        "name": "Phones",
+                        "tag": null,
+                        "slug": "phones",
+                        "desc": null,
+                        "locale": "en"
+                      }
+                    ]
+                  }
+                ],
+                "translations": [
+                  {
+                    "id": 12,
+                    "product_id": 6,
+                    "name": "منتج التحقق",
+                    "desc": "وصف",
+                    "locale": "ar"
+                  },
+                  {
+                    "id": 11,
+                    "product_id": 6,
+                    "name": "Verify Product Revised",
+                    "desc": "Revised",
+                    "locale": "en"
+                  }
+                ]
+              }
+            ],
+            "categories": [
+              {
+                "id": 2,
+                "is_active": 1,
+                "parent_id": 1,
+                "ordering": 1,
+                "added_by_id": 1,
+                "provider_add_product": 1,
+                "have_color": 1,
+                "have_size": 0,
+                "deleted_at": null,
+                "created_at": "2025-03-01T06:00:00.000000Z",
+                "updated_at": "2025-03-01T06:00:00.000000Z",
+                "name": "Phones",
+                "slug": "phones",
+                "desc": null,
+                "pivot": {
+                  "product_id": 5,
+                  "category_id": 2
+                },
+                "translations": [
+                  {
+                    "id": 3,
+                    "category_id": 2,
+                    "name": "جوالات",
+                    "tag": null,
+                    "slug": "phones",
+                    "desc": null,
+                    "locale": "ar"
+                  },
+                  {
+                    "id": 4,
+                    "category_id": 2,
+                    "name": "Phones",
+                    "tag": null,
+                    "slug": "phones",
+                    "desc": null,
+                    "locale": "en"
+                  }
+                ]
+              }
+            ],
+            "product_details": [
+              {
+                "id": 6,
+                "product_id": 5,
+                "color_id": null,
+                "color_data": null,
+                "size_id": null,
+                "size_data": null,
+                "features": null,
+                "quantity": 4,
+                "limit_num": 2,
+                "price": 100,
+                "offer_price": 80,
+                "rate_avg_for_provider": 0,
+                "rate_avg_for_client": 0,
+                "code": null,
+                "deleted_at": null,
+                "created_at": "2026-12-06T21:38:09.000000Z",
+                "updated_at": "2026-12-06T21:38:09.000000Z"
+              }
+            ],
+            "media": [],
+            "translations": [
+              {
+                "id": 9,
+                "product_id": 5,
+                "name": "منتج التحقق",
+                "desc": "وصف",
+                "locale": "ar"
+              },
+              {
+                "id": 10,
+                "product_id": 5,
+                "name": "Verify Product Second",
+                "desc": "Second try",
+                "locale": "en"
+              }
+            ]
+          },
+          "is_child": false,
+          "verification_status": "verified",
+          "changes": [],
+          "pending_child": null,
+          "has_pending_children": false
+        },
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "44"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "43"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "Product has been rejected"
+      },
+      "sideEffects": [
+        {
+          "host": "fcm.googleapis.com",
+          "method": "POST",
+          "path": "/v1/projects/ewanapp-119ff/messages:send",
+          "body": {
+            "message": {
+              "token": "",
+              "notification": {
+                "title": "Product Verification Rejected",
+                "body": "Not allowed"
+              },
+              "apns": {
+                "payload": {
+                  "aps": {
+                    "sound": "notification_sound.mp3",
+                    "channel_id": "home_food"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "42"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "Product has been verified successfully"
+      },
+      "sideEffects": [
+        {
+          "host": "fcm.googleapis.com",
+          "method": "POST",
+          "path": "/v1/projects/ewanapp-119ff/messages:send",
+          "body": {
+            "message": {
+              "token": "",
+              "notification": {
+                "title": "Product Verification Approved",
+                "body": "Your product has been verified and is now live."
+              },
+              "apns": {
+                "payload": {
+                  "aps": {
+                    "sound": "notification_sound.mp3",
+                    "channel_id": "home_food"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "41"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "total_pending": 2,
+          "new_products_pending": 1,
+          "updates_pending": 1,
+          "total_verified_today": 1,
+          "total_rejected_today": 1
+        },
+        "message": ""
+      },
+      "sideEffects": []
+    }
+  ]
+}

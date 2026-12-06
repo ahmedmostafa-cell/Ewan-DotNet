@@ -138,6 +138,25 @@ public static class RequestInputReader
     /// <summary>PHP keeps the client file name after the last <c>/</c> or <c>\</c>.</summary>
     private static string BaseName(string fileName) => fileName[(fileName.LastIndexOfAny(['/', '\\']) + 1)..];
 
+    /// <summary>Eloquent's <c>json</c> cast: <c>json_decode($value, true)</c>, null for null or invalid JSON.</summary>
+    internal static object? JsonColumn(string? json)
+    {
+        if (json is null)
+        {
+            return null;
+        }
+
+        try
+        {
+            using var document = JsonDocument.Parse(json);
+            return Convert(document.RootElement);
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
     private static object? Convert(JsonElement element)
     {
         switch (element.ValueKind)
