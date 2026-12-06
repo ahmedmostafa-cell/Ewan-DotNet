@@ -1,0 +1,421 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-06",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "ar.name": [
+            "The field dashboard.ar.name field is required."
+          ],
+          "en.name": [
+            "The field dashboard.en.name field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "icon": [
+            "يجب أن يكون icon نصاً."
+          ],
+          "key": [
+            "يجب أن يكون key نصاً."
+          ],
+          "ar.name": [
+            "يجب أن يكون عدد حروف النّص  الاسم باللغة العربية بين 3 و 250."
+          ],
+          "en.name": [
+            "يجب أن يكون  الاسم باللغة الآنجليزية نصاً.",
+            "يجب أن يكون عدد حروف النّص  الاسم باللغة الآنجليزية بين 3 و 250."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "dashboard/admin.PermissionLabel.created"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 3,
+            "key": "marketing",
+            "icon": "fa-tag",
+            "created_at": "2026-12-06",
+            "ar": {
+              "name": "التسويق"
+            },
+            "en": {
+              "name": "Marketing"
+            }
+          },
+          {
+            "id": 1,
+            "key": "settings",
+            "icon": "fa-cog",
+            "created_at": "2025-03-01",
+            "ar": {
+              "name": "الإعدادات"
+            },
+            "en": {
+              "name": "Settings"
+            }
+          },
+          {
+            "id": 2,
+            "key": "users",
+            "icon": "fa-users",
+            "created_at": "2025-03-01",
+            "ar": {
+              "name": "المستخدمين"
+            },
+            "en": {
+              "name": "Users"
+            }
+          }
+        ],
+        "message": "",
+        "status": "success"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 3,
+            "key": "marketing",
+            "icon": "fa-tag",
+            "created_at": "2026-12-06",
+            "ar": {
+              "name": "التسويق"
+            },
+            "en": {
+              "name": "Marketing"
+            }
+          },
+          {
+            "id": 1,
+            "key": "settings",
+            "icon": "fa-cog",
+            "created_at": "2025-03-01",
+            "ar": {
+              "name": "الإعدادات"
+            },
+            "en": {
+              "name": "Settings"
+            }
+          },
+          {
+            "id": 2,
+            "key": "users",
+            "icon": "fa-users",
+            "created_at": "2025-03-01",
+            "ar": {
+              "name": "المستخدمين"
+            },
+            "en": {
+              "name": "Users"
+            }
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/permission_label?page=1",
+          "last": "http://ewan.test/api/dashboard/permission_label?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/permission_label?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/permission_label",
+          "per_page": 25,
+          "to": 3,
+          "total": 3
+        },
+        "message": "",
+        "status": "success"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "data": {
+          "id": 3,
+          "key": "marketing",
+          "icon": "fa-tag",
+          "created_at": "2026-12-06",
+          "ar": {
+            "name": "التسويق"
+          },
+          "en": {
+            "name": "Marketing"
+          }
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "ar.name": [
+            "The field dashboard.ar.name field is required."
+          ],
+          "en.name": [
+            "The field dashboard.en.name field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "dashboard/admin.PermissionLabel.updated"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "data": {
+          "id": 3,
+          "key": "marketing",
+          "icon": "fa-tag",
+          "created_at": "2026-12-06",
+          "ar": {
+            "name": "التسويق الرقمي"
+          },
+          "en": {
+            "name": "Digital marketing"
+          }
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "50"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "dashboard/admin.PermissionLabel.updated"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "49"
+      },
+      "body": {
+        "data": {
+          "id": 3,
+          "key": "digital",
+          "icon": null,
+          "created_at": "2026-12-06",
+          "ar": {
+            "name": "تسويق"
+          },
+          "en": {
+            "name": "Digital"
+          }
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "48"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "dashboard/admin.PermissionLabel.destroy"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "47"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "46"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "45"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "ar.name": [
+            "The field dashboard.ar.name field is required."
+          ],
+          "en.name": [
+            "The field dashboard.en.name field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "44"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    }
+  ]
+}

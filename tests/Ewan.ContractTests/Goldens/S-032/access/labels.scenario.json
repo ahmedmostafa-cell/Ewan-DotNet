@@ -1,0 +1,220 @@
+{
+  "story": "S-032",
+  "routeId": "POST /api/dashboard/permission_label",
+  "name": "labels",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "errors",
+    "data.key",
+    "data.icon",
+    "data.ar",
+    "data.en",
+    "data.0.key",
+    "data.0.icon",
+    "data.0.ar",
+    "data.0.en"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/dashboard/permission_label",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/permission_label",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "icon": 5,
+        "key": [
+          "k"
+        ],
+        "ar": {
+          "name": "اب"
+        },
+        "en": {
+          "name": 7
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/permission_label",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "icon": "fa-tag",
+        "key": "marketing",
+        "ar": {
+          "name": "التسويق"
+        },
+        "en": {
+          "name": "Marketing"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/permission_label_not_paginated",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "captures": {
+        "lid": "data.0.id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/permission_label",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/permission_label/{{lid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/permission_label/{{lid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/permission_label/{{lid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "ar": {
+          "name": "التسويق الرقمي"
+        },
+        "en": {
+          "name": "Digital marketing"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/permission_label/{{lid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dashboard/permission_label/{{lid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "icon": null,
+        "key": "digital",
+        "ar": {
+          "name": "تسويق"
+        },
+        "en": {
+          "name": "Digital"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/permission_label/{{lid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/permission_label/{{lid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/permission_label/{{lid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/permission_label/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "ar": {
+          "name": "غير موجود"
+        },
+        "en": {
+          "name": "Missing"
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/permission_label/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/permission_label/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    }
+  ]
+}

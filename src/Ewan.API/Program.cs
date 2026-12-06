@@ -59,6 +59,7 @@ app.MapProviderAuth();
 app.MapProviderAccount();
 app.MapStaff();
 app.MapAccess();
+app.MapPermissionCatalog();
 
 await app.RunAsync().ConfigureAwait(false);
 

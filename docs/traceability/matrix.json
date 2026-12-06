@@ -655,7 +655,10 @@
     {
       "id": "route:DELETE /api/dashboard/permission_category/{permission_category}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-032/access/categories",
+        "test:PermissionCatalogEndpointTests.Categories_move_between_labels_list_their_permissions_and_refuse_deletes_while_in_use"
+      ],
       "owner": "S-032",
       "source": "Api/Dashboard/Permission/PermissionCategoryController@destroy",
       "description": "DELETE /api/dashboard/permission_category/{permission_category} behaves as Laravel (all branches)"
@@ -663,7 +666,10 @@
     {
       "id": "route:DELETE /api/dashboard/permission_label/{permission_label}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-032/access/labels",
+        "test:PermissionCatalogEndpointTests.Labels_keep_unsent_fields_go_last_in_the_side_bar_and_refuse_deletes_while_in_use"
+      ],
       "owner": "S-032",
       "source": "Api/Dashboard/Permission/PermissionLabelController@destroy",
       "description": "DELETE /api/dashboard/permission_label/{permission_label} behaves as Laravel (all branches)"
@@ -1792,7 +1798,10 @@
     {
       "id": "route:GET /api/dashboard/permission_category",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-032/access/categories",
+        "test:PermissionCatalogEndpointTests.Categories_move_between_labels_list_their_permissions_and_refuse_deletes_while_in_use"
+      ],
       "owner": "S-032",
       "source": "Api/Dashboard/Permission/PermissionCategoryController@index",
       "description": "GET /api/dashboard/permission_category behaves as Laravel (all branches)"
@@ -1800,7 +1809,10 @@
     {
       "id": "route:GET /api/dashboard/permission_category/{permission_category}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-032/access/categories",
+        "test:PermissionCatalogEndpointTests.Categories_move_between_labels_list_their_permissions_and_refuse_deletes_while_in_use"
+      ],
       "owner": "S-032",
       "source": "Api/Dashboard/Permission/PermissionCategoryController@show",
       "description": "GET /api/dashboard/permission_category/{permission_category} behaves as Laravel (all branches)"
@@ -1808,7 +1820,10 @@
     {
       "id": "route:GET /api/dashboard/permission_category_not_paginated",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-032/access/categories",
+        "test:PermissionCatalogEndpointTests.Categories_move_between_labels_list_their_permissions_and_refuse_deletes_while_in_use"
+      ],
       "owner": "S-032",
       "source": "Api/Dashboard/Permission/PermissionCategoryController@indexNotPaginated",
       "description": "GET /api/dashboard/permission_category_not_paginated behaves as Laravel (all branches)"
@@ -1816,7 +1831,10 @@
     {
       "id": "route:GET /api/dashboard/permission_label",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-032/access/labels",
+        "test:PermissionCatalogEndpointTests.Labels_keep_unsent_fields_go_last_in_the_side_bar_and_refuse_deletes_while_in_use"
+      ],
       "owner": "S-032",
       "source": "Api/Dashboard/Permission/PermissionLabelController@index",
       "description": "GET /api/dashboard/permission_label behaves as Laravel (all branches)"
@@ -1824,7 +1842,10 @@
     {
       "id": "route:GET /api/dashboard/permission_label/{permission_label}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-032/access/labels",
+        "test:PermissionCatalogEndpointTests.Labels_keep_unsent_fields_go_last_in_the_side_bar_and_refuse_deletes_while_in_use"
+      ],
       "owner": "S-032",
       "source": "Api/Dashboard/Permission/PermissionLabelController@show",
       "description": "GET /api/dashboard/permission_label/{permission_label} behaves as Laravel (all branches)"
@@ -1832,7 +1853,10 @@
     {
       "id": "route:GET /api/dashboard/permission_label_not_paginated",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-032/access/labels",
+        "test:PermissionCatalogEndpointTests.Labels_keep_unsent_fields_go_last_in_the_side_bar_and_refuse_deletes_while_in_use"
+      ],
       "owner": "S-032",
       "source": "Api/Dashboard/Permission/PermissionLabelController@indexNotPaginated",
       "description": "GET /api/dashboard/permission_label_not_paginated behaves as Laravel (all branches)"
@@ -3190,7 +3214,10 @@
     {
       "id": "route:POST /api/dashboard/permission_category",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-032/access/categories",
+        "test:PermissionCatalogEndpointTests.Categories_move_between_labels_list_their_permissions_and_refuse_deletes_while_in_use"
+      ],
       "owner": "S-032",
       "source": "Api/Dashboard/Permission/PermissionCategoryController@store",
       "description": "POST /api/dashboard/permission_category behaves as Laravel (all branches)"
@@ -3198,7 +3225,10 @@
     {
       "id": "route:POST /api/dashboard/permission_label",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-032/access/labels",
+        "test:PermissionCatalogEndpointTests.Labels_keep_unsent_fields_go_last_in_the_side_bar_and_refuse_deletes_while_in_use"
+      ],
       "owner": "S-032",
       "source": "Api/Dashboard/Permission/PermissionLabelController@store",
       "description": "POST /api/dashboard/permission_label behaves as Laravel (all branches)"
@@ -3853,7 +3883,10 @@
     {
       "id": "route:PUT /api/dashboard/permission_category/{permission_category}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-032/access/categories",
+        "test:PermissionCatalogEndpointTests.Categories_move_between_labels_list_their_permissions_and_refuse_deletes_while_in_use"
+      ],
       "owner": "S-032",
       "source": "Api/Dashboard/Permission/PermissionCategoryController@update",
       "description": "PUT /api/dashboard/permission_category/{permission_category} behaves as Laravel (all branches)"
@@ -3861,7 +3894,10 @@
     {
       "id": "route:PUT /api/dashboard/permission_label/{permission_label}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-032/access/labels",
+        "test:PermissionCatalogEndpointTests.Labels_keep_unsent_fields_go_last_in_the_side_bar_and_refuse_deletes_while_in_use"
+      ],
       "owner": "S-032",
       "source": "Api/Dashboard/Permission/PermissionLabelController@update",
       "description": "PUT /api/dashboard/permission_label/{permission_label} behaves as Laravel (all branches)"
