@@ -694,7 +694,10 @@
     {
       "id": "route:DELETE /api/dashboard/products/images/{image}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-036/products/dashboard-products",
+        "test:DashboardProductEndpointTests.Orders_and_ratings_feed_the_counts_and_deletes_remove_files"
+      ],
       "owner": "S-036",
       "source": "Api/Dashboard/Product/ProductController@deleteProductDetailsImage",
       "description": "DELETE /api/dashboard/products/images/{image} behaves as Laravel (all branches)"
@@ -702,7 +705,10 @@
     {
       "id": "route:DELETE /api/dashboard/products/{product}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-036/products/dashboard-products",
+        "test:DashboardProductEndpointTests.Orders_and_ratings_feed_the_counts_and_deletes_remove_files"
+      ],
       "owner": "S-036",
       "source": "Api/Dashboard/Product/ProductController@destroy",
       "description": "DELETE /api/dashboard/products/{product} behaves as Laravel (all branches)"
@@ -710,7 +716,10 @@
     {
       "id": "route:DELETE /api/dashboard/products/{product}/details/{detail}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-036/products/dashboard-products",
+        "test:DashboardProductEndpointTests.Orders_and_ratings_feed_the_counts_and_deletes_remove_files"
+      ],
       "owner": "S-036",
       "source": "Api/Dashboard/Product/ProductController@deleteProductDetail",
       "description": "DELETE /api/dashboard/products/{product}/details/{detail} behaves as Laravel (all branches)"
@@ -1403,7 +1412,10 @@
     {
       "id": "route:GET /api/dashboard/category/{id}/products",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-036/products/dashboard-products",
+        "test:DashboardProductEndpointTests.Lists_filter_and_sort_known_rows_and_print_every_feature_format"
+      ],
       "owner": "S-036",
       "source": "Api/Dashboard/Product/ProductController@products",
       "description": "GET /api/dashboard/category/{id}/products behaves as Laravel (all branches)"
@@ -1934,7 +1946,10 @@
     {
       "id": "route:GET /api/dashboard/products",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-036/products/dashboard-products",
+        "test:DashboardProductEndpointTests.Lists_filter_and_sort_known_rows_and_print_every_feature_format"
+      ],
       "owner": "S-036",
       "source": "Api/Dashboard/Product/ProductController@index",
       "description": "GET /api/dashboard/products behaves as Laravel (all branches)"
@@ -1942,7 +1957,10 @@
     {
       "id": "route:GET /api/dashboard/products/{product}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-036/products/dashboard-products",
+        "test:DashboardProductEndpointTests.Lists_filter_and_sort_known_rows_and_print_every_feature_format"
+      ],
       "owner": "S-036",
       "source": "Api/Dashboard/Product/ProductController@show",
       "description": "GET /api/dashboard/products/{product} behaves as Laravel (all branches)"
@@ -1950,7 +1968,10 @@
     {
       "id": "route:GET /api/dashboard/products_without_paginate",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-036/products/dashboard-products",
+        "test:DashboardProductEndpointTests.Lists_filter_and_sort_known_rows_and_print_every_feature_format"
+      ],
       "owner": "S-036",
       "source": "Api/Dashboard/Product/ProductController@productsWithoutPaginate",
       "description": "GET /api/dashboard/products_without_paginate behaves as Laravel (all branches)"
@@ -1981,7 +2002,10 @@
     {
       "id": "route:GET /api/dashboard/provider/{provider}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-036/products/dashboard-provider",
+        "test:DashboardProductEndpointTests.Provider_store_update_show_and_products"
+      ],
       "owner": "S-036",
       "source": "Api/Dashboard/Provider/ProviderController@show",
       "description": "GET /api/dashboard/provider/{provider} behaves as Laravel (all branches)"
@@ -1997,7 +2021,10 @@
     {
       "id": "route:GET /api/dashboard/provider_products/{id}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-036/products/dashboard-provider",
+        "test:DashboardProductEndpointTests.Provider_store_update_show_and_products"
+      ],
       "owner": "S-036",
       "source": "Api/Dashboard/Provider/ProviderController@products",
       "description": "GET /api/dashboard/provider_products/{id} behaves as Laravel (all branches)"
@@ -2762,7 +2789,10 @@
     {
       "id": "route:PATCH /api/dashboard/products/{product}/details/{detail}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-036/products/dashboard-products",
+        "test:DashboardProductEndpointTests.Orders_and_ratings_feed_the_counts_and_deletes_remove_files"
+      ],
       "owner": "S-036",
       "source": "Api/Dashboard/Product/ProductController@updateQuantity",
       "description": "PATCH /api/dashboard/products/{product}/details/{detail} behaves as Laravel (all branches)"
@@ -3336,7 +3366,10 @@
     {
       "id": "route:POST /api/dashboard/products",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-036/products/dashboard-products",
+        "test:DashboardProductEndpointTests.Store_with_variant_media_then_updates_replace_and_add"
+      ],
       "owner": "S-036",
       "source": "Api/Dashboard/Product/ProductController@store",
       "description": "POST /api/dashboard/products behaves as Laravel (all branches)"
@@ -3344,7 +3377,10 @@
     {
       "id": "route:POST /api/dashboard/provider",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-036/products/dashboard-provider",
+        "test:DashboardProductEndpointTests.Provider_store_update_show_and_products"
+      ],
       "owner": "S-036",
       "source": "Api/Dashboard/Provider/ProviderController@store",
       "description": "POST /api/dashboard/provider behaves as Laravel (all branches)"
@@ -4018,7 +4054,10 @@
     {
       "id": "route:PUT /api/dashboard/products/{product}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-036/products/dashboard-products",
+        "test:DashboardProductEndpointTests.Store_with_variant_media_then_updates_replace_and_add"
+      ],
       "owner": "S-036",
       "source": "Api/Dashboard/Product/ProductController@update",
       "description": "PUT /api/dashboard/products/{product} behaves as Laravel (all branches)"
@@ -4026,7 +4065,10 @@
     {
       "id": "route:PUT /api/dashboard/provider/{provider}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-036/products/dashboard-provider",
+        "test:DashboardProductEndpointTests.Provider_store_update_show_and_products"
+      ],
       "owner": "S-036",
       "source": "Api/Dashboard/Provider/ProviderController@update",
       "description": "PUT /api/dashboard/provider/{provider} behaves as Laravel (all branches)"

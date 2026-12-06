@@ -65,6 +65,7 @@ app.MapPermissionCatalog();
 app.MapDashboardPeople();
 app.MapProviderProducts();
 app.MapOwnProducts();
+app.MapDashboardProducts();
 
 await app.RunAsync().ConfigureAwait(false);
 

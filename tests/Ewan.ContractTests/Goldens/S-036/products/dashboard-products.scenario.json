@@ -1,0 +1,643 @@
+{
+  "story": "S-036",
+  "routeId": "route:GET /api/dashboard/products",
+  "name": "dashboard-products",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "messages",
+    "errors"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/dashboard/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "provider_id": 1,
+        "category_ids": [
+          2
+        ],
+        "product_details": [
+          {
+            "quantity": 4
+          }
+        ],
+        "products_image": [
+          {
+            "image": null
+          }
+        ],
+        "ar": {
+          "name": "منتج بتفاصيل",
+          "desc": "وصف"
+        },
+        "en": {
+          "name": "Detailed Product",
+          "desc": "Has a detail"
+        }
+      },
+      "captures": {
+        "pid": "data.id",
+        "did": "data.product_details.0.id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/products?provider_id=6&verification_status=verified",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/products?provider_id=6&verification_status=verified",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/products?keyword=zzz-none",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/products?code=zzz-none",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/products?verification_status=verified&provider_id=6&page=2",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/products?verification_status=pending&code=P-0003",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/products?needs_verification=1&code=P-0003",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/products?needs_verification=0&code=P-0002",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/products?category_id=3",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/products?category_id=999999&code=P-0002",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/products?code=P-0003&sort=created_at&order=asc",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/products?provider_id=999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/products/{{pid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/products/{{pid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/products/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/products_without_paginate?name=Headset",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/products_without_paginate?code=P-0002",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/products_without_paginate?name=zzz-none",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/category/3/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dashboard/products/{{pid}}/details/{{did}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dashboard/products/{{pid}}/details/{{did}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "quantity": 0
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dashboard/products/{{pid}}/details/{{did}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "quantity": "x"
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dashboard/products/{{pid}}/details/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "quantity": 3
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dashboard/products/999999/details/{{did}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "quantity": 3
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dashboard/products/{{pid}}/details/{{did}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "quantity": 3
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "provider_id": 1,
+        "category_ids": "x",
+        "is_active": 5,
+        "ordering": "x",
+        "code": "ab",
+        "ar": {
+          "name": "a",
+          "desc": "b"
+        },
+        "en": {
+          "name": 5
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "provider_id": 1,
+        "category_ids": [
+          999999
+        ],
+        "ar": {
+          "name": "منتج"
+        },
+        "en": {
+          "name": "Product"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "provider_id": 1,
+        "category_ids": [
+          2,
+          4
+        ],
+        "ar": {
+          "name": "منتج"
+        },
+        "en": {
+          "name": "Product"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "provider_id": 1,
+        "category_ids": [
+          2
+        ],
+        "product_details": [
+          {}
+        ],
+        "ar": {
+          "name": "منتج"
+        },
+        "en": {
+          "name": "Product"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "provider_id": 1,
+        "category_ids": [
+          2
+        ],
+        "product_details": [
+          {
+            "media": "x"
+          }
+        ],
+        "products_image": "y"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "provider_id": 1,
+        "category_ids": [
+          2
+        ],
+        "product_details": [
+          {
+            "features": [
+              {
+                "feature_id": 999999,
+                "value_id": 999999
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "provider_id": 1,
+        "category_ids": [
+          2
+        ],
+        "is_active": 1,
+        "ordering": 3,
+        "code": "DASH-S036",
+        "ar": {
+          "name": "منتج لوحة",
+          "desc": "وصف المنتج"
+        },
+        "en": {
+          "name": "Dashboard Product",
+          "desc": "A product"
+        }
+      },
+      "captures": {
+        "new": "data.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "provider_id": 1,
+        "category_ids": [
+          2
+        ],
+        "code": "DASH-S036",
+        "ar": {
+          "name": "منتج"
+        },
+        "en": {
+          "name": "Product"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/products/{{new}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/products?code=DASH-S036",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/products/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/products/{{new}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/products/{{new}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "provider_id": 1,
+        "code": "DASH-S036",
+        "ordering": 7,
+        "is_active": 0,
+        "ar": {
+          "name": "منتج معدل"
+        },
+        "en": {
+          "name": "Edited Product"
+        }
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dashboard/products/{{new}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "provider_id": 1,
+        "code": "x"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/products/images/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/products/{{new}}/details/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/products/999999/details/{{did}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/products/{{pid}}/details/{{did}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/products/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/products/{{new}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/products/{{new}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    }
+  ]
+}

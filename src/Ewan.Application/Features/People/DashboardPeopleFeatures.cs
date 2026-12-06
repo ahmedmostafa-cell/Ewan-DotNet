@@ -361,21 +361,8 @@ public sealed class DashboardPeopleHandlers(IAppDb db, LaravelUploads uploads, I
     private async Task<ClientDetail> DetailAsync(User user, CancellationToken cancellationToken) =>
         new((await ViewsAsync([user], cancellationToken).ConfigureAwait(false))[0], user.Lat, user.Lng, user.LocationDescription);
 
-    /// <summary><c>SimpleClientResource</c> data: orders counted as client for a client, as provider otherwise.</summary>
-    private async Task<IReadOnlyList<ClientView>> ViewsAsync(IReadOnlyList<User> users, CancellationToken cancellationToken)
-    {
-        var ids = users.Select(u => u.Id).ToList();
-        var asClient = await db.Orders.AsNoTracking().Where(o => ids.Contains(o.UserId)).GroupBy(o => o.UserId).Select(g => new { g.Key, Count = g.Count() })
-            .ToDictionaryAsync(x => x.Key, x => x.Count, cancellationToken).ConfigureAwait(false);
-        var asProvider = await db.Orders.AsNoTracking().Where(o => ids.Contains(o.ProviderUserId)).GroupBy(o => o.ProviderUserId)
-            .Select(g => new { g.Key, Count = g.Count() }).ToDictionaryAsync(x => x.Key, x => x.Count, cancellationToken).ConfigureAwait(false);
-        var countryIds = users.Select(u => u.CountryId).OfType<long>().Distinct().ToList();
-        var countries = (await db.Countries.AsNoTracking().Include(c => c.Translations).Where(c => countryIds.Contains(c.Id)).ToListAsync(cancellationToken)
-            .ConfigureAwait(false)).ToDictionary(c => c.Id, CountryView.From);
-        return users.Select(u => new ClientView(u.Id, u.FullName, u.Email, u.PhoneCode, u.Phone, u.AvatarFile,
-            (u.AccountType == AccountTypes.Client ? asClient : asProvider).GetValueOrDefault(u.Id), u.AccountType, u.IsActive,
-            countries.GetValueOrDefault(u.CountryId ?? 0))).ToList();
-    }
+    private Task<IReadOnlyList<ClientView>> ViewsAsync(IReadOnlyList<User> users, CancellationToken cancellationToken) =>
+        PeopleViews.LoadAsync(db, users, cancellationToken);
 
     private static async Task<bool> NotTakenAsync(IQueryable<User> users, System.Linq.Expressions.Expression<Func<User, bool>> taken, CancellationToken cancellationToken) =>
         !await users.AnyAsync(taken, cancellationToken).ConfigureAwait(false);

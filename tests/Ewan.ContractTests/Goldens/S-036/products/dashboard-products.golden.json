@@ -1,0 +1,3084 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-06",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 5,
+          "code": null,
+          "size_guide": null,
+          "rate_avg": 0,
+          "number_of_orders": 0,
+          "is_active": false,
+          "ordering": 0,
+          "provider": {
+            "id": 1,
+            "full_name": "Super Admin",
+            "email": "super@ewan.test",
+            "phone_code": "966",
+            "phone": "500000001",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 0,
+            "user_type": "superadmin",
+            "is_active": true,
+            "country": null
+          },
+          "categories": [
+            {
+              "id": 2,
+              "is_active": true,
+              "provider_add_product": true,
+              "have_size": false,
+              "have_color": true,
+              "parent": {
+                "id": 1,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": null,
+                "ordering": 1,
+                "label": "Electronics",
+                "slug": "electronics",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 1,
+                "count_of_products": 0
+              },
+              "ordering": 1,
+              "label": "Phones",
+              "slug": "phones",
+              "desc": null,
+              "tag": null,
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 0,
+              "count_of_products": 4
+            }
+          ],
+          "product_details": [
+            {
+              "id": 6,
+              "color": null,
+              "size": null,
+              "features": null,
+              "provider": null,
+              "quantity": 4,
+              "limit_num": 0,
+              "rate_avg": 0,
+              "media": []
+            }
+          ],
+          "media": [],
+          "created_at": "2026-12-06",
+          "is_parent": true,
+          "is_child": false,
+          "verification_status": null,
+          "verification_date": null,
+          "verification_comment": null,
+          "has_pending_update": false,
+          "pending_child_id": null,
+          "ar": {
+            "name": "منتج بتفاصيل",
+            "desc": "وصف"
+          },
+          "en": {
+            "name": "Detailed Product",
+            "desc": "Has a detail"
+          }
+        },
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 2,
+            "name": "Cotton T-Shirt",
+            "desc": "100% cotton",
+            "code": "P-0002",
+            "provider": {
+              "id": 6,
+              "full_name": "Store Two Owner",
+              "email": "store2@ewan.test",
+              "phone_code": "966",
+              "phone": "500000006",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "number_of_orders": 0,
+              "user_type": "provider",
+              "is_active": true,
+              "country": {
+                "id": 1,
+                "name": "Saudi Arabia",
+                "nationality": "Saudi",
+                "currency": "SAR",
+                "slug": "saudi",
+                "continent": "asia",
+                "phone_code": "966",
+                "phone_number_limit": 9,
+                "short_name": "SA",
+                "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+                "created_at": "2025-01-01"
+              }
+            },
+            "size_guide": "http://ewan.test/storage/images/products/2/tshirtsizeguidetshirtsizeguidetshirtsize.png",
+            "is_active": true,
+            "ordering": 2,
+            "media": [
+              {
+                "id": 3,
+                "image": "http://ewan.test/storage/images/products/2/tshirtmaintshirtmaintshirtmaintshirtmain.jpg"
+              }
+            ],
+            "categories": [
+              {
+                "id": 4,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": true,
+                "have_color": true,
+                "parent": {
+                  "id": 3,
+                  "is_active": true,
+                  "provider_add_product": true,
+                  "have_size": true,
+                  "have_color": true,
+                  "parent": null,
+                  "ordering": 2,
+                  "label": "Clothes",
+                  "slug": "clothes",
+                  "desc": null,
+                  "tag": null,
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "count_of_children": 1,
+                  "count_of_products": 0
+                },
+                "ordering": 1,
+                "label": "T-Shirts",
+                "slug": "t-shirts",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 0,
+                "count_of_products": 1
+              }
+            ],
+            "product_details": [
+              {
+                "id": 3,
+                "color": {
+                  "id": 1,
+                  "name": "Black",
+                  "hex": "#000000",
+                  "image": "",
+                  "ordering": 1
+                },
+                "size": {
+                  "id": 2,
+                  "name": "Medium",
+                  "tag": "M",
+                  "desc": null,
+                  "categories": [
+                    {
+                      "id": 4,
+                      "is_active": true,
+                      "provider_add_product": true,
+                      "have_size": true,
+                      "have_color": true,
+                      "parent": {
+                        "id": 3,
+                        "is_active": true,
+                        "provider_add_product": true,
+                        "have_size": true,
+                        "have_color": true,
+                        "parent": null,
+                        "ordering": 2,
+                        "label": "Clothes",
+                        "slug": "clothes",
+                        "desc": null,
+                        "tag": null,
+                        "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                        "count_of_children": 1,
+                        "count_of_products": 0
+                      },
+                      "ordering": 1,
+                      "label": "T-Shirts",
+                      "slug": "t-shirts",
+                      "desc": null,
+                      "tag": null,
+                      "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                      "count_of_children": 0,
+                      "count_of_products": 1
+                    }
+                  ],
+                  "ordering": 2
+                },
+                "features": null,
+                "provider": null,
+                "quantity": 50,
+                "limit_num": 5,
+                "rate_avg": 0,
+                "media": []
+              }
+            ],
+            "is_verified": true,
+            "verification_date": "2025-03-01",
+            "verification_status": "verified",
+            "verification_comment": null,
+            "has_pending_update": false,
+            "is_child": false,
+            "is_parent": true,
+            "pending_child_id": null,
+            "created_at": "2025-03-01"
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/products?page=1",
+          "last": "http://ewan.test/api/dashboard/products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/products",
+          "per_page": 16,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 2,
+            "name": "تيشيرت قطن",
+            "desc": "قطن مئة بالمئة",
+            "code": "P-0002",
+            "provider": {
+              "id": 6,
+              "full_name": "Store Two Owner",
+              "email": "store2@ewan.test",
+              "phone_code": "966",
+              "phone": "500000006",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "number_of_orders": 0,
+              "user_type": "provider",
+              "is_active": true,
+              "country": {
+                "id": 1,
+                "name": "السعودية",
+                "nationality": "سعودي",
+                "currency": "ريال",
+                "slug": "saudi",
+                "continent": "asia",
+                "phone_code": "966",
+                "phone_number_limit": 9,
+                "short_name": "SA",
+                "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+                "created_at": "2025-01-01"
+              }
+            },
+            "size_guide": "http://ewan.test/storage/images/products/2/tshirtsizeguidetshirtsizeguidetshirtsize.png",
+            "is_active": true,
+            "ordering": 2,
+            "media": [
+              {
+                "id": 3,
+                "image": "http://ewan.test/storage/images/products/2/tshirtmaintshirtmaintshirtmaintshirtmain.jpg"
+              }
+            ],
+            "categories": [
+              {
+                "id": 4,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": true,
+                "have_color": true,
+                "parent": {
+                  "id": 3,
+                  "is_active": true,
+                  "provider_add_product": true,
+                  "have_size": true,
+                  "have_color": true,
+                  "parent": null,
+                  "ordering": 2,
+                  "label": "ملابس",
+                  "slug": "clothes",
+                  "desc": null,
+                  "tag": null,
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "count_of_children": 1,
+                  "count_of_products": 0
+                },
+                "ordering": 1,
+                "label": "تيشيرتات",
+                "slug": "t-shirts",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 0,
+                "count_of_products": 1
+              }
+            ],
+            "product_details": [
+              {
+                "id": 3,
+                "color": {
+                  "id": 1,
+                  "name": "أسود",
+                  "hex": "#000000",
+                  "image": "",
+                  "ordering": 1
+                },
+                "size": {
+                  "id": 2,
+                  "name": "متوسط",
+                  "tag": "M",
+                  "desc": null,
+                  "categories": [
+                    {
+                      "id": 4,
+                      "is_active": true,
+                      "provider_add_product": true,
+                      "have_size": true,
+                      "have_color": true,
+                      "parent": {
+                        "id": 3,
+                        "is_active": true,
+                        "provider_add_product": true,
+                        "have_size": true,
+                        "have_color": true,
+                        "parent": null,
+                        "ordering": 2,
+                        "label": "ملابس",
+                        "slug": "clothes",
+                        "desc": null,
+                        "tag": null,
+                        "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                        "count_of_children": 1,
+                        "count_of_products": 0
+                      },
+                      "ordering": 1,
+                      "label": "تيشيرتات",
+                      "slug": "t-shirts",
+                      "desc": null,
+                      "tag": null,
+                      "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                      "count_of_children": 0,
+                      "count_of_products": 1
+                    }
+                  ],
+                  "ordering": 2
+                },
+                "features": null,
+                "provider": null,
+                "quantity": 50,
+                "limit_num": 5,
+                "rate_avg": 0,
+                "media": []
+              }
+            ],
+            "is_verified": true,
+            "verification_date": "2025-03-01",
+            "verification_status": "verified",
+            "verification_comment": null,
+            "has_pending_update": false,
+            "is_child": false,
+            "is_parent": true,
+            "pending_child_id": null,
+            "created_at": "2025-03-01"
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/products?page=1",
+          "last": "http://ewan.test/api/dashboard/products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; السابق",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "التالي &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/products",
+          "per_page": 16,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "data": [],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/products?page=1",
+          "last": "http://ewan.test/api/dashboard/products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": null,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/products",
+          "per_page": 16,
+          "to": null,
+          "total": 0
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "data": [],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/products?page=1",
+          "last": "http://ewan.test/api/dashboard/products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": null,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/products",
+          "per_page": 16,
+          "to": null,
+          "total": 0
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "data": [],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/products?page=1",
+          "last": "http://ewan.test/api/dashboard/products?page=1",
+          "prev": "http://ewan.test/api/dashboard/products?page=1",
+          "next": null
+        },
+        "meta": {
+          "current_page": 2,
+          "from": null,
+          "last_page": 1,
+          "links": [
+            {
+              "url": "http://ewan.test/api/dashboard/products?page=1",
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/products?page=1",
+              "label": "1",
+              "active": false
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/products",
+          "per_page": 16,
+          "to": null,
+          "total": 1
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 3,
+            "name": "Headset",
+            "desc": "Wireless headset",
+            "code": "P-0003",
+            "provider": {
+              "id": 5,
+              "full_name": "Store One Owner",
+              "email": "store1@ewan.test",
+              "phone_code": "966",
+              "phone": "500000005",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "number_of_orders": 9,
+              "user_type": "provider",
+              "is_active": true,
+              "country": {
+                "id": 1,
+                "name": "Saudi Arabia",
+                "nationality": "Saudi",
+                "currency": "SAR",
+                "slug": "saudi",
+                "continent": "asia",
+                "phone_code": "966",
+                "phone_number_limit": 9,
+                "short_name": "SA",
+                "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+                "created_at": "2025-01-01"
+              }
+            },
+            "size_guide": null,
+            "is_active": true,
+            "ordering": 3,
+            "media": [],
+            "categories": [
+              {
+                "id": 2,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": {
+                  "id": 1,
+                  "is_active": true,
+                  "provider_add_product": true,
+                  "have_size": false,
+                  "have_color": true,
+                  "parent": null,
+                  "ordering": 1,
+                  "label": "Electronics",
+                  "slug": "electronics",
+                  "desc": null,
+                  "tag": null,
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "count_of_children": 1,
+                  "count_of_products": 0
+                },
+                "ordering": 1,
+                "label": "Phones",
+                "slug": "phones",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 0,
+                "count_of_products": 4
+              }
+            ],
+            "product_details": [
+              {
+                "id": 4,
+                "color": null,
+                "size": null,
+                "features": null,
+                "provider": null,
+                "quantity": 5,
+                "limit_num": 1,
+                "rate_avg": 0,
+                "media": []
+              }
+            ],
+            "is_verified": false,
+            "verification_date": null,
+            "verification_status": "pending",
+            "verification_comment": null,
+            "has_pending_update": false,
+            "is_child": false,
+            "is_parent": true,
+            "pending_child_id": null,
+            "created_at": "2025-03-01"
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/products?page=1",
+          "last": "http://ewan.test/api/dashboard/products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/products",
+          "per_page": 16,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 3,
+            "name": "Headset",
+            "desc": "Wireless headset",
+            "code": "P-0003",
+            "provider": {
+              "id": 5,
+              "full_name": "Store One Owner",
+              "email": "store1@ewan.test",
+              "phone_code": "966",
+              "phone": "500000005",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "number_of_orders": 9,
+              "user_type": "provider",
+              "is_active": true,
+              "country": {
+                "id": 1,
+                "name": "Saudi Arabia",
+                "nationality": "Saudi",
+                "currency": "SAR",
+                "slug": "saudi",
+                "continent": "asia",
+                "phone_code": "966",
+                "phone_number_limit": 9,
+                "short_name": "SA",
+                "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+                "created_at": "2025-01-01"
+              }
+            },
+            "size_guide": null,
+            "is_active": true,
+            "ordering": 3,
+            "media": [],
+            "categories": [
+              {
+                "id": 2,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": {
+                  "id": 1,
+                  "is_active": true,
+                  "provider_add_product": true,
+                  "have_size": false,
+                  "have_color": true,
+                  "parent": null,
+                  "ordering": 1,
+                  "label": "Electronics",
+                  "slug": "electronics",
+                  "desc": null,
+                  "tag": null,
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "count_of_children": 1,
+                  "count_of_products": 0
+                },
+                "ordering": 1,
+                "label": "Phones",
+                "slug": "phones",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 0,
+                "count_of_products": 4
+              }
+            ],
+            "product_details": [
+              {
+                "id": 4,
+                "color": null,
+                "size": null,
+                "features": null,
+                "provider": null,
+                "quantity": 5,
+                "limit_num": 1,
+                "rate_avg": 0,
+                "media": []
+              }
+            ],
+            "is_verified": false,
+            "verification_date": null,
+            "verification_status": "pending",
+            "verification_comment": null,
+            "has_pending_update": false,
+            "is_child": false,
+            "is_parent": true,
+            "pending_child_id": null,
+            "created_at": "2025-03-01"
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/products?page=1",
+          "last": "http://ewan.test/api/dashboard/products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/products",
+          "per_page": 16,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 2,
+            "name": "Cotton T-Shirt",
+            "desc": "100% cotton",
+            "code": "P-0002",
+            "provider": {
+              "id": 6,
+              "full_name": "Store Two Owner",
+              "email": "store2@ewan.test",
+              "phone_code": "966",
+              "phone": "500000006",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "number_of_orders": 0,
+              "user_type": "provider",
+              "is_active": true,
+              "country": {
+                "id": 1,
+                "name": "Saudi Arabia",
+                "nationality": "Saudi",
+                "currency": "SAR",
+                "slug": "saudi",
+                "continent": "asia",
+                "phone_code": "966",
+                "phone_number_limit": 9,
+                "short_name": "SA",
+                "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+                "created_at": "2025-01-01"
+              }
+            },
+            "size_guide": "http://ewan.test/storage/images/products/2/tshirtsizeguidetshirtsizeguidetshirtsize.png",
+            "is_active": true,
+            "ordering": 2,
+            "media": [
+              {
+                "id": 3,
+                "image": "http://ewan.test/storage/images/products/2/tshirtmaintshirtmaintshirtmaintshirtmain.jpg"
+              }
+            ],
+            "categories": [
+              {
+                "id": 4,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": true,
+                "have_color": true,
+                "parent": {
+                  "id": 3,
+                  "is_active": true,
+                  "provider_add_product": true,
+                  "have_size": true,
+                  "have_color": true,
+                  "parent": null,
+                  "ordering": 2,
+                  "label": "Clothes",
+                  "slug": "clothes",
+                  "desc": null,
+                  "tag": null,
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "count_of_children": 1,
+                  "count_of_products": 0
+                },
+                "ordering": 1,
+                "label": "T-Shirts",
+                "slug": "t-shirts",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 0,
+                "count_of_products": 1
+              }
+            ],
+            "product_details": [
+              {
+                "id": 3,
+                "color": {
+                  "id": 1,
+                  "name": "Black",
+                  "hex": "#000000",
+                  "image": "",
+                  "ordering": 1
+                },
+                "size": {
+                  "id": 2,
+                  "name": "Medium",
+                  "tag": "M",
+                  "desc": null,
+                  "categories": [
+                    {
+                      "id": 4,
+                      "is_active": true,
+                      "provider_add_product": true,
+                      "have_size": true,
+                      "have_color": true,
+                      "parent": {
+                        "id": 3,
+                        "is_active": true,
+                        "provider_add_product": true,
+                        "have_size": true,
+                        "have_color": true,
+                        "parent": null,
+                        "ordering": 2,
+                        "label": "Clothes",
+                        "slug": "clothes",
+                        "desc": null,
+                        "tag": null,
+                        "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                        "count_of_children": 1,
+                        "count_of_products": 0
+                      },
+                      "ordering": 1,
+                      "label": "T-Shirts",
+                      "slug": "t-shirts",
+                      "desc": null,
+                      "tag": null,
+                      "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                      "count_of_children": 0,
+                      "count_of_products": 1
+                    }
+                  ],
+                  "ordering": 2
+                },
+                "features": null,
+                "provider": null,
+                "quantity": 50,
+                "limit_num": 5,
+                "rate_avg": 0,
+                "media": []
+              }
+            ],
+            "is_verified": true,
+            "verification_date": "2025-03-01",
+            "verification_status": "verified",
+            "verification_comment": null,
+            "has_pending_update": false,
+            "is_child": false,
+            "is_parent": true,
+            "pending_child_id": null,
+            "created_at": "2025-03-01"
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/products?page=1",
+          "last": "http://ewan.test/api/dashboard/products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/products",
+          "per_page": 16,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "50"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 2,
+            "name": "Cotton T-Shirt",
+            "desc": "100% cotton",
+            "code": "P-0002",
+            "provider": {
+              "id": 6,
+              "full_name": "Store Two Owner",
+              "email": "store2@ewan.test",
+              "phone_code": "966",
+              "phone": "500000006",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "number_of_orders": 0,
+              "user_type": "provider",
+              "is_active": true,
+              "country": {
+                "id": 1,
+                "name": "Saudi Arabia",
+                "nationality": "Saudi",
+                "currency": "SAR",
+                "slug": "saudi",
+                "continent": "asia",
+                "phone_code": "966",
+                "phone_number_limit": 9,
+                "short_name": "SA",
+                "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+                "created_at": "2025-01-01"
+              }
+            },
+            "size_guide": "http://ewan.test/storage/images/products/2/tshirtsizeguidetshirtsizeguidetshirtsize.png",
+            "is_active": true,
+            "ordering": 2,
+            "media": [
+              {
+                "id": 3,
+                "image": "http://ewan.test/storage/images/products/2/tshirtmaintshirtmaintshirtmaintshirtmain.jpg"
+              }
+            ],
+            "categories": [
+              {
+                "id": 4,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": true,
+                "have_color": true,
+                "parent": {
+                  "id": 3,
+                  "is_active": true,
+                  "provider_add_product": true,
+                  "have_size": true,
+                  "have_color": true,
+                  "parent": null,
+                  "ordering": 2,
+                  "label": "Clothes",
+                  "slug": "clothes",
+                  "desc": null,
+                  "tag": null,
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "count_of_children": 1,
+                  "count_of_products": 0
+                },
+                "ordering": 1,
+                "label": "T-Shirts",
+                "slug": "t-shirts",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 0,
+                "count_of_products": 1
+              }
+            ],
+            "product_details": [
+              {
+                "id": 3,
+                "color": {
+                  "id": 1,
+                  "name": "Black",
+                  "hex": "#000000",
+                  "image": "",
+                  "ordering": 1
+                },
+                "size": {
+                  "id": 2,
+                  "name": "Medium",
+                  "tag": "M",
+                  "desc": null,
+                  "categories": [
+                    {
+                      "id": 4,
+                      "is_active": true,
+                      "provider_add_product": true,
+                      "have_size": true,
+                      "have_color": true,
+                      "parent": {
+                        "id": 3,
+                        "is_active": true,
+                        "provider_add_product": true,
+                        "have_size": true,
+                        "have_color": true,
+                        "parent": null,
+                        "ordering": 2,
+                        "label": "Clothes",
+                        "slug": "clothes",
+                        "desc": null,
+                        "tag": null,
+                        "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                        "count_of_children": 1,
+                        "count_of_products": 0
+                      },
+                      "ordering": 1,
+                      "label": "T-Shirts",
+                      "slug": "t-shirts",
+                      "desc": null,
+                      "tag": null,
+                      "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                      "count_of_children": 0,
+                      "count_of_products": 1
+                    }
+                  ],
+                  "ordering": 2
+                },
+                "features": null,
+                "provider": null,
+                "quantity": 50,
+                "limit_num": 5,
+                "rate_avg": 0,
+                "media": []
+              }
+            ],
+            "is_verified": true,
+            "verification_date": "2025-03-01",
+            "verification_status": "verified",
+            "verification_comment": null,
+            "has_pending_update": false,
+            "is_child": false,
+            "is_parent": true,
+            "pending_child_id": null,
+            "created_at": "2025-03-01"
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/products?page=1",
+          "last": "http://ewan.test/api/dashboard/products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/products",
+          "per_page": 16,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "49"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 2,
+            "name": "Cotton T-Shirt",
+            "desc": "100% cotton",
+            "code": "P-0002",
+            "provider": {
+              "id": 6,
+              "full_name": "Store Two Owner",
+              "email": "store2@ewan.test",
+              "phone_code": "966",
+              "phone": "500000006",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "number_of_orders": 0,
+              "user_type": "provider",
+              "is_active": true,
+              "country": {
+                "id": 1,
+                "name": "Saudi Arabia",
+                "nationality": "Saudi",
+                "currency": "SAR",
+                "slug": "saudi",
+                "continent": "asia",
+                "phone_code": "966",
+                "phone_number_limit": 9,
+                "short_name": "SA",
+                "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+                "created_at": "2025-01-01"
+              }
+            },
+            "size_guide": "http://ewan.test/storage/images/products/2/tshirtsizeguidetshirtsizeguidetshirtsize.png",
+            "is_active": true,
+            "ordering": 2,
+            "media": [
+              {
+                "id": 3,
+                "image": "http://ewan.test/storage/images/products/2/tshirtmaintshirtmaintshirtmaintshirtmain.jpg"
+              }
+            ],
+            "categories": [
+              {
+                "id": 4,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": true,
+                "have_color": true,
+                "parent": {
+                  "id": 3,
+                  "is_active": true,
+                  "provider_add_product": true,
+                  "have_size": true,
+                  "have_color": true,
+                  "parent": null,
+                  "ordering": 2,
+                  "label": "Clothes",
+                  "slug": "clothes",
+                  "desc": null,
+                  "tag": null,
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "count_of_children": 1,
+                  "count_of_products": 0
+                },
+                "ordering": 1,
+                "label": "T-Shirts",
+                "slug": "t-shirts",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 0,
+                "count_of_products": 1
+              }
+            ],
+            "product_details": [
+              {
+                "id": 3,
+                "color": {
+                  "id": 1,
+                  "name": "Black",
+                  "hex": "#000000",
+                  "image": "",
+                  "ordering": 1
+                },
+                "size": {
+                  "id": 2,
+                  "name": "Medium",
+                  "tag": "M",
+                  "desc": null,
+                  "categories": [
+                    {
+                      "id": 4,
+                      "is_active": true,
+                      "provider_add_product": true,
+                      "have_size": true,
+                      "have_color": true,
+                      "parent": {
+                        "id": 3,
+                        "is_active": true,
+                        "provider_add_product": true,
+                        "have_size": true,
+                        "have_color": true,
+                        "parent": null,
+                        "ordering": 2,
+                        "label": "Clothes",
+                        "slug": "clothes",
+                        "desc": null,
+                        "tag": null,
+                        "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                        "count_of_children": 1,
+                        "count_of_products": 0
+                      },
+                      "ordering": 1,
+                      "label": "T-Shirts",
+                      "slug": "t-shirts",
+                      "desc": null,
+                      "tag": null,
+                      "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                      "count_of_children": 0,
+                      "count_of_products": 1
+                    }
+                  ],
+                  "ordering": 2
+                },
+                "features": null,
+                "provider": null,
+                "quantity": 50,
+                "limit_num": 5,
+                "rate_avg": 0,
+                "media": []
+              }
+            ],
+            "is_verified": true,
+            "verification_date": "2025-03-01",
+            "verification_status": "verified",
+            "verification_comment": null,
+            "has_pending_update": false,
+            "is_child": false,
+            "is_parent": true,
+            "pending_child_id": null,
+            "created_at": "2025-03-01"
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/products?page=1",
+          "last": "http://ewan.test/api/dashboard/products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/products",
+          "per_page": 16,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "48"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 3,
+            "name": "Headset",
+            "desc": "Wireless headset",
+            "code": "P-0003",
+            "provider": {
+              "id": 5,
+              "full_name": "Store One Owner",
+              "email": "store1@ewan.test",
+              "phone_code": "966",
+              "phone": "500000005",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "number_of_orders": 9,
+              "user_type": "provider",
+              "is_active": true,
+              "country": {
+                "id": 1,
+                "name": "Saudi Arabia",
+                "nationality": "Saudi",
+                "currency": "SAR",
+                "slug": "saudi",
+                "continent": "asia",
+                "phone_code": "966",
+                "phone_number_limit": 9,
+                "short_name": "SA",
+                "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+                "created_at": "2025-01-01"
+              }
+            },
+            "size_guide": null,
+            "is_active": true,
+            "ordering": 3,
+            "media": [],
+            "categories": [
+              {
+                "id": 2,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": {
+                  "id": 1,
+                  "is_active": true,
+                  "provider_add_product": true,
+                  "have_size": false,
+                  "have_color": true,
+                  "parent": null,
+                  "ordering": 1,
+                  "label": "Electronics",
+                  "slug": "electronics",
+                  "desc": null,
+                  "tag": null,
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "count_of_children": 1,
+                  "count_of_products": 0
+                },
+                "ordering": 1,
+                "label": "Phones",
+                "slug": "phones",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 0,
+                "count_of_products": 4
+              }
+            ],
+            "product_details": [
+              {
+                "id": 4,
+                "color": null,
+                "size": null,
+                "features": null,
+                "provider": null,
+                "quantity": 5,
+                "limit_num": 1,
+                "rate_avg": 0,
+                "media": []
+              }
+            ],
+            "is_verified": false,
+            "verification_date": null,
+            "verification_status": "pending",
+            "verification_comment": null,
+            "has_pending_update": false,
+            "is_child": false,
+            "is_parent": true,
+            "pending_child_id": null,
+            "created_at": "2025-03-01"
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/products?page=1",
+          "last": "http://ewan.test/api/dashboard/products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/products",
+          "per_page": 16,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "47"
+      },
+      "body": {
+        "data": [],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/products?page=1",
+          "last": "http://ewan.test/api/dashboard/products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": null,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/products",
+          "per_page": 16,
+          "to": null,
+          "total": 0
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "status": "fail",
+        "message": "قم بتسجيل الدخول أولا",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "46"
+      },
+      "body": {
+        "data": {
+          "id": 5,
+          "code": null,
+          "size_guide": null,
+          "rate_avg": 0,
+          "number_of_orders": 0,
+          "is_active": true,
+          "ordering": 0,
+          "provider": {
+            "id": 1,
+            "full_name": "Super Admin",
+            "email": "super@ewan.test",
+            "phone_code": "966",
+            "phone": "500000001",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 0,
+            "user_type": "superadmin",
+            "is_active": true,
+            "country": null
+          },
+          "categories": [
+            {
+              "id": 2,
+              "is_active": true,
+              "provider_add_product": true,
+              "have_size": false,
+              "have_color": true,
+              "parent": {
+                "id": 1,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": null,
+                "ordering": 1,
+                "label": "Electronics",
+                "slug": "electronics",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 1,
+                "count_of_products": 0
+              },
+              "ordering": 1,
+              "label": "Phones",
+              "slug": "phones",
+              "desc": null,
+              "tag": null,
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 0,
+              "count_of_products": 4
+            }
+          ],
+          "product_details": [
+            {
+              "id": 6,
+              "color": null,
+              "size": null,
+              "features": null,
+              "provider": null,
+              "quantity": 4,
+              "limit_num": 0,
+              "rate_avg": 0,
+              "media": []
+            }
+          ],
+          "media": [],
+          "created_at": "2026-12-06",
+          "is_parent": true,
+          "is_child": false,
+          "verification_status": "pending",
+          "verification_date": null,
+          "verification_comment": null,
+          "has_pending_update": false,
+          "pending_child_id": null,
+          "ar": {
+            "name": "منتج بتفاصيل",
+            "desc": "وصف"
+          },
+          "en": {
+            "name": "Detailed Product",
+            "desc": "Has a detail"
+          }
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "45"
+      },
+      "body": {
+        "data": {
+          "id": 5,
+          "code": null,
+          "size_guide": null,
+          "rate_avg": 0,
+          "number_of_orders": 0,
+          "is_active": true,
+          "ordering": 0,
+          "provider": {
+            "id": 1,
+            "full_name": "Super Admin",
+            "email": "super@ewan.test",
+            "phone_code": "966",
+            "phone": "500000001",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 0,
+            "user_type": "superadmin",
+            "is_active": true,
+            "country": null
+          },
+          "categories": [
+            {
+              "id": 2,
+              "is_active": true,
+              "provider_add_product": true,
+              "have_size": false,
+              "have_color": true,
+              "parent": {
+                "id": 1,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": null,
+                "ordering": 1,
+                "label": "إلكترونيات",
+                "slug": "electronics",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 1,
+                "count_of_products": 0
+              },
+              "ordering": 1,
+              "label": "جوالات",
+              "slug": "phones",
+              "desc": null,
+              "tag": null,
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 0,
+              "count_of_products": 4
+            }
+          ],
+          "product_details": [
+            {
+              "id": 6,
+              "color": null,
+              "size": null,
+              "features": null,
+              "provider": null,
+              "quantity": 4,
+              "limit_num": 0,
+              "rate_avg": 0,
+              "media": []
+            }
+          ],
+          "media": [],
+          "created_at": "2026-12-06",
+          "is_parent": true,
+          "is_child": false,
+          "verification_status": "pending",
+          "verification_date": null,
+          "verification_comment": null,
+          "has_pending_update": false,
+          "pending_child_id": null,
+          "ar": {
+            "name": "منتج بتفاصيل",
+            "desc": "وصف"
+          },
+          "en": {
+            "name": "Detailed Product",
+            "desc": "Has a detail"
+          }
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "44"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "43"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 3,
+            "name": "Headset",
+            "desc": "Wireless headset",
+            "code": "P-0003",
+            "provider": {
+              "id": 5,
+              "full_name": "Store One Owner",
+              "email": "store1@ewan.test",
+              "phone_code": "966",
+              "phone": "500000005",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "number_of_orders": 9,
+              "user_type": "provider",
+              "is_active": true,
+              "country": {
+                "id": 1,
+                "name": "Saudi Arabia",
+                "nationality": "Saudi",
+                "currency": "SAR",
+                "slug": "saudi",
+                "continent": "asia",
+                "phone_code": "966",
+                "phone_number_limit": 9,
+                "short_name": "SA",
+                "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+                "created_at": "2025-01-01"
+              }
+            },
+            "size_guide": null,
+            "is_active": true,
+            "ordering": 3,
+            "media": [],
+            "categories": [
+              {
+                "id": 2,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": {
+                  "id": 1,
+                  "is_active": true,
+                  "provider_add_product": true,
+                  "have_size": false,
+                  "have_color": true,
+                  "parent": null,
+                  "ordering": 1,
+                  "label": "Electronics",
+                  "slug": "electronics",
+                  "desc": null,
+                  "tag": null,
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "count_of_children": 1,
+                  "count_of_products": 0
+                },
+                "ordering": 1,
+                "label": "Phones",
+                "slug": "phones",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 0,
+                "count_of_products": 4
+              }
+            ],
+            "product_details": [
+              {
+                "id": 4,
+                "color": null,
+                "size": null,
+                "features": null,
+                "provider": null,
+                "quantity": 5,
+                "limit_num": 1,
+                "rate_avg": 0,
+                "media": []
+              }
+            ],
+            "is_verified": false,
+            "verification_date": null,
+            "verification_status": "pending",
+            "verification_comment": null,
+            "has_pending_update": false,
+            "is_child": false,
+            "is_parent": true,
+            "pending_child_id": null,
+            "created_at": "2025-03-01"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "42"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 2,
+            "name": "تيشيرت قطن",
+            "desc": "قطن مئة بالمئة",
+            "code": "P-0002",
+            "provider": {
+              "id": 6,
+              "full_name": "Store Two Owner",
+              "email": "store2@ewan.test",
+              "phone_code": "966",
+              "phone": "500000006",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "number_of_orders": 0,
+              "user_type": "provider",
+              "is_active": true,
+              "country": {
+                "id": 1,
+                "name": "السعودية",
+                "nationality": "سعودي",
+                "currency": "ريال",
+                "slug": "saudi",
+                "continent": "asia",
+                "phone_code": "966",
+                "phone_number_limit": 9,
+                "short_name": "SA",
+                "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+                "created_at": "2025-01-01"
+              }
+            },
+            "size_guide": "http://ewan.test/storage/images/products/2/tshirtsizeguidetshirtsizeguidetshirtsize.png",
+            "is_active": true,
+            "ordering": 2,
+            "media": [
+              {
+                "id": 3,
+                "image": "http://ewan.test/storage/images/products/2/tshirtmaintshirtmaintshirtmaintshirtmain.jpg"
+              }
+            ],
+            "categories": [
+              {
+                "id": 4,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": true,
+                "have_color": true,
+                "parent": {
+                  "id": 3,
+                  "is_active": true,
+                  "provider_add_product": true,
+                  "have_size": true,
+                  "have_color": true,
+                  "parent": null,
+                  "ordering": 2,
+                  "label": "ملابس",
+                  "slug": "clothes",
+                  "desc": null,
+                  "tag": null,
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "count_of_children": 1,
+                  "count_of_products": 0
+                },
+                "ordering": 1,
+                "label": "تيشيرتات",
+                "slug": "t-shirts",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 0,
+                "count_of_products": 1
+              }
+            ],
+            "product_details": [
+              {
+                "id": 3,
+                "color": {
+                  "id": 1,
+                  "name": "أسود",
+                  "hex": "#000000",
+                  "image": "",
+                  "ordering": 1
+                },
+                "size": {
+                  "id": 2,
+                  "name": "متوسط",
+                  "tag": "M",
+                  "desc": null,
+                  "categories": [
+                    {
+                      "id": 4,
+                      "is_active": true,
+                      "provider_add_product": true,
+                      "have_size": true,
+                      "have_color": true,
+                      "parent": {
+                        "id": 3,
+                        "is_active": true,
+                        "provider_add_product": true,
+                        "have_size": true,
+                        "have_color": true,
+                        "parent": null,
+                        "ordering": 2,
+                        "label": "ملابس",
+                        "slug": "clothes",
+                        "desc": null,
+                        "tag": null,
+                        "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                        "count_of_children": 1,
+                        "count_of_products": 0
+                      },
+                      "ordering": 1,
+                      "label": "تيشيرتات",
+                      "slug": "t-shirts",
+                      "desc": null,
+                      "tag": null,
+                      "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                      "count_of_children": 0,
+                      "count_of_products": 1
+                    }
+                  ],
+                  "ordering": 2
+                },
+                "features": null,
+                "provider": null,
+                "quantity": 50,
+                "limit_num": 5,
+                "rate_avg": 0,
+                "media": []
+              }
+            ],
+            "is_verified": true,
+            "verification_date": "2025-03-01",
+            "verification_status": "verified",
+            "verification_comment": null,
+            "has_pending_update": false,
+            "is_child": false,
+            "is_parent": true,
+            "pending_child_id": null,
+            "created_at": "2025-03-01"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "41"
+      },
+      "body": {
+        "data": [],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "40"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 2,
+            "name": "Cotton T-Shirt",
+            "desc": "100% cotton",
+            "code": "P-0002",
+            "provider": {
+              "id": 6,
+              "full_name": "Store Two Owner",
+              "email": "store2@ewan.test",
+              "phone_code": "966",
+              "phone": "500000006",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "number_of_orders": 0,
+              "user_type": "provider",
+              "is_active": true,
+              "country": {
+                "id": 1,
+                "name": "Saudi Arabia",
+                "nationality": "Saudi",
+                "currency": "SAR",
+                "slug": "saudi",
+                "continent": "asia",
+                "phone_code": "966",
+                "phone_number_limit": 9,
+                "short_name": "SA",
+                "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+                "created_at": "2025-01-01"
+              }
+            },
+            "size_guide": "http://ewan.test/storage/images/products/2/tshirtsizeguidetshirtsizeguidetshirtsize.png",
+            "is_active": true,
+            "ordering": 2,
+            "media": [
+              {
+                "id": 3,
+                "image": "http://ewan.test/storage/images/products/2/tshirtmaintshirtmaintshirtmaintshirtmain.jpg"
+              }
+            ],
+            "categories": [
+              {
+                "id": 4,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": true,
+                "have_color": true,
+                "parent": {
+                  "id": 3,
+                  "is_active": true,
+                  "provider_add_product": true,
+                  "have_size": true,
+                  "have_color": true,
+                  "parent": null,
+                  "ordering": 2,
+                  "label": "Clothes",
+                  "slug": "clothes",
+                  "desc": null,
+                  "tag": null,
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "count_of_children": 1,
+                  "count_of_products": 0
+                },
+                "ordering": 1,
+                "label": "T-Shirts",
+                "slug": "t-shirts",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 0,
+                "count_of_products": 1
+              }
+            ],
+            "product_details": [
+              {
+                "id": 3,
+                "color": {
+                  "id": 1,
+                  "name": "Black",
+                  "hex": "#000000",
+                  "image": "",
+                  "ordering": 1
+                },
+                "size": {
+                  "id": 2,
+                  "name": "Medium",
+                  "tag": "M",
+                  "desc": null,
+                  "categories": [
+                    {
+                      "id": 4,
+                      "is_active": true,
+                      "provider_add_product": true,
+                      "have_size": true,
+                      "have_color": true,
+                      "parent": {
+                        "id": 3,
+                        "is_active": true,
+                        "provider_add_product": true,
+                        "have_size": true,
+                        "have_color": true,
+                        "parent": null,
+                        "ordering": 2,
+                        "label": "Clothes",
+                        "slug": "clothes",
+                        "desc": null,
+                        "tag": null,
+                        "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                        "count_of_children": 1,
+                        "count_of_products": 0
+                      },
+                      "ordering": 1,
+                      "label": "T-Shirts",
+                      "slug": "t-shirts",
+                      "desc": null,
+                      "tag": null,
+                      "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                      "count_of_children": 0,
+                      "count_of_products": 1
+                    }
+                  ],
+                  "ordering": 2
+                },
+                "features": null,
+                "provider": null,
+                "quantity": 50,
+                "limit_num": 5,
+                "rate_avg": 0,
+                "media": []
+              }
+            ],
+            "is_verified": true,
+            "verification_date": "2025-03-01",
+            "verification_status": "verified",
+            "verification_comment": null,
+            "has_pending_update": false,
+            "is_child": false,
+            "is_parent": true,
+            "pending_child_id": null,
+            "created_at": "2025-03-01"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "39"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "quantity": [
+            "The الكمية field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "38"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "quantity": [
+            "يجب أن تكون قيمة الكمية مساوية أو أكبر من 1."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "37"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "quantity": [
+            "The الكمية must be a number."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "36"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "35"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "34"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "dashboard.update.success"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "33"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "category_ids": [
+            "The القسم field is required."
+          ],
+          "provider_id": [
+            "The provider id field is required."
+          ],
+          "ar.name": [
+            "The field dashboard.ar.name field is required."
+          ],
+          "en.name": [
+            "The field dashboard.en.name field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "32"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "category_ids": [
+            "القسم مطلوب."
+          ],
+          "provider_id": [
+            "provider id مطلوب."
+          ],
+          "ar.name": [
+            " الاسم باللغة العربية مطلوب."
+          ],
+          "en.name": [
+            " الاسم باللغة الآنجليزية مطلوب."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 500,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "31"
+      },
+      "body": {
+        "message": "Server Error"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 500,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "30"
+      },
+      "body": {
+        "message": "Server Error"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "29"
+      },
+      "body": {
+        "status": "fail",
+        "data": null,
+        "message": "Make sure that the added categories are in the same main category."
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "28"
+      },
+      "body": {
+        "status": "fail",
+        "data": null,
+        "message": "image required"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "27"
+      },
+      "body": {
+        "status": "fail",
+        "data": null,
+        "message": "You must add a picture of the details or the product"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "26"
+      },
+      "body": {
+        "status": "fail",
+        "data": null,
+        "message": "تأكد من وجود هذه القيمة"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "25"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 6,
+          "code": "DASH-S036",
+          "size_guide": null,
+          "rate_avg": 0,
+          "number_of_orders": 0,
+          "is_active": true,
+          "ordering": 3,
+          "provider": {
+            "id": 1,
+            "full_name": "Super Admin",
+            "email": "super@ewan.test",
+            "phone_code": "966",
+            "phone": "500000001",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 0,
+            "user_type": "superadmin",
+            "is_active": true,
+            "country": null
+          },
+          "categories": [
+            {
+              "id": 2,
+              "is_active": true,
+              "provider_add_product": true,
+              "have_size": false,
+              "have_color": true,
+              "parent": {
+                "id": 1,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": null,
+                "ordering": 1,
+                "label": "Electronics",
+                "slug": "electronics",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 1,
+                "count_of_products": 0
+              },
+              "ordering": 1,
+              "label": "Phones",
+              "slug": "phones",
+              "desc": null,
+              "tag": null,
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 0,
+              "count_of_products": 5
+            }
+          ],
+          "product_details": [],
+          "media": [],
+          "created_at": "2026-12-06",
+          "is_parent": true,
+          "is_child": false,
+          "verification_status": null,
+          "verification_date": null,
+          "verification_comment": null,
+          "has_pending_update": false,
+          "pending_child_id": null,
+          "ar": {
+            "name": "منتج لوحة",
+            "desc": "وصف المنتج"
+          },
+          "en": {
+            "name": "Dashboard Product",
+            "desc": "A product"
+          }
+        },
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "24"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "code": [
+            "The حقل الكود has already been taken."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "23"
+      },
+      "body": {
+        "data": {
+          "id": 6,
+          "code": "DASH-S036",
+          "size_guide": null,
+          "rate_avg": 0,
+          "number_of_orders": 0,
+          "is_active": true,
+          "ordering": 3,
+          "provider": {
+            "id": 1,
+            "full_name": "Super Admin",
+            "email": "super@ewan.test",
+            "phone_code": "966",
+            "phone": "500000001",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 0,
+            "user_type": "superadmin",
+            "is_active": true,
+            "country": null
+          },
+          "categories": [
+            {
+              "id": 2,
+              "is_active": true,
+              "provider_add_product": true,
+              "have_size": false,
+              "have_color": true,
+              "parent": {
+                "id": 1,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": null,
+                "ordering": 1,
+                "label": "Electronics",
+                "slug": "electronics",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 1,
+                "count_of_products": 0
+              },
+              "ordering": 1,
+              "label": "Phones",
+              "slug": "phones",
+              "desc": null,
+              "tag": null,
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 0,
+              "count_of_products": 5
+            }
+          ],
+          "product_details": [],
+          "media": [],
+          "created_at": "2026-12-06",
+          "is_parent": true,
+          "is_child": false,
+          "verification_status": "pending",
+          "verification_date": null,
+          "verification_comment": null,
+          "has_pending_update": false,
+          "pending_child_id": null,
+          "ar": {
+            "name": "منتج لوحة",
+            "desc": "وصف المنتج"
+          },
+          "en": {
+            "name": "Dashboard Product",
+            "desc": "A product"
+          }
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "22"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 6,
+            "name": "Dashboard Product",
+            "desc": "A product",
+            "code": "DASH-S036",
+            "provider": {
+              "id": 1,
+              "full_name": "Super Admin",
+              "email": "super@ewan.test",
+              "phone_code": "966",
+              "phone": "500000001",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "number_of_orders": 0,
+              "user_type": "superadmin",
+              "is_active": true,
+              "country": null
+            },
+            "size_guide": null,
+            "is_active": true,
+            "ordering": 3,
+            "media": [],
+            "categories": [
+              {
+                "id": 2,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": {
+                  "id": 1,
+                  "is_active": true,
+                  "provider_add_product": true,
+                  "have_size": false,
+                  "have_color": true,
+                  "parent": null,
+                  "ordering": 1,
+                  "label": "Electronics",
+                  "slug": "electronics",
+                  "desc": null,
+                  "tag": null,
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "count_of_children": 1,
+                  "count_of_products": 0
+                },
+                "ordering": 1,
+                "label": "Phones",
+                "slug": "phones",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 0,
+                "count_of_products": 5
+              }
+            ],
+            "product_details": [],
+            "is_verified": false,
+            "verification_date": null,
+            "verification_status": "pending",
+            "verification_comment": null,
+            "has_pending_update": false,
+            "is_child": false,
+            "is_parent": true,
+            "pending_child_id": null,
+            "created_at": "2026-12-06"
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/products?page=1",
+          "last": "http://ewan.test/api/dashboard/products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/products",
+          "per_page": 16,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "21"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "provider_id": [
+            "The provider id field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "20"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "provider_id": [
+            "The provider id field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "19"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 6,
+          "code": "DASH-S036",
+          "size_guide": null,
+          "rate_avg": 0,
+          "number_of_orders": 0,
+          "is_active": false,
+          "ordering": 7,
+          "provider": {
+            "id": 1,
+            "full_name": "Super Admin",
+            "email": "super@ewan.test",
+            "phone_code": "966",
+            "phone": "500000001",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 0,
+            "user_type": "superadmin",
+            "is_active": true,
+            "country": null
+          },
+          "categories": [
+            {
+              "id": 2,
+              "is_active": true,
+              "provider_add_product": true,
+              "have_size": false,
+              "have_color": true,
+              "parent": {
+                "id": 1,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": null,
+                "ordering": 1,
+                "label": "Electronics",
+                "slug": "electronics",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 1,
+                "count_of_products": 0
+              },
+              "ordering": 1,
+              "label": "Phones",
+              "slug": "phones",
+              "desc": null,
+              "tag": null,
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 0,
+              "count_of_products": 5
+            }
+          ],
+          "product_details": [],
+          "media": [],
+          "created_at": "2026-12-06",
+          "is_parent": true,
+          "is_child": false,
+          "verification_status": "pending",
+          "verification_date": null,
+          "verification_comment": null,
+          "has_pending_update": false,
+          "pending_child_id": null,
+          "ar": {
+            "name": "منتج معدل",
+            "desc": "وصف المنتج"
+          },
+          "en": {
+            "name": "Edited Product",
+            "desc": "A product"
+          }
+        },
+        "message": "update successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "18"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "code": [
+            "يجب أن يكون طول النص  الكود على الأقل 3 حروفٍ/حرفاً."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "17"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "16"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "15"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "14"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "messages": "deleted successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "13"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "12"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "messages": "deleted successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "11"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    }
+  ]
+}

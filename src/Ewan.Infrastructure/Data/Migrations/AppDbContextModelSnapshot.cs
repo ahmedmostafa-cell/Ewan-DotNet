@@ -2280,6 +2280,10 @@ namespace Ewan.Infrastructure.Data.Migrations
                         .HasColumnType("tinyint(1)")
                         .HasColumnName("is_active");
 
+                    b.Property<int?>("Ordering")
+                        .HasColumnType("int")
+                        .HasColumnName("ordering");
+
                     b.Property<long?>("OwnerProviderUserId")
                         .HasColumnType("bigint")
                         .HasColumnName("owner_provider_user_id");

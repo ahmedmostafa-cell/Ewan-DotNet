@@ -160,7 +160,8 @@ public sealed class CategoryEndpointTests(CountriesApiFixture api) : IClassFixtu
     {
         var main = (await api.SendJsonAsync(HttpMethod.Get, "/api/client/main_category")).Body;
         main["message"].Should().BeNull();
-        main["data"]![0]!["sub_categories"]!.AsArray().Should().NotBeEmpty();
+        // Other suites add childless roots with a null ordering (they sort first), so look for any root with children.
+        main["data"]!.AsArray().Should().Contain(c => c!["sub_categories"]!.AsArray().Count > 0);
         main["data"]![0]!.AsObject().Select(p => p.Key).Should().Equal("id", "name", "image", "sub_categories", "name_ar", "name_en");
 
         long provider;
