@@ -856,7 +856,10 @@
     {
       "id": "route:DELETE /api/provider/product_detail/{id}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-034/products/products",
+        "test:ProviderProductEndpointTests.Deletes_take_cart_lines_and_favourites_but_never_history"
+      ],
       "owner": "S-034",
       "source": "Api/Provider/Product/ProductController@deleteProductDetail",
       "description": "DELETE /api/provider/product_detail/{id} behaves as Laravel (all branches)"
@@ -864,7 +867,10 @@
     {
       "id": "route:DELETE /api/provider/products/images/{image}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-034/products/products",
+        "test:ProviderProductEndpointTests.Deletes_take_cart_lines_and_favourites_but_never_history"
+      ],
       "owner": "S-034",
       "source": "Api/Provider/Product/ProductController@deleteProductDetailsImage",
       "description": "DELETE /api/provider/products/images/{image} behaves as Laravel (all branches)"
@@ -872,7 +878,10 @@
     {
       "id": "route:DELETE /api/provider/products/{product}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-034/products/products",
+        "test:ProviderProductEndpointTests.Deletes_take_cart_lines_and_favourites_but_never_history"
+      ],
       "owner": "S-034",
       "source": "Api/Provider/Product/ProductController@destroy",
       "description": "DELETE /api/provider/products/{product} behaves as Laravel (all branches)"
@@ -1967,7 +1976,7 @@
       "id": "route:GET /api/dashboard/provider/{provider}",
       "kind": "route",
       "evidence": [],
-      "owner": "S-034",
+      "owner": "S-036",
       "source": "Api/Dashboard/Provider/ProviderController@show",
       "description": "GET /api/dashboard/provider/{provider} behaves as Laravel (all branches)"
     },
@@ -1983,7 +1992,7 @@
       "id": "route:GET /api/dashboard/provider_products/{id}",
       "kind": "route",
       "evidence": [],
-      "owner": "S-034",
+      "owner": "S-036",
       "source": "Api/Dashboard/Provider/ProviderController@products",
       "description": "GET /api/dashboard/provider_products/{id} behaves as Laravel (all branches)"
     },
@@ -2292,7 +2301,10 @@
     {
       "id": "route:GET /api/provider/category/{category_id}/filter",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-034/products/catalog",
+        "test:ProviderProductEndpointTests.Catalogue_filters_colour_and_size_categories_and_sorts_the_others"
+      ],
       "owner": "S-034",
       "source": "Api/Provider/Filter/FilterController@getCategoryFeatures",
       "description": "GET /api/provider/category/{category_id}/filter behaves as Laravel (all branches)"
@@ -2300,7 +2312,10 @@
     {
       "id": "route:GET /api/provider/category/{category_id}/products",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-034/products/catalog",
+        "test:ProviderProductEndpointTests.Catalogue_filters_colour_and_size_categories_and_sorts_the_others"
+      ],
       "owner": "S-034",
       "source": "Api/Provider/Help/ProductController@index",
       "description": "GET /api/provider/category/{category_id}/products behaves as Laravel (all branches)"
@@ -2308,7 +2323,10 @@
     {
       "id": "route:GET /api/provider/category_tree",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-034/products/catalog",
+        "test:ProviderProductEndpointTests.Catalogue_filters_colour_and_size_categories_and_sorts_the_others"
+      ],
       "owner": "S-034",
       "source": "Api/Provider/Category/CategoryController@categoryTree",
       "description": "GET /api/provider/category_tree behaves as Laravel (all branches)"
@@ -2327,7 +2345,10 @@
     {
       "id": "route:GET /api/provider/clear_search_history",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-034/products/catalog",
+        "test:ProviderProductEndpointTests.Search_matches_names_in_the_main_category_or_any_description_and_keeps_history"
+      ],
       "owner": "S-034",
       "source": "Api/Provider/Help/ProductController@deleteSearchHistory",
       "description": "GET /api/provider/clear_search_history behaves as Laravel (all branches)"
@@ -2379,7 +2400,10 @@
     {
       "id": "route:GET /api/provider/get_search_history",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-034/products/catalog",
+        "test:ProviderProductEndpointTests.Search_matches_names_in_the_main_category_or_any_description_and_keeps_history"
+      ],
       "owner": "S-034",
       "source": "Api/Provider/Help/ProductController@getSearchHistory",
       "description": "GET /api/provider/get_search_history behaves as Laravel (all branches)"
@@ -2462,7 +2486,11 @@
     {
       "id": "route:GET /api/provider/product_categories",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-034/products/catalog",
+        "golden:S-034/products/products",
+        "test:ProviderProductEndpointTests.Listings_store_update_and_fail_where_laravel_fails"
+      ],
       "owner": "S-034",
       "source": "Api/Provider/Category/CategoryController@index",
       "description": "GET /api/provider/product_categories behaves as Laravel (all branches)"
@@ -2470,7 +2498,10 @@
     {
       "id": "route:GET /api/provider/products",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-034/products/products",
+        "test:ProviderProductEndpointTests.Listings_store_update_and_fail_where_laravel_fails"
+      ],
       "owner": "S-034",
       "source": "Api/Provider/Product/ProductController@index",
       "description": "GET /api/provider/products behaves as Laravel (all branches)"
@@ -2478,7 +2509,10 @@
     {
       "id": "route:GET /api/provider/products/{product}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-034/products/products",
+        "test:ProviderProductEndpointTests.Listings_store_update_and_fail_where_laravel_fails"
+      ],
       "owner": "S-034",
       "source": "Api/Provider/Product/ProductController@show",
       "description": "GET /api/provider/products/{product} behaves as Laravel (all branches)"
@@ -2568,7 +2602,10 @@
     {
       "id": "route:GET /api/provider/search",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-034/products/catalog",
+        "test:ProviderProductEndpointTests.Search_matches_names_in_the_main_category_or_any_description_and_keeps_history"
+      ],
       "owner": "S-034",
       "source": "Api/Provider/Help/ProductController@search",
       "description": "GET /api/provider/search behaves as Laravel (all branches)"
@@ -3290,7 +3327,7 @@
       "id": "route:POST /api/dashboard/provider",
       "kind": "route",
       "evidence": [],
-      "owner": "S-034",
+      "owner": "S-036",
       "source": "Api/Dashboard/Provider/ProviderController@store",
       "description": "POST /api/dashboard/provider behaves as Laravel (all branches)"
     },
@@ -3569,7 +3606,10 @@
     {
       "id": "route:POST /api/provider/products",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-034/products/products",
+        "test:ProviderProductEndpointTests.Listings_store_update_and_fail_where_laravel_fails"
+      ],
       "owner": "S-034",
       "source": "Api/Provider/Product/ProductController@store",
       "description": "POST /api/provider/products behaves as Laravel (all branches)"
@@ -3963,7 +4003,7 @@
       "id": "route:PUT /api/dashboard/provider/{provider}",
       "kind": "route",
       "evidence": [],
-      "owner": "S-034",
+      "owner": "S-036",
       "source": "Api/Dashboard/Provider/ProviderController@update",
       "description": "PUT /api/dashboard/provider/{provider} behaves as Laravel (all branches)"
     },
@@ -4063,7 +4103,10 @@
     {
       "id": "route:PUT /api/provider/products/{product}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-034/products/products",
+        "test:ProviderProductEndpointTests.Listings_store_update_and_fail_where_laravel_fails"
+      ],
       "owner": "S-034",
       "source": "Api/Provider/Product/ProductController@update",
       "description": "PUT /api/provider/products/{product} behaves as Laravel (all branches)"

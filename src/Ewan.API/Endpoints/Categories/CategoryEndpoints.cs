@@ -76,7 +76,8 @@ public static class CategoryEndpoints
         return Single(Simple(selection.Catalog, selection.Items[0], locale.Value, Root(http), disk), "");
     }
 
-    private static async Task<IResult> Tree(HttpContext http, IMediator mediator, RequestLocale locale)
+    /// <summary><c>category_tree</c> (dashboard and provider): active roots as CategoryWithAllChildrenResource.</summary>
+    internal static async Task<IResult> Tree(HttpContext http, IMediator mediator, RequestLocale locale)
     {
         var selection = await mediator.Send(new ListCategories(CategoryList.Tree), http.RequestAborted);
         PhpMap Node(CategoryNode node)
@@ -271,7 +272,7 @@ public static class CategoryEndpoints
         return map;
     }
 
-    private static string Image(CategoryNode node, string root, IPublicDisk disk) =>
+    internal static string Image(CategoryNode node, string root, IPublicDisk disk) =>
         node.ImageFile is { } file ? disk.Url("images/categories/" + file, root) : root + "/" + DefaultImage;
 
     private static long Id(string? value) =>

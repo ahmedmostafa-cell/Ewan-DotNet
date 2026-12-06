@@ -76,6 +76,9 @@ public sealed class CategoryCatalog
         return parent is null ? node : parent.ParentId is null ? parent : Root(parent);
     }
 
+    /// <summary><c>lastLevel()</c>: the descendants without children (empty for a category without children).</summary>
+    public IReadOnlyList<CategoryNode> LastLevel(CategoryNode node) => Leaves(node).ToList();
+
     /// <summary><c>lastLevel()</c>: descendants without children.</summary>
     private IEnumerable<CategoryNode> Leaves(CategoryNode node) =>
         Children(node).SelectMany(child => CountOfChildren(child) == 0 ? [child] : Leaves(child));

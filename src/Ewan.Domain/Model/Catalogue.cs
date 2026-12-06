@@ -220,6 +220,12 @@ public class ProviderListing : Entity
 
     public long ProductId { get; set; }
 
+    /// <summary>The provider shows the product (Laravel <c>provider_products.is_active</c>, default true).</summary>
+    public bool IsActive { get; set; } = true;
+
+    /// <summary>The provider's sort position (Laravel <c>provider_products.ordering</c>, nullable).</summary>
+    public int? Ordering { get; set; }
+
     public List<ProviderListingVariant> Variants { get; } = [];
 }
 

@@ -56,7 +56,7 @@ internal static class ColorSizeResources
     private static PhpMap Categories(CategoryCatalog catalog, SizeDetail size, string locale, string root, IPublicDisk disk) =>
         Php.List(size.CategoryIds.Select(catalog.Find).OfType<CategoryNode>().Select(n => (object?)CategoryEndpoints.Simple(catalog, n, locale, root, disk)));
 
-    private static string Image(ColorDetail color, string root, IPublicDisk disk) =>
+    internal static string Image(ColorDetail color, string root, IPublicDisk disk) =>
         color.ImageFile is { } file ? disk.Url("images/colors/" + file, root) : "";
 }
 
