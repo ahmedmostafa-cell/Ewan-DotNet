@@ -143,8 +143,14 @@ public sealed class DashboardProductEndpointTests(ClientAuthFixture api) : IClas
         await using var db = api.CreateContext();
         var product = new Product
         {
-            OwnerProviderUserId = owner, Code = code, VerificationStatus = status, RevisionOfProductId = revisionOf, Ordering = ordering, IsActive = active,
-            ReviewedAt = status == "verified" ? DateTime.UtcNow : null, RejectedReason = status == "rejected" ? "blurry" : null,
+            OwnerProviderUserId = owner,
+            Code = code,
+            VerificationStatus = status,
+            RevisionOfProductId = revisionOf,
+            Ordering = ordering,
+            IsActive = active,
+            ReviewedAt = status == "verified" ? DateTime.UtcNow : null,
+            RejectedReason = status == "rejected" ? "blurry" : null,
         };
         product.Translations.Add(new ProductTranslation { Locale = "en", Name = name ?? code, Desc = code + " desc" });
         product.Variants.Add(new ProductVariant { Price = 10, Quantity = 3, Features = features });
@@ -244,8 +250,14 @@ public sealed class DashboardProductEndpointTests(ClientAuthFixture api) : IClas
             ["en"] = new JsonObject { ["desc"] = null },
             ["product_details"] = new JsonArray(new JsonObject
             {
-                ["product_detail_id"] = variantId, ["color_id"] = null, ["size_id"] = null, ["quantity"] = null, ["limit_num"] = null, ["price"] = null,
-                ["offer_price"] = null, ["code"] = null,
+                ["product_detail_id"] = variantId,
+                ["color_id"] = null,
+                ["size_id"] = null,
+                ["quantity"] = null,
+                ["limit_num"] = null,
+                ["price"] = null,
+                ["offer_price"] = null,
+                ["code"] = null,
                 ["features"] = new JsonArray(new JsonObject { ["feature_id"] = c.Feature, ["value_id"] = c.Value, ["note"] = null }),
             }),
         }, token);

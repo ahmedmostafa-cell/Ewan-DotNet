@@ -272,12 +272,13 @@ public sealed class DashboardProductHandlers(IAppDb db, LaravelUploads uploads, 
         if (!update)
         {
             // Laravel prints the in-memory model after create(): unsent columns read null.
-            page = page with { Items = [page.Items[0] with
+            var stored = page.Items[0] with
             {
                 IsActive = PhpInput.Truthy(input.Value("is_active")),
                 Ordering = input.Value("ordering") is { } ordering ? (int)PhpInput.Number(ordering) : 0,
                 VerificationStatus = null,
-            }] };
+            };
+            page = page with { Items = [stored] };
         }
 
         return new DashboardProductSaved(page, null);
