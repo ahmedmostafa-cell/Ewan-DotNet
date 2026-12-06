@@ -1,0 +1,410 @@
+{
+  "story": "S-039",
+  "routeId": "route:GET /api/client/home",
+  "name": "client-catalogue",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "messages",
+    "errors"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/provider/first_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Catalogue Flow"
+        },
+        {
+          "name": "email",
+          "value": "catalogue039@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512870039"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512870039",
+        "country_id": 1,
+        "code": "1111"
+      },
+      "captures": {
+        "v": "data.token"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/second_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{v}}"
+      },
+      "json": {
+        "store_name": "Catalogue Store",
+        "email": "cataloguestore039@ewan.test",
+        "country_id": 1,
+        "phone": "512880039",
+        "category_ids": [
+          2
+        ],
+        "city_id": 1,
+        "district_id": 1
+      },
+      "captures": {
+        "t": "data.token",
+        "uid": "data.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/dashboard/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "provider_id": "{{uid}}",
+        "category_ids": [
+          2
+        ],
+        "code": "CAT-S039",
+        "is_active": 1,
+        "product_details": [
+          {
+            "quantity": 4,
+            "price": 100,
+            "offer_price": 80,
+            "limit_num": 2,
+            "features": [
+              {
+                "feature_id": 1,
+                "value_id": 1
+              }
+            ]
+          }
+        ],
+        "products_image": [
+          {
+            "image": null
+          }
+        ],
+        "ar": {
+          "name": "منتج الكتالوج",
+          "desc": "وصف"
+        },
+        "en": {
+          "name": "Catalogue Product",
+          "desc": "Client catalogue"
+        }
+      },
+      "captures": {
+        "pid": "data.id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/home",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/home",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/providers",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/providers?city_id=1",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/providers/{{uid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/providers/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/categories/1",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/get_categories",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/get_categories?provider_id={{uid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/rate_titles",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/reject_reasons",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/reject_reasons?type=client",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/category/1/filter",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/category/2/filter",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/category/999999/filter",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/category/2/products?provider_id={{uid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "captures": {
+        "lid": "data.0.id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/category/1/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/category/2/products?sorted=price_low_to_high&from_price=1&to_price=500",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/category/2/products?sorted=top_rate",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/category/2/products?sorted=new_arrival&guest_token=g039",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/category/999999/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/products/{{lid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/products/{{lid}}?guest_token=g039",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/products/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/products/search?type=product&name=Catalogue&guest_token=g039",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/products/search?type=provider&name=Catalogue&guest_token=g039",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/products/search?type=product&name=Catalogue&guest_token=g039",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/get_search_history?guest_token=g039",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "captures": {
+        "sid": "data.0.id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/clear_search_history?guest_token=g039&search_id={{sid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/get_search_history?guest_token=g039",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/clear_search_history?guest_token=g039",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/get_search_history?guest_token=g039",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/provider/{{uid}}/category/2/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/provider/999999/category/2/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    }
+  ]
+}

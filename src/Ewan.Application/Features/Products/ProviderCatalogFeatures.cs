@@ -191,7 +191,7 @@ public sealed class ProviderCatalogHandlers(IAppDb db) :
     }
 
     /// <summary><c>is_array($v) ? $v : json_decode($v, true)</c> as ids; null when the filter is not given.</summary>
-    private static List<long>? Ids(object? value) =>
+    internal static List<long>? Ids(object? value) =>
         PhpInput.Truthy(value) || value is IDictionary ? Elements(value).Select(id => PhpInput.IntVal(id)).ToList() : null;
 
     /// <summary>The <c>value_id</c> of each <c>features</c> entry.</summary>
@@ -200,7 +200,7 @@ public sealed class ProviderCatalogHandlers(IAppDb db) :
             ? Elements(value).Select(e => e is IDictionary entry && entry.Contains("value_id") ? PhpInput.IntVal(entry["value_id"]) : (long?)null).OfType<long>().ToList()
             : [];
 
-    private static IEnumerable<object?> Elements(object? value)
+    internal static IEnumerable<object?> Elements(object? value)
     {
         // Request arrays arrive as IDictionary views (lists keyed 0, 1, …); anything else is read as JSON.
         if (value is IDictionary map)

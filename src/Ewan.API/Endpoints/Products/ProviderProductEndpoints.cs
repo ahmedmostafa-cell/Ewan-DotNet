@@ -277,11 +277,11 @@ public static class ProviderProductEndpoints
     }
 
     /// <summary>Provider <c>Help/ColorResource</c>.</summary>
-    private static PhpMap Color(ColorDetail color, string locale, string root, IPublicDisk disk) => Php.Obj(
+    internal static PhpMap Color(ColorDetail color, string locale, string root, IPublicDisk disk) => Php.Obj(
         ("id", color.Id), ("name", color.Names.GetValueOrDefault(locale) ?? ""), ("hex", CountryResources.Nullable(color.Hex)), ("image", ColorSizeResources.Image(color, root, disk)));
 
     /// <summary>Provider <c>Help/SizeResource</c>.</summary>
-    private static PhpMap Size(SizeDetail size, string locale)
+    internal static PhpMap Size(SizeDetail size, string locale)
     {
         var text = size.Texts.GetValueOrDefault(locale) ?? new SizeText(null, null, null);
         return Php.Obj(("id", size.Id), ("name", CountryResources.Nullable(text.Name)), ("tag", CountryResources.Nullable(text.Tag)));

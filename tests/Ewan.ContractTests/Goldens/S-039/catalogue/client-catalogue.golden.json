@@ -1,0 +1,2751 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-06",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "you are registered successfully",
+        "dev_message": 1111
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "id": 10,
+          "full_name": "Catalogue Flow",
+          "email": "catalogue039@ewan.test",
+          "phone_code": "966",
+          "phone": "512870039",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "is_pay_his_arrears": false,
+          "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZXdhbi50ZXN0L2FwaS9wcm92aWRlci92ZXJpZnkiLCJpYXQiOjE3OTY1OTUzMTEsIm5iZiI6MTc5NjU5NTMxMSwianRpIjoiTDluMFpyZDJRNTdCUWdJaCIsInN1YiI6IjEwIiwicHJ2IjoiMjNiZDVjODk0OWY2MDBhZGIzOWU3MDFjNDAwODcyZGI3YTU5NzZmNyJ9.SE1SB6tAqc8t8cP5w5hRqtxyODPeMI0Z0_KNmxtS3gQ"
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 10,
+          "full_name": "Catalogue Flow",
+          "email": "catalogue039@ewan.test",
+          "phone_code": "966",
+          "phone": "512870039",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZXdhbi50ZXN0L2FwaS9wcm92aWRlci9zZWNvbmRfc3RlcF9mb3JfcmVnaXN0ZXIiLCJpYXQiOjE3OTY1OTUzMTEsIm5iZiI6MTc5NjU5NTMxMSwianRpIjoiWGhGYW10c1RLVG90Nm9lSCIsInN1YiI6IjEwIiwicHJ2IjoiMjNiZDVjODk0OWY2MDBhZGIzOWU3MDFjNDAwODcyZGI3YTU5NzZmNyJ9.8OOV9EUnrCA8iLV2WWnEq19BEgTt-zaRgIZ9OIXaMfc",
+          "is_pay_his_arrears": false,
+          "is_allow_notification": true,
+          "categories": [
+            {
+              "id": 1,
+              "name": "Electronics",
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "sub_categories": [
+                {
+                  "id": 2,
+                  "name": "Phones",
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "sub_categories": [],
+                  "name_ar": "جوالات",
+                  "name_en": "Phones"
+                }
+              ],
+              "name_ar": "إلكترونيات",
+              "name_en": "Electronics"
+            }
+          ],
+          "provider_data": {
+            "id": 4,
+            "user_id": 10,
+            "store_name": "Catalogue Store",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "email": "cataloguestore039@ewan.test",
+            "phone_code": "966",
+            "phone": "512880039",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "city": {
+              "id": 1,
+              "name": "Riyadh"
+            },
+            "district": {
+              "id": 1,
+              "name": "North Riyadh"
+            },
+            "location_instruction": null,
+            "lat": null,
+            "lng": null,
+            "location_description": null,
+            "categories": [
+              {
+                "id": 1,
+                "name": "Electronics",
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "sub_categories": [
+                  {
+                    "id": 2,
+                    "name": "Phones",
+                    "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                    "sub_categories": [],
+                    "name_ar": "جوالات",
+                    "name_en": "Phones"
+                  }
+                ],
+                "name_ar": "إلكترونيات",
+                "name_en": "Electronics"
+              }
+            ],
+            "is_open": true,
+            "is_pay_his_arrears": false
+          }
+        },
+        "message": "you are registered successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 5,
+          "code": "CAT-S039",
+          "size_guide": null,
+          "rate_avg": 0,
+          "number_of_orders": 0,
+          "is_active": true,
+          "ordering": 0,
+          "provider": {
+            "id": 10,
+            "full_name": "Catalogue Flow",
+            "email": "catalogue039@ewan.test",
+            "phone_code": "966",
+            "phone": "512870039",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 0,
+            "user_type": "provider",
+            "is_active": true,
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            }
+          },
+          "categories": [
+            {
+              "id": 2,
+              "is_active": true,
+              "provider_add_product": true,
+              "have_size": false,
+              "have_color": true,
+              "parent": {
+                "id": 1,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": null,
+                "ordering": 1,
+                "label": "Electronics",
+                "slug": "electronics",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 1,
+                "count_of_products": 0
+              },
+              "ordering": 1,
+              "label": "Phones",
+              "slug": "phones",
+              "desc": null,
+              "tag": null,
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 0,
+              "count_of_products": 4
+            }
+          ],
+          "product_details": [
+            {
+              "id": 6,
+              "color": null,
+              "size": null,
+              "features": [
+                {
+                  "feature": {
+                    "id": 1,
+                    "name": "Storage"
+                  },
+                  "value": {
+                    "id": 1,
+                    "value": "128GB"
+                  },
+                  "values": [
+                    {
+                      "id": 1,
+                      "value": "128GB",
+                      "ar": {
+                        "value": "128 جيجا"
+                      },
+                      "en": {
+                        "value": "128GB"
+                      }
+                    },
+                    {
+                      "id": 2,
+                      "value": "256GB",
+                      "ar": {
+                        "value": "256 جيجا"
+                      },
+                      "en": {
+                        "value": "256GB"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "provider": null,
+              "quantity": 4,
+              "limit_num": 2,
+              "rate_avg": 0,
+              "media": []
+            }
+          ],
+          "media": [],
+          "created_at": "2026-12-07",
+          "is_parent": true,
+          "is_child": false,
+          "verification_status": "verified",
+          "verification_date": null,
+          "verification_comment": null,
+          "has_pending_update": false,
+          "pending_child_id": null,
+          "ar": {
+            "name": "منتج الكتالوج",
+            "desc": "وصف"
+          },
+          "en": {
+            "name": "Catalogue Product",
+            "desc": "Client catalogue"
+          }
+        },
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "data": [
+          {
+            "type": "sliders",
+            "text": null,
+            "data": []
+          },
+          {
+            "type": "sub_category",
+            "text": null,
+            "data": [
+              {
+                "id": 1,
+                "name": "Electronics",
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "sub_categories": [
+                  {
+                    "id": 2,
+                    "name": "Phones",
+                    "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                    "sub_categories": []
+                  }
+                ]
+              },
+              {
+                "id": 3,
+                "name": "Clothes",
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "sub_categories": [
+                  {
+                    "id": 4,
+                    "name": "T-Shirts",
+                    "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                    "sub_categories": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "slider",
+            "text": null,
+            "data": {
+              "id": 2,
+              "name": "Electronics",
+              "image": "http://ewan.test/dashboardAssets/global/images/cover/consult-cover2.jpg",
+              "category_id": 1,
+              "category_name": "Electronics",
+              "provider": null
+            }
+          },
+          {
+            "type": "products",
+            "text": "Most Orders",
+            "data": [
+              {
+                "id": 2,
+                "user_id": 6,
+                "provider": {
+                  "id": 6,
+                  "user_id": 6,
+                  "full_name": "Store Two Owner",
+                  "phone_code": "966",
+                  "phone": "500000006",
+                  "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "store": {
+                  "id": 2,
+                  "store_name": "Store Two",
+                  "is_open": 0,
+                  "phone_code": "966",
+                  "phone": "500000006",
+                  "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "name": "Cotton T-Shirt",
+                "media": [
+                  {
+                    "id": 3,
+                    "image": "http://ewan.test/storage/images/products/2/tshirtmaintshirtmaintshirtmaintshirtmain.jpg"
+                  },
+                  {
+                    "id": 4,
+                    "image": "http://ewan.test/storage/images/products/2//tshirtsizeguidetshirtsizeguidetshirtsize.png"
+                  }
+                ],
+                "product_details": [
+                  {
+                    "id": 3,
+                    "quantity": 50,
+                    "price": 50,
+                    "is_offer": false,
+                    "currency": "SAR",
+                    "percentage": 0,
+                    "price_after": 0,
+                    "media": [],
+                    "is_fav": false,
+                    "rate": 0
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "user_id": 5,
+                "provider": {
+                  "id": 5,
+                  "user_id": 5,
+                  "full_name": "Store One Owner",
+                  "phone_code": "966",
+                  "phone": "500000005",
+                  "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "store": {
+                  "id": 1,
+                  "store_name": "Store One",
+                  "is_open": 1,
+                  "phone_code": "966",
+                  "phone": "500000005",
+                  "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "name": "Phone X",
+                "media": [
+                  {
+                    "id": 1,
+                    "image": "http://ewan.test/storage/images/products/1/phonexmainimagephonexmainimagephonexmai.jpg"
+                  },
+                  {
+                    "id": 2,
+                    "image": "http://ewan.test/storage/images/products/1/1/phonexblackphonexblackphonexblackphonexb.jpg"
+                  }
+                ],
+                "product_details": [
+                  {
+                    "id": 1,
+                    "quantity": 10,
+                    "price": 1000,
+                    "is_offer": true,
+                    "currency": "SAR",
+                    "percentage": 10,
+                    "price_after": 900,
+                    "media": [
+                      {
+                        "id": 2,
+                        "image": "http://ewan.test/storage/images/products/1/1/phonexblackphonexblackphonexblackphonexb.jpg"
+                      }
+                    ],
+                    "is_fav": false,
+                    "rate": 4.5
+                  },
+                  {
+                    "id": 2,
+                    "quantity": 0,
+                    "price": 1200,
+                    "is_offer": false,
+                    "currency": "SAR",
+                    "percentage": 0,
+                    "price_after": 0,
+                    "media": [],
+                    "is_fav": false,
+                    "rate": 0
+                  }
+                ]
+              },
+              {
+                "id": 3,
+                "user_id": 5,
+                "provider": {
+                  "id": 5,
+                  "user_id": 5,
+                  "full_name": "Store One Owner",
+                  "phone_code": "966",
+                  "phone": "500000005",
+                  "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "store": {
+                  "id": 1,
+                  "store_name": "Store One",
+                  "is_open": 1,
+                  "phone_code": "966",
+                  "phone": "500000005",
+                  "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "name": "Headset",
+                "media": [],
+                "product_details": [
+                  {
+                    "id": 4,
+                    "quantity": 5,
+                    "price": 150,
+                    "is_offer": false,
+                    "currency": "SAR",
+                    "percentage": 0,
+                    "price_after": 0,
+                    "media": [],
+                    "is_fav": false,
+                    "rate": 0
+                  }
+                ]
+              },
+              {
+                "id": 4,
+                "user_id": 10,
+                "provider": {
+                  "id": 10,
+                  "user_id": 10,
+                  "full_name": "Catalogue Flow",
+                  "phone_code": "966",
+                  "phone": "512870039",
+                  "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "store": {
+                  "id": 4,
+                  "store_name": "Catalogue Store",
+                  "is_open": 1,
+                  "phone_code": "966",
+                  "phone": "512880039",
+                  "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "name": "Catalogue Product",
+                "media": [],
+                "product_details": [
+                  {
+                    "id": 5,
+                    "quantity": 4,
+                    "price": 100,
+                    "is_offer": true,
+                    "currency": "SAR",
+                    "percentage": 20,
+                    "price_after": 80,
+                    "media": [],
+                    "is_fav": false,
+                    "rate": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "slider",
+            "text": null,
+            "data": null
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "data": [
+          {
+            "type": "sliders",
+            "text": null,
+            "data": []
+          },
+          {
+            "type": "sub_category",
+            "text": null,
+            "data": [
+              {
+                "id": 1,
+                "name": "إلكترونيات",
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "sub_categories": [
+                  {
+                    "id": 2,
+                    "name": "جوالات",
+                    "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                    "sub_categories": []
+                  }
+                ]
+              },
+              {
+                "id": 3,
+                "name": "ملابس",
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "sub_categories": [
+                  {
+                    "id": 4,
+                    "name": "تيشيرتات",
+                    "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                    "sub_categories": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "slider",
+            "text": null,
+            "data": {
+              "id": 2,
+              "name": "إلكترونيات",
+              "image": "http://ewan.test/dashboardAssets/global/images/cover/consult-cover2.jpg",
+              "category_id": 1,
+              "category_name": "إلكترونيات",
+              "provider": null
+            }
+          },
+          {
+            "type": "products",
+            "text": "الأكثر طلبا",
+            "data": [
+              {
+                "id": 2,
+                "user_id": 6,
+                "provider": {
+                  "id": 6,
+                  "user_id": 6,
+                  "full_name": "Store Two Owner",
+                  "phone_code": "966",
+                  "phone": "500000006",
+                  "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "store": {
+                  "id": 2,
+                  "store_name": "Store Two",
+                  "is_open": 0,
+                  "phone_code": "966",
+                  "phone": "500000006",
+                  "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "name": "تيشيرت قطن",
+                "media": [
+                  {
+                    "id": 3,
+                    "image": "http://ewan.test/storage/images/products/2/tshirtmaintshirtmaintshirtmaintshirtmain.jpg"
+                  },
+                  {
+                    "id": 4,
+                    "image": "http://ewan.test/storage/images/products/2//tshirtsizeguidetshirtsizeguidetshirtsize.png"
+                  }
+                ],
+                "product_details": [
+                  {
+                    "id": 3,
+                    "quantity": 50,
+                    "price": 50,
+                    "is_offer": false,
+                    "currency": "ر.س",
+                    "percentage": 0,
+                    "price_after": 0,
+                    "media": [],
+                    "is_fav": false,
+                    "rate": 0
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "user_id": 5,
+                "provider": {
+                  "id": 5,
+                  "user_id": 5,
+                  "full_name": "Store One Owner",
+                  "phone_code": "966",
+                  "phone": "500000005",
+                  "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "store": {
+                  "id": 1,
+                  "store_name": "Store One",
+                  "is_open": 1,
+                  "phone_code": "966",
+                  "phone": "500000005",
+                  "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "name": "جوال إكس",
+                "media": [
+                  {
+                    "id": 1,
+                    "image": "http://ewan.test/storage/images/products/1/phonexmainimagephonexmainimagephonexmai.jpg"
+                  },
+                  {
+                    "id": 2,
+                    "image": "http://ewan.test/storage/images/products/1/1/phonexblackphonexblackphonexblackphonexb.jpg"
+                  }
+                ],
+                "product_details": [
+                  {
+                    "id": 1,
+                    "quantity": 10,
+                    "price": 1000,
+                    "is_offer": true,
+                    "currency": "ر.س",
+                    "percentage": 10,
+                    "price_after": 900,
+                    "media": [
+                      {
+                        "id": 2,
+                        "image": "http://ewan.test/storage/images/products/1/1/phonexblackphonexblackphonexblackphonexb.jpg"
+                      }
+                    ],
+                    "is_fav": false,
+                    "rate": 4.5
+                  },
+                  {
+                    "id": 2,
+                    "quantity": 0,
+                    "price": 1200,
+                    "is_offer": false,
+                    "currency": "ر.س",
+                    "percentage": 0,
+                    "price_after": 0,
+                    "media": [],
+                    "is_fav": false,
+                    "rate": 0
+                  }
+                ]
+              },
+              {
+                "id": 3,
+                "user_id": 5,
+                "provider": {
+                  "id": 5,
+                  "user_id": 5,
+                  "full_name": "Store One Owner",
+                  "phone_code": "966",
+                  "phone": "500000005",
+                  "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "store": {
+                  "id": 1,
+                  "store_name": "Store One",
+                  "is_open": 1,
+                  "phone_code": "966",
+                  "phone": "500000005",
+                  "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "name": "سماعة",
+                "media": [],
+                "product_details": [
+                  {
+                    "id": 4,
+                    "quantity": 5,
+                    "price": 150,
+                    "is_offer": false,
+                    "currency": "ر.س",
+                    "percentage": 0,
+                    "price_after": 0,
+                    "media": [],
+                    "is_fav": false,
+                    "rate": 0
+                  }
+                ]
+              },
+              {
+                "id": 4,
+                "user_id": 10,
+                "provider": {
+                  "id": 10,
+                  "user_id": 10,
+                  "full_name": "Catalogue Flow",
+                  "phone_code": "966",
+                  "phone": "512870039",
+                  "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "store": {
+                  "id": 4,
+                  "store_name": "Catalogue Store",
+                  "is_open": 1,
+                  "phone_code": "966",
+                  "phone": "512880039",
+                  "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "name": "منتج الكتالوج",
+                "media": [],
+                "product_details": [
+                  {
+                    "id": 5,
+                    "quantity": 4,
+                    "price": 100,
+                    "is_offer": true,
+                    "currency": "ر.س",
+                    "percentage": 20,
+                    "price_after": 80,
+                    "media": [],
+                    "is_fav": false,
+                    "rate": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "slider",
+            "text": null,
+            "data": null
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 4,
+            "user_id": 10,
+            "store_name": "Catalogue Store",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+          },
+          {
+            "id": 1,
+            "user_id": 5,
+            "store_name": "Store One",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+          },
+          {
+            "id": 2,
+            "user_id": 6,
+            "store_name": "Store Two",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+          },
+          {
+            "id": 3,
+            "user_id": 7,
+            "store_name": null,
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+          }
+        ],
+        "status": "success",
+        "message": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 4,
+            "user_id": 10,
+            "store_name": "Catalogue Store",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+          },
+          {
+            "id": 1,
+            "user_id": 5,
+            "store_name": "Store One",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+          },
+          {
+            "id": 2,
+            "user_id": 6,
+            "store_name": "Store Two",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+          },
+          {
+            "id": 3,
+            "user_id": 7,
+            "store_name": null,
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+          }
+        ],
+        "status": "success",
+        "message": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "data": {
+          "id": 10,
+          "user_id": 0,
+          "store_name": null,
+          "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "categories": [
+            {
+              "id": 1,
+              "name": "Electronics",
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 1,
+              "sub_categories": [
+                {
+                  "id": 2,
+                  "name": "Phones",
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "count_of_children": 0,
+                  "sub_categories": []
+                }
+              ]
+            }
+          ],
+          "products": [
+            {
+              "id": 5,
+              "provider": {
+                "id": 10,
+                "user_id": 10,
+                "full_name": "Catalogue Flow",
+                "phone_code": "966",
+                "phone": "512870039",
+                "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+              },
+              "name": "Catalogue Product",
+              "desc": null,
+              "code": "CAT-S039",
+              "media": [],
+              "product_details": [
+                {
+                  "id": 5,
+                  "quantity": 4,
+                  "price": 100,
+                  "is_offer": true,
+                  "percentage": 20,
+                  "price_after": 80,
+                  "currency": "SAR",
+                  "size": null,
+                  "features": [
+                    {
+                      "feature": {
+                        "id": 1,
+                        "name": "Storage"
+                      },
+                      "value": {
+                        "id": 1,
+                        "name": "128GB"
+                      }
+                    }
+                  ],
+                  "media": [],
+                  "is_fav": false,
+                  "rate": 0,
+                  "num_of_reviews": 0,
+                  "reviews": []
+                }
+              ]
+            }
+          ]
+        },
+        "status": "success",
+        "message": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 2,
+            "name": "Phones",
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "sub_categories": [],
+            "name_ar": "جوالات",
+            "name_en": "Phones"
+          }
+        ],
+        "status": "success",
+        "message": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "50"
+      },
+      "body": {
+        "data": [],
+        "status": "success",
+        "message": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "49"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "name": "Electronics",
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "sub_categories": [
+              {
+                "id": 2,
+                "name": "Phones",
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "sub_categories": [],
+                "name_ar": "جوالات",
+                "name_en": "Phones"
+              }
+            ],
+            "name_ar": "إلكترونيات",
+            "name_en": "Electronics"
+          }
+        ],
+        "status": "success",
+        "message": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "48"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "title": "Product quality"
+          },
+          {
+            "id": 2,
+            "title": "Delivery speed"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "47"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "name": "Changed my mind",
+            "type": "client",
+            "desc": null,
+            "created_at": "2025-03-01"
+          },
+          {
+            "id": 2,
+            "name": "Out of stock",
+            "type": "provider",
+            "desc": null,
+            "created_at": "2025-03-01"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "46"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "name": "Changed my mind",
+            "type": "client",
+            "desc": null,
+            "created_at": "2025-03-01"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "45"
+      },
+      "body": {
+        "data": {
+          "sizes": [],
+          "features": [],
+          "min_price": 100,
+          "max_price": 1200,
+          "currency": "SAR",
+          "colors": [
+            {
+              "id": 1,
+              "name": "Black",
+              "hex": "#000000",
+              "image": ""
+            },
+            {
+              "id": 2,
+              "name": "White",
+              "hex": "#FFFFFF",
+              "image": ""
+            }
+          ],
+          "sort": [
+            {
+              "key": "top_rate",
+              "value": "Top Rate "
+            },
+            {
+              "key": "price_low_to_high",
+              "value": "Price Low to High"
+            },
+            {
+              "key": "price_high_to_low",
+              "value": "Price high to low"
+            },
+            {
+              "key": "new_arrival",
+              "value": "New arrival"
+            },
+            {
+              "key": "most_popular",
+              "value": "Most popular"
+            },
+            {
+              "key": "recommended",
+              "value": " Recommended"
+            }
+          ]
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "44"
+      },
+      "body": {
+        "data": {
+          "sizes": [],
+          "features": [
+            {
+              "feature": null,
+              "value": null
+            }
+          ],
+          "min_price": 100,
+          "max_price": 1200,
+          "currency": "ر.س",
+          "colors": [
+            {
+              "id": 1,
+              "name": "أسود",
+              "hex": "#000000",
+              "image": ""
+            },
+            {
+              "id": 2,
+              "name": "أبيض",
+              "hex": "#FFFFFF",
+              "image": ""
+            }
+          ],
+          "sort": [
+            {
+              "key": "top_rate",
+              "value": "الأعلى تقييماً"
+            },
+            {
+              "key": "price_low_to_high",
+              "value": "من الأقل للأعلى سعر"
+            },
+            {
+              "key": "price_high_to_low",
+              "value": "من الأعلى للأقل سعر"
+            },
+            {
+              "key": "new_arrival",
+              "value": "الأحدث"
+            },
+            {
+              "key": "most_popular",
+              "value": "الشائع"
+            },
+            {
+              "key": "recommended",
+              "value": "مقترح"
+            }
+          ]
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "43"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "42"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 4,
+            "user_id": 10,
+            "provider": {
+              "id": 10,
+              "user_id": 10,
+              "full_name": "Catalogue Flow",
+              "phone_code": "966",
+              "phone": "512870039",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "store": {
+              "id": 4,
+              "store_name": "Catalogue Store",
+              "is_open": 1,
+              "phone_code": "966",
+              "phone": "512880039",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "name": "Catalogue Product",
+            "media": [],
+            "product_details": [
+              {
+                "id": 5,
+                "quantity": 4,
+                "price": 100,
+                "is_offer": true,
+                "currency": "SAR",
+                "percentage": 20,
+                "price_after": 80,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              }
+            ]
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/client/category/2/products?page=1",
+          "last": "http://ewan.test/api/client/category/2/products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/client/category/2/products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/client/category/2/products",
+          "per_page": 16,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "41"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 4,
+            "user_id": 10,
+            "provider": {
+              "id": 10,
+              "user_id": 10,
+              "full_name": "Catalogue Flow",
+              "phone_code": "966",
+              "phone": "512870039",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "store": {
+              "id": 4,
+              "store_name": "Catalogue Store",
+              "is_open": 1,
+              "phone_code": "966",
+              "phone": "512880039",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "name": "Catalogue Product",
+            "media": [],
+            "product_details": [
+              {
+                "id": 5,
+                "quantity": 4,
+                "price": 100,
+                "is_offer": true,
+                "currency": "SAR",
+                "percentage": 20,
+                "price_after": 80,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              }
+            ]
+          },
+          {
+            "id": 1,
+            "user_id": 5,
+            "provider": {
+              "id": 5,
+              "user_id": 5,
+              "full_name": "Store One Owner",
+              "phone_code": "966",
+              "phone": "500000005",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "store": {
+              "id": 1,
+              "store_name": "Store One",
+              "is_open": 1,
+              "phone_code": "966",
+              "phone": "500000005",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "name": "Phone X",
+            "media": [
+              {
+                "id": 1,
+                "image": "http://ewan.test/storage/images/products/1/phonexmainimagephonexmainimagephonexmai.jpg"
+              },
+              {
+                "id": 2,
+                "image": "http://ewan.test/storage/images/products/1/1/phonexblackphonexblackphonexblackphonexb.jpg"
+              }
+            ],
+            "product_details": [
+              {
+                "id": 1,
+                "quantity": 10,
+                "price": 1000,
+                "is_offer": true,
+                "currency": "SAR",
+                "percentage": 10,
+                "price_after": 900,
+                "media": [
+                  {
+                    "id": 2,
+                    "image": "http://ewan.test/storage/images/products/1/1/phonexblackphonexblackphonexblackphonexb.jpg"
+                  }
+                ],
+                "is_fav": false,
+                "rate": 4.5
+              },
+              {
+                "id": 2,
+                "quantity": 0,
+                "price": 1200,
+                "is_offer": false,
+                "currency": "SAR",
+                "percentage": 0,
+                "price_after": 0,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              }
+            ]
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/client/category/1/products?page=1",
+          "last": "http://ewan.test/api/client/category/1/products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/client/category/1/products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/client/category/1/products",
+          "per_page": 16,
+          "to": 2,
+          "total": 2
+        },
+        "status": "success",
+        "message": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "40"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 4,
+            "user_id": 10,
+            "provider": {
+              "id": 10,
+              "user_id": 10,
+              "full_name": "Catalogue Flow",
+              "phone_code": "966",
+              "phone": "512870039",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "store": {
+              "id": 4,
+              "store_name": "Catalogue Store",
+              "is_open": 1,
+              "phone_code": "966",
+              "phone": "512880039",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "name": "Catalogue Product",
+            "media": [],
+            "product_details": [
+              {
+                "id": 5,
+                "quantity": 4,
+                "price": 100,
+                "is_offer": true,
+                "currency": "SAR",
+                "percentage": 20,
+                "price_after": 80,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              }
+            ]
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/client/category/2/products?page=1",
+          "last": "http://ewan.test/api/client/category/2/products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/client/category/2/products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/client/category/2/products",
+          "per_page": 16,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "39"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "user_id": 5,
+            "provider": {
+              "id": 5,
+              "user_id": 5,
+              "full_name": "Store One Owner",
+              "phone_code": "966",
+              "phone": "500000005",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "store": {
+              "id": 1,
+              "store_name": "Store One",
+              "is_open": 1,
+              "phone_code": "966",
+              "phone": "500000005",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "name": "Phone X",
+            "media": [
+              {
+                "id": 1,
+                "image": "http://ewan.test/storage/images/products/1/phonexmainimagephonexmainimagephonexmai.jpg"
+              },
+              {
+                "id": 2,
+                "image": "http://ewan.test/storage/images/products/1/1/phonexblackphonexblackphonexblackphonexb.jpg"
+              }
+            ],
+            "product_details": [
+              {
+                "id": 1,
+                "quantity": 10,
+                "price": 1000,
+                "is_offer": true,
+                "currency": "SAR",
+                "percentage": 10,
+                "price_after": 900,
+                "media": [
+                  {
+                    "id": 2,
+                    "image": "http://ewan.test/storage/images/products/1/1/phonexblackphonexblackphonexblackphonexb.jpg"
+                  }
+                ],
+                "is_fav": false,
+                "rate": 4.5
+              },
+              {
+                "id": 2,
+                "quantity": 0,
+                "price": 1200,
+                "is_offer": false,
+                "currency": "SAR",
+                "percentage": 0,
+                "price_after": 0,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "user_id": 10,
+            "provider": {
+              "id": 10,
+              "user_id": 10,
+              "full_name": "Catalogue Flow",
+              "phone_code": "966",
+              "phone": "512870039",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "store": {
+              "id": 4,
+              "store_name": "Catalogue Store",
+              "is_open": 1,
+              "phone_code": "966",
+              "phone": "512880039",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "name": "Catalogue Product",
+            "media": [],
+            "product_details": [
+              {
+                "id": 5,
+                "quantity": 4,
+                "price": 100,
+                "is_offer": true,
+                "currency": "SAR",
+                "percentage": 20,
+                "price_after": 80,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              }
+            ]
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/client/category/2/products?page=1",
+          "last": "http://ewan.test/api/client/category/2/products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/client/category/2/products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/client/category/2/products",
+          "per_page": 16,
+          "to": 2,
+          "total": 2
+        },
+        "status": "success",
+        "message": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "38"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 4,
+            "user_id": 10,
+            "provider": {
+              "id": 10,
+              "user_id": 10,
+              "full_name": "Catalogue Flow",
+              "phone_code": "966",
+              "phone": "512870039",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "store": {
+              "id": 4,
+              "store_name": "Catalogue Store",
+              "is_open": 1,
+              "phone_code": "966",
+              "phone": "512880039",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "name": "Catalogue Product",
+            "media": [],
+            "product_details": [
+              {
+                "id": 5,
+                "quantity": 4,
+                "price": 100,
+                "is_offer": true,
+                "currency": "SAR",
+                "percentage": 20,
+                "price_after": 80,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              }
+            ]
+          },
+          {
+            "id": 1,
+            "user_id": 5,
+            "provider": {
+              "id": 5,
+              "user_id": 5,
+              "full_name": "Store One Owner",
+              "phone_code": "966",
+              "phone": "500000005",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "store": {
+              "id": 1,
+              "store_name": "Store One",
+              "is_open": 1,
+              "phone_code": "966",
+              "phone": "500000005",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "name": "Phone X",
+            "media": [
+              {
+                "id": 1,
+                "image": "http://ewan.test/storage/images/products/1/phonexmainimagephonexmainimagephonexmai.jpg"
+              },
+              {
+                "id": 2,
+                "image": "http://ewan.test/storage/images/products/1/1/phonexblackphonexblackphonexblackphonexb.jpg"
+              }
+            ],
+            "product_details": [
+              {
+                "id": 1,
+                "quantity": 10,
+                "price": 1000,
+                "is_offer": true,
+                "currency": "SAR",
+                "percentage": 10,
+                "price_after": 900,
+                "media": [
+                  {
+                    "id": 2,
+                    "image": "http://ewan.test/storage/images/products/1/1/phonexblackphonexblackphonexblackphonexb.jpg"
+                  }
+                ],
+                "is_fav": false,
+                "rate": 4.5
+              },
+              {
+                "id": 2,
+                "quantity": 0,
+                "price": 1200,
+                "is_offer": false,
+                "currency": "SAR",
+                "percentage": 0,
+                "price_after": 0,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              }
+            ]
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/client/category/2/products?page=1",
+          "last": "http://ewan.test/api/client/category/2/products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/client/category/2/products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/client/category/2/products",
+          "per_page": 16,
+          "to": 2,
+          "total": 2
+        },
+        "status": "success",
+        "message": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "37"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "36"
+      },
+      "body": {
+        "data": {
+          "id": 4,
+          "provider": {
+            "id": 10,
+            "user_id": 10,
+            "full_name": "Catalogue Flow",
+            "phone_code": "966",
+            "phone": "512870039",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+          },
+          "name": "Catalogue Product",
+          "color": [],
+          "desc": "Client catalogue",
+          "code": null,
+          "media": [],
+          "return_policy": false,
+          "product_details": [
+            {
+              "id": 5,
+              "quantity": 4,
+              "price": 100,
+              "is_offer": true,
+              "percentage": 20,
+              "price_after": 80,
+              "currency": "SAR",
+              "size": null,
+              "features": [
+                {
+                  "feature": {
+                    "id": 1,
+                    "name": "Storage"
+                  },
+                  "value": {
+                    "id": 1,
+                    "name": "128GB"
+                  }
+                }
+              ],
+              "media": [],
+              "is_fav": false,
+              "rate": 0,
+              "num_of_reviews": 0,
+              "reviews": []
+            }
+          ]
+        },
+        "status": "success",
+        "message": "",
+        "products": [
+          {
+            "id": 4,
+            "user_id": 10,
+            "provider": {
+              "id": 10,
+              "user_id": 10,
+              "full_name": "Catalogue Flow",
+              "phone_code": "966",
+              "phone": "512870039",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "store": {
+              "id": 4,
+              "store_name": "Catalogue Store",
+              "is_open": 1,
+              "phone_code": "966",
+              "phone": "512880039",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "name": "Catalogue Product",
+            "media": [],
+            "product_details": [
+              {
+                "id": 5,
+                "quantity": 4,
+                "price": 100,
+                "is_offer": true,
+                "currency": "SAR",
+                "percentage": 20,
+                "price_after": 80,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              }
+            ]
+          },
+          {
+            "id": 1,
+            "user_id": 5,
+            "provider": {
+              "id": 5,
+              "user_id": 5,
+              "full_name": "Store One Owner",
+              "phone_code": "966",
+              "phone": "500000005",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "store": {
+              "id": 1,
+              "store_name": "Store One",
+              "is_open": 1,
+              "phone_code": "966",
+              "phone": "500000005",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "name": "Phone X",
+            "media": [
+              {
+                "id": 1,
+                "image": "http://ewan.test/storage/images/products/1/phonexmainimagephonexmainimagephonexmai.jpg"
+              },
+              {
+                "id": 2,
+                "image": "http://ewan.test/storage/images/products/1/1/phonexblackphonexblackphonexblackphonexb.jpg"
+              }
+            ],
+            "product_details": [
+              {
+                "id": 1,
+                "quantity": 10,
+                "price": 1000,
+                "is_offer": true,
+                "currency": "SAR",
+                "percentage": 10,
+                "price_after": 900,
+                "media": [
+                  {
+                    "id": 2,
+                    "image": "http://ewan.test/storage/images/products/1/1/phonexblackphonexblackphonexblackphonexb.jpg"
+                  }
+                ],
+                "is_fav": false,
+                "rate": 4.5
+              },
+              {
+                "id": 2,
+                "quantity": 0,
+                "price": 1200,
+                "is_offer": false,
+                "currency": "SAR",
+                "percentage": 0,
+                "price_after": 0,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "user_id": 5,
+            "provider": {
+              "id": 5,
+              "user_id": 5,
+              "full_name": "Store One Owner",
+              "phone_code": "966",
+              "phone": "500000005",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "store": {
+              "id": 1,
+              "store_name": "Store One",
+              "is_open": 1,
+              "phone_code": "966",
+              "phone": "500000005",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "name": "Headset",
+            "media": [],
+            "product_details": [
+              {
+                "id": 4,
+                "quantity": 5,
+                "price": 150,
+                "is_offer": false,
+                "currency": "SAR",
+                "percentage": 0,
+                "price_after": 0,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              }
+            ]
+          }
+        ]
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "35"
+      },
+      "body": {
+        "data": {
+          "id": 4,
+          "provider": {
+            "id": 10,
+            "user_id": 10,
+            "full_name": "Catalogue Flow",
+            "phone_code": "966",
+            "phone": "512870039",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+          },
+          "name": "منتج الكتالوج",
+          "color": [],
+          "desc": "وصف",
+          "code": null,
+          "media": [],
+          "return_policy": false,
+          "product_details": [
+            {
+              "id": 5,
+              "quantity": 4,
+              "price": 100,
+              "is_offer": true,
+              "percentage": 20,
+              "price_after": 80,
+              "currency": "ر.س",
+              "size": null,
+              "features": [
+                {
+                  "feature": {
+                    "id": 1,
+                    "name": "السعة"
+                  },
+                  "value": {
+                    "id": 1,
+                    "name": "128 جيجا"
+                  }
+                }
+              ],
+              "media": [],
+              "is_fav": false,
+              "rate": 0,
+              "num_of_reviews": 0,
+              "reviews": []
+            }
+          ]
+        },
+        "status": "success",
+        "message": "",
+        "products": [
+          {
+            "id": 4,
+            "user_id": 10,
+            "provider": {
+              "id": 10,
+              "user_id": 10,
+              "full_name": "Catalogue Flow",
+              "phone_code": "966",
+              "phone": "512870039",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "store": {
+              "id": 4,
+              "store_name": "Catalogue Store",
+              "is_open": 1,
+              "phone_code": "966",
+              "phone": "512880039",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "name": "منتج الكتالوج",
+            "media": [],
+            "product_details": [
+              {
+                "id": 5,
+                "quantity": 4,
+                "price": 100,
+                "is_offer": true,
+                "currency": "ر.س",
+                "percentage": 20,
+                "price_after": 80,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              }
+            ]
+          },
+          {
+            "id": 1,
+            "user_id": 5,
+            "provider": {
+              "id": 5,
+              "user_id": 5,
+              "full_name": "Store One Owner",
+              "phone_code": "966",
+              "phone": "500000005",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "store": {
+              "id": 1,
+              "store_name": "Store One",
+              "is_open": 1,
+              "phone_code": "966",
+              "phone": "500000005",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "name": "جوال إكس",
+            "media": [
+              {
+                "id": 1,
+                "image": "http://ewan.test/storage/images/products/1/phonexmainimagephonexmainimagephonexmai.jpg"
+              },
+              {
+                "id": 2,
+                "image": "http://ewan.test/storage/images/products/1/1/phonexblackphonexblackphonexblackphonexb.jpg"
+              }
+            ],
+            "product_details": [
+              {
+                "id": 1,
+                "quantity": 10,
+                "price": 1000,
+                "is_offer": true,
+                "currency": "ر.س",
+                "percentage": 10,
+                "price_after": 900,
+                "media": [
+                  {
+                    "id": 2,
+                    "image": "http://ewan.test/storage/images/products/1/1/phonexblackphonexblackphonexblackphonexb.jpg"
+                  }
+                ],
+                "is_fav": false,
+                "rate": 4.5
+              },
+              {
+                "id": 2,
+                "quantity": 0,
+                "price": 1200,
+                "is_offer": false,
+                "currency": "ر.س",
+                "percentage": 0,
+                "price_after": 0,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "user_id": 5,
+            "provider": {
+              "id": 5,
+              "user_id": 5,
+              "full_name": "Store One Owner",
+              "phone_code": "966",
+              "phone": "500000005",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "store": {
+              "id": 1,
+              "store_name": "Store One",
+              "is_open": 1,
+              "phone_code": "966",
+              "phone": "500000005",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "name": "سماعة",
+            "media": [],
+            "product_details": [
+              {
+                "id": 4,
+                "quantity": 5,
+                "price": 150,
+                "is_offer": false,
+                "currency": "ر.س",
+                "percentage": 0,
+                "price_after": 0,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              }
+            ]
+          }
+        ]
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "34"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "33"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 4,
+            "user_id": 10,
+            "provider": {
+              "id": 10,
+              "user_id": 10,
+              "full_name": "Catalogue Flow",
+              "phone_code": "966",
+              "phone": "512870039",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "store": {
+              "id": 4,
+              "store_name": "Catalogue Store",
+              "is_open": 1,
+              "phone_code": "966",
+              "phone": "512880039",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "name": "Catalogue Product",
+            "media": [],
+            "product_details": [
+              {
+                "id": 5,
+                "quantity": 4,
+                "price": 100,
+                "is_offer": true,
+                "currency": "SAR",
+                "percentage": 20,
+                "price_after": 80,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              }
+            ]
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/client/products/search?page=1",
+          "last": "http://ewan.test/api/client/products/search?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/client/products/search?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/client/products/search",
+          "per_page": 16,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "32"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 4,
+            "user_id": 10,
+            "store_name": "Catalogue Store",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "email": "cataloguestore039@ewan.test",
+            "phone_code": "966",
+            "phone": "512880039",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "city": {
+              "id": 1,
+              "name": "Riyadh"
+            },
+            "district": {
+              "id": 1,
+              "name": "North Riyadh"
+            },
+            "location_instruction": null,
+            "lat": null,
+            "lng": null,
+            "location_description": null,
+            "categories": [],
+            "is_open": true,
+            "is_pay_his_arrears": false
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/client/products/search?page=1",
+          "last": "http://ewan.test/api/client/products/search?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/client/products/search?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/client/products/search",
+          "per_page": 16,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "31"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 4,
+            "user_id": 10,
+            "provider": {
+              "id": 10,
+              "user_id": 10,
+              "full_name": "Catalogue Flow",
+              "phone_code": "966",
+              "phone": "512870039",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "store": {
+              "id": 4,
+              "store_name": "Catalogue Store",
+              "is_open": 1,
+              "phone_code": "966",
+              "phone": "512880039",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "name": "Catalogue Product",
+            "media": [],
+            "product_details": [
+              {
+                "id": 5,
+                "quantity": 4,
+                "price": 100,
+                "is_offer": true,
+                "currency": "SAR",
+                "percentage": 20,
+                "price_after": 80,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              }
+            ]
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/client/products/search?page=1",
+          "last": "http://ewan.test/api/client/products/search?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/client/products/search?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/client/products/search",
+          "per_page": 16,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "30"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 3,
+            "name": "Catalogue"
+          }
+        ],
+        "popular": [
+          {
+            "name": "phone"
+          },
+          {
+            "name": "shirt"
+          },
+          {
+            "name": "Catalogue"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "29"
+      },
+      "body": {
+        "data": [],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "28"
+      },
+      "body": {
+        "data": [],
+        "popular": [
+          {
+            "name": "phone"
+          },
+          {
+            "name": "shirt"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "27"
+      },
+      "body": {
+        "data": [],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "26"
+      },
+      "body": {
+        "data": [],
+        "popular": [
+          {
+            "name": "phone"
+          },
+          {
+            "name": "shirt"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "25"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 5,
+            "name_ar": "منتج الكتالوج",
+            "name_en": "Catalogue Product",
+            "desc_ar": "وصف",
+            "desc_en": "Client catalogue",
+            "code": "CAT-S039",
+            "media": [],
+            "categories": [
+              {
+                "id": 2,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": {
+                  "id": 1,
+                  "is_active": true,
+                  "provider_add_product": true,
+                  "have_size": false,
+                  "have_color": true,
+                  "parent": null,
+                  "ordering": 1,
+                  "label": "Electronics",
+                  "slug": "electronics",
+                  "desc": null,
+                  "tag": null,
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "count_of_children": 1,
+                  "count_of_products": 0
+                },
+                "ordering": 1,
+                "label": "Phones",
+                "slug": "phones",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 0,
+                "count_of_products": 4
+              }
+            ],
+            "product_details": [
+              {
+                "id": 6,
+                "price": 100,
+                "offer_price": 80,
+                "currency": "SAR",
+                "quantity": 4,
+                "color": null,
+                "size": null,
+                "limit_num": 2,
+                "media": []
+              }
+            ],
+            "has_pending_update": false,
+            "pending_child_id": null,
+            "is_parent": true
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "24"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    }
+  ]
+}

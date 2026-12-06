@@ -1021,7 +1021,10 @@
     {
       "id": "route:GET /api/client/categories/{id}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-039/catalogue/client-catalogue",
+        "test:ClientCatalogEndpointTests.Categories_rate_titles_reject_reasons_and_the_filter"
+      ],
       "owner": "S-039",
       "source": "Api/Client/Home/HomeController@categories",
       "description": "GET /api/client/categories/{id} behaves as Laravel (all branches)"
@@ -1029,7 +1032,10 @@
     {
       "id": "route:GET /api/client/category/{category_id}/filter",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-039/catalogue/client-catalogue",
+        "test:ClientCatalogEndpointTests.Categories_rate_titles_reject_reasons_and_the_filter"
+      ],
       "owner": "S-039",
       "source": "Api/Client/Filter/FilterController@getCategoryFeatures",
       "description": "GET /api/client/category/{category_id}/filter behaves as Laravel (all branches)"
@@ -1037,7 +1043,10 @@
     {
       "id": "route:GET /api/client/category/{id}/products",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-039/catalogue/client-catalogue",
+        "test:ClientCatalogEndpointTests.Category_products_filter_and_sort"
+      ],
       "owner": "S-039",
       "source": "Api/Client/Product/ProductController@index",
       "description": "GET /api/client/category/{id}/products behaves as Laravel (all branches)"
@@ -1045,7 +1054,10 @@
     {
       "id": "route:GET /api/client/clear_search_history",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-039/catalogue/client-catalogue",
+        "test:ClientCatalogEndpointTests.Search_remembers_guest_searches_and_hides_unverified_products"
+      ],
       "owner": "S-039",
       "source": "Api/Client/Product/ProductController@deleteSearchHistory",
       "description": "GET /api/client/clear_search_history behaves as Laravel (all branches)"
@@ -1115,7 +1127,10 @@
     {
       "id": "route:GET /api/client/get_categories",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-039/catalogue/client-catalogue",
+        "test:ClientCatalogEndpointTests.Categories_rate_titles_reject_reasons_and_the_filter"
+      ],
       "owner": "S-039",
       "source": "Api/Client/Home/HomeController@main_categories",
       "description": "GET /api/client/get_categories behaves as Laravel (all branches)"
@@ -1123,7 +1138,10 @@
     {
       "id": "route:GET /api/client/get_search_history",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-039/catalogue/client-catalogue",
+        "test:ClientCatalogEndpointTests.Search_remembers_guest_searches_and_hides_unverified_products"
+      ],
       "owner": "S-039",
       "source": "Api/Client/Product/ProductController@getSearchHistory",
       "description": "GET /api/client/get_search_history behaves as Laravel (all branches)"
@@ -1131,7 +1149,10 @@
     {
       "id": "route:GET /api/client/home",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-039/catalogue/client-catalogue",
+        "test:ClientCatalogEndpointTests.Home_picks_three_sliders_and_lists_the_rest"
+      ],
       "owner": "S-039",
       "source": "Api/Client/Home/HomeController@index",
       "description": "GET /api/client/home behaves as Laravel (all branches)"
@@ -1209,7 +1230,10 @@
     {
       "id": "route:GET /api/client/products/search",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-039/catalogue/client-catalogue",
+        "test:ClientCatalogEndpointTests.Search_remembers_guest_searches_and_hides_unverified_products"
+      ],
       "owner": "S-039",
       "source": "Api/Client/Product/ProductController@search",
       "description": "GET /api/client/products/search behaves as Laravel (all branches)"
@@ -1217,7 +1241,10 @@
     {
       "id": "route:GET /api/client/products/{id}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-039/catalogue/client-catalogue",
+        "test:ClientCatalogEndpointTests.Product_page_prints_the_listing_and_related_listings"
+      ],
       "owner": "S-039",
       "source": "Api/Client/Product/ProductController@show",
       "description": "GET /api/client/products/{id} behaves as Laravel (all branches)"
@@ -1236,7 +1263,10 @@
     {
       "id": "route:GET /api/client/provider/{user}/category/{category}/products",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-039/catalogue/client-catalogue",
+        "test:ClientCatalogEndpointTests.Provider_category_products_list_the_users_own_products"
+      ],
       "owner": "S-039",
       "source": "Api/Client/Product/ProductController@getCategoryProducts",
       "description": "GET /api/client/provider/{user}/category/{category}/products behaves as Laravel (all branches)"
@@ -1255,7 +1285,10 @@
     {
       "id": "route:GET /api/client/providers",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-039/catalogue/client-catalogue",
+        "test:ClientCatalogEndpointTests.Stores_and_store_details_list_categories_and_owned_products"
+      ],
       "owner": "S-039",
       "source": "Api/Client/Home/HomeController@providers",
       "description": "GET /api/client/providers behaves as Laravel (all branches)"
@@ -1263,7 +1296,10 @@
     {
       "id": "route:GET /api/client/providers/{user}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-039/catalogue/client-catalogue",
+        "test:ClientCatalogEndpointTests.Stores_and_store_details_list_categories_and_owned_products"
+      ],
       "owner": "S-039",
       "source": "Api/Client/Home/HomeController@showProviderDetails",
       "description": "GET /api/client/providers/{user} behaves as Laravel (all branches)"
@@ -1271,7 +1307,10 @@
     {
       "id": "route:GET /api/client/rate_titles",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-039/catalogue/client-catalogue",
+        "test:ClientCatalogEndpointTests.Categories_rate_titles_reject_reasons_and_the_filter"
+      ],
       "owner": "S-039",
       "source": "Api/Client/Home/HomeController@rateTitle",
       "description": "GET /api/client/rate_titles behaves as Laravel (all branches)"
@@ -1295,7 +1334,10 @@
     {
       "id": "route:GET /api/client/reject_reasons",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-039/catalogue/client-catalogue",
+        "test:ClientCatalogEndpointTests.Categories_rate_titles_reject_reasons_and_the_filter"
+      ],
       "owner": "S-039",
       "source": "Api/Client/Home/HomeController@getRejectReason",
       "description": "GET /api/client/reject_reasons behaves as Laravel (all branches)"
