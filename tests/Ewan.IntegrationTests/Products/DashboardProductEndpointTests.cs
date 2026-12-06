@@ -15,7 +15,8 @@ namespace Ewan.IntegrationTests.Products;
 /// <summary>
 /// S-036 behaviour the seed-agnostic goldens cannot reach: uploads (the recorder sends no files), filters and sorts on
 /// known rows, the feature formats (decision 4), variant updates by id (decision 5), deletes, and the dashboard provider
-/// store/update decisions (7, 8) and products keyword (9).
+/// store/update decisions (7, 8) and products keyword (9). The S037 tests cover V2: listings priced from the variants,
+/// the verified-with-revision refusal and the revision merge with its files.
 /// </summary>
 [Trait("Category", "S036")]
 [Collection(SeededDatabaseGroup.Name)]
@@ -138,7 +139,7 @@ public sealed class DashboardProductEndpointTests(ClientAuthFixture api) : IClas
 
     /// <summary>A product row with a variant whose <c>features</c> is <paramref name="features"/>.</summary>
     private async Task<long> RawAsync(long? owner, string code, string status, long category, string? features = null, long? revisionOf = null, string? name = null,
-        int? ordering = null, bool active = true)
+        int? ordering = null, bool active = true, bool variant = true)
     {
         await using var db = api.CreateContext();
         var product = new Product
@@ -153,7 +154,11 @@ public sealed class DashboardProductEndpointTests(ClientAuthFixture api) : IClas
             RejectedReason = status == "rejected" ? "blurry" : null,
         };
         product.Translations.Add(new ProductTranslation { Locale = "en", Name = name ?? code, Desc = code + " desc" });
-        product.Variants.Add(new ProductVariant { Price = 10, Quantity = 3, Features = features });
+        if (variant)
+        {
+            product.Variants.Add(new ProductVariant { Price = 10, Quantity = 3, Features = features });
+        }
+
         db.Products.Add(product);
         await db.SaveChangesAsync(Ct);
         db.ProductCategories.Add(new ProductCategory { ProductId = product.Id, CategoryId = category });
@@ -554,5 +559,242 @@ public sealed class DashboardProductEndpointTests(ClientAuthFixture api) : IClas
         (await api.SendAsync(HttpMethod.Get, $"{V}/{owner.Id}", token: token)).Body["data"]!["products"]!.AsArray().Select(p => p!["id"]!.GetValue<long>())
             .Should().Equal(first, second);
         (await api.SendAsync(HttpMethod.Get, "/api/dashboard/provider_products/1", token: token)).Status.Should().Be(HttpStatusCode.NotFound);
+    }
+
+    private const string P2 = "/api/v2/dashboard/products";
+
+    private async Task<string> ProviderTokenAsync(User user)
+    {
+        var (_, body) = await api.PostAsync("/api/provider/login", new JsonObject
+        {
+            ["phone"] = user.Phone,
+            ["password"] = "Secret12!",
+            ["country_id"] = 1,
+            ["device_token"] = "dash-" + user.Phone,
+            ["type"] = "android",
+        });
+        return (body["data"]?["token"] ?? body["token"])!.GetValue<string>();
+    }
+
+    [Fact]
+    [Trait("Category", "S037")]
+    public async Task V2_store_and_update_keep_the_provider_listing_priced_from_the_variants()
+    {
+        var token = await AdminAsync();
+        var c = await CatalogAsync();
+        var owner = await ProviderUserAsync();
+        var other = await ProviderUserAsync();
+        var fields = Names(c.N, "Fan");
+        fields.AddRange(
+        [
+            ("provider_id", S(owner.Id)), ("category_ids[0]", S(c.Lamps)), ("code", $"V2F-{c.N}"),
+            ("product_details[0][quantity]", "5"), ("product_details[0][price]", "100"), ("product_details[0][offer_price]", "80"), ("product_details[0][limit_num]", "2"),
+            ("product_details[1][quantity]", "1"), ("product_details[1][price]", "40"),
+        ]);
+        var (status, body) = await FormAsync("POST", P2, fields, ["products_image[0][image]"], token);
+        status.Should().Be(HttpStatusCode.OK, body.ToJsonString());
+        body["data"]!["verification_status"]!.GetValue<string>().Should().Be("verified", "V2 stores the admin's product verified");
+        var id = body["data"]!["id"]!.GetValue<long>();
+        var variants = body["data"]!["product_details"]!.AsArray().Select(d => d!["id"]!.GetValue<long>()).ToArray();
+        await using (var db = api.CreateContext())
+        {
+            (await db.Products.SingleAsync(p => p.Id == id, Ct)).VerificationStatus.Should().Be("verified");
+            var listing = await db.ProviderListings.Include(l => l.Variants).SingleAsync(l => l.ProductId == id, Ct);
+            (listing.ProviderUserId, listing.IsActive).Should().Be((owner.Id, true));
+            var offer = listing.Variants.Single(v => v.ProductVariantId == variants[0]);
+            (offer.Quantity, offer.LimitNum, offer.Price, offer.PriceAfter, offer.IsOffer, offer.Percentage).Should().Be((5, (int?)2, 100m, (decimal?)80m, true, (decimal?)20m));
+            var plain = listing.Variants.Single(v => v.ProductVariantId == variants[1]);
+            (plain.IsOffer, plain.PriceAfter, plain.Percentage).Should().Be((false, (decimal?)null, (decimal?)null));
+        }
+
+        // V2's keyword also matches the code; V1's does not.
+        (await ListAsync($"{P2}?keyword=V2F-{c.N}", token)).Should().Equal(id);
+        (await ListAsync($"{P}?keyword=V2F-{c.N}", token)).Should().BeEmpty();
+
+        // An update reprices the listing variant from the saved variant; another provider gets its own listing.
+        (status, body) = await api.SendAsync(HttpMethod.Put, $"{P2}/{id}", new JsonObject
+        {
+            ["provider_id"] = owner.Id,
+            ["product_details"] = new JsonArray(new JsonObject { ["product_detail_id"] = variants[0], ["price"] = 200 }),
+        }, token);
+        status.Should().Be(HttpStatusCode.OK, body.ToJsonString());
+        (status, body) = await api.SendAsync(HttpMethod.Put, $"{P2}/{id}", new JsonObject
+        {
+            ["provider_id"] = other.Id,
+            ["product_details"] = new JsonArray(new JsonObject { ["product_detail_id"] = variants[1], ["offer_price"] = 30 }),
+        }, token);
+        status.Should().Be(HttpStatusCode.OK, body.ToJsonString());
+        await using (var db = api.CreateContext())
+        {
+            var repriced = await db.ProviderListingVariants.SingleAsync(v => v.ProductVariantId == variants[0], Ct);
+            (repriced.Price, repriced.PriceAfter, repriced.Percentage).Should().Be((200m, (decimal?)80m, (decimal?)60m));
+            var second = await db.ProviderListings.Include(l => l.Variants).SingleAsync(l => l.ProductId == id && l.ProviderUserId == other.Id, Ct);
+            second.Variants.Single().ProductVariantId.Should().Be(variants[1]);
+            (second.Variants.Single().Price, second.Variants.Single().Percentage).Should().Be((40m, (decimal?)25m));
+        }
+
+        // V2's rules: positive numbers; the code is free within the product's family only.
+        (status, body) = await api.SendAsync(HttpMethod.Put, $"{P2}/{id}", new JsonObject
+        {
+            ["provider_id"] = owner.Id,
+            ["product_details"] = new JsonArray(new JsonObject { ["quantity"] = 0, ["price"] = -1, ["offer_price"] = 0, ["limit_num"] = "x" }),
+        }, token);
+        status.Should().Be(HttpStatusCode.UnprocessableEntity);
+        body["errors"]!.AsObject().Select(e => e.Key).Should().Equal(
+            "product_details.0.limit_num", "product_details.0.quantity", "product_details.0.price", "product_details.0.offer_price");
+        var stranger = await RawAsync(owner.Id, $"V2S-{c.N}", "verified", c.Lamps);
+        (status, body) = await api.SendAsync(HttpMethod.Put, $"{P2}/{stranger}", new JsonObject { ["provider_id"] = owner.Id, ["code"] = $"V2F-{c.N}" }, token);
+        status.Should().Be(HttpStatusCode.UnprocessableEntity);
+        body["errors"]!.AsObject().Select(e => e.Key).Should().Equal(["code"]);
+        (await api.SendAsync(HttpMethod.Put, $"{P2}/999999999", new JsonObject(), token)).Status.Should().Be(HttpStatusCode.NotFound, "findOrFail opens V2's rules");
+    }
+
+    [Fact]
+    [Trait("Category", "S037")]
+    public async Task V2_editing_a_revision_verifies_it_and_applies_it_to_the_original()
+    {
+        var token = await AdminAsync();
+        var c = await CatalogAsync();
+        var owner = await ProviderUserAsync();
+        var fields = Names(c.N, "Desk");
+        fields.AddRange(
+        [
+            ("provider_id", S(owner.Id)), ("category_ids[0]", S(c.Lamps)), ("code", $"V2D-{c.N}"),
+            ("product_details[0][quantity]", "5"), ("product_details[0][price]", "100"),
+        ]);
+        var (status, body) = await FormAsync("POST", P2, fields, ["product_details[0][media][0][image]", "size_guide"], token);
+        status.Should().Be(HttpStatusCode.OK, body.ToJsonString());
+        var original = body["data"]!["id"]!.GetValue<long>();
+        var originalVariant = body["data"]!["product_details"]![0]!["id"]!.GetValue<long>();
+        (status, body) = await FormAsync("PATCH", $"{P2}/{original}", [("provider_id", S(owner.Id))], ["products_image[0][image]", "products_image[1][image]"], token);
+        status.Should().Be(HttpStatusCode.OK, body.ToJsonString());
+
+        // The provider edits the verified product: a pending revision with copies of its images (S-035).
+        var providerToken = await ProviderTokenAsync(owner);
+        (status, body) = await FormAsync("PUT", $"/api/v2/provider/own_products/{original}", [("en[name]", "Desk revised"), ("category_ids[]", S(c.Lamps))], ["images[]"],
+            providerToken);
+        status.Should().Be(HttpStatusCode.OK, body.ToJsonString());
+        long revision, revisionVariant;
+        string[] oldFiles;
+        await using (var db = api.CreateContext())
+        {
+            revision = await db.Products.Where(p => p.RevisionOfProductId == original).Select(p => p.Id).SingleAsync(Ct);
+            revisionVariant = await db.ProductVariants.Where(v => v.ProductId == revision).Select(v => v.Id).SingleAsync(Ct);
+            oldFiles = await db.ProductImages.Where(i => i.ProductId == original && i.Option == "product").Select(i => i.File).ToArrayAsync(Ct);
+        }
+
+        oldFiles.Should().HaveCount(2);
+
+        // Laravel's V2 dashboard asked only for a token, so a provider could edit any product (decision 9: the V1 permissions).
+        (await api.SendAsync(HttpMethod.Put, $"{P2}/{original}", new JsonObject { ["provider_id"] = owner.Id }, providerToken)).Status.Should().Be(HttpStatusCode.Forbidden);
+        (await api.SendAsync(HttpMethod.Get, P2, token: providerToken)).Status.Should().Be(HttpStatusCode.Forbidden);
+        (await api.SendAsync(HttpMethod.Get, P2)).Status.Should().Be(HttpStatusCode.Unauthorized);
+        (status, body) = await api.SendAsync(HttpMethod.Put, $"{P2}/{original}", new JsonObject { ["provider_id"] = owner.Id, ["ordering"] = 9 }, token);
+        (status, body["messages"]!.GetValue<string>()).Should().Be((HttpStatusCode.UnprocessableEntity, "Cannot edit verified product that has children"));
+
+        // The admin edits the revision: it is verified, merged into the original and removed; the answer is the original.
+        (status, body) = await FormAsync("PUT", $"{P2}/{revision}",
+        [
+            ("provider_id", S(owner.Id)), ("code", $"V2D-{c.N}"), ("ordering", "4"), ("category_ids[0]", S(c.Gadgets)),
+            ("product_details[0][product_detail_id]", S(revisionVariant)), ("product_details[0][price]", "150"), ("product_details[0][offer_price]", "120"),
+        ], ["product_details[0][media][0][image]"], token);
+        status.Should().Be(HttpStatusCode.OK, body.ToJsonString());
+        (body["data"]!["id"]!.GetValue<long>(), body["data"]!["en"]!["name"]!.GetValue<string>(), body["data"]!["ordering"]!.GetValue<long>())
+            .Should().Be((original, "Desk revised", 4L), "the code its own family shares is free; the answer is the original");
+        await using (var db = api.CreateContext())
+        {
+            (await db.Products.IgnoreQueryFilters().SingleAsync(p => p.Id == revision, Ct)).DeletedAt.Should().NotBeNull();
+            (await db.ProviderListings.Where(l => l.ProductId == revision).Select(l => l.IsActive).ToListAsync(Ct)).Should().OnlyContain(active => !active);
+            var merged = await db.Products.Include(p => p.Variants).Include(p => p.Images).SingleAsync(p => p.Id == original, Ct);
+            (merged.VerificationStatus, merged.Code).Should().Be(("verified", $"V2D-{c.N}"));
+            var variant = merged.Variants.Single();
+            (variant.Id, variant.Price, variant.OfferPrice).Should().Be((originalVariant, 150m, (decimal?)120m));
+            var listed = await db.ProviderListingVariants.SingleAsync(v => db.ProviderListings.Any(l => l.Id == v.ProviderListingId && l.ProductId == original), Ct);
+            (listed.ProductVariantId, listed.Price, listed.PriceAfter).Should().Be((originalVariant, 150m, (decimal?)120m), "the original's listing still sells its own variant");
+            (await db.ProductCategories.Where(pc => pc.ProductId == original).Select(pc => pc.CategoryId).ToListAsync(Ct)).Should().Equal(c.Gadgets);
+
+            // Each option the revision has replaces the original's; the files are copied into the original's folder.
+            var products = merged.Images.Where(i => i.Option == "product").ToList();
+            oldFiles.Should().NotContain(products.Should().ContainSingle("the revision's single new image replaces both").Which.File);
+            products.Should().OnlyContain(i => File.Exists(Public($"images/products/{original}/{i.File}")));
+            oldFiles.Should().OnlyContain(f => !File.Exists(Public($"images/products/{original}/{f}")));
+            merged.Images.Single(i => i.Option == "size_guide").File.Should().Match(f => File.Exists(Public($"images/products/{original}/{f}")));
+            var variantImages = merged.Images.Where(i => i.ProductVariantId == originalVariant).ToList();
+            variantImages.Should().ContainSingle().Which.File.Should().Match(f => File.Exists(Public($"images/products/{original}/{originalVariant}/{f}")));
+        }
+
+        (await api.SendAsync(HttpMethod.Get, $"{P2}/{revision}", token: token)).Status.Should().Be(HttpStatusCode.NotFound);
+        (await api.SendAsync(HttpMethod.Put, $"{P2}/{original}", new JsonObject { ["provider_id"] = owner.Id, ["ordering"] = 9 }, token)).Status
+            .Should().Be(HttpStatusCode.OK, "no live revision is left");
+    }
+
+    [Fact]
+    [Trait("Category", "S037")]
+    public async Task V2_revision_merges_without_variants_files_or_original()
+    {
+        var token = await AdminAsync();
+        var c = await CatalogAsync();
+        var owner = await ProviderUserAsync();
+
+        // The original is gone: the revision is verified and answers itself (Laravel's false).
+        var gone = await RawAsync(owner.Id, $"V2G-{c.N}", "verified", c.Lamps);
+        var orphan = await RawAsync(owner.Id, $"V2G-{c.N}-R", "pending", c.Lamps, revisionOf: gone);
+        (await api.SendAsync(HttpMethod.Delete, $"{P}/{gone}", token: token)).Status.Should().Be(HttpStatusCode.OK);
+        var (status, body) = await api.SendAsync(HttpMethod.Put, $"{P2}/{orphan}", new JsonObject { ["provider_id"] = owner.Id }, token);
+        status.Should().Be(HttpStatusCode.OK, body.ToJsonString());
+        (body["data"]!["id"]!.GetValue<long>(), body["data"]!["verification_status"]!.GetValue<string>()).Should().Be((orphan, "verified"));
+
+        // Variants, listings and files may be missing on either side; what exists is merged.
+        var bare = await RawAsync(owner.Id, $"V2B-{c.N}", "verified", c.Lamps, variant: false);
+        var full = await RawAsync(owner.Id, $"V2B-{c.N}-R", "pending", c.Lamps, revisionOf: bare);
+        var plain = await RawAsync(owner.Id, $"V2P-{c.N}", "verified", c.Lamps);
+        var empty = await RawAsync(owner.Id, $"V2P-{c.N}-R", "pending", c.Novels, revisionOf: plain, variant: false);
+        var unlisted = await RawAsync(owner.Id, $"V2U-{c.N}", "verified", c.Lamps);
+        var listedRevision = await RawAsync(owner.Id, $"V2U-{c.N}-R", "pending", c.Lamps, revisionOf: unlisted);
+        var listed = await RawAsync(owner.Id, $"V2L-{c.N}", "verified", c.Lamps);
+        var unlistedRevision = await RawAsync(owner.Id, $"V2L-{c.N}-R", "pending", c.Lamps, revisionOf: listed);
+        await using (var db = api.CreateContext())
+        {
+            var originalVariant = await db.ProductVariants.Where(v => v.ProductId == listed).Select(v => v.Id).SingleAsync(Ct);
+            db.ProviderListings.Add(new ProviderListing
+            {
+                ProviderUserId = owner.Id,
+                ProductId = listed,
+                Variants = { new ProviderListingVariant { ProductVariantId = originalVariant, Price = 9 } },
+            });
+            db.ProductImages.Add(new ProductImage { ProductId = empty, Option = "size_guide", File = "guide.png" });
+            db.Set<ProductTranslation>().Add(new ProductTranslation { ProductId = full, Locale = "ar", Name = "مراجعة", Desc = "وصف" });
+            var revisionVariant = await db.ProductVariants.Where(v => v.ProductId == listedRevision).Select(v => v.Id).SingleAsync(Ct);
+            db.ProviderListings.Add(new ProviderListing
+            {
+                ProviderUserId = owner.Id,
+                ProductId = listedRevision,
+                Variants = { new ProviderListingVariant { ProductVariantId = revisionVariant, Price = 7 } },
+            });
+            db.ProductImages.Add(new ProductImage { ProductId = full, Option = "product", File = "missing.png" });
+            db.ProductImages.Add(new ProductImage { ProductId = plain, Option = "product", File = "kept.png" });
+            await db.SaveChangesAsync(Ct);
+        }
+
+        foreach (var revision in new[] { full, empty, listedRevision, unlistedRevision })
+        {
+            (status, body) = await api.SendAsync(HttpMethod.Put, $"{P2}/{revision}", new JsonObject { ["provider_id"] = owner.Id }, token);
+            status.Should().Be(HttpStatusCode.OK, body.ToJsonString());
+        }
+
+        await using (var db = api.CreateContext())
+        {
+            (await db.ProductImages.Where(i => i.ProductId == bare).Select(i => i.File).ToListAsync(Ct)).Should().Equal(["missing.png"], (x, y) => x == y,
+                "a missing file is skipped, its row still copied");
+            (await db.ProductImages.Where(i => i.ProductId == plain).OrderBy(i => i.Id).Select(i => i.File).ToListAsync(Ct))
+                .Should().Equal(["kept.png", "guide.png"], (x, y) => x == y, "only the options the revision has are replaced");
+            (await db.Set<ProductTranslation>().Where(t => t.ProductId == bare && t.Locale == "ar").Select(t => t.Name).SingleAsync(Ct))
+                .Should().Be("مراجعة", "a locale the original lacked is added");
+            (await db.ProviderListingVariants.SingleAsync(v => db.ProviderListings.Any(l => l.Id == v.ProviderListingId && l.ProductId == listed), Ct)).Price
+                .Should().Be(9, "a revision without a listing leaves the original's listing");
+            (await db.ProductVariants.SingleAsync(v => v.ProductId == plain, Ct)).Price.Should().Be(10, "a revision without variants leaves the original's");
+            (await db.ProductCategories.Where(pc => pc.ProductId == plain).Select(pc => pc.CategoryId).ToListAsync(Ct)).Should().Equal(c.Novels);
+            (await db.ProviderListings.CountAsync(l => l.ProductId == unlisted, Ct)).Should().Be(0, "no listing on the original: nothing to copy");
+        }
     }
 }

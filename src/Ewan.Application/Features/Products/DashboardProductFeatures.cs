@@ -16,9 +16,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Ewan.Application.Features.Products;
 
-/// <summary>Index filters of <c>Dashboard/Product/ProductController@index</c>.</summary>
+/// <summary>Index filters of <c>Dashboard/Product/ProductController@index</c>; <see cref="V2"/>'s keyword also matches the code.</summary>
 public sealed record DashboardProductQuery(
-    object? Keyword, object? ProviderId, object? Code, object? VerificationStatus, object? NeedsVerification, object? CategoryId, object? Sort, object? Order, int Page)
+    object? Keyword, object? ProviderId, object? Code, object? VerificationStatus, object? NeedsVerification, object? CategoryId, object? Sort, object? Order, int Page,
+    bool V2 = false)
     : IRequest<DashboardProductPage>;
 
 /// <summary><c>productsWithoutPaginate</c>: name and code filters, every product.</summary>
@@ -29,11 +30,14 @@ public sealed record DashboardCategoryProducts(string Id) : IRequest<DashboardPr
 
 public sealed record FindDashboardProduct(string Id) : IRequest<DashboardProductPage>;
 
-/// <summary>Store (<see cref="Id"/> null) or update.</summary>
-public sealed record SaveDashboardProduct(string? Id, IValidationData Input, string Locale) : IRequest<DashboardProductSaved>;
+/// <summary>Store (<see cref="Id"/> null) or update; <see cref="V2"/> is <c>V2/Dashboard/Product/ProductController</c> (S-037).</summary>
+public sealed record SaveDashboardProduct(string? Id, IValidationData Input, string Locale, bool V2 = false) : IRequest<DashboardProductSaved>;
 
-/// <summary>A saved product (<see cref="Page"/>), a refusal of <c>rules()</c> (<see cref="Refusal"/>, a translation key) or, both null, Laravel's caught 422.</summary>
-public sealed record DashboardProductSaved(DashboardProductPage? Page, string? Refusal);
+/// <summary>
+/// A saved product (<see cref="Page"/>), a refusal of <c>rules()</c> (<see cref="Refusal"/>, a translation key) or, both null,
+/// a 422 <c>fail</c> whose <c>messages</c> is <see cref="Failure"/> (a translation key; null is Laravel's caught exception).
+/// </summary>
+public sealed record DashboardProductSaved(DashboardProductPage? Page, string? Refusal, string? Failure = null);
 
 public sealed record DeleteDashboardProduct(string Id) : IRequest<Unit>;
 
@@ -62,7 +66,7 @@ public sealed record DashboardProductPage(DashboardProductData Data, IReadOnlyLi
     public const int PerPage = 16;
 }
 
-/// <summary>origin/release <c>Api/Dashboard/Product/ProductController</c> (S-036).</summary>
+/// <summary>origin/release <c>Api/Dashboard/Product/ProductController</c> (S-036) and its V2 (S-037).</summary>
 public sealed class DashboardProductHandlers(IAppDb db, LaravelUploads uploads, IPublicDisk disk) :
     IRequestHandler<DashboardProductQuery, DashboardProductPage>,
     IRequestHandler<DashboardProductsAll, DashboardProductPage>,
@@ -79,8 +83,8 @@ public sealed class DashboardProductHandlers(IAppDb db, LaravelUploads uploads, 
 
     private static readonly string[] VariantFields = ["color_id", "size_id", "quantity", "limit_num", "price", "offer_price", "code"];
 
-    /// <summary><c>Dashboard/Product/ProductRequest</c>: required on store, optional on update.</summary>
-    public static IReadOnlyList<KeyValuePair<string, string>> Rules(bool update)
+    /// <summary><c>Dashboard/Product/ProductRequest</c> (V2: its own variant rules): required on store, optional on update.</summary>
+    public static IReadOnlyList<KeyValuePair<string, string>> Rules(bool update, bool v2 = false)
     {
         var status = update ? "nullable" : "required";
         var rules = new List<KeyValuePair<string, string>>
@@ -95,7 +99,21 @@ public sealed class DashboardProductHandlers(IAppDb db, LaravelUploads uploads, 
             new("product_details.*.product_detail_id", "nullable|exists:product_details,id"),
             new("product_details.*.color_id", "nullable|exists:colors,id"),
             new("product_details.*.size_id", "nullable|exists:sizes,id"),
-            new("product_details.*.limit_num", "nullable|exists:sizes,id"),
+        };
+        if (v2)
+        {
+            rules.Add(new("product_details.*.limit_num", "nullable|numeric|gt:0"));
+            rules.Add(new("product_details.*.quantity", "nullable|numeric|gt:0"));
+            rules.Add(new("product_details.*.price", "nullable|numeric|gt:0"));
+            rules.Add(new("product_details.*.offer_price", "nullable|numeric|gt:0"));
+        }
+        else
+        {
+            rules.Add(new("product_details.*.limit_num", "nullable|exists:sizes,id"));
+        }
+
+        rules.AddRange(
+        [
             new("provider_id", "required"),
             new("product_details.*.features", "nullable|array|min:1"),
             new("product_details.*.features.*.feature_id", "nullable|exists:features,id"),
@@ -106,7 +124,7 @@ public sealed class DashboardProductHandlers(IAppDb db, LaravelUploads uploads, 
             new("products_image.*", "nullable|array"),
             new("products_image.*.image_id", "nullable|exists:product_media,id"),
             new("products_image.*.image", "nullable|file"),
-        };
+        ]);
         foreach (var locale in CountryCommandHandlers.Locales)
         {
             rules.Add(new(locale + ".name", status + "|string|between:2,255"));
@@ -124,7 +142,9 @@ public sealed class DashboardProductHandlers(IAppDb db, LaravelUploads uploads, 
         {
             // S-036 decision 1: grouped (Laravel's orWhere escaped the other filters).
             var keyword = PhpInput.Text(request.Keyword);
-            query = query.Where(p => p.Translations.Any(t => (t.Name != null && t.Name.Contains(keyword)) || (t.Desc != null && t.Desc.Contains(keyword))));
+            var code = request.V2 ? keyword : null;
+            query = query.Where(p => p.Translations.Any(t => (t.Name != null && t.Name.Contains(keyword)) || (t.Desc != null && t.Desc.Contains(keyword)))
+                                     || (code != null && p.Code == code));
         }
 
         if (PhpInput.Truthy(request.ProviderId))
@@ -220,6 +240,12 @@ public sealed class DashboardProductHandlers(IAppDb db, LaravelUploads uploads, 
         ArgumentNullException.ThrowIfNull(request);
         var input = request.Input;
         var update = request.Id is not null;
+        var routeId = update ? ProviderListingHandlers.RouteId(request.Id) : (long?)null;
+
+        // V2's rules() opens with findOrFail and the ids its code may share: the product, its original and their revisions.
+        IReadOnlyList<long> own = request.V2 && update
+            ? await FamilyAsync(routeId!.Value, cancellationToken).ConfigureAwait(false)
+            : routeId is { } single ? [single] : [];
 
         // ProductRequest: rules()'s checks, then validation, then findOrFail.
         var catalog = await CategoryCatalog.LoadAsync(db, cancellationToken).ConfigureAwait(false);
@@ -228,10 +254,9 @@ public sealed class DashboardProductHandlers(IAppDb db, LaravelUploads uploads, 
             return new DashboardProductSaved(null, refusal);
         }
 
-        var routeId = update ? ProviderListingHandlers.RouteId(request.Id) : (long?)null;
-        await LaravelValidator.ValidateAsync(input, Rules(update), request.Locale, cancellationToken,
+        await LaravelValidator.ValidateAsync(input, Rules(update, request.V2), request.Locale, cancellationToken,
             // unique:products,code,<product> (deleted products count).
-            unique: (_, value, _, ct) => FreeAsync(PhpInput.Text(value), routeId, ct),
+            unique: (_, value, _, ct) => FreeAsync(PhpInput.Text(value), own, ct),
             exists: (_, value, parameters, ct) => ExistsAsync(parameters[0], value, routeId, ct)).ConfigureAwait(false);
 
         Product product;
@@ -242,10 +267,20 @@ public sealed class DashboardProductHandlers(IAppDb db, LaravelUploads uploads, 
         }
         else
         {
-            product = new Product();
+            // V2 stores products verified (an admin's own product needs no review).
+            product = new Product { VerificationStatus = request.V2 ? "verified" : "pending" };
             db.Products.Add(product);
         }
 
+        // V2: a revision is verified and applied to its original; a verified original with a live revision cannot be edited.
+        var revision = request.V2 && product.RevisionOfProductId is not null;
+        if (request.V2 && update && !revision && product.VerificationStatus == "verified"
+            && await db.Products.AnyAsync(c => c.RevisionOfProductId == product.Id, cancellationToken).ConfigureAwait(false))
+        {
+            return new DashboardProductSaved(null, null, "dashboard.messages.cannot_edit_verified_product_with_children");
+        }
+
+        long? applied = null;
         await using var transaction = await db.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
         try
         {
@@ -256,10 +291,22 @@ public sealed class DashboardProductHandlers(IAppDb db, LaravelUploads uploads, 
                 await SyncCategoriesAsync(product.Id, ProductRequestChecks.Elements(input.Value("category_ids")), cancellationToken).ConfigureAwait(false);
             }
 
-            await DetailsAsync(product, input.Value("product_details"), cancellationToken).ConfigureAwait(false);
+            var variants = await DetailsAsync(product, input.Value("product_details"), cancellationToken).ConfigureAwait(false);
             ProductImages(product, input.Value("products_image"));
             SizeGuide(product, input.Value("size_guide"));
+            if (request.V2)
+            {
+                await ListingAsync(product.Id, PhpInput.IntVal(input.Value("provider_id")), variants, update, cancellationToken).ConfigureAwait(false);
+            }
+
             await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+            if (revision)
+            {
+                product.VerificationStatus = "verified";
+                applied = await RevisionMerge.ApplyAsync(db, disk, product, cancellationToken).ConfigureAwait(false);
+                await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+            }
+
             await transaction.CommitAsync(cancellationToken).ConfigureAwait(false);
         }
         catch (DbUpdateException)
@@ -268,7 +315,8 @@ public sealed class DashboardProductHandlers(IAppDb db, LaravelUploads uploads, 
             return new DashboardProductSaved(null, null);
         }
 
-        var page = await OneAsync(product.Id, cancellationToken).ConfigureAwait(false);
+        // An applied revision answers with its original (Laravel's $childProduct->parent).
+        var page = await OneAsync(applied ?? product.Id, cancellationToken).ConfigureAwait(false);
         if (!update)
         {
             // Laravel prints the in-memory model after create(): unsent columns read null.
@@ -276,7 +324,7 @@ public sealed class DashboardProductHandlers(IAppDb db, LaravelUploads uploads, 
             {
                 IsActive = PhpInput.Truthy(input.Value("is_active")),
                 Ordering = input.Value("ordering") is { } ordering ? (int)PhpInput.Number(ordering) : 0,
-                VerificationStatus = null,
+                VerificationStatus = request.V2 ? "verified" : null,
             };
             page = page with { Items = [stored] };
         }
@@ -357,8 +405,50 @@ public sealed class DashboardProductHandlers(IAppDb db, LaravelUploads uploads, 
         return ascending ? sorted.ThenBy(p => p.Id) : sorted.ThenByDescending(p => p.Id);
     }
 
-    private async Task<bool> FreeAsync(string code, long? productId, CancellationToken cancellationToken) =>
-        !await db.Products.IgnoreQueryFilters().AnyAsync(p => p.Code == code && p.Id != productId, cancellationToken).ConfigureAwait(false);
+    private async Task<bool> FreeAsync(string code, IReadOnlyList<long> own, CancellationToken cancellationToken) =>
+        !await db.Products.IgnoreQueryFilters().AnyAsync(p => p.Code == code && !own.Contains(p.Id), cancellationToken).ConfigureAwait(false);
+
+    /// <summary>V2 <c>getRelatedProductIds</c>: the product, its revisions, its original and the original's revisions (deleted ones too).</summary>
+    private async Task<IReadOnlyList<long>> FamilyAsync(long id, CancellationToken cancellationToken)
+    {
+        var original = await db.Products.Where(p => p.Id == id).Select(p => new { p.RevisionOfProductId }).SingleOrDefaultAsync(cancellationToken).ConfigureAwait(false)
+            ?? throw new ModelNotFoundException();
+        List<long> roots = original.RevisionOfProductId is { } parent ? [id, parent] : [id];
+        var revisions = await db.Products.IgnoreQueryFilters().Where(p => p.RevisionOfProductId != null && roots.Contains(p.RevisionOfProductId.Value)).Select(p => p.Id)
+            .ToListAsync(cancellationToken).ConfigureAwait(false);
+        return [.. roots, .. revisions];
+    }
+
+    /// <summary>
+    /// V2's <c>ProviderProduct</c> (created on store, <c>firstOrCreate</c> on update) and a <c>ProviderProductDetail</c> per sent
+    /// detail, priced from the saved variant (S-037 decision 6).
+    /// </summary>
+    private async Task ListingAsync(long productId, long providerId, IReadOnlyList<ProductVariant> variants, bool update, CancellationToken cancellationToken)
+    {
+        var listing = update
+            ? await db.ProviderListings.Include(l => l.Variants).FirstOrDefaultAsync(l => l.ProductId == productId && l.ProviderUserId == providerId, cancellationToken)
+                .ConfigureAwait(false)
+            : null;
+        if (listing is null)
+        {
+            listing = new ProviderListing { ProviderUserId = providerId, ProductId = productId };
+            db.ProviderListings.Add(listing);
+        }
+
+        foreach (var variant in variants)
+        {
+            var listed = listing.Variants.FirstOrDefault(v => v.ProductVariantId == variant.Id);
+            if (listed is null)
+            {
+                listed = new ProviderListingVariant { ProductVariantId = variant.Id };
+                listing.Variants.Add(listed);
+            }
+
+            (listed.Quantity, listed.LimitNum, listed.Price, listed.PriceAfter) = (variant.Quantity, variant.LimitNum, variant.Price, variant.OfferPrice);
+            listed.IsOffer = variant.OfferPrice is { } offer && offer != 0;
+            listed.Percentage = listed.IsOffer && variant.Price != 0 ? (variant.Price - variant.OfferPrice!.Value) / variant.Price * 100 : null;
+        }
+    }
 
     /// <summary>The request's <c>exists</c> rules by table; <c>product_details</c> is scoped to the routed product (none on store).</summary>
     private Task<bool> ExistsAsync(string table, object? value, long? productId, CancellationToken cancellationToken)
@@ -437,8 +527,9 @@ public sealed class DashboardProductHandlers(IAppDb db, LaravelUploads uploads, 
     /// updateOrCreate wrote the id into an unknown column, a 422), any other creates one; each detail's media are added or,
     /// with <c>image_id</c>, replace that image of the product.
     /// </summary>
-    private async Task DetailsAsync(Product product, object? details, CancellationToken cancellationToken)
+    private async Task<List<ProductVariant>> DetailsAsync(Product product, object? details, CancellationToken cancellationToken)
     {
+        var saved = new List<ProductVariant>();
         foreach (var detail in ProductRequestChecks.Elements(details).OfType<IDictionary>())
         {
             var variant = detail["product_detail_id"] is { } existing
@@ -464,7 +555,11 @@ public sealed class DashboardProductHandlers(IAppDb db, LaravelUploads uploads, 
                     Replace(product, media["image_id"], variant.Id, "product_detail", file);
                 }
             }
+
+            saved.Add(variant);
         }
+
+        return saved;
     }
 
     private static void SetVariant(ProductVariant variant, string field, object? value)
