@@ -1,0 +1,30 @@
+# R4: src/Ewan.Application/Features/Auth/ProviderViews.cs
+# mutation: '=> (double)money > PhpInput.Number(text),' -> '=> (double)money >= PhpInput.Number(text),'
+
+Running tests from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+failed Ewan.UnitTests.Features.ProviderArrearsRuleTests.Is_paying_follows_php8_loose_comparison(balance: 15, minimum: "15.00", expected: False) (173ms)
+  from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+  Expected ProviderArrearsRule.IsPaying((decimal?)balance, minimum) to be False, but found True.
+    at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at AwesomeAssertions.Primitives.BooleanAssertions`1.Be(Boolean expected, String because, Object[] becauseArgs)
+    at Ewan.UnitTests.Features.ProviderArrearsRuleTests.Is_paying_follows_php8_loose_comparison(Nullable`1 balance, Object minimum, Boolean expected) in D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\Features\ProviderArrearsRuleTests.cs:25
+    at InvokeStub_ProviderArrearsRuleTests.Is_paying_follows_php8_loose_comparison(Object, Span`1)
+    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+failed Ewan.UnitTests.Features.ProviderArrearsRuleTests.Is_paying_follows_php8_loose_comparison(balance: 0, minimum: "0", expected: False) (1ms)
+  from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+  Expected ProviderArrearsRule.IsPaying((decimal?)balance, minimum) to be False, but found True.
+    at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at AwesomeAssertions.Primitives.BooleanAssertions`1.Be(Boolean expected, String because, Object[] becauseArgs)
+    at Ewan.UnitTests.Features.ProviderArrearsRuleTests.Is_paying_follows_php8_loose_comparison(Nullable`1 balance, Object minimum, Boolean expected) in D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\Features\ProviderArrearsRuleTests.cs:25
+    at InvokeStub_ProviderArrearsRuleTests.Is_paying_follows_php8_loose_comparison(Object, Span`1)
+    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 2 error(s) (2s 117ms)
+Exit code: 2
+
+Test run summary: Failed!
+  total: 9
+  failed: 2
+  succeeded: 7
+  skipped: 0
+  duration: 4s 489ms
+Test run completed with non-success exit code: 2 (see: https://aka.ms/testingplatform/exitcodes)

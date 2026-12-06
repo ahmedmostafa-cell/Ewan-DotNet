@@ -54,6 +54,7 @@ app.MapRateTitles();
 app.MapRejectReasons();
 app.MapClientAuth();
 app.MapClientAccount();
+app.MapProviderAuth();
 
 await app.RunAsync().ConfigureAwait(false);
 

@@ -23,4 +23,17 @@ public sealed class PhpInputTests
     [InlineData("00", true)]
     [InlineData(true, true)]
     public void Truthy_follows_php(object? value, bool expected) => PhpInput.Truthy(value).Should().Be(expected);
+
+    [Theory]
+    [Trait("Category", "S028")]
+    [InlineData("512345678", 512345678L)]
+    [InlineData(" 1e3 ", 1000L)]
+    [InlineData("12abc", 12L)]
+    [InlineData("  -7x", -7L)]
+    [InlineData("abc", 0L)]
+    [InlineData("", 0L)]
+    [InlineData(null, 0L)]
+    [InlineData(42L, 42L)]
+    [InlineData(3.9, 3L)]
+    public void IntVal_follows_php8(object? value, long expected) => PhpInput.IntVal(value).Should().Be(expected);
 }

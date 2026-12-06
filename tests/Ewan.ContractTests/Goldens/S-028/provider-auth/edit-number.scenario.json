@@ -1,0 +1,209 @@
+{
+  "story": "S-028",
+  "routeId": "POST /api/provider/edit_number",
+  "name": "edit-number",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "errors",
+    "dev_message",
+    "is_active",
+    "is_ban",
+    "is_verify",
+    "register_complete_step",
+    "data.code",
+    "data.full_name",
+    "data.email",
+    "data.phone_code",
+    "data.phone",
+    "data.country",
+    "data.is_allow_notification",
+    "data.is_pay_his_arrears",
+    "data.provider_data.store_name",
+    "data.provider_data.email",
+    "data.provider_data.phone_code",
+    "data.provider_data.phone",
+    "data.provider_data.location_instruction",
+    "data.provider_data.lat",
+    "data.provider_data.lng",
+    "data.provider_data.location_description",
+    "data.provider_data.is_open",
+    "data.provider_data.is_pay_his_arrears"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/provider/first_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Store Two Flow"
+        },
+        {
+          "name": "email",
+          "value": "storeflow2@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512800002"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/edit_number",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/edit_number",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "old_country_id": 1,
+        "old_phone": "512800002",
+        "country_id": 1,
+        "phone": "512800003"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/edit_number",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "old_country_id": 1,
+        "old_phone": "512800002",
+        "country_id": 1,
+        "phone": "512800004"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/edit_number",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "old_country_id": 1,
+        "old_phone": "512800003",
+        "country_id": 1,
+        "phone": "512800003"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/resend_code",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512800003",
+        "country_id": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/forgot_password",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512800003",
+        "country_id": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512800003",
+        "country_id": 1,
+        "code": "1111"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/edit_number",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "old_country_id": 1,
+        "old_phone": "512800003",
+        "country_id": 1,
+        "phone": "512800005"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/login",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "phone",
+          "value": "512800003"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "device_token",
+          "value": "golden-provider-1"
+        },
+        {
+          "name": "type",
+          "value": "android"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "path": "data.token",
+      "kind": "jwt"
+    },
+    {
+      "path": "token",
+      "kind": "jwt"
+    }
+  ]
+}

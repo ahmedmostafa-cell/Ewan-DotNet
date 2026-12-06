@@ -378,7 +378,7 @@ public sealed class SimulationSeeder
                 Lng = 46.6m + (_random.Next(0, 2000) / 10_000m),
                 LocationDescription = "Simulation store",
                 IsOpen = i % 7 != 6,
-                RegisterCompleteStep = 3,
+                RegisterCompleteStep = 2, // Laravel's completed step (S-028 decision 3)
                 ImageFile = $"seed/providers/{i + 1}.jpg",
                 HealthCertificateFile = $"seed/providers/{i + 1}-certificate.pdf",
                 CreatedAt = user.CreatedAt,

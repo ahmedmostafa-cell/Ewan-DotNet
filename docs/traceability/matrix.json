@@ -3283,7 +3283,10 @@
     {
       "id": "route:POST /api/provider/check_code",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-028/provider-auth/register-verify-login",
+        "test:ProviderAuthEndpointTests.Check_code_reaches_its_three_answers_with_ten_digit_phones"
+      ],
       "owner": "S-028",
       "source": "Api/Provider/Auth/AuthController@checkCode",
       "description": "POST /api/provider/check_code behaves as Laravel (all branches)"
@@ -3310,7 +3313,10 @@
     {
       "id": "route:POST /api/provider/edit_number",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-028/provider-auth/edit-number",
+        "test:ProviderAuthEndpointTests.Edit_number_rejects_unknown_input_moves_unverified_accounts_and_404s_verified_ones"
+      ],
       "owner": "S-028",
       "source": "Api/Provider/Auth/AuthController@editNumber",
       "description": "POST /api/provider/edit_number behaves as Laravel (all branches)"
@@ -3326,7 +3332,13 @@
     {
       "id": "route:POST /api/provider/first_step_for_register",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-028/provider-auth/register-verify-login",
+        "golden:S-028/provider-auth/edit-number",
+        "test:ProviderAuthEndpointTests.Register_creates_an_unverified_provider_without_a_store_or_wallet",
+        "test:ProviderAuthEndpointTests.Register_answers_404_without_a_country_and_admits_no_phone_when_the_country_has_no_limit",
+        "test:ProviderAuthEndpointTests.Register_with_sms_on_returns_a_random_code_and_texts_nobody"
+      ],
       "owner": "S-028",
       "source": "Api/Provider/Auth/AuthController@firstStepForRegister",
       "description": "POST /api/provider/first_step_for_register behaves as Laravel (all branches)"
@@ -3334,7 +3346,11 @@
     {
       "id": "route:POST /api/provider/forgot_password",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-028/provider-auth/register-verify-login",
+        "golden:S-028/provider-auth/edit-number",
+        "test:ProviderAuthEndpointTests.Resend_and_forgot_respect_the_phone_code_the_type_and_the_email_verification_setting"
+      ],
       "owner": "S-028",
       "source": "Api/Provider/Auth/AuthController@forgotPassword",
       "description": "POST /api/provider/forgot_password behaves as Laravel (all branches)"
@@ -3350,7 +3366,13 @@
     {
       "id": "route:POST /api/provider/login",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-028/provider-auth/register-verify-login",
+        "golden:S-028/provider-auth/edit-number",
+        "test:ProviderAuthEndpointTests.Login_walks_laravels_branch_order",
+        "test:ProviderAuthEndpointTests.Login_success_updates_the_store_wallet_device_and_prints_the_provider_resources",
+        "test:ProviderAuthEndpointTests.Register_with_sms_on_returns_a_random_code_and_texts_nobody"
+      ],
       "owner": "S-028",
       "source": "Api/Provider/Auth/AuthController@login",
       "description": "POST /api/provider/login behaves as Laravel (all branches)"
@@ -3358,7 +3380,10 @@
     {
       "id": "route:POST /api/provider/logout",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-028/provider-auth/register-verify-login",
+        "test:ProviderAuthEndpointTests.Logout_removes_only_the_named_device_and_revokes_the_token"
+      ],
       "owner": "S-028",
       "source": "Api/Provider/Auth/AuthController@logout",
       "description": "POST /api/provider/logout behaves as Laravel (all branches)"
@@ -3406,7 +3431,11 @@
     {
       "id": "route:POST /api/provider/resend_code",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-028/provider-auth/register-verify-login",
+        "golden:S-028/provider-auth/edit-number",
+        "test:ProviderAuthEndpointTests.Resend_and_forgot_respect_the_phone_code_the_type_and_the_email_verification_setting"
+      ],
       "owner": "S-028",
       "source": "Api/Provider/Auth/AuthController@resendCode",
       "description": "POST /api/provider/resend_code behaves as Laravel (all branches)"
@@ -3414,7 +3443,10 @@
     {
       "id": "route:POST /api/provider/reset_password",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-028/provider-auth/register-verify-login",
+        "test:ProviderAuthEndpointTests.Reset_password_activates_resets_or_silently_ignores_and_refuses_the_same_password"
+      ],
       "owner": "S-028",
       "source": "Api/Provider/Auth/AuthController@resetPassword",
       "description": "POST /api/provider/reset_password behaves as Laravel (all branches)"
@@ -3422,7 +3454,11 @@
     {
       "id": "route:POST /api/provider/second_step_for_register",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-028/provider-auth/register-verify-login",
+        "test:ProviderAuthEndpointTests.Second_step_validates_creates_the_store_links_parents_and_updates_in_place",
+        "test:ProviderAuthEndpointTests.Second_step_stores_the_uploaded_image"
+      ],
       "owner": "S-028",
       "source": "Api/Provider/Auth/AuthController@secondStepForRegister",
       "description": "POST /api/provider/second_step_for_register behaves as Laravel (all branches)"
@@ -3438,7 +3474,11 @@
     {
       "id": "route:POST /api/provider/verify",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-028/provider-auth/register-verify-login",
+        "golden:S-028/provider-auth/edit-number",
+        "test:ProviderAuthEndpointTests.Verify_activates_only_the_matching_unverified_provider"
+      ],
       "owner": "S-028",
       "source": "Api/Provider/Auth/AuthController@verify",
       "description": "POST /api/provider/verify behaves as Laravel (all branches)"

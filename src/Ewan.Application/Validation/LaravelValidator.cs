@@ -49,7 +49,7 @@ public static partial class LaravelValidator
     private static readonly HashSet<string> Implicit = new(StringComparer.Ordinal) { "Required", "RequiredWith", "RequiredWithout" };
     private static readonly HashSet<string> Known = new(StringComparer.Ordinal)
     {
-        "Required", "RequiredWith", "RequiredWithout", "Distinct", "Nullable", "String", "Numeric", "Integer", "Url", "Email", "DigitsBetween", "In", "File", "Image", "Mimes", "Array", "Min", "Max", "Between", "Regex", "Unique", "Exists",
+        "Required", "RequiredWith", "RequiredWithout", "Distinct", "Nullable", "String", "Numeric", "Integer", "Url", "Email", "Digits", "DigitsBetween", "In", "File", "Image", "Mimes", "Array", "Min", "Max", "Between", "Regex", "Unique", "Exists",
         "Custom", PhoneNumberByCountry,
     };
 
@@ -60,12 +60,13 @@ public static partial class LaravelValidator
         CancellationToken cancellationToken,
         UniqueCheck? unique = null,
         UniqueCheck? exists = null,
-        CustomRule? custom = null)
+        CustomRule? custom = null,
+        IReadOnlyDictionary<string, string>? messages = null)
     {
         ArgumentNullException.ThrowIfNull(data);
         ArgumentNullException.ThrowIfNull(rules);
         var ruleMap = rules.ToDictionary(r => r.Key, r => r.Value, StringComparer.Ordinal);
-        var messages = new LaravelValidationMessages(new ValidationScope(locale, data.Value, ruleMap));
+        var formatter = new LaravelValidationMessages(new ValidationScope(locale, data.Value, ruleMap));
         var errors = new List<KeyValuePair<string, IReadOnlyList<string>>>();
 
         // ValidationRuleParser::explode: explicit attributes keep their place; wildcard expansions are appended after
@@ -100,11 +101,13 @@ public static partial class LaravelValidator
                     continue;
                 }
 
+                // FormRequest::messages() entries are keyed "<attribute>.<snake rule>" and win over the defaults.
                 failures.Add(rule switch
                 {
-                    PhoneNumberByCountry => messages.FormatCustom(attribute, PhoneMessage(parameters[0])),
-                    "Custom" => messages.FormatCustom(attribute, customMessage!),
-                    _ => messages.Format(attribute, rule, parameters),
+                    PhoneNumberByCountry => formatter.FormatCustom(attribute, PhoneMessage(parameters[0])),
+                    "Custom" => formatter.FormatCustom(attribute, customMessage!),
+                    _ when messages?.GetValueOrDefault(attribute + "." + Snake(rule)) is { } own => formatter.FormatCustom(attribute, own),
+                    _ => formatter.Format(attribute, rule, parameters),
                 });
                 failedImplicit = Implicit.Contains(rule);
             }
@@ -139,6 +142,8 @@ public static partial class LaravelValidator
         "Integer" => value is long or int || (value is string integer && PhpInt().IsMatch(integer)),
         "Url" => value is string url && Uri.TryCreate(url, UriKind.Absolute, out var uri) && uri.Scheme is "http" or "https" or "ftp" or "ftps" && uri.Host.Length > 0,
         "Email" => value is string email && IsEmail(email),
+        "Digits" => Text(value) is var exact && !NonDigit().IsMatch(exact) && int.TryParse(parameters[0], NumberStyles.None, CultureInfo.InvariantCulture, out var length)
+                    && exact.Length == length,
         "DigitsBetween" => Text(value) is var digits && !NonDigit().IsMatch(digits)
                            && digits.Length >= Number(parameters, 0) && digits.Length <= Number(parameters, 1),
         "In" => !IsArray(value) && parameters.Contains(Text(value), StringComparer.Ordinal),
@@ -260,6 +265,9 @@ public static partial class LaravelValidator
 
     private static double Number(string[] parameters, int index) =>
         double.Parse(parameters[index], NumberStyles.Float, CultureInfo.InvariantCulture);
+
+    /// <summary><c>DigitsBetween</c> → <c>digits_between</c>.</summary>
+    private static string Snake(string rule) => string.Concat(rule.Select((c, i) => char.IsUpper(c) ? (i == 0 ? "" : "_") + char.ToLowerInvariant(c) : c.ToString()));
 
     private static (string Rule, string[] Parameters) Parse(string text)
     {
