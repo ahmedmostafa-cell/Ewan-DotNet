@@ -644,7 +644,10 @@
     {
       "id": "route:DELETE /api/dashboard/permission/{permission}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-031/access/permissions",
+        "test:AccessEndpointTests.Permission_update_keeps_an_unsent_icon_refuses_a_taken_route_and_delete_unlinks_roles"
+      ],
       "owner": "S-031",
       "source": "Api/Dashboard/Permission/PermissionController@destroy",
       "description": "DELETE /api/dashboard/permission/{permission} behaves as Laravel (all branches)"
@@ -745,7 +748,10 @@
     {
       "id": "route:DELETE /api/dashboard/role/{role}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-031/access/roles",
+        "test:AccessEndpointTests.Role_routes_hide_the_superadmin_role_link_permissions_once_and_never_delete"
+      ],
       "owner": "S-031",
       "source": "Api/Dashboard/Role/RoleController@destroy",
       "description": "DELETE /api/dashboard/role/{role} behaves as Laravel (all branches)"
@@ -1765,7 +1771,10 @@
     {
       "id": "route:GET /api/dashboard/permission",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-031/access/permissions",
+        "test:AccessEndpointTests.Permission_update_keeps_an_unsent_icon_refuses_a_taken_route_and_delete_unlinks_roles"
+      ],
       "owner": "S-031",
       "source": "Api/Dashboard/Permission/PermissionController@index",
       "description": "GET /api/dashboard/permission behaves as Laravel (all branches)"
@@ -1773,7 +1782,9 @@
     {
       "id": "route:GET /api/dashboard/permission/{permission}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-031/access/permissions"
+      ],
       "owner": "S-031",
       "source": "Api/Dashboard/Permission/PermissionController@show",
       "description": "GET /api/dashboard/permission/{permission} behaves as Laravel (all branches)"
@@ -1829,7 +1840,9 @@
     {
       "id": "route:GET /api/dashboard/permission_not_paginated",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-031/access/permissions"
+      ],
       "owner": "S-031",
       "source": "Api/Dashboard/Permission/PermissionController@indexNotPaginated",
       "description": "GET /api/dashboard/permission_not_paginated behaves as Laravel (all branches)"
@@ -2025,7 +2038,10 @@
     {
       "id": "route:GET /api/dashboard/role",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-031/access/roles",
+        "test:AccessEndpointTests.Role_routes_hide_the_superadmin_role_link_permissions_once_and_never_delete"
+      ],
       "owner": "S-031",
       "source": "Api/Dashboard/Role/RoleController@index",
       "description": "GET /api/dashboard/role behaves as Laravel (all branches)"
@@ -2033,7 +2049,10 @@
     {
       "id": "route:GET /api/dashboard/role/{role}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-031/access/roles",
+        "test:AccessEndpointTests.Role_routes_hide_the_superadmin_role_link_permissions_once_and_never_delete"
+      ],
       "owner": "S-031",
       "source": "Api/Dashboard/Role/RoleController@show",
       "description": "GET /api/dashboard/role/{role} behaves as Laravel (all branches)"
@@ -2041,7 +2060,10 @@
     {
       "id": "route:GET /api/dashboard/role_not_paginated",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-031/access/roles",
+        "test:AccessEndpointTests.Role_routes_hide_the_superadmin_role_link_permissions_once_and_never_delete"
+      ],
       "owner": "S-031",
       "source": "Api/Dashboard/Role/RoleController@indexNotPaginated",
       "description": "GET /api/dashboard/role_not_paginated behaves as Laravel (all branches)"
@@ -3157,7 +3179,10 @@
     {
       "id": "route:POST /api/dashboard/permission",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-031/access/permissions",
+        "test:AccessEndpointTests.Bulk_permission_store_saves_rows_one_by_one_and_needs_unique_back_routes"
+      ],
       "owner": "S-031",
       "source": "Api/Dashboard/Permission/PermissionController@store",
       "description": "POST /api/dashboard/permission behaves as Laravel (all branches)"
@@ -3234,7 +3259,10 @@
     {
       "id": "route:POST /api/dashboard/role",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-031/access/roles",
+        "test:AccessEndpointTests.Role_routes_hide_the_superadmin_role_link_permissions_once_and_never_delete"
+      ],
       "owner": "S-031",
       "source": "Api/Dashboard/Role/RoleController@store",
       "description": "POST /api/dashboard/role behaves as Laravel (all branches)"
@@ -3814,7 +3842,10 @@
     {
       "id": "route:PUT /api/dashboard/permission/{permission}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-031/access/permissions",
+        "test:AccessEndpointTests.Permission_update_keeps_an_unsent_icon_refuses_a_taken_route_and_delete_unlinks_roles"
+      ],
       "owner": "S-031",
       "source": "Api/Dashboard/Permission/PermissionController@update",
       "description": "PUT /api/dashboard/permission/{permission} behaves as Laravel (all branches)"
@@ -3891,7 +3922,10 @@
     {
       "id": "route:PUT /api/dashboard/role/{role}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-031/access/roles",
+        "test:AccessEndpointTests.Role_routes_hide_the_superadmin_role_link_permissions_once_and_never_delete"
+      ],
       "owner": "S-031",
       "source": "Api/Dashboard/Role/RoleController@update",
       "description": "PUT /api/dashboard/role/{role} behaves as Laravel (all branches)"

@@ -1,0 +1,465 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-06",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "permission_category_id": [
+            "The permission category id field is required."
+          ],
+          "back_route_names": [
+            "The back route names field is required."
+          ],
+          "front_route_names": [
+            "The front route names field is required."
+          ],
+          "titles": [
+            "The titles field is required."
+          ],
+          "icons": [
+            "The icons field is required."
+          ],
+          "show_in_side_bar": [
+            "The show in side bar field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "permission_category_id": [
+            "The selected permission category id is invalid."
+          ],
+          "back_route_names": [
+            "The back route names must be an array."
+          ],
+          "titles": [
+            "The titles must be an array."
+          ],
+          "icons": [
+            "The icons field is required."
+          ],
+          "front_route_names.1": [
+            "The front_route_names.1 must be a string."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "dashboard/admin.Permission.created"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 4,
+            "front_route_name": "reviews",
+            "back_route_name": "reviews.index",
+            "icon": "fa-star",
+            "is_control_permission": 0,
+            "show_in_side_bar": 1,
+            "permission_category": "Countries",
+            "ar": {
+              "title": "عرض التقييمات"
+            },
+            "en": {
+              "title": "View reviews"
+            }
+          },
+          {
+            "id": 1,
+            "front_route_name": "countries.index",
+            "back_route_name": "countries.index",
+            "icon": "fa-list",
+            "is_control_permission": 0,
+            "show_in_side_bar": 1,
+            "permission_category": "Countries",
+            "ar": {
+              "title": "عرض الدول"
+            },
+            "en": {
+              "title": "View countries"
+            }
+          },
+          {
+            "id": 2,
+            "front_route_name": "countries.create",
+            "back_route_name": "countries.store",
+            "icon": "fa-plus",
+            "is_control_permission": 1,
+            "show_in_side_bar": 0,
+            "permission_category": "Countries",
+            "ar": {
+              "title": "إضافة دولة"
+            },
+            "en": {
+              "title": "Add country"
+            }
+          },
+          {
+            "id": 3,
+            "front_route_name": "clients.index",
+            "back_route_name": "clients.index",
+            "icon": "fa-list",
+            "is_control_permission": 0,
+            "show_in_side_bar": 1,
+            "permission_category": "Clients",
+            "ar": {
+              "title": "عرض العملاء"
+            },
+            "en": {
+              "title": "View clients"
+            }
+          }
+        ],
+        "message": "",
+        "status": "success"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "data": {
+          "id": 4,
+          "front_route_name": "reviews",
+          "back_route_name": "reviews.index",
+          "icon": "fa-star",
+          "is_control_permission": 0,
+          "show_in_side_bar": 1,
+          "permission_category": "Countries",
+          "ar": {
+            "title": "عرض التقييمات"
+          },
+          "en": {
+            "title": "View reviews"
+          }
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "back_route_name": [
+            "The back route name field is required."
+          ],
+          "front_route_name": [
+            "The front route name field is required."
+          ],
+          "show_in_side_bar": [
+            "The show in side bar field is required."
+          ],
+          "is_control_permission": [
+            "The is control permission field is required."
+          ],
+          "ar.title": [
+            "The field dashboard.ar.title field is required."
+          ],
+          "en.title": [
+            "The field dashboard.en.title field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "dashboard/admin.Permission.updated"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "data": {
+          "id": 4,
+          "front_route_name": "reviews/edit",
+          "back_route_name": "reviews.update",
+          "icon": null,
+          "is_control_permission": 1,
+          "show_in_side_bar": 0,
+          "permission_category": "الدول",
+          "ar": {
+            "title": "تعديل التقييمات"
+          },
+          "en": {
+            "title": "Edit reviews"
+          }
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 500,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "message": "Server Error"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "50"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "key": "countries",
+            "icon": "fa-globe",
+            "created_at": "2025-03-01",
+            "permissions": [
+              {
+                "id": 1,
+                "front_route_name": "countries.index",
+                "back_route_name": "countries.index",
+                "icon": "fa-list",
+                "is_control_permission": 0,
+                "show_in_side_bar": 1,
+                "permission_category": "Countries",
+                "ar": {
+                  "title": "عرض الدول"
+                },
+                "en": {
+                  "title": "View countries"
+                }
+              },
+              {
+                "id": 2,
+                "front_route_name": "countries.create",
+                "back_route_name": "countries.store",
+                "icon": "fa-plus",
+                "is_control_permission": 1,
+                "show_in_side_bar": 0,
+                "permission_category": "Countries",
+                "ar": {
+                  "title": "إضافة دولة"
+                },
+                "en": {
+                  "title": "Add country"
+                }
+              },
+              {
+                "id": 4,
+                "front_route_name": "reviews/edit",
+                "back_route_name": "reviews.update",
+                "icon": null,
+                "is_control_permission": 1,
+                "show_in_side_bar": 0,
+                "permission_category": "Countries",
+                "ar": {
+                  "title": "تعديل التقييمات"
+                },
+                "en": {
+                  "title": "Edit reviews"
+                }
+              }
+            ],
+            "ar": {
+              "name": "الدول"
+            },
+            "en": {
+              "name": "Countries"
+            }
+          },
+          {
+            "id": 2,
+            "key": "clients",
+            "icon": "fa-user",
+            "created_at": "2025-03-01",
+            "permissions": [
+              {
+                "id": 3,
+                "front_route_name": "clients.index",
+                "back_route_name": "clients.index",
+                "icon": "fa-list",
+                "is_control_permission": 0,
+                "show_in_side_bar": 1,
+                "permission_category": "Clients",
+                "ar": {
+                  "title": "عرض العملاء"
+                },
+                "en": {
+                  "title": "View clients"
+                }
+              }
+            ],
+            "ar": {
+              "name": "العملاء"
+            },
+            "en": {
+              "name": "Clients"
+            }
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/permission?page=1",
+          "last": "http://ewan.test/api/dashboard/permission?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/permission?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/permission",
+          "per_page": 15,
+          "to": 2,
+          "total": 2
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "49"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "dashboard/admin.Permission.delete"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "48"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "47"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    }
+  ]
+}
