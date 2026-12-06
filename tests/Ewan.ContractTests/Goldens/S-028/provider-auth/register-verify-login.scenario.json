@@ -1,0 +1,726 @@
+{
+  "story": "S-028",
+  "routeId": "POST /api/provider/first_step_for_register",
+  "name": "register-verify-login",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "errors",
+    "dev_message",
+    "is_active",
+    "is_ban",
+    "is_verify",
+    "register_complete_step",
+    "data.code",
+    "data.full_name",
+    "data.email",
+    "data.phone_code",
+    "data.phone",
+    "data.country",
+    "data.is_allow_notification",
+    "data.is_pay_his_arrears",
+    "data.provider_data.store_name",
+    "data.provider_data.email",
+    "data.provider_data.phone_code",
+    "data.provider_data.phone",
+    "data.provider_data.location_instruction",
+    "data.provider_data.lat",
+    "data.provider_data.lng",
+    "data.provider_data.location_description",
+    "data.provider_data.is_open",
+    "data.provider_data.is_pay_his_arrears"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/provider/first_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/first_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "S"
+        },
+        {
+          "name": "email",
+          "value": "bad@x"
+        },
+        {
+          "name": "password",
+          "value": "weakpass"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "51280000"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/first_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Store X"
+        },
+        {
+          "name": "email",
+          "value": "storex@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "51280000a"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/first_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Store Flow"
+        },
+        {
+          "name": "email",
+          "value": "storeflow@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "٠٥١٢٨٠٠٠٠١"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/first_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Store Flow"
+        },
+        {
+          "name": "email",
+          "value": "storeflow@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "٠٥١٢٨٠٠٠٠١"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/login",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "phone",
+          "value": "512800001"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "device_token",
+          "value": "golden-provider-1"
+        },
+        {
+          "name": "type",
+          "value": "android"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/login",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "phone",
+          "value": "0512800001"
+        },
+        {
+          "name": "password",
+          "value": "Wrong123!"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "device_token",
+          "value": "golden-provider-1"
+        },
+        {
+          "name": "type",
+          "value": "android"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/login",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/login",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "not-an-email",
+        "password": "x",
+        "device_token": "golden-provider-1",
+        "type": "android"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/login",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512800001",
+        "password": "x",
+        "country_id": 1,
+        "type": "web",
+        "lat": "north",
+        "locale": "fr"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/resend_code",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512800001",
+        "country_id": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/check_code",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512800001",
+        "country_id": 1,
+        "code": "1111"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/check_code",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "599999990",
+        "country_id": 1,
+        "code": "1111"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512800001",
+        "country_id": 1,
+        "code": "9999"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512800001",
+        "country_id": 1,
+        "code": 1111,
+        "device_token": "golden-provider-1",
+        "type": "android"
+      },
+      "captures": {
+        "t1": "data.token"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/login",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "phone",
+          "value": "512800001"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "device_token",
+          "value": "golden-provider-1"
+        },
+        {
+          "name": "type",
+          "value": "android"
+        }
+      ],
+      "captures": {
+        "t2": "token"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/second_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "store_name": "Flow Store",
+        "email": "flowstore@ewan.test",
+        "country_id": 1,
+        "phone": "0512800091",
+        "category_ids": [
+          2
+        ],
+        "city_id": 1,
+        "district_id": 1,
+        "location_instruction": "Gate 4",
+        "lat": "24.71234567",
+        "lng": 46.6,
+        "location_description": "Flow HQ",
+        "is_open": 0
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/second_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/second_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t1}}"
+      },
+      "json": {
+        "country_id": 1,
+        "category_ids": [
+          999999
+        ],
+        "phone": "5128",
+        "email": "nope",
+        "is_open": 3,
+        "lat": "x"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/second_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t2}}"
+      },
+      "json": {
+        "store_name": "Flow Store",
+        "email": "flowstore@ewan.test",
+        "country_id": 1,
+        "phone": "0512800091",
+        "category_ids": [
+          2
+        ],
+        "city_id": 1,
+        "district_id": 1,
+        "location_instruction": "Gate 4",
+        "lat": "24.71234567",
+        "lng": 46.6,
+        "location_description": "Flow HQ",
+        "is_open": 0
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/second_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t2}}"
+      },
+      "json": {
+        "store_name": "Flow Store",
+        "email": "flowstore@ewan.test",
+        "country_id": 1,
+        "phone": "0512800091",
+        "category_ids": [
+          2
+        ],
+        "city_id": 1,
+        "district_id": 1,
+        "location_instruction": "Gate 4",
+        "lat": "24.71234567",
+        "lng": 46.6,
+        "location_description": "Flow HQ",
+        "is_open": 0
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/login",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "phone",
+          "value": "512800001"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "locale",
+          "value": "ar"
+        },
+        {
+          "name": "lat",
+          "value": "24.5"
+        },
+        {
+          "name": "lng",
+          "value": "46.5"
+        },
+        {
+          "name": "device_token",
+          "value": "golden-provider-1"
+        },
+        {
+          "name": "type",
+          "value": "android"
+        }
+      ],
+      "captures": {
+        "t3": "data.token"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/login",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar"
+      },
+      "form": [
+        {
+          "name": "phone",
+          "value": "storeflow@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "type",
+          "value": "ios"
+        },
+        {
+          "name": "device_token",
+          "value": "golden-provider-2"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/forgot_password",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512800001",
+        "country_id": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/check_code",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512800001",
+        "country_id": 1,
+        "code": "1111"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/reset_password",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "phone",
+          "value": "512800001"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "code",
+          "value": "1111"
+        },
+        {
+          "name": "password",
+          "value": "abcdefgh"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/reset_password",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "phone",
+          "value": "512800001"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "code",
+          "value": "1111"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/reset_password",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "phone",
+          "value": "512800001"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "code",
+          "value": "1111"
+        },
+        {
+          "name": "password",
+          "value": "Newpass1!"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/login",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "phone",
+          "value": "512800001"
+        },
+        {
+          "name": "password",
+          "value": "Newpass1!"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "device_token",
+          "value": "golden-provider-1"
+        },
+        {
+          "name": "type",
+          "value": "android"
+        }
+      ],
+      "captures": {
+        "t4": "data.token"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/logout",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t4}}"
+      },
+      "json": {
+        "device_token": "nope",
+        "type": "android"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/logout",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t4}}"
+      },
+      "json": {
+        "device_token": "golden-provider-1",
+        "type": "android"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/logout",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t4}}"
+      },
+      "json": {
+        "device_token": "golden-provider-1",
+        "type": "android"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "path": "data.token",
+      "kind": "jwt"
+    },
+    {
+      "path": "token",
+      "kind": "jwt"
+    }
+  ]
+}

@@ -92,6 +92,40 @@ public sealed class AuthRuleTests
         await FluentActions.Awaiting(() => Errors(new() { ["a"] = "x" }, ("a", "custom"))).Should().ThrowAsync<InvalidOperationException>().WithMessage("*closure*");
     }
 
+    [Fact]
+    [Trait("Category", "S028")]
+    public async Task Digits_needs_exactly_that_many_digits()
+    {
+        (await Errors(new() { ["phone"] = "512345678" }, ("phone", "digits:9"))).Should().BeEmpty();
+        (await Errors(new() { ["phone"] = 512345678L }, ("phone", "digits:9"))).Should().BeEmpty();
+        (await Errors(new() { ["phone"] = "51234567" }, ("phone", "digits:9"))).Should().Equal("phone: The phone must be 9 digits.");
+        (await Errors(new() { ["phone"] = "51234567a" }, ("phone", "digits:9"))).Should().Equal("phone: The phone must be 9 digits.");
+        (await Errors(new() { ["phone"] = "512345678" }, ("phone", "digits:"))).Should().Equal(["phone: The phone must be  digits."], "a country without a limit admits no length");
+    }
+
+    [Fact]
+    [Trait("Category", "S028")]
+    public async Task Form_request_messages_replace_the_default_for_their_attribute_and_rule()
+    {
+        async Task<string[]> Run(object? value)
+        {
+            try
+            {
+                await LaravelValidator.ValidateAsync(new Data(new() { ["phone"] = value, ["email"] = value }),
+                    [KeyValuePair.Create("phone", "required|email"), KeyValuePair.Create("email", "required|email")], "en", CancellationToken.None,
+                    messages: new Dictionary<string, string> { ["phone.email"] = "Enter a valid :attribute", ["phone.digits_between"] = "unused" });
+                return [];
+            }
+            catch (LaravelValidationException failure)
+            {
+                return failure.Errors.SelectMany(e => e.Value).ToArray();
+            }
+        }
+
+        (await Run("nope")).Should().Equal("Enter a valid phone", "The email must be a valid email address.");
+        (await Run(null)).Should().Equal("The phone field is required.", "The email field is required.");
+    }
+
     private sealed class Data(Dictionary<string, object?> values) : IValidationData
     {
         public bool Has(string path) => values.ContainsKey(path);

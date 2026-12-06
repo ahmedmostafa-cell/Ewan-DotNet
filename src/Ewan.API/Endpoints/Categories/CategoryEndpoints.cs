@@ -247,7 +247,7 @@ public static class CategoryEndpoints
     /// The apps' CategoryResource: <c>sub_categories</c> are the children (recursively); with <paramref name="only"/>, the
     /// first level keeps only those sub-categories (the provider's), deeper levels are complete.
     /// </summary>
-    private static PhpMap App(CategoryCatalog catalog, CategoryNode node, string locale, string root, IPublicDisk disk, IReadOnlySet<long>? only)
+    internal static PhpMap App(CategoryCatalog catalog, CategoryNode node, string locale, string root, IPublicDisk disk, IReadOnlySet<long>? only)
     {
         var children = catalog.Children(node).Where(c => only is null || only.Contains(c.Id));
         var map = Php.Obj(
