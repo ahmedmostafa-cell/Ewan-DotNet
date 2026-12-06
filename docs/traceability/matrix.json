@@ -848,7 +848,10 @@
     {
       "id": "route:DELETE /api/provider/own_products/{own_product}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-035/products/own-products",
+        "test:OwnProductEndpointTests.Delete_soft_deletes_and_keeps_listings_with_history"
+      ],
       "owner": "S-035",
       "source": "Api/Provider/Product/OwnProductsController@destroy",
       "description": "DELETE /api/provider/own_products/{own_product} behaves as Laravel (all branches)"
@@ -913,7 +916,10 @@
     {
       "id": "route:DELETE /api/v2/provider/own_products/{own_product}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-035/products/own-products-v2",
+        "test:OwnProductEndpointTests.Delete_soft_deletes_and_keeps_listings_with_history"
+      ],
       "owner": "S-035",
       "source": "Api/V2/Provider/Product/OwnProductsController@destroy",
       "description": "DELETE /api/v2/provider/own_products/{own_product} behaves as Laravel (all branches)"
@@ -2459,7 +2465,10 @@
     {
       "id": "route:GET /api/provider/own_products",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-035/products/own-products",
+        "test:OwnProductEndpointTests.Store_creates_the_listing_and_images_and_the_lists_filter_own_products_only"
+      ],
       "owner": "S-035",
       "source": "Api/Provider/Product/OwnProductsController@index",
       "description": "GET /api/provider/own_products behaves as Laravel (all branches)"
@@ -2467,7 +2476,10 @@
     {
       "id": "route:GET /api/provider/own_products/{own_product}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-035/products/own-products",
+        "test:OwnProductEndpointTests.Store_creates_the_listing_and_images_and_the_lists_filter_own_products_only"
+      ],
       "owner": "S-035",
       "source": "Api/Provider/Product/OwnProductsController@show",
       "description": "GET /api/provider/own_products/{own_product} behaves as Laravel (all branches)"
@@ -2688,7 +2700,10 @@
     {
       "id": "route:GET /api/v2/provider/own_products",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-035/products/own-products-v2",
+        "test:OwnProductEndpointTests.Store_creates_the_listing_and_images_and_the_lists_filter_own_products_only"
+      ],
       "owner": "S-035",
       "source": "Api/V2/Provider/Product/OwnProductsController@index",
       "description": "GET /api/v2/provider/own_products behaves as Laravel (all branches)"
@@ -2696,7 +2711,10 @@
     {
       "id": "route:GET /api/v2/provider/own_products/{own_product}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-035/products/own-products-v2",
+        "test:OwnProductEndpointTests.Store_creates_the_listing_and_images_and_the_lists_filter_own_products_only"
+      ],
       "owner": "S-035",
       "source": "Api/V2/Provider/Product/OwnProductsController@show",
       "description": "GET /api/v2/provider/own_products/{own_product} behaves as Laravel (all branches)"
@@ -3598,7 +3616,10 @@
     {
       "id": "route:POST /api/provider/own_products",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-035/products/own-products",
+        "test:OwnProductEndpointTests.Request_checks_refuse_like_laravel_before_validation"
+      ],
       "owner": "S-035",
       "source": "Api/Provider/Product/OwnProductsController@store",
       "description": "POST /api/provider/own_products behaves as Laravel (all branches)"
@@ -3757,7 +3778,10 @@
     {
       "id": "route:POST /api/v2/provider/own_products",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-035/products/own-products-v2",
+        "test:OwnProductEndpointTests.Request_checks_refuse_like_laravel_before_validation"
+      ],
       "owner": "S-035",
       "source": "Api/V2/Provider/Product/OwnProductsController@store",
       "description": "POST /api/v2/provider/own_products behaves as Laravel (all branches)"
@@ -4095,7 +4119,10 @@
     {
       "id": "route:PUT /api/provider/own_products/{own_product}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-035/products/own-products",
+        "test:OwnProductEndpointTests.Changes_to_a_verified_product_become_one_pending_revision"
+      ],
       "owner": "S-035",
       "source": "Api/Provider/Product/OwnProductsController@update",
       "description": "PUT /api/provider/own_products/{own_product} behaves as Laravel (all branches)"
@@ -4130,7 +4157,10 @@
     {
       "id": "route:PUT /api/v2/provider/own_products/{own_product}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-035/products/own-products-v2",
+        "test:OwnProductEndpointTests.Changes_to_a_verified_product_become_one_pending_revision"
+      ],
       "owner": "S-035",
       "source": "Api/V2/Provider/Product/OwnProductsController@update",
       "description": "PUT /api/v2/provider/own_products/{own_product} behaves as Laravel (all branches)"

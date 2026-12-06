@@ -59,7 +59,7 @@ public sealed class HelpHandlers(IAppDb db, ISettings settings) :
         ArgumentNullException.ThrowIfNull(request);
         var blocks = await db.ContentBlocks.AsNoTracking().Include(b => b.Translations).Where(b => b.Type == request.Kind.Type)
             .OrderBy(b => b.Ordering).ThenBy(b => b.Id).ToListAsync(cancellationToken).ConfigureAwait(false);
-        return blocks.Select(ContentView.From).ToList();
+        return blocks.Select(x => ContentView.From(x)).ToList();
     }
 
     public async ValueTask<IReadOnlyDictionary<string, string>> Handle(ContactInfo request, CancellationToken cancellationToken)

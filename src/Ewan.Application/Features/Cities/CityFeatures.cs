@@ -243,7 +243,7 @@ public sealed class CityHandlers(IAppDb db, IDbErrors errors, ISettings settings
     }
 
     private static async Task<IReadOnlyList<CityView>> ListAsync(IQueryable<City> query, CancellationToken cancellationToken) =>
-        (await query.ToListAsync(cancellationToken).ConfigureAwait(false)).Select(CityView.From).ToList();
+        (await query.ToListAsync(cancellationToken).ConfigureAwait(false)).Select(x => CityView.From(x)).ToList();
 
     private IQueryable<City> Cities() => db.Cities.AsNoTracking().Include(c => c.Translations);
 

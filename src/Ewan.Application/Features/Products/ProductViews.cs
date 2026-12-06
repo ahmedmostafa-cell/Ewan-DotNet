@@ -34,7 +34,20 @@ public sealed record ProductView(
     IReadOnlyList<VariantView> Variants,
     IReadOnlyList<long> CategoryIds,
     long? PendingChildId,
-    bool? FirstListingOffer)
+    bool? FirstListingOffer,
+    ProductReview Review)
+{
+    public ProductText Text(string locale) => Texts.GetValueOrDefault(locale) ?? new ProductText(null, null);
+}
+
+/// <summary>
+/// The verification columns (<c>verification_status</c>, <c>verification_date</c>, <c>verification_comment</c>) and, for a
+/// revision, its live original (<c>$this-&gt;parent</c>; null when it is gone).
+/// </summary>
+public sealed record ProductReview(string Status, DateTime? ReviewedAt, string? Comment, ParentProductView? Parent);
+
+/// <summary>The original of a revision as the V2 resources print it.</summary>
+public sealed record ParentProductView(long Id, string? Code, string Status, IReadOnlyDictionary<string, ProductText> Texts)
 {
     public ProductText Text(string locale) => Texts.GetValueOrDefault(locale) ?? new ProductText(null, null);
 }
@@ -90,6 +103,10 @@ public static class ProductLoader
         var pending = await db.Products.AsNoTracking()
             .Where(c => c.RevisionOfProductId != null && ids.Contains(c.RevisionOfProductId.Value) && c.VerificationStatus == "pending")
             .Select(c => new { Parent = c.RevisionOfProductId!.Value, c.Id }).ToListAsync(cancellationToken).ConfigureAwait(false);
+        var parentIds = products.Where(p => p.RevisionOfProductId is not null).Select(p => p.RevisionOfProductId!.Value).Distinct().ToList();
+        List<Ewan.Domain.Model.Product> parents = parentIds.Count == 0
+            ? []
+            : await db.Products.AsNoTracking().Include(p => p.Translations).Where(p => parentIds.Contains(p.Id)).ToListAsync(cancellationToken).ConfigureAwait(false);
         var offers = await (from v in db.ProviderListingVariants
                             join l in db.ProviderListings on v.ProviderListingId equals l.Id
                             where ids.Contains(l.ProductId)
@@ -108,7 +125,9 @@ public static class ProductLoader
                     images.Where(i => i.VariantId == v.Id && i.Option == "product_detail").ToList())).ToList(),
                 links.Where(l => l.ProductId == p.Id).Select(l => l.CategoryId).Order().ToList(),
                 pending.Where(c => c.Parent == p.Id).Select(c => (long?)c.Id).Min(),
-                offers.Where(o => o.ProductId == p.Id).OrderBy(o => o.Id).Select(o => (bool?)o.IsOffer).FirstOrDefault());
+                offers.Where(o => o.ProductId == p.Id).OrderBy(o => o.Id).Select(o => (bool?)o.IsOffer).FirstOrDefault(),
+                new ProductReview(p.VerificationStatus, p.ReviewedAt, p.RejectedReason, parents.Where(o => o.Id == p.RevisionOfProductId).Select(o => new ParentProductView(
+                    o.Id, o.Code, o.VerificationStatus, o.Translations.ToDictionary(t => t.Locale, t => new ProductText(t.Name, t.Desc), StringComparer.Ordinal))).FirstOrDefault()));
         });
     }
 

@@ -192,7 +192,7 @@ public sealed class ProviderCatalogHandlers(IAppDb db) :
 
     /// <summary><c>is_array($v) ? $v : json_decode($v, true)</c> as ids; null when the filter is not given.</summary>
     private static List<long>? Ids(object? value) =>
-        PhpInput.Truthy(value) || value is IDictionary ? Elements(value).Select(PhpInput.IntVal).ToList() : null;
+        PhpInput.Truthy(value) || value is IDictionary ? Elements(value).Select(id => PhpInput.IntVal(id)).ToList() : null;
 
     /// <summary>The <c>value_id</c> of each <c>features</c> entry.</summary>
     private static List<long> FeatureValues(object? value) =>

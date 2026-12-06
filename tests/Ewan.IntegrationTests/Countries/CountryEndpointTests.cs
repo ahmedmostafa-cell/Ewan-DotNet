@@ -492,6 +492,8 @@ public sealed class CountryEndpointTests(CountriesApiFixture api) : IClassFixtur
 
         public bool Exists(string path) => inner.Exists(path);
 
+        public byte[]? Read(string path) => inner.Read(path);
+
         public bool Delete(string path) => throw new IOException("locked");
 
         public string Url(string path, string requestRoot) => inner.Url(path, requestRoot);

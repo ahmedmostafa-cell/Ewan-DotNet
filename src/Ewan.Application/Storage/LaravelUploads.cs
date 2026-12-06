@@ -12,6 +12,9 @@ public interface IPublicDisk
     /// <summary><c>public_storage_delete($path)</c>: false when the file is absent.</summary>
     bool Delete(string path);
 
+    /// <summary><c>Storage::disk(default)-&gt;get($path)</c>; null when the file is absent.</summary>
+    byte[]? Read(string path);
+
     /// <summary><c>public_storage_url($path)</c>; <paramref name="requestRoot"/> is the current request's scheme and host.</summary>
     string Url(string path, string requestRoot);
 }

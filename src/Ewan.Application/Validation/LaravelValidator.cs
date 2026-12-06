@@ -49,7 +49,7 @@ public static partial class LaravelValidator
     private static readonly HashSet<string> Implicit = new(StringComparer.Ordinal) { "Required", "RequiredWith", "RequiredWithout" };
     private static readonly HashSet<string> Known = new(StringComparer.Ordinal)
     {
-        "Required", "RequiredWith", "RequiredWithout", "Distinct", "Nullable", "String", "Numeric", "Integer", "Url", "Email", "Digits", "DigitsBetween", "In", "File", "Image", "Mimes", "Array", "Min", "Max", "Between", "Regex", "Unique", "Exists",
+        "Required", "RequiredWith", "RequiredWithout", "Distinct", "Nullable", "String", "Numeric", "Integer", "Url", "Email", "Digits", "DigitsBetween", "In", "File", "Image", "Mimes", "Array", "Min", "Max", "Between", "Regex", "Unique", "Exists", "Gt", "Lt",
         "Confirmed", "Same", "Boolean", "Custom", PhoneNumberByCountry,
     };
 
@@ -87,8 +87,9 @@ public static partial class LaravelValidator
                 }
 
                 var value = data.Value(attribute);
+                // gt/lt sit outside the switch: two more two-letter cases change its lowering into unreachable branches.
                 if (!Validatable(data, attribute, value, rule, parsed, failures.Count > 0)
-                    || (rule switch
+                    || (rule is "Gt" or "Lt" ? Compare(data, value, parameters[0], parsed, greater: rule == "Gt") : rule switch
                     {
                         "RequiredWith" => !parameters.Any(other => Present(data.Value(other))) || Present(value),
                         "RequiredWithout" => parameters.All(other => Present(data.Value(other))) || Present(value),
@@ -199,6 +200,43 @@ public static partial class LaravelValidator
 
         return new Regex(pattern[1..end], options, TimeSpan.FromSeconds(1));
     }
+
+    /// <summary>
+    /// Laravel 8 <c>validateGt</c> / <c>validateLt</c>: a numeric parameter compares the size when no field has that name;
+    /// a field compares numerically under a numeric rule, else only values of the same PHP type by size.
+    /// </summary>
+    private static bool Compare(IValidationData data, object? value, string parameter, List<(string Rule, string[] Parameters)> rules, bool greater)
+    {
+        var other = data.Value(parameter);
+        bool Check(double left, double right) => greater ? left > right : left < right;
+        if (other is null && IsNumeric(value) && IsNumeric(parameter))
+        {
+            return Check(Size(value, rules), double.Parse(parameter, NumberStyles.Float, CultureInfo.InvariantCulture));
+        }
+
+        if (IsNumeric(parameter))
+        {
+            return false;
+        }
+
+        if (rules.Any(r => r.Rule is "Numeric" or "Integer") && IsNumeric(value) && IsNumeric(other))
+        {
+            return Check(double.Parse(Text(value).Trim(), NumberStyles.Float, CultureInfo.InvariantCulture), double.Parse(Text(other).Trim(), NumberStyles.Float, CultureInfo.InvariantCulture));
+        }
+
+        return PhpType(value) == PhpType(other) && Check(Size(value, rules), Size(other, rules));
+    }
+
+    /// <summary><c>gettype</c> as <c>isSameType</c> compares it.</summary>
+    private static string PhpType(object? value) => value switch
+    {
+        null => "NULL",
+        string => "string",
+        long => "integer",
+        double => "double",
+        bool => "boolean",
+        _ => value.GetType().Name,
+    };
 
     /// <summary><c>getSize</c>: numeric value under a numeric rule, array count, file KB, else string length.</summary>
     private static double Size(object? value, List<(string Rule, string[] Parameters)> rules) => value switch
