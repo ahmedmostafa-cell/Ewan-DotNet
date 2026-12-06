@@ -1,0 +1,324 @@
+{
+  "story": "S-027",
+  "routeId": "GET /api/client/profile",
+  "name": "profile-flow",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "errors",
+    "data.full_name",
+    "data.email",
+    "data.phone_code",
+    "data.phone",
+    "data.country",
+    "data.lat",
+    "data.lng",
+    "data.location_description",
+    "data.is_allow_notification",
+    "data.count_of_cart",
+    "data.count_of_notification",
+    "data.name",
+    "data.city",
+    "data.desc",
+    "data.postal_code",
+    "data.is_default",
+    "data.0.is_default",
+    "data.1.is_default",
+    "data.0.lat",
+    "data.0.city"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/client/register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Account 1"
+        },
+        {
+          "name": "email",
+          "value": "acct1@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "secret1"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512360001"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512360001",
+        "phone_code": "966",
+        "country_id": 1,
+        "code": "1111",
+        "device_token": "acct-device-1",
+        "type": "android"
+      },
+      "captures": {
+        "t": "data.token"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/profile",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/profile",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/profile",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "full_name": "A",
+        "email": "bad@x",
+        "type": "pc",
+        "lat": "north"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/profile",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "email": "flow1@ewan.test"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/profile",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Account One B"
+        },
+        {
+          "name": "email",
+          "value": "acct1b@ewan.test"
+        },
+        {
+          "name": "lat",
+          "value": "24.71234567"
+        },
+        {
+          "name": "lng",
+          "value": "46.6"
+        },
+        {
+          "name": "location_description",
+          "value": "Riyadh home"
+        },
+        {
+          "name": "device_token",
+          "value": "acct-device-1b"
+        },
+        {
+          "name": "type",
+          "value": "ios"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/profile",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "full_name": "Account One C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/profile",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/update_lang",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/update_lang",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "locale": "fr"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/update_lang",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "locale": "ar"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/is_allow_notification",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/is_allow_notification",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/count_of_values",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/edit_password",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/edit_password",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "form": [
+        {
+          "name": "old_password",
+          "value": "wrong1"
+        },
+        {
+          "name": "password",
+          "value": "weak"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/edit_password",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{t}}"
+      },
+      "form": [
+        {
+          "name": "old_password",
+          "value": "secret1"
+        },
+        {
+          "name": "password",
+          "value": "Newpass1!"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/login",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "phone",
+          "value": "512360001"
+        },
+        {
+          "name": "password",
+          "value": "Newpass1!"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "path": "data.token",
+      "kind": "jwt"
+    }
+  ]
+}

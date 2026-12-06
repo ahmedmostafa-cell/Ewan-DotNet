@@ -238,7 +238,7 @@ public sealed class ClientAuthHandlers(IAppDb db, ISmsSender sms, ISettings sett
         user.IsActive = true;
         user.VerifiedCode = null;
         user.PhoneVerifiedAt = clock.GetUtcNow().UtcDateTime;
-        await DeviceAsync(user.Id, input, cancellationToken).ConfigureAwait(false);
+        await ClientDevices.FirstOrCreateAsync(db, user.Id, input, cancellationToken).ConfigureAwait(false);
         await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
         await MergeGuestAsync(user.Id, input, cancellationToken).ConfigureAwait(false);
         await transaction.CommitAsync(cancellationToken).ConfigureAwait(false);
@@ -362,7 +362,7 @@ public sealed class ClientAuthHandlers(IAppDb db, ISmsSender sms, ISettings sett
             user.Locale = locale;
         }
 
-        await DeviceAsync(user.Id, input, cancellationToken).ConfigureAwait(false);
+        await ClientDevices.FirstOrCreateAsync(db, user.Id, input, cancellationToken).ConfigureAwait(false);
         user.LastLoginAt = clock.GetUtcNow().UtcDateTime;
         if (!await db.Wallets.AnyAsync(w => w.UserId == user.Id, cancellationToken).ConfigureAwait(false))
         {
@@ -551,31 +551,6 @@ public sealed class ClientAuthHandlers(IAppDb db, ISmsSender sms, ISettings sett
     {
         var id = ClientAuthInput.CountryId(value);
         return db.Countries.FirstAsync(c => c.Id == id, cancellationToken);
-    }
-
-    /// <summary>
-    /// <c>$user-&gt;devices()-&gt;firstOrCreate($request-&gt;only(['device_token', 'type']))</c> on a schema where a device token
-    /// is unique: the token's row is (re)assigned to this user (S-026 decision 2). No token sent = the user already has a
-    /// device (the rules require one otherwise), which Laravel's <c>firstOrCreate([])</c> finds.
-    /// </summary>
-    private async Task DeviceAsync(long userId, OverlayValidationData input, CancellationToken cancellationToken)
-    {
-        if (input.Value("device_token") is not { } sent)
-        {
-            return;
-        }
-
-        var token = PhpInput.Text(sent);
-        var type = input.Value("type") is { } given ? PhpInput.Text(given) : null;
-        var device = await db.Devices.FirstOrDefaultAsync(d => d.DeviceToken == token, cancellationToken).ConfigureAwait(false);
-        if (device is null)
-        {
-            db.Devices.Add(new Device { UserId = userId, DeviceToken = token, Type = type ?? "" });
-            return;
-        }
-
-        device.UserId = userId;
-        device.Type = type ?? device.Type;
     }
 
     /// <summary><c>favGuestAndUser</c> + <c>addGuestDataToUserCart</c> when a guest_token is sent.</summary>

@@ -66,6 +66,12 @@ public interface IAppDb
 
     DbSet<ProviderListingVariant> ProviderListingVariants { get; }
 
+    DbSet<Address> Addresses { get; }
+
+    DbSet<PhoneChangeRequest> PhoneChangeRequests { get; }
+
+    DbSet<Notification> Notifications { get; }
+
     /// <summary>A database transaction (country + cascade writes are atomic).</summary>
     Task<IDbContextTransaction> BeginTransactionAsync(CancellationToken cancellationToken);
 

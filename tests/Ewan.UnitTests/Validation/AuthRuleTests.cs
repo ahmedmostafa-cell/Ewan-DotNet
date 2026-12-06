@@ -66,6 +66,32 @@ public sealed class AuthRuleTests
             .Should().Equal("phone: The phone must be a number.", "phone: The phone must be exactly 9 digits for Saudi Arabia.");
     }
 
+    [Fact]
+    [Trait("Category", "S027")]
+    public async Task Custom_closure_rules_fail_with_their_own_message_after_the_string_rules()
+    {
+        Task<string?> OldPassword(string attribute, object? value, CancellationToken ct) =>
+            Task.FromResult(Equals(value, "Secret1!") ? null : "The old :attribute is incorrect");
+        async Task<string[]> Run(object? value)
+        {
+            try
+            {
+                await LaravelValidator.ValidateAsync(new Data(new() { ["pass_word"] = value }), [KeyValuePair.Create("pass_word", "required|min:6|custom")], "en",
+                    CancellationToken.None, custom: OldPassword);
+                return [];
+            }
+            catch (LaravelValidationException failure)
+            {
+                return failure.Errors.SelectMany(e => e.Value).ToArray();
+            }
+        }
+
+        (await Run("Secret1!")).Should().BeEmpty();
+        (await Run("abc")).Should().Equal("The pass word must be at least 6 characters.", "The old pass word is incorrect");
+        (await Run(null)).Should().Equal("The pass word field is required.");
+        await FluentActions.Awaiting(() => Errors(new() { ["a"] = "x" }, ("a", "custom"))).Should().ThrowAsync<InvalidOperationException>().WithMessage("*closure*");
+    }
+
     private sealed class Data(Dictionary<string, object?> values) : IValidationData
     {
         public bool Has(string path) => values.ContainsKey(path);

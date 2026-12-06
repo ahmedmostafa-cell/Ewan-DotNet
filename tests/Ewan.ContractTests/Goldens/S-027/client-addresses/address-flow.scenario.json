@@ -1,0 +1,409 @@
+{
+  "story": "S-027",
+  "routeId": "POST /api/client/addresses",
+  "name": "address-flow",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "errors",
+    "data.full_name",
+    "data.email",
+    "data.phone_code",
+    "data.phone",
+    "data.country",
+    "data.lat",
+    "data.lng",
+    "data.location_description",
+    "data.is_allow_notification",
+    "data.count_of_cart",
+    "data.count_of_notification",
+    "data.name",
+    "data.city",
+    "data.desc",
+    "data.postal_code",
+    "data.is_default",
+    "data.0.is_default",
+    "data.1.is_default",
+    "data.0.lat",
+    "data.0.city"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/client/register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Account 3"
+        },
+        {
+          "name": "email",
+          "value": "acct3@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "secret1"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512360003"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512360003",
+        "phone_code": "966",
+        "country_id": 1,
+        "code": "1111",
+        "device_token": "acct-device-3",
+        "type": "android"
+      },
+      "captures": {
+        "t": "data.token"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/addresses",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/addresses",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/addresses",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/addresses",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "lat": "x",
+        "lng": "46.6",
+        "is_default": "2",
+        "full_name": "Home",
+        "name": "Main",
+        "country_id": "9",
+        "city_id": "abc",
+        "postal_code": "11564",
+        "phone_code": "966",
+        "phone": "12345",
+        "location_description": "Olaya",
+        "desc": "gate 2"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/addresses",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "lat": "24.71234567",
+        "lng": "46.6",
+        "is_default": "1",
+        "full_name": "Home",
+        "name": "Main",
+        "country_id": "2",
+        "city_id": "3",
+        "postal_code": "11564",
+        "phone_code": "20",
+        "phone": "0123456789",
+        "location_description": "Olaya",
+        "desc": "gate 2"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/addresses",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "form": [
+        {
+          "name": "lat",
+          "value": "24.71234567"
+        },
+        {
+          "name": "lng",
+          "value": "46.6"
+        },
+        {
+          "name": "is_default",
+          "value": "1"
+        },
+        {
+          "name": "full_name",
+          "value": "Home"
+        },
+        {
+          "name": "name",
+          "value": "Main"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "city_id",
+          "value": "1"
+        },
+        {
+          "name": "postal_code",
+          "value": "11564"
+        },
+        {
+          "name": "phone_code",
+          "value": "966"
+        },
+        {
+          "name": "phone",
+          "value": "0512360003"
+        },
+        {
+          "name": "location_description",
+          "value": "Olaya"
+        },
+        {
+          "name": "desc",
+          "value": "gate 2"
+        }
+      ],
+      "captures": {
+        "a1": "data.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/addresses",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "lat": "24.71234567",
+        "lng": "46.6",
+        "is_default": "1",
+        "full_name": "Work",
+        "name": null,
+        "country_id": "1",
+        "city_id": "2",
+        "postal_code": null,
+        "phone_code": "966",
+        "phone": "0512360003",
+        "location_description": "Olaya",
+        "desc": "gate 2"
+      },
+      "captures": {
+        "a2": "data.id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/addresses",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/addresses/{{a1}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/addresses/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/addresses/abc",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/client/addresses/{{a1}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "lat": "0",
+        "is_default": "1",
+        "name": "Renamed"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/client/addresses/{{a1}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "is_default": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/client/addresses/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "full_name": "x"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/client/addresses/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "is_default": "7"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/addresses/{{a2}}/is_default",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "is_default": "5"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/addresses/{{a2}}/is_default",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/addresses/{{a2}}/is_default",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "is_default": "1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/addresses/{{a2}}/is_default",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "is_default": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/addresses",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/client/addresses/{{a2}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/client/addresses/{{a2}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "path": "data.token",
+      "kind": "jwt"
+    }
+  ]
+}

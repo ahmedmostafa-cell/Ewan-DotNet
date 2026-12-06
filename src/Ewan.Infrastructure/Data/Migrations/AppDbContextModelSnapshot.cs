@@ -4226,7 +4226,7 @@ namespace Ewan.Infrastructure.Data.Migrations
                     b.HasOne("Ewan.Domain.Model.Address", null)
                         .WithMany()
                         .HasForeignKey("AddressId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("Ewan.Domain.Model.Checkout", null)
                         .WithMany("Orders")

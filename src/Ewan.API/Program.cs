@@ -3,6 +3,7 @@ using Ewan.API.Compat.Errors;
 using Ewan.API.Compat.Http;
 using Ewan.API.Compat.Input;
 using Ewan.API.Endpoints;
+using Ewan.API.Endpoints.Account;
 using Ewan.API.Endpoints.Auth;
 using Ewan.API.Endpoints.Categories;
 using Ewan.API.Endpoints.Cities;
@@ -52,6 +53,7 @@ app.MapFeatures();
 app.MapRateTitles();
 app.MapRejectReasons();
 app.MapClientAuth();
+app.MapClientAccount();
 
 await app.RunAsync().ConfigureAwait(false);
 
