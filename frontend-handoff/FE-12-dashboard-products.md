@@ -13,6 +13,7 @@ All URLs, request fields and response shapes are unchanged (proven against recor
 | A product whose variant `features` holds plain ids | **500** on every list/show containing it | Each such entry prints `{feature:null, value:null, values:[]}` | The product opens |
 | Updating an existing variant (`product_details[n][product_detail_id]`) | Always **422** | The variant is updated; its media `image_id` replaces that image | Variant edits save |
 | A media `image_id` from another product | Replaced the other product's image | **404** | Nothing changes elsewhere |
+| Updating with `product_details` but no `category_ids` | **500** | Saved | The edit works |
 | `ordering` field | Not stored by the .NET schema before S-036 | Stored (nullable int) | The value persists |
 | Provider store: the store's phone | The user phone was copied | `provider_phone` is stored | The phone typed for the store |
 | Provider update without `country_id` | Phone code and country were cleared | Kept | Phone code stays |
