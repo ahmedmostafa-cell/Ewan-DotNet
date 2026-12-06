@@ -1,0 +1,45 @@
+{
+  "story": "S-030",
+  "routeId": "GET /api/dashboard/admin_side_bar",
+  "name": "superadmin-menu",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    ""
+  ],
+  "steps": [
+    {
+      "method": "GET",
+      "path": "/api/dashboard/get_my_permissions",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/get_my_control_permissions",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/admin_side_bar",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "path": "data.token",
+      "kind": "jwt"
+    }
+  ]
+}

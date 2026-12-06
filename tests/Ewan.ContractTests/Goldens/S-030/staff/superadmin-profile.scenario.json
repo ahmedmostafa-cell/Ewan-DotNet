@@ -1,0 +1,32 @@
+{
+  "story": "S-030",
+  "routeId": "GET /api/dashboard/profile",
+  "name": "superadmin-profile",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "data.user_type",
+    "data.role",
+    "data.is_active",
+    "data.is_ban"
+  ],
+  "steps": [
+    {
+      "method": "GET",
+      "path": "/api/dashboard/profile",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "path": "data.token",
+      "kind": "jwt"
+    }
+  ]
+}

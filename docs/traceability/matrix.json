@@ -617,7 +617,10 @@
     {
       "id": "route:DELETE /api/dashboard/managers/{manager}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-030/staff/managers",
+        "test:StaffEndpointTests.Store_update_activate_and_delete_a_manager"
+      ],
       "owner": "S-030",
       "source": "Api/Dashboard/Manager/ManagerController@destroy",
       "description": "DELETE /api/dashboard/managers/{manager} behaves as Laravel (all branches)"
@@ -1304,7 +1307,11 @@
     {
       "id": "route:GET /api/dashboard/admin_side_bar",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-030/staff/auth-profile",
+        "golden:S-030/staff/superadmin-menu",
+        "test:StaffEndpointTests.The_superadmin_has_no_role_while_a_manager_sees_its_role_menu"
+      ],
       "owner": "S-030",
       "source": "Api/Dashboard/Manager/ManagerController@sideBar",
       "description": "GET /api/dashboard/admin_side_bar behaves as Laravel (all branches)"
@@ -1658,7 +1665,11 @@
     {
       "id": "route:GET /api/dashboard/get_my_control_permissions",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-030/staff/auth-profile",
+        "golden:S-030/staff/superadmin-menu",
+        "test:StaffEndpointTests.The_superadmin_has_no_role_while_a_manager_sees_its_role_menu"
+      ],
       "owner": "S-030",
       "source": "Api/Dashboard/Manager/ManagerController@getMyControlPermissions",
       "description": "GET /api/dashboard/get_my_control_permissions behaves as Laravel (all branches)"
@@ -1666,7 +1677,11 @@
     {
       "id": "route:GET /api/dashboard/get_my_permissions",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-030/staff/auth-profile",
+        "golden:S-030/staff/superadmin-menu",
+        "test:StaffEndpointTests.The_superadmin_has_no_role_while_a_manager_sees_its_role_menu"
+      ],
       "owner": "S-030",
       "source": "Api/Dashboard/Manager/ManagerController@getMyPermissions",
       "description": "GET /api/dashboard/get_my_permissions behaves as Laravel (all branches)"
@@ -1674,7 +1689,10 @@
     {
       "id": "route:GET /api/dashboard/managers",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-030/staff/managers",
+        "test:StaffEndpointTests.Managers_list_filters_by_keyword_and_activity_without_the_superadmin"
+      ],
       "owner": "S-030",
       "source": "Api/Dashboard/Manager/ManagerController@index",
       "description": "GET /api/dashboard/managers behaves as Laravel (all branches)"
@@ -1682,7 +1700,10 @@
     {
       "id": "route:GET /api/dashboard/managers/{manager}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-030/staff/managers",
+        "test:StaffEndpointTests.Store_update_activate_and_delete_a_manager"
+      ],
       "owner": "S-030",
       "source": "Api/Dashboard/Manager/ManagerController@show",
       "description": "GET /api/dashboard/managers/{manager} behaves as Laravel (all branches)"
@@ -1690,7 +1711,10 @@
     {
       "id": "route:GET /api/dashboard/managers/{manager}/active",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-030/staff/managers",
+        "test:StaffEndpointTests.Store_update_activate_and_delete_a_manager"
+      ],
       "owner": "S-030",
       "source": "Api/Dashboard/Manager/ManagerController@active",
       "description": "GET /api/dashboard/managers/{manager}/active behaves as Laravel (all branches)"
@@ -1698,7 +1722,10 @@
     {
       "id": "route:GET /api/dashboard/managers_without_pagination",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-030/staff/managers",
+        "test:StaffEndpointTests.Managers_list_filters_by_keyword_and_activity_without_the_superadmin"
+      ],
       "owner": "S-030",
       "source": "Api/Dashboard/Manager/ManagerController@getManagersWithoutPagination",
       "description": "GET /api/dashboard/managers_without_pagination behaves as Laravel (all branches)"
@@ -1860,7 +1887,11 @@
     {
       "id": "route:GET /api/dashboard/profile",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-030/staff/auth-profile",
+        "golden:S-030/staff/superadmin-profile",
+        "test:StaffEndpointTests.The_superadmin_has_no_role_while_a_manager_sees_its_role_menu"
+      ],
       "owner": "S-030",
       "source": "Api/Dashboard/Profile/ProfileController@show",
       "description": "GET /api/dashboard/profile behaves as Laravel (all branches)"
@@ -2133,7 +2164,10 @@
     {
       "id": "route:GET /api/dashboard/users",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-030/staff/managers",
+        "test:StaffEndpointTests.Users_lists_clients_and_providers_with_their_own_order_counts"
+      ],
       "owner": "S-030",
       "source": "Api/Dashboard/User/UserController@index",
       "description": "GET /api/dashboard/users behaves as Laravel (all branches)"
@@ -2953,7 +2987,10 @@
     {
       "id": "route:POST /api/dashboard/change_password",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-030/staff/auth-profile",
+        "test:StaffEndpointTests.Change_password_checks_the_current_one"
+      ],
       "owner": "S-030",
       "source": "Api/Dashboard/Profile/ProfileController@changePassword",
       "description": "POST /api/dashboard/change_password behaves as Laravel (all branches)"
@@ -3078,7 +3115,11 @@
     {
       "id": "route:POST /api/dashboard/login",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-030/staff/auth-profile",
+        "golden:S-030/staff/managers",
+        "test:StaffEndpointTests.Login_refuses_wrong_passwords_inactive_and_banned_staff_and_non_staff_emails"
+      ],
       "owner": "S-030",
       "source": "Api/Dashboard/Auth/AuthController@login",
       "description": "POST /api/dashboard/login behaves as Laravel (all branches)"
@@ -3086,7 +3127,9 @@
     {
       "id": "route:POST /api/dashboard/logout",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-030/staff/auth-profile"
+      ],
       "owner": "S-030",
       "source": "Api/Dashboard/Auth/AuthController@logout",
       "description": "POST /api/dashboard/logout behaves as Laravel (all branches)"
@@ -3094,7 +3137,11 @@
     {
       "id": "route:POST /api/dashboard/managers",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-030/staff/auth-profile",
+        "golden:S-030/staff/managers",
+        "test:StaffEndpointTests.Store_update_activate_and_delete_a_manager"
+      ],
       "owner": "S-030",
       "source": "Api/Dashboard/Manager/ManagerController@store",
       "description": "POST /api/dashboard/managers behaves as Laravel (all branches)"
@@ -3242,7 +3289,10 @@
     {
       "id": "route:POST /api/dashboard/update_profile",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-030/staff/auth-profile",
+        "test:StaffEndpointTests.Profile_update_writes_the_account_replaces_the_avatar_and_checks_its_rules"
+      ],
       "owner": "S-030",
       "source": "Api/Dashboard/Profile/ProfileController@update",
       "description": "POST /api/dashboard/update_profile behaves as Laravel (all branches)"
@@ -3753,7 +3803,10 @@
     {
       "id": "route:PUT /api/dashboard/managers/{manager}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-030/staff/managers",
+        "test:StaffEndpointTests.Store_update_activate_and_delete_a_manager"
+      ],
       "owner": "S-030",
       "source": "Api/Dashboard/Manager/ManagerController@update",
       "description": "PUT /api/dashboard/managers/{manager} behaves as Laravel (all branches)"

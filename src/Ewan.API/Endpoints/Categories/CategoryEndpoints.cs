@@ -178,7 +178,15 @@ public static class CategoryEndpoints
         var user = await auth.UserAsync(http.RequestAborted);
         var clients = await mediator.Send(new ProviderClients(user?.Id), http.RequestAborted);
         var root = Root(http);
-        return Collection(clients.Select(c => Php.Obj(
+        return Collection(clients.Select(c => SimpleUser(c, locale.Value, root, disk)), "");
+    }
+
+    /// <summary><c>Dashboard/Client/SimpleClientResource</c> (≡ <c>Dashboard/Provider/SimpleProviderResource</c>).</summary>
+    internal static PhpMap SimpleUser(ClientView c, string locale, string root, IPublicDisk disk)
+    {
+        ArgumentNullException.ThrowIfNull(c);
+        ArgumentNullException.ThrowIfNull(disk);
+        return Php.Obj(
             ("id", c.Id),
             ("full_name", c.FullName),
             ("email", CountryResources.Nullable(c.Email)),
@@ -188,7 +196,7 @@ public static class CategoryEndpoints
             ("number_of_orders", (long)c.NumberOfOrders),
             ("user_type", c.AccountType),
             ("is_active", c.IsActive),
-            ("country", c.Country is { } country ? CountryResources.Simple(country, locale.Value, root, disk) : null))), "");
+            ("country", c.Country is { } country ? CountryResources.Simple(country, locale, root, disk) : null));
     }
 
     private static async Task<IResult> Save(long? id, HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk)

@@ -1,0 +1,591 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-06",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "email": [
+            "The email field is required."
+          ],
+          "password": [
+            "The حقل كلمة المرور field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "email": [
+            "القيمة المحددة  البريد الإلكتروني غير موجودة."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "full_name": [
+            "The الاسم field is required."
+          ],
+          "password": [
+            "The حقل كلمة المرور field is required."
+          ],
+          "phone": [
+            "The phone field is required."
+          ],
+          "email": [
+            "The email field is required."
+          ],
+          "is_active": [
+            "The حقل الحالة من التفعيل field is required."
+          ],
+          "gender": [
+            "The حقل النوع field is required."
+          ],
+          "role_id": [
+            "The حقل المستوى الاداري field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "full_name": [
+            "The الاسم must be between 2 and 255 characters."
+          ],
+          "password": [
+            "The حقل كلمة المرور must be at least 6 characters.",
+            "The حقل كلمة المرور confirmation does not match."
+          ],
+          "phone": [
+            "The phone must be 9 digits."
+          ],
+          "email": [
+            "The email must be a valid email address."
+          ],
+          "is_active": [
+            "The selected حقل الحالة من التفعيل is invalid."
+          ],
+          "gender": [
+            "The selected حقل النوع is invalid."
+          ],
+          "role_id": [
+            "The selected حقل المستوى الاداري is invalid."
+          ],
+          "lat": [
+            "The حقل الاحداثيات must be a number."
+          ],
+          "location": [
+            "The حقل الموقع على الخريطه must be between 3 and 250 characters."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 500,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "message": "Server Error"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "data": {
+          "id": 10,
+          "full_name": "Manager 1",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "phone_code": "966",
+          "phone": "512830001",
+          "email": "mgr1@ewan.test",
+          "user_type": "admin",
+          "gender": "female",
+          "is_active": true,
+          "is_ban": false,
+          "ban_reason": null,
+          "role": {
+            "id": 2,
+            "name": "Support",
+            "permission": [
+              {
+                "id": 3,
+                "front_route_name": "clients.index",
+                "back_route_name": "clients.index",
+                "icon": "fa-list",
+                "is_control_permission": 0,
+                "show_in_side_bar": 1,
+                "permission_category": "Clients",
+                "ar": {
+                  "title": "عرض العملاء"
+                },
+                "en": {
+                  "title": "View clients"
+                }
+              }
+            ]
+          },
+          "token": "<jwt>",
+          "created_at": "2026-12-06"
+        },
+        "status": "success",
+        "message": "app/driver.auth.personal_info_added_successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "email": [
+            "The email has already been taken."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 403,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "status": "fail",
+        "data": null,
+        "messages": "Verify your data"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 10,
+          "full_name": "Manager 1",
+          "email": "mgr1@ewan.test",
+          "phone_code": "966",
+          "phone": "512830001",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "user_type": "admin",
+          "token": "<jwt>"
+        },
+        "messages": "login successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": {
+          "id": 10,
+          "full_name": "Manager 1",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "phone_code": "966",
+          "phone": "512830001",
+          "email": "mgr1@ewan.test",
+          "user_type": "admin",
+          "gender": "female",
+          "is_active": true,
+          "is_ban": false,
+          "ban_reason": null,
+          "role": {
+            "id": 2,
+            "name": "Support",
+            "permission": [
+              {
+                "id": 3,
+                "front_route_name": "clients.index",
+                "back_route_name": "clients.index",
+                "icon": "fa-list",
+                "is_control_permission": 0,
+                "show_in_side_bar": 1,
+                "permission_category": "Clients",
+                "ar": {
+                  "title": "عرض العملاء"
+                },
+                "en": {
+                  "title": "View clients"
+                }
+              }
+            ]
+          },
+          "created_at": "2026-12-06"
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 3,
+            "icon": "fa-list",
+            "title": "View clients",
+            "url": "clients.index",
+            "back_route_name": "clients.index"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "data": [],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": [
+        {
+          "label": "المستخدمين",
+          "icon": "fa-users",
+          "categories": [
+            {
+              "id": 2,
+              "title": "العملاء",
+              "key": "clients",
+              "icon": "fa-user",
+              "permissions": [
+                {
+                  "id": 3,
+                  "icon": "fa-list",
+                  "title": "عرض العملاء",
+                  "url": "clients.index",
+                  "back_route_name": "clients.index"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "password": [
+            "The حقل كلمة المرور field is required."
+          ],
+          "new_password": [
+            "The new password field is required."
+          ],
+          "new_password_confirmation": [
+            "The new password confirmation field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "password": [
+            "dashboard.incorrect_password"
+          ],
+          "new_password": [
+            "The new password confirmation does not match."
+          ],
+          "new_password_confirmation": [
+            "The new password confirmation and new password must match."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "data": null,
+        "message": "Profile data",
+        "status": "success"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "full_name": [
+            "The الاسم field is required."
+          ],
+          "phone": [
+            "The phone field is required."
+          ],
+          "email": [
+            "The email field is required."
+          ],
+          "gender": [
+            "The حقل النوع field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "full_name": [
+            "يجب أن يكون عدد حروف النّص الإسم بالكامل بين 2 و 255."
+          ],
+          "password": [
+            "يجب أن يكون طول النص  كلمة المرور على الأقل 6 حروفٍ/حرفاً.",
+            " التأكيد غير مُطابق لل  كلمة المرور."
+          ],
+          "phone": [
+            "The  الهاتف format is invalid for the selected country."
+          ],
+          "email": [
+            "صيغة  البريد الإلكتروني .غير صحيحة."
+          ],
+          "gender": [
+            " النوع غير موجود."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "50"
+      },
+      "body": {
+        "data": {
+          "id": 10,
+          "full_name": "Manager Renamed",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "phone_code": "966",
+          "phone": "512830009",
+          "email": "mgr1.renamed@ewan.com",
+          "user_type": "admin",
+          "gender": "male",
+          "is_active": true,
+          "is_ban": false,
+          "ban_reason": null,
+          "role": {
+            "id": 2,
+            "name": "Support",
+            "permission": [
+              {
+                "id": 3,
+                "front_route_name": "clients.index",
+                "back_route_name": "clients.index",
+                "icon": "fa-list",
+                "is_control_permission": 0,
+                "show_in_side_bar": 1,
+                "permission_category": "Clients",
+                "ar": {
+                  "title": "عرض العملاء"
+                },
+                "en": {
+                  "title": "View clients"
+                }
+              }
+            ]
+          },
+          "created_at": "2026-12-06"
+        },
+        "status": "success",
+        "message": "app/driver.auth.personal_info_added_successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 10,
+          "full_name": "Manager Renamed",
+          "email": "mgr1.renamed@ewan.com",
+          "phone_code": "966",
+          "phone": "512830009",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "user_type": "admin",
+          "token": "<jwt>"
+        },
+        "messages": "login successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "49"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "messages": "Successfully logged out"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "status": "fail",
+        "message": "قم بتسجيل الدخول أولا",
+        "data": null
+      },
+      "sideEffects": []
+    }
+  ]
+}

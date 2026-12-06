@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-06",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": {
+          "id": 1,
+          "full_name": "Super Admin",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "phone_code": "966",
+          "phone": "500000001",
+          "email": "super@ewan.test",
+          "user_type": "superadmin",
+          "gender": "male",
+          "is_active": true,
+          "is_ban": false,
+          "ban_reason": null,
+          "role": null,
+          "created_at": "2025-03-01"
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    }
+  ]
+}

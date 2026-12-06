@@ -1,0 +1,299 @@
+{
+  "story": "S-030",
+  "routeId": "GET /api/dashboard/managers",
+  "name": "managers",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "messages",
+    "errors",
+    "data.full_name",
+    "data.email",
+    "data.phone_code",
+    "data.phone",
+    "data.user_type",
+    "data.gender",
+    "data.is_active",
+    "data.is_ban",
+    "data.ban_reason",
+    "meta.total"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/dashboard/managers",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Manager 3"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "password_confirmation",
+          "value": "Secret12!"
+        },
+        {
+          "name": "phone_code",
+          "value": "966"
+        },
+        {
+          "name": "phone",
+          "value": "0512830003"
+        },
+        {
+          "name": "email",
+          "value": "mgr3@ewan.test"
+        },
+        {
+          "name": "is_active",
+          "value": "1"
+        },
+        {
+          "name": "gender",
+          "value": "female"
+        },
+        {
+          "name": "role_id",
+          "value": "2"
+        },
+        {
+          "name": "lat",
+          "value": "24.5"
+        },
+        {
+          "name": "lng",
+          "value": "46.6"
+        },
+        {
+          "name": "location",
+          "value": "Riyadh HQ"
+        }
+      ],
+      "captures": {
+        "mid": "data.id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/managers?keyword=mgr3@ewan",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/managers?active=1&keyword=Manager%203&page=1",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/managers_without_pagination",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/managers/{{mid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/managers/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/managers/1",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/managers/{{mid}}/active",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/managers/{{mid}}/active?is_active=0",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/managers/{{mid}}/active?is_active=0&deactivate_reason=On%20leave",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/login",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "email",
+          "value": "mgr3@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/managers/999999/active?is_active=1",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/managers/{{mid}}/active?is_active=1",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/managers/{{mid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/managers/{{mid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "full_name": "Manager Three",
+        "phone_code": "966",
+        "phone": "0512830033",
+        "email": "mgr3.new@ewan.test",
+        "is_active": 1,
+        "gender": "male",
+        "role_id": 2
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/managers/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "full_name": "Ghost",
+        "phone": "512830044",
+        "email": "ghost@ewan.test",
+        "is_active": 1,
+        "gender": "male",
+        "role_id": 2
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dashboard/managers/1",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "full_name": "Not Mine",
+        "phone": "512830055",
+        "email": "notmine@ewan.test",
+        "is_active": 1,
+        "gender": "male",
+        "role_id": 2
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/managers/{{mid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/managers/{{mid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/users",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "path": "data.token",
+      "kind": "jwt"
+    }
+  ]
+}

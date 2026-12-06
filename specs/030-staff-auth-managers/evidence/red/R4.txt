@@ -1,0 +1,29 @@
+# R4: src/Ewan.Application/Validation/LaravelValidator.cs
+# mutation: '"Confirmed" => StrictEquals(value, data.Value(attribute + "_confirmation")),' -> '"Confirmed" => true,'
+
+Running tests from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+failed Ewan.UnitTests.Validation.StaffRuleTests.Confirmed_and_same_compare_strictly (345ms)
+  from D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+  Expected (Errors(new() { ["new_password"] = "Secret12", ["new_password_confirmation"] = "Secret13"},("new_password", "confirmed"), ("new_password_confirmation", "same:new_password"))) to be equal to {"new_password: The new password confirmation does not match.", "new_password_confirmation: The new password confirmation and new password must match."}, but {"new_password_confirmation: The new password confirmation and new password must match."} contains 1 item(s) less.
+    at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at AwesomeAssertions.Execution.GivenSelector`1.FailWith(String message, Func`2[] args)
+    at AwesomeAssertions.Execution.GivenSelectorExtensions.AssertCollectionHasEnoughItems[T](GivenSelector`1 givenSelector, Int32 length)
+    at AwesomeAssertions.Execution.GivenSelectorExtensions.AssertCollectionsHaveSameCount[T](GivenSelector`1 givenSelector, Int32 length)
+    at AwesomeAssertions.Collections.GenericCollectionAssertions`3.<>c__DisplayClass104_0`1.<AssertSubjectEquality>b__0(AssertionChain chain)
+    at AwesomeAssertions.Execution.AssertionChain.WithExpectation(String message, Action`1 chain, Object[] args)
+    at AwesomeAssertions.Execution.AssertionChain.WithExpectation(String message, Object arg1, Action`1 chain)
+    at AwesomeAssertions.Collections.GenericCollectionAssertions`3.AssertSubjectEquality[TExpectation](IEnumerable`1 expectation, Func`3 equalityComparison, String because, Object[] becauseArgs)
+    at AwesomeAssertions.Collections.GenericCollectionAssertions`3.Equal(IEnumerable`1 expected, String because, Object[] becauseArgs)
+    at AwesomeAssertions.Collections.StringCollectionAssertions`2.Equal(String[] expected)
+    at Ewan.UnitTests.Validation.StaffRuleTests.Confirmed_and_same_compare_strictly() in D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\Validation\StaffRuleTests.cs:28
+    --- End of stack trace from previous location ---
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 1 error(s) (2s 303ms)
+Exit code: 2
+
+Test run summary: Failed!
+  total: 1
+  failed: 1
+  succeeded: 0
+  skipped: 0
+  duration: 4s 667ms
+Test run completed with non-success exit code: 2 (see: https://aka.ms/testingplatform/exitcodes)
