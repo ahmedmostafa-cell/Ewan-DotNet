@@ -79,7 +79,7 @@ public sealed class CountryQueryHandlers(IAppDb db) :
     IRequestHandler<CountryCities, IReadOnlyList<CityView>>
 {
     public async ValueTask<IReadOnlyList<CountryView>> Handle(AllCountries request, CancellationToken cancellationToken) =>
-        (await Latest(Countries()).ToListAsync(cancellationToken).ConfigureAwait(false)).Select(CountryView.From).ToList();
+        (await Latest(Countries()).ToListAsync(cancellationToken).ConfigureAwait(false)).Select(x => CountryView.From(x)).ToList();
 
     public async ValueTask<CountryPage> Handle(CountryPageQuery request, CancellationToken cancellationToken)
     {
@@ -94,7 +94,7 @@ public sealed class CountryQueryHandlers(IAppDb db) :
         var total = await query.LongCountAsync(cancellationToken).ConfigureAwait(false);
         var items = await Latest(query).Skip((request.Page - 1) * CountryPageQuery.PerPage).Take(CountryPageQuery.PerPage)
             .ToListAsync(cancellationToken).ConfigureAwait(false);
-        return new CountryPage(items.Select(CountryView.From).ToList(), total, CountryPageQuery.PerPage, request.Page);
+        return new CountryPage(items.Select(c => CountryView.From(c)).ToList(), total, CountryPageQuery.PerPage, request.Page);
     }
 
     public async ValueTask<CountryView> Handle(FindCountry request, CancellationToken cancellationToken)
@@ -114,7 +114,7 @@ public sealed class CountryQueryHandlers(IAppDb db) :
 
         var cities = await db.Cities.AsNoTracking().Include(c => c.Translations).Where(c => c.CountryId == request.CountryId).OrderBy(c => c.Id)
             .ToListAsync(cancellationToken).ConfigureAwait(false);
-        return cities.Select(CityView.From).ToList();
+        return cities.Select(x => CityView.From(x)).ToList();
     }
 
     private IQueryable<Country> Countries() => db.Countries.AsNoTracking().Include(c => c.Translations);

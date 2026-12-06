@@ -85,7 +85,7 @@ public sealed partial class ContentHandlers(IAppDb db, LaravelUploads uploads, I
         var items = await query.OrderByDescending(b => b.CreatedAt).ThenByDescending(b => b.Id)
             .Skip((request.Page - 1) * ContentPageQuery.PerPage).Take(ContentPageQuery.PerPage)
             .ToListAsync(cancellationToken).ConfigureAwait(false);
-        return new ContentPage(items.Select(ContentView.From).ToList(), total, ContentPageQuery.PerPage, request.Page);
+        return new ContentPage(items.Select(x => ContentView.From(x)).ToList(), total, ContentPageQuery.PerPage, request.Page);
     }
 
     public async ValueTask<ContentView> Handle(FindContent request, CancellationToken cancellationToken)

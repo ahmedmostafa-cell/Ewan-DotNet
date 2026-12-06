@@ -87,16 +87,15 @@ public static partial class LaravelValidator
                 }
 
                 var value = data.Value(attribute);
+                // gt/lt sit outside the switch: two more two-letter cases change its lowering into unreachable branches.
                 if (!Validatable(data, attribute, value, rule, parsed, failures.Count > 0)
-                    || (rule switch
+                    || (rule is "Gt" or "Lt" ? Compare(data, value, parameters[0], parsed, greater: rule == "Gt") : rule switch
                     {
                         "RequiredWith" => !parameters.Any(other => Present(data.Value(other))) || Present(value),
                         "RequiredWithout" => parameters.All(other => Present(data.Value(other))) || Present(value),
                         // validateSame / validateConfirmed: strict (===) comparison with the other field.
                         "Same" => StrictEquals(value, data.Value(parameters[0])),
                         "Confirmed" => StrictEquals(value, data.Value(attribute + "_confirmation")),
-                        "Gt" => Compare(data, value, parameters[0], parsed, greater: true),
-                        "Lt" => Compare(data, value, parameters[0], parsed, greater: false),
                         "Distinct" => !data.Expand(pattern).Where(other => other != attribute).Any(other => PhpEquals(data.Value(other), value)),
                         "Custom" => (customMessage = await (custom ?? throw new InvalidOperationException($"rule custom on '{attribute}' needs a closure"))(attribute, value, cancellationToken)
                             .ConfigureAwait(false)) is null,
