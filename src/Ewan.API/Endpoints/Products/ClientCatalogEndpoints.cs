@@ -46,6 +46,14 @@ public static class ClientCatalogEndpoints
         api.MapGet("/api/client/get_search_history", History);
         api.MapGet("/api/client/clear_search_history", ClearHistory);
         api.MapGet("/api/client/provider/{user}/category/{category}/products", ProviderCategoryProducts);
+        api.MapGet("/api/client/favourites", (HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk, LaravelAuth auth) =>
+            Favourites(false, http, mediator, locale, disk, auth));
+        api.MapGet("/api/v2/client/favourites", (HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk, LaravelAuth auth) =>
+            Favourites(true, http, mediator, locale, disk, auth));
+        api.MapPost("/api/client/products/{provider_product_detail_id}/fav", (string provider_product_detail_id, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth) =>
+            Fav(provider_product_detail_id, false, http, mediator, locale, auth));
+        api.MapPost("/api/v2/client/products/{provider_product_detail_id}/fav", (string provider_product_detail_id, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth) =>
+            Fav(provider_product_detail_id, true, http, mediator, locale, auth));
         return routes;
     }
 
@@ -264,6 +272,52 @@ public static class ClientCatalogEndpoints
         var page = await mediator.Send(new ClientProviderCategoryProducts(user, category), http.RequestAborted);
         var root = ProviderProductEndpoints.Root(http);
         return Collection(page.Items.Select(p => (object?)ProviderProductEndpoints.CatalogProduct(page.Data, p, locale.Value, root, disk)), "");
+    }
+
+    /// <summary>S-040 <c>favourites</c>: FavouriteProductDetailResource of each favourite.</summary>
+    private static async Task<IResult> Favourites(bool verifiedOnly, HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk, LaravelAuth auth)
+    {
+        var list = await mediator.Send(new ClientFavourites(await ViewerAsync(http, auth), verifiedOnly), http.RequestAborted);
+        var code = locale.Value;
+        var root = ProviderProductEndpoints.Root(http);
+        return Collection(list.Items.Select(item =>
+        {
+            var v = item.Variant;
+            var listing = item.Listing;
+            var color = v.Variant?.ColorId is { } colorId ? list.Catalog.Data.Colors.GetValueOrDefault(colorId) : null;
+            var size = v.Variant?.SizeId is { } sizeId ? list.Catalog.Data.Sizes.GetValueOrDefault(sizeId) : null;
+            return (object?)Php.Obj(
+                ("id", v.Id),
+                ("quantity", (double)v.Quantity),
+                ("price", (double)v.Price),
+                ("is_offer", v.IsOffer),
+                ("percentage", (double)(v.Percentage ?? 0)),
+                ("price_after", (double)(v.PriceAfter ?? 0)),
+                ("currency", LaravelTranslator.Default.Get("api.messages.EGP", code)),
+                ("color", color is null ? null : ProviderProductEndpoints.Color(color, code, root, disk)),
+                ("size", size is null ? null : ProviderProductEndpoints.Size(size, code)),
+                ("features", Features(list.Catalog.Names, v.Variant?.Features, code)),
+                ("media", VariantMedia(v, root, disk)),
+                ("is_fav", v.IsFav),
+                ("rate", (double)v.RateAvg),
+                ("product", Php.Obj(
+                    ("id", listing.Id),
+                    ("provider", SimpleProvider(list.Catalog.Seller(listing.ProviderUserId).User, root, disk)),
+                    ("name", listing.Product is { } product ? PhpInput.Text(product.Text(code).Name) : null),
+                    ("media", ProviderProductEndpoints.Media(listing.Product?.Images ?? [], root, disk)))));
+        }), "");
+    }
+
+    /// <summary>S-040 <c>products/{id}/fav</c>: toggles the favourite; V2 refuses unverified products (422).</summary>
+    private static async Task<IResult> Fav(string id, bool v2, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth)
+    {
+        var user = await auth.UserAsync(http.RequestAborted);
+        var result = await mediator.Send(new ToggleFavourite(id, new LaravelValidationData(http.LaravelInput()), user?.Id, v2, locale.Value), http.RequestAborted);
+        return result.Unavailable
+            ? new PhpJsonResult(Php.Obj(("status", "fail"), ("data", null), ("message", LaravelTranslator.Default.Get("api.messages.product_not_available", locale.Value))),
+                StatusCodes.Status422UnprocessableEntity)
+            : new PhpJsonResult(Php.Obj(("data", Php.Obj(("is_fav", result.IsFav))), ("status", "success"),
+                ("message", LaravelTranslator.Default.Get("api.messages.edited_successfully", locale.Value))));
     }
 
     private static async Task<CatalogViewer> ViewerAsync(HttpContext http, LaravelAuth auth) =>

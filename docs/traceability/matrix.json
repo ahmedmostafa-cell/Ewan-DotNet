@@ -1119,7 +1119,11 @@
     {
       "id": "route:GET /api/client/favourites",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-040/favourites/favourites",
+        "test:FavouriteEndpointTests.Guests_and_users_toggle_their_own_favourites",
+        "test:FavouriteEndpointTests.V2_refuses_unverified_products_and_both_validate_the_body_id"
+      ],
       "owner": "S-040",
       "source": "Api/Client/Favourite/FavouriteController@index",
       "description": "GET /api/client/favourites behaves as Laravel (all branches)"
@@ -2722,7 +2726,11 @@
     {
       "id": "route:GET /api/v2/client/favourites",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-040/favourites/favourites",
+        "test:FavouriteEndpointTests.Guests_and_users_toggle_their_own_favourites",
+        "test:FavouriteEndpointTests.V2_refuses_unverified_products_and_both_validate_the_body_id"
+      ],
       "owner": "S-040",
       "source": "Api/V2/Client/Favourite/FavouriteController@index",
       "description": "GET /api/v2/client/favourites behaves as Laravel (all branches)"
@@ -3066,7 +3074,11 @@
     {
       "id": "route:POST /api/client/products/{provider_product_detail_id}/fav",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-040/favourites/favourites",
+        "test:FavouriteEndpointTests.Guests_and_users_toggle_their_own_favourites",
+        "test:FavouriteEndpointTests.V2_refuses_unverified_products_and_both_validate_the_body_id"
+      ],
       "owner": "S-040",
       "source": "Api/Client/Favourite/FavouriteController@fav",
       "description": "POST /api/client/products/{provider_product_detail_id}/fav behaves as Laravel (all branches)"
@@ -3846,7 +3858,11 @@
     {
       "id": "route:POST /api/v2/client/products/{provider_product_detail_id}/fav",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-040/favourites/favourites",
+        "test:FavouriteEndpointTests.Guests_and_users_toggle_their_own_favourites",
+        "test:FavouriteEndpointTests.V2_refuses_unverified_products_and_both_validate_the_body_id"
+      ],
       "owner": "S-040",
       "source": "Api/V2/Client/Favourite/FavouriteController@fav",
       "description": "POST /api/v2/client/products/{provider_product_detail_id}/fav behaves as Laravel (all branches)"
