@@ -1,0 +1,199 @@
+{
+  "story": "S-032",
+  "routeId": "POST /api/dashboard/permission_category",
+  "name": "categories",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "errors",
+    "data.key",
+    "data.icon",
+    "data.ar",
+    "data.en",
+    "data.0.key",
+    "data.0.icon",
+    "data.0.ar",
+    "data.0.en",
+    "data.0.permissions"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/dashboard/permission_category",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/permission_category",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "permission_label_id": 999999,
+        "icon": [
+          1
+        ],
+        "ar": {
+          "name": "ab"
+        },
+        "en": {
+          "name": "Reports"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/permission_category",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "permission_label_id": 1,
+        "icon": "fa-chart",
+        "key": "reports",
+        "ar": {
+          "name": "التقارير"
+        },
+        "en": {
+          "name": "Reports"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/permission_category_not_paginated",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "captures": {
+        "cid": "data.0.id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/permission_category_not_paginated",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/permission_category",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/permission_category/{{cid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/permission_category/{{cid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "ar": {
+          "name": "تقارير"
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/permission_category/{{cid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "permission_label_id": 2,
+        "ar": {
+          "name": "تقارير المبيعات"
+        },
+        "en": {
+          "name": "Sales reports"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/permission_category/{{cid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/permission_category/{{cid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/permission_category/{{cid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/permission_category/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "permission_label_id": 1,
+        "ar": {
+          "name": "غير موجود"
+        },
+        "en": {
+          "name": "Missing"
+        }
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/permission_category/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    }
+  ]
+}

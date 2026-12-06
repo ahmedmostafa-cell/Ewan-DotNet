@@ -260,6 +260,10 @@ public sealed class ClientAuthEndpointTests(ClientAuthFixture api) : IClassFixtu
 
         (status, _) = await api.PostAsync("/api/client/login", await LoginBody("599999998"));
         status.Should().Be(HttpStatusCode.UnprocessableEntity, "an unknown phone fails exists:users,phone");
+
+        var (byEmail, emailBody) = await api.PostAsync("/api/client/login", await LoginBody("nobody-login@ewan.test"));
+        (byEmail, emailBody["errors"]?["phone"]).Should().Match<(HttpStatusCode, JsonNode?)>(r => r.Item1 == HttpStatusCode.UnprocessableEntity && r.Item2 != null,
+            "an email in phone is checked with exists:users,email");
     }
 
     [Fact]
