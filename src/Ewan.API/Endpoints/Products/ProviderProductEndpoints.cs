@@ -174,7 +174,14 @@ public static class ProviderProductEndpoints
         ("code", product.Code ?? ""),
         ("media", Media(product.Images, root, disk)),
         ("categories", Php.List(product.CategoryIds.Select(data.Catalog.Find).OfType<CategoryNode>().Select(n => (object?)CategoryEndpoints.Simple(data.Catalog, n, locale, root, disk)))),
-        ("product_details", Php.List(product.Variants.Select(v => (object?)Php.Obj(
+        ("product_details", HelpDetails(data, product, locale, root, disk)),
+        ("has_pending_update", product.PendingChildId is not null),
+        ("pending_child_id", product.PendingChildId),
+        ("is_parent", product.RevisionOfProductId is null));
+
+    /// <summary>Provider <c>Help/ProductDetailResource</c> of each live variant.</summary>
+    internal static PhpMap HelpDetails(CatalogData data, ProductView product, string locale, string root, IPublicDisk disk) =>
+        Php.List(product.Variants.Select(v => (object?)Php.Obj(
             ("id", v.Id),
             ("price", (double)v.Price),
             ("offer_price", (long)(v.OfferPrice ?? 0)),
@@ -183,10 +190,7 @@ public static class ProviderProductEndpoints
             ("color", v.ColorId is { } color && data.Colors.TryGetValue(color, out var c) ? Color(c, locale, root, disk) : null),
             ("size", v.SizeId is { } size && data.Sizes.TryGetValue(size, out var s) ? Size(s, locale) : null),
             ("limit_num", v.LimitNum is { } limit ? (long)limit : null),
-            ("media", Media(v.Images, root, disk)))))),
-        ("has_pending_update", product.PendingChildId is not null),
-        ("pending_child_id", product.PendingChildId),
-        ("is_parent", product.RevisionOfProductId is null));
+            ("media", Media(v.Images, root, disk)))));
 
     /// <summary>
     /// <c>ProviderProductDetailResource</c> on a product (the <c>products</c> index): the first variant's catalogue numbers,
@@ -284,7 +288,7 @@ public static class ProviderProductEndpoints
     }
 
     /// <summary><c>ProductMediaResource</c> (and ProductDetailMediaResource): product images under the product, variant images under the variant.</summary>
-    private static PhpMap Media(IEnumerable<ProductImageView> images, string root, IPublicDisk disk) => Php.List(images.Select(i => (object?)Php.Obj(
+    internal static PhpMap Media(IEnumerable<ProductImageView> images, string root, IPublicDisk disk) => Php.List(images.Select(i => (object?)Php.Obj(
         ("id", i.Id),
         ("image", disk.Url(ProviderListingHandlers.ImagePath(i.ProductId, i.Option == "product" ? null : i.VariantId, i.File), root)))));
 
@@ -312,5 +316,5 @@ public static class ProviderProductEndpoints
     private static long Id(string? value) =>
         long.TryParse(value, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var id) ? id : -1;
 
-    private static string Root(HttpContext http) => http.Request.Scheme + "://" + http.Request.Host.ToUriComponent();
+    internal static string Root(HttpContext http) => http.Request.Scheme + "://" + http.Request.Host.ToUriComponent();
 }

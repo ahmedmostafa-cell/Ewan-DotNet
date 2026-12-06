@@ -319,7 +319,7 @@ public sealed class ProviderListingHandlers(IAppDb db, IPublicDisk disk) :
     }
 
     /// <summary>PHP <c>$value == null</c>: null, false, 0, "" and an empty array.</summary>
-    private static bool LooseNull(object? value)
+    internal static bool LooseNull(object? value)
     {
         if (value is null or false)
         {
@@ -347,6 +347,6 @@ public sealed class ProviderListingHandlers(IAppDb db, IPublicDisk disk) :
     /// <summary>A numeric <c>ordering</c> stored in an integer column (MySQL rounds a fraction).</summary>
     private static int Ordering(object value) => (int)Math.Round(PhpInput.Number(value), MidpointRounding.AwayFromZero);
 
-    private static long RouteId(string? value) =>
+    internal static long RouteId(string? value) =>
         long.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out var id) ? id : -1;
 }

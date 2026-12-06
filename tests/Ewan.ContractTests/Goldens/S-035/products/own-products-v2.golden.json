@@ -1,0 +1,1335 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-06",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "you are registered successfully",
+        "dev_message": 1111
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "id": 10,
+          "full_name": "Catalog Flow 4",
+          "email": "catalog4@ewan.test",
+          "phone_code": "966",
+          "phone": "512840004",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "is_pay_his_arrears": false,
+          "token": "<jwt>"
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 10,
+          "full_name": "Catalog Flow 4",
+          "email": "catalog4@ewan.test",
+          "phone_code": "966",
+          "phone": "512840004",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "token": "<jwt>",
+          "is_pay_his_arrears": false,
+          "is_allow_notification": true,
+          "categories": [
+            {
+              "id": 1,
+              "name": "Electronics",
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "sub_categories": [
+                {
+                  "id": 2,
+                  "name": "Phones",
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "sub_categories": [],
+                  "name_ar": "جوالات",
+                  "name_en": "Phones"
+                }
+              ],
+              "name_ar": "إلكترونيات",
+              "name_en": "Electronics"
+            }
+          ],
+          "provider_data": {
+            "id": 4,
+            "user_id": 10,
+            "store_name": "Catalog Store 4",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "email": "catalogstore4@ewan.test",
+            "phone_code": "966",
+            "phone": "512850004",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "city": {
+              "id": 1,
+              "name": "Riyadh"
+            },
+            "district": {
+              "id": 1,
+              "name": "North Riyadh"
+            },
+            "location_instruction": null,
+            "lat": null,
+            "lng": null,
+            "location_description": null,
+            "categories": [
+              {
+                "id": 1,
+                "name": "Electronics",
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "sub_categories": [
+                  {
+                    "id": 2,
+                    "name": "Phones",
+                    "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                    "sub_categories": [],
+                    "name_ar": "جوالات",
+                    "name_en": "Phones"
+                  }
+                ],
+                "name_ar": "إلكترونيات",
+                "name_en": "Electronics"
+              }
+            ],
+            "is_open": true,
+            "is_pay_his_arrears": false
+          }
+        },
+        "message": "you are registered successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "name_ar": "جوال إكس",
+            "name_en": "Phone X",
+            "desc_ar": "جوال ذكي بشاشة كبيرة",
+            "desc_en": "Smartphone with a large screen",
+            "code": "P-0001",
+            "media": [
+              {
+                "id": 1,
+                "image": "http://ewan.test/storage/images/products/1/phonexmainimagephonexmainimagephonexmai.jpg"
+              },
+              {
+                "id": 2,
+                "image": "http://ewan.test/storage/images/products/1/1/phonexblackphonexblackphonexblackphonexb.jpg"
+              }
+            ],
+            "categories": [
+              {
+                "id": 2,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": {
+                  "id": 1,
+                  "is_active": true,
+                  "provider_add_product": true,
+                  "have_size": false,
+                  "have_color": true,
+                  "parent": null,
+                  "ordering": 1,
+                  "label": "Electronics",
+                  "slug": "electronics",
+                  "desc": null,
+                  "tag": null,
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "count_of_children": 1,
+                  "count_of_products": 0
+                },
+                "ordering": 1,
+                "label": "Phones",
+                "slug": "phones",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 0,
+                "count_of_products": 3
+              }
+            ],
+            "product_details": [
+              {
+                "id": 1,
+                "price": 1000,
+                "offer_price": 900,
+                "currency": "SAR",
+                "quantity": 10,
+                "color": {
+                  "id": 1,
+                  "name": "Black",
+                  "hex": "#000000",
+                  "image": ""
+                },
+                "size": null,
+                "limit_num": 3,
+                "media": [
+                  {
+                    "id": 2,
+                    "image": "http://ewan.test/storage/images/products/1/1/phonexblackphonexblackphonexblackphonexb.jpg"
+                  }
+                ]
+              },
+              {
+                "id": 2,
+                "price": 1200,
+                "offer_price": 0,
+                "currency": "SAR",
+                "quantity": 0,
+                "color": {
+                  "id": 2,
+                  "name": "White",
+                  "hex": "#FFFFFF",
+                  "image": ""
+                },
+                "size": null,
+                "limit_num": 3,
+                "media": []
+              }
+            ],
+            "has_pending_update": true,
+            "pending_child_id": 4,
+            "is_parent": true
+          },
+          {
+            "id": 3,
+            "name_ar": "سماعة",
+            "name_en": "Headset",
+            "desc_ar": "سماعة لاسلكية",
+            "desc_en": "Wireless headset",
+            "code": "P-0003",
+            "media": [],
+            "categories": [
+              {
+                "id": 2,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": {
+                  "id": 1,
+                  "is_active": true,
+                  "provider_add_product": true,
+                  "have_size": false,
+                  "have_color": true,
+                  "parent": null,
+                  "ordering": 1,
+                  "label": "Electronics",
+                  "slug": "electronics",
+                  "desc": null,
+                  "tag": null,
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "count_of_children": 1,
+                  "count_of_products": 0
+                },
+                "ordering": 1,
+                "label": "Phones",
+                "slug": "phones",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 0,
+                "count_of_products": 3
+              }
+            ],
+            "product_details": [
+              {
+                "id": 4,
+                "price": 150,
+                "offer_price": 0,
+                "currency": "SAR",
+                "quantity": 5,
+                "color": null,
+                "size": null,
+                "limit_num": 1,
+                "media": []
+              }
+            ],
+            "has_pending_update": false,
+            "pending_child_id": null,
+            "is_parent": true
+          },
+          {
+            "id": 4,
+            "name_ar": "جوال إكس برو",
+            "name_en": "Phone X Pro",
+            "desc_ar": "نسخة محدثة",
+            "desc_en": "Updated listing",
+            "code": "P-0001",
+            "media": [],
+            "categories": [
+              {
+                "id": 2,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": {
+                  "id": 1,
+                  "is_active": true,
+                  "provider_add_product": true,
+                  "have_size": false,
+                  "have_color": true,
+                  "parent": null,
+                  "ordering": 1,
+                  "label": "Electronics",
+                  "slug": "electronics",
+                  "desc": null,
+                  "tag": null,
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "count_of_children": 1,
+                  "count_of_products": 0
+                },
+                "ordering": 1,
+                "label": "Phones",
+                "slug": "phones",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 0,
+                "count_of_products": 3
+              }
+            ],
+            "product_details": [
+              {
+                "id": 5,
+                "price": 950,
+                "offer_price": 0,
+                "currency": "SAR",
+                "quantity": 10,
+                "color": {
+                  "id": 1,
+                  "name": "Black",
+                  "hex": "#000000",
+                  "image": ""
+                },
+                "size": null,
+                "limit_num": 3,
+                "media": []
+              }
+            ],
+            "has_pending_update": false,
+            "pending_child_id": null,
+            "is_parent": false
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/provider/category/1/products?page=1",
+          "last": "http://ewan.test/api/provider/category/1/products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/provider/category/1/products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/provider/category/1/products",
+          "per_page": 20,
+          "to": 3,
+          "total": 3
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "data": [],
+        "links": {
+          "first": "http://ewan.test/api/v2/provider/own_products?page=1",
+          "last": "http://ewan.test/api/v2/provider/own_products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": null,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/v2/provider/own_products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/v2/provider/own_products",
+          "per_page": 16,
+          "to": null,
+          "total": 0
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "data": [],
+        "links": {
+          "first": "http://ewan.test/api/v2/provider/own_products?page=1",
+          "last": "http://ewan.test/api/v2/provider/own_products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": null,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; السابق",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/v2/provider/own_products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "التالي &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/v2/provider/own_products",
+          "per_page": 16,
+          "to": null,
+          "total": 0
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "data": [],
+        "links": {
+          "first": "http://ewan.test/api/v2/provider/own_products?page=1",
+          "last": "http://ewan.test/api/v2/provider/own_products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": null,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/v2/provider/own_products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/v2/provider/own_products",
+          "per_page": 16,
+          "to": null,
+          "total": 0
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "data": [],
+        "links": {
+          "first": "http://ewan.test/api/v2/provider/own_products?page=1",
+          "last": "http://ewan.test/api/v2/provider/own_products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": null,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/v2/provider/own_products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/v2/provider/own_products",
+          "per_page": 16,
+          "to": null,
+          "total": 0
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 1,
+          "name_ar": "جوال إكس",
+          "name_en": "Phone X",
+          "desc_ar": "جوال ذكي بشاشة كبيرة",
+          "desc_en": "Smartphone with a large screen",
+          "code": "P-0001",
+          "media": [
+            {
+              "id": 1,
+              "image": "http://ewan.test/storage/images/products/1/phonexmainimagephonexmainimagephonexmai.jpg"
+            },
+            {
+              "id": 2,
+              "image": "http://ewan.test/storage/images/products/1/1/phonexblackphonexblackphonexblackphonexb.jpg"
+            }
+          ],
+          "categories": [
+            {
+              "id": 2,
+              "is_active": true,
+              "provider_add_product": true,
+              "have_size": false,
+              "have_color": true,
+              "parent": {
+                "id": 1,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": null,
+                "ordering": 1,
+                "label": "Electronics",
+                "slug": "electronics",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 1,
+                "count_of_products": 0
+              },
+              "ordering": 1,
+              "label": "Phones",
+              "slug": "phones",
+              "desc": null,
+              "tag": null,
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 0,
+              "count_of_products": 3
+            }
+          ],
+          "product_details": [
+            {
+              "id": 1,
+              "price": 1000,
+              "offer_price": 900,
+              "currency": "SAR",
+              "quantity": 10,
+              "color": {
+                "id": 1,
+                "name": "Black",
+                "hex": "#000000",
+                "image": ""
+              },
+              "size": null,
+              "limit_num": 3,
+              "media": [
+                {
+                  "id": 2,
+                  "image": "http://ewan.test/storage/images/products/1/1/phonexblackphonexblackphonexblackphonexb.jpg"
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "price": 1200,
+              "offer_price": 0,
+              "currency": "SAR",
+              "quantity": 0,
+              "color": {
+                "id": 2,
+                "name": "White",
+                "hex": "#FFFFFF",
+                "image": ""
+              },
+              "size": null,
+              "limit_num": 3,
+              "media": []
+            }
+          ],
+          "has_pending_update": true,
+          "pending_child_id": 4,
+          "is_parent": true
+        },
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 1,
+          "name_ar": "جوال إكس",
+          "name_en": "Phone X",
+          "desc_ar": "جوال ذكي بشاشة كبيرة",
+          "desc_en": "Smartphone with a large screen",
+          "code": "P-0001",
+          "media": [
+            {
+              "id": 1,
+              "image": "http://ewan.test/storage/images/products/1/phonexmainimagephonexmainimagephonexmai.jpg"
+            },
+            {
+              "id": 2,
+              "image": "http://ewan.test/storage/images/products/1/1/phonexblackphonexblackphonexblackphonexb.jpg"
+            }
+          ],
+          "categories": [
+            {
+              "id": 2,
+              "is_active": true,
+              "provider_add_product": true,
+              "have_size": false,
+              "have_color": true,
+              "parent": {
+                "id": 1,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": null,
+                "ordering": 1,
+                "label": "إلكترونيات",
+                "slug": "electronics",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 1,
+                "count_of_products": 0
+              },
+              "ordering": 1,
+              "label": "جوالات",
+              "slug": "phones",
+              "desc": null,
+              "tag": null,
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 0,
+              "count_of_products": 3
+            }
+          ],
+          "product_details": [
+            {
+              "id": 1,
+              "price": 1000,
+              "offer_price": 900,
+              "currency": "ر.س",
+              "quantity": 10,
+              "color": {
+                "id": 1,
+                "name": "أسود",
+                "hex": "#000000",
+                "image": ""
+              },
+              "size": null,
+              "limit_num": 3,
+              "media": [
+                {
+                  "id": 2,
+                  "image": "http://ewan.test/storage/images/products/1/1/phonexblackphonexblackphonexblackphonexb.jpg"
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "price": 1200,
+              "offer_price": 0,
+              "currency": "ر.س",
+              "quantity": 0,
+              "color": {
+                "id": 2,
+                "name": "أبيض",
+                "hex": "#FFFFFF",
+                "image": ""
+              },
+              "size": null,
+              "limit_num": 3,
+              "media": []
+            }
+          ],
+          "has_pending_update": true,
+          "pending_child_id": 4,
+          "is_parent": true
+        },
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "status": "fail",
+        "message": "قم بتسجيل الدخول أولا",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "data": [],
+        "links": {
+          "first": "http://ewan.test/api/v2/provider/own_products?page=1",
+          "last": "http://ewan.test/api/v2/provider/own_products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": null,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/v2/provider/own_products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/v2/provider/own_products",
+          "per_page": 16,
+          "to": null,
+          "total": 0
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "50"
+      },
+      "body": {
+        "data": [],
+        "links": {
+          "first": "http://ewan.test/api/v2/provider/own_products?page=1",
+          "last": "http://ewan.test/api/v2/provider/own_products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": null,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/v2/provider/own_products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/v2/provider/own_products",
+          "per_page": 16,
+          "to": null,
+          "total": 0
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "49"
+      },
+      "body": {
+        "data": [],
+        "links": {
+          "first": "http://ewan.test/api/v2/provider/own_products?page=1",
+          "last": "http://ewan.test/api/v2/provider/own_products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": null,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/v2/provider/own_products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/v2/provider/own_products",
+          "per_page": 16,
+          "to": null,
+          "total": 0
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "48"
+      },
+      "body": {
+        "data": [],
+        "links": {
+          "first": "http://ewan.test/api/v2/provider/own_products?page=1",
+          "last": "http://ewan.test/api/v2/provider/own_products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": null,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/v2/provider/own_products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/v2/provider/own_products",
+          "per_page": 16,
+          "to": null,
+          "total": 0
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "47"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "images": [
+            "The images field is required."
+          ],
+          "category_ids": [
+            "The القسم field is required."
+          ],
+          "price": [
+            "The price field is required."
+          ],
+          "quantity": [
+            "The الكمية field is required."
+          ],
+          "limit_num": [
+            "The limit num field is required."
+          ],
+          "ar.name": [
+            "The field dashboard.ar.name field is required."
+          ],
+          "ar.desc": [
+            "The ar.desc field is required."
+          ],
+          "en.name": [
+            "The field dashboard.en.name field is required."
+          ],
+          "en.desc": [
+            "The en.desc field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "46"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "images": [
+            "images مطلوب."
+          ],
+          "category_ids": [
+            "القسم مطلوب."
+          ],
+          "price": [
+            "price مطلوب."
+          ],
+          "quantity": [
+            "الكمية مطلوب."
+          ],
+          "limit_num": [
+            "limit num مطلوب."
+          ],
+          "ar.name": [
+            " الاسم باللغة العربية مطلوب."
+          ],
+          "ar.desc": [
+            "ar.desc مطلوب."
+          ],
+          "en.name": [
+            " الاسم باللغة الآنجليزية مطلوب."
+          ],
+          "en.desc": [
+            "en.desc مطلوب."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "45"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "offer_price": [
+            "The حقل سعر العرض must be less than 10."
+          ],
+          "quantity": [
+            "The الكمية must be greater than 0."
+          ],
+          "limit_num": [
+            "The limit num must be a number.",
+            "The limit num must be greater than 0."
+          ],
+          "code": [
+            "The حقل الكود must be at least 3 characters."
+          ],
+          "ar.name": [
+            "The field dashboard.ar.name must be between 2 and 255 characters."
+          ],
+          "ar.desc": [
+            "The ar.desc must be a string.",
+            "The ar.desc must be between 2 and 500 characters."
+          ],
+          "images.0": [
+            "The حقل الصور must be an image.",
+            "The حقل الصور must be a file of type: jpg, jpeg, png."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 500,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "44"
+      },
+      "body": {
+        "message": "Server Error"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "43"
+      },
+      "body": {
+        "status": "fail",
+        "data": null,
+        "message": "Make sure that the added categories are in the same main category."
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "42"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 500,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "41"
+      },
+      "body": {
+        "message": "Server Error"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "40"
+      },
+      "body": {
+        "status": "fail",
+        "data": null,
+        "message": "image required"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "39"
+      },
+      "body": {
+        "status": "fail",
+        "data": null,
+        "message": "You must add a picture of the details or the product"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "38"
+      },
+      "body": {
+        "status": "fail",
+        "data": null,
+        "message": "تأكد من وجود هذه القيمة"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "37"
+      },
+      "body": {
+        "status": "fail",
+        "data": null,
+        "message": "You cannot add size in this category"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "36"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "35"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "34"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "status": "fail",
+        "message": "قم بتسجيل الدخول أولا",
+        "data": null
+      },
+      "sideEffects": []
+    }
+  ]
+}

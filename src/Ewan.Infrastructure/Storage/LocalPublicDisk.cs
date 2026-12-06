@@ -55,6 +55,12 @@ public sealed class LocalPublicDisk : IPublicDisk
         }
     }
 
+    public byte[]? Read(string path)
+    {
+        var full = Full(_diskRoot, path ?? throw new ArgumentNullException(nameof(path)));
+        return File.Exists(full) ? File.ReadAllBytes(full) : null;
+    }
+
     public bool Exists(string path) => File.Exists(Full(_publicRoot, path ?? throw new ArgumentNullException(nameof(path))));
 
     public bool Delete(string path)
