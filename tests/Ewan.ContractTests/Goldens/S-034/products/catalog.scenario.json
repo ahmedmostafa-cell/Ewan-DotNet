@@ -1,0 +1,297 @@
+{
+  "story": "S-034",
+  "routeId": "GET /api/provider/category/{category_id}/products",
+  "name": "catalog",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "messages",
+    "errors",
+    "data.sort"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/provider/first_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Catalog Flow 1"
+        },
+        {
+          "name": "email",
+          "value": "catalog1@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512840001"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512840001",
+        "country_id": 1,
+        "code": "1111"
+      },
+      "captures": {
+        "v": "data.token"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/second_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{v}}"
+      },
+      "json": {
+        "store_name": "Catalog Store 1",
+        "email": "catalogstore1@ewan.test",
+        "country_id": 1,
+        "phone": "512850001",
+        "category_ids": [
+          2
+        ],
+        "city_id": 1,
+        "district_id": 1
+      },
+      "captures": {
+        "t": "data.token"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/category_tree",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/product_categories",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/category/2/filter",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/category/1/filter",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/category/999999/filter",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/category/1/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "captures": {
+        "pid": "data.0.id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/category/1/products?sorted=new_arrival",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/category/1/products?category_id=2",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/category/2/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/category/999999/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/category/1/products?category_id=999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/search?name=zz",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/search?name=phone&category_id=2",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/search?name=phone&category_id=999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/get_search_history",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/clear_search_history?search_id=999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/get_search_history",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/clear_search_history",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/get_search_history",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/category_tree",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/category/2/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/category/2/filter",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/search?name=phone",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "path": "data.token",
+      "kind": "jwt"
+    }
+  ]
+}

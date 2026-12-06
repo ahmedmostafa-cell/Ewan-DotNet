@@ -46,6 +46,16 @@ public interface IAppDb
 
     DbSet<ProductCategory> ProductCategories { get; }
 
+    DbSet<ProductVariant> ProductVariants { get; }
+
+    DbSet<ProductImage> ProductImages { get; }
+
+    DbSet<Search> Searches { get; }
+
+    DbSet<CartItem> CartItems { get; }
+
+    DbSet<OrderItem> OrderItems { get; }
+
     DbSet<Order> Orders { get; }
 
     DbSet<RejectReason> RejectReasons { get; }

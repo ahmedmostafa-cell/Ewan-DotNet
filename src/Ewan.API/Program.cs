@@ -14,6 +14,7 @@ using Ewan.API.Endpoints.Districts;
 using Ewan.API.Endpoints.Features;
 using Ewan.API.Endpoints.Help;
 using Ewan.API.Endpoints.People;
+using Ewan.API.Endpoints.Products;
 using Ewan.API.Endpoints.RateTitles;
 using Ewan.API.Endpoints.RejectReasons;
 using Ewan.API.Endpoints.Staff;
@@ -62,6 +63,7 @@ app.MapStaff();
 app.MapAccess();
 app.MapPermissionCatalog();
 app.MapDashboardPeople();
+app.MapProviderProducts();
 
 await app.RunAsync().ConfigureAwait(false);
 
