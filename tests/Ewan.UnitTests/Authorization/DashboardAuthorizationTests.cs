@@ -16,12 +16,13 @@ public sealed partial class DashboardAuthorizationTests
     {
         var manifest = File.ReadAllLines(Path.Combine(RepoPaths.Root, "docs", "dotnet-migration", "route-story-manifest.md"))
             .Select(line => ManifestRow().Match(line))
-            .Where(m => m.Success && m.Groups[3].Value.StartsWith("/api/dashboard/", StringComparison.Ordinal))
+            .Where(m => m.Success && (m.Groups[3].Value.StartsWith("/api/dashboard/", StringComparison.Ordinal)
+                                      || m.Groups[3].Value.StartsWith("/api/v2/dashboard/", StringComparison.Ordinal)))
             .SelectMany(m => m.Groups[2].Value.Split('|').Where(v => v != "HEAD").Select(v => $"{v} {m.Groups[3].Value}"))
             .ToHashSet(StringComparer.Ordinal);
 
         Catalog.Routes.Select(r => $"{r.Method} {r.Uri}").Should().BeEquivalentTo(manifest);
-        manifest.Should().HaveCount(199, "194 manifest rows, five of them PUT|PATCH");
+        manifest.Should().HaveCount(216, "194 V1 rows (five PUT|PATCH) and 16 V2 rows (one PUT|PATCH)");
     }
 
     [Theory]
@@ -35,6 +36,11 @@ public sealed partial class DashboardAuthorizationTests
     [InlineData("POST", "/api/dashboard/notifications", "notifications.store")]
     [InlineData("POST", "/api/dashboard/charge/{user_id}", "wallet.update")]
     [InlineData("GET", "/api/dashboard/transactions/{user_id}", "wallet.index")]
+    [InlineData("POST", "/api/v2/dashboard/products", "products.store")]
+    [InlineData("PATCH", "/api/v2/dashboard/products/{product}/details/{detail}", "products.update")]
+    [InlineData("POST", "/api/v2/dashboard/verification/products/{id}/verify", "products.update")]
+    [InlineData("GET", "/api/v2/dashboard/verification/stats", "products.index")]
+    [InlineData("PUT", "/api/v2/dashboard/slider/{id}", "slider.update")]
     public void Routes_map_to_laravel_permission_keys(string method, string uri, string key)
     {
         var route = Catalog.Find(method, uri)!;

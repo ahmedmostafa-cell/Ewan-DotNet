@@ -18,7 +18,7 @@ using Mediator;
 namespace Ewan.API.Endpoints.Products;
 
 /// <summary>
-/// S-036: the dashboard product routes (<c>Dashboard/Product/ProductController</c>) and the provider show/store/update/products
+/// S-036/S-037: the dashboard product routes (<c>Dashboard/Product/ProductController</c> and its V2) and the provider show/store/update/products
 /// routes (<c>Dashboard/Provider/ProviderController</c>), with Laravel's URIs, resources and envelopes.
 /// </summary>
 public static class DashboardProductEndpoints
@@ -27,33 +27,8 @@ public static class DashboardProductEndpoints
     {
         ArgumentNullException.ThrowIfNull(routes);
         var dashboard = routes.MapDashboard().RequireLaravelAuth();
-        dashboard.MapGet("/api/dashboard/products", Index);
-        dashboard.MapPost("/api/dashboard/products", (HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk) => Save(null, http, mediator, locale, disk));
-        dashboard.MapGet("/api/dashboard/products_without_paginate", All);
-        dashboard.MapGet("/api/dashboard/category/{id}/products", CategoryProducts);
-        dashboard.MapGet("/api/dashboard/products/{product}", Show);
-        dashboard.MapMethods("/api/dashboard/products/{product}", ["PUT", "PATCH"], (string product, HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk) =>
-            Save(product, http, mediator, locale, disk));
-        dashboard.MapDelete("/api/dashboard/products/{product}", async (string product, HttpContext http, IMediator mediator, RequestLocale locale) =>
-        {
-            await mediator.Send(new DeleteDashboardProduct(product), http.RequestAborted);
-            return Deleted(locale);
-        });
-        dashboard.MapDelete("/api/dashboard/products/images/{image}", async (string image, HttpContext http, IMediator mediator, RequestLocale locale) =>
-        {
-            await mediator.Send(new DeleteDashboardProductImage(image), http.RequestAborted);
-            return Deleted(locale);
-        });
-        dashboard.MapDelete("/api/dashboard/products/{product}/details/{detail}", async (string product, string detail, HttpContext http, IMediator mediator, RequestLocale locale) =>
-        {
-            await mediator.Send(new DeleteDashboardVariant(product, detail), http.RequestAborted);
-            return Deleted(locale);
-        });
-        dashboard.MapPatch("/api/dashboard/products/{product}/details/{detail}", async (string product, string detail, HttpContext http, IMediator mediator, RequestLocale locale) =>
-        {
-            await mediator.Send(new AddVariantQuantity(product, detail, new LaravelValidationData(http.LaravelInput()), locale.Value), http.RequestAborted);
-            return new PhpJsonResult(Php.Obj(("status", "success"), ("data", null), ("message", LaravelTranslator.Default.Get("dashboard.update.success", locale.Value))));
-        });
+        MapProducts(dashboard, "/api/dashboard", false);
+        MapProducts(dashboard, "/api/v2/dashboard", true);
 
         dashboard.MapGet("/api/dashboard/provider/{provider}", ProviderShow);
         dashboard.MapGet("/api/dashboard/provider_products/{id}", ProviderProducts);
@@ -64,11 +39,44 @@ public static class DashboardProductEndpoints
         return routes;
     }
 
-    private static async Task<IResult> Index(HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk)
+    /// <summary>The product routes under <paramref name="prefix"/>; V2 (S-037) differs only in its index keyword and its save.</summary>
+    private static void MapProducts(RouteGroupBuilder dashboard, string prefix, bool v2)
+    {
+        dashboard.MapGet(prefix + "/products", (HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk) => Index(v2, http, mediator, locale, disk));
+        dashboard.MapPost(prefix + "/products", (HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk) => Save(null, v2, http, mediator, locale, disk));
+        dashboard.MapGet(prefix + "/products_without_paginate", All);
+        dashboard.MapGet(prefix + "/category/{id}/products", CategoryProducts);
+        dashboard.MapGet(prefix + "/products/{product}", Show);
+        dashboard.MapMethods(prefix + "/products/{product}", ["PUT", "PATCH"], (string product, HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk) =>
+            Save(product, v2, http, mediator, locale, disk));
+        dashboard.MapDelete(prefix + "/products/{product}", async (string product, HttpContext http, IMediator mediator, RequestLocale locale) =>
+        {
+            await mediator.Send(new DeleteDashboardProduct(product), http.RequestAborted);
+            return Deleted(locale);
+        });
+        dashboard.MapDelete(prefix + "/products/images/{image}", async (string image, HttpContext http, IMediator mediator, RequestLocale locale) =>
+        {
+            await mediator.Send(new DeleteDashboardProductImage(image), http.RequestAborted);
+            return Deleted(locale);
+        });
+        dashboard.MapDelete(prefix + "/products/{product}/details/{detail}", async (string product, string detail, HttpContext http, IMediator mediator, RequestLocale locale) =>
+        {
+            await mediator.Send(new DeleteDashboardVariant(product, detail), http.RequestAborted);
+            return Deleted(locale);
+        });
+        dashboard.MapPatch(prefix + "/products/{product}/details/{detail}", async (string product, string detail, HttpContext http, IMediator mediator, RequestLocale locale) =>
+        {
+            await mediator.Send(new AddVariantQuantity(product, detail, new LaravelValidationData(http.LaravelInput()), locale.Value), http.RequestAborted);
+            return new PhpJsonResult(Php.Obj(("status", "success"), ("data", null), ("message", LaravelTranslator.Default.Get("dashboard.update.success", locale.Value))));
+        });
+    }
+
+    private static async Task<IResult> Index(bool v2, HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk)
     {
         var input = http.LaravelInput();
         var page = await mediator.Send(new DashboardProductQuery(input.Get("keyword"), input.Get("provider_id"), input.Get("code"), input.Get("verification_status"),
-            input.Get("needs_verification"), input.Get("category_id"), input.Get("sort"), input.Get("order"), LaravelPaginator.CurrentPage(input.Get("page"))), http.RequestAborted);
+            input.Get("needs_verification"), input.Get("category_id"), input.Get("sort"), input.Get("order"), LaravelPaginator.CurrentPage(input.Get("page")), v2),
+            http.RequestAborted);
         var root = Root(http);
         return new PhpJsonResult(LaravelPaginator.ResourceCollection(
             page.Items.Select(p => (object?)SimpleProduct(page.Data, p, locale.Value, root, disk)).ToList(), page.Total, DashboardProductPage.PerPage, page.Page,
@@ -90,9 +98,9 @@ public static class DashboardProductEndpoints
         return new PhpJsonResult(Php.Obj(("data", Product(page.Data, page.Items[0], locale.Value, Root(http), disk)), ("status", "success"), ("message", "")));
     }
 
-    private static async Task<IResult> Save(string? product, HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk)
+    private static async Task<IResult> Save(string? product, bool v2, HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk)
     {
-        var saved = await mediator.Send(new SaveDashboardProduct(product, new LaravelValidationData(http.LaravelInput()), locale.Value), http.RequestAborted);
+        var saved = await mediator.Send(new SaveDashboardProduct(product, new LaravelValidationData(http.LaravelInput()), locale.Value, v2), http.RequestAborted);
         if (saved.Refusal is { } refusal)
         {
             return new PhpJsonResult(Php.Obj(("status", "fail"), ("data", null), ("message", LaravelTranslator.Default.Get(refusal, locale.Value))),
@@ -101,7 +109,7 @@ public static class DashboardProductEndpoints
 
         if (saved.Page is not { } page)
         {
-            return Failed(locale);
+            return Failed(locale, saved.Failure);
         }
 
         return new PhpJsonResult(Php.Obj(
@@ -357,8 +365,9 @@ public static class DashboardProductEndpoints
     private static PhpJsonResult Deleted(RequestLocale locale) =>
         new(Php.Obj(("status", "success"), ("data", null), ("messages", LaravelTranslator.Default.Get("dashboard.messages.deleted_successfully", locale.Value))));
 
-    private static PhpJsonResult Failed(RequestLocale locale) =>
-        new(Php.Obj(("status", "fail"), ("data", null), ("messages", LaravelTranslator.Default.Get("dashboard.messages.something_went_wrong_please_try_again", locale.Value))),
+    private static PhpJsonResult Failed(RequestLocale locale, string? key = null) =>
+        new(Php.Obj(("status", "fail"), ("data", null),
+                ("messages", LaravelTranslator.Default.Get(key ?? "dashboard.messages.something_went_wrong_please_try_again", locale.Value))),
             StatusCodes.Status422UnprocessableEntity);
 
     private static string Root(HttpContext http) => http.Request.Scheme + "://" + http.Request.Host.ToUriComponent();

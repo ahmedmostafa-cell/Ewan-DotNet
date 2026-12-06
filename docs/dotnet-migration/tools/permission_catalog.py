@@ -5,6 +5,8 @@ Each dashboard route becomes {method, uri, access, key}:
   staff      - any active staff member (session, profile, notifications, own permissions, side bar, home statistics)
   permission - key "{resource}.{action}": Laravel resource actions use the first URI segment; other controller
                actions use their controller's resource and GET->index, DELETE->destroy, POST/PUT/PATCH->update.
+V2 dashboard routes (/api/v2/dashboard/, auth:api only in Laravel) are gated with the keys of their V1 counterparts
+(S-037 decision 9); the V2 product verification actions use the product keys.
 Run from the repository root: python docs/dotnet-migration/tools/permission_catalog.py
 """
 import json
@@ -15,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[3]
 MANIFEST = ROOT / "docs" / "dotnet-migration" / "route-story-manifest.md"
 OUT = ROOT / "src" / "Ewan.Application" / "Authorization" / "dashboard-permissions.json"
 PREFIX = "/api/dashboard/"
+V2_PREFIX = "/api/v2/dashboard/"
 ROW = re.compile(r"^\| (\S+) \| (.+?) \| `([^`]+)` \| `([^`]+)` \|\s*$")
 RESOURCE_ACTIONS = {"index", "store", "show", "update", "destroy"}
 ANONYMOUS = {"Auth/AuthController@login"}
@@ -25,23 +28,27 @@ CONTROLLER_RESOURCE = {"Wallet/WalletController": "wallet"}
 ACTION_KEY = {
     "Manager/ManagerController@active": "managers.update",           # GET that toggles a manager's status
     "Notification/NotificationController@store": "notifications.store",  # sends a push to all users (S-052)
+    "V2/Product/ProductVerificationController@stats": "products.index",
+    "V2/Product/ProductVerificationController@show": "products.show",
+    "V2/Product/ProductVerificationController@verify": "products.update",
+    "V2/Product/ProductVerificationController@reject": "products.update",
 }
 STAFF_ACTIONS = {"Auth/AuthController@logout", "Manager/ManagerController@sideBar",
                  "Manager/ManagerController@getMyPermissions", "Manager/ManagerController@getMyControlPermissions"}
 
 
 def segment(uri):
-    return uri[len(PREFIX):].split("/")[0]
+    return uri.replace(V2_PREFIX, PREFIX)[len(PREFIX):].split("/")[0]
 
 
 def main():
     routes = []
     for line in MANIFEST.read_text(encoding="utf-8").splitlines():
         m = ROW.match(line)
-        if not m or not m.group(3).startswith(PREFIX):
+        if not m or not m.group(3).startswith((PREFIX, V2_PREFIX)):
             continue
         methods = [x for x in m.group(2).split("|") if x != "HEAD"]
-        action = m.group(4).replace("Api/Dashboard/", "")
+        action = m.group(4).replace("Api/Dashboard/", "").replace("Api/V2/Dashboard/", "V2/")
         for method in methods:
             routes.append((method, m.group(3), action))
 
@@ -50,7 +57,7 @@ def main():
     for method, uri, action in routes:
         controller, verb = action.split("@")
         if verb in RESOURCE_ACTIONS:
-            resource_of.setdefault(controller, segment(uri))
+            resource_of.setdefault(controller.removeprefix("V2/"), segment(uri))
 
     catalog = []
     for method, uri, action in sorted(set(routes), key=lambda r: (r[1], r[0])):
@@ -66,7 +73,7 @@ def main():
                 key = f"{segment(uri)}.{verb}"
             else:
                 act = {"GET": "index", "DELETE": "destroy"}.get(method, "update")
-                resource = CONTROLLER_RESOURCE.get(controller) or resource_of.get(controller, segment(uri))
+                resource = CONTROLLER_RESOURCE.get(controller) or resource_of.get(controller.removeprefix("V2/"), segment(uri))
                 key = f"{resource}.{act}"
             entry = {"access": "permission", "key": key}
         catalog.append({"method": method, "uri": uri, **entry, "action": action})

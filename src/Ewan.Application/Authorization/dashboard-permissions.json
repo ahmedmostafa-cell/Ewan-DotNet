@@ -1391,5 +1391,124 @@
   "access": "staff",
   "key": null,
   "action": "Notification/NotificationController@readNotification"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/v2/dashboard/category/{id}/products",
+  "access": "permission",
+  "key": "products.index",
+  "action": "V2/Product/ProductController@products"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/v2/dashboard/products",
+  "access": "permission",
+  "key": "products.index",
+  "action": "V2/Product/ProductController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/v2/dashboard/products",
+  "access": "permission",
+  "key": "products.store",
+  "action": "V2/Product/ProductController@store"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/v2/dashboard/products/images/{image}",
+  "access": "permission",
+  "key": "products.destroy",
+  "action": "V2/Product/ProductController@deleteProductDetailsImage"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/v2/dashboard/products/{product}",
+  "access": "permission",
+  "key": "products.destroy",
+  "action": "V2/Product/ProductController@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/v2/dashboard/products/{product}",
+  "access": "permission",
+  "key": "products.show",
+  "action": "V2/Product/ProductController@show"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/v2/dashboard/products/{product}",
+  "access": "permission",
+  "key": "products.update",
+  "action": "V2/Product/ProductController@update"
+ },
+ {
+  "method": "PUT",
+  "uri": "/api/v2/dashboard/products/{product}",
+  "access": "permission",
+  "key": "products.update",
+  "action": "V2/Product/ProductController@update"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/v2/dashboard/products/{product}/details/{detail}",
+  "access": "permission",
+  "key": "products.destroy",
+  "action": "V2/Product/ProductController@deleteProductDetail"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/v2/dashboard/products/{product}/details/{detail}",
+  "access": "permission",
+  "key": "products.update",
+  "action": "V2/Product/ProductController@updateQuantity"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/v2/dashboard/products_without_paginate",
+  "access": "permission",
+  "key": "products.index",
+  "action": "V2/Product/ProductController@productsWithoutPaginate"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/v2/dashboard/slider",
+  "access": "permission",
+  "key": "slider.store",
+  "action": "V2/Slider/SliderController@store"
+ },
+ {
+  "method": "PUT",
+  "uri": "/api/v2/dashboard/slider/{id}",
+  "access": "permission",
+  "key": "slider.update",
+  "action": "V2/Slider/SliderController@update"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/v2/dashboard/verification/products/{id}",
+  "access": "permission",
+  "key": "products.show",
+  "action": "V2/Product/ProductVerificationController@show"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/v2/dashboard/verification/products/{id}/reject",
+  "access": "permission",
+  "key": "products.update",
+  "action": "V2/Product/ProductVerificationController@reject"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/v2/dashboard/verification/products/{id}/verify",
+  "access": "permission",
+  "key": "products.update",
+  "action": "V2/Product/ProductVerificationController@verify"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/v2/dashboard/verification/stats",
+  "access": "permission",
+  "key": "products.index",
+  "action": "V2/Product/ProductVerificationController@stats"
  }
 ]
