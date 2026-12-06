@@ -69,11 +69,11 @@ public sealed class PermissionCatalogHandlers(IAppDb db) :
         var total = await db.PermissionLabels.LongCountAsync(cancellationToken).ConfigureAwait(false);
         var labels = await Labels().Skip((request.Page - 1) * CatalogPage<PermissionLabelView>.PerPage).Take(CatalogPage<PermissionLabelView>.PerPage)
             .ToListAsync(cancellationToken).ConfigureAwait(false);
-        return new CatalogPage<PermissionLabelView>(labels.Select(LabelView).ToList(), total, request.Page);
+        return new CatalogPage<PermissionLabelView>(LabelViews(labels), total, request.Page);
     }
 
     public async ValueTask<IReadOnlyList<PermissionLabelView>> Handle(AllPermissionLabels request, CancellationToken cancellationToken) =>
-        (await Labels().ToListAsync(cancellationToken).ConfigureAwait(false)).Select(LabelView).ToList();
+        LabelViews(await Labels().ToListAsync(cancellationToken).ConfigureAwait(false));
 
     public async ValueTask<PermissionLabelView> Handle(FindPermissionLabel request, CancellationToken cancellationToken)
     {
@@ -245,6 +245,21 @@ public sealed class PermissionCatalogHandlers(IAppDb db) :
     private IQueryable<PermissionCategory> Categories() =>
         db.PermissionCategories.AsNoTracking().Include(c => c.Translations).OrderByDescending(c => c.CreatedAt).ThenByDescending(c => c.Id);
 
+    /// <summary>
+    /// The views in order. A plain loop: a cached method-group delegate (<c>Select(LabelView)</c>) is a branch whose
+    /// cached side only runs on a module's second call, which made coverage depend on test order (PR #36 CI).
+    /// </summary>
+    private static List<PermissionLabelView> LabelViews(List<PermissionLabel> labels)
+    {
+        var views = new List<PermissionLabelView>(labels.Count);
+        foreach (var label in labels)
+        {
+            views.Add(LabelView(label));
+        }
+
+        return views;
+    }
+
     private static PermissionLabelView LabelView(PermissionLabel l) =>
         new(l.Id, l.Key, l.Icon, l.CreatedAt, AccessViews.Names(l.Translations.Select(t => (t.Locale, t.Name))));
 
@@ -252,7 +267,7 @@ public sealed class PermissionCatalogHandlers(IAppDb db) :
         CancellationToken cancellationToken)
     {
         var labelIds = categories.Select(c => c.PermissionLabelId).Distinct().ToList();
-        var labels = (await Labels().Where(l => labelIds.Contains(l.Id)).ToListAsync(cancellationToken).ConfigureAwait(false)).ToDictionary(l => l.Id, LabelView);
+        var labels = (await Labels().Where(l => labelIds.Contains(l.Id)).ToListAsync(cancellationToken).ConfigureAwait(false)).ToDictionary(l => l.Id, l => LabelView(l));
         IReadOnlyList<StaffPermissionView> permissions = [];
         if (withPermissions)
         {
