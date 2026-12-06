@@ -8,6 +8,7 @@ using Ewan.Application.Features.Auth;
 using Ewan.Application.Features.Categories;
 using Ewan.Application.Localization;
 using Ewan.Application.Storage;
+using Ewan.Application.Validation;
 using Ewan.Domain.Model;
 using Mediator;
 
@@ -135,11 +136,11 @@ public static class ProviderAuthEndpoints
     }
 
     /// <summary>
-    /// <c>Api/Provider/User/UserResource</c> for the authenticated account (login, second step): head, token,
-    /// (ProviderResource; both callers hold an account with a store).
+    /// <c>Api/Provider/User/UserResource</c> for the authenticated account (login, second step, profile): head, token,
+    /// <c>is_pay_his_arrears</c>, <c>is_allow_notification</c>, its main categories (ProviderCategoryResource) and its store
     /// (ProviderResource, null without one).
     /// </summary>
-    private static async Task<PhpMap> UserResource(User user, string token, HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk)
+    internal static async Task<PhpMap> UserResource(User user, string token, HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk)
     {
         var map = await ClientAuthEndpoints.UserHead(user, http, mediator, locale, disk);
         map.Set("token", token);
@@ -149,15 +150,18 @@ public static class ProviderAuthEndpoints
         map.Set("is_allow_notification", user.IsAllowNotification);
         map.Set("categories", categories);
         var store = await mediator.Send(new FindProviderStore(user.Id), http.RequestAborted);
-        map.Set("provider_data", ProviderResource(store, categories, paying, http, locale, disk));
+        map.Set("provider_data", store is null ? null : ProviderResource(store, categories, paying, http, locale, disk));
         return map;
     }
 
     /// <summary>
     /// <c>Api/Provider/User/ProviderResource</c>: country/city/district resources print null when missing; <c>lat</c>/<c>lng</c>
-    /// raw; <c>categories</c> and <c>is_pay_his_arrears</c> are the auth user's, like UserResource's.
+    /// raw; <c>categories</c> and <c>is_pay_his_arrears</c> are the auth user's, like UserResource's. Laravel serialises the
+    /// in-memory model after <c>$provider-&gt;update($validated)</c> (POST provider_data), so a coordinate in
+    /// <paramref name="sent"/> prints as it was sent (a string stays a string, unrounded).
     /// </summary>
-    private static PhpMap ProviderResource(ProviderStoreView view, PhpMap categories, bool paying, HttpContext http, RequestLocale locale, IPublicDisk disk)
+    internal static PhpMap ProviderResource(ProviderStoreView view, PhpMap categories, bool paying, HttpContext http, RequestLocale locale, IPublicDisk disk,
+        IValidationData? sent = null)
     {
         var root = Root(http);
         var p = view.Provider;
@@ -173,8 +177,8 @@ public static class ProviderAuthEndpoints
             ("city", view.CityNames is { } city ? Php.Obj(("id", p.CityId), ("name", city.GetValueOrDefault(locale.Value) ?? "")) : null),
             ("district", view.DistrictNames is { } district ? Php.Obj(("id", p.DistrictId), ("name", district.GetValueOrDefault(locale.Value) ?? "")) : null),
             ("location_instruction", CountryResources.Nullable(p.LocationInstruction)),
-            ("lat", (double?)p.Lat),
-            ("lng", (double?)p.Lng),
+            ("lat", sent?.Has("lat") == true ? sent.Value("lat") : (double?)p.Lat),
+            ("lng", sent?.Has("lng") == true ? sent.Value("lng") : (double?)p.Lng),
             ("location_description", CountryResources.Nullable(p.LocationDescription)),
             ("categories", categories),
             ("is_open", p.IsOpen),
@@ -182,7 +186,7 @@ public static class ProviderAuthEndpoints
     }
 
     /// <summary><c>provider_categories</c> of the auth user through ProviderCategoryResource.</summary>
-    private static async Task<PhpMap> Categories(long authUserId, HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk)
+    internal static async Task<PhpMap> Categories(long authUserId, HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk)
     {
         var links = await mediator.Send(new ProviderLinks(authUserId), http.RequestAborted);
         return Php.List(links.Mains.Select(m => (object?)CategoryEndpoints.App(links.Catalog, m, locale.Value, Root(http), disk, links.Subs)));

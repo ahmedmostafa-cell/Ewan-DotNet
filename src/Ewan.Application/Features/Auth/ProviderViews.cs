@@ -15,8 +15,8 @@ namespace Ewan.Application.Features.Auth;
 /// </summary>
 public sealed record ProviderArrears(long? AuthUserId) : IRequest<bool>;
 
-/// <summary>A provider's store as ProviderResource reads it (callers hold an account that has one).</summary>
-public sealed record FindProviderStore(long UserId) : IRequest<ProviderStoreView>;
+/// <summary>A provider's store as ProviderResource reads it, or null when the account has none.</summary>
+public sealed record FindProviderStore(long UserId) : IRequest<ProviderStoreView?>;
 
 /// <summary>The store with its country (client CountryResource) and the city/district names per locale.</summary>
 public sealed record ProviderStoreView(
@@ -42,7 +42,7 @@ public static class ProviderArrearsRule
 
 public sealed class ProviderViewHandlers(IAppDb db, ISettings settings) :
     IRequestHandler<ProviderArrears, bool>,
-    IRequestHandler<FindProviderStore, ProviderStoreView>
+    IRequestHandler<FindProviderStore, ProviderStoreView?>
 {
     public async ValueTask<bool> Handle(ProviderArrears request, CancellationToken cancellationToken)
     {
@@ -56,10 +56,14 @@ public sealed class ProviderViewHandlers(IAppDb db, ISettings settings) :
         return ProviderArrearsRule.IsPaying(balance, await settings.GetAsync("min_provider_wallet", "", cancellationToken).ConfigureAwait(false));
     }
 
-    public async ValueTask<ProviderStoreView> Handle(FindProviderStore request, CancellationToken cancellationToken)
+    public async ValueTask<ProviderStoreView?> Handle(FindProviderStore request, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
-        var provider = await db.Providers.AsNoTracking().FirstAsync(p => p.UserId == request.UserId, cancellationToken).ConfigureAwait(false);
+        var provider = await db.Providers.AsNoTracking().FirstOrDefaultAsync(p => p.UserId == request.UserId, cancellationToken).ConfigureAwait(false);
+        if (provider is null)
+        {
+            return null;
+        }
 
         var country = await db.Countries.AsNoTracking().Include(c => c.Translations).FirstOrDefaultAsync(c => c.Id == provider.CountryId, cancellationToken).ConfigureAwait(false);
         var city = await db.Cities.AsNoTracking().Include(c => c.Translations).FirstOrDefaultAsync(c => c.Id == provider.CityId, cancellationToken).ConfigureAwait(false);

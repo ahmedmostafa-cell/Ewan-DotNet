@@ -1,0 +1,127 @@
+{
+  "story": "S-029",
+  "routeId": "GET /api/provider/provider_data",
+  "name": "store-less",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "errors",
+    "data.is_allow_notification",
+    "data.count_of_notification",
+    "data.count_of_new_orders",
+    "data.full_name",
+    "data.email",
+    "data.phone_code",
+    "data.phone",
+    "data.country",
+    "data.is_pay_his_arrears",
+    "data.store_name",
+    "data.location_instruction",
+    "data.lat",
+    "data.lng",
+    "data.location_description",
+    "data.is_open",
+    "data.provider_data.store_name",
+    "data.provider_data.email",
+    "data.provider_data.phone",
+    "data.provider_data.lat",
+    "data.provider_data.lng",
+    "data.provider_data.is_open",
+    "data.provider_data"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/provider/first_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Account Flow 1"
+        },
+        {
+          "name": "email",
+          "value": "acct1@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512810001"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512810001",
+        "country_id": 1,
+        "code": "1111"
+      },
+      "captures": {
+        "v1": "data.token"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/profile",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{v1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/provider_data",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{v1}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/provider_data",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{v1}}"
+      },
+      "json": {
+        "store_name": "Nope"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/count_of_values",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{v1}}"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "path": "data.token",
+      "kind": "jwt"
+    }
+  ]
+}
