@@ -1,0 +1,687 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-06",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "full_name": [
+            "The الاسم field is required."
+          ],
+          "password": [
+            "The حقل كلمة المرور field is required."
+          ],
+          "email": [
+            "The email field is required."
+          ],
+          "phone": [
+            "The phone field is required."
+          ],
+          "country_id": [
+            "The حقل الدولة field is required."
+          ],
+          "is_active": [
+            "The حقل الحالة من التفعيل field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "full_name": [
+            "يجب أن يكون عدد حروف النّص الإسم بالكامل بين 3 و 250."
+          ],
+          "password": [
+            " يجب أن تحتوي كلمة المرور على 8 أحرف على الأقل، بما في ذلك حرف كبير وحرف صغير ورقم ورمز خاص."
+          ],
+          "email": [
+            "يجب أن يكون  البريد الإلكتروني عنوان بريد إلكتروني صحيح البُنية.",
+            "صيغة  البريد الإلكتروني .غير صحيحة."
+          ],
+          "phone": [
+            "The  الهاتف must be exactly 9 digits for Saudi Arabia."
+          ],
+          "country_id": [
+            "القيمة المحددة  الدولة غير موجودة."
+          ],
+          "lat": [
+            "يجب على  خط العرض أن يكون رقماً."
+          ],
+          "location_description": [
+            "يجب أن يكون عدد حروف النّص تفاصيل العنوان بين 3 و 250."
+          ],
+          "is_active": [
+            " حالة التفعيل غير موجود."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "data": {
+          "id": 10,
+          "full_name": "Golden Client",
+          "email": "golden.client@ewan.test",
+          "phone_code": "966",
+          "phone": "512345678",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "is_active": true,
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "currency": "SAR",
+            "slug": "saudi",
+            "continent": "asia",
+            "phone_code": "966",
+            "phone_number_limit": 9,
+            "short_name": "SA",
+            "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+            "created_at": "2025-01-01"
+          },
+          "lat": 24.7136,
+          "lng": 46.6753,
+          "location_description": "Riyadh centre"
+        },
+        "status": "success",
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "email": [
+            "The email has already been taken."
+          ],
+          "phone": [
+            "The phone has already been taken."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 10,
+            "full_name": "Golden Client",
+            "email": "golden.client@ewan.test",
+            "phone_code": "966",
+            "phone": "512345678",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 0,
+            "user_type": "client",
+            "is_active": true,
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            }
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/client?page=1",
+          "last": "http://ewan.test/api/dashboard/client?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/client?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/client",
+          "per_page": 15,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "data": {
+          "id": 10,
+          "full_name": "Golden Client",
+          "email": "golden.client@ewan.test",
+          "phone_code": "966",
+          "phone": "512345678",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "is_active": true,
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "currency": "SAR",
+            "slug": "saudi",
+            "continent": "asia",
+            "phone_code": "966",
+            "phone_number_limit": 9,
+            "short_name": "SA",
+            "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+            "created_at": "2025-01-01"
+          },
+          "lat": 24.7136,
+          "lng": 46.6753,
+          "location_description": "Riyadh centre"
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "data": {
+          "id": 10,
+          "full_name": "Golden Client Two",
+          "email": "golden.client@ewan.test",
+          "phone_code": "966",
+          "phone": "512345678",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "is_active": false,
+          "country": null,
+          "lat": 21.5,
+          "lng": 39.2,
+          "location_description": "Jeddah port"
+        },
+        "status": "success",
+        "message": "update successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "data": {
+          "id": 10,
+          "full_name": "Golden Client Two",
+          "email": "golden.client@ewan.test",
+          "phone_code": "966",
+          "phone": "512345678",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "is_active": false,
+          "country": null,
+          "lat": 21.5,
+          "lng": 39.2,
+          "location_description": "Jeddah port"
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 10,
+            "full_name": "Golden Client Two",
+            "email": "golden.client@ewan.test",
+            "phone_code": "966",
+            "phone": "512345678",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 0,
+            "user_type": "client",
+            "is_active": false,
+            "country": null
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/client?page=1",
+          "last": "http://ewan.test/api/dashboard/client?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/client?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/client",
+          "per_page": 15,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "50"
+      },
+      "body": {
+        "data": [],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/client?page=1",
+          "last": "http://ewan.test/api/dashboard/client?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": null,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/client?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/client",
+          "per_page": 15,
+          "to": null,
+          "total": 0
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "49"
+      },
+      "body": {
+        "data": [],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/client?page=1",
+          "last": "http://ewan.test/api/dashboard/client?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": null,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/client?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/client",
+          "per_page": 15,
+          "to": null,
+          "total": 0
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "48"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 10,
+            "full_name": "Golden Client Two",
+            "email": "golden.client@ewan.test",
+            "phone_code": "966",
+            "phone": "512345678",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 0,
+            "user_type": "client",
+            "is_active": false,
+            "country": null
+          },
+          {
+            "id": 3,
+            "full_name": "Ahmed Client",
+            "email": "ahmed@ewan.test",
+            "phone_code": "966",
+            "phone": "500000003",
+            "avatar": "http://ewan.test/storage/images/user/ahmedavatarahmedavatarahmedavatar0000001.jpg",
+            "number_of_orders": 9,
+            "user_type": "client",
+            "is_active": true,
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            }
+          },
+          {
+            "id": 4,
+            "full_name": "Sara Client",
+            "email": null,
+            "phone_code": "966",
+            "phone": "500000004",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 0,
+            "user_type": "client",
+            "is_active": true,
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            }
+          },
+          {
+            "id": 8,
+            "full_name": "Banned Client",
+            "email": null,
+            "phone_code": "966",
+            "phone": "500000008",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 0,
+            "user_type": "client",
+            "is_active": true,
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            }
+          },
+          {
+            "id": 9,
+            "full_name": "Inactive Client",
+            "email": null,
+            "phone_code": "966",
+            "phone": "500000009",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 0,
+            "user_type": "client",
+            "is_active": false,
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            }
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "47"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "email": [
+            "The email must be a valid email address.",
+            "The email format is invalid."
+          ],
+          "phone": [
+            "The phone format is invalid for the selected country."
+          ],
+          "is_active": [
+            "The selected حقل الحالة من التفعيل is invalid."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "46"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "messages": "deleted successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "45"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "44"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "43"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "42"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    }
+  ]
+}

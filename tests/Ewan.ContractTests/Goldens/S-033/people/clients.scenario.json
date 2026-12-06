@@ -1,0 +1,328 @@
+{
+  "story": "S-033",
+  "routeId": "POST /api/dashboard/client",
+  "name": "clients",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "messages",
+    "errors",
+    "data.full_name",
+    "data.email",
+    "data.phone_code",
+    "data.phone",
+    "data.is_active",
+    "data.lat",
+    "data.lng",
+    "data.location_description",
+    "data.0.full_name",
+    "data.0.email",
+    "data.0.is_active",
+    "meta.total"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/dashboard/client",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/client",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "ab"
+        },
+        {
+          "name": "password",
+          "value": "weakpass"
+        },
+        {
+          "name": "email",
+          "value": "not-an-email"
+        },
+        {
+          "name": "phone_code",
+          "value": "966"
+        },
+        {
+          "name": "phone",
+          "value": "5123"
+        },
+        {
+          "name": "country_id",
+          "value": "999999"
+        },
+        {
+          "name": "lat",
+          "value": "north"
+        },
+        {
+          "name": "location_description",
+          "value": "x"
+        },
+        {
+          "name": "is_active",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/client",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Golden Client"
+        },
+        {
+          "name": "password",
+          "value": "Golden#2026x"
+        },
+        {
+          "name": "email",
+          "value": "golden.client@ewan.test"
+        },
+        {
+          "name": "phone_code",
+          "value": "966"
+        },
+        {
+          "name": "phone",
+          "value": "512345678"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "lat",
+          "value": "24.7136"
+        },
+        {
+          "name": "lng",
+          "value": "46.6753"
+        },
+        {
+          "name": "location_description",
+          "value": "Riyadh centre"
+        },
+        {
+          "name": "is_active",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/client",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Golden Client"
+        },
+        {
+          "name": "password",
+          "value": "Golden#2026x"
+        },
+        {
+          "name": "email",
+          "value": "golden.client@ewan.test"
+        },
+        {
+          "name": "phone_code",
+          "value": "966"
+        },
+        {
+          "name": "phone",
+          "value": "512345678"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "lat",
+          "value": "24.7136"
+        },
+        {
+          "name": "lng",
+          "value": "46.6753"
+        },
+        {
+          "name": "location_description",
+          "value": "Riyadh centre"
+        },
+        {
+          "name": "is_active",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/client?keyword=golden.client@ewan.test",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "captures": {
+        "cid": "data.0.id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/client/{{cid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/client/{{cid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "full_name": "Golden Client Two",
+        "is_active": 0,
+        "lat": "21.5",
+        "lng": "39.2",
+        "location_description": "Jeddah port"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/client/{{cid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/client?status=not_active&keyword=golden.client@ewan.test",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/client?status=active&keyword=golden.client@ewan.test",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/client?country_id=999999&keyword=golden.client@ewan.test",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/clients_without_pagination",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/client/{{cid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "email": "bad",
+        "phone": "12",
+        "is_active": 5
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/client/{{cid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/client/{{cid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/client/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/client/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/client/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    }
+  ]
+}

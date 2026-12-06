@@ -540,7 +540,11 @@
     {
       "id": "route:DELETE /api/dashboard/client/{client}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-033/people/clients",
+        "test:DashboardPeopleEndpointTests.Client_store_keeps_the_avatar_and_update_keeps_unsent_location_fields",
+        "test:DashboardPeopleEndpointTests.Lists_filter_by_keyword_country_dates_and_status_and_deletes_are_soft"
+      ],
       "owner": "S-033",
       "source": "Api/Dashboard/Client/ClientController@destroy",
       "description": "DELETE /api/dashboard/client/{client} behaves as Laravel (all branches)"
@@ -714,7 +718,10 @@
     {
       "id": "route:DELETE /api/dashboard/provider/{provider}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-033/people/providers",
+        "test:DashboardPeopleEndpointTests.Provider_lists_filter_by_store_and_parent_category_links_can_be_removed"
+      ],
       "owner": "S-033",
       "source": "Api/Dashboard/Provider/ProviderController@destroy",
       "description": "DELETE /api/dashboard/provider/{provider} behaves as Laravel (all branches)"
@@ -1449,7 +1456,11 @@
     {
       "id": "route:GET /api/dashboard/client",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-033/people/clients",
+        "test:DashboardPeopleEndpointTests.Client_store_keeps_the_avatar_and_update_keeps_unsent_location_fields",
+        "test:DashboardPeopleEndpointTests.Lists_filter_by_keyword_country_dates_and_status_and_deletes_are_soft"
+      ],
       "owner": "S-033",
       "source": "Api/Dashboard/Client/ClientController@index",
       "description": "GET /api/dashboard/client behaves as Laravel (all branches)"
@@ -1457,7 +1468,11 @@
     {
       "id": "route:GET /api/dashboard/client/{client}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-033/people/clients",
+        "test:DashboardPeopleEndpointTests.Client_store_keeps_the_avatar_and_update_keeps_unsent_location_fields",
+        "test:DashboardPeopleEndpointTests.Lists_filter_by_keyword_country_dates_and_status_and_deletes_are_soft"
+      ],
       "owner": "S-033",
       "source": "Api/Dashboard/Client/ClientController@show",
       "description": "GET /api/dashboard/client/{client} behaves as Laravel (all branches)"
@@ -1466,14 +1481,18 @@
       "id": "route:GET /api/dashboard/client_orders/{id}",
       "kind": "route",
       "evidence": [],
-      "owner": "S-033",
+      "owner": "S-044",
       "source": "Api/Dashboard/Client/ClientController@ClientOrders",
       "description": "GET /api/dashboard/client_orders/{id} behaves as Laravel (all branches)"
     },
     {
       "id": "route:GET /api/dashboard/clients_without_pagination",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-033/people/clients",
+        "test:DashboardPeopleEndpointTests.Client_store_keeps_the_avatar_and_update_keeps_unsent_location_fields",
+        "test:DashboardPeopleEndpointTests.Lists_filter_by_keyword_country_dates_and_status_and_deletes_are_soft"
+      ],
       "owner": "S-033",
       "source": "Api/Dashboard/Client/ClientController@getClientsWithoutPagination",
       "description": "GET /api/dashboard/clients_without_pagination behaves as Laravel (all branches)"
@@ -1936,7 +1955,10 @@
     {
       "id": "route:GET /api/dashboard/provider",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-033/people/providers",
+        "test:DashboardPeopleEndpointTests.Provider_lists_filter_by_store_and_parent_category_links_can_be_removed"
+      ],
       "owner": "S-033",
       "source": "Api/Dashboard/Provider/ProviderController@index",
       "description": "GET /api/dashboard/provider behaves as Laravel (all branches)"
@@ -1945,7 +1967,7 @@
       "id": "route:GET /api/dashboard/provider/{provider}",
       "kind": "route",
       "evidence": [],
-      "owner": "S-033",
+      "owner": "S-034",
       "source": "Api/Dashboard/Provider/ProviderController@show",
       "description": "GET /api/dashboard/provider/{provider} behaves as Laravel (all branches)"
     },
@@ -1953,7 +1975,7 @@
       "id": "route:GET /api/dashboard/provider_orders/{id}",
       "kind": "route",
       "evidence": [],
-      "owner": "S-033",
+      "owner": "S-045",
       "source": "Api/Dashboard/Provider/ProviderController@providerOrders",
       "description": "GET /api/dashboard/provider_orders/{id} behaves as Laravel (all branches)"
     },
@@ -1961,14 +1983,17 @@
       "id": "route:GET /api/dashboard/provider_products/{id}",
       "kind": "route",
       "evidence": [],
-      "owner": "S-033",
+      "owner": "S-034",
       "source": "Api/Dashboard/Provider/ProviderController@products",
       "description": "GET /api/dashboard/provider_products/{id} behaves as Laravel (all branches)"
     },
     {
       "id": "route:GET /api/dashboard/providers_without_pagination",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-033/people/providers",
+        "test:DashboardPeopleEndpointTests.Provider_lists_filter_by_store_and_parent_category_links_can_be_removed"
+      ],
       "owner": "S-033",
       "source": "Api/Dashboard/Provider/ProviderController@getProvidersWithoutPagination",
       "description": "GET /api/dashboard/providers_without_pagination behaves as Laravel (all branches)"
@@ -3073,7 +3098,11 @@
     {
       "id": "route:POST /api/dashboard/client",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-033/people/clients",
+        "test:DashboardPeopleEndpointTests.Client_store_keeps_the_avatar_and_update_keeps_unsent_location_fields",
+        "test:DashboardPeopleEndpointTests.Lists_filter_by_keyword_country_dates_and_status_and_deletes_are_soft"
+      ],
       "owner": "S-033",
       "source": "Api/Dashboard/Client/ClientController@store",
       "description": "POST /api/dashboard/client behaves as Laravel (all branches)"
@@ -3115,7 +3144,10 @@
     {
       "id": "route:POST /api/dashboard/delete_provider_category",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-033/people/providers",
+        "test:DashboardPeopleEndpointTests.Provider_lists_filter_by_store_and_parent_category_links_can_be_removed"
+      ],
       "owner": "S-033",
       "source": "Api/Dashboard/Provider/ProviderController@delete_provider_category",
       "description": "POST /api/dashboard/delete_provider_category behaves as Laravel (all branches)"
@@ -3258,7 +3290,7 @@
       "id": "route:POST /api/dashboard/provider",
       "kind": "route",
       "evidence": [],
-      "owner": "S-033",
+      "owner": "S-034",
       "source": "Api/Dashboard/Provider/ProviderController@store",
       "description": "POST /api/dashboard/provider behaves as Laravel (all branches)"
     },
@@ -3792,7 +3824,11 @@
     {
       "id": "route:PUT /api/dashboard/client/{client}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-033/people/clients",
+        "test:DashboardPeopleEndpointTests.Client_store_keeps_the_avatar_and_update_keeps_unsent_location_fields",
+        "test:DashboardPeopleEndpointTests.Lists_filter_by_keyword_country_dates_and_status_and_deletes_are_soft"
+      ],
       "owner": "S-033",
       "source": "Api/Dashboard/Client/ClientController@update",
       "description": "PUT /api/dashboard/client/{client} behaves as Laravel (all branches)"
@@ -3927,7 +3963,7 @@
       "id": "route:PUT /api/dashboard/provider/{provider}",
       "kind": "route",
       "evidence": [],
-      "owner": "S-033",
+      "owner": "S-034",
       "source": "Api/Dashboard/Provider/ProviderController@update",
       "description": "PUT /api/dashboard/provider/{provider} behaves as Laravel (all branches)"
     },

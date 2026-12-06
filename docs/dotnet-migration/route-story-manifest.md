@@ -21,8 +21,8 @@ Generated from `php artisan route:list --json` on the analysed Laravel code (ide
 | S-030 | 16 |
 | S-031 | 12 |
 | S-032 | 12 |
-| S-033 | 16 |
-| S-034 | 14 |
+| S-033 | 10 |
+| S-034 | 18 |
 | S-035 | 10 |
 | S-036 | 10 |
 | S-037 | 10 |
@@ -32,8 +32,8 @@ Generated from `php artisan route:list --json` on the analysed Laravel code (ide
 | S-041 | 6 |
 | S-042 | 7 |
 | S-043 | 2 |
-| S-044 | 3 |
-| S-045 | 6 |
+| S-044 | 4 |
+| S-045 | 7 |
 | S-046 | 3 |
 | S-047 | 7 |
 | S-048 | 8 |
@@ -243,18 +243,18 @@ Generated from `php artisan route:list --json` on the analysed Laravel code (ide
 | S-033 | DELETE | `/api/dashboard/provider/{provider}` | `Api/Dashboard/Provider/ProviderController@destroy` |
 | S-033 | GET|HEAD | `/api/dashboard/client` | `Api/Dashboard/Client/ClientController@index` |
 | S-033 | GET|HEAD | `/api/dashboard/client/{client}` | `Api/Dashboard/Client/ClientController@show` |
-| S-033 | GET|HEAD | `/api/dashboard/client_orders/{id}` | `Api/Dashboard/Client/ClientController@ClientOrders` |
+| S-044 | GET|HEAD | `/api/dashboard/client_orders/{id}` | `Api/Dashboard/Client/ClientController@ClientOrders` |
 | S-033 | GET|HEAD | `/api/dashboard/clients_without_pagination` | `Api/Dashboard/Client/ClientController@getClientsWithoutPagination` |
 | S-033 | GET|HEAD | `/api/dashboard/provider` | `Api/Dashboard/Provider/ProviderController@index` |
-| S-033 | GET|HEAD | `/api/dashboard/provider/{provider}` | `Api/Dashboard/Provider/ProviderController@show` |
-| S-033 | GET|HEAD | `/api/dashboard/provider_orders/{id}` | `Api/Dashboard/Provider/ProviderController@providerOrders` |
-| S-033 | GET|HEAD | `/api/dashboard/provider_products/{id}` | `Api/Dashboard/Provider/ProviderController@products` |
+| S-034 | GET|HEAD | `/api/dashboard/provider/{provider}` | `Api/Dashboard/Provider/ProviderController@show` |
+| S-045 | GET|HEAD | `/api/dashboard/provider_orders/{id}` | `Api/Dashboard/Provider/ProviderController@providerOrders` |
+| S-034 | GET|HEAD | `/api/dashboard/provider_products/{id}` | `Api/Dashboard/Provider/ProviderController@products` |
 | S-033 | GET|HEAD | `/api/dashboard/providers_without_pagination` | `Api/Dashboard/Provider/ProviderController@getProvidersWithoutPagination` |
 | S-033 | POST | `/api/dashboard/client` | `Api/Dashboard/Client/ClientController@store` |
 | S-033 | POST | `/api/dashboard/delete_provider_category` | `Api/Dashboard/Provider/ProviderController@delete_provider_category` |
-| S-033 | POST | `/api/dashboard/provider` | `Api/Dashboard/Provider/ProviderController@store` |
+| S-034 | POST | `/api/dashboard/provider` | `Api/Dashboard/Provider/ProviderController@store` |
 | S-033 | PUT|PATCH | `/api/dashboard/client/{client}` | `Api/Dashboard/Client/ClientController@update` |
-| S-033 | PUT|PATCH | `/api/dashboard/provider/{provider}` | `Api/Dashboard/Provider/ProviderController@update` |
+| S-034 | PUT|PATCH | `/api/dashboard/provider/{provider}` | `Api/Dashboard/Provider/ProviderController@update` |
 | S-034 | DELETE | `/api/provider/product_detail/{id}` | `Api/Provider/Product/ProductController@deleteProductDetail` |
 | S-034 | DELETE | `/api/provider/products/images/{image}` | `Api/Provider/Product/ProductController@deleteProductDetailsImage` |
 | S-034 | DELETE | `/api/provider/products/{product}` | `Api/Provider/Product/ProductController@destroy` |
