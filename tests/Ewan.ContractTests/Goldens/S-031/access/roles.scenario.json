@@ -1,0 +1,193 @@
+{
+  "story": "S-031",
+  "routeId": "POST /api/dashboard/role",
+  "name": "roles",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "errors",
+    "data.ar",
+    "data.en",
+    "data.0.ar",
+    "data.0.en"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/dashboard/role",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/role",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "permission_ids": [
+          999999
+        ],
+        "ar": {
+          "name": "ab"
+        },
+        "en": {
+          "name": "Support Two"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/role",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "permission_ids": "1",
+        "ar": {
+          "name": "مراجع"
+        },
+        "en": {
+          "name": 5
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/role",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "permission_ids": [
+          1,
+          3
+        ],
+        "ar": {
+          "name": "مراجع"
+        },
+        "en": {
+          "name": "Reviewer"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/role_not_paginated",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "captures": {
+        "rid": "data.0.id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/role",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/role/{{rid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/role/{{rid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "permission_ids": [
+          2
+        ],
+        "ar": {
+          "name": "مراجع ثاني"
+        },
+        "en": {
+          "name": "Reviewer Two"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/role/{{rid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/role/{{rid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/role/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/role/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dashboard/role/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "permission_ids": [
+          2
+        ],
+        "ar": {
+          "name": "مراجع ثالث"
+        },
+        "en": {
+          "name": "Reviewer Three"
+        }
+      }
+    }
+  ]
+}

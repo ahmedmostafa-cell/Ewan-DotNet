@@ -1,0 +1,543 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-06",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "permission_ids": [
+            "The permission ids field is required."
+          ],
+          "ar.name": [
+            "The field dashboard.ar.name field is required."
+          ],
+          "en.name": [
+            "The field dashboard.en.name field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "ar.name": [
+            "يجب أن يكون عدد حروف النّص  الاسم باللغة العربية بين 3 و 250."
+          ],
+          "permission_ids.0": [
+            "القيمة المحددة permission_ids.0 غير موجودة."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "permission_ids": [
+            "The permission ids must be an array."
+          ],
+          "en.name": [
+            "The field dashboard.en.name must be a string.",
+            "The field dashboard.en.name must be between 3 and 250 characters."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "dashboard/admin.role.created"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 3,
+            "name": "Reviewer",
+            "permission": [
+              {
+                "id": 1,
+                "front_route_name": "countries.index",
+                "back_route_name": "countries.index",
+                "icon": "fa-list",
+                "is_control_permission": 0,
+                "show_in_side_bar": 1,
+                "permission_category": "Countries",
+                "ar": {
+                  "title": "عرض الدول"
+                },
+                "en": {
+                  "title": "View countries"
+                }
+              },
+              {
+                "id": 3,
+                "front_route_name": "clients.index",
+                "back_route_name": "clients.index",
+                "icon": "fa-list",
+                "is_control_permission": 0,
+                "show_in_side_bar": 1,
+                "permission_category": "Clients",
+                "ar": {
+                  "title": "عرض العملاء"
+                },
+                "en": {
+                  "title": "View clients"
+                }
+              }
+            ]
+          },
+          {
+            "id": 1,
+            "name": "Manager",
+            "permission": [
+              {
+                "id": 1,
+                "front_route_name": "countries.index",
+                "back_route_name": "countries.index",
+                "icon": "fa-list",
+                "is_control_permission": 0,
+                "show_in_side_bar": 1,
+                "permission_category": "Countries",
+                "ar": {
+                  "title": "عرض الدول"
+                },
+                "en": {
+                  "title": "View countries"
+                }
+              },
+              {
+                "id": 2,
+                "front_route_name": "countries.create",
+                "back_route_name": "countries.store",
+                "icon": "fa-plus",
+                "is_control_permission": 1,
+                "show_in_side_bar": 0,
+                "permission_category": "Countries",
+                "ar": {
+                  "title": "إضافة دولة"
+                },
+                "en": {
+                  "title": "Add country"
+                }
+              },
+              {
+                "id": 3,
+                "front_route_name": "clients.index",
+                "back_route_name": "clients.index",
+                "icon": "fa-list",
+                "is_control_permission": 0,
+                "show_in_side_bar": 1,
+                "permission_category": "Clients",
+                "ar": {
+                  "title": "عرض العملاء"
+                },
+                "en": {
+                  "title": "View clients"
+                }
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "name": "Support",
+            "permission": [
+              {
+                "id": 3,
+                "front_route_name": "clients.index",
+                "back_route_name": "clients.index",
+                "icon": "fa-list",
+                "is_control_permission": 0,
+                "show_in_side_bar": 1,
+                "permission_category": "Clients",
+                "ar": {
+                  "title": "عرض العملاء"
+                },
+                "en": {
+                  "title": "View clients"
+                }
+              }
+            ]
+          }
+        ],
+        "message": "",
+        "status": "success"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 3,
+            "name": "Reviewer",
+            "permission": [
+              {
+                "id": 1,
+                "front_route_name": "countries.index",
+                "back_route_name": "countries.index",
+                "icon": "fa-list",
+                "is_control_permission": 0,
+                "show_in_side_bar": 1,
+                "permission_category": "Countries",
+                "ar": {
+                  "title": "عرض الدول"
+                },
+                "en": {
+                  "title": "View countries"
+                }
+              },
+              {
+                "id": 3,
+                "front_route_name": "clients.index",
+                "back_route_name": "clients.index",
+                "icon": "fa-list",
+                "is_control_permission": 0,
+                "show_in_side_bar": 1,
+                "permission_category": "Clients",
+                "ar": {
+                  "title": "عرض العملاء"
+                },
+                "en": {
+                  "title": "View clients"
+                }
+              }
+            ]
+          },
+          {
+            "id": 1,
+            "name": "Manager",
+            "permission": [
+              {
+                "id": 1,
+                "front_route_name": "countries.index",
+                "back_route_name": "countries.index",
+                "icon": "fa-list",
+                "is_control_permission": 0,
+                "show_in_side_bar": 1,
+                "permission_category": "Countries",
+                "ar": {
+                  "title": "عرض الدول"
+                },
+                "en": {
+                  "title": "View countries"
+                }
+              },
+              {
+                "id": 2,
+                "front_route_name": "countries.create",
+                "back_route_name": "countries.store",
+                "icon": "fa-plus",
+                "is_control_permission": 1,
+                "show_in_side_bar": 0,
+                "permission_category": "Countries",
+                "ar": {
+                  "title": "إضافة دولة"
+                },
+                "en": {
+                  "title": "Add country"
+                }
+              },
+              {
+                "id": 3,
+                "front_route_name": "clients.index",
+                "back_route_name": "clients.index",
+                "icon": "fa-list",
+                "is_control_permission": 0,
+                "show_in_side_bar": 1,
+                "permission_category": "Clients",
+                "ar": {
+                  "title": "عرض العملاء"
+                },
+                "en": {
+                  "title": "View clients"
+                }
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "name": "Support",
+            "permission": [
+              {
+                "id": 3,
+                "front_route_name": "clients.index",
+                "back_route_name": "clients.index",
+                "icon": "fa-list",
+                "is_control_permission": 0,
+                "show_in_side_bar": 1,
+                "permission_category": "Clients",
+                "ar": {
+                  "title": "عرض العملاء"
+                },
+                "en": {
+                  "title": "View clients"
+                }
+              }
+            ]
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/role?page=1",
+          "last": "http://ewan.test/api/dashboard/role?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/role?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/role",
+          "per_page": 25,
+          "to": 3,
+          "total": 3
+        },
+        "message": "",
+        "status": "success"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "data": {
+          "id": 3,
+          "permission": [
+            {
+              "id": 1,
+              "front_route_name": "countries.index",
+              "back_route_name": "countries.index",
+              "icon": "fa-list",
+              "is_control_permission": 0,
+              "show_in_side_bar": 1,
+              "permission_category": "Countries",
+              "ar": {
+                "title": "عرض الدول"
+              },
+              "en": {
+                "title": "View countries"
+              }
+            },
+            {
+              "id": 3,
+              "front_route_name": "clients.index",
+              "back_route_name": "clients.index",
+              "icon": "fa-list",
+              "is_control_permission": 0,
+              "show_in_side_bar": 1,
+              "permission_category": "Clients",
+              "ar": {
+                "title": "عرض العملاء"
+              },
+              "en": {
+                "title": "View clients"
+              }
+            }
+          ],
+          "ar": {
+            "name": "مراجع"
+          },
+          "en": {
+            "name": "Reviewer"
+          }
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "dashboard/admin.role.updated"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "data": {
+          "id": 3,
+          "permission": [
+            {
+              "id": 2,
+              "front_route_name": "countries.create",
+              "back_route_name": "countries.store",
+              "icon": "fa-plus",
+              "is_control_permission": 1,
+              "show_in_side_bar": 0,
+              "permission_category": "الدول",
+              "ar": {
+                "title": "إضافة دولة"
+              },
+              "en": {
+                "title": "Add country"
+              }
+            }
+          ],
+          "ar": {
+            "name": "مراجع ثاني"
+          },
+          "en": {
+            "name": "Reviewer Two"
+          }
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "50"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "dashboard/admin.role.has_users"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "49"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "48"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "47"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "story": "S-031",
+  "routeId": "POST /api/dashboard/permission",
+  "name": "permissions",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "errors",
+    "data.front_route_name",
+    "data.back_route_name",
+    "data.icon",
+    "data.is_control_permission",
+    "data.show_in_side_bar",
+    "data.ar",
+    "data.en",
+    "data.0.front_route_name",
+    "data.0.back_route_name",
+    "data.0.ar",
+    "data.0.en"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/dashboard/permission",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/permission",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "permission_category_id": 999999,
+        "back_route_names": "x",
+        "front_route_names": [
+          "a",
+          5
+        ],
+        "titles": "t",
+        "icons": [],
+        "show_in_side_bar": [
+          1
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/permission",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "permission_category_id": 1,
+        "back_route_names": [
+          "reviews.index"
+        ],
+        "front_route_names": [
+          "reviews"
+        ],
+        "titles": [
+          {
+            "ar": {
+              "title": "عرض التقييمات"
+            },
+            "en": {
+              "title": "View reviews"
+            }
+          }
+        ],
+        "icons": [
+          "fa-star"
+        ],
+        "is_control_permissions": [
+          0
+        ],
+        "show_in_side_bar": [
+          1
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/permission_not_paginated",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "captures": {
+        "pid": "data.0.id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/permission/{{pid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/permission/{{pid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/permission/{{pid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "back_route_name": "reviews.update",
+        "front_route_name": "reviews/edit",
+        "icon": null,
+        "show_in_side_bar": 0,
+        "is_control_permission": "1",
+        "ar": {
+          "title": "تعديل التقييمات"
+        },
+        "en": {
+          "title": "Edit reviews"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/permission/{{pid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/permission",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "permission_category_id": 1,
+        "back_route_names": [
+          "x.y"
+        ],
+        "front_route_names": [
+          "x"
+        ],
+        "titles": [
+          {
+            "ar": {
+              "title": "س"
+            },
+            "en": {
+              "title": "X"
+            }
+          }
+        ],
+        "icons": [
+          "i"
+        ],
+        "show_in_side_bar": [
+          0
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/permission",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/permission/{{pid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/permission/{{pid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/permission/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    }
+  ]
+}
