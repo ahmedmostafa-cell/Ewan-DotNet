@@ -60,6 +60,7 @@ public sealed class PermissionCatalogEndpointTests(ClientAuthFixture api) : ICla
         var labels = (await api.SendAsync(HttpMethod.Get, "/api/dashboard/permission_label", token: token)).Body;
         labels["meta"]!["per_page"]!.GetValue<int>().Should().Be(25);
         labels["data"]![0]!["id"]!.GetValue<long>().Should().Be(id, "newest first");
+        (await api.SendAsync(HttpMethod.Get, "/api/dashboard/permission_label_not_paginated", token: token)).Body["data"]![0]!["id"]!.GetValue<long>().Should().Be(id);
 
         var (refused, refusedBody) = await api.SendAsync(HttpMethod.Delete, $"/api/dashboard/permission_label/{used}", token: token);
         (refused, refusedBody["status"]!.GetValue<string>()).Should().Be((HttpStatusCode.UnprocessableEntity, "fail"), "decision 1: no cascade");
@@ -95,6 +96,7 @@ public sealed class PermissionCatalogEndpointTests(ClientAuthFixture api) : ICla
         (await api.PostAsync("/api/dashboard/permission_category", body, token)).Body["errors"]!.AsObject().Select(e => e.Key).Should().Equal("permission_label_id");
         body["permission_label_id"] = labels[0];
         body["key"] = "c" + name;
+        body["icon"] = "fa-c";
         (await api.PostAsync("/api/dashboard/permission_category", body, token)).Status.Should().Be(HttpStatusCode.OK);
 
         long id;
@@ -109,7 +111,8 @@ public sealed class PermissionCatalogEndpointTests(ClientAuthFixture api) : ICla
         moved["permission_label_id"] = labels[1];
         (await api.SendAsync(HttpMethod.Put, $"/api/dashboard/permission_category/{id}", moved, token)).Status.Should().Be(HttpStatusCode.OK);
         var (_, shown) = await api.SendAsync(HttpMethod.Get, $"/api/dashboard/permission_category/{id}", token: token);
-        (shown["data"]!["permission_label"]!["id"]!.GetValue<long>(), shown["data"]!["key"]!.GetValue<string>()).Should().Be((labels[1], "c" + name));
+        (shown["data"]!["permission_label"]!["id"]!.GetValue<long>(), shown["data"]!["key"]!.GetValue<string>(), shown["data"]!["icon"]!.GetValue<string>())
+            .Should().Be((labels[1], "c" + name, "fa-c"), "unsent fields are kept");
 
         var all = (await api.SendAsync(HttpMethod.Get, "/api/dashboard/permission_category_not_paginated", token: token, locale: "ar")).Body["data"]!.AsArray();
         all[0]!["id"]!.GetValue<long>().Should().Be(id);
