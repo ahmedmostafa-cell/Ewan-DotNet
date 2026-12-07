@@ -41,6 +41,15 @@ public enum CartRefusal
 /// <summary><c>GET carts</c>: the viewer's cart priced with the optional coupon <c>code</c> and address.</summary>
 public sealed record ShowCart(CatalogViewer Viewer, object? Code, object? AddressId) : IRequest<CartAnswer>;
 
+/// <summary>
+/// S-042 <c>POST check_coupon</c> (CheckCouponRequest): the coupon's validity checks (before validation), then the cart
+/// priced with it — shipping printed plain (the coupon controller's <c>cartResponse</c>).
+/// </summary>
+public sealed record CheckCoupon(IValidationData Body, long? UserId, string Locale) : IRequest<CouponCheck>;
+
+/// <summary>The priced cart, or the refusal's message key (422).</summary>
+public sealed record CouponCheck(CartAnswer? Answer, string? Refusal);
+
 /// <summary><c>POST carts</c> (CartRequest).</summary>
 public sealed record AddToCart(IValidationData Body, long? UserId, string Locale) : IRequest<CartOutcome>;
 
@@ -57,8 +66,9 @@ public sealed record ClearCart(CatalogViewer Viewer) : IRequest<CartAnswer>;
 public sealed record Reorder(string OrderId, long? UserId) : IRequest<CartOutcome>;
 
 /// <summary>origin/release <c>Api/Client/Cart/CartController</c>, its requests and <c>App\Traits\Cart</c> (S-041).</summary>
-public sealed class CartHandlers(IAppDb db, ISettings settings) :
+public sealed class CartHandlers(IAppDb db, ISettings settings, IMediator mediator) :
     IRequestHandler<ShowCart, CartAnswer>,
+    IRequestHandler<CheckCoupon, CouponCheck>,
     IRequestHandler<AddToCart, CartOutcome>,
     IRequestHandler<UpdateCartCount, CartOutcome>,
     IRequestHandler<DeleteCartItem, CartAnswer>,
@@ -69,6 +79,28 @@ public sealed class CartHandlers(IAppDb db, ISettings settings) :
     {
         ArgumentNullException.ThrowIfNull(request);
         return new(AnswerAsync(request.Viewer, request.Code, request.AddressId, cancellationToken));
+    }
+
+    public async ValueTask<CouponCheck> Handle(CheckCoupon request, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        var body = request.Body;
+        var code = body.Value("code");
+        var text = PhpInput.Text(code);
+        var coupon = code is null or System.Collections.IEnumerable and not string ? null
+            : await db.Coupons.AsNoTracking().OrderBy(c => c.Id).FirstOrDefaultAsync(c => c.Code == text, cancellationToken).ConfigureAwait(false);
+        if (coupon is not null && await mediator.Send(new Coupons.CouponRefusal(coupon, request.UserId), cancellationToken).ConfigureAwait(false) is { } refusal)
+        {
+            return new CouponCheck(null, refusal);
+        }
+
+        await LaravelValidator.ValidateAsync(body,
+            [new("code", "required|exists:coupons,code"), new("guest_token", "nullable"), new("address_id", "nullable|exists:addresses,id")],
+            request.Locale, cancellationToken, exists: (attribute, value, _, ct) => attribute == "code"
+                ? db.Coupons.AnyAsync(c => c.Code == PhpInput.Text(value), ct)
+                : db.Addresses.AnyAsync(a => a.Id == Id(value), ct)).ConfigureAwait(false);
+        var viewer = new CatalogViewer(request.UserId, Token(body.Value("guest_token")));
+        return new CouponCheck(await AnswerAsync(viewer, code, body.Value("address_id"), cancellationToken, plainShipping: true).ConfigureAwait(false), null);
     }
 
     public async ValueTask<CartOutcome> Handle(AddToCart request, CancellationToken cancellationToken)
@@ -220,7 +252,7 @@ public sealed class CartHandlers(IAppDb db, ISettings settings) :
     }
 
     /// <summary><c>cartResponse</c> + <c>calculationItemsPrice</c>.</summary>
-    private async Task<CartAnswer> AnswerAsync(CatalogViewer viewer, object? code, object? addressId, CancellationToken cancellationToken)
+    private async Task<CartAnswer> AnswerAsync(CatalogViewer viewer, object? code, object? addressId, CancellationToken cancellationToken, bool plainShipping = false)
     {
         var cart = await Mine(viewer).AsNoTracking().Include(c => c.Items).OrderBy(c => c.Id).FirstOrDefaultAsync(cancellationToken).ConfigureAwait(false);
         if (cart is null)
@@ -267,7 +299,7 @@ public sealed class CartHandlers(IAppDb db, ISettings settings) :
         var vat = vatPercentage * subTotal / 100;
         var total = coupon is null ? shipping + subTotal + vat : couponPrice > subTotal ? shipping + vat : subTotal - couponPrice + shipping + vat;
         return new CartAnswer(cart.Id, store, lines, catalog, Round(couponPrice), Round(vatPercentage), Round(vat),
-            Round(shipping) * providers * 75 / 100, Round(subTotal), Round(total), items.Sum(i => (long)i.Quantity));
+            plainShipping ? Round(shipping) : Round(shipping) * providers * 75 / 100, Round(subTotal), Round(total), items.Sum(i => (long)i.Quantity));
     }
 
     /// <summary>The user's address: the asked one, else (none asked) the default; guests have none.</summary>

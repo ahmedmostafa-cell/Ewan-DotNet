@@ -1,0 +1,483 @@
+# R1: src/Ewan.Application/Features/Coupons/CouponFeatures.cs
+# mutation: '.Where(c => c.IsActive && c.MaxUsedNum != null && c.MaxUsedNum > c.NumOfUsed && c.StartAt < tomorrow && c.EndAt >= today' -> '.Where(c => c.IsActive && c.MaxUsedNum != null && c.MaxUsedNum > 0 && c.StartAt < tomorrow && c.EndAt >= today)'
+
+Running tests from D:\Ewan-DotNet\Ewan-DotNet-p26\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+failed Ewan.IntegrationTests.Coupons.CouponEndpointTests.Clients_list_usable_coupons_and_check_one_against_their_cart (3s 410ms)
+  from D:\Ewan-DotNet\Ewan-DotNet-p26\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Expected codes.Where(c => c.StartsWith($"CK{n}", StringComparison.Ordinal)) to be a collection with 4 item(s) because decision 4: uses left, but {"CK601ok", "CK601used", "CK601user", "CK601pct", "CK601free"}
+  contains 1 item(s) more than
+  {"CK601ok", "CK601user", "CK601pct", "CK601free"}.
+  
+  With configuration:
+  - Prefer the declared type of the members
+  - Compare enums by value
+  - Compare tuples by their properties
+  - Compare anonymous types by their properties
+  - Compare records by their members
+  - Include non-browsable members
+  - Include all non-private properties
+  - Include all non-private fields
+  - Match member by name (or throw)
+  - Be strict about the order of items in byte arrays
+  - Without automatic conversion.
+  
+    at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at AwesomeAssertions.Equivalency.EquivalencyValidator.AssertEquality(Comparands comparands, EquivalencyValidationContext context)
+    at AwesomeAssertions.Equivalency.EquivalencyValidator.AssertEquality(Comparands comparands, EquivalencyValidationContext context)
+    at AwesomeAssertions.Collections.StringCollectionAssertions`2.BeEquivalentTo(IEnumerable`1 expectation, Func`2 config, String because, Object[] becauseArgs)
+    at AwesomeAssertions.Collections.StringCollectionAssertions`2.BeEquivalentTo(IEnumerable`1 expectation, String because, Object[] becauseArgs)
+    at Ewan.IntegrationTests.Coupons.CouponEndpointTests.Clients_list_usable_coupons_and_check_one_against_their_cart() in D:\Ewan-DotNet\Ewan-DotNet-p26\tests\Ewan.IntegrationTests\Coupons\CouponEndpointTests.cs:218
+    --- End of stack trace from previous location ---
+D:\Ewan-DotNet\Ewan-DotNet-p26\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) failed with 1 error(s) (58s 747ms)
+Exit code: 2
+    Host: npipe://./pipe/docker_engine
+    Server Version: 28.3.0
+    Kernel Version: 6.18.33.2-microsoft-standard-WSL2
+    API Version: 1.51
+    Operating System: Docker Desktop
+    Total Memory: 9.67 GB
+    Labels: 
+      com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+  dbug: Microsoft.Extensions.Hosting.Internal.Host[1]
+        Hosting starting
+  info: Microsoft.Hosting.Lifetime[0]
+        Application started. Press Ctrl+C to shut down.
+  info: Microsoft.Hosting.Lifetime[0]
+        Hosting environment: Development
+  info: Microsoft.Hosting.Lifetime[0]
+        Content root path: D:\Ewan-DotNet\Ewan-DotNet-p26\src\Ewan.API
+  dbug: Microsoft.Extensions.Hosting.Internal.Host[2]
+        Hosting started
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+        Request starting HTTP/1.1 GET http://ewan.test/api/client/coupons?page=1 - application/json;+charset=utf-8 2
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+        Executing endpoint 'HTTP: GET /api/client/coupons'
+  dbug: Microsoft.EntityFrameworkCore.Infrastructure[10403]
+        Entity Framework Core 10.0.15 initialized 'AppDbContext' using provider 'Microting.EntityFrameworkCore.MySql:10.0.14' with options: MigrationsAssembly=Ewan.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null ParameterizedCollectionTranslationMode=Constant ServerVersion=8.0.0-mysql using NetTopologySuite 
+  dbug: Microsoft.EntityFrameworkCore.Query[10111]
+        Compiling query expression: 
+        'DbSet<Coupon>()
+            .AsNoTracking()
+            .Where(c => c.IsActive && c.MaxUsedNum != null && c.MaxUsedNum > (int?)0 && c.StartAt < @tomorrow && c.EndAt >= @today)
+            .OrderBy(c => c.Id)
+            .LongCount()'
+  dbug: Microsoft.EntityFrameworkCore.Query[10107]
+        Generated query execution expression: 
+        'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<long>(
+            asyncEnumerable: SingleQueryingEnumerable.Create<long>(
+                relationalQueryContext: (RelationalQueryContext)queryContext, 
+                relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+                    Projection Mapping:
+                        EmptyProjectionMember -> 0
+                    SELECT COUNT(*)
+                    FROM coupons AS c
+                    WHERE (((c.is_active && (c.max_used_num != NULL)) && (c.max_used_num > 0)) && (c.start_at < @tomorrow)) && (c.end_at >= @today)) | Resolver: c => new RelationalCommandCache(
+                    c.Dependencies.MemoryCache, 
+                    c.RelationalDependencies.QuerySqlGeneratorFactory, 
+                    c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+                    Projection Mapping:
+                        EmptyProjectionMember -> 0
+                    SELECT COUNT(*)
+                    FROM coupons AS c
+                    WHERE (((c.is_active && (c.max_used_num != NULL)) && (c.max_used_num > 0)) && (c.start_at < @tomorrow)) && (c.end_at >= @today), 
+                    False, 
+                    Constant
+                )].GetRelationalCommandTemplate(parameters), 
+                readerColumns: null, 
+                shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+                {
+                    long? value1;
+                    value1 = dataReader.IsDBNull(0) ? default(long?) : (long?)dataReader.GetInt64(0);
+                    return (long)value1;
+                }, 
+                contextType: Ewan.Infrastructure.Data.AppDbContext, 
+                standAloneStateManager: False, 
+                detailedErrorsEnabled: False, 
+                threadSafetyChecksEnabled: True), 
+            cancellationToken: queryContext.CancellationToken)'
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20005]
+        Creating DbConnection.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20006]
+        Created DbConnection. (2ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+        Opening connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+        Opened connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20103]
+        Creating DbCommand for 'ExecuteReader'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20104]
+        Created DbCommand for 'ExecuteReader' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20106]
+        Initialized DbCommand for 'ExecuteReader' (5ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20100]
+        Executing DbCommand [Parameters=[@tomorrow='?' (DbType = DateTime), @today='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+        SELECT COUNT(*)
+        FROM `coupons` AS `c`
+        WHERE (((`c`.`is_active` AND (`c`.`max_used_num` IS NOT NULL)) AND (`c`.`max_used_num` > 0)) AND (`c`.`start_at` < @tomorrow)) AND (`c`.`end_at` >= @today)
+  info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+        Executed DbCommand (9ms) [Parameters=[@tomorrow='?' (DbType = DateTime), @today='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+        SELECT COUNT(*)
+        FROM `coupons` AS `c`
+        WHERE (((`c`.`is_active` AND (`c`.`max_used_num` IS NOT NULL)) AND (`c`.`max_used_num` > 0)) AND (`c`.`start_at` < @tomorrow)) AND (`c`.`end_at` >= @today)
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20301]
+        Closing data reader to 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20300]
+        A data reader for 'test' on server '127.0.0.1' is being disposed after spending 0ms reading results.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+        Closing connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+        Closed connection to database 'test' on server '127.0.0.1' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Query[10111]
+        Compiling query expression: 
+        'DbSet<Coupon>()
+            .AsNoTracking()
+            .Where(c => c.IsActive && c.MaxUsedNum != null && c.MaxUsedNum > (int?)0 && c.StartAt < @tomorrow && c.EndAt >= @today)
+            .OrderBy(c => c.Id)
+            .Skip(@p)
+            .Take(@p3)'
+  dbug: Microsoft.EntityFrameworkCore.Query[10107]
+        Generated query execution expression: 
+        'queryContext => SingleQueryingEnumerable.Create<Coupon>(
+            relationalQueryContext: (RelationalQueryContext)queryContext, 
+            relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+                Projection Mapping:
+                    EmptyProjectionMember -> Dictionary<IPropertyBase, int> { [Property: Coupon.Id (long) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: Coupon.AddedByUserId (long?) FK Index, 1], [Property: Coupon.AdditionOptions (string) MaxLength(255), 2], [Property: Coupon.ApplyCouponOn (string) Required MaxLength(255), 3], [Property: Coupon.Audience (string) Required MaxLength(255), 4], [Property: Coupon.Code (string) Required Index MaxLength(255), 5], [Property: Coupon.CreatedAt (DateTime) Required, 6], [Property: Coupon.DiscountAmount (decimal) Required, 7], [Property: Coupon.DiscountType (string) Required MaxLength(255), 8], [Property: Coupon.EndAt (DateTime?), 9], [Property: Coupon.ImageFile (string) MaxLength(255), 10], [Property: Coupon.IsActive (bool) Required, 11], [Property: Coupon.MaxDiscount (decimal?), 12], [Property: Coupon.MaxUsedForUser (int?), 13], [Property: Coupon.MaxUsedNum (int?), 14], [Property: Coupon.NumOfUsed (int) Required, 15], [Property: Coupon.StartAt (DateTime?), 16], [Property: Coupon.UpdatedAt (DateTime) Required, 17] }
+                SELECT c.id, c.added_by_user_id, c.addition_options, c.apply_coupon_on, c.audience, c.code, c.created_at, c.discount_amount, c.discount_type, c.end_at, c.image_file, c.is_active, c.max_discount, c.max_used_for_user, c.max_used_num, c.num_of_used, c.start_at, c.updated_at
+                FROM coupons AS c
+                WHERE (((c.is_active && (c.max_used_num != NULL)) && (c.max_used_num > 0)) && (c.start_at < @tomorrow)) && (c.end_at >= @today)
+                ORDER BY c.id ASC
+                OFFSET @p ROWS FETCH NEXT @p3 ROWS ONLY) | Resolver: c => new RelationalCommandCache(
+                c.Dependencies.MemoryCache, 
+                c.RelationalDependencies.QuerySqlGeneratorFactory, 
+                c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+                Projection Mapping:
+                    EmptyProjectionMember -> Dictionary<IPropertyBase, int> { [Property: Coupon.Id (long) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: Coupon.AddedByUserId (long?) FK Index, 1], [Property: Coupon.AdditionOptions (string) MaxLength(255), 2], [Property: Coupon.ApplyCouponOn (string) Required MaxLength(255), 3], [Property: Coupon.Audience (string) Required MaxLength(255), 4], [Property: Coupon.Code (string) Required Index MaxLength(255), 5], [Property: Coupon.CreatedAt (DateTime) Required, 6], [Property: Coupon.DiscountAmount (decimal) Required, 7], [Property: Coupon.DiscountType (string) Required MaxLength(255), 8], [Property: Coupon.EndAt (DateTime?), 9], [Property: Coupon.ImageFile (string) MaxLength(255), 10], [Property: Coupon.IsActive (bool) Required, 11], [Property: Coupon.MaxDiscount (decimal?), 12], [Property: Coupon.MaxUsedForUser (int?), 13], [Property: Coupon.MaxUsedNum (int?), 14], [Property: Coupon.NumOfUsed (int) Required, 15], [Property: Coupon.StartAt (DateTime?), 16], [Property: Coupon.UpdatedAt (DateTime) Required, 17] }
+                SELECT c.id, c.added_by_user_id, c.addition_options, c.apply_coupon_on, c.audience, c.code, c.created_at, c.discount_amount, c.discount_type, c.end_at, c.image_file, c.is_active, c.max_discount, c.max_used_for_user, c.max_used_num, c.num_of_used, c.start_at, c.updated_at
+                FROM coupons AS c
+                WHERE (((c.is_active && (c.max_used_num != NULL)) && (c.max_used_num > 0)) && (c.start_at < @tomorrow)) && (c.end_at >= @today)
+                ORDER BY c.id ASC
+                OFFSET @p ROWS FETCH NEXT @p3 ROWS ONLY, 
+                False, 
+                Constant
+            )].GetRelationalCommandTemplate(parameters), 
+            readerColumns: null, 
+            shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+            {
+                Coupon entity;
+                entity = 
+                {
+                    MaterializationContext materializationContext1;
+                    IEntityType entityType1;
+                    Coupon instance1;
+                    materializationContext1 = new MaterializationContext(
+                        [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                        queryContext.Context
+                    );
+                    instance1 = default(Coupon);
+                    (object)dataReader.GetInt64(0) != null ? 
+                    {
+                        ISnapshot shadowSnapshot1;
+                        shadowSnapshot1 = Snapshot;
+                        entityType1 = EntityType: Coupon;
+                        instance1 = switch (entityType1)
+                        {
+                            case EntityType: Coupon: 
+                                {
+                                    return 
+                                    {
+                                        Coupon instance;
+                                        instance = new Coupon();
+                                        instance.<Id>k__BackingField = dataReader.GetInt64(0);
+                                        instance.<AddedByUserId>k__BackingField = dataReader.IsDBNull(1) ? default(long?) : (long?)dataReader.GetInt64(1);
+                                        instance.<AdditionOptions>k__BackingField = dataReader.IsDBNull(2) ? default(string) : dataReader.GetString(2);
+                                        instance.<ApplyCouponOn>k__BackingField = dataReader.GetString(3);
+                                        instance.<Audience>k__BackingField = dataReader.GetString(4);
+                                        instance.<Code>k__BackingField = dataReader.GetString(5);
+                                        instance.<CreatedAt>k__BackingField = dataReader.GetDateTime(6);
+                                        instance.<DiscountAmount>k__BackingField = dataReader.GetDecimal(7);
+                                        instance.<DiscountType>k__BackingField = dataReader.GetString(8);
+                                        instance.<EndAt>k__BackingField = dataReader.IsDBNull(9) ? default(DateTime?) : (DateTime?)dataReader.GetDateTime(9);
+                                        instance.<ImageFile>k__BackingField = dataReader.IsDBNull(10) ? default(string) : dataReader.GetString(10);
+                                        instance.<IsActive>k__BackingField = dataReader.GetBoolean(11);
+                                        instance.<MaxDiscount>k__BackingField = dataReader.IsDBNull(12) ? default(decimal?) : (decimal?)dataReader.GetDecimal(12);
+                                        instance.<MaxUsedForUser>k__BackingField = dataReader.IsDBNull(13) ? default(int?) : (int?)dataReader.GetInt32(13);
+                                        instance.<MaxUsedNum>k__BackingField = dataReader.IsDBNull(14) ? default(int?) : (int?)dataReader.GetInt32(14);
+                                        instance.<NumOfUsed>k__BackingField = dataReader.GetInt32(15);
+                                        instance.<StartAt>k__BackingField = dataReader.IsDBNull(16) ? default(DateTime?) : (DateTime?)dataReader.GetDateTime(16);
+                                        instance.<UpdatedAt>k__BackingField = dataReader.GetDateTime(17);
+                                        (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                            context: materializationContext1.Context, 
+                                            entity: instance, 
+                                            queryTrackingBehavior: NoTracking, 
+                                            structuralType: EntityType: Coupon) : default(void);
+                                        return instance;
+                                    }}
+                            default: 
+                                default(Coupon)
+                        }
+                        ;
+                        return instance1;
+                    } : 
+                    {
+                        object[] keyValues1;
+                        keyValues1 = new object[]{ (object)dataReader.GetInt64(0) };
+                        return ShapedQueryCompilingExpressionVisitor.CreateNullKeyValueInNoTrackingQuery(
+                            entityType: EntityType: Coupon, 
+                            properties: List<RuntimeProperty> { Property: Coupon.Id (long) Required PK AfterSave:Throw ValueGenerated.OnAdd }, 
+                            keyValues: keyValues1);
+                    };
+                    return instance1;
+                };
+                return entity;
+            }, 
+            contextType: Ewan.Infrastructure.Data.AppDbContext, 
+            standAloneStateManager: False, 
+            detailedErrorsEnabled: False, 
+            threadSafetyChecksEnabled: True)'
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+        Opening connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+        Opened connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20103]
+        Creating DbCommand for 'ExecuteReader'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20104]
+        Created DbCommand for 'ExecuteReader' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20106]
+        Initialized DbCommand for 'ExecuteReader' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20100]
+        Executing DbCommand [Parameters=[@tomorrow='?' (DbType = DateTime), @today='?' (DbType = DateTime), @p3='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+        SELECT `c`.`id`, `c`.`added_by_user_id`, `c`.`addition_options`, `c`.`apply_coupon_on`, `c`.`audience`, `c`.`code`, `c`.`created_at`, `c`.`discount_amount`, `c`.`discount_type`, `c`.`end_at`, `c`.`image_file`, `c`.`is_active`, `c`.`max_discount`, `c`.`max_used_for_user`, `c`.`max_used_num`, `c`.`num_of_used`, `c`.`start_at`, `c`.`updated_at`
+        FROM `coupons` AS `c`
+        WHERE (((`c`.`is_active` AND (`c`.`max_used_num` IS NOT NULL)) AND (`c`.`max_used_num` > 0)) AND (`c`.`start_at` < @tomorrow)) AND (`c`.`end_at` >= @today)
+        ORDER BY `c`.`id`
+        LIMIT @p3 OFFSET @p
+  info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+        Executed DbCommand (1ms) [Parameters=[@tomorrow='?' (DbType = DateTime), @today='?' (DbType = DateTime), @p3='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+        SELECT `c`.`id`, `c`.`added_by_user_id`, `c`.`addition_options`, `c`.`apply_coupon_on`, `c`.`audience`, `c`.`code`, `c`.`created_at`, `c`.`discount_amount`, `c`.`discount_type`, `c`.`end_at`, `c`.`image_file`, `c`.`is_active`, `c`.`max_discount`, `c`.`max_used_for_user`, `c`.`max_used_num`, `c`.`num_of_used`, `c`.`start_at`, `c`.`updated_at`
+        FROM `coupons` AS `c`
+        WHERE (((`c`.`is_active` AND (`c`.`max_used_num` IS NOT NULL)) AND (`c`.`max_used_num` > 0)) AND (`c`.`start_at` < @tomorrow)) AND (`c`.`end_at` >= @today)
+        ORDER BY `c`.`id`
+        LIMIT @p3 OFFSET @p
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20301]
+        Closing data reader to 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20300]
+        A data reader for 'test' on server '127.0.0.1' is being disposed after spending 0ms reading results.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+        Closing connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+        Closed connection to database 'test' on server '127.0.0.1' (0ms).
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+        Executed endpoint 'HTTP: GET /api/client/coupons'
+  dbug: Microsoft.EntityFrameworkCore.Infrastructure[10407]
+        'AppDbContext' disposed.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20007]
+        Disposing connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20008]
+        Disposed connection to database 'test' on server '127.0.0.1' (0ms).
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+        Request finished HTTP/1.1 GET http://ewan.test/api/client/coupons?page=1 - 200 - application/json 1058.5961ms
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+        Request starting HTTP/1.1 GET http://ewan.test/api/client/coupons?page=2 - application/json;+charset=utf-8 2
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+        Executing endpoint 'HTTP: GET /api/client/coupons'
+  dbug: Microsoft.EntityFrameworkCore.Infrastructure[10403]
+        Entity Framework Core 10.0.15 initialized 'AppDbContext' using provider 'Microting.EntityFrameworkCore.MySql:10.0.14' with options: MigrationsAssembly=Ewan.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null ParameterizedCollectionTranslationMode=Constant ServerVersion=8.0.0-mysql using NetTopologySuite 
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20005]
+        Creating DbConnection.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20006]
+        Created DbConnection. (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+        Opening connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+        Opened connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20103]
+        Creating DbCommand for 'ExecuteReader'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20104]
+        Created DbCommand for 'ExecuteReader' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20106]
+        Initialized DbCommand for 'ExecuteReader' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20100]
+        Executing DbCommand [Parameters=[@tomorrow='?' (DbType = DateTime), @today='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+        SELECT COUNT(*)
+        FROM `coupons` AS `c`
+        WHERE (((`c`.`is_active` AND (`c`.`max_used_num` IS NOT NULL)) AND (`c`.`max_used_num` > 0)) AND (`c`.`start_at` < @tomorrow)) AND (`c`.`end_at` >= @today)
+  info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+        Executed DbCommand (1ms) [Parameters=[@tomorrow='?' (DbType = DateTime), @today='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+        SELECT COUNT(*)
+        FROM `coupons` AS `c`
+        WHERE (((`c`.`is_active` AND (`c`.`max_used_num` IS NOT NULL)) AND (`c`.`max_used_num` > 0)) AND (`c`.`start_at` < @tomorrow)) AND (`c`.`end_at` >= @today)
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20301]
+        Closing data reader to 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20300]
+        A data reader for 'test' on server '127.0.0.1' is being disposed after spending 0ms reading results.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+        Closing connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+        Closed connection to database 'test' on server '127.0.0.1' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Query[10111]
+        Compiling query expression: 
+        'DbSet<Coupon>()
+            .AsNoTracking()
+            .Where(c => c.IsActive && c.MaxUsedNum != null && c.MaxUsedNum > (int?)0 && c.StartAt < @tomorrow && c.EndAt >= @today)
+            .OrderBy(c => c.Id)
+            .Skip(@p)
+            .Take(@p)'
+  dbug: Microsoft.EntityFrameworkCore.Query[10107]
+        Generated query execution expression: 
+        'queryContext => SingleQueryingEnumerable.Create<Coupon>(
+            relationalQueryContext: (RelationalQueryContext)queryContext, 
+            relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+                Projection Mapping:
+                    EmptyProjectionMember -> Dictionary<IPropertyBase, int> { [Property: Coupon.Id (long) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: Coupon.AddedByUserId (long?) FK Index, 1], [Property: Coupon.AdditionOptions (string) MaxLength(255), 2], [Property: Coupon.ApplyCouponOn (string) Required MaxLength(255), 3], [Property: Coupon.Audience (string) Required MaxLength(255), 4], [Property: Coupon.Code (string) Required Index MaxLength(255), 5], [Property: Coupon.CreatedAt (DateTime) Required, 6], [Property: Coupon.DiscountAmount (decimal) Required, 7], [Property: Coupon.DiscountType (string) Required MaxLength(255), 8], [Property: Coupon.EndAt (DateTime?), 9], [Property: Coupon.ImageFile (string) MaxLength(255), 10], [Property: Coupon.IsActive (bool) Required, 11], [Property: Coupon.MaxDiscount (decimal?), 12], [Property: Coupon.MaxUsedForUser (int?), 13], [Property: Coupon.MaxUsedNum (int?), 14], [Property: Coupon.NumOfUsed (int) Required, 15], [Property: Coupon.StartAt (DateTime?), 16], [Property: Coupon.UpdatedAt (DateTime) Required, 17] }
+                SELECT c.id, c.added_by_user_id, c.addition_options, c.apply_coupon_on, c.audience, c.code, c.created_at, c.discount_amount, c.discount_type, c.end_at, c.image_file, c.is_active, c.max_discount, c.max_used_for_user, c.max_used_num, c.num_of_used, c.start_at, c.updated_at
+                FROM coupons AS c
+                WHERE (((c.is_active && (c.max_used_num != NULL)) && (c.max_used_num > 0)) && (c.start_at < @tomorrow)) && (c.end_at >= @today)
+                ORDER BY c.id ASC
+                OFFSET @p ROWS FETCH NEXT @p ROWS ONLY) | Resolver: c => new RelationalCommandCache(
+                c.Dependencies.MemoryCache, 
+                c.RelationalDependencies.QuerySqlGeneratorFactory, 
+                c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+                Projection Mapping:
+                    EmptyProjectionMember -> Dictionary<IPropertyBase, int> { [Property: Coupon.Id (long) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: Coupon.AddedByUserId (long?) FK Index, 1], [Property: Coupon.AdditionOptions (string) MaxLength(255), 2], [Property: Coupon.ApplyCouponOn (string) Required MaxLength(255), 3], [Property: Coupon.Audience (string) Required MaxLength(255), 4], [Property: Coupon.Code (string) Required Index MaxLength(255), 5], [Property: Coupon.CreatedAt (DateTime) Required, 6], [Property: Coupon.DiscountAmount (decimal) Required, 7], [Property: Coupon.DiscountType (string) Required MaxLength(255), 8], [Property: Coupon.EndAt (DateTime?), 9], [Property: Coupon.ImageFile (string) MaxLength(255), 10], [Property: Coupon.IsActive (bool) Required, 11], [Property: Coupon.MaxDiscount (decimal?), 12], [Property: Coupon.MaxUsedForUser (int?), 13], [Property: Coupon.MaxUsedNum (int?), 14], [Property: Coupon.NumOfUsed (int) Required, 15], [Property: Coupon.StartAt (DateTime?), 16], [Property: Coupon.UpdatedAt (DateTime) Required, 17] }
+                SELECT c.id, c.added_by_user_id, c.addition_options, c.apply_coupon_on, c.audience, c.code, c.created_at, c.discount_amount, c.discount_type, c.end_at, c.image_file, c.is_active, c.max_discount, c.max_used_for_user, c.max_used_num, c.num_of_used, c.start_at, c.updated_at
+                FROM coupons AS c
+                WHERE (((c.is_active && (c.max_used_num != NULL)) && (c.max_used_num > 0)) && (c.start_at < @tomorrow)) && (c.end_at >= @today)
+                ORDER BY c.id ASC
+                OFFSET @p ROWS FETCH NEXT @p ROWS ONLY, 
+                False, 
+                Constant
+            )].GetRelationalCommandTemplate(parameters), 
+            readerColumns: null, 
+            shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+            {
+                Coupon entity;
+                entity = 
+                {
+                    MaterializationContext materializationContext1;
+                    IEntityType entityType1;
+                    Coupon instance1;
+                    materializationContext1 = new MaterializationContext(
+                        [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                        queryContext.Context
+                    );
+                    instance1 = default(Coupon);
+                    (object)dataReader.GetInt64(0) != null ? 
+                    {
+                        ISnapshot shadowSnapshot1;
+                        shadowSnapshot1 = Snapshot;
+                        entityType1 = EntityType: Coupon;
+                        instance1 = switch (entityType1)
+                        {
+                            case EntityType: Coupon: 
+                                {
+                                    return 
+                                    {
+                                        Coupon instance;
+                                        instance = new Coupon();
+                                        instance.<Id>k__BackingField = dataReader.GetInt64(0);
+                                        instance.<AddedByUserId>k__BackingField = dataReader.IsDBNull(1) ? default(long?) : (long?)dataReader.GetInt64(1);
+                                        instance.<AdditionOptions>k__BackingField = dataReader.IsDBNull(2) ? default(string) : dataReader.GetString(2);
+                                        instance.<ApplyCouponOn>k__BackingField = dataReader.GetString(3);
+                                        instance.<Audience>k__BackingField = dataReader.GetString(4);
+                                        instance.<Code>k__BackingField = dataReader.GetString(5);
+                                        instance.<CreatedAt>k__BackingField = dataReader.GetDateTime(6);
+                                        instance.<DiscountAmount>k__BackingField = dataReader.GetDecimal(7);
+                                        instance.<DiscountType>k__BackingField = dataReader.GetString(8);
+                                        instance.<EndAt>k__BackingField = dataReader.IsDBNull(9) ? default(DateTime?) : (DateTime?)dataReader.GetDateTime(9);
+                                        instance.<ImageFile>k__BackingField = dataReader.IsDBNull(10) ? default(string) : dataReader.GetString(10);
+                                        instance.<IsActive>k__BackingField = dataReader.GetBoolean(11);
+                                        instance.<MaxDiscount>k__BackingField = dataReader.IsDBNull(12) ? default(decimal?) : (decimal?)dataReader.GetDecimal(12);
+                                        instance.<MaxUsedForUser>k__BackingField = dataReader.IsDBNull(13) ? default(int?) : (int?)dataReader.GetInt32(13);
+                                        instance.<MaxUsedNum>k__BackingField = dataReader.IsDBNull(14) ? default(int?) : (int?)dataReader.GetInt32(14);
+                                        instance.<NumOfUsed>k__BackingField = dataReader.GetInt32(15);
+                                        instance.<StartAt>k__BackingField = dataReader.IsDBNull(16) ? default(DateTime?) : (DateTime?)dataReader.GetDateTime(16);
+                                        instance.<UpdatedAt>k__BackingField = dataReader.GetDateTime(17);
+                                        (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                            context: materializationContext1.Context, 
+                                            entity: instance, 
+                                            queryTrackingBehavior: NoTracking, 
+                                            structuralType: EntityType: Coupon) : default(void);
+                                        return instance;
+                                    }}
+                            default: 
+                                default(Coupon)
+                        }
+                        ;
+                        return instance1;
+                    } : 
+                    {
+                        object[] keyValues1;
+                        keyValues1 = new object[]{ (object)dataReader.GetInt64(0) };
+                        return ShapedQueryCompilingExpressionVisitor.CreateNullKeyValueInNoTrackingQuery(
+                            entityType: EntityType: Coupon, 
+                            properties: List<RuntimeProperty> { Property: Coupon.Id (long) Required PK AfterSave:Throw ValueGenerated.OnAdd }, 
+                            keyValues: keyValues1);
+                    };
+                    return instance1;
+                };
+                return entity;
+            }, 
+            contextType: Ewan.Infrastructure.Data.AppDbContext, 
+            standAloneStateManager: False, 
+            detailedErrorsEnabled: False, 
+            threadSafetyChecksEnabled: True)'
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+        Opening connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+        Opened connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20103]
+        Creating DbCommand for 'ExecuteReader'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20104]
+        Created DbCommand for 'ExecuteReader' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20106]
+        Initialized DbCommand for 'ExecuteReader' (0ms).
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20100]
+        Executing DbCommand [Parameters=[@tomorrow='?' (DbType = DateTime), @today='?' (DbType = DateTime), @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+        SELECT `c`.`id`, `c`.`added_by_user_id`, `c`.`addition_options`, `c`.`apply_coupon_on`, `c`.`audience`, `c`.`code`, `c`.`created_at`, `c`.`discount_amount`, `c`.`discount_type`, `c`.`end_at`, `c`.`image_file`, `c`.`is_active`, `c`.`max_discount`, `c`.`max_used_for_user`, `c`.`max_used_num`, `c`.`num_of_used`, `c`.`start_at`, `c`.`updated_at`
+        FROM `coupons` AS `c`
+        WHERE (((`c`.`is_active` AND (`c`.`max_used_num` IS NOT NULL)) AND (`c`.`max_used_num` > 0)) AND (`c`.`start_at` < @tomorrow)) AND (`c`.`end_at` >= @today)
+        ORDER BY `c`.`id`
+        LIMIT @p OFFSET @p
+  info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+        Executed DbCommand (1ms) [Parameters=[@tomorrow='?' (DbType = DateTime), @today='?' (DbType = DateTime), @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+        SELECT `c`.`id`, `c`.`added_by_user_id`, `c`.`addition_options`, `c`.`apply_coupon_on`, `c`.`audience`, `c`.`code`, `c`.`created_at`, `c`.`discount_amount`, `c`.`discount_type`, `c`.`end_at`, `c`.`image_file`, `c`.`is_active`, `c`.`max_discount`, `c`.`max_used_for_user`, `c`.`max_used_num`, `c`.`num_of_used`, `c`.`start_at`, `c`.`updated_at`
+        FROM `coupons` AS `c`
+        WHERE (((`c`.`is_active` AND (`c`.`max_used_num` IS NOT NULL)) AND (`c`.`max_used_num` > 0)) AND (`c`.`start_at` < @tomorrow)) AND (`c`.`end_at` >= @today)
+        ORDER BY `c`.`id`
+        LIMIT @p OFFSET @p
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20301]
+        Closing data reader to 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Command[20300]
+        A data reader for 'test' on server '127.0.0.1' is being disposed after spending 0ms reading results.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+        Closing connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+        Closed connection to database 'test' on server '127.0.0.1' (0ms).
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+        Executed endpoint 'HTTP: GET /api/client/coupons'
+  dbug: Microsoft.EntityFrameworkCore.Infrastructure[10407]
+        'AppDbContext' disposed.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20007]
+        Disposing connection to database 'test' on server '127.0.0.1'.
+  dbug: Microsoft.EntityFrameworkCore.Database.Connection[20008]
+        Disposed connection to database 'test' on server '127.0.0.1' (0ms).
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+        Request finished HTTP/1.1 GET http://ewan.test/api/client/coupons?page=2 - 200 - application/json 28.3788ms
+  dbug: Microsoft.Extensions.Hosting.Internal.Host[3]
+        Hosting stopping
+  info: Microsoft.Hosting.Lifetime[0]
+        Application is shutting down...
+  dbug: Microsoft.Extensions.Hosting.Internal.Host[3]
+        Hosting stopping
+  dbug: Microsoft.Extensions.Hosting.Internal.Host[4]
+        Hosting stopped
+  dbug: Microsoft.Extensions.Hosting.Internal.Host[4]
+        Hosting stopped
+
+Test run summary: Failed!
+  total: 1
+  failed: 1
+  succeeded: 0
+  skipped: 0
+  duration: 1m 00s 785ms
+Test run completed with non-success exit code: 2 (see: https://aka.ms/testingplatform/exitcodes)

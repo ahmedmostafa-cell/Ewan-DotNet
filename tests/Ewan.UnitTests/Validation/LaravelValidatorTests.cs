@@ -37,6 +37,20 @@ public sealed class LaravelValidatorTests
     }
 
     [Fact]
+    public async Task Date_and_after_read_calendar_dates_and_compare_with_a_date_or_a_field()
+    {
+        (await Errors(new() { ["d"] = "2030-01-01 10:00", ["e"] = "2030/1/2" }, ("d", "date"), ("e", "date|after:d"))).Should().BeEmpty();
+        (await Errors(new() { ["d"] = "2030-02-30" }, ("d", "date"))).Should().ContainSingle("not a calendar date");
+        (await Errors(new() { ["d"] = "tomorrow" }, ("d", "date"))).Should().ContainSingle("date_parse has no date");
+        (await Errors(new() { ["d"] = 20300101L, ["f"] = 1.5, ["g"] = true }, ("d", "date"), ("f", "date"), ("g", "date"))).Should().HaveCount(3);
+        (await Errors(new() { ["e"] = "2030-01-01" }, ("e", "after:2030-01-02 00:00:00"))).Should().ContainSingle().Which.Should().Contain("2030-01-02 00:00:00");
+        (await Errors(new() { ["e"] = "2030-01-01" }, ("e", "after:d"))).Should().BeEmpty("an absent field compares with false");
+        (await Errors(new() { ["e"] = "2030-01-01", ["d"] = "2030-01-01" }, ("e", "after:d"))).Should().ContainSingle();
+        (await Errors(new() { ["e"] = "x" }, ("e", "after:d"))).Should().ContainSingle();
+        (await Errors(new() { ["n"] = 2L }, ("n", "numeric|max:"))).Should().ContainSingle("max of an absent field fails, as PHP 8 compares with ''");
+    }
+
+    [Fact]
     public async Task Required_if_compares_null_and_booleans_strictly_and_other_values_loosely()
     {
         (await Errors([], ("t", "nullable|required_if:u,null"))).Should().ContainSingle().Which.Should().EndWith("is empty.", "S-041: a guest without a user_id");

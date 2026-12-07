@@ -60,6 +60,14 @@ public interface IAppDb
 
     DbSet<Coupon> Coupons { get; }
 
+    DbSet<CouponTarget> CouponTargets { get; }
+
+    DbSet<CouponUser> CouponUsers { get; }
+
+    DbSet<CouponSegment> CouponSegments { get; }
+
+    DbSet<CouponRedemption> CouponRedemptions { get; }
+
     DbSet<RejectReason> RejectReasons { get; }
 
     DbSet<RateTitle> RateTitles { get; }

@@ -1,0 +1,1650 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-07",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "you are registered successfully",
+        "dev_message": 1111
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "id": 10,
+          "full_name": "Cart Flow",
+          "email": "cart042@ewan.test",
+          "phone_code": "966",
+          "phone": "512870042",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "is_pay_his_arrears": false,
+          "token": "<jwt>"
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 10,
+          "full_name": "Cart Flow",
+          "email": "cart042@ewan.test",
+          "phone_code": "966",
+          "phone": "512870042",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "token": "<jwt>",
+          "is_pay_his_arrears": false,
+          "is_allow_notification": true,
+          "categories": [
+            {
+              "id": 1,
+              "name": "Electronics",
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "sub_categories": [
+                {
+                  "id": 2,
+                  "name": "Phones",
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "sub_categories": [],
+                  "name_ar": "جوالات",
+                  "name_en": "Phones"
+                }
+              ],
+              "name_ar": "إلكترونيات",
+              "name_en": "Electronics"
+            }
+          ],
+          "provider_data": {
+            "id": 4,
+            "user_id": 10,
+            "store_name": "Cart Store",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "email": "cartstore042@ewan.test",
+            "phone_code": "966",
+            "phone": "512880042",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "city": {
+              "id": 1,
+              "name": "Riyadh"
+            },
+            "district": {
+              "id": 1,
+              "name": "North Riyadh"
+            },
+            "location_instruction": null,
+            "lat": null,
+            "lng": null,
+            "location_description": null,
+            "categories": [
+              {
+                "id": 1,
+                "name": "Electronics",
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "sub_categories": [
+                  {
+                    "id": 2,
+                    "name": "Phones",
+                    "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                    "sub_categories": [],
+                    "name_ar": "جوالات",
+                    "name_en": "Phones"
+                  }
+                ],
+                "name_ar": "إلكترونيات",
+                "name_en": "Electronics"
+              }
+            ],
+            "is_open": true,
+            "is_pay_his_arrears": false
+          }
+        },
+        "message": "you are registered successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 5,
+          "code": "CPN-B",
+          "size_guide": null,
+          "rate_avg": 0,
+          "number_of_orders": 0,
+          "is_active": true,
+          "ordering": 0,
+          "provider": {
+            "id": 10,
+            "full_name": "Cart Flow",
+            "email": "cart042@ewan.test",
+            "phone_code": "966",
+            "phone": "512870042",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 0,
+            "user_type": "provider",
+            "is_active": true,
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            }
+          },
+          "categories": [
+            {
+              "id": 2,
+              "is_active": true,
+              "provider_add_product": true,
+              "have_size": false,
+              "have_color": true,
+              "parent": {
+                "id": 1,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": null,
+                "ordering": 1,
+                "label": "Electronics",
+                "slug": "electronics",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 1,
+                "count_of_products": 0
+              },
+              "ordering": 1,
+              "label": "Phones",
+              "slug": "phones",
+              "desc": null,
+              "tag": null,
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 0,
+              "count_of_products": 4
+            }
+          ],
+          "product_details": [
+            {
+              "id": 6,
+              "color": null,
+              "size": null,
+              "features": [
+                {
+                  "feature": {
+                    "id": 1,
+                    "name": "Storage"
+                  },
+                  "value": {
+                    "id": 1,
+                    "value": "128GB"
+                  },
+                  "values": [
+                    {
+                      "id": 1,
+                      "value": "128GB",
+                      "ar": {
+                        "value": "128 جيجا"
+                      },
+                      "en": {
+                        "value": "128GB"
+                      }
+                    },
+                    {
+                      "id": 2,
+                      "value": "256GB",
+                      "ar": {
+                        "value": "256 جيجا"
+                      },
+                      "en": {
+                        "value": "256GB"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "provider": null,
+              "quantity": 5,
+              "limit_num": 2,
+              "rate_avg": 0,
+              "media": []
+            }
+          ],
+          "media": [],
+          "created_at": "2026-12-07",
+          "is_parent": true,
+          "is_child": false,
+          "verification_status": "verified",
+          "verification_date": null,
+          "verification_comment": null,
+          "has_pending_update": false,
+          "pending_child_id": null,
+          "ar": {
+            "name": "Cart Blue ar",
+            "desc": "وصف"
+          },
+          "en": {
+            "name": "Cart Blue",
+            "desc": "Favourites"
+          }
+        },
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 6,
+          "code": "CPN-A",
+          "size_guide": null,
+          "rate_avg": 0,
+          "number_of_orders": 0,
+          "is_active": true,
+          "ordering": 0,
+          "provider": {
+            "id": 10,
+            "full_name": "Cart Flow",
+            "email": "cart042@ewan.test",
+            "phone_code": "966",
+            "phone": "512870042",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 0,
+            "user_type": "provider",
+            "is_active": true,
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            }
+          },
+          "categories": [
+            {
+              "id": 2,
+              "is_active": true,
+              "provider_add_product": true,
+              "have_size": false,
+              "have_color": true,
+              "parent": {
+                "id": 1,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": null,
+                "ordering": 1,
+                "label": "Electronics",
+                "slug": "electronics",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 1,
+                "count_of_products": 0
+              },
+              "ordering": 1,
+              "label": "Phones",
+              "slug": "phones",
+              "desc": null,
+              "tag": null,
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 0,
+              "count_of_products": 5
+            }
+          ],
+          "product_details": [
+            {
+              "id": 7,
+              "color": null,
+              "size": null,
+              "features": [
+                {
+                  "feature": {
+                    "id": 1,
+                    "name": "Storage"
+                  },
+                  "value": {
+                    "id": 1,
+                    "value": "128GB"
+                  },
+                  "values": [
+                    {
+                      "id": 1,
+                      "value": "128GB",
+                      "ar": {
+                        "value": "128 جيجا"
+                      },
+                      "en": {
+                        "value": "128GB"
+                      }
+                    },
+                    {
+                      "id": 2,
+                      "value": "256GB",
+                      "ar": {
+                        "value": "256 جيجا"
+                      },
+                      "en": {
+                        "value": "256GB"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "provider": null,
+              "quantity": 5,
+              "limit_num": 2,
+              "rate_avg": 0,
+              "media": []
+            }
+          ],
+          "media": [],
+          "created_at": "2026-12-07",
+          "is_parent": true,
+          "is_child": false,
+          "verification_status": "verified",
+          "verification_date": null,
+          "verification_comment": null,
+          "has_pending_update": false,
+          "pending_child_id": null,
+          "ar": {
+            "name": "Cart Red ar",
+            "desc": "وصف"
+          },
+          "en": {
+            "name": "Cart Red",
+            "desc": "Favourites"
+          }
+        },
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 5,
+            "user_id": 10,
+            "provider": {
+              "id": 10,
+              "user_id": 10,
+              "full_name": "Cart Flow",
+              "phone_code": "966",
+              "phone": "512870042",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "store": {
+              "id": 4,
+              "store_name": "Cart Store",
+              "is_open": 1,
+              "phone_code": "966",
+              "phone": "512880042",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "name": "Cart Red",
+            "media": [],
+            "product_details": [
+              {
+                "id": 6,
+                "quantity": 5,
+                "price": 50,
+                "is_offer": true,
+                "currency": "SAR",
+                "percentage": 20,
+                "price_after": 40,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "user_id": 10,
+            "provider": {
+              "id": 10,
+              "user_id": 10,
+              "full_name": "Cart Flow",
+              "phone_code": "966",
+              "phone": "512870042",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "store": {
+              "id": 4,
+              "store_name": "Cart Store",
+              "is_open": 1,
+              "phone_code": "966",
+              "phone": "512880042",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "name": "Cart Blue",
+            "media": [],
+            "product_details": [
+              {
+                "id": 5,
+                "quantity": 5,
+                "price": 50,
+                "is_offer": true,
+                "currency": "SAR",
+                "percentage": 20,
+                "price_after": 40,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              }
+            ]
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/client/category/2/products?page=1",
+          "last": "http://ewan.test/api/client/category/2/products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/client/category/2/products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/client/category/2/products",
+          "per_page": 16,
+          "to": 2,
+          "total": 2
+        },
+        "status": "success",
+        "message": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "data": {
+          "id": 3,
+          "store": {
+            "id": 4,
+            "store_name": "Cart Store",
+            "is_open": 1,
+            "phone_code": "966",
+            "phone": "512880042",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+          },
+          "items": [
+            {
+              "id": 4,
+              "quantity": 2,
+              "product_detail": {
+                "id": 6,
+                "quantity": 5,
+                "name": "Cart Red",
+                "price": 50,
+                "is_offer": true,
+                "percentage": 20,
+                "price_after": 40,
+                "currency": "SAR",
+                "color": null,
+                "size": null,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              },
+              "total_price": 80
+            }
+          ]
+        },
+        "status": "success",
+        "message": "added successfully",
+        "coupon_price": 0,
+        "currency": "SAR",
+        "vat_percentage": 15,
+        "vat_price": 12,
+        "shipping_price": 0,
+        "total_product": 80,
+        "total_price": 92,
+        "count_of_cart": 2
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "data": [],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/coupon?page=1",
+          "last": "http://ewan.test/api/dashboard/coupon?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": null,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/coupon?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/coupon",
+          "per_page": 15,
+          "to": null,
+          "total": 0
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "code": [
+            "The حقل الكود field is required."
+          ],
+          "start_at": [
+            "The تاريخ البدء field is required."
+          ],
+          "end_at": [
+            "The تاريخ الانتهاء field is required."
+          ],
+          "discount_type": [
+            "The نوع الخصم نسبه ام قيمة field is required."
+          ],
+          "discount_amount": [
+            "The قيمة الخصم field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 201,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "data": {
+          "id": 5,
+          "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+          "code": "GLD042A",
+          "start_at": "2030-01-01",
+          "end_at": "2030-12-31",
+          "start_time": "10:00",
+          "end_time": "22:00",
+          "is_active": true,
+          "discount_type": "percentage",
+          "discount_amount": 10,
+          "max_discount": 50,
+          "max_used_num": 100,
+          "max_used_for_user": 2,
+          "addtion_options": "",
+          "apply_coupon_on": "all",
+          "apply_on_product": [],
+          "applly_on_category": [],
+          "created_at": "2026-12-07"
+        },
+        "status": "success",
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "code": [
+            "The حقل الكود has already been taken."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "max_used_for_user": [
+            "The max used for user must not be greater than 3."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "end_at": [
+            "The تاريخ الانتهاء must be a date after تاريخ البدء."
+          ],
+          "is_active": [
+            "The selected حقل الحالة من التفعيل is invalid."
+          ],
+          "discount_type": [
+            "The selected نوع الخصم نسبه ام قيمة is invalid."
+          ],
+          "addtion_options": [
+            "The selected addtion options is invalid."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 201,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "data": {
+          "id": 6,
+          "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+          "code": "GLD042B",
+          "start_at": "2030-01-01",
+          "end_at": "2030-12-31",
+          "start_time": "10:00",
+          "end_time": "22:00",
+          "is_active": false,
+          "discount_type": "value",
+          "discount_amount": 7,
+          "max_discount": 0,
+          "max_used_num": 0,
+          "max_used_for_user": 0,
+          "addtion_options": "free_shipping",
+          "apply_coupon_on": "all",
+          "apply_on_product": [],
+          "applly_on_category": [],
+          "created_at": "2026-12-07"
+        },
+        "status": "success",
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "50"
+      },
+      "body": {
+        "data": {
+          "id": 5,
+          "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+          "code": "GLD042A",
+          "start_at": "2030-01-01",
+          "end_at": "2030-12-31",
+          "start_time": "10:00",
+          "end_time": "22:00",
+          "is_active": true,
+          "discount_type": "percentage",
+          "discount_amount": 10,
+          "max_discount": 50,
+          "max_used_num": 100,
+          "max_used_for_user": 2,
+          "addtion_options": "",
+          "apply_coupon_on": "all",
+          "apply_on_product": [],
+          "applly_on_category": [],
+          "created_at": "2026-12-07"
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "49"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "48"
+      },
+      "body": {
+        "data": {
+          "id": 5,
+          "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+          "code": "GLD042A",
+          "start_at": "2030-01-01",
+          "end_at": "2030-12-31",
+          "start_time": "10:00",
+          "end_time": "22:00",
+          "is_active": true,
+          "discount_type": "percentage",
+          "discount_amount": 15,
+          "max_discount": 50,
+          "max_used_num": 100,
+          "max_used_for_user": 2,
+          "addtion_options": "",
+          "apply_coupon_on": "all",
+          "apply_on_product": [],
+          "applly_on_category": [],
+          "created_at": "2026-12-07"
+        },
+        "status": "success",
+        "message": "update successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "47"
+      },
+      "body": {
+        "data": {
+          "id": 5,
+          "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+          "code": "GLD042A",
+          "start_at": "2030-01-01",
+          "end_at": "2031-01-01",
+          "start_time": "10:00",
+          "end_time": "09:30",
+          "is_active": true,
+          "discount_type": "percentage",
+          "discount_amount": 15,
+          "max_discount": 50,
+          "max_used_num": 100,
+          "max_used_for_user": 2,
+          "addtion_options": "",
+          "apply_coupon_on": "all",
+          "apply_on_product": [],
+          "applly_on_category": [],
+          "created_at": "2026-12-07"
+        },
+        "status": "success",
+        "message": "update successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "46"
+      },
+      "body": {
+        "data": {
+          "id": 5,
+          "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+          "code": "GLD042A",
+          "start_at": "2020-01-01",
+          "end_at": "2031-01-01",
+          "start_time": "08:00",
+          "end_time": "09:30",
+          "is_active": true,
+          "discount_type": "percentage",
+          "discount_amount": 15,
+          "max_discount": 50,
+          "max_used_num": 100,
+          "max_used_for_user": 2,
+          "addtion_options": "",
+          "apply_coupon_on": "all",
+          "apply_on_product": [],
+          "applly_on_category": [],
+          "created_at": "2026-12-07"
+        },
+        "status": "success",
+        "message": "update successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "45"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "code": [
+            "The حقل الكود has already been taken."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "44"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "43"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 6,
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "code": "GLD042B",
+            "start_at": "2030-01-01",
+            "end_at": "2030-12-31",
+            "start_time": "10:00",
+            "end_time": "22:00",
+            "is_active": true,
+            "discount_type": "value",
+            "discount_amount": 7,
+            "max_discount": null,
+            "max_used_num": null,
+            "max_used_for_user": null,
+            "addtion_options": "free_shipping",
+            "applly_coupon_on": null,
+            "created_at": "2026-12-07"
+          },
+          {
+            "id": 5,
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "code": "GLD042A",
+            "start_at": "2020-01-01",
+            "end_at": "2031-01-01",
+            "start_time": "08:00",
+            "end_time": "09:30",
+            "is_active": true,
+            "discount_type": "percentage",
+            "discount_amount": 15,
+            "max_discount": 50,
+            "max_used_num": 100,
+            "max_used_for_user": 2,
+            "addtion_options": null,
+            "applly_coupon_on": null,
+            "created_at": "2026-12-07"
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/coupon?page=1",
+          "last": "http://ewan.test/api/dashboard/coupon?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/coupon?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/coupon",
+          "per_page": 15,
+          "to": 2,
+          "total": 2
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "42"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 5,
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "code": "GLD042A",
+            "start_at": "2020-01-01",
+            "end_at": "2031-01-01",
+            "start_time": "08:00",
+            "end_time": "09:30",
+            "is_active": true,
+            "discount_type": "percentage",
+            "discount_amount": 15,
+            "max_discount": 50,
+            "max_used_num": 100,
+            "max_used_for_user": 2,
+            "addtion_options": null,
+            "applly_coupon_on": null,
+            "created_at": "2026-12-07"
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/coupon?page=1",
+          "last": "http://ewan.test/api/dashboard/coupon?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/coupon?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/coupon",
+          "per_page": 15,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "41"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 6,
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "code": "GLD042B",
+            "start_at": "2030-01-01",
+            "end_at": "2030-12-31",
+            "start_time": "10:00",
+            "end_time": "22:00",
+            "is_active": true,
+            "discount_type": "value",
+            "discount_amount": 7,
+            "max_discount": null,
+            "max_used_num": null,
+            "max_used_for_user": null,
+            "addtion_options": "free_shipping",
+            "applly_coupon_on": null,
+            "created_at": "2026-12-07"
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/coupon?page=1",
+          "last": "http://ewan.test/api/dashboard/coupon?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/coupon?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/coupon",
+          "per_page": 15,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "code": "WELCOME10",
+            "discount_type": "percentage",
+            "discount_amount": 10,
+            "start_at": "2025-01-01",
+            "end_at": "2030-12-31",
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "applly_coupon_on": ""
+          },
+          {
+            "id": 3,
+            "code": "PHONES5",
+            "discount_type": "percentage",
+            "discount_amount": 5,
+            "start_at": "2025-01-01",
+            "end_at": "2030-12-31",
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "applly_coupon_on": ""
+          },
+          {
+            "id": 5,
+            "code": "GLD042A",
+            "discount_type": "percentage",
+            "discount_amount": 15,
+            "start_at": "2020-01-01",
+            "end_at": "2031-01-01",
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "applly_coupon_on": ""
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/client/coupons?page=1",
+          "last": "http://ewan.test/api/client/coupons?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/client/coupons?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/client/coupons",
+          "per_page": 6,
+          "to": 3,
+          "total": 3
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "code": [
+            "The حقل الكود field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "code": [
+            "The selected حقل الكود is invalid."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "status": "fail",
+        "message": "Ensure coupon start or end date",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "40"
+      },
+      "body": {
+        "data": {
+          "id": 6,
+          "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+          "code": "GLD042B",
+          "start_at": "2020-01-01",
+          "end_at": "2030-12-31",
+          "start_time": "08:00",
+          "end_time": "22:00",
+          "is_active": true,
+          "discount_type": "value",
+          "discount_amount": 7,
+          "max_discount": 0,
+          "max_used_num": 0,
+          "max_used_for_user": 0,
+          "addtion_options": "free_shipping",
+          "apply_coupon_on": "all",
+          "apply_on_product": [],
+          "applly_on_category": [],
+          "created_at": "2026-12-07"
+        },
+        "status": "success",
+        "message": "update successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "status": "fail",
+        "message": "coupon has expired",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "50"
+      },
+      "body": {
+        "data": {
+          "id": 3,
+          "store": {
+            "id": 4,
+            "store_name": "Cart Store",
+            "is_open": 1,
+            "phone_code": "966",
+            "phone": "512880042",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+          },
+          "items": [
+            {
+              "id": 4,
+              "quantity": 2,
+              "product_detail": {
+                "id": 6,
+                "quantity": 5,
+                "name": "Cart Red",
+                "price": 50,
+                "is_offer": true,
+                "percentage": 20,
+                "price_after": 40,
+                "currency": "SAR",
+                "color": null,
+                "size": null,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              },
+              "total_price": 80
+            }
+          ]
+        },
+        "status": "success",
+        "message": "",
+        "coupon_price": 12,
+        "currency": "SAR",
+        "vat_percentage": 15,
+        "vat_price": 12,
+        "shipping_price": 0,
+        "total_product": 80,
+        "total_price": 80,
+        "count_of_cart": 2
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "49"
+      },
+      "body": {
+        "data": {
+          "id": 3,
+          "store": {
+            "id": 4,
+            "store_name": "Cart Store",
+            "is_open": 1,
+            "phone_code": "966",
+            "phone": "512880042",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+          },
+          "items": [
+            {
+              "id": 4,
+              "quantity": 2,
+              "product_detail": {
+                "id": 6,
+                "quantity": 5,
+                "name": "Cart Red ar",
+                "price": 50,
+                "is_offer": true,
+                "percentage": 20,
+                "price_after": 40,
+                "currency": "ر.س",
+                "color": null,
+                "size": null,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              },
+              "total_price": 80
+            }
+          ]
+        },
+        "status": "success",
+        "message": "",
+        "coupon_price": 12,
+        "currency": "ر.س",
+        "vat_percentage": 15,
+        "vat_price": 12,
+        "shipping_price": 0,
+        "total_product": 80,
+        "total_price": 80,
+        "count_of_cart": 2
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "48"
+      },
+      "body": {
+        "data": null,
+        "status": "success",
+        "message": "cart is empty",
+        "coupon_price": 0,
+        "currency": "SAR",
+        "vat_percentage": 0,
+        "vat_price": 0,
+        "shipping_price": 0,
+        "total_product": 0,
+        "total_price": 0,
+        "count_of_cart": 0
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "47"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "address_id": [
+            "The selected حقل العنوان is invalid."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "39"
+      },
+      "body": {
+        "data": {
+          "id": 5,
+          "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+          "code": "GLD042A",
+          "start_at": "2020-01-01",
+          "end_at": "2031-01-01",
+          "start_time": "08:00",
+          "end_time": "09:30",
+          "is_active": false,
+          "discount_type": "percentage",
+          "discount_amount": 15,
+          "max_discount": 50,
+          "max_used_num": 100,
+          "max_used_for_user": 2,
+          "addtion_options": "",
+          "apply_coupon_on": "all",
+          "apply_on_product": [],
+          "applly_on_category": [],
+          "created_at": "2026-12-07"
+        },
+        "status": "success",
+        "message": "update successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "46"
+      },
+      "body": {
+        "status": "fail",
+        "message": "The coupon is not active",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "38"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "messages": "deleted successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "37"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "36"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    }
+  ]
+}
