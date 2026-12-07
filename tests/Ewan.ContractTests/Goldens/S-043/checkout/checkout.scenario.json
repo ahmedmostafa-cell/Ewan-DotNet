@@ -1,0 +1,777 @@
+{
+  "story": "S-043",
+  "routeId": "route:POST /api/client/orders",
+  "name": "checkout",
+  "seed": "full+checkout",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "errors",
+    "data.is_payment",
+    "data.is_payment_trans",
+    "data.pay_type",
+    "data.status",
+    "data.status_trans",
+    "data.desc_status_trans",
+    "data.icon",
+    "data.item_returned",
+    "data.note",
+    "data.distance",
+    "data.price_details.coupon_price",
+    "data.price_details.vat_percentage",
+    "data.price_details.vat_price",
+    "data.price_details.total_item_price_before_discount",
+    "data.price_details.total_item_price_after_discount",
+    "data.price_details.app_percentage",
+    "data.price_details.app_price",
+    "data.price_details.shipping_price",
+    "data.price_details.total_price",
+    "data.price_details.total_price_after_returned",
+    "data.price_details.currency",
+    "data.items.0.main_price",
+    "data.items.0.quantity",
+    "data.items.0.note",
+    "data.items.0.have_offer",
+    "data.items.0.price",
+    "data.items.0.total_price",
+    "data.items.0.currency",
+    "data.items.0.is_rated",
+    "data.items.0.rate",
+    "data.items.0.product_detail.name",
+    "data.items.0.product_detail.price",
+    "data.items.0.product_detail.price_after",
+    "data.items.0.product_detail.quantity",
+    "data.user_cancel_reason",
+    "data.provider_reject_reason",
+    "data.return_order_items",
+    "data.order_status",
+    "data.address.name",
+    "data.address.full_name",
+    "data.address.lat",
+    "data.address.lng",
+    "data.address.city",
+    "data.address.is_default"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/provider/first_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Checkout Flow"
+        },
+        {
+          "name": "email",
+          "value": "chk043@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512870043"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512870043",
+        "country_id": 1,
+        "code": "1111"
+      },
+      "captures": {
+        "v": "data.token"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/second_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{v}}"
+      },
+      "json": {
+        "store_name": "Checkout Store",
+        "email": "chkstore043@ewan.test",
+        "country_id": 1,
+        "phone": "512880043",
+        "category_ids": [
+          2
+        ],
+        "city_id": 1,
+        "district_id": 1
+      },
+      "captures": {
+        "t": "data.token",
+        "uid": "data.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/dashboard/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "provider_id": "{{uid}}",
+        "category_ids": [
+          2
+        ],
+        "code": "CHK-B",
+        "is_active": 1,
+        "product_details": [
+          {
+            "quantity": 5,
+            "price": 50,
+            "offer_price": 40,
+            "limit_num": 2,
+            "features": [
+              {
+                "feature_id": 1,
+                "value_id": 1
+              }
+            ]
+          }
+        ],
+        "products_image": [
+          {
+            "image": null
+          }
+        ],
+        "ar": {
+          "name": "Check Blue ar",
+          "desc": "وصف"
+        },
+        "en": {
+          "name": "Check Blue",
+          "desc": "Checkout"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/dashboard/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "provider_id": "{{uid}}",
+        "category_ids": [
+          2
+        ],
+        "code": "CHK-A",
+        "is_active": 1,
+        "product_details": [
+          {
+            "quantity": 5,
+            "price": 50,
+            "offer_price": 40,
+            "limit_num": 2,
+            "features": [
+              {
+                "feature_id": 1,
+                "value_id": 1
+              }
+            ]
+          }
+        ],
+        "products_image": [
+          {
+            "image": null
+          }
+        ],
+        "ar": {
+          "name": "Check Red ar",
+          "desc": "وصف"
+        },
+        "en": {
+          "name": "Check Red",
+          "desc": "Checkout"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/category/2/products?provider_id={{uid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "captures": {
+        "va": "data.0.product_details.0.id",
+        "vb": "data.1.product_details.0.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/coupon",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "code": "GLD043",
+        "start_at": "2030-01-01 10:00",
+        "end_at": "2030-12-31 22:00",
+        "discount_type": "percentage",
+        "discount_amount": 10,
+        "max_discount": 50,
+        "max_used_num": 100,
+        "max_used_for_user": 2,
+        "is_active": 1
+      },
+      "captures": {
+        "cp": "data.id"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/coupon/{{cp}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "start_at": "2020-01-01 08:00"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/coupon",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "code": "OFF043",
+        "start_at": "2030-01-01 10:00",
+        "end_at": "2030-12-31 22:00",
+        "discount_type": "value",
+        "discount_amount": 5,
+        "max_used_num": 100,
+        "is_active": 0
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Buyer 1"
+        },
+        {
+          "name": "email",
+          "value": "buyer0431@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "secret1"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512360043"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512360043",
+        "phone_code": "966",
+        "country_id": 1,
+        "code": "1111",
+        "device_token": "buy-device-0431",
+        "type": "android"
+      },
+      "captures": {
+        "c1": "data.token"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/addresses",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "form": [
+        {
+          "name": "lat",
+          "value": "24.71234567"
+        },
+        {
+          "name": "lng",
+          "value": "46.6"
+        },
+        {
+          "name": "is_default",
+          "value": "1"
+        },
+        {
+          "name": "full_name",
+          "value": "Home"
+        },
+        {
+          "name": "name",
+          "value": "Main"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "city_id",
+          "value": "1"
+        },
+        {
+          "name": "postal_code",
+          "value": "11564"
+        },
+        {
+          "name": "phone_code",
+          "value": "966"
+        },
+        {
+          "name": "phone",
+          "value": "0512360043"
+        },
+        {
+          "name": "location_description",
+          "value": "Olaya"
+        },
+        {
+          "name": "desc",
+          "value": "gate 2"
+        }
+      ],
+      "captures": {
+        "a1": "data.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Buyer 2"
+        },
+        {
+          "name": "email",
+          "value": "buyer0432@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "secret1"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512360143"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512360143",
+        "phone_code": "966",
+        "country_id": 1,
+        "code": "1111",
+        "device_token": "buy-device-0432",
+        "type": "android"
+      },
+      "captures": {
+        "c2": "data.token"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/addresses",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c2}}"
+      },
+      "form": [
+        {
+          "name": "lat",
+          "value": "24.71234567"
+        },
+        {
+          "name": "lng",
+          "value": "46.6"
+        },
+        {
+          "name": "is_default",
+          "value": "1"
+        },
+        {
+          "name": "full_name",
+          "value": "Home"
+        },
+        {
+          "name": "name",
+          "value": "Main"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "city_id",
+          "value": "1"
+        },
+        {
+          "name": "postal_code",
+          "value": "11564"
+        },
+        {
+          "name": "phone_code",
+          "value": "966"
+        },
+        {
+          "name": "phone",
+          "value": "0512360143"
+        },
+        {
+          "name": "location_description",
+          "value": "Olaya"
+        },
+        {
+          "name": "desc",
+          "value": "gate 2"
+        }
+      ],
+      "captures": {
+        "a2": "data.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "pay_type": "cash"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "pay_type": "cash",
+        "address_id": "{{a1}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/carts",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "provider_product_detail_id": "{{va}}",
+        "quantity": 2
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "pay_type": "bank",
+        "address_id": "999999",
+        "note": "x",
+        "code": "NOPE043"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "pay_type": "cash",
+        "address_id": "{{a2}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "pay_type": "wallet",
+        "address_id": "{{a1}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "pay_type": "cash",
+        "address_id": "{{a1}}",
+        "code": "OFF043"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "pay_type": "cash",
+        "address_id": "{{a1}}",
+        "code": "GLD043",
+        "note": "ring twice"
+      },
+      "captures": {
+        "o1": "data.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "pay_type": "cash",
+        "address_id": "{{a1}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/carts",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c2}}"
+      },
+      "json": {
+        "provider_product_detail_id": "{{vb}}",
+        "quantity": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{c2}}"
+      },
+      "json": {
+        "pay_type": "card",
+        "address_id": "{{a2}}"
+      },
+      "captures": {
+        "o2": "data.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/orders/{{o2}}/is_payment",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c2}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/orders/{{o2}}/is_payment",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c2}}"
+      },
+      "json": {
+        "transactionId": [
+          "x"
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/orders/999999/is_payment",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c2}}"
+      },
+      "json": {
+        "transactionId": "chg_043_a"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/orders/{{o1}}/is_payment",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c2}}"
+      },
+      "json": {
+        "transactionId": "chg_043_a"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/orders/{{o1}}/is_payment",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "transactionId": "chg_043_a"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/orders/{{o2}}/is_payment",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c2}}"
+      },
+      "json": {
+        "transactionId": "chg_043_b"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/orders/{{o2}}/is_payment",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c2}}"
+      },
+      "json": {
+        "transactionId": "chg_043_b"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/orders/{{o2}}/is_payment",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{c2}}"
+      },
+      "json": {
+        "transactionId": "chg_043_c"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "path": "data.token",
+      "kind": "jwt"
+    }
+  ]
+}

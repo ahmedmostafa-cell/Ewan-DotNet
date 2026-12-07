@@ -58,6 +58,16 @@ public interface IAppDb
 
     DbSet<Order> Orders { get; }
 
+    DbSet<Checkout> Checkouts { get; }
+
+    DbSet<OrderStatusHistory> OrderStatusHistory { get; }
+
+    DbSet<WalletTransaction> WalletTransactions { get; }
+
+    DbSet<Payment> Payments { get; }
+
+    DbSet<PaymentAllocation> PaymentAllocations { get; }
+
     DbSet<Coupon> Coupons { get; }
 
     DbSet<CouponTarget> CouponTargets { get; }

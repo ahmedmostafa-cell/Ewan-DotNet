@@ -168,9 +168,11 @@ public static class ClientAccountEndpoints
     /// <c>AddressResource</c>: nested country/city resources print null when missing; <c>lat</c>/<c>lng</c> are null when 0
     /// (<c>!= null</c> is loose); <c>desc</c> is always null (no column).
     /// </summary>
-    internal static PhpMap Address(AddressView view, HttpContext http, RequestLocale locale, IPublicDisk disk)
+    private static PhpMap Address(AddressView view, HttpContext http, RequestLocale locale, IPublicDisk disk) =>
+        Address(view, http.Request.Scheme + "://" + http.Request.Host.ToUriComponent(), locale.Value, disk);
+
+    internal static PhpMap Address(AddressView view, string root, string locale, IPublicDisk disk)
     {
-        var root = http.Request.Scheme + "://" + http.Request.Host.ToUriComponent();
         var a = view.Address;
         return Php.Obj(
             ("id", a.Id),
@@ -178,8 +180,8 @@ public static class ClientAccountEndpoints
             ("full_name", CountryResources.Nullable(a.FullName)),
             ("phone_code", CountryResources.Nullable(a.PhoneCode)),
             ("phone", CountryResources.Nullable(a.Phone)),
-            ("country", view.Country is { } country ? CountryResources.App(country, locale.Value, root, disk) : null),
-            ("city", view.CityNames is { } names ? Php.Obj(("id", a.CityId), ("name", names.GetValueOrDefault(locale.Value) ?? "")) : null),
+            ("country", view.Country is { } country ? CountryResources.App(country, locale, root, disk) : null),
+            ("city", view.CityNames is { } names ? Php.Obj(("id", a.CityId), ("name", names.GetValueOrDefault(locale) ?? "")) : null),
             ("lat", view.Lat is { } lat && lat != 0 ? lat : null),
             ("lng", view.Lng is { } lng && lng != 0 ? lng : null),
             ("location_description", CountryResources.Nullable(a.LocationDescription)),

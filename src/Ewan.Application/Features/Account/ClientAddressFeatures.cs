@@ -196,7 +196,11 @@ public sealed class ClientAddressHandlers(IAppDb db) :
         return views;
     }
 
-    private async Task<AddressView> ViewAsync(Address address, double? lat, double? lng, CancellationToken cancellationToken)
+    private Task<AddressView> ViewAsync(Address address, double? lat, double? lng, CancellationToken cancellationToken) =>
+        LoadViewAsync(db, address, lat, lng, cancellationToken);
+
+    /// <summary>An address with its country and city names (AddressResource); shared with the order resources (S-043).</summary>
+    internal static async Task<AddressView> LoadViewAsync(IAppDb db, Address address, double? lat, double? lng, CancellationToken cancellationToken)
     {
         var country = await db.Countries.AsNoTracking().Include(c => c.Translations).FirstOrDefaultAsync(c => c.Id == address.CountryId, cancellationToken).ConfigureAwait(false);
         var city = await db.Cities.AsNoTracking().Include(c => c.Translations).FirstOrDefaultAsync(c => c.Id == address.CityId, cancellationToken).ConfigureAwait(false);

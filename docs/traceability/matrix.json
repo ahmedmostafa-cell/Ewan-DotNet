@@ -439,7 +439,10 @@
     {
       "id": "compat:R37",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "golden:S-043/checkout/checkout",
+        "test:CheckoutEndpointTests.Card_payments_are_recorded_once_and_scoped"
+      ],
       "owner": "S-043",
       "source": "analysis/10-contract-reconciliation.md §7 rule 37",
       "description": "Payment trust model unchanged (escalation E1)"
@@ -3081,7 +3084,13 @@
     {
       "id": "route:POST /api/client/orders",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-043/checkout/checkout",
+        "test:CheckoutEndpointTests.Refusals_come_in_Laravels_order",
+        "test:CheckoutEndpointTests.A_multi_store_checkout_is_one_projection_paid_once_from_the_wallet",
+        "test:CheckoutEndpointTests.Shipping_follows_the_settings_city_and_coupon",
+        "test:CheckoutEndpointTests.Races_refuse_instead_of_overselling"
+      ],
       "owner": "S-043",
       "source": "Api/Client/Order/OrderController@store",
       "description": "POST /api/client/orders behaves as Laravel (all branches)"
@@ -3097,7 +3106,10 @@
     {
       "id": "route:POST /api/client/orders/{id}/is_payment",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-043/checkout/checkout",
+        "test:CheckoutEndpointTests.Card_payments_are_recorded_once_and_scoped"
+      ],
       "owner": "S-043",
       "source": "Api/Client/Order/OrderController@isPayment",
       "description": "POST /api/client/orders/{id}/is_payment behaves as Laravel (all branches)"

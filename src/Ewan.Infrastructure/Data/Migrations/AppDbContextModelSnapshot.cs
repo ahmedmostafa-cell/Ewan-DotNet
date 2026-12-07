@@ -1493,6 +1493,11 @@ namespace Ewan.Infrastructure.Data.Migrations
                         .HasColumnType("decimal(5,2)")
                         .HasColumnName("app_percentage");
 
+                    b.Property<decimal>("AppPrice")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("app_price");
+
                     b.Property<DateTime?>("AssignedAt")
                         .HasColumnType("datetime(6)")
                         .HasColumnName("assigned_at");
