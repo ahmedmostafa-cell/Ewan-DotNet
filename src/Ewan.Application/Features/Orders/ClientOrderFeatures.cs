@@ -58,14 +58,14 @@ public sealed class ClientOrderHandlers(IAppDb db, TimeProvider clock) :
         ArgumentNullException.ThrowIfNull(request);
         var f = request.Filter;
         var userId = request.UserId;
-        var query = Dated(db.Orders.AsNoTracking().Where(o => o.UserId == userId), f);
+        var query = OrderQueries.Dated(clock, db.Orders.AsNoTracking().Where(o => o.UserId == userId), f);
         query = !PhpInput.Truthy(f.Status) ? query : f.Status switch
         {
             "canceled" => query.Where(o => Cancelled.Contains(o.Status)),
             "returned" => query.Where(o => db.Returns.Any(r => r.OrderId == o.Id)),
-            _ => Exact(query, f.Status!),
+            _ => OrderQueries.Exact(query, f.Status!),
         };
-        var orders = await Page(Provider(query, f), f.Page).ToListAsync(cancellationToken).ConfigureAwait(false);
+        var orders = await OrderQueries.Page(OrderQueries.Provider(query, f), f.Page).ToListAsync(cancellationToken).ConfigureAwait(false);
 
         // Each line's product (a gone product adds nothing), then that product's first image by id.
         var ids = orders.Select(o => o.Id).ToList();
@@ -86,7 +86,7 @@ public sealed class ClientOrderHandlers(IAppDb db, TimeProvider clock) :
     public async ValueTask<ClientOrderView> Handle(ShowClientOrder request, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
-        var (key, userId) = (Key(request.Id), request.UserId);
+        var (key, userId) = (OrderQueries.Key(request.Id), request.UserId);
         var order = await db.Orders.AsNoTracking().FirstOrDefaultAsync(o => o.Id == key && o.UserId == userId, cancellationToken).ConfigureAwait(false)
             ?? throw new ModelNotFoundException();
         return await ClientOrderLoader.LoadAsync(db, [order], request.UserId, cancellationToken).ConfigureAwait(false);
@@ -115,7 +115,7 @@ public sealed class ClientOrderHandlers(IAppDb db, TimeProvider clock) :
         await using var transaction = await db.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
 
         // Decision 5: only the user's pending order is cancelled — conditionally, so a provider's concurrent change wins (404).
-        var orderId = Key(request.OrderId);
+        var orderId = OrderQueries.Key(request.OrderId);
         var reasonId = body.Value("reject_reason_id") is { } rawId ? PhpInput.IntVal(rawId) : (long?)null;
         var reason = body.Value("rejected_reason") is string text ? text : null;
         if (await db.Orders.Where(o => o.Id == orderId && o.UserId == userId && o.Status == "pending")
@@ -127,20 +127,7 @@ public sealed class ClientOrderHandlers(IAppDb db, TimeProvider clock) :
 
         db.OrderStatusHistory.Add(new OrderStatusHistory { OrderId = orderId, Status = "client_cancel", ChangedByUserId = userId });
 
-        // The stock goes back to the listing variant and its product variant (decision 5).
-        var items = await db.OrderItems.AsNoTracking().Where(i => i.OrderId == orderId).ToListAsync(cancellationToken).ConfigureAwait(false);
-        foreach (var item in items)
-        {
-            var (variantId, quantity) = (item.ProviderListingVariantId, item.Quantity);
-            await db.ProviderListingVariants.Where(v => v.Id == variantId)
-                .ExecuteUpdateAsync(s => s.SetProperty(v => v.Quantity, v => v.Quantity + quantity), cancellationToken).ConfigureAwait(false);
-            var productVariantId = await db.ProviderListingVariants.Where(v => v.Id == variantId).Select(v => v.ProductVariantId)
-                .FirstAsync(cancellationToken).ConfigureAwait(false);
-            await db.ProductVariants.IgnoreQueryFilters().Where(v => v.Id == productVariantId)
-                .ExecuteUpdateAsync(s => s.SetProperty(v => v.Quantity, v => v.Quantity + quantity), cancellationToken).ConfigureAwait(false);
-        }
-
-        await RefundAsync(orderId, userId, cancellationToken).ConfigureAwait(false);
+        await OrderMoney.ReleaseAsync(db, orderId, userId, "client_cancel", cancellationToken).ConfigureAwait(false);
         await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
         await transaction.CommitAsync(cancellationToken).ConfigureAwait(false);
 
@@ -161,7 +148,7 @@ public sealed class ClientOrderHandlers(IAppDb db, TimeProvider clock) :
         }
 
         var f = request.Filter;
-        var query = Dated(db.Orders.AsNoTracking().Where(o => o.UserId == key), f);
+        var query = OrderQueries.Dated(clock, db.Orders.AsNoTracking().Where(o => o.UserId == key), f);
         if (PhpInput.Truthy(f.PayType))
         {
             var payType = f.PayType;
@@ -170,7 +157,7 @@ public sealed class ClientOrderHandlers(IAppDb db, TimeProvider clock) :
 
         if (PhpInput.Truthy(f.Status))
         {
-            query = Exact(query, f.Status!);
+            query = OrderQueries.Exact(query, f.Status!);
         }
 
         if (PhpInput.Truthy(f.UserId))
@@ -179,9 +166,9 @@ public sealed class ClientOrderHandlers(IAppDb db, TimeProvider clock) :
             query = query.Where(o => o.UserId == userId);
         }
 
-        query = Provider(query, f);
+        query = OrderQueries.Provider(query, f);
         var total = await query.LongCountAsync(cancellationToken).ConfigureAwait(false);
-        var orders = await Page(query, f.Page).ToListAsync(cancellationToken).ConfigureAwait(false);
+        var orders = await OrderQueries.Page(query, f.Page).ToListAsync(cancellationToken).ConfigureAwait(false);
         var views = new List<ClientOrderView>();
         foreach (var order in orders)
         {
@@ -192,104 +179,4 @@ public sealed class ClientOrderHandlers(IAppDb db, TimeProvider clock) :
         var profit = await db.Orders.Where(o => o.UserId == key).SumAsync(o => o.AppPrice, cancellationToken).ConfigureAwait(false);
         return new DashboardOrderPage(views, total, f.Page, profit);
     }
-
-    /// <summary>
-    /// Decision 4 (R-01 §7.6/§8.4): every captured allocation of the order not yet refunded is refunded to the client's wallet
-    /// as a <c>charge</c>; nothing was captured, nothing is credited.
-    /// </summary>
-    private async Task RefundAsync(long orderId, long userId, CancellationToken cancellationToken)
-    {
-        var allocations = await db.PaymentAllocations.AsNoTracking().Where(a => a.OrderId == orderId)
-            .Join(db.Payments.Where(p => p.Status == "captured"), a => a.PaymentId, p => p.Id, (a, p) => a)
-            .Where(a => !db.Refunds.Any(r => r.PaymentAllocationId == a.Id))
-            .OrderBy(a => a.Id).ToListAsync(cancellationToken).ConfigureAwait(false);
-        if (allocations.Count == 0)
-        {
-            return;
-        }
-
-        var wallet = await db.Wallets.AsNoTracking().FirstOrDefaultAsync(w => w.UserId == userId, cancellationToken).ConfigureAwait(false);
-        if (wallet is null)
-        {
-            wallet = new Wallet { UserId = userId };
-            db.Wallets.Add(wallet);
-            await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
-        }
-
-        var walletId = wallet.Id;
-        foreach (var allocation in allocations)
-        {
-            // An atomic credit: a concurrent wallet movement is never overwritten.
-            var amount = allocation.Amount;
-            await db.Wallets.Where(w => w.Id == walletId).ExecuteUpdateAsync(s => s.SetProperty(w => w.Balance, w => w.Balance + amount), cancellationToken)
-                .ConfigureAwait(false);
-            var after = await db.Wallets.AsNoTracking().Where(w => w.Id == walletId).Select(w => w.Balance).FirstAsync(cancellationToken).ConfigureAwait(false);
-            db.Refunds.Add(new Refund
-            {
-                PaymentId = allocation.PaymentId,
-                PaymentAllocationId = allocation.Id,
-                OrderId = orderId,
-                Amount = amount,
-                Reason = "client_cancel",
-                Status = "succeeded",
-                OperationKey = string.Create(CultureInfo.InvariantCulture, $"cancel:{orderId}:{allocation.Id}"),
-            });
-            db.WalletTransactions.Add(new WalletTransaction
-            {
-                UserId = userId,
-                WalletId = walletId,
-                Type = "charge",
-                BalanceBefore = after - amount,
-                BalanceAfter = after,
-                Amount = amount,
-                OrderId = orderId,
-                PaymentId = allocation.PaymentId,
-            });
-        }
-    }
-
-    /// <summary>A route id; a non-numeric one finds nothing (Laravel's <c>firstOrFail</c> 404).</summary>
-    private static long Key(string id) => long.TryParse(id, NumberStyles.None, CultureInfo.InvariantCulture, out var parsed) ? parsed : -1;
-
-    private static IQueryable<Order> Exact(IQueryable<Order> query, string status) => query.Where(o => o.Status == status);
-
-    private static IQueryable<Order> Provider(IQueryable<Order> query, OrderFilter f)
-    {
-        if (!PhpInput.Truthy(f.ProviderId))
-        {
-            return query;
-        }
-
-        var providerId = PhpInput.IntVal(f.ProviderId!);
-        return query.Where(o => o.ProviderUserId == providerId);
-    }
-
-    /// <summary>
-    /// <c>whereDate(created_at) &gt;= from_date</c> and <c>&lt;= to_date ?? today</c>, in Riyadh days. MySQL reads an unreadable
-    /// date as <c>0000-00-00</c>: as <c>from_date</c> it bounds nothing, as <c>to_date</c> it matches nothing (decision 2).
-    /// </summary>
-    private IQueryable<Order> Dated(IQueryable<Order> query, OrderFilter f)
-    {
-        if (!PhpInput.Truthy(f.FromDate))
-        {
-            return query;
-        }
-
-        var today = TimeZoneInfo.ConvertTimeFromUtc(clock.GetUtcNow().UtcDateTime, CouponHandlers.Riyadh).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
-        if (Day(f.ToDate ?? today) is not { } to)
-        {
-            return query.Where(o => false);
-        }
-
-        var (start, end) = (Day(f.FromDate!) is { } from ? Utc(from) : DateTime.MinValue, Utc(to.AddDays(1)));
-        return query.Where(o => o.CreatedAt >= start && o.CreatedAt < end);
-    }
-
-    private static DateOnly? Day(string value) =>
-        DateTime.TryParse(value, CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsed) ? DateOnly.FromDateTime(parsed) : null;
-
-    private static DateTime Utc(DateOnly day) => TimeZoneInfo.ConvertTimeToUtc(day.ToDateTime(TimeOnly.MinValue), CouponHandlers.Riyadh);
-
-    private static IQueryable<Order> Page(IQueryable<Order> query, int page) =>
-        query.OrderByDescending(o => o.CreatedAt).ThenByDescending(o => o.Id).Skip((page - 1) * OrderFilter.PerPage).Take(OrderFilter.PerPage);
 }

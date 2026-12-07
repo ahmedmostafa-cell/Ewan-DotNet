@@ -48,7 +48,9 @@ internal static class ClientOrderLoader
             return new ClientOrderLine(i, listing.Variants.Single(v => v.Id == i.ProviderListingVariantId), listing, rate);
         }).ToList();
 
-        var history = (await db.OrderStatusHistory.AsNoTracking().Where(h => h.OrderId == order.Id).Select(h => h.Status).ToListAsync(cancellationToken).ConfigureAwait(false))
+        // The timeline marks done what Laravel's order_status_times holds: the client's own steps (S-045 decision 6).
+        var (orderId, clientId) = (order.Id, order.UserId);
+        var history = (await db.OrderStatusHistory.AsNoTracking().Where(h => h.OrderId == orderId && h.ChangedByUserId == clientId).Select(h => h.Status).ToListAsync(cancellationToken).ConfigureAwait(false))
             .ToHashSet(StringComparer.Ordinal);
         // An address deleted since (orders.address_id is set null) prints null.
         var addressId = order.AddressId;
