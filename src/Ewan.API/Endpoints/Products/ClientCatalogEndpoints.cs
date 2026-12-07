@@ -467,7 +467,7 @@ public static class ClientCatalogEndpoints
     }
 
     /// <summary>The variant's first own image (<c>productDetail-&gt;media()-&gt;take(1)</c>); none when the variant is gone.</summary>
-    private static PhpMap VariantMedia(ClientVariantView v, string root, IPublicDisk disk) =>
+    internal static PhpMap VariantMedia(ClientVariantView v, string root, IPublicDisk disk) =>
         ProviderProductEndpoints.Media((v.Variant?.Images ?? []).Take(1), root, disk);
 
     /// <summary>Client <c>User/SimpleProviderResource</c>; null for a missing user.</summary>
@@ -482,7 +482,7 @@ public static class ClientCatalogEndpoints
     private static string UserAvatar(User user, string root, IPublicDisk disk) =>
         user.AvatarFile is { } avatar ? disk.Url("images/user/" + avatar, root) : root + Avatar;
 
-    private static string StoreImage(Provider store, string root, IPublicDisk disk) =>
+    internal static string StoreImage(Provider store, string root, IPublicDisk disk) =>
         store.ImageFile is { } image ? disk.Url("images/providers/" + image, root) : root + Avatar;
 
     private static PhpJsonResult Page(ClientListingPage page, HttpContext http, RequestLocale locale, IPublicDisk disk, string? message)

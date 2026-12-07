@@ -460,7 +460,10 @@
     {
       "id": "route:DELETE /api/client/carts",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-041/carts/carts",
+        "test:CartEndpointTests.Guests_fill_change_and_empty_their_own_cart"
+      ],
       "owner": "S-041",
       "source": "Api/Client/Cart/CartController@deleteAllCart",
       "description": "DELETE /api/client/carts behaves as Laravel (all branches)"
@@ -468,7 +471,10 @@
     {
       "id": "route:DELETE /api/client/carts/{item_id}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-041/carts/carts",
+        "test:CartEndpointTests.Guests_fill_change_and_empty_their_own_cart"
+      ],
       "owner": "S-041",
       "source": "Api/Client/Cart/CartController@deleteItem",
       "description": "DELETE /api/client/carts/{item_id} behaves as Laravel (all branches)"
@@ -1013,7 +1019,10 @@
     {
       "id": "route:GET /api/client/carts",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-041/carts/carts",
+        "test:CartEndpointTests.Users_cart_is_priced_by_address_coupon_and_settings"
+      ],
       "owner": "S-041",
       "source": "Api/Client/Cart/CartController@index",
       "description": "GET /api/client/carts behaves as Laravel (all branches)"
@@ -2922,7 +2931,11 @@
     {
       "id": "route:POST /api/client/carts",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-041/carts/carts",
+        "test:CartEndpointTests.Guests_fill_change_and_empty_their_own_cart",
+        "test:CartEndpointTests.Users_cart_is_priced_by_address_coupon_and_settings"
+      ],
       "owner": "S-041",
       "source": "Api/Client/Cart/CartController@store",
       "description": "POST /api/client/carts behaves as Laravel (all branches)"
@@ -2930,7 +2943,10 @@
     {
       "id": "route:POST /api/client/carts/reorder/{order_id}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-041/carts/carts",
+        "test:CartEndpointTests.Reorder_replaces_the_users_cart_with_the_orders_lines"
+      ],
       "owner": "S-041",
       "source": "Api/Client/Cart/CartController@reOrder",
       "description": "POST /api/client/carts/reorder/{order_id} behaves as Laravel (all branches)"
@@ -3974,7 +3990,11 @@
     {
       "id": "route:PUT /api/client/carts/update_count",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-041/carts/carts",
+        "test:CartEndpointTests.Guests_fill_change_and_empty_their_own_cart",
+        "test:CartEndpointTests.Users_cart_is_priced_by_address_coupon_and_settings"
+      ],
       "owner": "S-041",
       "source": "Api/Client/Cart/CartController@cartProductCount",
       "description": "PUT /api/client/carts/update_count behaves as Laravel (all branches)"

@@ -37,6 +37,17 @@ public sealed class LaravelValidatorTests
     }
 
     [Fact]
+    public async Task Required_if_compares_null_and_booleans_strictly_and_other_values_loosely()
+    {
+        (await Errors([], ("t", "nullable|required_if:u,null"))).Should().ContainSingle().Which.Should().EndWith("is empty.", "S-041: a guest without a user_id");
+        (await Errors(new() { ["u"] = 5L }, ("t", "nullable|required_if:u,null"))).Should().BeEmpty();
+        (await Errors(new() { ["u"] = true }, ("t", "required_if:u,true"))).Should().ContainSingle();
+        (await Errors(new() { ["u"] = false }, ("t", "required_if:u,false"))).Should().ContainSingle();
+        (await Errors(new() { ["u"] = false }, ("t", "required_if:u,true,0"))).Should().BeEmpty("a boolean other matches only true/false");
+        (await Errors(new() { ["u"] = 1L }, ("t", "required_if:u,1"), ("v", "required_if:u,2"))).Should().ContainSingle().Which.Should().StartWith("t:");
+    }
+
+    [Fact]
     public async Task Non_implicit_rules_skip_absent_blank_and_nullable_null_values()
     {
         (await Errors([], ("short_name", "string"))).Should().BeEmpty("absent");
