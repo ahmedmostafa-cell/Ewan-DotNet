@@ -155,6 +155,9 @@ public class Order : Entity
 
     public decimal AppPercentage { get; set; }
 
+    /// <summary>Laravel's <c>order_prices.app_price</c>: (the app percentage setting, else 1)% of the total, at checkout (S-043).</summary>
+    public decimal AppPrice { get; set; }
+
     public decimal Total { get; set; }
 
     public decimal? Distance { get; set; }

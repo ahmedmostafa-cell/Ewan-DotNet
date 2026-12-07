@@ -348,7 +348,7 @@ public sealed class CartHandlers(IAppDb db, ISettings settings, IMediator mediat
     }
 
     /// <summary><c>CouponPrice</c>: a value, or a capped percentage of the lines when the coupon applies to all of them.</summary>
-    private static double CouponPrice(Coupon coupon, double subTotal)
+    internal static double CouponPrice(Coupon coupon, double subTotal)
     {
         var amount = (double)coupon.DiscountAmount;
         if (coupon.DiscountType == "value")
@@ -361,7 +361,7 @@ public sealed class CartHandlers(IAppDb db, ISettings settings, IMediator mediat
     }
 
     /// <summary>The line price: the offer price (<c>price_after_data</c>, 0 when unset) on offer, else the price.</summary>
-    private static double UnitPrice(ClientVariantView variant) =>
+    internal static double UnitPrice(ClientVariantView variant) =>
         variant.IsOffer ? (double)variant.PriceAfter.GetValueOrDefault() : (double)variant.Price;
 
     /// <summary>

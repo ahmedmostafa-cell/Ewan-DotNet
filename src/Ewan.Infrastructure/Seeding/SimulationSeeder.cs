@@ -744,6 +744,7 @@ public sealed class SimulationSeeder
                 order.ItemsTotal = totals.ItemsTotal;
                 order.VatPrice = totals.VatPrice;
                 order.Total = totals.Total;
+                order.AppPrice = Math.Round(AppPercentage * totals.Total / 100, 2, MidpointRounding.AwayFromZero);
                 ApplyLifecycle(order, created);
                 order.IsPayment = (online && !abandoned) || (!online && order.DeliveredAt != null) ? "paid" : "not_paid";
                 checkout.Orders.Add(order);

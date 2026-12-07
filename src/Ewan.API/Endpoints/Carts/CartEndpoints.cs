@@ -111,7 +111,7 @@ public static class CartEndpoints
                 ("items", Php.List(answer.Lines.Select(line => (object?)Php.Obj(
                     ("id", line.Id),
                     ("quantity", (double)line.Quantity),
-                    ("product_detail", Detail(line, catalog, code, root, disk)),
+                    ("product_detail", Detail(line.Variant, line.Listing, catalog, code, root, disk)),
                     ("total_price", line.Total))))))),
             ("status", "success"),
             ("message", message),
@@ -135,15 +135,14 @@ public static class CartEndpoints
         ("image", ClientCatalogEndpoints.StoreImage(store, root, disk)));
 
     /// <summary>Client <c>Product/SimpleProductDetailResource</c>.</summary>
-    private static PhpMap Detail(CartLine line, ClientCatalog catalog, string code, string root, IPublicDisk disk)
+    internal static PhpMap Detail(ClientVariantView v, ClientListingView listing, ClientCatalog catalog, string code, string root, IPublicDisk disk)
     {
-        var v = line.Variant;
         var color = v.Variant?.ColorId is { } colorId ? catalog.Data.Colors.GetValueOrDefault(colorId) : null;
         var size = v.Variant?.SizeId is { } sizeId ? catalog.Data.Sizes.GetValueOrDefault(sizeId) : null;
         return Php.Obj(
             ("id", v.Id),
             ("quantity", (double)v.Quantity),
-            ("name", line.Listing.Product is { } product ? PhpInput.Text(product.Text(code).Name) : null),
+            ("name", listing.Product is { } product ? PhpInput.Text(product.Text(code).Name) : null),
             ("price", (double)v.Price),
             ("is_offer", v.IsOffer),
             ("percentage", (double)v.Percentage.GetValueOrDefault()),
