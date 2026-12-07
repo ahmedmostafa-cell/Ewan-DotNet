@@ -37,8 +37,15 @@ public sealed class CheckoutEndpointTests(ClientAuthFixture api) : IClassFixture
         var saudi = await db.Countries.FirstAsync(c => c.PhoneCode == "966", Ct);
         var user = new User
         {
-            AccountType = AccountTypes.Provider, FullName = "Checkout " + phone, Email = "co" + phone + "@ewan.test", PhoneCode = "966", Phone = phone,
-            Password = LaravelPasswordHasher.Hash(Password), IsActive = true, PhoneVerifiedAt = DateTime.UtcNow, CountryId = saudi.Id,
+            AccountType = AccountTypes.Provider,
+            FullName = "Checkout " + phone,
+            Email = "co" + phone + "@ewan.test",
+            PhoneCode = "966",
+            Phone = phone,
+            Password = LaravelPasswordHasher.Hash(Password),
+            IsActive = true,
+            PhoneVerifiedAt = DateTime.UtcNow,
+            CountryId = saudi.Id,
             Provider = store ? new Provider { StoreName = "Checkout " + phone, PhoneCode = "966", Phone = phone, RegisterCompleteStep = 2, Lat = lat, Lng = lng } : null,
         };
         db.Users.Add(user);
@@ -56,7 +63,11 @@ public sealed class CheckoutEndpointTests(ClientAuthFixture api) : IClassFixture
 
         var (_, body) = await api.PostAsync("/api/provider/login", new JsonObject
         {
-            ["phone"] = phone, ["password"] = Password, ["country_id"] = 1, ["device_token"] = "co-" + phone, ["type"] = "android",
+            ["phone"] = phone,
+            ["password"] = Password,
+            ["country_id"] = 1,
+            ["device_token"] = "co-" + phone,
+            ["type"] = "android",
         });
         return (user.Id, (body["data"]?["token"] ?? body["token"])!.GetValue<string>());
     }
@@ -85,7 +96,8 @@ public sealed class CheckoutEndpointTests(ClientAuthFixture api) : IClassFixture
         {
             var listing = new ProviderListing
             {
-                ProviderUserId = owner, ProductId = p.Id,
+                ProviderUserId = owner,
+                ProductId = p.Id,
                 Variants = { new ProviderListingVariant { ProductVariantId = p.Variants[0].Id, Quantity = stock, Price = price, PriceAfter = offer, IsOffer = offer is not null } },
             };
             db.ProviderListings.Add(listing);
@@ -99,7 +111,15 @@ public sealed class CheckoutEndpointTests(ClientAuthFixture api) : IClassFixture
         await db.SaveChangesAsync(Ct);
         Address Place(long user, long? city) => new()
         {
-            UserId = user, IsDefault = true, Lat = 24.8m, Lng = 46.7m, CityId = city, FullName = "Buyer", Name = "Place", PhoneCode = "966", Phone = Phone(3),
+            UserId = user,
+            IsDefault = true,
+            Lat = 24.8m,
+            Lng = 46.7m,
+            CityId = city,
+            FullName = "Buyer",
+            Name = "Place",
+            PhoneCode = "966",
+            Phone = Phone(3),
         };
         var (home, noShip, noCity, elsewhere) = (Place(buyer, ships.Id), Place(buyer, none.Id), Place(buyer, null), Place(other, ships.Id));
         db.Addresses.AddRange(home, noShip, noCity, elsewhere);
@@ -138,7 +158,13 @@ public sealed class CheckoutEndpointTests(ClientAuthFixture api) : IClassFixture
     {
         var coupon = new Coupon
         {
-            Code = code, DiscountType = "percentage", DiscountAmount = 10, MaxDiscount = 50, MaxUsedNum = 5, StartAt = DateTime.UtcNow.AddDays(-1), EndAt = DateTime.UtcNow.AddDays(1),
+            Code = code,
+            DiscountType = "percentage",
+            DiscountAmount = 10,
+            MaxDiscount = 50,
+            MaxUsedNum = 5,
+            StartAt = DateTime.UtcNow.AddDays(-1),
+            EndAt = DateTime.UtcNow.AddDays(1),
         };
         change?.Invoke(coupon);
         await using var db = api.CreateContext();

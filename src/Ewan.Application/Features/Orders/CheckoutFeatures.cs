@@ -273,8 +273,18 @@ public sealed class CheckoutHandlers(IAppDb db, ISettings settings, IMediator me
         var note = body.Value("note");
         var snapshot = JsonSerializer.Serialize(new
         {
-            address.Id, address.Name, address.FullName, address.PhoneCode, address.Phone, address.Lat, address.Lng, address.CountryId, address.CityId,
-            address.LocationDescription, address.PostalCode, address.Note,
+            address.Id,
+            address.Name,
+            address.FullName,
+            address.PhoneCode,
+            address.Phone,
+            address.Lat,
+            address.Lng,
+            address.CountryId,
+            address.CityId,
+            address.LocationDescription,
+            address.PostalCode,
+            address.Note,
         });
 
         var orders = new List<Order>();
@@ -299,17 +309,34 @@ public sealed class CheckoutHandlers(IAppDb db, ISettings settings, IMediator me
             var total = Math.Max(items - discount, 0) + shipping + vat;
             var order = new Order
             {
-                CheckoutId = checkout.Id, UserId = checkout.UserId, ProviderUserId = group.Key, AddressId = address.Id, AddressData = snapshot, PayType = payType,
-                ItemsTotal = items, Discount = OrderMath.Round(discount), ShippingPrice = OrderMath.Round(shipping), VatPercentage = vatPercentage, VatPrice = OrderMath.Round(vat),
-                AppPercentage = appPercentage, Total = OrderMath.Round(total), AppPrice = OrderMath.Round(appRate * total / 100), Distance = OrderMath.Round(distance),
-                Notes = note is null ? null : PhpInput.Text(note), ReceiptCode = ReceiptCode(),
+                CheckoutId = checkout.Id,
+                UserId = checkout.UserId,
+                ProviderUserId = group.Key,
+                AddressId = address.Id,
+                AddressData = snapshot,
+                PayType = payType,
+                ItemsTotal = items,
+                Discount = OrderMath.Round(discount),
+                ShippingPrice = OrderMath.Round(shipping),
+                VatPercentage = vatPercentage,
+                VatPrice = OrderMath.Round(vat),
+                AppPercentage = appPercentage,
+                Total = OrderMath.Round(total),
+                AppPrice = OrderMath.Round(appRate * total / 100),
+                Distance = OrderMath.Round(distance),
+                Notes = note is null ? null : PhpInput.Text(note),
+                ReceiptCode = ReceiptCode(),
             };
             foreach (var line in group)
             {
                 order.Items.Add(new OrderItem
                 {
-                    ProviderListingVariantId = line.Variant.Id, MainPrice = line.Variant.Price, HaveOffer = line.Variant.IsOffer,
-                    Price = line.Unit, Quantity = line.Item.Quantity, TotalPrice = line.Total,
+                    ProviderListingVariantId = line.Variant.Id,
+                    MainPrice = line.Variant.Price,
+                    HaveOffer = line.Variant.IsOffer,
+                    Price = line.Unit,
+                    Quantity = line.Item.Quantity,
+                    TotalPrice = line.Total,
                 });
             }
 
@@ -338,8 +365,15 @@ public sealed class CheckoutHandlers(IAppDb db, ISettings settings, IMediator me
         var after = await db.Wallets.AsNoTracking().Where(w => w.Id == walletId).Select(w => w.Balance).FirstAsync(cancellationToken).ConfigureAwait(false);
         var payment = new Payment
         {
-            Purpose = "checkout", CheckoutId = checkout.Id, UserId = userId, Method = "wallet", Amount = total, Status = "captured", Scope = "checkout",
-            IdempotencyKey = "checkout:" + checkout.Id.ToString(CultureInfo.InvariantCulture), CapturedAt = clock.GetUtcNow().UtcDateTime,
+            Purpose = "checkout",
+            CheckoutId = checkout.Id,
+            UserId = userId,
+            Method = "wallet",
+            Amount = total,
+            Status = "captured",
+            Scope = "checkout",
+            IdempotencyKey = "checkout:" + checkout.Id.ToString(CultureInfo.InvariantCulture),
+            CapturedAt = clock.GetUtcNow().UtcDateTime,
         };
         foreach (var order in orders)
         {
@@ -351,8 +385,14 @@ public sealed class CheckoutHandlers(IAppDb db, ISettings settings, IMediator me
         await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
         db.WalletTransactions.Add(new WalletTransaction
         {
-            UserId = userId, WalletId = walletId, Type = "withdrawal", BalanceBefore = after + total, BalanceAfter = after, Amount = total,
-            OrderId = orders[^1].Id, PaymentId = payment.Id,
+            UserId = userId,
+            WalletId = walletId,
+            Type = "withdrawal",
+            BalanceBefore = after + total,
+            BalanceAfter = after,
+            Amount = total,
+            OrderId = orders[^1].Id,
+            PaymentId = payment.Id,
         });
         return true;
     }
