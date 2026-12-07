@@ -238,7 +238,11 @@ public class OrderReturn : Entity
 
     public long UserId { get; set; }
 
+    /// <summary>Laravel <c>return_orders.text</c>.</summary>
     public string? Reason { get; set; }
+
+    /// <summary>Laravel <c>return_orders.emoji</c>: the client's 1–5 rating of the experience.</summary>
+    public int? Emoji { get; set; }
 
     /// <summary>pending, accepted, rejected, partially_accepted.</summary>
     public string Status { get; set; } = "pending";
@@ -257,6 +261,9 @@ public class ReturnItem : Entity
     public int Quantity { get; set; }
 
     public decimal ReturnedPrice { get; set; }
+
+    /// <summary>What acceptance credited for the line (Laravel <c>order_items.returned_price</c>; E3), null until accepted.</summary>
+    public decimal? AcceptedPrice { get; set; }
 
     /// <summary>pending, accepted, rejected.</summary>
     public string Status { get; set; } = "pending";

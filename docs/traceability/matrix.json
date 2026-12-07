@@ -2216,7 +2216,10 @@
     {
       "id": "route:GET /api/dashboard/return_orders",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-047/returns/returns",
+        "test:ReturnEndpointTests.Coupon_percentages_and_captured_money_bound_the_credit_and_the_dashboard_lists_returns"
+      ],
       "owner": "S-047",
       "source": "Api/Dashboard/Order/ReturnOrderController@index",
       "description": "GET /api/dashboard/return_orders behaves as Laravel (all branches)"
@@ -2224,7 +2227,10 @@
     {
       "id": "route:GET /api/dashboard/return_orders/{return_order}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-047/returns/returns",
+        "test:ReturnEndpointTests.Coupon_percentages_and_captured_money_bound_the_credit_and_the_dashboard_lists_returns"
+      ],
       "owner": "S-047",
       "source": "Api/Dashboard/Order/ReturnOrderController@show",
       "description": "GET /api/dashboard/return_orders/{return_order} behaves as Laravel (all branches)"
@@ -2734,7 +2740,10 @@
     {
       "id": "route:GET /api/provider/return_orders",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-047/returns/returns",
+        "test:ReturnEndpointTests.Decisions_restock_refund_captured_money_and_reverse_the_vendor_sale"
+      ],
       "owner": "S-047",
       "source": "Api/Provider/Order/ReturnOrderController@index",
       "description": "GET /api/provider/return_orders behaves as Laravel (all branches)"
@@ -2742,7 +2751,10 @@
     {
       "id": "route:GET /api/provider/return_orders/{id}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-047/returns/returns",
+        "test:ReturnEndpointTests.Decisions_restock_refund_captured_money_and_reverse_the_vendor_sale"
+      ],
       "owner": "S-047",
       "source": "Api/Provider/Order/ReturnOrderController@show",
       "description": "GET /api/provider/return_orders/{id} behaves as Laravel (all branches)"
@@ -3226,7 +3238,10 @@
     {
       "id": "route:POST /api/client/return_orders",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-047/returns/returns",
+        "test:ReturnEndpointTests.A_client_returns_lines_of_a_received_order_once"
+      ],
       "owner": "S-047",
       "source": "Api/Client/Order/ReturnOrderController@store",
       "description": "POST /api/client/return_orders behaves as Laravel (all branches)"
@@ -3672,7 +3687,11 @@
     {
       "id": "route:POST /api/provider/change_return_status/{item_id}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-047/returns/returns",
+        "test:ReturnEndpointTests.Decisions_restock_refund_captured_money_and_reverse_the_vendor_sale",
+        "test:ReturnEndpointTests.Coupon_percentages_and_captured_money_bound_the_credit_and_the_dashboard_lists_returns"
+      ],
       "owner": "S-047",
       "source": "Api/Provider/Order/ReturnOrderController@changeStatus",
       "description": "POST /api/provider/change_return_status/{item_id} behaves as Laravel (all branches)"
@@ -3723,7 +3742,10 @@
     {
       "id": "route:POST /api/provider/delete_return_order/{id}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-047/returns/returns",
+        "test:ReturnEndpointTests.Decisions_restock_refund_captured_money_and_reverse_the_vendor_sale"
+      ],
       "owner": "S-047",
       "source": "Api/Provider/Order/ReturnOrderController@delete",
       "description": "POST /api/provider/delete_return_order/{id} behaves as Laravel (all branches)"

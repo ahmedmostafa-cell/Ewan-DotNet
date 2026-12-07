@@ -21,7 +21,8 @@ public sealed record OrderFilter(string? FromDate, string? ToDate, string? Statu
 public sealed record ListClientOrders(long UserId, OrderFilter Filter) : IRequest<IReadOnlyList<ClientOrderSummary>>;
 
 /// <summary>A <c>SimpleOrderResource</c> row: the order and the first image of each line's product (decision 9).</summary>
-public sealed record ClientOrderSummary(Order Order, IReadOnlyList<ProductImageView> Media);
+/// <summary>A listed order, the first image of each line's product, and whether it has a return request (S-047).</summary>
+public sealed record ClientOrderSummary(Order Order, IReadOnlyList<ProductImageView> Media, bool Returned = false);
 
 /// <summary><c>GET client/orders/{id}</c>: the token user's order alone (decision 3).</summary>
 public sealed record ShowClientOrder(string Id, long UserId) : IRequest<ClientOrderView>;
@@ -78,9 +79,11 @@ public sealed class ClientOrderHandlers(IAppDb db, TimeProvider clock) :
         var first = (await db.ProductImages.AsNoTracking().Where(i => productIds.Contains(i.ProductId)).OrderBy(i => i.Id).ToListAsync(cancellationToken).ConfigureAwait(false))
             .GroupBy(i => i.ProductId)
             .ToDictionary(g => g.Key, g => g.First());
+        var returned = (await db.Returns.AsNoTracking().Where(r => ids.Contains(r.OrderId)).Select(r => r.OrderId).ToListAsync(cancellationToken).ConfigureAwait(false))
+            .ToHashSet();
         return orders.Select(o => new ClientOrderSummary(o, lines.Where(l => l.OrderId == o.Id && first.ContainsKey(l.ProductId))
             .Select(l => first[l.ProductId])
-            .Select(i => new ProductImageView(i.Id, i.ProductId, i.ProductVariantId, i.Option, i.File)).ToList())).ToList();
+            .Select(i => new ProductImageView(i.Id, i.ProductId, i.ProductVariantId, i.Option, i.File)).ToList(), returned.Contains(o.Id))).ToList();
     }
 
     public async ValueTask<ClientOrderView> Handle(ShowClientOrder request, CancellationToken cancellationToken)

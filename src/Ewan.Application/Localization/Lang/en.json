@@ -49,6 +49,7 @@
             "you_have_another_withdrawals_request_still_pending": "You have another pending withdrawal request, please wait for admin response",
             "quantity_bigger_that_order_quantity": "requested quantity bigger than order quantity",
             "cant_send_return_request_more_than_one_time": "cant send return request twice",
+            "the_order_can_be_returned_after_delivery": "the order can be returned only after it is delivered",
             "you_skipped_the_allowed_days_for_return": "you skipped the allowed days for return",
             "you_dont_have_permission_to_this_order": "you dont have permission to this order",
             "the_store_is_not_available_now": "store not available now",

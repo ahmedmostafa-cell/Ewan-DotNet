@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Ewan.Application.Features.Orders;
 
-/// <summary>The clients and providers printed on orders (S-045, S-046).</summary>
+/// <summary>The clients and providers printed on orders (S-045, S-046, S-047).</summary>
 internal static class OrderPeople
 {
     /// <summary>
@@ -26,5 +26,19 @@ internal static class OrderPeople
             .ToDictionary(c => c.Id, CountryView.From);
         return users.ToDictionary(u => u.Id, u => new ClientView(u.Id, u.FullName, u.Email, u.PhoneCode, u.Phone, u.AvatarFile,
             (u.AccountType == AccountTypes.Client ? asClient : asProvider).GetValueOrDefault(u.Id), u.AccountType, u.IsActive, countries.GetValueOrDefault(u.CountryId ?? 0)));
+    }
+
+    /// <summary>Each order alone, as the provider <c>OrderResource</c> prints it, with its client (a deleted client prints null).</summary>
+    internal static async Task<IReadOnlyList<ProviderOrderView>> ProviderViewsAsync(IAppDb db, IReadOnlyList<Order> orders, long viewerId, CancellationToken cancellationToken)
+    {
+        var people = await LoadAsync(db, orders.Select(o => o.UserId), cancellationToken).ConfigureAwait(false);
+        var views = new List<ProviderOrderView>();
+        foreach (var order in orders)
+        {
+            views.Add(new ProviderOrderView(await ClientOrderLoader.LoadAsync(db, [order], viewerId, cancellationToken).ConfigureAwait(false),
+                people.GetValueOrDefault(order.UserId)));
+        }
+
+        return views;
     }
 }

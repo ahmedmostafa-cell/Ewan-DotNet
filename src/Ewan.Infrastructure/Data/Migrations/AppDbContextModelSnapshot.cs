@@ -1699,6 +1699,10 @@ namespace Ewan.Infrastructure.Data.Migrations
                         .HasColumnType("datetime(6)")
                         .HasColumnName("created_at");
 
+                    b.Property<int?>("Emoji")
+                        .HasColumnType("int")
+                        .HasColumnName("emoji");
+
                     b.Property<long>("OrderId")
                         .HasColumnType("bigint")
                         .HasColumnName("order_id");
@@ -3095,6 +3099,11 @@ namespace Ewan.Infrastructure.Data.Migrations
                         .HasColumnName("id");
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<decimal?>("AcceptedPrice")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("accepted_price");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime(6)")
