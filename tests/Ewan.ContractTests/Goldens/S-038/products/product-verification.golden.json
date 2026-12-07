@@ -49,7 +49,7 @@
             "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
           },
           "is_pay_his_arrears": false,
-          "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZXdhbi50ZXN0L2FwaS9wcm92aWRlci92ZXJpZnkiLCJpYXQiOjE3OTY1OTMwODgsIm5iZiI6MTc5NjU5MzA4OCwianRpIjoiYVJLRHBoYXVzSzlaT3IwdSIsInN1YiI6IjEwIiwicHJ2IjoiMjNiZDVjODk0OWY2MDBhZGIzOWU3MDFjNDAwODcyZGI3YTU5NzZmNyJ9.SdtB5aMG8pbJZfCKG_ozNnLpB8Fnq-fZ0Qu54LUhFlE"
+          "token": "<jwt>"
         }
       },
       "sideEffects": []
@@ -78,7 +78,7 @@
             "phone_code": "966",
             "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
           },
-          "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZXdhbi50ZXN0L2FwaS9wcm92aWRlci9zZWNvbmRfc3RlcF9mb3JfcmVnaXN0ZXIiLCJpYXQiOjE3OTY1OTMwODgsIm5iZiI6MTc5NjU5MzA4OCwianRpIjoiaHc5WmROazZWbTJ3WXZHQyIsInN1YiI6IjEwIiwicHJ2IjoiMjNiZDVjODk0OWY2MDBhZGIzOWU3MDFjNDAwODcyZGI3YTU5NzZmNyJ9.11OVLI60D584fpYb91ZJwNSysQEC_1tgl4MWBZCS5Vk",
+          "token": "<jwt>",
           "is_pay_his_arrears": false,
           "is_allow_notification": true,
           "categories": [
@@ -390,8 +390,8 @@
             "rate_avg_for_client": 0,
             "code": "VER-S038",
             "deleted_at": null,
-            "created_at": "2026-12-06T21:38:09.000000Z",
-            "updated_at": "2026-12-06T21:38:09.000000Z",
+            "created_at": "2026-12-06T23:20:18.000000Z",
+            "updated_at": "2026-12-06T23:20:18.000000Z",
             "parent_id": null,
             "verification_status": "verified",
             "verification_date": null,
@@ -404,7 +404,7 @@
               "full_name": "Verify Flow",
               "email": "verify038@ewan.test",
               "email_verified_at": null,
-              "phone_verified_at": "2026-12-06T21:38:08.000000Z",
+              "phone_verified_at": "2026-12-06T23:20:17.000000Z",
               "phone_code": "966",
               "phone": "512870038",
               "whatsapp": null,
@@ -422,8 +422,8 @@
               "referral_code": null,
               "register_complete_step": 2,
               "deleted_at": null,
-              "created_at": "2026-12-06T21:38:08.000000Z",
-              "updated_at": "2026-12-06T21:38:08.000000Z",
+              "created_at": "2026-12-06T23:20:17.000000Z",
+              "updated_at": "2026-12-06T23:20:17.000000Z",
               "role_id": null,
               "locale": "en",
               "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
@@ -443,8 +443,8 @@
                 "rate_avg_for_client": 0,
                 "code": "VER-S038",
                 "deleted_at": null,
-                "created_at": "2026-12-06T21:38:09.000000Z",
-                "updated_at": "2026-12-06T21:38:09.000000Z",
+                "created_at": "2026-12-06T23:20:18.000000Z",
+                "updated_at": "2026-12-06T23:20:18.000000Z",
                 "parent_id": 5,
                 "verification_status": "pending",
                 "verification_date": null,
@@ -469,8 +469,8 @@
                     "rate_avg_for_client": 0,
                     "code": null,
                     "deleted_at": null,
-                    "created_at": "2026-12-06T21:38:09.000000Z",
-                    "updated_at": "2026-12-06T21:38:09.000000Z"
+                    "created_at": "2026-12-06T23:20:18.000000Z",
+                    "updated_at": "2026-12-06T23:20:18.000000Z"
                   }
                 ],
                 "categories": [
@@ -592,8 +592,8 @@
                 "rate_avg_for_client": 0,
                 "code": null,
                 "deleted_at": null,
-                "created_at": "2026-12-06T21:38:09.000000Z",
-                "updated_at": "2026-12-06T21:38:09.000000Z"
+                "created_at": "2026-12-06T23:20:18.000000Z",
+                "updated_at": "2026-12-06T23:20:18.000000Z"
               }
             ],
             "media": [],
@@ -645,8 +645,8 @@
             "rate_avg_for_client": 0,
             "code": "VER-S038",
             "deleted_at": null,
-            "created_at": "2026-12-06T21:38:09.000000Z",
-            "updated_at": "2026-12-06T21:38:09.000000Z",
+            "created_at": "2026-12-06T23:20:18.000000Z",
+            "updated_at": "2026-12-06T23:20:18.000000Z",
             "parent_id": 5,
             "verification_status": "pending",
             "verification_date": null,
@@ -700,8 +700,8 @@
             "rate_avg_for_client": 0,
             "code": "VER-S038",
             "deleted_at": null,
-            "created_at": "2026-12-06T21:38:09.000000Z",
-            "updated_at": "2026-12-06T21:38:09.000000Z",
+            "created_at": "2026-12-06T23:20:18.000000Z",
+            "updated_at": "2026-12-06T23:20:18.000000Z",
             "parent_id": 5,
             "verification_status": "pending",
             "verification_date": null,
@@ -714,7 +714,7 @@
               "full_name": "Verify Flow",
               "email": "verify038@ewan.test",
               "email_verified_at": null,
-              "phone_verified_at": "2026-12-06T21:38:08.000000Z",
+              "phone_verified_at": "2026-12-06T23:20:17.000000Z",
               "phone_code": "966",
               "phone": "512870038",
               "whatsapp": null,
@@ -732,8 +732,8 @@
               "referral_code": null,
               "register_complete_step": 2,
               "deleted_at": null,
-              "created_at": "2026-12-06T21:38:08.000000Z",
-              "updated_at": "2026-12-06T21:38:08.000000Z",
+              "created_at": "2026-12-06T23:20:17.000000Z",
+              "updated_at": "2026-12-06T23:20:17.000000Z",
               "role_id": null,
               "locale": "en",
               "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
@@ -751,8 +751,8 @@
               "rate_avg_for_client": 0,
               "code": "VER-S038",
               "deleted_at": null,
-              "created_at": "2026-12-06T21:38:09.000000Z",
-              "updated_at": "2026-12-06T21:38:09.000000Z",
+              "created_at": "2026-12-06T23:20:18.000000Z",
+              "updated_at": "2026-12-06T23:20:18.000000Z",
               "parent_id": null,
               "verification_status": "verified",
               "verification_date": null,
@@ -777,8 +777,8 @@
                   "rate_avg_for_client": 0,
                   "code": null,
                   "deleted_at": null,
-                  "created_at": "2026-12-06T21:38:09.000000Z",
-                  "updated_at": "2026-12-06T21:38:09.000000Z"
+                  "created_at": "2026-12-06T23:20:18.000000Z",
+                  "updated_at": "2026-12-06T23:20:18.000000Z"
                 }
               ],
               "categories": [
@@ -901,8 +901,8 @@
                 "rate_avg_for_client": 0,
                 "code": null,
                 "deleted_at": null,
-                "created_at": "2026-12-06T21:38:09.000000Z",
-                "updated_at": "2026-12-06T21:38:09.000000Z"
+                "created_at": "2026-12-06T23:20:18.000000Z",
+                "updated_at": "2026-12-06T23:20:18.000000Z"
               }
             ],
             "media": [],
@@ -1093,11 +1093,11 @@
             "rate_avg_for_client": 0,
             "code": "VER-S038",
             "deleted_at": null,
-            "created_at": "2026-12-06T21:38:09.000000Z",
-            "updated_at": "2026-12-06T21:38:12.000000Z",
+            "created_at": "2026-12-06T23:20:18.000000Z",
+            "updated_at": "2026-12-06T23:20:21.000000Z",
             "parent_id": 5,
             "verification_status": "rejected",
-            "verification_date": "2026-12-06T21:38:12.000000Z",
+            "verification_date": "2026-12-06T23:20:21.000000Z",
             "verification_comment": "Blurry photos",
             "verified_by": 1,
             "name": "Verify Product Revised",
@@ -1107,7 +1107,7 @@
               "full_name": "Verify Flow",
               "email": "verify038@ewan.test",
               "email_verified_at": null,
-              "phone_verified_at": "2026-12-06T21:38:08.000000Z",
+              "phone_verified_at": "2026-12-06T23:20:17.000000Z",
               "phone_code": "966",
               "phone": "512870038",
               "whatsapp": null,
@@ -1125,8 +1125,8 @@
               "referral_code": null,
               "register_complete_step": 2,
               "deleted_at": null,
-              "created_at": "2026-12-06T21:38:08.000000Z",
-              "updated_at": "2026-12-06T21:38:08.000000Z",
+              "created_at": "2026-12-06T23:20:17.000000Z",
+              "updated_at": "2026-12-06T23:20:17.000000Z",
               "role_id": null,
               "locale": "en",
               "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
@@ -1144,8 +1144,8 @@
               "rate_avg_for_client": 0,
               "code": "VER-S038",
               "deleted_at": null,
-              "created_at": "2026-12-06T21:38:09.000000Z",
-              "updated_at": "2026-12-06T21:38:09.000000Z",
+              "created_at": "2026-12-06T23:20:18.000000Z",
+              "updated_at": "2026-12-06T23:20:18.000000Z",
               "parent_id": null,
               "verification_status": "verified",
               "verification_date": null,
@@ -1170,8 +1170,8 @@
                   "rate_avg_for_client": 0,
                   "code": null,
                   "deleted_at": null,
-                  "created_at": "2026-12-06T21:38:09.000000Z",
-                  "updated_at": "2026-12-06T21:38:09.000000Z"
+                  "created_at": "2026-12-06T23:20:18.000000Z",
+                  "updated_at": "2026-12-06T23:20:18.000000Z"
                 }
               ],
               "categories": [
@@ -1294,8 +1294,8 @@
                 "rate_avg_for_client": 0,
                 "code": null,
                 "deleted_at": null,
-                "created_at": "2026-12-06T21:38:09.000000Z",
-                "updated_at": "2026-12-06T21:38:09.000000Z"
+                "created_at": "2026-12-06T23:20:18.000000Z",
+                "updated_at": "2026-12-06T23:20:18.000000Z"
               }
             ],
             "media": [],
@@ -1490,11 +1490,11 @@
             "rate_avg_for_client": 0,
             "code": "VER-S038",
             "deleted_at": null,
-            "created_at": "2026-12-06T21:38:09.000000Z",
-            "updated_at": "2026-12-06T21:38:13.000000Z",
+            "created_at": "2026-12-06T23:20:18.000000Z",
+            "updated_at": "2026-12-06T23:20:22.000000Z",
             "parent_id": null,
             "verification_status": "verified",
-            "verification_date": "2026-12-06T18:38:13.000000Z",
+            "verification_date": "2026-12-06T20:20:22.000000Z",
             "verification_comment": "Looks good",
             "verified_by": null,
             "name": "Verify Product Second",
@@ -1504,7 +1504,7 @@
               "full_name": "Verify Flow",
               "email": "verify038@ewan.test",
               "email_verified_at": null,
-              "phone_verified_at": "2026-12-06T21:38:08.000000Z",
+              "phone_verified_at": "2026-12-06T23:20:17.000000Z",
               "phone_code": "966",
               "phone": "512870038",
               "whatsapp": null,
@@ -1522,8 +1522,8 @@
               "referral_code": null,
               "register_complete_step": 2,
               "deleted_at": null,
-              "created_at": "2026-12-06T21:38:08.000000Z",
-              "updated_at": "2026-12-06T21:38:08.000000Z",
+              "created_at": "2026-12-06T23:20:17.000000Z",
+              "updated_at": "2026-12-06T23:20:17.000000Z",
               "role_id": null,
               "locale": "en",
               "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
@@ -1543,11 +1543,11 @@
                 "rate_avg_for_client": 0,
                 "code": "VER-S038",
                 "deleted_at": null,
-                "created_at": "2026-12-06T21:38:09.000000Z",
-                "updated_at": "2026-12-06T21:38:12.000000Z",
+                "created_at": "2026-12-06T23:20:18.000000Z",
+                "updated_at": "2026-12-06T23:20:21.000000Z",
                 "parent_id": 5,
                 "verification_status": "rejected",
-                "verification_date": "2026-12-06T21:38:12.000000Z",
+                "verification_date": "2026-12-06T23:20:21.000000Z",
                 "verification_comment": "Blurry photos",
                 "verified_by": 1,
                 "name": "Verify Product Revised",
@@ -1569,8 +1569,8 @@
                     "rate_avg_for_client": 0,
                     "code": null,
                     "deleted_at": null,
-                    "created_at": "2026-12-06T21:38:09.000000Z",
-                    "updated_at": "2026-12-06T21:38:09.000000Z"
+                    "created_at": "2026-12-06T23:20:18.000000Z",
+                    "updated_at": "2026-12-06T23:20:18.000000Z"
                   }
                 ],
                 "categories": [
@@ -1692,8 +1692,8 @@
                 "rate_avg_for_client": 0,
                 "code": null,
                 "deleted_at": null,
-                "created_at": "2026-12-06T21:38:09.000000Z",
-                "updated_at": "2026-12-06T21:38:09.000000Z"
+                "created_at": "2026-12-06T23:20:18.000000Z",
+                "updated_at": "2026-12-06T23:20:18.000000Z"
               }
             ],
             "media": [],
