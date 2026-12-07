@@ -797,4 +797,232 @@ public sealed class DashboardProductEndpointTests(ClientAuthFixture api) : IClas
             (await db.ProviderListings.CountAsync(l => l.ProductId == unlisted, Ct)).Should().Be(0, "no listing on the original: nothing to copy");
         }
     }
+
+    private const string Verification = "/api/v2/dashboard/verification";
+
+    private async Task<Notification[]> NoticesAsync(long user)
+    {
+        await using var db = api.CreateContext();
+        return await db.Notifications.Where(n => n.UserId == user).OrderBy(n => n.Id).ToArrayAsync(Ct);
+    }
+
+    [Fact]
+    [Trait("Category", "S038")]
+    public async Task Show_prints_the_raw_rows_and_the_pending_revisions_changes()
+    {
+        var token = await AdminAsync();
+        var c = await CatalogAsync();
+        var owner = await ProviderUserAsync();
+        var original = await RawAsync(owner.Id, $"VS-{c.N}", "verified", c.Lamps, features: "{\"1\":2}");
+        var revision = await RawAsync(owner.Id, $"VS-{c.N}-R", "pending", c.Novels, revisionOf: original, active: false, features: "not json");
+        var rejected = await RawAsync(owner.Id, $"VS-{c.N}-X", "rejected", c.Lamps, revisionOf: original);
+        await using (var db = api.CreateContext())
+        {
+            var variant = await db.ProductVariants.SingleAsync(v => v.ProductId == revision, Ct);
+            (variant.Price, variant.OfferPrice, variant.LimitNum) = (12, 5, 2);
+            db.Set<ProductTranslation>().Add(new ProductTranslation { ProductId = revision, Locale = "ar", Name = "مراجعة", Desc = "وصف" });
+            db.ProductImages.AddRange(
+                new ProductImage { ProductId = original, Option = "product", File = "a.png" },
+                new ProductImage { ProductId = revision, Option = "product", File = "b.png" },
+                new ProductImage { ProductId = original, Option = "size_guide", File = "g.png" },
+                new ProductImage { ProductId = revision, Option = "size_guide", File = "g.png" });
+            var user = await db.Users.SingleAsync(u => u.Id == owner.Id, Ct);
+            (user.AvatarFile, user.ResetCode, user.VerifiedCode) = ("me.png", "4321", "1234");
+            await db.SaveChangesAsync(Ct);
+        }
+
+        var (status, body) = await api.SendAsync(HttpMethod.Get, $"{Verification}/products/{original}", token: token);
+        status.Should().Be(HttpStatusCode.OK, body.ToJsonString());
+        var data = body["data"]!;
+        var product = data["product"]!;
+        (product["provider_id"]!.GetValue<long>(), product["is_active"]!.GetValue<bool>(), product["parent"], data["is_child"]!.GetValue<bool>(), data["has_pending_children"]!.GetValue<bool>())
+            .Should().Be((owner.Id, true, (JsonNode?)null, false, true));
+        product["provider"]!["avatar"]!.GetValue<string>().Should().EndWith("/images/user/me.png");
+        (product["provider"]!["register_complete_step"]!.GetValue<long>(), product["provider"]!["reset_code"], product["provider"]!["verified_code"],
+            product["provider"]!["is_admin_active_user"]!.GetValue<long>()).Should().Be((2L, (JsonNode?)null, (JsonNode?)null, 0L), "the one-time codes are never printed");
+        product["children"]!.AsArray().Select(x => x!["id"]!.GetValue<long>()).Should().Equal(revision, rejected);
+        product["children"]![0]!.AsObject().Select(p => p.Key).Should().NotContain("media");
+        product["product_details"]![0]!["features"]!["1"]!.GetValue<long>().Should().Be(2);
+        product["children"]![0]!["product_details"]![0]!["features"].Should().BeNull("invalid JSON decodes to null");
+        product["categories"]![0]!["pivot"]!["product_id"]!.GetValue<long>().Should().Be(original);
+        product["media"]!.AsArray().Select(m => m!["media"]!.GetValue<string>()).Should().Equal("a.png", "g.png");
+        data["pending_child"]!["id"]!.GetValue<long>().Should().Be(revision);
+
+        var changes = data["changes"]!.AsObject();
+        changes.Select(g => g.Key).Should().Equal("basic_info", "pricing", "inventory", "categorization", "media");
+        changes["basic_info"]!["fields"]!.AsArray().Select(f => f!["field"]!.GetValue<string>()).Should().Equal("ar.name", "en.name", "ar.desc", "en.desc", "code", "is_active");
+        changes["basic_info"]!["fields"]![0]!["old_value"].Should().BeNull("the original has no Arabic text");
+        changes["pricing"]!["fields"]!.AsArray().Select(f => (f!["field"]!.GetValue<string>(), f["new_value"]!.GetValue<decimal>())).Should().Equal(("price", 12m), ("offer_price", 5m));
+        (changes["inventory"]!["fields"]![0]!["field"]!.GetValue<string>(), changes["inventory"]!["fields"]![0]!["old_value"]).Should().Be(("limit_num", (JsonNode?)null));
+        changes["categorization"]!["fields"]![0]!["new_value"]!.AsArray().Select(n => n!.GetValue<string>()).Should().Equal($"DashNovels{c.N}");
+        var images = changes["media"]!["fields"]!.AsArray();
+        images.Should().ContainSingle("the size guides share a file name").Which!["new_value"]![0]!.GetValue<string>().Should().EndWith($"/images/products/{revision}/b.png");
+
+        // The revision: its parent (with media) is shown, it has no changes of its own; Arabic texts it lacks read null.
+        (status, body) = await api.SendAsync(HttpMethod.Get, $"{Verification}/products/{rejected}", token: token, locale: "ar");
+        status.Should().Be(HttpStatusCode.OK);
+        (body["data"]!["is_child"]!.GetValue<bool>(), body["data"]!["product"]!["parent"]!["id"]!.GetValue<long>(), body["data"]!["product"]!["name"], body["data"]!["pending_child"])
+            .Should().Be((true, original, (JsonNode?)null, (JsonNode?)null));
+        body["data"]!["changes"]!.ToJsonString().Should().Be("[]");
+        body["data"]!["product"]!["parent"]!["media"]!.AsArray().Should().HaveCount(2);
+        (await api.SendAsync(HttpMethod.Get, $"{Verification}/products/999999999", token: token)).Status.Should().Be(HttpStatusCode.NotFound);
+        (await api.SendAsync(HttpMethod.Get, $"{Verification}/products/{original}", token: await ProviderTokenAsync(owner))).Status
+            .Should().Be(HttpStatusCode.Forbidden, "decision 9 of S-037: products.show");
+    }
+
+    [Fact]
+    [Trait("Category", "S038")]
+    public async Task Show_skips_pricing_without_variants_and_compares_size_guides_by_file()
+    {
+        var token = await AdminAsync();
+        var c = await CatalogAsync();
+        var client = await ProviderUserAsync(store: false);
+        var bare = await RawAsync(client.Id, $"VB-{c.N}", "verified", c.Lamps, variant: false);
+        var priced = await RawAsync(client.Id, $"VB-{c.N}", "pending", c.Lamps, revisionOf: bare);
+        var plain = await RawAsync(null, $"VP-{c.N}", "verified", c.Lamps);
+        await using (var db = api.CreateContext())
+        {
+            // A category without an Arabic text, a product without a code.
+            var category = NewCategory($"VCat{c.N}", c.Gadgets);
+            category.Translations.RemoveAll(t => t.Locale == "ar");
+            db.Categories.Add(category);
+            await db.SaveChangesAsync(Ct);
+            db.ProductCategories.Add(new ProductCategory { ProductId = plain, CategoryId = category.Id });
+            (await db.Products.SingleAsync(p => p.Id == plain, Ct)).Code = null;
+            await db.SaveChangesAsync(Ct);
+        }
+
+        var unpriced = await RawAsync(null, $"VP-{c.N}", "pending", c.Lamps, revisionOf: plain, variant: false);
+        await using (var db = api.CreateContext())
+        {
+            // Neither has a code: unchanged.
+            (await db.Products.SingleAsync(p => p.Id == priced, Ct)).Code = null;
+            (await db.Products.SingleAsync(p => p.Id == bare, Ct)).Code = null;
+            db.ProductImages.AddRange(
+                new ProductImage { ProductId = bare, Option = "size_guide", File = "g1.png" },
+                new ProductImage { ProductId = priced, Option = "size_guide", File = "g2.png" });
+            await db.SaveChangesAsync(Ct);
+        }
+
+        var (_, body) = await api.SendAsync(HttpMethod.Get, $"{Verification}/products/{bare}", token: token);
+        body["data"]!["changes"]!.AsObject().Select(g => g.Key).Should().Equal("media");
+        var guide = body["data"]!["changes"]!["media"]!["fields"]![0]!;
+        (guide["field"]!.GetValue<string>(), guide["old_value"]!.GetValue<string>()).Should().Match<(string, string)>(g => g.Item1 == "size_guide" && g.Item2.EndsWith($"/{bare}/g1.png", StringComparison.Ordinal));
+        body["data"]!["product"]!["provider"]!["register_complete_step"].Should().BeNull("a user without a store row");
+
+        (_, body) = await api.SendAsync(HttpMethod.Get, $"{Verification}/products/{plain}", token: token, locale: "ar");
+        (body["data"]!["product"]!["provider"], body["data"]!["has_pending_children"]!.GetValue<bool>()).Should().Be(((JsonNode?)null, true));
+        body["data"]!["product"]!["categories"]![1]!["name"].Should().BeNull();
+        var changed = body["data"]!["changes"]!.AsObject();
+        changed.Select(g => g.Key).Should().Equal(["basic_info", "categorization"], "a revision without variants changes no prices");
+        changed["basic_info"]!["fields"]!.AsArray().Select(f => f!["field"]!.GetValue<string>()).Should().Equal("code");
+        changed["categorization"]!["fields"]![0]!["old_value"]!.AsArray().Select(n => n?.GetValue<string>()).Should().Equal($"DashLamps{c.N} ar", null);
+        _ = unpriced;
+    }
+
+    [Fact]
+    [Trait("Category", "S038")]
+    public async Task Verify_and_reject_update_the_status_merge_revisions_and_notify_the_provider()
+    {
+        var token = await AdminAsync();
+        var c = await CatalogAsync();
+        var owner = await ProviderUserAsync();
+        await using (var db = api.CreateContext())
+        {
+            (await db.Users.SingleAsync(u => u.Id == owner.Id, Ct)).Locale = "ar";
+            await db.SaveChangesAsync(Ct);
+        }
+
+        var stats = (await api.SendAsync(HttpMethod.Get, $"{Verification}/stats", token: token)).Body["data"]!;
+        var created = await RawAsync(owner.Id, $"VV-{c.N}", "pending", c.Lamps);
+        var original = await RawAsync(owner.Id, $"VO-{c.N}", "verified", c.Lamps);
+        var revision = await RawAsync(owner.Id, $"VO-{c.N}", "pending", c.Novels, revisionOf: original, name: "Merged name");
+        var after = (await api.SendAsync(HttpMethod.Get, $"{Verification}/stats", token: token)).Body["data"]!;
+        (after["total_pending"]!.GetValue<int>() - stats["total_pending"]!.GetValue<int>(),
+         after["new_products_pending"]!.GetValue<int>() - stats["new_products_pending"]!.GetValue<int>(),
+         after["updates_pending"]!.GetValue<int>() - stats["updates_pending"]!.GetValue<int>()).Should().Be((2, 1, 1));
+
+        // Validation first, then findOrFail.
+        var (status, body) = await api.SendAsync(HttpMethod.Post, $"{Verification}/products/{created}/reject", new JsonObject(), token);
+        (status, body["errors"]!.AsObject().Select(e => e.Key).Single()).Should().Be((HttpStatusCode.UnprocessableEntity, "rejection_reason"));
+        (status, _) = await api.SendAsync(HttpMethod.Post, $"{Verification}/products/{created}/verify", new JsonObject { ["notes"] = new string('x', 1001) }, token);
+        status.Should().Be(HttpStatusCode.UnprocessableEntity);
+        (await api.SendAsync(HttpMethod.Post, $"{Verification}/products/999999999/verify", new JsonObject(), token)).Status.Should().Be(HttpStatusCode.NotFound);
+
+        // Reject a new product, then verify it without notes.
+        (status, body) = await api.SendAsync(HttpMethod.Post, $"{Verification}/products/{created}/reject", new JsonObject { ["rejection_reason"] = "Blurry" }, token);
+        (status, body["message"]!.GetValue<string>()).Should().Be((HttpStatusCode.OK, "Product has been rejected"));
+        (status, body) = await api.SendAsync(HttpMethod.Post, $"{Verification}/products/{created}/verify", new JsonObject(), token);
+        (status, body["message"]!.GetValue<string>()).Should().Be((HttpStatusCode.OK, "Product has been verified successfully"));
+
+        // Reject the revision, then verify it with notes: it is merged into the original.
+        (status, body) = await api.SendAsync(HttpMethod.Post, $"{Verification}/products/{revision}/reject", new JsonObject { ["rejection_reason"] = "Wrong name" }, token);
+        (status, body["message"]!.GetValue<string>()).Should().Be((HttpStatusCode.OK, "Product update has been rejected"));
+        (status, body) = await api.SendAsync(HttpMethod.Post, $"{Verification}/products/{revision}/verify", new JsonObject { ["notes"] = "Fine now" }, token, "ar");
+        (status, body["message"]!.GetValue<string>(), body["data"]).Should().Be((HttpStatusCode.OK, "Product update has been verified and applied successfully", (JsonNode?)null));
+        await using (var db = api.CreateContext())
+        {
+            var merged = await db.Products.Include(p => p.Translations).SingleAsync(p => p.Id == original, Ct);
+            (merged.Translations.Single(t => t.Locale == "en").Name, merged.RejectedReason).Should().Be(("Merged name", "Fine now"));
+            (await db.ProductCategories.Where(pc => pc.ProductId == original).Select(pc => pc.CategoryId).ToListAsync(Ct)).Should().Equal(c.Novels);
+            var reviewed = await db.Products.IgnoreQueryFilters().SingleAsync(p => p.Id == revision, Ct);
+            (reviewed.DeletedAt is not null, reviewed.VerificationStatus, reviewed.ReviewedByUserId is not null).Should().Be((true, "verified", true));
+            var first = await db.Products.SingleAsync(p => p.Id == created, Ct);
+            (first.VerificationStatus, first.RejectedReason, first.ReviewedAt is not null).Should().Be(("verified", (string?)null, true));
+        }
+
+        var end = (await api.SendAsync(HttpMethod.Get, $"{Verification}/stats", token: token)).Body["data"]!;
+        (end["total_verified_today"]!.GetValue<int>() - after["total_verified_today"]!.GetValue<int>()).Should().BeGreaterThanOrEqualTo(1, "the verified new product counts today");
+        (await api.SendAsync(HttpMethod.Get, $"{Verification}/products/{revision}", token: token)).Status.Should().Be(HttpStatusCode.NotFound);
+
+        // One database notification per review, with Laravel's toDatabase() keys and bodies.
+        var notices = await NoticesAsync(owner.Id);
+        notices.Select(n => n.Type[(n.Type.LastIndexOf('\\') + 1)..]).Should().Equal(
+            "ProductVerificationRejectedNotification", "ProductVerificationApprovedNotification",
+            "ProductVerificationRejectedNotification", "ProductVerificationApprovedNotification");
+        var rejectedData = JsonNode.Parse(notices[0].Data)!.AsObject();
+        rejectedData.Select(p => p.Key).Should().Equal("sender_data", "title", "body", "notify_type", "notify_status", "notify_id", "product_name", "verification_message", "is_child_product");
+        (rejectedData["body"]!["en"]!.GetValue<string>(), rejectedData["notify_id"]!.GetValue<long>(), rejectedData["product_name"]!.GetValue<string>())
+            .Should().Be(("Blurry", created, $"VV-{c.N}"));
+        var approvedData = JsonNode.Parse(notices[1].Data)!.AsObject();
+        approvedData.Select(p => p.Key).Should().Equal("sender_data", "title", "body", "notify_type", "notify_status", "notify_id", "product_name", "is_child_product", "verification_message");
+        (approvedData["body"]!["en"]!.GetValue<string>(), approvedData["verification_message"]).Should().Be(("Your product has been verified and is now live.", (JsonNode?)null));
+        approvedData["sender_data"]!.AsObject().Select(p => p.Key).Should().Equal("id", "full_name", "avatar");
+        var merge = JsonNode.Parse(notices[3].Data)!;
+        (merge["is_child_product"]!.GetValue<bool>(), merge["product_name"]!.GetValue<string>(), merge["body"]!["ar"]!.GetValue<string>())
+            .Should().Be((true, "Product", "Fine now"), "the revision has no Arabic name");
+    }
+
+    [Fact]
+    [Trait("Category", "S038")]
+    public async Task Verifying_a_revision_whose_original_is_gone_fails_and_rolls_back()
+    {
+        var token = await AdminAsync();
+        var c = await CatalogAsync();
+        var gone = await RawAsync(null, $"VG-{c.N}", "verified", c.Lamps);
+        var orphan = await RawAsync(null, $"VG-{c.N}", "pending", c.Lamps, revisionOf: gone);
+        var owner = await ProviderUserAsync();
+        var unowned = await RawAsync(null, $"VU-{c.N}", "pending", c.Lamps);
+        var revisionOfUnowned = await RawAsync(owner.Id, $"VU-{c.N}", "pending", c.Lamps, revisionOf: unowned);
+        (await api.SendAsync(HttpMethod.Delete, $"{P}/{gone}", token: token)).Status.Should().Be(HttpStatusCode.OK);
+
+        var (status, body) = await api.SendAsync(HttpMethod.Post, $"{Verification}/products/{orphan}/verify", new JsonObject(), token);
+        (status, body["status"]!.GetValue<string>(), body["message"]!.GetValue<string>())
+            .Should().Be((HttpStatusCode.UnprocessableEntity, "fail", "Failed to verify product: Failed to apply child changes to parent product"));
+        await using (var db = api.CreateContext())
+        {
+            (await db.Products.SingleAsync(p => p.Id == orphan, Ct)).VerificationStatus.Should().Be("pending", "the update is rolled back");
+        }
+
+        // A revision approved without notes gets the default body; a product without a provider is reviewed without a notification.
+        (status, _) = await api.SendAsync(HttpMethod.Post, $"{Verification}/products/{revisionOfUnowned}/verify", new JsonObject(), token);
+        status.Should().Be(HttpStatusCode.OK);
+        (status, _) = await api.SendAsync(HttpMethod.Post, $"{Verification}/products/{unowned}/reject", new JsonObject { ["rejection_reason"] = "No" }, token);
+        status.Should().Be(HttpStatusCode.OK);
+        // The merge gave the original the revision's provider, so its rejection notifies them; a product without one is not notified.
+        (await NoticesAsync(owner.Id)).Select(n => JsonNode.Parse(n.Data)!["body"]!["en"]!.GetValue<string>())
+            .Should().Equal("Your product update has been approved and applied successfully.", "No");
+        var lonely = await RawAsync(null, $"VL-{c.N}", "pending", c.Lamps);
+        (await api.SendAsync(HttpMethod.Post, $"{Verification}/products/{lonely}/verify", new JsonObject(), token)).Status.Should().Be(HttpStatusCode.OK);
+    }
 }

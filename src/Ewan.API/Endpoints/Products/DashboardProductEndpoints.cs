@@ -29,6 +29,7 @@ public static class DashboardProductEndpoints
         var dashboard = routes.MapDashboard().RequireLaravelAuth();
         MapProducts(dashboard, "/api/dashboard", false);
         MapProducts(dashboard, "/api/v2/dashboard", true);
+        ProductVerificationEndpoints.Map(dashboard);
 
         dashboard.MapGet("/api/dashboard/provider/{provider}", ProviderShow);
         dashboard.MapGet("/api/dashboard/provider_products/{id}", ProviderProducts);

@@ -2732,7 +2732,10 @@
     {
       "id": "route:GET /api/v2/dashboard/verification/products/{id}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-038/products/product-verification",
+        "test:DashboardProductEndpointTests.Show_prints_the_raw_rows_and_the_pending_revisions_changes"
+      ],
       "owner": "S-038",
       "source": "Api/V2/Dashboard/Product/ProductVerificationController@show",
       "description": "GET /api/v2/dashboard/verification/products/{id} behaves as Laravel (all branches)"
@@ -2740,7 +2743,10 @@
     {
       "id": "route:GET /api/v2/dashboard/verification/stats",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-038/products/product-verification",
+        "test:DashboardProductEndpointTests.Verify_and_reject_update_the_status_merge_revisions_and_notify_the_provider"
+      ],
       "owner": "S-038",
       "source": "Api/V2/Dashboard/Product/ProductVerificationController@stats",
       "description": "GET /api/v2/dashboard/verification/stats behaves as Laravel (all branches)"
@@ -3825,7 +3831,10 @@
     {
       "id": "route:POST /api/v2/dashboard/verification/products/{id}/reject",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-038/products/product-verification",
+        "test:DashboardProductEndpointTests.Verify_and_reject_update_the_status_merge_revisions_and_notify_the_provider"
+      ],
       "owner": "S-038",
       "source": "Api/V2/Dashboard/Product/ProductVerificationController@reject",
       "description": "POST /api/v2/dashboard/verification/products/{id}/reject behaves as Laravel (all branches)"
@@ -3833,7 +3842,10 @@
     {
       "id": "route:POST /api/v2/dashboard/verification/products/{id}/verify",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-038/products/product-verification",
+        "test:DashboardProductEndpointTests.Verify_and_reject_update_the_status_merge_revisions_and_notify_the_provider"
+      ],
       "owner": "S-038",
       "source": "Api/V2/Dashboard/Product/ProductVerificationController@verify",
       "description": "POST /api/v2/dashboard/verification/products/{id}/verify behaves as Laravel (all branches)"
