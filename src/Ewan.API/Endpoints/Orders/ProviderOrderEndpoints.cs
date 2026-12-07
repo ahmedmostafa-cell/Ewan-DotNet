@@ -1,0 +1,104 @@
+using System.Globalization;
+using Ewan.API.Compat.Auth;
+using Ewan.API.Compat.Errors;
+using Ewan.API.Compat.Input;
+using Ewan.API.Compat.Output;
+using Ewan.API.Compat.Throttle;
+using Ewan.API.Endpoints.Products;
+using Ewan.Application.Features.Orders;
+using Ewan.Application.Localization;
+using Ewan.Application.SideEffects;
+using Ewan.Application.Storage;
+using Ewan.Domain.Model;
+using Mediator;
+
+namespace Ewan.API.Endpoints.Orders;
+
+/// <summary>S-045: the provider's orders and status changes, and the dashboard provider's orders.</summary>
+public static class ProviderOrderEndpoints
+{
+    public static IEndpointRouteBuilder MapProviderOrders(this IEndpointRouteBuilder routes)
+    {
+        ArgumentNullException.ThrowIfNull(routes);
+        var api = routes.MapLaravelApi().RequireLaravelAuth();
+        api.MapGet("/api/provider/orders", Index);
+        api.MapGet("/api/provider/orders/{order}", Show);
+        api.MapPost("/api/provider/change_status/{order_id}", ChangeStatus);
+
+        // Decision 8: apiResource routes whose controller methods do not exist (Laravel's BadMethodCallException).
+        api.MapPost("/api/provider/orders", Missing);
+        api.MapMethods("/api/provider/orders/{order}", ["PUT", "PATCH", "DELETE"], (string order, HttpContext http, LaravelAuth auth) => Missing(http, auth));
+        routes.MapDashboard().RequireLaravelAuth().MapGet("/api/dashboard/provider_orders/{id}", DashboardIndex);
+        return routes;
+    }
+
+    private static async Task<IResult> Missing(HttpContext http, LaravelAuth auth)
+    {
+        await auth.RequireUserAsync(http.RequestAborted);
+        return LaravelErrors.ServerError();
+    }
+
+    private static async Task<IResult> Index(HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk)
+    {
+        var user = await auth.RequireUserAsync(http.RequestAborted);
+        var orders = await mediator.Send(new ListProviderOrders(user.Id, ClientOrderEndpoints.Filter(http)), http.RequestAborted);
+        var root = ProviderProductEndpoints.Root(http);
+        string T(string key) => LaravelTranslator.Default.Get(key, locale.Value);
+        return new PhpJsonResult(Php.Obj(
+            ("data", Php.List(orders.Select(o => (object?)ClientOrderEndpoints.Order(o.Order, root, locale.Value, disk, o)))),
+            ("status", "success"),
+            ("message", ""),
+            ("available_status", Php.List(ClientOrderEndpoints.Available.Select(a => (object?)Php.Obj(
+                ("key", a.Key), ("value", T("api.orders.status." + a.Key)), ("status", Php.List(a.Statuses.Select(x => (object?)x)))))))));
+    }
+
+    private static async Task<IResult> Show(string order, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk)
+    {
+        var user = await auth.RequireUserAsync(http.RequestAborted);
+        var view = await mediator.Send(new ShowProviderOrder(order, user.Id), http.RequestAborted);
+        return new PhpJsonResult(Php.Obj(("data", ClientOrderEndpoints.Order(view.Order, ProviderProductEndpoints.Root(http), locale.Value, disk, view)), ("status", "success"),
+            ("message", "")));
+    }
+
+    private static async Task<IResult> ChangeStatus(string order_id, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk,
+        INotificationWriter notifications, IPushNotifier push)
+    {
+        var user = await auth.RequireUserAsync(http.RequestAborted);
+        var outcome = await mediator.Send(new ChangeProviderOrderStatus(order_id, new LaravelValidationData(http.LaravelInput()), user.Id, locale.Value), http.RequestAborted);
+        if (outcome.View is not { } view)
+        {
+            return new PhpJsonResult(Php.Obj(("status", "fail"), ("data", null), ("message", "")));
+        }
+
+        var root = ProviderProductEndpoints.Root(http);
+        await NotifyAsync(view.Order.Order, user, outcome.Client!, root, disk, notifications, push, http.RequestAborted);
+        return new PhpJsonResult(Php.Obj(("status", "success"), ("data", ClientOrderEndpoints.Order(view.Order, root, locale.Value, disk, view)),
+            ("message", LaravelTranslator.Default.Get(outcome.Message!, locale.Value))));
+    }
+
+    private static async Task<IResult> DashboardIndex(string id, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk)
+    {
+        var staff = await auth.RequireUserAsync(http.RequestAborted);
+        var page = await mediator.Send(new DashboardProviderOrders(id, ClientOrderEndpoints.Filter(http), staff.Id), http.RequestAborted);
+        var root = ProviderProductEndpoints.Root(http);
+        return new PhpJsonResult(LaravelPaginator.ResourceCollection(
+            page.Orders.Select(v => (object?)ClientOrderEndpoints.Order(v.Order, root, locale.Value, disk, v)).ToList(), page.Total, OrderFilter.PerPage, page.Page,
+            LaravelAuth.RequestUrl(http.Request), locale.Value, Php.Obj(("status", "success"), ("message", ""), ("profit", (double)page.Profit))));
+    }
+
+    /// <summary>
+    /// The client's database <c>Order\Provider\ChangeOrderStatusNotification</c> and its push in the client's locale; the
+    /// provider name is empty as in Laravel (decision 7).
+    /// </summary>
+    private static async Task NotifyAsync(Order order, User provider, User client, string root, IPublicDisk disk, INotificationWriter notifications,
+        IPushNotifier push, CancellationToken cancellationToken)
+    {
+        string Text(string part, string locale) => LaravelTranslator.Default.Get($"dashboard.provider.order.notifications.{part}.{order.Status}", locale,
+            new Dictionary<string, string> { ["order_id"] = order.Id.ToString(CultureInfo.InvariantCulture), ["provider_name"] = "" });
+        PhpMap Both(string part) => Php.Obj(("ar", Text(part, "ar")), ("en", Text(part, "en")));
+        var data = Php.Obj(("sender_data", Php.Obj(("id", provider.Id), ("full_name", provider.FullName), ("avatar", ClientOrderEndpoints.Avatar(provider, root, disk)))),
+            ("title", Both("title")), ("body", Both("body")), ("notify_type", "provider"), ("notify_status", order.Status), ("notify_id", order.Id));
+        await notifications.WriteAsync(@"App\Notifications\Order\Provider\ChangeOrderStatusNotification", (ulong)client.Id, PhpJson.Serialize(data), cancellationToken);
+        await push.PushAsync(Text("title", client.Locale), Text("body", client.Locale), [(ulong)client.Id], cancellationToken);
+    }
+}

@@ -4,6 +4,7 @@ using Ewan.API.Compat.Output;
 using Ewan.API.Compat.Throttle;
 using Ewan.API.Endpoints.Account;
 using Ewan.API.Endpoints.Carts;
+using Ewan.API.Endpoints.Categories;
 using Ewan.API.Endpoints.Countries;
 using Ewan.API.Endpoints.Products;
 using Ewan.Application.Features.Common;
@@ -44,13 +45,13 @@ public static class ClientOrderEndpoints
     }
 
     /// <summary>The list's <c>available_status</c> filters: key, translated label and the statuses each covers.</summary>
-    private static readonly (string Key, string[] Statuses)[] Available =
+    internal static readonly (string Key, string[] Statuses)[] Available =
     [
         ("pending", ["pending"]), ("preparing", ["preparing"]), ("exit_from_the_store", ["exit_from_the_store"]), ("in_the_way", ["in_the_way"]),
         ("delivered", ["delivered"]), ("finished", ["finished"]), ("canceled", ["client_cancel", "provider_cancel", "provider_reject"]), ("returned", ["returned"]),
     ];
 
-    private static OrderFilter Filter(HttpContext http)
+    internal static OrderFilter Filter(HttpContext http)
     {
         var input = http.LaravelInput();
         string? Text(string key) => input.Get(key) is { } value ? PhpInput.Text(value) : null;
@@ -202,22 +203,32 @@ public static class ClientOrderEndpoints
             new Dictionary<string, string> { ["order_id"] = orderId.ToString(System.Globalization.CultureInfo.InvariantCulture), ["client_name"] = client.FullName });
 
     /// <summary>The user's <c>avatar</c> attribute: the uploaded avatar, else the dashboard's default.</summary>
-    private static string Avatar(User user, string root, IPublicDisk disk) =>
+    internal static string Avatar(User user, string root, IPublicDisk disk) =>
         user.AvatarFile is { } file ? disk.Url("images/user/" + file, root) : root + "/dashboardAssets/images/backgrounds/avatar.jpg";
 
     /// <summary>
-    /// Client <c>Order/OrderResource</c>. Returns are S-044's: a new order has none, so <c>item_returned</c> is false and
+    /// Client <c>Order/OrderResource</c>; with <paramref name="provider"/>, the provider's (<c>pay_type_trans</c>, <c>client</c>,
+    /// items without the viewer's rating). Returns are S-047's: none yet, so <c>item_returned</c> is false and
     /// <c>return_order_items</c> empty.
     /// </summary>
-    internal static PhpMap Order(ClientOrderView view, string root, string locale, IPublicDisk disk)
+    internal static PhpMap Order(ClientOrderView view, string root, string locale, IPublicDisk disk, ProviderOrderView? provider = null)
     {
         var o = view.Order;
         string T(string key) => LaravelTranslator.Default.Get(key, locale);
-        return Php.Obj(
+        var fields = new List<(string, object?)>
+        {
             ("id", o.Id),
             ("is_payment", o.IsPayment),
             ("is_payment_trans", T("api.orders." + o.IsPayment)),
             ("pay_type", o.PayType),
+        };
+        if (provider is not null)
+        {
+            fields.Add(("pay_type_trans", T("api.orders.pay_type." + o.PayType)));
+        }
+
+        fields.AddRange(
+        [
             ("status", o.Status),
             ("status_trans", T("api.orders.status." + o.Status)),
             ("desc_status_trans", T("api.orders.status.desc." + o.Status)),
@@ -225,9 +236,17 @@ public static class ClientOrderEndpoints
             ("item_returned", false),
             ("note", o.Notes),
             ("address", view.Address is { } address ? ClientAccountEndpoints.Address(address, root, locale, disk) : null),
+        ]);
+        if (provider is not null)
+        {
+            fields.Add(("client", provider.Client is { } client ? CategoryEndpoints.SimpleUser(client, locale, root, disk) : null));
+        }
+
+        fields.AddRange(
+        [
             ("distance", (double)o.Distance.GetValueOrDefault()),
             ("price_details", Prices(view.Prices, locale)),
-            ("items", Php.List(view.Lines.Select(line => (object?)Item(line, view, root, locale, disk)))),
+            ("items", Php.List(view.Lines.Select(line => (object?)Item(line, view, root, locale, disk, provider is null)))),
             ("user_cancel_reason", null),
             ("provider_reject_reason", o.RejectReason),
             ("return_order_items", Php.List([])),
@@ -236,7 +255,9 @@ public static class ClientOrderEndpoints
                 ("value", T("api.orders.status." + step.Key)),
                 ("desc", T("api.orders.status.desc." + step.Key)),
                 ("status", step.Key == o.Status ? "in_progress" : view.History.Contains(step.Key) ? "done" : "waiting"),
-                ("icon", root + "/dashboardAssets/order_icons/" + step.Icon))))));
+                ("icon", root + "/dashboardAssets/order_icons/" + step.Icon))))),
+        ]);
+        return Php.Obj([.. fields]);
     }
 
     /// <summary><c>OrderPriceResource</c>: <c>total_item_price_after_discount</c> is never written (0); nothing is returned yet.</summary>
@@ -254,8 +275,10 @@ public static class ClientOrderEndpoints
         ("total_price_after_returned", 0L),
         ("currency", LaravelTranslator.Default.Get("api.messages.EGP", locale)));
 
-    /// <summary><c>OrderItemResource</c>: the viewer's rating of the line in this order.</summary>
-    private static PhpMap Item(ClientOrderLine line, ClientOrderView view, string root, string locale, IPublicDisk disk) => Php.Obj(
+    /// <summary><c>OrderItemResource</c>: the client's adds the viewer's rating of the line in this order.</summary>
+    private static PhpMap Item(ClientOrderLine line, ClientOrderView view, string root, string locale, IPublicDisk disk, bool rated)
+    {
+        var item = Php.Obj(
         ("id", line.Item.Id),
         ("product_detail", CartEndpoints.Detail(line.Variant, line.Listing, view.Catalog, locale, root, disk)),
         ("main_price", (double)line.Item.MainPrice),
@@ -264,12 +287,18 @@ public static class ClientOrderEndpoints
         ("have_offer", line.Item.HaveOffer),
         ("price", (double)line.Item.Price),
         ("total_price", (double)line.Item.TotalPrice),
-        ("currency", LaravelTranslator.Default.Get("api.messages.EGP", locale)),
-        ("is_rated", line.Rate is null ? 0L : 1L),
-        ("rate", (long)line.Rate.GetValueOrDefault()));
+        ("currency", LaravelTranslator.Default.Get("api.messages.EGP", locale)));
+        if (rated)
+        {
+            item.Set("is_rated", line.Rate is null ? 0L : 1L);
+            item.Set("rate", (long)line.Rate.GetValueOrDefault());
+        }
+
+        return item;
+    }
 
     /// <summary><c>OrderStatusIcon</c>: <c>exit_from_the_store</c> has no case (null).</summary>
-    private static string? Icon(string status, string root) => status switch
+    internal static string? Icon(string status, string root) => status switch
     {
         "pending" => root + "/dashboardAssets/order_icons/pending.png",
         "preparing" => root + "/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png",

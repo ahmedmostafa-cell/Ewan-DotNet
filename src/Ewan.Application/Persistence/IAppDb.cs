@@ -70,6 +70,8 @@ public interface IAppDb
 
     DbSet<Refund> Refunds { get; }
 
+    DbSet<VendorLedgerEntry> VendorLedgerEntries { get; }
+
     DbSet<OrderReturn> Returns { get; }
 
     DbSet<Coupon> Coupons { get; }

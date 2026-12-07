@@ -209,7 +209,7 @@ public sealed class ClientOrderListEndpointTests(ClientAuthFixture api) : IClass
         {
             Balance(db).Should().Be(before + paid[0].Total, "decision 4: that order's captured allocation");
             var refund = await db.Refunds.SingleAsync(r => r.OrderId == paid[0].Id, Ct);
-            (refund.Amount, refund.Status, refund.OperationKey).Should().Be((paid[0].Total, "succeeded", $"cancel:{paid[0].Id}:{refund.PaymentAllocationId}"));
+            (refund.Amount, refund.Status, refund.OperationKey).Should().Be((paid[0].Total, "succeeded", $"client_cancel:{paid[0].Id}:{refund.PaymentAllocationId}"));
             var credit = await db.WalletTransactions.SingleAsync(t => t.UserId == s.Buyer && t.Type == "charge", Ct);
             (credit.Amount, credit.BalanceAfter - credit.BalanceBefore, credit.OrderId).Should().Be((paid[0].Total, paid[0].Total, paid[0].Id));
             (await db.ProviderListingVariants.Where(v => v.Id == s.V1).Select(v => v.Quantity).SingleAsync(Ct),
