@@ -326,12 +326,14 @@ public sealed class ClientCatalogEndpointTests(ClientAuthFixture api) : IClassFi
         Ids(await OkAsync("/api/client/categories/abc")).Should().BeEmpty();
         await using (var db = api.CreateContext())
         {
-            var mid = NewCategory($"Mid{s.N}", s.Root, true, false);
-            db.Categories.Add(mid);
+            var (mid, twin) = (NewCategory($"Mid{s.N}", s.Root, true, false), NewCategory($"Twin{s.N}", s.Root, true, false));
+            db.Categories.AddRange(mid, twin);
             await db.SaveChangesAsync(Ct);
-            db.Categories.Add(NewCategory($"Low{s.N}", mid.Id, true, false));
+            db.Categories.AddRange(NewCategory($"Low{s.N}", mid.Id, true, false), NewCategory($"TwinLow{s.N}", twin.Id, true, false));
             await db.SaveChangesAsync(Ct);
-            Ids(await OkAsync("/api/client/get_categories")).Should().Contain(mid.Id).And.NotContain([s.Root, s.Leaf]);
+            var listed = Ids(await OkAsync("/api/client/get_categories"));
+            listed.Should().Contain([mid.Id, twin.Id]).And.NotContain([s.Root, s.Leaf]);
+            listed.IndexOf(mid.Id).Should().BeLessThan(listed.IndexOf(twin.Id), "equal ordering falls back to the id");
         }
 
         var mine = (await OkAsync($"/api/client/get_categories?provider_id={s.User}"))["data"]!.AsArray();

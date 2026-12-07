@@ -51,6 +51,7 @@
 - **Decision 7:** for a provider store, the store phone is `provider_phone`; Laravel copied the user phone. Avatar and store image uploads are kept (S-033 decision 3).
 - **Decision 8:** a provider update without `country_id` keeps the phone code and country, where Laravel nulled them. A missing provider (or one without a store) answers 404, where Laravel answered 500.
 - **Decision 9:** the `provider_products` keyword filters by name/desc. Laravel's keyword search always returned nothing.
+- **Decision 10:** an update that sends `product_details` without `category_ids` is served. Laravel's request looped over the missing `category_ids`, a 500 (found while recording S-037).
 - Kept from Laravel:
   - `store_data.categories` are the auth user's provider categories, so an admin sees `[]`.
   - The top-level `categories` follow `?provider_id`, otherwise the auth user.
