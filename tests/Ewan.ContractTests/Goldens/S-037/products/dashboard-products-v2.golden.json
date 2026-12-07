@@ -49,7 +49,7 @@
             "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
           },
           "is_pay_his_arrears": false,
-          "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZXdhbi50ZXN0L2FwaS9wcm92aWRlci92ZXJpZnkiLCJpYXQiOjE3OTY1OTExNjgsIm5iZiI6MTc5NjU5MTE2OCwianRpIjoibHV3Unp6ZDg4aWJOanN3VSIsInN1YiI6IjEwIiwicHJ2IjoiMjNiZDVjODk0OWY2MDBhZGIzOWU3MDFjNDAwODcyZGI3YTU5NzZmNyJ9.fI-sZ8usk4DhcUIpNyFkS3JkI33JHyVTjiQxolvNNW8"
+          "token": "<jwt>"
         }
       },
       "sideEffects": []
@@ -78,7 +78,7 @@
             "phone_code": "966",
             "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
           },
-          "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZXdhbi50ZXN0L2FwaS9wcm92aWRlci9zZWNvbmRfc3RlcF9mb3JfcmVnaXN0ZXIiLCJpYXQiOjE3OTY1OTExNjksIm5iZiI6MTc5NjU5MTE2OSwianRpIjoiTFVMdUlHZ1IxYU1FQnZaUiIsInN1YiI6IjEwIiwicHJ2IjoiMjNiZDVjODk0OWY2MDBhZGIzOWU3MDFjNDAwODcyZGI3YTU5NzZmNyJ9.gNVCqcLfCXy5V77zBDecoe40fX-vKZN0kjk-DOPHyyM",
+          "token": "<jwt>",
           "is_pay_his_arrears": false,
           "is_allow_notification": true,
           "categories": [

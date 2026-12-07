@@ -345,5 +345,11 @@
         "Authorization": "Bearer {{jwt:1}}"
       }
     }
+  ],
+  "rules": [
+    {
+      "path": "data.token",
+      "kind": "jwt"
+    }
   ]
 }
