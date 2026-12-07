@@ -8,7 +8,7 @@
 | `dotnet format Ewan.sln --verify-no-changes` | clean (exit 0) |
 | `dotnet build Ewan.sln --no-incremental` | 0 warnings, 0 errors |
 | Full suite (sequential, with coverage) on e0e7984 | 1499/1500 — the one failure was a stale fixture (below) |
-| Coverage gate (same run) | **PASS**: 474 classes in scope at 100% line and branch |
+| Coverage gate (same run) | **PASS**: 474 classes in scope at 100% line and branch (CI first failed on the `ThenBy` tie-break of `get_categories`, unexercised with its fresh seed; the test now adds two categories with equal ordering) |
 | After the fix: `HealthEndpointTests` | **4/4 passed** |
 | S-039 golden (recorded from Laravel; `data.token` masked as jwt) | replays 1/1 |
 | Red demos R1, R2, R4, R6, R7 (`evidence/red/`) | each failed as intended; sources restored and rebuilt |
