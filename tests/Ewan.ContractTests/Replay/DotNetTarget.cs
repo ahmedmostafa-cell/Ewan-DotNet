@@ -85,7 +85,7 @@ public sealed class DotNetTarget : IScenarioTarget, IAsyncLifetime
                 }
 
                 break;
-            case "full+checkout":
+            case "full+checkout" or "full+checkout+media":
                 // Seeds/overlays/checkout.sql on top of the Laravel baseline's checkout settings, which the new seed does not share.
                 await SimulationSeeder.ResetAndSeedAsync(ConnectionString, FullSeed, cancellationToken).ConfigureAwait(false);
                 await using (var db = CreateContext())
@@ -103,6 +103,13 @@ public sealed class DotNetTarget : IScenarioTarget, IAsyncLifetime
                     }
 
                     await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+                    if (seed.EndsWith("+media", StringComparison.Ordinal))
+                    {
+                        // Seeds/overlays/media.sql: every new product gets one product-level image.
+                        await db.Database.ExecuteSqlRawAsync(
+                            "CREATE TRIGGER golden_product_media AFTER INSERT ON products FOR EACH ROW INSERT INTO product_images (product_id, `option`, file, sort, created_at, updated_at) " +
+                            "VALUES (NEW.id, 'product', 'golden.png', 0, UTC_TIMESTAMP(), UTC_TIMESTAMP())", cancellationToken).ConfigureAwait(false);
+                    }
                 }
 
                 break;
