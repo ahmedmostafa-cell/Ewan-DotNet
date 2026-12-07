@@ -24,7 +24,7 @@ public sealed class HealthEndpointTests(WebApplicationFactory<ApiAssemblyMarker>
 
     [Theory]
     [InlineData("/")]
-    [InlineData("/api/client/home")]
+    [InlineData("/api/not-a-route")]
     [InlineData("/healthz")]
     public async Task Any_other_path_is_not_served(string path)
     {

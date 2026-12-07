@@ -10,8 +10,8 @@ public sealed record ProductText(string? Name, string? Desc);
 /// <summary>A <c>product_media</c> row: <see cref="VariantId"/> is <c>product_details_id</c>.</summary>
 public sealed record ProductImageView(long Id, long ProductId, long? VariantId, string Option, string File);
 
-/// <summary>A live product variant (<c>product_details</c>) with its own images (<c>option = product_detail</c>).</summary>
-public sealed record VariantView(long Id, long? ColorId, long? SizeId, int Quantity, int? LimitNum, decimal Price, decimal? OfferPrice, IReadOnlyList<ProductImageView> Images)
+/// <summary>A live product variant (<c>product_details</c>) with its own images (<c>option = product_detail</c>) and its raw <c>features</c> JSON.</summary>
+public sealed record VariantView(long Id, long? ColorId, long? SizeId, int Quantity, int? LimitNum, decimal Price, decimal? OfferPrice, IReadOnlyList<ProductImageView> Images, string? Features = null)
 {
     /// <summary>
     /// <c>ProductDetail::getPercentageAttribute</c>: the offer price as a share of the price. Laravel divides by zero (500) for
@@ -122,7 +122,7 @@ public static class ProductLoader
                 p.Translations.ToDictionary(t => t.Locale, t => new ProductText(t.Name, t.Desc), StringComparer.Ordinal),
                 images,
                 p.Variants.OrderBy(v => v.Id).Select(v => new VariantView(v.Id, v.ColorId, v.SizeId, v.Quantity, v.LimitNum, v.Price, v.OfferPrice,
-                    images.Where(i => i.VariantId == v.Id && i.Option == "product_detail").ToList())).ToList(),
+                    images.Where(i => i.VariantId == v.Id && i.Option == "product_detail").ToList(), v.Features)).ToList(),
                 links.Where(l => l.ProductId == p.Id).Select(l => l.CategoryId).Order().ToList(),
                 pending.Where(c => c.Parent == p.Id).Select(c => (long?)c.Id).Min(),
                 offers.Where(o => o.ProductId == p.Id).OrderBy(o => o.Id).Select(o => (bool?)o.IsOffer).FirstOrDefault(),

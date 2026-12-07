@@ -64,6 +64,7 @@ app.MapAccess();
 app.MapPermissionCatalog();
 app.MapDashboardPeople();
 app.MapProviderProducts();
+app.MapClientCatalog();
 app.MapOwnProducts();
 app.MapDashboardProducts();
 

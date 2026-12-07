@@ -64,6 +64,10 @@ public interface IAppDb
 
     DbSet<Rating> Ratings { get; }
 
+    DbSet<RatingImage> RatingImages { get; }
+
+    DbSet<Slider> Sliders { get; }
+
     DbSet<Wallet> Wallets { get; }
 
     DbSet<Device> Devices { get; }
