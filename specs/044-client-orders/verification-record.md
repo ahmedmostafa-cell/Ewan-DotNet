@@ -10,7 +10,7 @@
 | Coverage of `ClientOrderFeatures.cs` on S044 alone | 100% line + branch |
 | Red demos R1–R7 (`evidence/red/`) | each fails its target test; sources restored |
 | Migration | none |
-| Full suite + coverage gate | run on this branch — see the PR |
+| Full suite + coverage gate (`dotnet build --no-incremental`, `dotnet test --solution Ewan.sln --coverage`, `tools/coverage-gate.ps1`) | 0 warnings, 1523/1523 pass, coverage PASS (521 classes at 100% line + branch) |
 
 ## Notes
 - New overlay `Seeds/overlays/media.sql` (and its .NET equivalent in `DotNetTarget`): a trigger gives each product created by a scenario one image, because Laravel's client order list fails (500) on a product without images and scenarios cannot upload files.
