@@ -72,6 +72,7 @@ app.MapCarts();
 app.MapCoupons();
 app.MapClientOrders();
 app.MapProviderOrders();
+app.MapDashboardOrders();
 app.MapOwnProducts();
 app.MapDashboardProducts();
 
