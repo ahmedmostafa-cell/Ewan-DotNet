@@ -5,6 +5,7 @@ using Ewan.API.Compat.Input;
 using Ewan.API.Endpoints;
 using Ewan.API.Endpoints.Account;
 using Ewan.API.Endpoints.Auth;
+using Ewan.API.Endpoints.Carts;
 using Ewan.API.Endpoints.Categories;
 using Ewan.API.Endpoints.Cities;
 using Ewan.API.Endpoints.ColorsSizes;
@@ -65,6 +66,7 @@ app.MapPermissionCatalog();
 app.MapDashboardPeople();
 app.MapProviderProducts();
 app.MapClientCatalog();
+app.MapCarts();
 app.MapOwnProducts();
 app.MapDashboardProducts();
 

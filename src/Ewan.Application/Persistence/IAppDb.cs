@@ -58,6 +58,8 @@ public interface IAppDb
 
     DbSet<Order> Orders { get; }
 
+    DbSet<Coupon> Coupons { get; }
+
     DbSet<RejectReason> RejectReasons { get; }
 
     DbSet<RateTitle> RateTitles { get; }

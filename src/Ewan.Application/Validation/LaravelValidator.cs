@@ -46,10 +46,10 @@ public static partial class LaravelValidator
     /// </summary>
     public const string PhoneNumberByCountry = "PhoneNumberByCountry";
 
-    private static readonly HashSet<string> Implicit = new(StringComparer.Ordinal) { "Required", "RequiredWith", "RequiredWithout" };
+    private static readonly HashSet<string> Implicit = new(StringComparer.Ordinal) { "Required", "RequiredWith", "RequiredWithout", "RequiredIf" };
     private static readonly HashSet<string> Known = new(StringComparer.Ordinal)
     {
-        "Required", "RequiredWith", "RequiredWithout", "Distinct", "Nullable", "String", "Numeric", "Integer", "Url", "Email", "Digits", "DigitsBetween", "In", "File", "Image", "Mimes", "Array", "Min", "Max", "Between", "Regex", "Unique", "Exists", "Gt", "Lt",
+        "Required", "RequiredWith", "RequiredWithout", "RequiredIf", "Distinct", "Nullable", "String", "Numeric", "Integer", "Url", "Email", "Digits", "DigitsBetween", "In", "File", "Image", "Mimes", "Array", "Min", "Max", "Between", "Regex", "Unique", "Exists", "Gt", "Lt",
         "Confirmed", "Same", "Boolean", "Custom", PhoneNumberByCountry,
     };
 
@@ -93,6 +93,7 @@ public static partial class LaravelValidator
                     {
                         "RequiredWith" => !parameters.Any(other => Present(data.Value(other))) || Present(value),
                         "RequiredWithout" => parameters.All(other => Present(data.Value(other))) || Present(value),
+                        "RequiredIf" => !RequiredIf(data.Value(parameters[0]), parameters.Skip(1)) || Present(value),
                         // validateSame / validateConfirmed: strict (===) comparison with the other field.
                         "Same" => StrictEquals(value, data.Value(parameters[0])),
                         "Confirmed" => StrictEquals(value, data.Value(attribute + "_confirmation")),
@@ -127,6 +128,17 @@ public static partial class LaravelValidator
             throw new LaravelValidationException(errors);
         }
     }
+
+    /// <summary>
+    /// <c>validateRequiredIf</c>'s condition: the other field's value is among the values — strictly for a null other (with
+    /// <c>"null"</c> read as null, <c>convertValuesToNull</c>) or a boolean one (<c>convertValuesToBoolean</c>), loosely otherwise.
+    /// </summary>
+    private static bool RequiredIf(object? other, IEnumerable<string> values) => other switch
+    {
+        null => values.Any(v => string.Equals(v, "null", StringComparison.OrdinalIgnoreCase)),
+        bool flag => values.Any(v => (v == "true" && flag) || (v == "false" && !flag)),
+        _ => values.Any(v => PhpEquals(other, v)),
+    };
 
     /// <summary><c>presentOrRuleIsImplicit</c> + <c>isNotNullIfMarkedAsNullable</c> + <c>hasNotFailedPreviousRuleIfPresenceRule</c>.</summary>
     private static bool Validatable(IValidationData data, string attribute, object? value, string rule, List<(string Rule, string[] Parameters)> rules, bool failedBefore)

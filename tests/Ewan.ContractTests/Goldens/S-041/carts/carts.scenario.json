@@ -1,0 +1,592 @@
+{
+  "story": "S-041",
+  "routeId": "route:GET /api/client/carts",
+  "name": "carts",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "messages",
+    "errors",
+    "count_of_cart",
+    "total_product",
+    "data.items.0.quantity",
+    "data.items.0.total_price"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/provider/first_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Cart Flow"
+        },
+        {
+          "name": "email",
+          "value": "cart041@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512870041"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512870041",
+        "country_id": 1,
+        "code": "1111"
+      },
+      "captures": {
+        "v": "data.token"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/second_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{v}}"
+      },
+      "json": {
+        "store_name": "Cart Store",
+        "email": "cartstore041@ewan.test",
+        "country_id": 1,
+        "phone": "512880041",
+        "category_ids": [
+          2
+        ],
+        "city_id": 1,
+        "district_id": 1
+      },
+      "captures": {
+        "t": "data.token",
+        "uid": "data.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/dashboard/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "provider_id": "{{uid}}",
+        "category_ids": [
+          2
+        ],
+        "code": "CRT-B",
+        "is_active": 1,
+        "product_details": [
+          {
+            "quantity": 5,
+            "price": 50,
+            "offer_price": 40,
+            "limit_num": 2,
+            "features": [
+              {
+                "feature_id": 1,
+                "value_id": 1
+              }
+            ]
+          }
+        ],
+        "products_image": [
+          {
+            "image": null
+          }
+        ],
+        "ar": {
+          "name": "Cart Blue ar",
+          "desc": "وصف"
+        },
+        "en": {
+          "name": "Cart Blue",
+          "desc": "Favourites"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/dashboard/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "provider_id": "{{uid}}",
+        "category_ids": [
+          2
+        ],
+        "code": "CRT-A",
+        "is_active": 1,
+        "product_details": [
+          {
+            "quantity": 5,
+            "price": 50,
+            "offer_price": 40,
+            "limit_num": 2,
+            "features": [
+              {
+                "feature_id": 1,
+                "value_id": 1
+              }
+            ]
+          }
+        ],
+        "products_image": [
+          {
+            "image": null
+          }
+        ],
+        "ar": {
+          "name": "Cart Red ar",
+          "desc": "وصف"
+        },
+        "en": {
+          "name": "Cart Red",
+          "desc": "Favourites"
+        }
+      },
+      "captures": {
+        "aid": "data.id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/category/2/products?provider_id={{uid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "captures": {
+        "va": "data.0.product_details.0.id",
+        "vb": "data.1.product_details.0.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Cart Client"
+        },
+        {
+          "name": "email",
+          "value": "cartclient041@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "secret1"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512890041"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512890041",
+        "phone_code": "966",
+        "country_id": 1,
+        "code": "1111",
+        "device_token": "cart-device-041",
+        "type": "android"
+      },
+      "captures": {
+        "c": "data.token"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/addresses",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c}}"
+      },
+      "form": [
+        {
+          "name": "lat",
+          "value": "24.8"
+        },
+        {
+          "name": "lng",
+          "value": "46.7"
+        },
+        {
+          "name": "is_default",
+          "value": "1"
+        },
+        {
+          "name": "full_name",
+          "value": "Home"
+        },
+        {
+          "name": "name",
+          "value": "Main"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "city_id",
+          "value": "1"
+        },
+        {
+          "name": "postal_code",
+          "value": "11564"
+        },
+        {
+          "name": "phone_code",
+          "value": "966"
+        },
+        {
+          "name": "phone",
+          "value": "0512890041"
+        },
+        {
+          "name": "location_description",
+          "value": "Olaya"
+        },
+        {
+          "name": "desc",
+          "value": "gate 2"
+        }
+      ],
+      "captures": {
+        "ad": "data.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/carts",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/carts",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "provider_product_detail_id": "{{va}}",
+        "quantity": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/carts",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "provider_product_detail_id": "{{va}}",
+        "quantity": 1,
+        "guest_token": "g041"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/carts",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "provider_product_detail_id": "{{va}}",
+        "quantity": 2,
+        "guest_token": "g041"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/carts",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "provider_product_detail_id": "{{va}}",
+        "quantity": 3,
+        "guest_token": "g041"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/carts",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar"
+      },
+      "json": {
+        "provider_product_detail_id": "{{vb}}",
+        "quantity": 1,
+        "guest_token": "g041"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/carts?guest_token=g041",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "captures": {
+        "ci": "data.items.0.id",
+        "cj": "data.items.1.id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/carts?guest_token=g041&code=NOPE041",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/client/carts/update_count",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "cart_product_id": "{{ci}}",
+        "count": 2,
+        "guest_token": "g041"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/client/carts/update_count",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "cart_product_id": "{{ci}}",
+        "count": 99,
+        "guest_token": "g041"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/client/carts/update_count",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "cart_product_id": 999999,
+        "count": 1,
+        "guest_token": "g041"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/client/carts/update_count",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "cart_product_id": "{{ci}}",
+        "guest_token": "g041"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/client/carts/999999?guest_token=g041",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/client/carts/{{cj}}?guest_token=g041",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/carts",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "provider_product_detail_id": "{{vb}}",
+        "quantity": 1,
+        "guest_token": "g042"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/carts",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c}}"
+      },
+      "json": {
+        "provider_product_detail_id": "{{va}}",
+        "quantity": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/carts",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c}}"
+      },
+      "json": {
+        "provider_product_detail_id": "{{vb}}",
+        "quantity": 2
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/carts",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c}}"
+      },
+      "json": {
+        "provider_product_detail_id": "{{vb}}",
+        "quantity": 1
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/carts",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c}}"
+      },
+      "captures": {
+        "ui": "data.items.0.id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/carts?address_id={{ad}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/carts?address_id=999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c}}"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/client/carts/update_count",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c}}"
+      },
+      "json": {
+        "cart_product_id": "{{ui}}",
+        "count": 3
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/carts/reorder/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/carts/reorder/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {}
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/client/carts/{{ui}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c}}"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "path": "data.token",
+      "kind": "jwt"
+    }
+  ]
+}
