@@ -953,11 +953,11 @@ namespace Ewan.Infrastructure.Data.Migrations
                         .HasColumnType("decimal(18,2)")
                         .HasColumnName("max_discount");
 
-                    b.Property<int>("MaxUsedForUser")
+                    b.Property<int?>("MaxUsedForUser")
                         .HasColumnType("int")
                         .HasColumnName("max_used_for_user");
 
-                    b.Property<int>("MaxUsedNum")
+                    b.Property<int?>("MaxUsedNum")
                         .HasColumnType("int")
                         .HasColumnName("max_used_num");
 

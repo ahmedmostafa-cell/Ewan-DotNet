@@ -40,11 +40,13 @@ public class Coupon : Entity
 
     public decimal? MaxDiscount { get; set; }
 
-    public int MaxUsedNum { get; set; }
+    /// <summary>Null = not set (Laravel: such a coupon counts as used up; S-042).</summary>
+    public int? MaxUsedNum { get; set; }
 
     public int NumOfUsed { get; set; }
 
-    public int MaxUsedForUser { get; set; }
+    /// <summary>Null = no per-user limit.</summary>
+    public int? MaxUsedForUser { get; set; }
 
     public DateTime? StartAt { get; set; }
 

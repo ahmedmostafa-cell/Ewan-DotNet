@@ -11,6 +11,7 @@ using Ewan.API.Endpoints.Cities;
 using Ewan.API.Endpoints.ColorsSizes;
 using Ewan.API.Endpoints.Content;
 using Ewan.API.Endpoints.Countries;
+using Ewan.API.Endpoints.Coupons;
 using Ewan.API.Endpoints.Districts;
 using Ewan.API.Endpoints.Features;
 using Ewan.API.Endpoints.Help;
@@ -67,6 +68,7 @@ app.MapDashboardPeople();
 app.MapProviderProducts();
 app.MapClientCatalog();
 app.MapCarts();
+app.MapCoupons();
 app.MapOwnProducts();
 app.MapDashboardProducts();
 

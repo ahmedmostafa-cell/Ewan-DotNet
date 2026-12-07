@@ -582,7 +582,10 @@
     {
       "id": "route:DELETE /api/dashboard/coupon/{coupon}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-042/coupons/coupons",
+        "test:CouponEndpointTests.Admins_create_show_update_list_and_delete_coupons"
+      ],
       "owner": "S-042",
       "source": "Api/Dashboard/Coupon/CouponController@destroy",
       "description": "DELETE /api/dashboard/coupon/{coupon} behaves as Laravel (all branches)"
@@ -1120,7 +1123,10 @@
     {
       "id": "route:GET /api/client/coupons",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-042/coupons/coupons",
+        "test:CouponEndpointTests.Clients_list_usable_coupons_and_check_one_against_their_cart"
+      ],
       "owner": "S-042",
       "source": "Api/Client/Coupon/CouponController@index",
       "description": "GET /api/client/coupons behaves as Laravel (all branches)"
@@ -1675,7 +1681,10 @@
     {
       "id": "route:GET /api/dashboard/coupon",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-042/coupons/coupons",
+        "test:CouponEndpointTests.Admins_create_show_update_list_and_delete_coupons"
+      ],
       "owner": "S-042",
       "source": "Api/Dashboard/Coupon/CouponController@index",
       "description": "GET /api/dashboard/coupon behaves as Laravel (all branches)"
@@ -1683,7 +1692,10 @@
     {
       "id": "route:GET /api/dashboard/coupon/{coupon}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-042/coupons/coupons",
+        "test:CouponEndpointTests.Admins_create_show_update_list_and_delete_coupons"
+      ],
       "owner": "S-042",
       "source": "Api/Dashboard/Coupon/CouponController@show",
       "description": "GET /api/dashboard/coupon/{coupon} behaves as Laravel (all branches)"
@@ -2974,7 +2986,10 @@
     {
       "id": "route:POST /api/client/check_coupon",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-042/coupons/coupons",
+        "test:CouponEndpointTests.Clients_list_usable_coupons_and_check_one_against_their_cart"
+      ],
       "owner": "S-042",
       "source": "Api/Client/Coupon/CouponController@checkCoupon",
       "description": "POST /api/client/check_coupon behaves as Laravel (all branches)"
@@ -3321,7 +3336,10 @@
     {
       "id": "route:POST /api/dashboard/coupon",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-042/coupons/coupons",
+        "test:CouponEndpointTests.Admins_create_show_update_list_and_delete_coupons"
+      ],
       "owner": "S-042",
       "source": "Api/Dashboard/Coupon/CouponController@store",
       "description": "POST /api/dashboard/coupon behaves as Laravel (all branches)"
@@ -4081,7 +4099,10 @@
     {
       "id": "route:PUT /api/dashboard/coupon/{coupon}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-042/coupons/coupons",
+        "test:CouponEndpointTests.Admins_create_show_update_list_and_delete_coupons"
+      ],
       "owner": "S-042",
       "source": "Api/Dashboard/Coupon/CouponController@update",
       "description": "PUT /api/dashboard/coupon/{coupon} behaves as Laravel (all branches)"

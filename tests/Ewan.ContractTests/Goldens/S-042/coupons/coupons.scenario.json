@@ -1,0 +1,617 @@
+{
+  "story": "S-042",
+  "routeId": "route:GET /api/dashboard/coupon",
+  "name": "coupons",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "messages",
+    "errors",
+    "data.code",
+    "data.discount_type",
+    "data.discount_amount",
+    "data.max_discount",
+    "data.max_used_num",
+    "data.max_used_for_user",
+    "data.is_active",
+    "data.addtion_options",
+    "data.apply_coupon_on",
+    "data.start_at",
+    "data.end_at",
+    "data.start_time",
+    "data.end_time",
+    "coupon_price",
+    "total_product",
+    "total_price",
+    "count_of_cart"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/provider/first_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Cart Flow"
+        },
+        {
+          "name": "email",
+          "value": "cart042@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512870042"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512870042",
+        "country_id": 1,
+        "code": "1111"
+      },
+      "captures": {
+        "v": "data.token"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/second_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{v}}"
+      },
+      "json": {
+        "store_name": "Cart Store",
+        "email": "cartstore042@ewan.test",
+        "country_id": 1,
+        "phone": "512880042",
+        "category_ids": [
+          2
+        ],
+        "city_id": 1,
+        "district_id": 1
+      },
+      "captures": {
+        "t": "data.token",
+        "uid": "data.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/dashboard/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "provider_id": "{{uid}}",
+        "category_ids": [
+          2
+        ],
+        "code": "CPN-B",
+        "is_active": 1,
+        "product_details": [
+          {
+            "quantity": 5,
+            "price": 50,
+            "offer_price": 40,
+            "limit_num": 2,
+            "features": [
+              {
+                "feature_id": 1,
+                "value_id": 1
+              }
+            ]
+          }
+        ],
+        "products_image": [
+          {
+            "image": null
+          }
+        ],
+        "ar": {
+          "name": "Cart Blue ar",
+          "desc": "وصف"
+        },
+        "en": {
+          "name": "Cart Blue",
+          "desc": "Favourites"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/dashboard/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "provider_id": "{{uid}}",
+        "category_ids": [
+          2
+        ],
+        "code": "CPN-A",
+        "is_active": 1,
+        "product_details": [
+          {
+            "quantity": 5,
+            "price": 50,
+            "offer_price": 40,
+            "limit_num": 2,
+            "features": [
+              {
+                "feature_id": 1,
+                "value_id": 1
+              }
+            ]
+          }
+        ],
+        "products_image": [
+          {
+            "image": null
+          }
+        ],
+        "ar": {
+          "name": "Cart Red ar",
+          "desc": "وصف"
+        },
+        "en": {
+          "name": "Cart Red",
+          "desc": "Favourites"
+        }
+      },
+      "captures": {
+        "aid": "data.id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/category/2/products?provider_id={{uid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "captures": {
+        "va": "data.0.product_details.0.id",
+        "vb": "data.1.product_details.0.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/carts",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "provider_product_detail_id": "{{va}}",
+        "quantity": 2,
+        "guest_token": "g042"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/coupon?code=GLD042",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/coupon",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/coupon",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "code": "GLD042A",
+        "start_at": "2030-01-01 10:00",
+        "end_at": "2030-12-31 22:00",
+        "discount_type": "percentage",
+        "discount_amount": 10,
+        "max_discount": 50,
+        "max_used_num": 100,
+        "max_used_for_user": 2,
+        "is_active": 1
+      },
+      "captures": {
+        "c1": "data.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/coupon",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "code": "GLD042A",
+        "start_at": "2030-01-01 10:00",
+        "end_at": "2030-12-31 22:00",
+        "discount_type": "percentage",
+        "discount_amount": 10,
+        "max_discount": 50,
+        "max_used_num": 100,
+        "max_used_for_user": 2,
+        "is_active": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/coupon",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "code": "GLD042X",
+        "start_at": "2030-01-01 10:00",
+        "end_at": "2030-12-31 22:00",
+        "discount_type": "percentage",
+        "discount_amount": 10,
+        "max_discount": 50,
+        "max_used_num": 3,
+        "max_used_for_user": 5,
+        "is_active": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/coupon",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "code": "GLD042X",
+        "start_at": "2030-01-01 10:00",
+        "end_at": "2029-01-01",
+        "discount_type": "fixed",
+        "discount_amount": 10,
+        "max_discount": 50,
+        "max_used_num": 100,
+        "max_used_for_user": 2,
+        "is_active": 3,
+        "addtion_options": "gift"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/coupon",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "code": "GLD042B",
+        "start_at": "2030-01-01 10:00",
+        "end_at": "2030-12-31 22:00",
+        "discount_type": "value",
+        "discount_amount": 7,
+        "addtion_options": "free_shipping"
+      },
+      "captures": {
+        "c2": "data.id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/coupon/{{c1}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/coupon/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/coupon/{{c1}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "discount_amount": 15
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/coupon/{{c1}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "end_at": "2031-01-01 09:30"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/coupon/{{c1}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "start_at": "2020-01-01 08:00",
+        "code": "GLD042A"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/coupon/{{c1}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "code": "GLD042B"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/coupon/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "discount_amount": 1
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/coupon?code=GLD042",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/coupon?code=GLD042&start_at=2020-01-01",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/coupon?code=GLD042&end_at=2030-12-31",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/coupons",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/check_coupon",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/check_coupon",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "code": "NOPE042"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/check_coupon",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "code": "GLD042B",
+        "guest_token": "g042"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/coupon/{{c2}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "start_at": "2020-01-01 08:00"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/check_coupon",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "code": "GLD042B",
+        "guest_token": "g042"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/check_coupon",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "code": "GLD042A",
+        "guest_token": "g042"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/check_coupon",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar"
+      },
+      "json": {
+        "code": "GLD042A",
+        "guest_token": "g042"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/check_coupon",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "code": "GLD042A",
+        "guest_token": "none042"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/check_coupon",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "code": "GLD042A",
+        "guest_token": "g042",
+        "address_id": 999999
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/coupon/{{c1}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "is_active": 0
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/check_coupon",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "code": "GLD042A",
+        "guest_token": "g042"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/coupon/{{c1}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/coupon/{{c1}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/coupon/{{c1}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "path": "data.token",
+      "kind": "jwt"
+    }
+  ]
+}

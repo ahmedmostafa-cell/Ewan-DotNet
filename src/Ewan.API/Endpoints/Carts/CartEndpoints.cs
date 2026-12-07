@@ -28,6 +28,7 @@ public static class CartEndpoints
         api.MapDelete("/api/client/carts", Clear);
         api.MapPut("/api/client/carts/update_count", UpdateCount);
         api.MapPost("/api/client/carts/reorder/{order_id}", Reorder);
+        api.MapPost("/api/client/check_coupon", CheckCoupon);
         return routes;
     }
 
@@ -65,6 +66,16 @@ public static class CartEndpoints
     {
         var user = await auth.UserAsync(http.RequestAborted);
         return Outcome(await mediator.Send(new Reorder(order_id, user?.Id), http.RequestAborted), "api.messages.added_successfully", http, locale, disk);
+    }
+
+    /// <summary>S-042 <c>check_coupon</c>: the refusal (422), else the cart priced with the coupon.</summary>
+    private static async Task<IResult> CheckCoupon(HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk, LaravelAuth auth)
+    {
+        var user = await auth.UserAsync(http.RequestAborted);
+        var check = await mediator.Send(new CheckCoupon(new LaravelValidationData(http.LaravelInput()), user?.Id, locale.Value), http.RequestAborted);
+        return check.Refusal is { } refusal
+            ? new PhpJsonResult(Php.Obj(("status", "fail"), ("message", LaravelTranslator.Default.Get(refusal, locale.Value)), ("data", null)), StatusCodes.Status422UnprocessableEntity)
+            : Respond(check.Answer!, "", http, locale, disk);
     }
 
     private static async Task<CatalogViewer> ViewerAsync(HttpContext http, LaravelAuth auth) =>

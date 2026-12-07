@@ -50,7 +50,7 @@ public static partial class LaravelValidator
     private static readonly HashSet<string> Known = new(StringComparer.Ordinal)
     {
         "Required", "RequiredWith", "RequiredWithout", "RequiredIf", "Distinct", "Nullable", "String", "Numeric", "Integer", "Url", "Email", "Digits", "DigitsBetween", "In", "File", "Image", "Mimes", "Array", "Min", "Max", "Between", "Regex", "Unique", "Exists", "Gt", "Lt",
-        "Confirmed", "Same", "Boolean", "Custom", PhoneNumberByCountry,
+        "Confirmed", "Same", "Boolean", "Date", "After", "Custom", PhoneNumberByCountry,
     };
 
     public static async Task ValidateAsync(
@@ -93,6 +93,7 @@ public static partial class LaravelValidator
                     {
                         "RequiredWith" => !parameters.Any(other => Present(data.Value(other))) || Present(value),
                         "RequiredWithout" => parameters.All(other => Present(data.Value(other))) || Present(value),
+                        "After" => After(value, parameters[0], data),
                         "RequiredIf" => !RequiredIf(data.Value(parameters[0]), parameters.Skip(1)) || Present(value),
                         // validateSame / validateConfirmed: strict (===) comparison with the other field.
                         "Same" => StrictEquals(value, data.Value(parameters[0])),
@@ -172,6 +173,7 @@ public static partial class LaravelValidator
         "Max" => Size(value, rules) <= Number(parameters, 0),
         "Between" => Size(value, rules) is var size && size >= Number(parameters, 0) && size <= Number(parameters, 1),
         "Boolean" => value is bool or 0L or 1L or 0 or 1 or "0" or "1",
+        "Date" => LaravelDate(value) is not null,
         "Regex" => (value is string || IsNumeric(value)) && PhpRegex(parameters[0]).IsMatch(Text(value)),
         PhoneNumberByCountry => NonDigit().Replace(Text(value), "").Length is var length && parameters[0] switch
         {
@@ -317,8 +319,30 @@ public static partial class LaravelValidator
         _ => value.ToString()!,
     };
 
+    /// <summary>A size rule's parameter; a non-numeric one (<c>max:</c> of an absent field) is NaN, so the rule fails as PHP 8's string comparison does.</summary>
     private static double Number(string[] parameters, int index) =>
-        double.Parse(parameters[index], NumberStyles.Float, CultureInfo.InvariantCulture);
+        double.TryParse(parameters[index], NumberStyles.Float, CultureInfo.InvariantCulture, out var number) ? number : double.NaN;
+
+    private static readonly string[] DateFormats =
+    [
+        "yyyy-M-d", "yyyy-M-d H:mm", "yyyy-M-d H:mm:ss", "yyyy-M-d'T'H:mm", "yyyy-M-d'T'H:mm:ss", "yyyy/M/d", "yyyy/M/d H:mm", "yyyy/M/d H:mm:ss",
+    ];
+
+    /// <summary>
+    /// <c>validateDate</c>: a string (or number) that <c>strtotime</c> reads and <c>date_parse</c> gives a real calendar date —
+    /// Ewan's forms send <c>Y-m-d</c> with an optional time; relative words have no date, so they fail as in Laravel.
+    /// </summary>
+    public static DateTime? LaravelDate(object? value) =>
+        value is string or long or double && DateTime.TryParseExact(Text(value).Trim(), DateFormats, CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)
+            ? date
+            : null;
+
+    /// <summary>
+    /// <c>validateAfter</c>: the value is a date later than the parameter — a date, else the named field's date. A parameter
+    /// that is neither compares with <c>false</c>, so any date passes (Laravel's <c>compareDates</c>).
+    /// </summary>
+    private static bool After(object? value, string parameter, IValidationData data) =>
+        LaravelDate(value) is { } date && (LaravelDate(parameter) ?? LaravelDate(data.Value(parameter))) is var other && (other is null || date > other);
 
     /// <summary>PHP <c>===</c> on decoded input: same type and value (a JSON number never equals its string).</summary>
     private static bool StrictEquals(object? value, object? other) => Equals(value, other);
