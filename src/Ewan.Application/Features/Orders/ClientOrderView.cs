@@ -27,7 +27,7 @@ public sealed record ClientOrderReturn(OrderReturn Return, IReadOnlyList<ClientR
 public sealed record ClientReturnLine(ReturnItem Item, ClientOrderLine Line);
 
 /// <summary>An order line with its listing variant and the viewer's rating of it in that order.</summary>
-public sealed record ClientOrderLine(OrderItem Item, ClientVariantView Variant, ClientListingView Listing, int? Rate);
+public sealed record ClientOrderLine(OrderItem Item, ClientVariantView Variant, ClientListingView Listing, decimal? Rate);
 
 /// <summary><c>OrderPriceResource</c>'s figures.</summary>
 public sealed record ClientOrderPrices(

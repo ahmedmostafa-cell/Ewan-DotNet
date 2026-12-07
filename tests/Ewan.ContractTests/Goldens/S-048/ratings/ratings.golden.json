@@ -1,0 +1,3294 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-07",
+    "seed": "full+checkout+media"
+  },
+  "steps": [
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "you are registered successfully",
+        "dev_message": 1111
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "id": 10,
+          "full_name": "Rate Flow",
+          "email": "chk048@ewan.test",
+          "phone_code": "966",
+          "phone": "512870048",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "is_pay_his_arrears": false,
+          "token": "<jwt>"
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 10,
+          "full_name": "Rate Flow",
+          "email": "chk048@ewan.test",
+          "phone_code": "966",
+          "phone": "512870048",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "token": "<jwt>",
+          "is_pay_his_arrears": true,
+          "is_allow_notification": true,
+          "categories": [
+            {
+              "id": 1,
+              "name": "Electronics",
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "sub_categories": [
+                {
+                  "id": 2,
+                  "name": "Phones",
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "sub_categories": [],
+                  "name_ar": "جوالات",
+                  "name_en": "Phones"
+                }
+              ],
+              "name_ar": "إلكترونيات",
+              "name_en": "Electronics"
+            }
+          ],
+          "provider_data": {
+            "id": 4,
+            "user_id": 10,
+            "store_name": "Rate Store",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "email": "chkstore048@ewan.test",
+            "phone_code": "966",
+            "phone": "512880048",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "city": {
+              "id": 1,
+              "name": "Riyadh"
+            },
+            "district": {
+              "id": 1,
+              "name": "North Riyadh"
+            },
+            "location_instruction": null,
+            "lat": null,
+            "lng": null,
+            "location_description": null,
+            "categories": [
+              {
+                "id": 1,
+                "name": "Electronics",
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "sub_categories": [
+                  {
+                    "id": 2,
+                    "name": "Phones",
+                    "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                    "sub_categories": [],
+                    "name_ar": "جوالات",
+                    "name_en": "Phones"
+                  }
+                ],
+                "name_ar": "إلكترونيات",
+                "name_en": "Electronics"
+              }
+            ],
+            "is_open": true,
+            "is_pay_his_arrears": true
+          }
+        },
+        "message": "you are registered successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 5,
+          "code": "RAT-B",
+          "size_guide": null,
+          "rate_avg": 0,
+          "number_of_orders": 0,
+          "is_active": true,
+          "ordering": 0,
+          "provider": {
+            "id": 10,
+            "full_name": "Rate Flow",
+            "email": "chk048@ewan.test",
+            "phone_code": "966",
+            "phone": "512870048",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 0,
+            "user_type": "provider",
+            "is_active": true,
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            }
+          },
+          "categories": [
+            {
+              "id": 2,
+              "is_active": true,
+              "provider_add_product": true,
+              "have_size": false,
+              "have_color": true,
+              "parent": {
+                "id": 1,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": null,
+                "ordering": 1,
+                "label": "Electronics",
+                "slug": "electronics",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 1,
+                "count_of_products": 0
+              },
+              "ordering": 1,
+              "label": "Phones",
+              "slug": "phones",
+              "desc": null,
+              "tag": null,
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 0,
+              "count_of_products": 4
+            }
+          ],
+          "product_details": [
+            {
+              "id": 6,
+              "color": null,
+              "size": null,
+              "features": [
+                {
+                  "feature": {
+                    "id": 1,
+                    "name": "Storage"
+                  },
+                  "value": {
+                    "id": 1,
+                    "value": "128GB"
+                  },
+                  "values": [
+                    {
+                      "id": 1,
+                      "value": "128GB",
+                      "ar": {
+                        "value": "128 جيجا"
+                      },
+                      "en": {
+                        "value": "128GB"
+                      }
+                    },
+                    {
+                      "id": 2,
+                      "value": "256GB",
+                      "ar": {
+                        "value": "256 جيجا"
+                      },
+                      "en": {
+                        "value": "256GB"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "provider": null,
+              "quantity": 5,
+              "limit_num": 2,
+              "rate_avg": 0,
+              "media": []
+            }
+          ],
+          "media": [
+            {
+              "id": 5,
+              "image": "http://ewan.test/storage/images/products/5/golden.png"
+            }
+          ],
+          "created_at": "2026-12-07",
+          "is_parent": true,
+          "is_child": false,
+          "verification_status": "verified",
+          "verification_date": null,
+          "verification_comment": null,
+          "has_pending_update": false,
+          "pending_child_id": null,
+          "ar": {
+            "name": "Rate Blue ar",
+            "desc": "وصف"
+          },
+          "en": {
+            "name": "Rate Blue",
+            "desc": "Checkout"
+          }
+        },
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 6,
+          "code": "RAT-A",
+          "size_guide": null,
+          "rate_avg": 0,
+          "number_of_orders": 0,
+          "is_active": true,
+          "ordering": 0,
+          "provider": {
+            "id": 10,
+            "full_name": "Rate Flow",
+            "email": "chk048@ewan.test",
+            "phone_code": "966",
+            "phone": "512870048",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 0,
+            "user_type": "provider",
+            "is_active": true,
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            }
+          },
+          "categories": [
+            {
+              "id": 2,
+              "is_active": true,
+              "provider_add_product": true,
+              "have_size": false,
+              "have_color": true,
+              "parent": {
+                "id": 1,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": null,
+                "ordering": 1,
+                "label": "Electronics",
+                "slug": "electronics",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 1,
+                "count_of_products": 0
+              },
+              "ordering": 1,
+              "label": "Phones",
+              "slug": "phones",
+              "desc": null,
+              "tag": null,
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 0,
+              "count_of_products": 5
+            }
+          ],
+          "product_details": [
+            {
+              "id": 7,
+              "color": null,
+              "size": null,
+              "features": [
+                {
+                  "feature": {
+                    "id": 1,
+                    "name": "Storage"
+                  },
+                  "value": {
+                    "id": 1,
+                    "value": "128GB"
+                  },
+                  "values": [
+                    {
+                      "id": 1,
+                      "value": "128GB",
+                      "ar": {
+                        "value": "128 جيجا"
+                      },
+                      "en": {
+                        "value": "128GB"
+                      }
+                    },
+                    {
+                      "id": 2,
+                      "value": "256GB",
+                      "ar": {
+                        "value": "256 جيجا"
+                      },
+                      "en": {
+                        "value": "256GB"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "provider": null,
+              "quantity": 5,
+              "limit_num": 2,
+              "rate_avg": 0,
+              "media": []
+            }
+          ],
+          "media": [
+            {
+              "id": 6,
+              "image": "http://ewan.test/storage/images/products/6/golden.png"
+            }
+          ],
+          "created_at": "2026-12-07",
+          "is_parent": true,
+          "is_child": false,
+          "verification_status": "verified",
+          "verification_date": null,
+          "verification_comment": null,
+          "has_pending_update": false,
+          "pending_child_id": null,
+          "ar": {
+            "name": "Rate Red ar",
+            "desc": "وصف"
+          },
+          "en": {
+            "name": "Rate Red",
+            "desc": "Checkout"
+          }
+        },
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 5,
+            "user_id": 10,
+            "provider": {
+              "id": 10,
+              "user_id": 10,
+              "full_name": "Rate Flow",
+              "phone_code": "966",
+              "phone": "512870048",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "store": {
+              "id": 4,
+              "store_name": "Rate Store",
+              "is_open": 1,
+              "phone_code": "966",
+              "phone": "512880048",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "name": "Rate Red",
+            "media": [
+              {
+                "id": 6,
+                "image": "http://ewan.test/storage/images/products/6/golden.png"
+              }
+            ],
+            "product_details": [
+              {
+                "id": 6,
+                "quantity": 5,
+                "price": 50,
+                "is_offer": true,
+                "currency": "SAR",
+                "percentage": 20,
+                "price_after": 40,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "user_id": 10,
+            "provider": {
+              "id": 10,
+              "user_id": 10,
+              "full_name": "Rate Flow",
+              "phone_code": "966",
+              "phone": "512870048",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "store": {
+              "id": 4,
+              "store_name": "Rate Store",
+              "is_open": 1,
+              "phone_code": "966",
+              "phone": "512880048",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            },
+            "name": "Rate Blue",
+            "media": [
+              {
+                "id": 5,
+                "image": "http://ewan.test/storage/images/products/5/golden.png"
+              }
+            ],
+            "product_details": [
+              {
+                "id": 5,
+                "quantity": 5,
+                "price": 50,
+                "is_offer": true,
+                "currency": "SAR",
+                "percentage": 20,
+                "price_after": 40,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              }
+            ]
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/client/category/2/products?page=1",
+          "last": "http://ewan.test/api/client/category/2/products?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/client/category/2/products?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/client/category/2/products",
+          "per_page": 16,
+          "to": 2,
+          "total": 2
+        },
+        "status": "success",
+        "message": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 201,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "data": {
+          "id": 5,
+          "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+          "code": "GLD048",
+          "start_at": "2030-01-01",
+          "end_at": "2030-12-31",
+          "start_time": "10:00",
+          "end_time": "22:00",
+          "is_active": true,
+          "discount_type": "percentage",
+          "discount_amount": 10,
+          "max_discount": 50,
+          "max_used_num": 100,
+          "max_used_for_user": 2,
+          "addtion_options": "",
+          "apply_coupon_on": "all",
+          "apply_on_product": [],
+          "applly_on_category": [],
+          "created_at": "2026-12-07"
+        },
+        "status": "success",
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "data": {
+          "id": 5,
+          "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+          "code": "GLD048",
+          "start_at": "2020-01-01",
+          "end_at": "2030-12-31",
+          "start_time": "08:00",
+          "end_time": "22:00",
+          "is_active": true,
+          "discount_type": "percentage",
+          "discount_amount": 10,
+          "max_discount": 50,
+          "max_used_num": 100,
+          "max_used_for_user": 2,
+          "addtion_options": "",
+          "apply_coupon_on": "all",
+          "apply_on_product": [],
+          "applly_on_category": [],
+          "created_at": "2026-12-07"
+        },
+        "status": "success",
+        "message": "update successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 201,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "data": {
+          "id": 6,
+          "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+          "code": "OFF048",
+          "start_at": "2030-01-01",
+          "end_at": "2030-12-31",
+          "start_time": "10:00",
+          "end_time": "22:00",
+          "is_active": false,
+          "discount_type": "value",
+          "discount_amount": 5,
+          "max_discount": 0,
+          "max_used_num": 100,
+          "max_used_for_user": 0,
+          "addtion_options": "",
+          "apply_coupon_on": "all",
+          "apply_on_product": [],
+          "applly_on_category": [],
+          "created_at": "2026-12-07"
+        },
+        "status": "success",
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "you are registered successfully",
+        "dev_message": 1111
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "id": 11,
+          "full_name": "Buyer 1",
+          "email": "buyer0481@ewan.test",
+          "phone_code": "966",
+          "phone": "512360048",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "token": "<jwt>",
+          "is_allow_notification": true
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": {
+          "id": 4,
+          "name": "Main",
+          "full_name": "Home",
+          "phone_code": "966",
+          "phone": "512360048",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "city": {
+            "id": 1,
+            "name": "Riyadh"
+          },
+          "lat": 24.71234567,
+          "lng": 46.6,
+          "location_description": "Olaya",
+          "desc": null,
+          "postal_code": "11564",
+          "is_default": true
+        },
+        "status": "success",
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "you are registered successfully",
+        "dev_message": 1111
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "id": 12,
+          "full_name": "Buyer 2",
+          "email": "buyer0482@ewan.test",
+          "phone_code": "966",
+          "phone": "512360148",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "token": "<jwt>",
+          "is_allow_notification": true
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": {
+          "id": 5,
+          "name": "Main",
+          "full_name": "Home",
+          "phone_code": "966",
+          "phone": "512360148",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "city": {
+            "id": 1,
+            "name": "Riyadh"
+          },
+          "lat": 24.71234567,
+          "lng": 46.6,
+          "location_description": "Olaya",
+          "desc": null,
+          "postal_code": "11564",
+          "is_default": true
+        },
+        "status": "success",
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "you are registered successfully",
+        "dev_message": 1111
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "id": 13,
+          "full_name": "Buyer 3",
+          "email": "buyer0483@ewan.test",
+          "phone_code": "966",
+          "phone": "512360248",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "token": "<jwt>",
+          "is_allow_notification": true
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": {
+          "id": 6,
+          "name": "Main",
+          "full_name": "Home",
+          "phone_code": "966",
+          "phone": "512360248",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "city": {
+            "id": 1,
+            "name": "Riyadh"
+          },
+          "lat": 24.71234567,
+          "lng": 46.6,
+          "location_description": "Olaya",
+          "desc": null,
+          "postal_code": "11564",
+          "is_default": true
+        },
+        "status": "success",
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 201,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "data": {
+          "id": 3,
+          "created_at": "2026-12-07",
+          "ar": {
+            "title": "الخامة"
+          },
+          "en": {
+            "title": "Fabric 048"
+          }
+        },
+        "status": "success",
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "50"
+      },
+      "body": {
+        "data": {
+          "id": 3,
+          "store": {
+            "id": 4,
+            "store_name": "Rate Store",
+            "is_open": 1,
+            "phone_code": "966",
+            "phone": "512880048",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+          },
+          "items": [
+            {
+              "id": 4,
+              "quantity": 1,
+              "product_detail": {
+                "id": 6,
+                "quantity": 5,
+                "name": "Rate Red",
+                "price": 50,
+                "is_offer": true,
+                "percentage": 20,
+                "price_after": 40,
+                "currency": "SAR",
+                "color": null,
+                "size": null,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              },
+              "total_price": 40
+            }
+          ]
+        },
+        "status": "success",
+        "message": "added successfully",
+        "coupon_price": 0,
+        "currency": "SAR",
+        "vat_percentage": 15,
+        "vat_price": 6,
+        "shipping_price": 85692.51,
+        "total_product": 40,
+        "total_price": 114302.68,
+        "count_of_cart": 1
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "49"
+      },
+      "body": {
+        "data": {
+          "id": 3,
+          "store": {
+            "id": 4,
+            "store_name": "Rate Store",
+            "is_open": 1,
+            "phone_code": "966",
+            "phone": "512880048",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+          },
+          "items": [
+            {
+              "id": 4,
+              "quantity": 1,
+              "product_detail": {
+                "id": 6,
+                "quantity": 5,
+                "name": "Rate Red",
+                "price": 50,
+                "is_offer": true,
+                "percentage": 20,
+                "price_after": 40,
+                "currency": "SAR",
+                "color": null,
+                "size": null,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              },
+              "total_price": 40
+            },
+            {
+              "id": 5,
+              "quantity": 1,
+              "product_detail": {
+                "id": 5,
+                "quantity": 5,
+                "name": "Rate Blue",
+                "price": 50,
+                "is_offer": true,
+                "percentage": 20,
+                "price_after": 40,
+                "currency": "SAR",
+                "color": null,
+                "size": null,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              },
+              "total_price": 40
+            }
+          ]
+        },
+        "status": "success",
+        "message": "added successfully",
+        "coupon_price": 0,
+        "currency": "SAR",
+        "vat_percentage": 15,
+        "vat_price": 12,
+        "shipping_price": 85692.51,
+        "total_product": 80,
+        "total_price": 114348.68,
+        "count_of_cart": 2
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "data": {
+          "id": 10,
+          "is_payment": "not_paid",
+          "is_payment_trans": "not paid",
+          "pay_type": "cash",
+          "status": "pending",
+          "status_trans": "new order",
+          "desc_status_trans": "we have received your order",
+          "icon": "http://ewan.test/dashboardAssets/order_icons/pending.png",
+          "item_returned": false,
+          "note": null,
+          "address": {
+            "id": 4,
+            "name": "Main",
+            "full_name": "Home",
+            "phone_code": "966",
+            "phone": "512360048",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "city": {
+              "id": 1,
+              "name": "Riyadh"
+            },
+            "lat": 24.7123,
+            "lng": 46.6,
+            "location_description": "Olaya",
+            "desc": null,
+            "postal_code": "11564",
+            "is_default": true
+          },
+          "distance": 5712.83,
+          "price_details": {
+            "id": 10,
+            "coupon_price": 0,
+            "vat_percentage": 15,
+            "vat_price": 12,
+            "total_item_price_before_discount": 80,
+            "total_item_price_after_discount": 0,
+            "app_percentage": 15,
+            "app_price": 17152.3,
+            "shipping_price": 114256.68,
+            "total_price": 114348.68,
+            "total_price_after_returned": 0,
+            "currency": "SAR"
+          },
+          "items": [
+            {
+              "id": 10,
+              "product_detail": {
+                "id": 6,
+                "quantity": 4,
+                "name": "Rate Red",
+                "price": 50,
+                "is_offer": true,
+                "percentage": 20,
+                "price_after": 40,
+                "currency": "SAR",
+                "color": null,
+                "size": null,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              },
+              "main_price": 50,
+              "quantity": 1,
+              "note": null,
+              "have_offer": true,
+              "price": 40,
+              "total_price": 40,
+              "currency": "SAR",
+              "is_rated": 0,
+              "rate": 0
+            },
+            {
+              "id": 11,
+              "product_detail": {
+                "id": 5,
+                "quantity": 4,
+                "name": "Rate Blue",
+                "price": 50,
+                "is_offer": true,
+                "percentage": 20,
+                "price_after": 40,
+                "currency": "SAR",
+                "color": null,
+                "size": null,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              },
+              "main_price": 50,
+              "quantity": 1,
+              "note": null,
+              "have_offer": true,
+              "price": 40,
+              "total_price": 40,
+              "currency": "SAR",
+              "is_rated": 0,
+              "rate": 0
+            }
+          ],
+          "user_cancel_reason": null,
+          "provider_reject_reason": null,
+          "return_order_items": [],
+          "order_status": [
+            {
+              "key": "pending",
+              "value": "new order",
+              "desc": "we have received your order",
+              "status": "in_progress",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/pending.png"
+            },
+            {
+              "key": "preparing",
+              "value": "accepted order",
+              "desc": "order accepted",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png"
+            },
+            {
+              "key": "exit_from_the_store",
+              "value": "order exit from the store",
+              "desc": "order exit from the store",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png"
+            },
+            {
+              "key": "in_the_way",
+              "value": "in the way",
+              "desc": "order in the way",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/shipping.png"
+            },
+            {
+              "key": "delivered",
+              "value": "delivered order",
+              "desc": "order delivered",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-bag-2.png"
+            },
+            {
+              "key": "finished",
+              "value": "finished order",
+              "desc": "order finished",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/completed.png"
+            },
+            {
+              "key": "client_cancel",
+              "value": "canceled order by client",
+              "desc": "order canceled by client",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png"
+            },
+            {
+              "key": "provider_cancel",
+              "value": "canceled order by shop",
+              "desc": "order canceled by shop",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png"
+            },
+            {
+              "key": "provider_reject",
+              "value": "rejected order by shop",
+              "desc": "order rejected by shop",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png"
+            }
+          ]
+        },
+        "status": "success",
+        "message": "Send successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 10,
+          "is_payment": "not_paid",
+          "is_payment_trans": "not paid",
+          "pay_type": "cash",
+          "pay_type_trans": "api.orders.pay_type.cash",
+          "status": "preparing",
+          "status_trans": "accepted order",
+          "desc_status_trans": "order accepted",
+          "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png",
+          "item_returned": false,
+          "note": null,
+          "address": {
+            "id": 4,
+            "name": "Main",
+            "full_name": "Home",
+            "phone_code": "966",
+            "phone": "512360048",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "city": {
+              "id": 1,
+              "name": "Riyadh"
+            },
+            "lat": 24.7123,
+            "lng": 46.6,
+            "location_description": "Olaya",
+            "desc": null,
+            "postal_code": "11564",
+            "is_default": true
+          },
+          "client": {
+            "id": 11,
+            "full_name": "Buyer 1",
+            "email": "buyer0481@ewan.test",
+            "phone_code": "966",
+            "phone": "512360048",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 1,
+            "user_type": "client",
+            "is_active": true,
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            }
+          },
+          "distance": 5712.83,
+          "price_details": {
+            "id": 10,
+            "coupon_price": 0,
+            "vat_percentage": 15,
+            "vat_price": 12,
+            "total_item_price_before_discount": 80,
+            "total_item_price_after_discount": 0,
+            "app_percentage": 15,
+            "app_price": 17152.3,
+            "shipping_price": 114256.68,
+            "total_price": 114348.68,
+            "total_price_after_returned": 0,
+            "currency": "SAR"
+          },
+          "items": [
+            {
+              "id": 10,
+              "product_detail": {
+                "id": 6,
+                "quantity": 4,
+                "name": "Rate Red",
+                "price": 50,
+                "is_offer": true,
+                "percentage": 20,
+                "price_after": 40,
+                "currency": "SAR",
+                "color": null,
+                "size": null,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              },
+              "main_price": 50,
+              "quantity": 1,
+              "note": null,
+              "have_offer": true,
+              "price": 40,
+              "total_price": 40,
+              "currency": "SAR"
+            },
+            {
+              "id": 11,
+              "product_detail": {
+                "id": 5,
+                "quantity": 4,
+                "name": "Rate Blue",
+                "price": 50,
+                "is_offer": true,
+                "percentage": 20,
+                "price_after": 40,
+                "currency": "SAR",
+                "color": null,
+                "size": null,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              },
+              "main_price": 50,
+              "quantity": 1,
+              "note": null,
+              "have_offer": true,
+              "price": 40,
+              "total_price": 40,
+              "currency": "SAR"
+            }
+          ],
+          "user_cancel_reason": null,
+          "provider_reject_reason": null,
+          "return_order_items": [],
+          "order_status": [
+            {
+              "key": "pending",
+              "value": "new order",
+              "desc": "we have received your order",
+              "status": "done",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/pending.png"
+            },
+            {
+              "key": "preparing",
+              "value": "accepted order",
+              "desc": "order accepted",
+              "status": "in_progress",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png"
+            },
+            {
+              "key": "exit_from_the_store",
+              "value": "order exit from the store",
+              "desc": "order exit from the store",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png"
+            },
+            {
+              "key": "in_the_way",
+              "value": "in the way",
+              "desc": "order in the way",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/shipping.png"
+            },
+            {
+              "key": "delivered",
+              "value": "delivered order",
+              "desc": "order delivered",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-bag-2.png"
+            },
+            {
+              "key": "finished",
+              "value": "finished order",
+              "desc": "order finished",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/completed.png"
+            },
+            {
+              "key": "client_cancel",
+              "value": "canceled order by client",
+              "desc": "order canceled by client",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png"
+            },
+            {
+              "key": "provider_cancel",
+              "value": "canceled order by shop",
+              "desc": "order canceled by shop",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png"
+            },
+            {
+              "key": "provider_reject",
+              "value": "rejected order by shop",
+              "desc": "order rejected by shop",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png"
+            }
+          ]
+        },
+        "message": "order accepted"
+      },
+      "sideEffects": [
+        {
+          "host": "fcm.googleapis.com",
+          "method": "POST",
+          "path": "/v1/projects/ewanapp-119ff/messages:send",
+          "body": {
+            "message": {
+              "token": "buy-device-0481",
+              "notification": {
+                "title": "the order has been accepted 10",
+                "body": "the shop  accepted your order 10"
+              },
+              "android": {
+                "notification": {
+                  "sound": "res_audio.mp3",
+                  "channel_id": "home_food"
+                }
+              },
+              "data": {
+                "click_action": "FLUTTER_NOTIFICATION_CLICK"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 10,
+          "is_payment": "paid",
+          "is_payment_trans": "paid",
+          "pay_type": "cash",
+          "pay_type_trans": "api.orders.pay_type.cash",
+          "status": "delivered",
+          "status_trans": "delivered order",
+          "desc_status_trans": "order delivered",
+          "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-bag-2.png",
+          "item_returned": false,
+          "note": null,
+          "address": {
+            "id": 4,
+            "name": "Main",
+            "full_name": "Home",
+            "phone_code": "966",
+            "phone": "512360048",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "city": {
+              "id": 1,
+              "name": "Riyadh"
+            },
+            "lat": 24.7123,
+            "lng": 46.6,
+            "location_description": "Olaya",
+            "desc": null,
+            "postal_code": "11564",
+            "is_default": true
+          },
+          "client": {
+            "id": 11,
+            "full_name": "Buyer 1",
+            "email": "buyer0481@ewan.test",
+            "phone_code": "966",
+            "phone": "512360048",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 1,
+            "user_type": "client",
+            "is_active": true,
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            }
+          },
+          "distance": 5712.83,
+          "price_details": {
+            "id": 10,
+            "coupon_price": 0,
+            "vat_percentage": 15,
+            "vat_price": 12,
+            "total_item_price_before_discount": 80,
+            "total_item_price_after_discount": 0,
+            "app_percentage": 15,
+            "app_price": 17152.3,
+            "shipping_price": 114256.68,
+            "total_price": 114348.68,
+            "total_price_after_returned": 0,
+            "currency": "SAR"
+          },
+          "items": [
+            {
+              "id": 10,
+              "product_detail": {
+                "id": 6,
+                "quantity": 4,
+                "name": "Rate Red",
+                "price": 50,
+                "is_offer": true,
+                "percentage": 20,
+                "price_after": 40,
+                "currency": "SAR",
+                "color": null,
+                "size": null,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              },
+              "main_price": 50,
+              "quantity": 1,
+              "note": null,
+              "have_offer": true,
+              "price": 40,
+              "total_price": 40,
+              "currency": "SAR"
+            },
+            {
+              "id": 11,
+              "product_detail": {
+                "id": 5,
+                "quantity": 4,
+                "name": "Rate Blue",
+                "price": 50,
+                "is_offer": true,
+                "percentage": 20,
+                "price_after": 40,
+                "currency": "SAR",
+                "color": null,
+                "size": null,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              },
+              "main_price": 50,
+              "quantity": 1,
+              "note": null,
+              "have_offer": true,
+              "price": 40,
+              "total_price": 40,
+              "currency": "SAR"
+            }
+          ],
+          "user_cancel_reason": null,
+          "provider_reject_reason": null,
+          "return_order_items": [],
+          "order_status": [
+            {
+              "key": "pending",
+              "value": "new order",
+              "desc": "we have received your order",
+              "status": "done",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/pending.png"
+            },
+            {
+              "key": "preparing",
+              "value": "accepted order",
+              "desc": "order accepted",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png"
+            },
+            {
+              "key": "exit_from_the_store",
+              "value": "order exit from the store",
+              "desc": "order exit from the store",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png"
+            },
+            {
+              "key": "in_the_way",
+              "value": "in the way",
+              "desc": "order in the way",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/shipping.png"
+            },
+            {
+              "key": "delivered",
+              "value": "delivered order",
+              "desc": "order delivered",
+              "status": "in_progress",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-bag-2.png"
+            },
+            {
+              "key": "finished",
+              "value": "finished order",
+              "desc": "order finished",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/completed.png"
+            },
+            {
+              "key": "client_cancel",
+              "value": "canceled order by client",
+              "desc": "order canceled by client",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png"
+            },
+            {
+              "key": "provider_cancel",
+              "value": "canceled order by shop",
+              "desc": "order canceled by shop",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png"
+            },
+            {
+              "key": "provider_reject",
+              "value": "rejected order by shop",
+              "desc": "order rejected by shop",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png"
+            }
+          ]
+        },
+        "message": "order delivered"
+      },
+      "sideEffects": [
+        {
+          "host": "fcm.googleapis.com",
+          "method": "POST",
+          "path": "/v1/projects/ewanapp-119ff/messages:send",
+          "body": {
+            "message": {
+              "token": "buy-device-0481",
+              "notification": {
+                "title": "the order has been arrived 10",
+                "body": "the shop  delivered your order 10"
+              },
+              "android": {
+                "notification": {
+                  "sound": "res_audio.mp3",
+                  "channel_id": "home_food"
+                }
+              },
+              "data": {
+                "click_action": "FLUTTER_NOTIFICATION_CLICK"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "48"
+      },
+      "body": {
+        "data": {
+          "id": 4,
+          "store": {
+            "id": 4,
+            "store_name": "Rate Store",
+            "is_open": 1,
+            "phone_code": "966",
+            "phone": "512880048",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+          },
+          "items": [
+            {
+              "id": 6,
+              "quantity": 1,
+              "product_detail": {
+                "id": 6,
+                "quantity": 4,
+                "name": "Rate Red",
+                "price": 50,
+                "is_offer": true,
+                "percentage": 20,
+                "price_after": 40,
+                "currency": "SAR",
+                "color": null,
+                "size": null,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              },
+              "total_price": 40
+            }
+          ]
+        },
+        "status": "success",
+        "message": "added successfully",
+        "coupon_price": 0,
+        "currency": "SAR",
+        "vat_percentage": 15,
+        "vat_price": 6,
+        "shipping_price": 85692.51,
+        "total_product": 40,
+        "total_price": 114302.68,
+        "count_of_cart": 1
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "data": {
+          "id": 11,
+          "is_payment": "not_paid",
+          "is_payment_trans": "not paid",
+          "pay_type": "cash",
+          "status": "pending",
+          "status_trans": "new order",
+          "desc_status_trans": "we have received your order",
+          "icon": "http://ewan.test/dashboardAssets/order_icons/pending.png",
+          "item_returned": false,
+          "note": null,
+          "address": {
+            "id": 5,
+            "name": "Main",
+            "full_name": "Home",
+            "phone_code": "966",
+            "phone": "512360148",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "city": {
+              "id": 1,
+              "name": "Riyadh"
+            },
+            "lat": 24.7123,
+            "lng": 46.6,
+            "location_description": "Olaya",
+            "desc": null,
+            "postal_code": "11564",
+            "is_default": true
+          },
+          "distance": 5712.83,
+          "price_details": {
+            "id": 11,
+            "coupon_price": 0,
+            "vat_percentage": 15,
+            "vat_price": 6,
+            "total_item_price_before_discount": 40,
+            "total_item_price_after_discount": 0,
+            "app_percentage": 15,
+            "app_price": 17145.4,
+            "shipping_price": 114256.68,
+            "total_price": 114302.68,
+            "total_price_after_returned": 0,
+            "currency": "SAR"
+          },
+          "items": [
+            {
+              "id": 12,
+              "product_detail": {
+                "id": 6,
+                "quantity": 3,
+                "name": "Rate Red",
+                "price": 50,
+                "is_offer": true,
+                "percentage": 20,
+                "price_after": 40,
+                "currency": "SAR",
+                "color": null,
+                "size": null,
+                "media": [],
+                "is_fav": false,
+                "rate": 0
+              },
+              "main_price": 50,
+              "quantity": 1,
+              "note": null,
+              "have_offer": true,
+              "price": 40,
+              "total_price": 40,
+              "currency": "SAR",
+              "is_rated": 0,
+              "rate": 0
+            }
+          ],
+          "user_cancel_reason": null,
+          "provider_reject_reason": null,
+          "return_order_items": [],
+          "order_status": [
+            {
+              "key": "pending",
+              "value": "new order",
+              "desc": "we have received your order",
+              "status": "in_progress",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/pending.png"
+            },
+            {
+              "key": "preparing",
+              "value": "accepted order",
+              "desc": "order accepted",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png"
+            },
+            {
+              "key": "exit_from_the_store",
+              "value": "order exit from the store",
+              "desc": "order exit from the store",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png"
+            },
+            {
+              "key": "in_the_way",
+              "value": "in the way",
+              "desc": "order in the way",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/shipping.png"
+            },
+            {
+              "key": "delivered",
+              "value": "delivered order",
+              "desc": "order delivered",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-bag-2.png"
+            },
+            {
+              "key": "finished",
+              "value": "finished order",
+              "desc": "order finished",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/completed.png"
+            },
+            {
+              "key": "client_cancel",
+              "value": "canceled order by client",
+              "desc": "order canceled by client",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png"
+            },
+            {
+              "key": "provider_cancel",
+              "value": "canceled order by shop",
+              "desc": "order canceled by shop",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png"
+            },
+            {
+              "key": "provider_reject",
+              "value": "rejected order by shop",
+              "desc": "order rejected by shop",
+              "status": "waiting",
+              "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png"
+            }
+          ]
+        },
+        "status": "success",
+        "message": "Send successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "order_id": [
+            "The حقل رقم الطلب field is required."
+          ],
+          "provider_product_detail_id": [
+            "The المنتج field is required."
+          ],
+          "rate": [
+            "The rate field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "rate_title_id": [
+            "القيمة المحددة rate title id غير موجودة."
+          ],
+          "rate": [
+            "يجب أن تكون قيمة  التقييم مساوية أو أصغر من 5."
+          ],
+          "emoji": [
+            "يجب أن تكون قيمة emoji مساوية أو أصغر من 5."
+          ],
+          "review": [
+            "يجب أن يكون عدد حروف النّص  الملاحظات بين 2 و 250."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "order_id": [
+            "The selected حقل رقم الطلب is invalid."
+          ],
+          "provider_product_detail_id": [
+            "The selected المنتج is invalid."
+          ],
+          "rate": [
+            "The rate must be a number."
+          ],
+          "emoji": [
+            "The emoji must be an integer."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "status": "fail",
+        "message": "قم بتسجيل الدخول أولا",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "data": {
+          "id": 2,
+          "user": {
+            "id": 11,
+            "full_name": "Buyer 1",
+            "email": "buyer0481@ewan.test",
+            "phone_code": "966",
+            "phone": "512360048",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "is_allow_notification": true
+          },
+          "rate_title": {
+            "id": 3,
+            "title": "Fabric 048"
+          },
+          "rate": 4,
+          "review": "Soft and warm",
+          "emoji": "3",
+          "images": [],
+          "created_at": "2026-12-07"
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "data": {
+          "id": 3,
+          "user": {
+            "id": 11,
+            "full_name": "Buyer 1",
+            "email": "buyer0481@ewan.test",
+            "phone_code": "966",
+            "phone": "512360048",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "country": {
+              "id": 1,
+              "name": "السعودية",
+              "nationality": "سعودي",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "is_allow_notification": true
+          },
+          "rate_title": null,
+          "rate": 5,
+          "review": null,
+          "emoji": null,
+          "images": [],
+          "created_at": "2026-12-07"
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "data": {
+          "id": 4,
+          "user": {
+            "id": 12,
+            "full_name": "Buyer 2",
+            "email": "buyer0482@ewan.test",
+            "phone_code": "966",
+            "phone": "512360148",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "is_allow_notification": true
+          },
+          "rate_title": null,
+          "rate": 2,
+          "review": "Too small",
+          "emoji": null,
+          "images": [],
+          "created_at": "2026-12-07"
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 2,
+            "user": {
+              "id": 11,
+              "full_name": "Buyer 1",
+              "email": "buyer0481@ewan.test",
+              "phone_code": "966",
+              "phone": "512360048",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "country": {
+                "id": 1,
+                "name": "Saudi Arabia",
+                "nationality": "Saudi",
+                "phone_code": "966",
+                "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+              },
+              "is_allow_notification": true
+            },
+            "rate_title": {
+              "id": 3,
+              "title": "Fabric 048"
+            },
+            "rate": 4,
+            "review": "Soft and warm",
+            "emoji": "3",
+            "images": [],
+            "created_at": "2026-12-07"
+          },
+          {
+            "id": 4,
+            "user": {
+              "id": 12,
+              "full_name": "Buyer 2",
+              "email": "buyer0482@ewan.test",
+              "phone_code": "966",
+              "phone": "512360148",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "country": {
+                "id": 1,
+                "name": "Saudi Arabia",
+                "nationality": "Saudi",
+                "phone_code": "966",
+                "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+              },
+              "is_allow_notification": true
+            },
+            "rate_title": null,
+            "rate": 2,
+            "review": "Too small",
+            "emoji": null,
+            "images": [],
+            "created_at": "2026-12-07"
+          }
+        ],
+        "status": "success",
+        "message": "",
+        "num_of_reviews": 2,
+        "avg_rate": 3,
+        "five_stars": 0,
+        "four_stars": 50,
+        "three_stars": 0,
+        "two_stars": 50,
+        "one_star": 0
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 2,
+            "user": {
+              "id": 11,
+              "full_name": "Buyer 1",
+              "email": "buyer0481@ewan.test",
+              "phone_code": "966",
+              "phone": "512360048",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "country": {
+                "id": 1,
+                "name": "السعودية",
+                "nationality": "سعودي",
+                "phone_code": "966",
+                "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+              },
+              "is_allow_notification": true
+            },
+            "rate_title": {
+              "id": 3,
+              "title": "الخامة"
+            },
+            "rate": 4,
+            "review": "Soft and warm",
+            "emoji": "3",
+            "images": [],
+            "created_at": "2026-12-07"
+          },
+          {
+            "id": 4,
+            "user": {
+              "id": 12,
+              "full_name": "Buyer 2",
+              "email": "buyer0482@ewan.test",
+              "phone_code": "966",
+              "phone": "512360148",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "country": {
+                "id": 1,
+                "name": "السعودية",
+                "nationality": "سعودي",
+                "phone_code": "966",
+                "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+              },
+              "is_allow_notification": true
+            },
+            "rate_title": null,
+            "rate": 2,
+            "review": "Too small",
+            "emoji": null,
+            "images": [],
+            "created_at": "2026-12-07"
+          }
+        ],
+        "status": "success",
+        "message": "",
+        "num_of_reviews": 2,
+        "avg_rate": 3,
+        "five_stars": 0,
+        "four_stars": 50,
+        "three_stars": 0,
+        "two_stars": 50,
+        "one_star": 0
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 3,
+            "user": {
+              "id": 11,
+              "full_name": "Buyer 1",
+              "email": "buyer0481@ewan.test",
+              "phone_code": "966",
+              "phone": "512360048",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "country": {
+                "id": 1,
+                "name": "Saudi Arabia",
+                "nationality": "Saudi",
+                "phone_code": "966",
+                "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+              },
+              "is_allow_notification": true
+            },
+            "rate_title": null,
+            "rate": 5,
+            "review": null,
+            "emoji": null,
+            "images": [],
+            "created_at": "2026-12-07"
+          }
+        ],
+        "status": "success",
+        "message": "",
+        "num_of_reviews": 1,
+        "avg_rate": 5,
+        "five_stars": 100,
+        "four_stars": 0,
+        "three_stars": 0,
+        "two_stars": 0,
+        "one_star": 0
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "50"
+      },
+      "body": {
+        "data": [],
+        "status": "success",
+        "message": "",
+        "num_of_reviews": 0,
+        "avg_rate": 0,
+        "five_stars": 0,
+        "four_stars": 0,
+        "three_stars": 0,
+        "two_stars": 0,
+        "one_star": 0
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "status": "fail",
+        "message": "قم بتسجيل الدخول أولا",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "49"
+      },
+      "body": {
+        "data": {
+          "id": 2,
+          "user": {
+            "id": 11,
+            "full_name": "Buyer 1",
+            "email": "buyer0481@ewan.test",
+            "phone_code": "966",
+            "phone": "512360048",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "is_allow_notification": true
+          },
+          "rate_title": {
+            "id": 3,
+            "title": "Fabric 048"
+          },
+          "rate": 4,
+          "review": "Soft and warm",
+          "emoji": "3",
+          "images": [],
+          "created_at": "2026-12-07"
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "48"
+      },
+      "body": {
+        "data": {
+          "id": 2,
+          "user": {
+            "id": 11,
+            "full_name": "Buyer 1",
+            "email": "buyer0481@ewan.test",
+            "phone_code": "966",
+            "phone": "512360048",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "country": {
+              "id": 1,
+              "name": "السعودية",
+              "nationality": "سعودي",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "is_allow_notification": true
+          },
+          "rate_title": {
+            "id": 3,
+            "title": "الخامة"
+          },
+          "rate": 4,
+          "review": "Soft and warm",
+          "emoji": "3",
+          "images": [],
+          "created_at": "2026-12-07"
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "47"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "46"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 2,
+            "provider_product": {
+              "id": 6,
+              "name": "Rate Red",
+              "media": {
+                "id": 6,
+                "image": "http://ewan.test/storage/images/products/6/golden.png"
+              }
+            },
+            "rate_title": {
+              "id": 3,
+              "title": "Fabric 048"
+            },
+            "rate": 4,
+            "review": "Soft and warm",
+            "created_at": "2026-12-07"
+          },
+          {
+            "id": 3,
+            "provider_product": {
+              "id": 5,
+              "name": "Rate Blue",
+              "media": {
+                "id": 5,
+                "image": "http://ewan.test/storage/images/products/5/golden.png"
+              }
+            },
+            "rate_title": null,
+            "rate": 5,
+            "review": null,
+            "created_at": "2026-12-07"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 4,
+            "provider_product": {
+              "id": 6,
+              "name": "Rate Red ar",
+              "media": {
+                "id": 6,
+                "image": "http://ewan.test/storage/images/products/6/golden.png"
+              }
+            },
+            "rate_title": null,
+            "rate": 2,
+            "review": "Too small",
+            "created_at": "2026-12-07"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "data": [],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 2,
+            "provider_product": {
+              "id": 6,
+              "name": "Rate Red",
+              "media": {
+                "id": 6,
+                "image": "http://ewan.test/storage/images/products/6/golden.png"
+              }
+            },
+            "rate_title": {
+              "id": 3,
+              "title": "Fabric 048"
+            },
+            "rate": 4,
+            "review": "Soft and warm",
+            "created_at": "2026-12-07"
+          },
+          {
+            "id": 3,
+            "provider_product": {
+              "id": 5,
+              "name": "Rate Blue",
+              "media": {
+                "id": 5,
+                "image": "http://ewan.test/storage/images/products/5/golden.png"
+              }
+            },
+            "rate_title": null,
+            "rate": 5,
+            "review": null,
+            "created_at": "2026-12-07"
+          },
+          {
+            "id": 4,
+            "provider_product": {
+              "id": 6,
+              "name": "Rate Red",
+              "media": {
+                "id": 6,
+                "image": "http://ewan.test/storage/images/products/6/golden.png"
+              }
+            },
+            "rate_title": null,
+            "rate": 2,
+            "review": "Too small",
+            "created_at": "2026-12-07"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 2,
+            "provider_product": {
+              "id": 6,
+              "name": "Rate Red ar",
+              "media": {
+                "id": 6,
+                "image": "http://ewan.test/storage/images/products/6/golden.png"
+              }
+            },
+            "rate_title": {
+              "id": 3,
+              "title": "الخامة"
+            },
+            "rate": 4,
+            "review": "Soft and warm",
+            "created_at": "2026-12-07"
+          },
+          {
+            "id": 3,
+            "provider_product": {
+              "id": 5,
+              "name": "Rate Blue ar",
+              "media": {
+                "id": 5,
+                "image": "http://ewan.test/storage/images/products/5/golden.png"
+              }
+            },
+            "rate_title": null,
+            "rate": 5,
+            "review": null,
+            "created_at": "2026-12-07"
+          },
+          {
+            "id": 4,
+            "provider_product": {
+              "id": 6,
+              "name": "Rate Red ar",
+              "media": {
+                "id": 6,
+                "image": "http://ewan.test/storage/images/products/6/golden.png"
+              }
+            },
+            "rate_title": null,
+            "rate": 2,
+            "review": "Too small",
+            "created_at": "2026-12-07"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "data": {
+          "id": 2,
+          "provider": {
+            "id": 10,
+            "user_id": 10,
+            "full_name": "Rate Flow",
+            "phone_code": "966",
+            "phone": "512870048",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+          },
+          "user": {
+            "id": 11,
+            "full_name": "Buyer 1",
+            "email": "buyer0481@ewan.test",
+            "phone_code": "966",
+            "phone": "512360048",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "is_allow_notification": true
+          },
+          "order": {
+            "id": 10,
+            "status": "delivered",
+            "status_trans": "delivered order",
+            "desc_status_trans": "order delivered",
+            "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-bag-2.png",
+            "total_price": 114348.68,
+            "currency": "SAR",
+            "media": [
+              {
+                "id": 6,
+                "image": "http://ewan.test/storage/images/products/6/golden.png"
+              },
+              {
+                "id": 5,
+                "image": "http://ewan.test/storage/images/products/5/golden.png"
+              }
+            ],
+            "item_returned": 0,
+            "created_at": "2026-12-07"
+          },
+          "provider_product": {
+            "id": 5,
+            "name": "Rate Red",
+            "media": [
+              {
+                "id": 6,
+                "image": "http://ewan.test/storage/images/products/6/golden.png"
+              }
+            ],
+            "product_details": [
+              {
+                "id": 6,
+                "product_detail_id": 7,
+                "limit_num": 2,
+                "quantity": 3,
+                "price": 50,
+                "offer_price": 0,
+                "currency": "SAR",
+                "is_offer": false,
+                "percentage": 20,
+                "price_after": 0,
+                "media": [
+                  {
+                    "id": 6,
+                    "image": "http://ewan.test/storage/images/products/6/golden.png"
+                  }
+                ],
+                "ar": {
+                  "name": "Rate Red ar",
+                  "desc": "وصف"
+                },
+                "en": {
+                  "name": "Rate Red",
+                  "desc": "Checkout"
+                },
+                "categories": null
+              }
+            ]
+          },
+          "product_id": 6,
+          "rate_title": {
+            "id": 3,
+            "title": "Fabric 048"
+          },
+          "rate": 4,
+          "review": "Soft and warm",
+          "emoji": "3",
+          "images": []
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "data": {
+          "id": 4,
+          "provider": {
+            "id": 10,
+            "user_id": 10,
+            "full_name": "Rate Flow",
+            "phone_code": "966",
+            "phone": "512870048",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+          },
+          "user": {
+            "id": 12,
+            "full_name": "Buyer 2",
+            "email": "buyer0482@ewan.test",
+            "phone_code": "966",
+            "phone": "512360148",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "country": {
+              "id": 1,
+              "name": "السعودية",
+              "nationality": "سعودي",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "is_allow_notification": true
+          },
+          "order": {
+            "id": 11,
+            "status": "pending",
+            "status_trans": "طلب جديد",
+            "desc_status_trans": "لقد تلقينا طلبك",
+            "icon": "http://ewan.test/dashboardAssets/order_icons/pending.png",
+            "total_price": 114302.68,
+            "currency": "ر.س",
+            "media": [
+              {
+                "id": 6,
+                "image": "http://ewan.test/storage/images/products/6/golden.png"
+              }
+            ],
+            "item_returned": 0,
+            "created_at": "2026-12-07"
+          },
+          "provider_product": {
+            "id": 5,
+            "name": "Rate Red ar",
+            "media": [
+              {
+                "id": 6,
+                "image": "http://ewan.test/storage/images/products/6/golden.png"
+              }
+            ],
+            "product_details": [
+              {
+                "id": 6,
+                "product_detail_id": 7,
+                "limit_num": 2,
+                "quantity": 3,
+                "price": 50,
+                "offer_price": 0,
+                "currency": "ر.س",
+                "is_offer": false,
+                "percentage": 20,
+                "price_after": 0,
+                "media": [
+                  {
+                    "id": 6,
+                    "image": "http://ewan.test/storage/images/products/6/golden.png"
+                  }
+                ],
+                "ar": {
+                  "name": "Rate Red ar",
+                  "desc": "وصف"
+                },
+                "en": {
+                  "name": "Rate Red",
+                  "desc": "Checkout"
+                },
+                "categories": null
+              }
+            ]
+          },
+          "product_id": 6,
+          "rate_title": null,
+          "rate": 2,
+          "review": "Too small",
+          "emoji": null,
+          "images": []
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "50"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "49"
+      },
+      "body": {
+        "data": [],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/rates?page=1",
+          "last": "http://ewan.test/api/dashboard/rates?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": null,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/rates?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/rates",
+          "per_page": 15,
+          "to": null,
+          "total": 0
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "48"
+      },
+      "body": {
+        "data": [],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/rates?page=1",
+          "last": "http://ewan.test/api/dashboard/rates?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": null,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; السابق",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/rates?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "التالي &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/rates",
+          "per_page": 15,
+          "to": null,
+          "total": 0
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "47"
+      },
+      "body": {
+        "data": [],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/rates?page=1",
+          "last": "http://ewan.test/api/dashboard/rates?page=1",
+          "prev": "http://ewan.test/api/dashboard/rates?page=9998",
+          "next": null
+        },
+        "meta": {
+          "current_page": 9999,
+          "from": null,
+          "last_page": 1,
+          "links": [
+            {
+              "url": "http://ewan.test/api/dashboard/rates?page=9998",
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/rates?page=1",
+              "label": "1",
+              "active": false
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/rates",
+          "per_page": 15,
+          "to": null,
+          "total": 4
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "status": "fail",
+        "message": "قم بتسجيل الدخول أولا",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "46"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "messages": "deleted successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "45"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "44"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "45"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 2,
+            "user": {
+              "id": 11,
+              "full_name": "Buyer 1",
+              "email": "buyer0481@ewan.test",
+              "phone_code": "966",
+              "phone": "512360048",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "country": {
+                "id": 1,
+                "name": "Saudi Arabia",
+                "nationality": "Saudi",
+                "phone_code": "966",
+                "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+              },
+              "is_allow_notification": true
+            },
+            "rate_title": {
+              "id": 3,
+              "title": "Fabric 048"
+            },
+            "rate": 4,
+            "review": "Soft and warm",
+            "emoji": "3",
+            "images": [],
+            "created_at": "2026-12-07"
+          }
+        ],
+        "status": "success",
+        "message": "",
+        "num_of_reviews": 1,
+        "avg_rate": 4,
+        "five_stars": 0,
+        "four_stars": 100,
+        "three_stars": 0,
+        "two_stars": 0,
+        "one_star": 0
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 2,
+            "provider_product": {
+              "id": 6,
+              "name": "Rate Red",
+              "media": {
+                "id": 6,
+                "image": "http://ewan.test/storage/images/products/6/golden.png"
+              }
+            },
+            "rate_title": {
+              "id": 3,
+              "title": "Fabric 048"
+            },
+            "rate": 4,
+            "review": "Soft and warm",
+            "created_at": "2026-12-07"
+          },
+          {
+            "id": 3,
+            "provider_product": {
+              "id": 5,
+              "name": "Rate Blue",
+              "media": {
+                "id": 5,
+                "image": "http://ewan.test/storage/images/products/5/golden.png"
+              }
+            },
+            "rate_title": null,
+            "rate": 5,
+            "review": null,
+            "created_at": "2026-12-07"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    }
+  ]
+}

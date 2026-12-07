@@ -16,7 +16,7 @@ public sealed record CatalogViewer(long? UserId, string? GuestToken)
 }
 
 /// <summary>A <c>provider_product_rates</c> row as ProviderProductRateResource prints it (the reviewer is null when gone).</summary>
-public sealed record ReviewView(long Id, User? User, long? RateTitleId, IReadOnlyDictionary<string, string?>? RateTitle, int Rate, string? Review, int? Emoji,
+public sealed record ReviewView(long Id, User? User, long? RateTitleId, IReadOnlyDictionary<string, string?>? RateTitle, decimal Rate, string? Review, int? Emoji,
     IReadOnlyList<RatingImage> Images, DateTime CreatedAt);
 
 /// <summary>

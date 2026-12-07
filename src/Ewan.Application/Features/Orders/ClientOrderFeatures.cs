@@ -67,7 +67,12 @@ public sealed class ClientOrderHandlers(IAppDb db, TimeProvider clock) :
             _ => OrderQueries.Exact(query, f.Status!),
         };
         var orders = await OrderQueries.Page(OrderQueries.Provider(query, f), f.Page).ToListAsync(cancellationToken).ConfigureAwait(false);
+        return await SummariesAsync(db, orders, cancellationToken).ConfigureAwait(false);
+    }
 
+    /// <summary><c>SimpleOrderResource</c>'s data for each order: the first image of each line's product and whether it has a return.</summary>
+    internal static async Task<IReadOnlyList<ClientOrderSummary>> SummariesAsync(IAppDb db, IReadOnlyList<Order> orders, CancellationToken cancellationToken)
+    {
         // Each line's product (a gone product adds nothing), then that product's first image by id.
         var ids = orders.Select(o => o.Id).ToList();
         var lines = await db.OrderItems.AsNoTracking().Where(i => ids.Contains(i.OrderId)).OrderBy(i => i.Id)

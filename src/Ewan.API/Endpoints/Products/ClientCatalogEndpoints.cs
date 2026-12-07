@@ -404,7 +404,7 @@ public static class ClientCatalogEndpoints
                     ("rate_title", review.RateTitle is { } title ? Php.Obj(("id", review.RateTitleId), ("title", title.GetValueOrDefault(code))) : null),
                     ("rate", (long)review.Rate),
                     ("review", review.Review),
-                    ("emoji", review.Emoji),
+                    ("emoji", review.Emoji?.ToString(CultureInfo.InvariantCulture)),
                     ("images", ReviewImages(review, root, disk)),
                     ("created_at", CountryResources.Date(review.CreatedAt))));
             }
@@ -448,16 +448,19 @@ public static class ClientCatalogEndpoints
         long.TryParse(id, NumberStyles.None, CultureInfo.InvariantCulture, out var key) && table.TryGetValue(key, out var found) ? (key, found) : null;
 
     /// <summary><c>getImagesAttribute</c>: an array keyed from 1 (a JSON object), or an empty list.</summary>
-    private static PhpMap ReviewImages(ReviewView review, string root, IPublicDisk disk)
+    private static PhpMap ReviewImages(ReviewView review, string root, IPublicDisk disk) => RatingImages(review.Images, root, disk);
+
+    /// <summary>A rating's <c>getImagesAttribute</c> (S-039, S-048).</summary>
+    internal static PhpMap RatingImages(IReadOnlyList<RatingImage> images, string root, IPublicDisk disk)
     {
-        if (review.Images.Count == 0)
+        if (images.Count == 0)
         {
             return Php.List([]);
         }
 
         var map = Php.Obj();
         var index = 0;
-        foreach (var image in review.Images)
+        foreach (var image in images)
         {
             map.Set((++index).ToString(CultureInfo.InvariantCulture), Php.Obj(
                 ("id", image.Id), ("image", image.File), ("url", disk.Url("images/provider_product_rates/" + image.File, root))));
@@ -471,7 +474,7 @@ public static class ClientCatalogEndpoints
         ProviderProductEndpoints.Media((v.Variant?.Images ?? []).Take(1), root, disk);
 
     /// <summary>Client <c>User/SimpleProviderResource</c>; null for a missing user.</summary>
-    private static PhpMap? SimpleProvider(User? user, string root, IPublicDisk disk) => user is null ? null : Php.Obj(
+    internal static PhpMap? SimpleProvider(User? user, string root, IPublicDisk disk) => user is null ? null : Php.Obj(
         ("id", user.Id),
         ("user_id", user.Id),
         ("full_name", user.FullName),

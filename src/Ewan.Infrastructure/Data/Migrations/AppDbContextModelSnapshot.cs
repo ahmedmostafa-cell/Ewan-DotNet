@@ -2840,8 +2840,9 @@ namespace Ewan.Infrastructure.Data.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("provider_user_id");
 
-                    b.Property<int>("Rate")
-                        .HasColumnType("int")
+                    b.Property<decimal>("Rate")
+                        .HasPrecision(3, 2)
+                        .HasColumnType("decimal(3,2)")
                         .HasColumnName("rate");
 
                     b.Property<long?>("RateTitleId")

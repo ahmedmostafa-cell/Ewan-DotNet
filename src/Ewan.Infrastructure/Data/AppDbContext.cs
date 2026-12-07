@@ -299,6 +299,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             e.HasOne<User>().WithMany().HasForeignKey(r => r.ProviderUserId);
             e.HasOne<ProviderListingVariant>().WithMany().HasForeignKey(r => r.ProviderListingVariantId);
             e.HasOne<RateTitle>().WithMany().HasForeignKey(r => r.RateTitleId);
+            e.Property(r => r.Rate).HasPrecision(3, 2);
         });
         b.Entity<RatingImage>().HasOne<Rating>().WithMany(r => r.Images).HasForeignKey(i => i.RatingId);
         Translated<RateTitle, RateTitleTranslation>(b, r => r.Translations, t => t.RateTitleId);
