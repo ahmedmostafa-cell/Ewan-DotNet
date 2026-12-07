@@ -1225,7 +1225,10 @@
     {
       "id": "route:GET /api/client/orders",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-044/client-orders/client-orders",
+        "test:ClientOrderListEndpointTests.The_list_filters_the_users_orders_newest_first_with_their_first_images"
+      ],
       "owner": "S-044",
       "source": "Api/Client/Order/OrderController@index",
       "description": "GET /api/client/orders behaves as Laravel (all branches)"
@@ -1233,7 +1236,10 @@
     {
       "id": "route:GET /api/client/orders/{id}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-044/client-orders/client-orders",
+        "test:ClientOrderListEndpointTests.The_list_filters_the_users_orders_newest_first_with_their_first_images"
+      ],
       "owner": "S-044",
       "source": "Api/Client/Order/OrderController@show",
       "description": "GET /api/client/orders/{id} behaves as Laravel (all branches)"
@@ -1580,7 +1586,10 @@
     {
       "id": "route:GET /api/dashboard/client_orders/{id}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-044/client-orders/client-orders",
+        "test:ClientOrderListEndpointTests.The_dashboard_lists_a_clients_orders_with_the_unfiltered_profit"
+      ],
       "owner": "S-044",
       "source": "Api/Dashboard/Client/ClientController@ClientOrders",
       "description": "GET /api/dashboard/client_orders/{id} behaves as Laravel (all branches)"
@@ -3098,7 +3107,11 @@
     {
       "id": "route:POST /api/client/orders/cancel_order/{order_id}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-044/client-orders/client-orders",
+        "test:ClientOrderListEndpointTests.Cancelling_returns_the_stock_and_refunds_only_what_was_captured",
+        "test:ClientOrderListEndpointTests.Cancel_requests_are_validated_like_laravels_change_status_request"
+      ],
       "owner": "S-044",
       "source": "Api/Client/Order/OrderController@changeStatus",
       "description": "POST /api/client/orders/cancel_order/{order_id} behaves as Laravel (all branches)"

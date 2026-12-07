@@ -68,6 +68,10 @@ public interface IAppDb
 
     DbSet<PaymentAllocation> PaymentAllocations { get; }
 
+    DbSet<Refund> Refunds { get; }
+
+    DbSet<OrderReturn> Returns { get; }
+
     DbSet<Coupon> Coupons { get; }
 
     DbSet<CouponTarget> CouponTargets { get; }

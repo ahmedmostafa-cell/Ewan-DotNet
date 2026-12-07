@@ -4,6 +4,7 @@ using Ewan.API.Compat.Output;
 using Ewan.API.Compat.Throttle;
 using Ewan.API.Endpoints.Account;
 using Ewan.API.Endpoints.Carts;
+using Ewan.API.Endpoints.Countries;
 using Ewan.API.Endpoints.Products;
 using Ewan.Application.Features.Common;
 using Ewan.Application.Features.Orders;
@@ -15,7 +16,10 @@ using Mediator;
 
 namespace Ewan.API.Endpoints.Orders;
 
-/// <summary>S-043: checkout and card confirmation for the token user (Laravel's <c>auth:api</c> client routes).</summary>
+/// <summary>
+/// S-043: checkout and card confirmation; S-044: the client's order list, order, cancellation and the dashboard client's
+/// orders (Laravel's <c>auth:api</c> client routes and the dashboard's).
+/// </summary>
 public static class ClientOrderEndpoints
 {
     /// <summary>The <c>order_status</c> timeline: Laravel's fixed order, each with its icon file.</summary>
@@ -32,7 +36,109 @@ public static class ClientOrderEndpoints
         var api = routes.MapLaravelApi().RequireLaravelAuth();
         api.MapPost("/api/client/orders", Store);
         api.MapPost("/api/client/orders/{id}/is_payment", IsPayment);
+        api.MapGet("/api/client/orders", Index);
+        api.MapGet("/api/client/orders/{id}", Show);
+        api.MapPost("/api/client/orders/cancel_order/{order_id}", Cancel);
+        routes.MapDashboard().RequireLaravelAuth().MapGet("/api/dashboard/client_orders/{id}", DashboardIndex);
         return routes;
+    }
+
+    /// <summary>The list's <c>available_status</c> filters: key, translated label and the statuses each covers.</summary>
+    private static readonly (string Key, string[] Statuses)[] Available =
+    [
+        ("pending", ["pending"]), ("preparing", ["preparing"]), ("exit_from_the_store", ["exit_from_the_store"]), ("in_the_way", ["in_the_way"]),
+        ("delivered", ["delivered"]), ("finished", ["finished"]), ("canceled", ["client_cancel", "provider_cancel", "provider_reject"]), ("returned", ["returned"]),
+    ];
+
+    private static OrderFilter Filter(HttpContext http)
+    {
+        var input = http.LaravelInput();
+        string? Text(string key) => input.Get(key) is { } value ? PhpInput.Text(value) : null;
+        return new OrderFilter(Text("from_date"), Text("to_date"), Text("status"), Text("provider_id"), Text("pay_type"), Text("user_id"),
+            LaravelPaginator.CurrentPage(input.Get("page")));
+    }
+
+    private static async Task<IResult> Index(HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk)
+    {
+        var user = await auth.RequireUserAsync(http.RequestAborted);
+        var orders = await mediator.Send(new ListClientOrders(user.Id, Filter(http)), http.RequestAborted);
+        var root = ProviderProductEndpoints.Root(http);
+        string T(string key) => LaravelTranslator.Default.Get(key, locale.Value);
+        return new PhpJsonResult(Php.Obj(
+            ("data", Php.List(orders.Select(o => (object?)SimpleOrder(o, root, locale.Value, disk)))),
+            ("status", "success"),
+            ("message", ""),
+            ("available_status", Php.List(Available.Select(a => (object?)Php.Obj(
+                ("key", a.Key), ("value", T("api.orders.status." + a.Key)), ("status", Php.List(a.Statuses.Select(x => (object?)x)))))))));
+    }
+
+    private static async Task<IResult> Show(string id, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk)
+    {
+        var user = await auth.RequireUserAsync(http.RequestAborted);
+        var view = await mediator.Send(new ShowClientOrder(id, user.Id), http.RequestAborted);
+        return new PhpJsonResult(Php.Obj(("data", Order(view, ProviderProductEndpoints.Root(http), locale.Value, disk)), ("status", "success"), ("message", "")));
+    }
+
+    private static async Task<IResult> Cancel(string order_id, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk,
+        INotificationWriter notifications, IPushNotifier push)
+    {
+        var user = await auth.RequireUserAsync(http.RequestAborted);
+        var outcome = await mediator.Send(new CancelClientOrder(order_id, new LaravelValidationData(http.LaravelInput()), user.Id, locale.Value), http.RequestAborted);
+        if (outcome.View is not { } view)
+        {
+            return new PhpJsonResult(Php.Obj(("status", "fail"), ("data", null), ("message", "")));
+        }
+
+        var root = ProviderProductEndpoints.Root(http);
+        await NotifyCancelAsync(view.Order, outcome.Client!, outcome.ProviderLocale, root, disk, notifications, push, http.RequestAborted);
+        return new PhpJsonResult(Php.Obj(("status", "success"), ("data", Order(view, root, locale.Value, disk)),
+            ("message", LaravelTranslator.Default.Get("dashboard.provider.order.client_cancel", locale.Value))));
+    }
+
+    private static async Task<IResult> DashboardIndex(string id, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk)
+    {
+        var staff = await auth.RequireUserAsync(http.RequestAborted);
+        var filter = Filter(http);
+        var page = await mediator.Send(new DashboardClientOrders(id, filter, staff.Id), http.RequestAborted);
+        var root = ProviderProductEndpoints.Root(http);
+        return new PhpJsonResult(LaravelPaginator.ResourceCollection(
+            page.Orders.Select(v => (object?)Order(v, root, locale.Value, disk)).ToList(), page.Total, OrderFilter.PerPage, page.Page,
+            LaravelAuth.RequestUrl(http.Request), locale.Value, Php.Obj(("status", "success"), ("message", ""), ("profit", (double)page.Profit))));
+    }
+
+    /// <summary>Client <c>SimpleOrderResource</c>.</summary>
+    private static PhpMap SimpleOrder(ClientOrderSummary summary, string root, string locale, IPublicDisk disk)
+    {
+        var o = summary.Order;
+        string T(string key) => LaravelTranslator.Default.Get(key, locale);
+        return Php.Obj(
+            ("id", o.Id),
+            ("status", o.Status),
+            ("status_trans", T("api.orders.status." + o.Status)),
+            ("desc_status_trans", T("api.orders.status.desc." + o.Status)),
+            ("icon", Icon(o.Status, root)),
+            ("total_price", (double)o.Total),
+            ("currency", T("api.messages.EGP")),
+            ("media", ProviderProductEndpoints.Media(summary.Media, root, disk)),
+            ("item_returned", 0L),
+            ("created_at", CountryResources.Date(o.CreatedAt)));
+    }
+
+    /// <summary>
+    /// <c>clientCancel</c>: the provider's database <c>ChangeOrderStatusNotification</c> and its FCM push in the provider's
+    /// locale (decision 7); no staff copy.
+    /// </summary>
+    private static async Task NotifyCancelAsync(Order order, User client, string locale, string root, IPublicDisk disk, INotificationWriter notifications, IPushNotifier push,
+        CancellationToken cancellationToken)
+    {
+        string Text(string part, string locale) => LaravelTranslator.Default.Get($"dashboard.provider.order.notifications.{part}.client_cancel", locale,
+            new Dictionary<string, string> { ["order_id"] = order.Id.ToString(System.Globalization.CultureInfo.InvariantCulture), ["client_name"] = client.FullName });
+        PhpMap Both(string part) => Php.Obj(("ar", Text(part, "ar")), ("en", Text(part, "en")));
+        var data = Php.Obj(("sender_data", Php.Obj(("id", client.Id), ("full_name", client.FullName), ("avatar", Avatar(client, root, disk)))), ("title", Both("title")),
+            ("body", Both("body")), ("notify_type", "client"), ("notify_status", order.Status), ("notify_id", order.Id));
+        await notifications.WriteAsync(@"App\Notifications\Order\Client\ChangeOrderStatusNotification", (ulong)order.ProviderUserId, PhpJson.Serialize(data),
+            cancellationToken);
+        await push.PushAsync(Text("title", locale), Text("body", locale), [(ulong)order.ProviderUserId], cancellationToken);
     }
 
     private static async Task<IResult> Store(HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk, INotificationWriter notifications)
