@@ -341,8 +341,15 @@ public static partial class LaravelValidator
     /// <c>validateAfter</c>: the value is a date later than the parameter — a date, else the named field's date. A parameter
     /// that is neither compares with <c>false</c>, so any date passes (Laravel's <c>compareDates</c>).
     /// </summary>
-    private static bool After(object? value, string parameter, IValidationData data) =>
-        LaravelDate(value) is { } date && (LaravelDate(parameter) ?? LaravelDate(data.Value(parameter))) is var other && (other is null || date > other);
+    private static bool After(object? value, string parameter, IValidationData data)
+    {
+        if (LaravelDate(value) is not { } date)
+        {
+            return false;
+        }
+
+        return (LaravelDate(parameter) ?? LaravelDate(data.Value(parameter))) is not { } other || date > other;
+    }
 
     /// <summary>PHP <c>===</c> on decoded input: same type and value (a JSON number never equals its string).</summary>
     private static bool StrictEquals(object? value, object? other) => Equals(value, other);
