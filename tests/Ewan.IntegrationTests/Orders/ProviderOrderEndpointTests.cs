@@ -194,6 +194,10 @@ public sealed class ProviderOrderEndpointTests(ClientAuthFixture api) : IClassFi
         Ids(await GetAsync(PO + "?page=2", s.Seller)).Should().BeEmpty();
         Ids(await GetAsync(PO, s.Other)).Should().Equal(first[1].Id);
 
+        await api.SqlAsync($"UPDATE orders SET user_id = {s.S2} WHERE id = {first[0].Id}");
+        (await GetAsync($"{PO}/{first[0].Id}", s.Seller))["data"]!["client"]!["number_of_orders"]!.GetValue<long>()
+            .Should().Be(1, "a provider client counts its orders as provider");
+        await api.SqlAsync($"UPDATE orders SET user_id = {s.Buyer} WHERE id = {first[0].Id}");
         await api.SqlAsync($"UPDATE users SET account_type = 'client' WHERE id = {s.Buyer}");
         (await GetAsync($"{PO}/{first[0].Id}", s.Seller))["data"]!["client"]!["number_of_orders"]!.GetValue<long>().Should().Be(3, "a client's orders count");
         await api.SqlAsync($"UPDATE users SET deleted_at = UTC_TIMESTAMP() WHERE id = {s.Buyer}");
