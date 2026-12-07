@@ -275,8 +275,8 @@ public static class ClientOrderEndpoints
         ("total_price_after_returned", 0L),
         ("currency", LaravelTranslator.Default.Get("api.messages.EGP", locale)));
 
-    /// <summary><c>OrderItemResource</c>: the client's adds the viewer's rating of the line in this order.</summary>
-    private static PhpMap Item(ClientOrderLine line, ClientOrderView view, string root, string locale, IPublicDisk disk, bool rated)
+    /// <summary><c>OrderItemResource</c>: the client's adds the currency and the viewer's rating of the line; the dashboard's has neither.</summary>
+    internal static PhpMap Item(ClientOrderLine line, ClientOrderView view, string root, string locale, IPublicDisk disk, bool rated, bool currency = true)
     {
         var item = Php.Obj(
         ("id", line.Item.Id),
@@ -286,8 +286,12 @@ public static class ClientOrderEndpoints
         ("note", null),
         ("have_offer", line.Item.HaveOffer),
         ("price", (double)line.Item.Price),
-        ("total_price", (double)line.Item.TotalPrice),
-        ("currency", LaravelTranslator.Default.Get("api.messages.EGP", locale)));
+        ("total_price", (double)line.Item.TotalPrice));
+        if (currency)
+        {
+            item.Set("currency", LaravelTranslator.Default.Get("api.messages.EGP", locale));
+        }
+
         if (rated)
         {
             item.Set("is_rated", line.Rate is null ? 0L : 1L);

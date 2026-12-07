@@ -1,7 +1,6 @@
 using Ewan.Application.Errors;
 using Ewan.Application.Features.Categories;
 using Ewan.Application.Features.Common;
-using Ewan.Application.Features.Countries;
 using Ewan.Application.Orders;
 using Ewan.Application.Persistence;
 using Ewan.Application.Validation;
@@ -182,29 +181,15 @@ public sealed class ProviderOrderHandlers(IAppDb db, TimeProvider clock) :
         return query;
     }
 
-    /// <summary>
-    /// Each order alone with its client (<c>SimpleClientResource</c>: <c>number_of_orders</c> counts a client's orders, any
-    /// other account's orders as provider). A deleted client prints null.
-    /// </summary>
+    /// <summary>Each order alone with its client (<c>SimpleClientResource</c>; a deleted client prints null).</summary>
     private async Task<IReadOnlyList<ProviderOrderView>> ViewsAsync(List<Order> orders, long viewerId, CancellationToken cancellationToken)
     {
-        var userIds = orders.Select(o => o.UserId).Distinct().ToList();
-        var users = await db.Users.AsNoTracking().Where(u => userIds.Contains(u.Id)).ToDictionaryAsync(u => u.Id, cancellationToken).ConfigureAwait(false);
-        var asClient = await db.Orders.AsNoTracking().Where(o => userIds.Contains(o.UserId)).GroupBy(o => o.UserId).Select(g => new { g.Key, Count = g.Count() })
-            .ToDictionaryAsync(x => x.Key, x => x.Count, cancellationToken).ConfigureAwait(false);
-        var asProvider = await db.Orders.AsNoTracking().Where(o => userIds.Contains(o.ProviderUserId)).GroupBy(o => o.ProviderUserId).Select(g => new { g.Key, Count = g.Count() })
-            .ToDictionaryAsync(x => x.Key, x => x.Count, cancellationToken).ConfigureAwait(false);
-        var countryIds = users.Values.Select(u => u.CountryId).OfType<long>().Distinct().ToList();
-        var countries = (await db.Countries.AsNoTracking().Include(c => c.Translations).Where(c => countryIds.Contains(c.Id)).ToListAsync(cancellationToken).ConfigureAwait(false))
-            .ToDictionary(c => c.Id, CountryView.From);
+        var people = await OrderPeople.LoadAsync(db, orders.Select(o => o.UserId), cancellationToken).ConfigureAwait(false);
         var views = new List<ProviderOrderView>();
         foreach (var order in orders)
         {
-            var client = users.GetValueOrDefault(order.UserId);
-            var view = client is null ? null : new ClientView(client.Id, client.FullName, client.Email, client.PhoneCode, client.Phone, client.AvatarFile,
-                (client.AccountType == AccountTypes.Client ? asClient : asProvider).GetValueOrDefault(client.Id), client.AccountType, client.IsActive,
-                countries.GetValueOrDefault(client.CountryId ?? 0));
-            views.Add(new ProviderOrderView(await ClientOrderLoader.LoadAsync(db, [order], viewerId, cancellationToken).ConfigureAwait(false), view));
+            views.Add(new ProviderOrderView(await ClientOrderLoader.LoadAsync(db, [order], viewerId, cancellationToken).ConfigureAwait(false),
+                people.GetValueOrDefault(order.UserId)));
         }
 
         return views;

@@ -652,7 +652,10 @@
     {
       "id": "route:DELETE /api/dashboard/orders/{order}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-046/dashboard-orders/dashboard-orders",
+        "test:DashboardOrderEndpointTests.Deleting_keeps_orders_with_money_records_and_restocks_active_ones"
+      ],
       "owner": "S-046",
       "source": "Api/Dashboard/Order/OrderController@destroy",
       "description": "DELETE /api/dashboard/orders/{order} behaves as Laravel (all branches)"
@@ -1898,7 +1901,10 @@
     {
       "id": "route:GET /api/dashboard/orders",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-046/dashboard-orders/dashboard-orders",
+        "test:DashboardOrderEndpointTests.The_list_filters_every_order_and_prints_its_checkout_code_client_and_provider"
+      ],
       "owner": "S-046",
       "source": "Api/Dashboard/Order/OrderController@index",
       "description": "GET /api/dashboard/orders behaves as Laravel (all branches)"
@@ -1906,7 +1912,10 @@
     {
       "id": "route:GET /api/dashboard/orders/{order}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-046/dashboard-orders/dashboard-orders",
+        "test:DashboardOrderEndpointTests.The_list_filters_every_order_and_prints_its_checkout_code_client_and_provider"
+      ],
       "owner": "S-046",
       "source": "Api/Dashboard/Order/OrderController@show",
       "description": "GET /api/dashboard/orders/{order} behaves as Laravel (all branches)"
