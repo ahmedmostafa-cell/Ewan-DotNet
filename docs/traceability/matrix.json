@@ -1043,7 +1043,10 @@
     {
       "id": "route:GET /api/client/all_transations",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-049/wallets/wallets",
+        "test:WalletEndpointTests.A_top_up_credits_once_per_gateway_transaction_and_is_recorded_for_review"
+      ],
       "owner": "S-049",
       "source": "Api/Client/Wallet/WalletController@transactions",
       "description": "GET /api/client/all_transations behaves as Laravel (all branches)"
@@ -1439,7 +1442,10 @@
     {
       "id": "route:GET /api/client/wallet_transations",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-049/wallets/wallets",
+        "test:WalletEndpointTests.A_top_up_credits_once_per_gateway_transaction_and_is_recorded_for_review"
+      ],
       "owner": "S-049",
       "source": "Api/Client/Wallet/WalletController@index",
       "description": "GET /api/client/wallet_transations behaves as Laravel (all branches)"
@@ -2414,7 +2420,10 @@
     {
       "id": "route:GET /api/dashboard/transactions/{user_id}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-049/wallets/wallets",
+        "test:WalletEndpointTests.The_dashboard_shows_a_wallet_and_adjusts_it_without_overdrawing"
+      ],
       "owner": "S-049",
       "source": "Api/Dashboard/Wallet/WalletController@transactions",
       "description": "GET /api/dashboard/transactions/{user_id} behaves as Laravel (all branches)"
@@ -2474,7 +2483,10 @@
     {
       "id": "route:GET /api/provider/all_transations",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-049/wallets/wallets",
+        "test:WalletEndpointTests.A_top_up_credits_once_per_gateway_transaction_and_is_recorded_for_review"
+      ],
       "owner": "S-049",
       "source": "Api/Provider/Wallet/WalletController@transactions",
       "description": "GET /api/provider/all_transations behaves as Laravel (all branches)"
@@ -2843,7 +2855,10 @@
     {
       "id": "route:GET /api/provider/wallet_transations",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-049/wallets/wallets",
+        "test:WalletEndpointTests.A_top_up_credits_once_per_gateway_transaction_and_is_recorded_for_review"
+      ],
       "owner": "S-049",
       "source": "Api/Provider/Wallet/WalletController@index",
       "description": "GET /api/provider/wallet_transations behaves as Laravel (all branches)"
@@ -3070,7 +3085,10 @@
     {
       "id": "route:POST /api/client/charge",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-049/wallets/wallets",
+        "test:WalletEndpointTests.A_top_up_credits_once_per_gateway_transaction_and_is_recorded_for_review"
+      ],
       "owner": "S-049",
       "source": "Api/Client/Wallet/WalletController@charge",
       "description": "POST /api/client/charge behaves as Laravel (all branches)"
@@ -3347,7 +3365,10 @@
     {
       "id": "route:POST /api/client/withdrawals",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-049/wallets/wallets",
+        "test:WalletEndpointTests.Withdrawal_requests_need_the_balance_and_one_pending_request_and_hold_nothing"
+      ],
       "owner": "S-049",
       "source": "Api/Client/Wallet/WalletController@cacheOutRequest",
       "description": "POST /api/client/withdrawals behaves as Laravel (all branches)"
@@ -3403,7 +3424,10 @@
     {
       "id": "route:POST /api/dashboard/charge/{user_id}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-049/wallets/wallets",
+        "test:WalletEndpointTests.The_dashboard_shows_a_wallet_and_adjusts_it_without_overdrawing"
+      ],
       "owner": "S-049",
       "source": "Api/Dashboard/Wallet/WalletController@charge",
       "description": "POST /api/dashboard/charge/{user_id} behaves as Laravel (all branches)"
@@ -3779,7 +3803,10 @@
     {
       "id": "route:POST /api/provider/charge",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-049/wallets/wallets",
+        "test:WalletEndpointTests.A_top_up_credits_once_per_gateway_transaction_and_is_recorded_for_review"
+      ],
       "owner": "S-049",
       "source": "Api/Provider/Wallet/WalletController@charge",
       "description": "POST /api/provider/charge behaves as Laravel (all branches)"
@@ -4027,7 +4054,10 @@
     {
       "id": "route:POST /api/provider/withdrawals",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-049/wallets/wallets",
+        "test:WalletEndpointTests.Withdrawal_requests_need_the_balance_and_one_pending_request_and_hold_nothing"
+      ],
       "owner": "S-049",
       "source": "Api/Provider/Wallet/WalletController@cacheOutRequest",
       "description": "POST /api/provider/withdrawals behaves as Laravel (all branches)"

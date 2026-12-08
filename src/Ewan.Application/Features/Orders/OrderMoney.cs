@@ -1,6 +1,7 @@
 using System.Globalization;
 using Ewan.Application.Features.Common;
 using Ewan.Application.Features.Coupons;
+using Ewan.Application.Orders;
 using Ewan.Application.Persistence;
 using Ewan.Domain.Model;
 using Microsoft.EntityFrameworkCore;
@@ -91,7 +92,7 @@ internal static class OrderMoney
                 UserId = userId,
                 WalletId = walletId,
                 Type = "charge",
-                BalanceBefore = after - amount,
+                BalanceBefore = OrderMath.Less(after, amount),
                 BalanceAfter = after,
                 Amount = amount,
                 OrderId = orderId,

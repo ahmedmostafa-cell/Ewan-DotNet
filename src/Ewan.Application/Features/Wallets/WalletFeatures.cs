@@ -2,6 +2,8 @@ using System.Globalization;
 using System.Text.Json;
 using Ewan.Application.Errors;
 using Ewan.Application.Features.Common;
+using Ewan.Application.Localization;
+using Ewan.Application.Orders;
 using Ewan.Application.Persistence;
 using Ewan.Application.SideEffects;
 using Ewan.Application.Validation;
@@ -18,7 +20,7 @@ public sealed record ListWalletTransactions(long UserId, bool Latest) : IRequest
 public sealed record WalletHistory(IReadOnlyList<WalletTransaction> Transactions, decimal Balance);
 
 /// <summary><c>POST client|provider/charge</c>: a card top-up of the token user's wallet (decision 1).</summary>
-public sealed record ChargeWallet(IValidationData Body, long UserId, string Locale) : IRequest<WalletTransaction?>;
+public sealed record ChargeWallet(IValidationData Body, long UserId, bool AsProvider, string Locale) : IRequest<WalletTransaction?>;
 
 /// <summary><c>POST client|provider/withdrawals</c>: a pending withdrawal request (decision 3); the client's also notifies the staff.</summary>
 public sealed record RequestWithdrawal(IValidationData Body, long UserId, bool AsProvider, string Locale) : IRequest<WithdrawalOutcome>;
@@ -58,9 +60,17 @@ public sealed class WalletHandlers(IAppDb db, ISettings settings, TimeProvider c
     {
         ArgumentNullException.ThrowIfNull(request);
         var body = request.Body;
-        await LaravelValidator.ValidateAsync(body,
-            [new("transaction_id", "required|string"), new("amount", "required|numeric|min:1|max:" + await MaxChargeAsync(cancellationToken).ConfigureAwait(false))],
-            request.Locale, cancellationToken).ConfigureAwait(false);
+        var max = await MaxChargeAsync(cancellationToken).ConfigureAwait(false);
+
+        // The client's ChargeRequest words the bounds itself; the provider's uses the default messages.
+        await LaravelValidator.ValidateAsync(body, [new("transaction_id", "required|string"), new("amount", "required|numeric|min:1|max:" + max)], request.Locale,
+            cancellationToken, messages: request.AsProvider
+                ? null
+                : new Dictionary<string, string>(StringComparer.Ordinal)
+                {
+                    ["amount.min"] = LaravelTranslator.Default.Get("api.messages.min_charge_value", request.Locale),
+                    ["amount.max"] = LaravelTranslator.Default.Get("api.messages.max_charge_value", request.Locale, new Dictionary<string, string> { ["max"] = max }),
+                }).ConfigureAwait(false);
         var userId = request.UserId;
         var reference = PhpInput.Text(body.Value("transaction_id"));
         var amount = (decimal)PhpInput.Number(body.Value("amount"));
@@ -97,7 +107,7 @@ public sealed class WalletHandlers(IAppDb db, ISettings settings, TimeProvider c
                 UserId = userId,
                 WalletId = wallet.Id,
                 Type = "charge",
-                BalanceBefore = after - amount,
+                BalanceBefore = OrderMath.Less(after, amount),
                 BalanceAfter = after,
                 Amount = amount,
                 TransactionId = reference,
@@ -207,7 +217,7 @@ public sealed class WalletHandlers(IAppDb db, ISettings settings, TimeProvider c
             UserId = wallet.UserId,
             WalletId = walletId,
             Type = type,
-            BalanceBefore = type == "charge" ? after - amount : after + amount,
+            BalanceBefore = type == "charge" ? OrderMath.Less(after, amount) : after + amount,
             BalanceAfter = after,
             Amount = amount,
 

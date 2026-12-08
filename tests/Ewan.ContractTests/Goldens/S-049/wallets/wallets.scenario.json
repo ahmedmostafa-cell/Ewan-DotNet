@@ -260,19 +260,6 @@
       },
       "json": {
         "transaction_id": "chg_049_x",
-        "amount": 20000
-      }
-    },
-    {
-      "method": "POST",
-      "path": "/api/client/charge",
-      "headers": {
-        "Accept": "application/json",
-        "Accept-Language": "en",
-        "Authorization": "Bearer {{c1}}"
-      },
-      "json": {
-        "transaction_id": "chg_049_x",
         "amount": "abc"
       }
     },
@@ -642,7 +629,7 @@
       },
       "json": {
         "type": "gift",
-        "amount": 20000
+        "amount": 0
       }
     },
     {

@@ -30,7 +30,8 @@ public static class WalletEndpoints
                 HistoryAsync(true, http, mediator, locale, auth, disk));
             api.MapGet($"/api/{side}/all_transations", (HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk) =>
                 HistoryAsync(false, http, mediator, locale, auth, disk));
-            api.MapPost($"/api/{side}/charge", Charge);
+            api.MapPost($"/api/{side}/charge", (HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk) =>
+                Charge(provider, http, mediator, locale, auth, disk));
             api.MapPost($"/api/{side}/withdrawals", (HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk,
                 INotificationWriter notifications) => WithdrawAsync(provider, http, mediator, locale, auth, disk, notifications));
         }
@@ -52,10 +53,10 @@ public static class WalletEndpoints
             : Php.Obj(("status", "success"), ("message", ""), ("data", data)));
     }
 
-    private static async Task<IResult> Charge(HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk)
+    private static async Task<IResult> Charge(bool provider, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk)
     {
         var user = await auth.RequireUserAsync(http.RequestAborted);
-        var movement = await mediator.Send(new ChargeWallet(new LaravelValidationData(http.LaravelInput()), user.Id, locale.Value), http.RequestAborted);
+        var movement = await mediator.Send(new ChargeWallet(new LaravelValidationData(http.LaravelInput()), user.Id, provider, locale.Value), http.RequestAborted);
         return movement is null
             ? new PhpJsonResult(Php.Obj(("status", "fail"), ("data", null), ("message", T("api.messages.something_went_wrong_please_try_again", locale))),
                 StatusCodes.Status422UnprocessableEntity)
