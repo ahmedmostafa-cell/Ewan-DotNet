@@ -226,15 +226,25 @@ public sealed class DashboardNotificationEndpointTests(ClientAuthFixture api) : 
         {
             db.Users.Add(new User
             {
-                FullName = "Not staff", Email = "ns" + phone + "@ewan.test", PhoneCode = "966", Phone = phone, Password = LaravelPasswordHasher.Hash(Password),
-                IsActive = true, PhoneVerifiedAt = DateTime.UtcNow, Locale = "en",
+                FullName = "Not staff",
+                Email = "ns" + phone + "@ewan.test",
+                PhoneCode = "966",
+                Phone = phone,
+                Password = LaravelPasswordHasher.Hash(Password),
+                IsActive = true,
+                PhoneVerifiedAt = DateTime.UtcNow,
+                Locale = "en",
             });
             await db.SaveChangesAsync(Ct);
         }
 
         var (_, login) = await api.PostAsync("/api/client/login", new JsonObject
         {
-            ["phone"] = phone, ["password"] = Password, ["country_id"] = 1, ["device_token"] = "ns-" + phone, ["type"] = "android",
+            ["phone"] = phone,
+            ["password"] = Password,
+            ["country_id"] = 1,
+            ["device_token"] = "ns-" + phone,
+            ["type"] = "android",
         });
         var client = login["data"]!["token"]!.GetValue<string>();
         var before = await CountNotificationsAsync();
