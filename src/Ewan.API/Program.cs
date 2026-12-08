@@ -78,6 +78,7 @@ app.MapDashboardOrders();
 app.MapReturns();
 app.MapRatings();
 app.MapWallets();
+app.MapWithdrawals();
 app.MapOwnProducts();
 app.MapDashboardProducts();
 
