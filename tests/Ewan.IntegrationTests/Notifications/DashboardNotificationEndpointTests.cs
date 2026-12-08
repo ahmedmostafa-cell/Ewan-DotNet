@@ -216,4 +216,38 @@ public sealed class DashboardNotificationEndpointTests(ClientAuthFixture api) : 
         (await api.SendAsync(HttpMethod.Delete, "/api/dashboard/notifications/" + staffNote, token: token)).Status.Should().Be(HttpStatusCode.NotFound);
         (await api.SendAsync(HttpMethod.Delete, "/api/dashboard/notifications/" + clientNote, token: token)).Status.Should().Be(HttpStatusCode.NotFound);
     }
+
+    [Fact]
+    public async Task Only_staff_can_broadcast()
+    {
+        // Laravel let any token broadcast to everyone; the dashboard routes are staff-only here (R-03).
+        var phone = "510" + Interlocked.Increment(ref _sequence).ToString("D6", CultureInfo.InvariantCulture);
+        await using (var db = api.CreateContext())
+        {
+            db.Users.Add(new User
+            {
+                FullName = "Not staff", Email = "ns" + phone + "@ewan.test", PhoneCode = "966", Phone = phone, Password = LaravelPasswordHasher.Hash(Password),
+                IsActive = true, PhoneVerifiedAt = DateTime.UtcNow, Locale = "en",
+            });
+            await db.SaveChangesAsync(Ct);
+        }
+
+        var (_, login) = await api.PostAsync("/api/client/login", new JsonObject
+        {
+            ["phone"] = phone, ["password"] = Password, ["country_id"] = 1, ["device_token"] = "ns-" + phone, ["type"] = "android",
+        });
+        var client = login["data"]!["token"]!.GetValue<string>();
+        var before = await CountNotificationsAsync();
+
+        var (status, _) = await api.PostAsync("/api/dashboard/notifications", new JsonObject { ["type"] = "all", ["title"] = "Hello", ["body"] = "Hello all" }, client);
+
+        status.Should().Be(HttpStatusCode.Forbidden);
+        (await CountNotificationsAsync()).Should().Be(before);
+    }
+
+    private async Task<int> CountNotificationsAsync()
+    {
+        await using var db = api.CreateContext();
+        return await db.Notifications.CountAsync(Ct);
+    }
 }

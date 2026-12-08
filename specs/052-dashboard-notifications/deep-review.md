@@ -11,3 +11,9 @@ Scope read: `DashboardNotificationFeatures.cs`, `DashboardNotificationEndpoints.
 | 5 | INFO | `read_notification` keeps the first read time (Laravel overwrote it; never printed). | Decision 3. |
 
 Red demos R1–R6 (`evidence/red/`): each mutation fails its target test; sources restored and rebuilt.
+
+## Findings from the golden replay
+| # | Severity | Finding | Resolution |
+|---|---|---|---|
+| 6 | MEDIUM | S-012's `store-push-all` recording (Laravel's own seed: its admin login and its users' devices) was filed under S-052, so activating S-052 made it replay — it never can on the .NET seed. Its job is to be the reference for `SideEffectParityTests` (exact FCM parity). | Kept unchanged and marked `"reference": true`; `GoldenCatalog.Active` skips reference recordings. |
+| 7 | LOW | The scenario's last step (a client token broadcasting) is an intended difference: Laravel 200, .NET 403 (R-03 staff-only). | Step removed from the recording; `Only_staff_can_broadcast` asserts the 403 and that nothing is written. |

@@ -1,0 +1,1114 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-08",
+    "seed": "full+checkout+media"
+  },
+  "steps": [
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "you are registered successfully",
+        "dev_message": 1111
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "id": 10,
+          "full_name": "Wallet Flow",
+          "email": "chk052@ewan.test",
+          "phone_code": "966",
+          "phone": "512870052",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "is_pay_his_arrears": false,
+          "token": "<jwt>"
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 10,
+          "full_name": "Wallet Flow",
+          "email": "chk052@ewan.test",
+          "phone_code": "966",
+          "phone": "512870052",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "token": "<jwt>",
+          "is_pay_his_arrears": true,
+          "is_allow_notification": true,
+          "categories": [
+            {
+              "id": 1,
+              "name": "Electronics",
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "sub_categories": [
+                {
+                  "id": 2,
+                  "name": "Phones",
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "sub_categories": [],
+                  "name_ar": "جوالات",
+                  "name_en": "Phones"
+                }
+              ],
+              "name_ar": "إلكترونيات",
+              "name_en": "Electronics"
+            }
+          ],
+          "provider_data": {
+            "id": 4,
+            "user_id": 10,
+            "store_name": "Wallet Store",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "email": "chkstore052@ewan.test",
+            "phone_code": "966",
+            "phone": "512880052",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "city": {
+              "id": 1,
+              "name": "Riyadh"
+            },
+            "district": {
+              "id": 1,
+              "name": "North Riyadh"
+            },
+            "location_instruction": null,
+            "lat": null,
+            "lng": null,
+            "location_description": null,
+            "categories": [
+              {
+                "id": 1,
+                "name": "Electronics",
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "sub_categories": [
+                  {
+                    "id": 2,
+                    "name": "Phones",
+                    "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                    "sub_categories": [],
+                    "name_ar": "جوالات",
+                    "name_en": "Phones"
+                  }
+                ],
+                "name_ar": "إلكترونيات",
+                "name_en": "Electronics"
+              }
+            ],
+            "is_open": true,
+            "is_pay_his_arrears": true
+          }
+        },
+        "message": "you are registered successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "you are registered successfully",
+        "dev_message": 1111
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "id": 11,
+          "full_name": "Buyer 1",
+          "email": "buyer0521@ewan.test",
+          "phone_code": "966",
+          "phone": "512360052",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "token": "<jwt>",
+          "is_allow_notification": true
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": {
+          "id": 4,
+          "name": "Main",
+          "full_name": "Home",
+          "phone_code": "966",
+          "phone": "512360052",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "city": {
+            "id": 1,
+            "name": "Riyadh"
+          },
+          "lat": 24.71234567,
+          "lng": 46.6,
+          "location_description": "Olaya",
+          "desc": null,
+          "postal_code": "11564",
+          "is_default": true
+        },
+        "status": "success",
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "status": "success",
+        "message": "Charge wallet successfully",
+        "data": {
+          "id": 4,
+          "balance_before": 0,
+          "balance_after": 200,
+          "amount": 200,
+          "type": "charge",
+          "object": {
+            "key": "user",
+            "key_data": {
+              "id": 11,
+              "full_name": "Buyer 1",
+              "phone_code": "966",
+              "phone": "512360052",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            }
+          },
+          "currency": "SAR",
+          "create_at": "2026-12-08",
+          "create_time": "11:17 am"
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "status": "success",
+        "message": "Wait for the withdrawal confirmation",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "unread": 1
+        },
+        "messages": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "data": [
+          {
+            "id": "2f2a4604-7aaf-41b7-b63b-05f2fbe4b2f2",
+            "created_time": "1 second ago",
+            "created_at": "08/12/2026",
+            "read_at": null,
+            "is_readed": false,
+            "sender_data": {
+              "phone": "512360052",
+              "full_name": "Buyer 1",
+              "phone_code": "966",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "name": "Buyer 1"
+            },
+            "notify_type": "withdrawal",
+            "notify_id": 4,
+            "title": "you have anew withdrawal request",
+            "body": "you have anew withdrawal request"
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/notifications?page=1",
+          "last": "http://ewan.test/api/dashboard/notifications?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/notifications?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/notifications",
+          "per_page": 20,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": "",
+        "unread_count": 1
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "data": [
+          {
+            "id": "2f2a4604-7aaf-41b7-b63b-05f2fbe4b2f2",
+            "created_time": "منذ ثانية",
+            "created_at": "08/12/2026",
+            "read_at": null,
+            "is_readed": false,
+            "sender_data": {
+              "phone": "512360052",
+              "full_name": "Buyer 1",
+              "phone_code": "966",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "name": "Buyer 1"
+            },
+            "notify_type": "withdrawal",
+            "notify_id": 4,
+            "title": "لديك طلب سحب جديد",
+            "body": "لديك طلب سحب جديد"
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/notifications?page=1",
+          "last": "http://ewan.test/api/dashboard/notifications?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; السابق",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/notifications?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "التالي &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/notifications",
+          "per_page": 20,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": "",
+        "unread_count": 1
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "data": [],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/notifications?page=1",
+          "last": "http://ewan.test/api/dashboard/notifications?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": null,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/notifications?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/notifications",
+          "per_page": 20,
+          "to": null,
+          "total": 0
+        },
+        "status": "success",
+        "message": "",
+        "unread_count": 0
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "data": [
+          {
+            "id": "2f2a4604-7aaf-41b7-b63b-05f2fbe4b2f2",
+            "created_time": "2 seconds ago",
+            "created_at": "08/12/2026",
+            "read_at": null,
+            "is_readed": false,
+            "sender_data": {
+              "phone": "512360052",
+              "full_name": "Buyer 1",
+              "phone_code": "966",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "name": "Buyer 1"
+            },
+            "notify_type": "withdrawal",
+            "notify_id": 4,
+            "title": "you have anew withdrawal request",
+            "body": "you have anew withdrawal request"
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/notifications?page=1",
+          "last": "http://ewan.test/api/dashboard/notifications?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/notifications?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/notifications",
+          "per_page": 20,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": "",
+        "unread_count": 1
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "data": {
+          "id": "2f2a4604-7aaf-41b7-b63b-05f2fbe4b2f2",
+          "created_time": "2 seconds ago",
+          "created_at": "08/12/2026",
+          "read_at": "2026-12-08T08:17:43.000000Z",
+          "is_readed": true,
+          "sender_data": {
+            "phone": "512360052",
+            "full_name": "Buyer 1",
+            "phone_code": "966",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "name": "Buyer 1"
+          },
+          "notify_type": "withdrawal",
+          "notify_id": 4,
+          "title": "you have anew withdrawal request",
+          "body": "you have anew withdrawal request"
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "data": {
+          "id": "2f2a4604-7aaf-41b7-b63b-05f2fbe4b2f2",
+          "created_time": "منذ ثانيتين",
+          "created_at": "08/12/2026",
+          "read_at": "2026-12-08T08:17:43.000000Z",
+          "is_readed": true,
+          "sender_data": {
+            "phone": "512360052",
+            "full_name": "Buyer 1",
+            "phone_code": "966",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "name": "Buyer 1"
+          },
+          "notify_type": "withdrawal",
+          "notify_id": 4,
+          "title": "لديك طلب سحب جديد",
+          "body": "لديك طلب سحب جديد"
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "messages": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "50"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "49"
+      },
+      "body": {
+        "data": [
+          {
+            "id": "2f2a4604-7aaf-41b7-b63b-05f2fbe4b2f2",
+            "created_time": "3 seconds ago",
+            "created_at": "08/12/2026",
+            "read_at": "2026-12-08T08:17:44.000000Z",
+            "is_readed": true,
+            "sender_data": {
+              "phone": "512360052",
+              "full_name": "Buyer 1",
+              "phone_code": "966",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "name": "Buyer 1"
+            },
+            "notify_type": "withdrawal",
+            "notify_id": 4,
+            "title": "you have anew withdrawal request",
+            "body": "you have anew withdrawal request"
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/notifications?page=1",
+          "last": "http://ewan.test/api/dashboard/notifications?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/notifications?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/notifications",
+          "per_page": 20,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": "",
+        "unread_count": 0
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "48"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "type": [
+            "The device type field is required."
+          ],
+          "title": [
+            "The حقل العنوان field is required."
+          ],
+          "body": [
+            "The حقل المحتوى field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "47"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "user_ids": [
+            "user ids مطلوب في حال ما إذا كان النوع يساوي user."
+          ],
+          "title": [
+            "يجب أن يكون عدد حروف النّص  العنوان بين 3 و 200."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "46"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "user_ids.0": [
+            "The selected user_ids.0 is invalid."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "45"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "type": [
+            "The selected device type is invalid."
+          ],
+          "body": [
+            "The حقل المحتوى must be between 3 and 10000 characters."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "44"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "messages": "dashboard.messages.send_successfully"
+      },
+      "sideEffects": [
+        {
+          "host": "fcm.googleapis.com",
+          "method": "POST",
+          "path": "/v1/projects/ewanapp-119ff/messages:send",
+          "body": {
+            "message": {
+              "token": "buy-device-0521",
+              "notification": {
+                "title": "Sale today",
+                "body": "Everything 10% off"
+              },
+              "android": {
+                "notification": {
+                  "sound": "res_audio.mp3",
+                  "channel_id": "home_food"
+                }
+              },
+              "data": {
+                "click_action": "FLUTTER_NOTIFICATION_CLICK"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "data": [
+          {
+            "id": "1441f9a1-3c32-4cf2-bed6-f5f9270fe6d8",
+            "created_time": "1 second ago",
+            "created_at": "08/12/2026",
+            "read_at": null,
+            "is_readed": false,
+            "sender_data": "{\"phone\":\"500000001\",\"full_name\":\"Super Admin\",\"phone_code\":\"966\",\"avatar\":\"http:\\/\\/ewan.test\\/dashboardAssets\\/images\\/backgrounds\\/avatar.jpg\",\"image\":\"http:\\/\\/ewan.test\\/dashboardAssets\\/images\\/backgrounds\\/avatar.jpg\",\"name\":\"Super Admin\"}",
+            "notify_type": "management",
+            "title": "Sale today",
+            "body": "Everything 10% off",
+            "order_id": null
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/client/notifications?page=1",
+          "last": "http://ewan.test/api/client/notifications?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/client/notifications?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/client/notifications",
+          "per_page": 20,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "43"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "messages": "تم الارسال بنجاح"
+      },
+      "sideEffects": [
+        {
+          "host": "fcm.googleapis.com",
+          "method": "POST",
+          "path": "/v1/projects/ewanapp-119ff/messages:send",
+          "body": {
+            "message": {
+              "token": "fcm-token-store-one-ios",
+              "notification": {
+                "title": "Provider news",
+                "body": "Read this"
+              },
+              "apns": {
+                "payload": {
+                  "aps": {
+                    "sound": "notification_sound.mp3",
+                    "channel_id": "home_food"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "host": "fcm.googleapis.com",
+          "method": "POST",
+          "path": "/v1/projects/ewanapp-119ff/messages:send",
+          "body": {
+            "message": {
+              "token": "",
+              "notification": {
+                "title": "Provider news",
+                "body": "Read this"
+              },
+              "apns": {
+                "payload": {
+                  "aps": {
+                    "sound": "notification_sound.mp3",
+                    "channel_id": "home_food"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "data": [
+          {
+            "id": "95674c78-c89b-4494-a85a-a374f8d5cd07",
+            "created_time": "1 second ago",
+            "created_at": "08/12/2026",
+            "read_at": null,
+            "is_readed": false,
+            "sender_data": "{\"phone\":\"500000001\",\"full_name\":\"Super Admin\",\"phone_code\":\"966\",\"avatar\":\"http:\\/\\/ewan.test\\/dashboardAssets\\/images\\/backgrounds\\/avatar.jpg\",\"image\":\"http:\\/\\/ewan.test\\/dashboardAssets\\/images\\/backgrounds\\/avatar.jpg\",\"name\":\"Super Admin\"}",
+            "notify_type": "management",
+            "title": "Provider news",
+            "body": "Read this",
+            "order_id": null
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/provider/notifications?page=1",
+          "last": "http://ewan.test/api/provider/notifications?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/provider/notifications?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/provider/notifications",
+          "per_page": 20,
+          "to": 1,
+          "total": 1
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "42"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "messages": "dashboard.messages.delete_successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "41"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "40"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "status": "fail",
+        "message": "قم بتسجيل الدخول أولا",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "status": "fail",
+        "message": "قم بتسجيل الدخول أولا",
+        "data": null
+      },
+      "sideEffects": []
+    }
+  ]
+}
