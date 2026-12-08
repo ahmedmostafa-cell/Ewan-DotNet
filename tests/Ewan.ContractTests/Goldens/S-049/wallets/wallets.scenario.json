@@ -1,0 +1,733 @@
+{
+  "story": "S-049",
+  "routeId": "route:POST /api/client/charge",
+  "name": "wallets",
+  "seed": "full+checkout+media",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "messages",
+    "errors",
+    "balance",
+    "currency",
+    "data.amount",
+    "data.type",
+    "data.balance_before",
+    "data.balance_after",
+    "data.currency",
+    "data.object.key",
+    "data.object.key_data.full_name",
+    "data.0.amount",
+    "data.0.type",
+    "data.0.balance_before",
+    "data.0.balance_after",
+    "data.1.amount",
+    "data.1.type",
+    "data.2.amount",
+    "data.balance",
+    "data.transactions.0.amount",
+    "data.transactions.0.type",
+    "data.transactions.0.balance_after",
+    "data.transactions.0.bank_data",
+    "data.transactions.1.amount",
+    "data.transactions.1.type",
+    "data.transactions.2.transaction_id",
+    "data.transactions.0.transaction_id"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/provider/first_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Wallet Flow"
+        },
+        {
+          "name": "email",
+          "value": "chk049@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512870049"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512870049",
+        "country_id": 1,
+        "code": "1111"
+      },
+      "captures": {
+        "v": "data.token"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/second_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{v}}"
+      },
+      "json": {
+        "store_name": "Wallet Store",
+        "email": "chkstore049@ewan.test",
+        "country_id": 1,
+        "phone": "512880049",
+        "category_ids": [
+          2
+        ],
+        "city_id": 1,
+        "district_id": 1
+      },
+      "captures": {
+        "t": "data.token",
+        "uid": "data.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Buyer 1"
+        },
+        {
+          "name": "email",
+          "value": "buyer0491@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "secret1"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512360049"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512360049",
+        "phone_code": "966",
+        "country_id": 1,
+        "code": "1111",
+        "device_token": "buy-device-0491",
+        "type": "android"
+      },
+      "captures": {
+        "c1": "data.token",
+        "u1": "data.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/addresses",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "form": [
+        {
+          "name": "lat",
+          "value": "24.71234567"
+        },
+        {
+          "name": "lng",
+          "value": "46.6"
+        },
+        {
+          "name": "is_default",
+          "value": "1"
+        },
+        {
+          "name": "full_name",
+          "value": "Home"
+        },
+        {
+          "name": "name",
+          "value": "Main"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "city_id",
+          "value": "1"
+        },
+        {
+          "name": "postal_code",
+          "value": "11564"
+        },
+        {
+          "name": "phone_code",
+          "value": "966"
+        },
+        {
+          "name": "phone",
+          "value": "0512360049"
+        },
+        {
+          "name": "location_description",
+          "value": "Olaya"
+        },
+        {
+          "name": "desc",
+          "value": "gate 2"
+        }
+      ],
+      "captures": {
+        "a1": "data.id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/wallet_transations",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/charge",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/charge",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "transaction_id": "chg_049_x",
+        "amount": 0
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/charge",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "transaction_id": "chg_049_x",
+        "amount": 20000
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/charge",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "transaction_id": "chg_049_x",
+        "amount": "abc"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/charge",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "transaction_id": "chg_049_a",
+        "amount": 150.5
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/charge",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "transaction_id": "chg_049_b",
+        "amount": 20
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/charge",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "transaction_id": "chg_049_c",
+        "amount": 5
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/wallet_transations",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/wallet_transations",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{c1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/all_transations",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/withdrawals",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "amount": 1000,
+        "iban": "SA0380000000608010167519",
+        "bank_name": "Rajhi",
+        "city": "Riyadh",
+        "branch": "Olaya",
+        "account_number": "608010167519"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/withdrawals",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "amount": "abc",
+        "iban": "SA0380000000608010167519",
+        "bank_name": "Rajhi",
+        "city": "Riyadh",
+        "branch": "Olaya",
+        "account_number": "608010167519"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/withdrawals",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/withdrawals",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "amount": 50,
+        "iban": "sa12",
+        "bank_name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "city": "Riyadh",
+        "branch": "Olaya",
+        "account_number": "12"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/withdrawals",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "amount": 0.5,
+        "iban": "SA0380000000608010167519",
+        "bank_name": "Rajhi",
+        "city": "Riyadh",
+        "branch": "Olaya",
+        "account_number": "608010167519"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/withdrawals",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "amount": 50,
+        "iban": "SA0380000000608010167519",
+        "bank_name": "Rajhi",
+        "city": "Riyadh",
+        "branch": "Olaya",
+        "account_number": "608010167519"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/withdrawals",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "amount": 10,
+        "iban": "SA0380000000608010167519",
+        "bank_name": "Rajhi",
+        "city": "Riyadh",
+        "branch": "Olaya",
+        "account_number": "608010167519"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/all_transations",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{c1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/wallet_transations",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/charge",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "amount": 5
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/charge",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "transaction_id": "chg_049_p",
+        "amount": 300
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/wallet_transations",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/all_transations",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/withdrawals",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "amount": 301,
+        "iban": "SA0380000000608010167519",
+        "bank_name": "Rajhi",
+        "city": "Riyadh",
+        "branch": "Olaya",
+        "account_number": "608010167519"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/withdrawals",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "amount": 100
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/withdrawals",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "amount": 100,
+        "iban": "x",
+        "bank_name": "Rajhi",
+        "city": "Riyadh",
+        "branch": "Olaya",
+        "account_number": "1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/withdrawals",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "amount": 100,
+        "iban": "x",
+        "bank_name": "Rajhi",
+        "city": "Riyadh",
+        "branch": "Olaya",
+        "account_number": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/transactions/{{u1}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/transactions/{{uid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/transactions/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/transactions/abc",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/transactions/{{u1}}?page=9",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/charge/{{u1}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/charge/{{u1}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "type": "gift",
+        "amount": 20000
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/charge/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "type": "charge",
+        "amount": 5
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/charge/{{u1}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "type": "withdrawal",
+        "amount": 5000
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/charge/{{u1}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "type": "withdrawal",
+        "amount": 10.25
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/charge/{{u1}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "type": "charge",
+        "amount": 25
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/transactions/{{u1}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/wallet_transations",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/transactions/{{u1}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "path": "data.token",
+      "kind": "jwt"
+    }
+  ]
+}
