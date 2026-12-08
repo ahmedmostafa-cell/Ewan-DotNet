@@ -179,9 +179,7 @@ public static class ClientOrderEndpoints
         var client = placed.Client;
         var avatar = Avatar(client, root, disk);
 
-        // The staff copy carries the client as a JSON string: the selected columns, then the model's appends.
-        var sender = PhpJson.Serialize(Php.Obj(("phone", client.Phone), ("full_name", client.FullName), ("phone_code", client.PhoneCode), ("avatar", avatar),
-            ("image", root + "/dashboardAssets/images/backgrounds/avatar.jpg"), ("name", client.FullName)));
+        var sender = StaffSender(client, root, disk);
         foreach (var order in placed.Orders)
         {
             PhpMap Text(string part) => Php.Obj(("ar", Pending(part, order.Id, client, "ar")), ("en", Pending(part, order.Id, client, "en")));
@@ -203,6 +201,14 @@ public static class ClientOrderEndpoints
             new Dictionary<string, string> { ["order_id"] = orderId.ToString(System.Globalization.CultureInfo.InvariantCulture), ["client_name"] = client.FullName });
 
     /// <summary>The user's <c>avatar</c> attribute: the uploaded avatar, else the dashboard's default.</summary>
+    /// <summary>
+    /// The <c>sender_data</c> of a staff (<c>ManagementNotification</c>) copy: <c>User::select('phone', 'full_name', 'phone_code')-&gt;first()-&gt;toJson()</c>
+    /// — the selected columns, then the model's appends — as a JSON string.
+    /// </summary>
+    internal static string StaffSender(User user, string root, IPublicDisk disk) =>
+        PhpJson.Serialize(Php.Obj(("phone", user.Phone), ("full_name", user.FullName), ("phone_code", user.PhoneCode), ("avatar", Avatar(user, root, disk)),
+            ("image", root + "/dashboardAssets/images/backgrounds/avatar.jpg"), ("name", user.FullName)));
+
     internal static string Avatar(User user, string root, IPublicDisk disk) =>
         user.AvatarFile is { } file ? disk.Url("images/user/" + file, root) : root + "/dashboardAssets/images/backgrounds/avatar.jpg";
 

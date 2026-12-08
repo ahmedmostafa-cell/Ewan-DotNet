@@ -15,7 +15,14 @@ internal static class GoldenCatalog
     public static string StoryOf(string scenarioPath) =>
         Path.GetRelativePath(Paths.Contract("Goldens"), scenarioPath).Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)[0];
 
-    public static IEnumerable<string> Active => AllScenarios.Where(s => ActiveStories.Contains(StoryOf(s)));
+    /// <summary>
+    /// Scenarios replayed for active stories. A <c>"reference": true</c> scenario is a Laravel recording other tests read
+    /// (S-012's FCM capture on Laravel's own seed) and is not replayed.
+    /// </summary>
+    public static IEnumerable<string> Active => AllScenarios.Where(s => ActiveStories.Contains(StoryOf(s)) && !IsReference(s));
+
+    public static bool IsReference(string scenarioPath) =>
+        System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(scenarioPath))?["reference"]?.GetValue<bool>() == true;
 
     public static IEnumerable<string> Pending => AllScenarios.Where(s => !ActiveStories.Contains(StoryOf(s)));
 }

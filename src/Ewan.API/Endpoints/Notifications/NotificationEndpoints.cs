@@ -69,11 +69,11 @@ public static class NotificationEndpoints
     }
 
     /// <summary>
-    /// Client / provider <c>NotificationResource</c>: <c>id</c> (UUID), <c>created_time</c>, <c>created_at</c> (d/m/Y), <c>read_at</c>, <c>is_readed</c>,
+    /// Client / provider <c>NotificationResource</c> (with <paramref name="dashboard"/>, the dashboard's: <c>sender_data</c> decoded instead of <c>order_id</c>): <c>id</c> (UUID), <c>created_time</c>, <c>created_at</c> (d/m/Y), <c>read_at</c>, <c>is_readed</c>,
     /// then the stored data (keys already printed win). When the data holds localised <c>title</c> and <c>body</c>, they become the request
     /// locale's text (a missing locale fails, as PHP's undefined key) and <c>order_id</c> is <c>notify_id</c> when truthy, else null.
     /// </summary>
-    internal static PhpMap Resource(Notification n, string locale, TimeProvider clock)
+    internal static PhpMap Resource(Notification n, string locale, TimeProvider clock, bool dashboard = false)
     {
         ArgumentNullException.ThrowIfNull(n);
         ArgumentNullException.ThrowIfNull(clock);
@@ -83,7 +83,15 @@ public static class NotificationEndpoints
         {
             data.Set("title", Localised(titles, locale));
             data.Set("body", Localised(bodies, locale));
-            data.Set("order_id", data.TryGet("notify_id", out var notifyId) && PhpInput.Truthy(notifyId) ? notifyId : null);
+            if (dashboard)
+            {
+                // The dashboard's resource decodes the sender instead (json_decode of the stored JSON string; null when absent).
+                data.Set("sender_data", data.TryGet("sender_data", out var sender) ? RequestInputReader.JsonColumn(sender as string) : null);
+            }
+            else
+            {
+                data.Set("order_id", data.TryGet("notify_id", out var notifyId) && PhpInput.Truthy(notifyId) ? notifyId : null);
+            }
         }
 
         var created = Riyadh(n.CreatedAt);
