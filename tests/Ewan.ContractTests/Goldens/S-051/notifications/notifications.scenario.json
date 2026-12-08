@@ -8,11 +8,9 @@
     "status",
     "message",
     "data.count",
-    "data.title",
-    "data.body",
     "data.notify_type",
-    "data.is_readed",
-    "data.order_id"
+    "data.notify_status",
+    "data.is_readed"
   ],
   "steps": [
     {
