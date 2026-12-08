@@ -765,7 +765,10 @@
     {
       "id": "route:DELETE /api/dashboard/rates/{rate}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-048/ratings/ratings",
+        "test:RatingEndpointTests.The_dashboard_lists_shows_and_deletes_ratings_and_the_average_follows"
+      ],
       "owner": "S-048",
       "source": "Api/Dashboard/Rate/RateController@destroy",
       "description": "DELETE /api/dashboard/rates/{rate} behaves as Laravel (all branches)"
@@ -1199,7 +1202,10 @@
     {
       "id": "route:GET /api/client/my_rates",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-048/ratings/ratings",
+        "test:RatingEndpointTests.The_variant_list_prints_star_shares_and_the_own_lists_follow_the_user_and_the_store"
+      ],
       "owner": "S-048",
       "source": "Api/Client/Rate/RateController@myRates",
       "description": "GET /api/client/my_rates behaves as Laravel (all branches)"
@@ -1352,7 +1358,10 @@
     {
       "id": "route:GET /api/client/rates/show/{rate_id}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-048/ratings/ratings",
+        "test:RatingEndpointTests.A_client_rates_only_lines_of_its_own_orders_and_a_repeat_replaces_the_rating"
+      ],
       "owner": "S-048",
       "source": "Api/Client/Rate/RateController@show",
       "description": "GET /api/client/rates/show/{rate_id} behaves as Laravel (all branches)"
@@ -1360,7 +1369,10 @@
     {
       "id": "route:GET /api/client/rates/{provider_product_detail_id}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-048/ratings/ratings",
+        "test:RatingEndpointTests.The_variant_list_prints_star_shares_and_the_own_lists_follow_the_user_and_the_store"
+      ],
       "owner": "S-048",
       "source": "Api/Client/Rate/RateController@index",
       "description": "GET /api/client/rates/{provider_product_detail_id} behaves as Laravel (all branches)"
@@ -2172,7 +2184,10 @@
     {
       "id": "route:GET /api/dashboard/rates",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-048/ratings/ratings",
+        "test:RatingEndpointTests.The_dashboard_lists_shows_and_deletes_ratings_and_the_average_follows"
+      ],
       "owner": "S-048",
       "source": "Api/Dashboard/Rate/RateController@index",
       "description": "GET /api/dashboard/rates behaves as Laravel (all branches)"
@@ -2180,7 +2195,10 @@
     {
       "id": "route:GET /api/dashboard/rates/{rate}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-048/ratings/ratings",
+        "test:RatingEndpointTests.The_dashboard_lists_shows_and_deletes_ratings_and_the_average_follows"
+      ],
       "owner": "S-048",
       "source": "Api/Dashboard/Rate/RateController@show",
       "description": "GET /api/dashboard/rates/{rate} behaves as Laravel (all branches)"
@@ -2561,7 +2579,10 @@
     {
       "id": "route:GET /api/provider/my_rates",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-048/ratings/ratings",
+        "test:RatingEndpointTests.The_variant_list_prints_star_shares_and_the_own_lists_follow_the_user_and_the_store"
+      ],
       "owner": "S-048",
       "source": "Api/Provider/Rate/RateController@index",
       "description": "GET /api/provider/my_rates behaves as Laravel (all branches)"
@@ -3187,7 +3208,10 @@
     {
       "id": "route:POST /api/client/rates",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-048/ratings/ratings",
+        "test:RatingEndpointTests.A_client_rates_only_lines_of_its_own_orders_and_a_repeat_replaces_the_rating"
+      ],
       "owner": "S-048",
       "source": "Api/Client/Rate/RateController@store",
       "description": "POST /api/client/rates behaves as Laravel (all branches)"

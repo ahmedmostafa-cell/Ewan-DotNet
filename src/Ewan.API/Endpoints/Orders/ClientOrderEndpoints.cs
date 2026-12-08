@@ -108,7 +108,7 @@ public static class ClientOrderEndpoints
     }
 
     /// <summary>Client <c>SimpleOrderResource</c>.</summary>
-    private static PhpMap SimpleOrder(ClientOrderSummary summary, string root, string locale, IPublicDisk disk)
+    internal static PhpMap SimpleOrder(ClientOrderSummary summary, string root, string locale, IPublicDisk disk)
     {
         var o = summary.Order;
         string T(string key) => LaravelTranslator.Default.Get(key, locale);

@@ -19,6 +19,7 @@ using Ewan.API.Endpoints.Orders;
 using Ewan.API.Endpoints.People;
 using Ewan.API.Endpoints.Products;
 using Ewan.API.Endpoints.RateTitles;
+using Ewan.API.Endpoints.Ratings;
 using Ewan.API.Endpoints.RejectReasons;
 using Ewan.API.Endpoints.Staff;
 using Ewan.Application;
@@ -74,6 +75,7 @@ app.MapClientOrders();
 app.MapProviderOrders();
 app.MapDashboardOrders();
 app.MapReturns();
+app.MapRatings();
 app.MapOwnProducts();
 app.MapDashboardProducts();
 

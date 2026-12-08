@@ -273,7 +273,8 @@ public class Rating : Entity
 
     public long? RateTitleId { get; set; }
 
-    public int Rate { get; set; }
+    /// <summary>Laravel <c>rate</c> is a double (1–5, halves allowed); resources print it truncated to an integer.</summary>
+    public decimal Rate { get; set; }
 
     public int? Emoji { get; set; }
 

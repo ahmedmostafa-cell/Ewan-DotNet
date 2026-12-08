@@ -133,14 +133,23 @@ internal static class OrderQueries
             return query;
         }
 
-        var today = TimeZoneInfo.ConvertTimeFromUtc(clock.GetUtcNow().UtcDateTime, CouponHandlers.Riyadh).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
-        if (Day(f.ToDate ?? today) is not { } to)
+        if (Window(clock, f.FromDate!, f.ToDate) is not { } window)
         {
             return query.Where(o => false);
         }
 
-        var (start, end) = (Day(f.FromDate!) is { } from ? Utc(from) : DateTime.MinValue, Utc(to.AddDays(1)));
+        var (start, end) = window;
         return query.Where(o => o.CreatedAt >= start && o.CreatedAt < end);
+    }
+
+    /// <summary>
+    /// The UTC bounds of <c>whereDate(created_at) &gt;= from</c> and <c>&lt;= to ?? today</c> (Riyadh days); null when <c>to</c> is
+    /// unreadable (matches nothing), an unreadable <c>from</c> bounds nothing.
+    /// </summary>
+    internal static (DateTime Start, DateTime End)? Window(TimeProvider clock, string from, string? to)
+    {
+        var today = TimeZoneInfo.ConvertTimeFromUtc(clock.GetUtcNow().UtcDateTime, CouponHandlers.Riyadh).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        return Day(to ?? today) is not { } last ? null : (Day(from) is { } first ? Utc(first) : DateTime.MinValue, Utc(last.AddDays(1)));
     }
 
     private static DateOnly? Day(string value) =>
