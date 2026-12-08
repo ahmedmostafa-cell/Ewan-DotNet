@@ -56,7 +56,7 @@ public sealed class DotNetTarget : IScenarioTarget, IAsyncLifetime
                 .AddHttpClient(Ewan.Infrastructure.SideEffects.LaravelServicesOptions.HttpClientName)
                 .ConfigurePrimaryHttpMessageHandler(_capture.CreateHandler));
         });
-        Http = _factory.CreateClient();
+        Http = _factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
     }
 
     public async Task ResetAsync(string seed, CancellationToken cancellationToken)

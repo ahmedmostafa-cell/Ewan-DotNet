@@ -1,0 +1,306 @@
+# R4-retired-empty-200: src/Ewan.API/Endpoints/Web/WebEndpoints.cs
+# mutation: '() => LaravelErrors.ForStatus(StatusCodes.Status404NotFound)' -> '() => Results.Ok()'
+
+Running tests from D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+failed Ewan.IntegrationTests.Web.WebEndpointTests.A_retired_web_route_answers_page_not_found(method: "GET", path: "/password/reset") (3s 776ms)
+  from D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Xunit.MicrosoftTestingPlatform.XunitException: System.Text.Json.JsonReaderException : The input does not contain any JSON tokens. Expected the input to start with a valid JSON token, when isFinalBlock is true. LineNumber: 0 | BytePositionInLine: 0.
+    at System.Text.Json.ThrowHelper.ThrowJsonReaderException(Utf8JsonReader& json, ExceptionResource resource, Byte nextByte, ReadOnlySpan`1 bytes)
+    at System.Text.Json.Utf8JsonReader.Read()
+    at System.Text.Json.JsonDocument.Parse(ReadOnlySpan`1 utf8JsonSpan, JsonReaderOptions readerOptions, MetadataDb& database, StackRowStack& stack)
+    at System.Text.Json.JsonDocument.ParseUnrented(ReadOnlyMemory`1 utf8Json, JsonReaderOptions readerOptions, JsonTokenType tokenType, Boolean allowDuplicateProperties)
+    at System.Text.Json.JsonDocument.ParseValue(ReadOnlySpan`1 json, JsonDocumentOptions options)
+    at System.Text.Json.Nodes.JsonNode.Parse(String json, Nullable`1 nodeOptions, JsonDocumentOptions documentOptions)
+    at Ewan.IntegrationTests.Auth.ClientAuthFixture.SendAsync(HttpMethod method, String path, JsonNode json, String token, String locale) in D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\Auth\ClientAuthFixture.cs:87
+    at Ewan.IntegrationTests.Web.WebEndpointTests.A_retired_web_route_answers_page_not_found(String method, String path) in D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\Web\WebEndpointTests.cs:44
+    --- End of stack trace from previous location ---
+failed Ewan.IntegrationTests.Web.WebEndpointTests.A_retired_web_route_answers_page_not_found(method: "GET", path: "/password/reset/some-token") (5ms)
+  from D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Xunit.MicrosoftTestingPlatform.XunitException: System.Text.Json.JsonReaderException : The input does not contain any JSON tokens. Expected the input to start with a valid JSON token, when isFinalBlock is true. LineNumber: 0 | BytePositionInLine: 0.
+    at System.Text.Json.ThrowHelper.ThrowJsonReaderException(Utf8JsonReader& json, ExceptionResource resource, Byte nextByte, ReadOnlySpan`1 bytes)
+    at System.Text.Json.Utf8JsonReader.Read()
+    at System.Text.Json.JsonDocument.Parse(ReadOnlySpan`1 utf8JsonSpan, JsonReaderOptions readerOptions, MetadataDb& database, StackRowStack& stack)
+    at System.Text.Json.JsonDocument.ParseUnrented(ReadOnlyMemory`1 utf8Json, JsonReaderOptions readerOptions, JsonTokenType tokenType, Boolean allowDuplicateProperties)
+    at System.Text.Json.JsonDocument.ParseValue(ReadOnlySpan`1 json, JsonDocumentOptions options)
+    at System.Text.Json.Nodes.JsonNode.Parse(String json, Nullable`1 nodeOptions, JsonDocumentOptions documentOptions)
+    at Ewan.IntegrationTests.Auth.ClientAuthFixture.SendAsync(HttpMethod method, String path, JsonNode json, String token, String locale) in D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\Auth\ClientAuthFixture.cs:87
+    at Ewan.IntegrationTests.Web.WebEndpointTests.A_retired_web_route_answers_page_not_found(String method, String path) in D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\Web\WebEndpointTests.cs:44
+    --- End of stack trace from previous location ---
+failed Ewan.IntegrationTests.Web.WebEndpointTests.A_retired_web_route_answers_page_not_found(method: "GET", path: "/") (1ms)
+  from D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Xunit.MicrosoftTestingPlatform.XunitException: System.Text.Json.JsonReaderException : The input does not contain any JSON tokens. Expected the input to start with a valid JSON token, when isFinalBlock is true. LineNumber: 0 | BytePositionInLine: 0.
+    at System.Text.Json.ThrowHelper.ThrowJsonReaderException(Utf8JsonReader& json, ExceptionResource resource, Byte nextByte, ReadOnlySpan`1 bytes)
+    at System.Text.Json.Utf8JsonReader.Read()
+    at System.Text.Json.JsonDocument.Parse(ReadOnlySpan`1 utf8JsonSpan, JsonReaderOptions readerOptions, MetadataDb& database, StackRowStack& stack)
+    at System.Text.Json.JsonDocument.ParseUnrented(ReadOnlyMemory`1 utf8Json, JsonReaderOptions readerOptions, JsonTokenType tokenType, Boolean allowDuplicateProperties)
+    at System.Text.Json.JsonDocument.ParseValue(ReadOnlySpan`1 json, JsonDocumentOptions options)
+    at System.Text.Json.Nodes.JsonNode.Parse(String json, Nullable`1 nodeOptions, JsonDocumentOptions documentOptions)
+    at Ewan.IntegrationTests.Auth.ClientAuthFixture.SendAsync(HttpMethod method, String path, JsonNode json, String token, String locale) in D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\Auth\ClientAuthFixture.cs:87
+    at Ewan.IntegrationTests.Web.WebEndpointTests.A_retired_web_route_answers_page_not_found(String method, String path) in D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\Web\WebEndpointTests.cs:44
+    --- End of stack trace from previous location ---
+failed Ewan.IntegrationTests.Web.WebEndpointTests.A_retired_web_route_answers_page_not_found(method: "POST", path: "/logout") (5ms)
+  from D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Xunit.MicrosoftTestingPlatform.XunitException: System.Text.Json.JsonReaderException : The input does not contain any JSON tokens. Expected the input to start with a valid JSON token, when isFinalBlock is true. LineNumber: 0 | BytePositionInLine: 0.
+    at System.Text.Json.ThrowHelper.ThrowJsonReaderException(Utf8JsonReader& json, ExceptionResource resource, Byte nextByte, ReadOnlySpan`1 bytes)
+    at System.Text.Json.Utf8JsonReader.Read()
+    at System.Text.Json.JsonDocument.Parse(ReadOnlySpan`1 utf8JsonSpan, JsonReaderOptions readerOptions, MetadataDb& database, StackRowStack& stack)
+    at System.Text.Json.JsonDocument.ParseUnrented(ReadOnlyMemory`1 utf8Json, JsonReaderOptions readerOptions, JsonTokenType tokenType, Boolean allowDuplicateProperties)
+    at System.Text.Json.JsonDocument.ParseValue(ReadOnlySpan`1 json, JsonDocumentOptions options)
+    at System.Text.Json.Nodes.JsonNode.Parse(String json, Nullable`1 nodeOptions, JsonDocumentOptions documentOptions)
+    at Ewan.IntegrationTests.Auth.ClientAuthFixture.SendAsync(HttpMethod method, String path, JsonNode json, String token, String locale) in D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\Auth\ClientAuthFixture.cs:87
+    at Ewan.IntegrationTests.Web.WebEndpointTests.A_retired_web_route_answers_page_not_found(String method, String path) in D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\Web\WebEndpointTests.cs:44
+    --- End of stack trace from previous location ---
+failed Ewan.IntegrationTests.Web.WebEndpointTests.A_retired_web_route_answers_page_not_found(method: "POST", path: "/password/reset") (0ms)
+  from D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Xunit.MicrosoftTestingPlatform.XunitException: System.Text.Json.JsonReaderException : The input does not contain any JSON tokens. Expected the input to start with a valid JSON token, when isFinalBlock is true. LineNumber: 0 | BytePositionInLine: 0.
+    at System.Text.Json.ThrowHelper.ThrowJsonReaderException(Utf8JsonReader& json, ExceptionResource resource, Byte nextByte, ReadOnlySpan`1 bytes)
+    at System.Text.Json.Utf8JsonReader.Read()
+    at System.Text.Json.JsonDocument.Parse(ReadOnlySpan`1 utf8JsonSpan, JsonReaderOptions readerOptions, MetadataDb& database, StackRowStack& stack)
+    at System.Text.Json.JsonDocument.ParseUnrented(ReadOnlyMemory`1 utf8Json, JsonReaderOptions readerOptions, JsonTokenType tokenType, Boolean allowDuplicateProperties)
+    at System.Text.Json.JsonDocument.ParseValue(ReadOnlySpan`1 json, JsonDocumentOptions options)
+    at System.Text.Json.Nodes.JsonNode.Parse(String json, Nullable`1 nodeOptions, JsonDocumentOptions documentOptions)
+    at Ewan.IntegrationTests.Auth.ClientAuthFixture.SendAsync(HttpMethod method, String path, JsonNode json, String token, String locale) in D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\Auth\ClientAuthFixture.cs:87
+    at Ewan.IntegrationTests.Web.WebEndpointTests.A_retired_web_route_answers_page_not_found(String method, String path) in D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\Web\WebEndpointTests.cs:44
+    --- End of stack trace from previous location ---
+failed Ewan.IntegrationTests.Web.WebEndpointTests.A_retired_web_route_answers_page_not_found(method: "GET", path: "/broadcasting/auth") (1ms)
+  from D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Xunit.MicrosoftTestingPlatform.XunitException: System.Text.Json.JsonReaderException : The input does not contain any JSON tokens. Expected the input to start with a valid JSON token, when isFinalBlock is true. LineNumber: 0 | BytePositionInLine: 0.
+    at System.Text.Json.ThrowHelper.ThrowJsonReaderException(Utf8JsonReader& json, ExceptionResource resource, Byte nextByte, ReadOnlySpan`1 bytes)
+    at System.Text.Json.Utf8JsonReader.Read()
+    at System.Text.Json.JsonDocument.Parse(ReadOnlySpan`1 utf8JsonSpan, JsonReaderOptions readerOptions, MetadataDb& database, StackRowStack& stack)
+    at System.Text.Json.JsonDocument.ParseUnrented(ReadOnlyMemory`1 utf8Json, JsonReaderOptions readerOptions, JsonTokenType tokenType, Boolean allowDuplicateProperties)
+    at System.Text.Json.JsonDocument.ParseValue(ReadOnlySpan`1 json, JsonDocumentOptions options)
+    at System.Text.Json.Nodes.JsonNode.Parse(String json, Nullable`1 nodeOptions, JsonDocumentOptions documentOptions)
+    at Ewan.IntegrationTests.Auth.ClientAuthFixture.SendAsync(HttpMethod method, String path, JsonNode json, String token, String locale) in D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\Auth\ClientAuthFixture.cs:87
+    at Ewan.IntegrationTests.Web.WebEndpointTests.A_retired_web_route_answers_page_not_found(String method, String path) in D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\Web\WebEndpointTests.cs:44
+    --- End of stack trace from previous location ---
+failed Ewan.IntegrationTests.Web.WebEndpointTests.A_retired_web_route_answers_page_not_found(method: "POST", path: "/password/email") (0ms)
+  from D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Xunit.MicrosoftTestingPlatform.XunitException: System.Text.Json.JsonReaderException : The input does not contain any JSON tokens. Expected the input to start with a valid JSON token, when isFinalBlock is true. LineNumber: 0 | BytePositionInLine: 0.
+    at System.Text.Json.ThrowHelper.ThrowJsonReaderException(Utf8JsonReader& json, ExceptionResource resource, Byte nextByte, ReadOnlySpan`1 bytes)
+    at System.Text.Json.Utf8JsonReader.Read()
+    at System.Text.Json.JsonDocument.Parse(ReadOnlySpan`1 utf8JsonSpan, JsonReaderOptions readerOptions, MetadataDb& database, StackRowStack& stack)
+    at System.Text.Json.JsonDocument.ParseUnrented(ReadOnlyMemory`1 utf8Json, JsonReaderOptions readerOptions, JsonTokenType tokenType, Boolean allowDuplicateProperties)
+    at System.Text.Json.JsonDocument.ParseValue(ReadOnlySpan`1 json, JsonDocumentOptions options)
+    at System.Text.Json.Nodes.JsonNode.Parse(String json, Nullable`1 nodeOptions, JsonDocumentOptions documentOptions)
+    at Ewan.IntegrationTests.Auth.ClientAuthFixture.SendAsync(HttpMethod method, String path, JsonNode json, String token, String locale) in D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\Auth\ClientAuthFixture.cs:87
+    at Ewan.IntegrationTests.Web.WebEndpointTests.A_retired_web_route_answers_page_not_found(String method, String path) in D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\Web\WebEndpointTests.cs:44
+    --- End of stack trace from previous location ---
+failed Ewan.IntegrationTests.Web.WebEndpointTests.A_retired_web_route_answers_page_not_found(method: "GET", path: "/activate/abc") (0ms)
+  from D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Xunit.MicrosoftTestingPlatform.XunitException: System.Text.Json.JsonReaderException : The input does not contain any JSON tokens. Expected the input to start with a valid JSON token, when isFinalBlock is true. LineNumber: 0 | BytePositionInLine: 0.
+    at System.Text.Json.ThrowHelper.ThrowJsonReaderException(Utf8JsonReader& json, ExceptionResource resource, Byte nextByte, ReadOnlySpan`1 bytes)
+    at System.Text.Json.Utf8JsonReader.Read()
+    at System.Text.Json.JsonDocument.Parse(ReadOnlySpan`1 utf8JsonSpan, JsonReaderOptions readerOptions, MetadataDb& database, StackRowStack& stack)
+    at System.Text.Json.JsonDocument.ParseUnrented(ReadOnlyMemory`1 utf8Json, JsonReaderOptions readerOptions, JsonTokenType tokenType, Boolean allowDuplicateProperties)
+    at System.Text.Json.JsonDocument.ParseValue(ReadOnlySpan`1 json, JsonDocumentOptions options)
+    at System.Text.Json.Nodes.JsonNode.Parse(String json, Nullable`1 nodeOptions, JsonDocumentOptions documentOptions)
+    at Ewan.IntegrationTests.Auth.ClientAuthFixture.SendAsync(HttpMethod method, String path, JsonNode json, String token, String locale) in D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\Auth\ClientAuthFixture.cs:87
+    at Ewan.IntegrationTests.Web.WebEndpointTests.A_retired_web_route_answers_page_not_found(String method, String path) in D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\Web\WebEndpointTests.cs:44
+    --- End of stack trace from previous location ---
+failed Ewan.IntegrationTests.Web.WebEndpointTests.A_retired_web_route_answers_page_not_found(method: "POST", path: "/setPassword") (0ms)
+  from D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Xunit.MicrosoftTestingPlatform.XunitException: System.Text.Json.JsonReaderException : The input does not contain any JSON tokens. Expected the input to start with a valid JSON token, when isFinalBlock is true. LineNumber: 0 | BytePositionInLine: 0.
+    at System.Text.Json.ThrowHelper.ThrowJsonReaderException(Utf8JsonReader& json, ExceptionResource resource, Byte nextByte, ReadOnlySpan`1 bytes)
+    at System.Text.Json.Utf8JsonReader.Read()
+    at System.Text.Json.JsonDocument.Parse(ReadOnlySpan`1 utf8JsonSpan, JsonReaderOptions readerOptions, MetadataDb& database, StackRowStack& stack)
+    at System.Text.Json.JsonDocument.ParseUnrented(ReadOnlyMemory`1 utf8Json, JsonReaderOptions readerOptions, JsonTokenType tokenType, Boolean allowDuplicateProperties)
+    at System.Text.Json.JsonDocument.ParseValue(ReadOnlySpan`1 json, JsonDocumentOptions options)
+    at System.Text.Json.Nodes.JsonNode.Parse(String json, Nullable`1 nodeOptions, JsonDocumentOptions documentOptions)
+    at Ewan.IntegrationTests.Auth.ClientAuthFixture.SendAsync(HttpMethod method, String path, JsonNode json, String token, String locale) in D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\Auth\ClientAuthFixture.cs:87
+    at Ewan.IntegrationTests.Web.WebEndpointTests.A_retired_web_route_answers_page_not_found(String method, String path) in D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\Web\WebEndpointTests.cs:44
+    --- End of stack trace from previous location ---
+failed Ewan.IntegrationTests.Web.WebEndpointTests.A_retired_web_route_answers_page_not_found(method: "GET", path: "/dashboard/login") (0ms)
+  from D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Xunit.MicrosoftTestingPlatform.XunitException: System.Text.Json.JsonReaderException : The input does not contain any JSON tokens. Expected the input to start with a valid JSON token, when isFinalBlock is true. LineNumber: 0 | BytePositionInLine: 0.
+    at System.Text.Json.ThrowHelper.ThrowJsonReaderException(Utf8JsonReader& json, ExceptionResource resource, Byte nextByte, ReadOnlySpan`1 bytes)
+    at System.Text.Json.Utf8JsonReader.Read()
+    at System.Text.Json.JsonDocument.Parse(ReadOnlySpan`1 utf8JsonSpan, JsonReaderOptions readerOptions, MetadataDb& database, StackRowStack& stack)
+    at System.Text.Json.JsonDocument.ParseUnrented(ReadOnlyMemory`1 utf8Json, JsonReaderOptions readerOptions, JsonTokenType tokenType, Boolean allowDuplicateProperties)
+    at System.Text.Json.JsonDocument.ParseValue(ReadOnlySpan`1 json, JsonDocumentOptions options)
+    at System.Text.Json.Nodes.JsonNode.Parse(String json, Nullable`1 nodeOptions, JsonDocumentOptions documentOptions)
+    at Ewan.IntegrationTests.Auth.ClientAuthFixture.SendAsync(HttpMethod method, String path, JsonNode json, String token, String locale) in D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\Auth\ClientAuthFixture.cs:87
+    at Ewan.IntegrationTests.Web.WebEndpointTests.A_retired_web_route_answers_page_not_found(String method, String path) in D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\Web\WebEndpointTests.cs:44
+    --- End of stack trace from previous location ---
+failed Ewan.IntegrationTests.Web.WebEndpointTests.A_retired_web_route_answers_page_not_found(method: "POST", path: "/broadcasting/auth") (0ms)
+  from D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Xunit.MicrosoftTestingPlatform.XunitException: System.Text.Json.JsonReaderException : The input does not contain any JSON tokens. Expected the input to start with a valid JSON token, when isFinalBlock is true. LineNumber: 0 | BytePositionInLine: 0.
+    at System.Text.Json.ThrowHelper.ThrowJsonReaderException(Utf8JsonReader& json, ExceptionResource resource, Byte nextByte, ReadOnlySpan`1 bytes)
+    at System.Text.Json.Utf8JsonReader.Read()
+    at System.Text.Json.JsonDocument.Parse(ReadOnlySpan`1 utf8JsonSpan, JsonReaderOptions readerOptions, MetadataDb& database, StackRowStack& stack)
+    at System.Text.Json.JsonDocument.ParseUnrented(ReadOnlyMemory`1 utf8Json, JsonReaderOptions readerOptions, JsonTokenType tokenType, Boolean allowDuplicateProperties)
+    at System.Text.Json.JsonDocument.ParseValue(ReadOnlySpan`1 json, JsonDocumentOptions options)
+    at System.Text.Json.Nodes.JsonNode.Parse(String json, Nullable`1 nodeOptions, JsonDocumentOptions documentOptions)
+    at Ewan.IntegrationTests.Auth.ClientAuthFixture.SendAsync(HttpMethod method, String path, JsonNode json, String token, String locale) in D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\Auth\ClientAuthFixture.cs:87
+    at Ewan.IntegrationTests.Web.WebEndpointTests.A_retired_web_route_answers_page_not_found(String method, String path) in D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\Web\WebEndpointTests.cs:44
+    --- End of stack trace from previous location ---
+failed Ewan.IntegrationTests.Web.WebEndpointTests.A_retired_web_route_answers_page_not_found(method: "POST", path: "/dashboard/login") (0ms)
+  from D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Xunit.MicrosoftTestingPlatform.XunitException: System.Text.Json.JsonReaderException : The input does not contain any JSON tokens. Expected the input to start with a valid JSON token, when isFinalBlock is true. LineNumber: 0 | BytePositionInLine: 0.
+    at System.Text.Json.ThrowHelper.ThrowJsonReaderException(Utf8JsonReader& json, ExceptionResource resource, Byte nextByte, ReadOnlySpan`1 bytes)
+    at System.Text.Json.Utf8JsonReader.Read()
+    at System.Text.Json.JsonDocument.Parse(ReadOnlySpan`1 utf8JsonSpan, JsonReaderOptions readerOptions, MetadataDb& database, StackRowStack& stack)
+    at System.Text.Json.JsonDocument.ParseUnrented(ReadOnlyMemory`1 utf8Json, JsonReaderOptions readerOptions, JsonTokenType tokenType, Boolean allowDuplicateProperties)
+    at System.Text.Json.JsonDocument.ParseValue(ReadOnlySpan`1 json, JsonDocumentOptions options)
+    at System.Text.Json.Nodes.JsonNode.Parse(String json, Nullable`1 nodeOptions, JsonDocumentOptions documentOptions)
+    at Ewan.IntegrationTests.Auth.ClientAuthFixture.SendAsync(HttpMethod method, String path, JsonNode json, String token, String locale) in D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\Auth\ClientAuthFixture.cs:87
+    at Ewan.IntegrationTests.Web.WebEndpointTests.A_retired_web_route_answers_page_not_found(String method, String path) in D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\Web\WebEndpointTests.cs:44
+    --- End of stack trace from previous location ---
+D:\Ewan-DotNet\Ewan-DotNet-p38\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) failed with 12 error(s) (1m 04s 973ms)
+Exit code: 2
+    Host: npipe://./pipe/docker_engine
+    Server Version: 28.3.0
+    Kernel Version: 6.18.33.2-microsoft-standard-WSL2
+    API Version: 1.51
+    Operating System: Docker Desktop
+    Total Memory: 9.67 GB
+    Labels: 
+      com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+  dbug: Microsoft.Extensions.Hosting.Internal.Host[1]
+        Hosting starting
+  info: Microsoft.Hosting.Lifetime[0]
+        Application started. Press Ctrl+C to shut down.
+  info: Microsoft.Hosting.Lifetime[0]
+        Hosting environment: Development
+  info: Microsoft.Hosting.Lifetime[0]
+        Content root path: D:\Ewan-DotNet\Ewan-DotNet-p38\src\Ewan.API
+  dbug: Microsoft.Extensions.Hosting.Internal.Host[2]
+        Hosting started
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+        Request starting HTTP/1.1 GET http://ewan.test/password/reset - application/json;+charset=utf-8 2
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+        Executing endpoint 'HTTP: GET /password/reset'
+  info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+        Setting HTTP status code 200.
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+        Executed endpoint 'HTTP: GET /password/reset'
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+        Request finished HTTP/1.1 GET http://ewan.test/password/reset - 200 - - 1362.2416ms
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+        Request starting HTTP/1.1 GET http://ewan.test/password/reset/some-token - application/json;+charset=utf-8 2
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+        Executing endpoint 'HTTP: GET /password/reset/{token}'
+  info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+        Setting HTTP status code 200.
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+        Executed endpoint 'HTTP: GET /password/reset/{token}'
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+        Request finished HTTP/1.1 GET http://ewan.test/password/reset/some-token - 200 - - 4.0811ms
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+        Request starting HTTP/1.1 GET http://ewan.test/ - application/json;+charset=utf-8 2
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+        Executing endpoint 'HTTP: GET /'
+  info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+        Setting HTTP status code 200.
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+        Executed endpoint 'HTTP: GET /'
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+        Request finished HTTP/1.1 GET http://ewan.test/ - 200 - - 1.3305ms
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+        Request starting HTTP/1.1 POST http://ewan.test/logout - application/json;+charset=utf-8 2
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+        Executing endpoint 'HTTP: POST /logout'
+  info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+        Setting HTTP status code 200.
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+        Executed endpoint 'HTTP: POST /logout'
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+        Request finished HTTP/1.1 POST http://ewan.test/logout - 200 - - 2.8701ms
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+        Request starting HTTP/1.1 POST http://ewan.test/password/reset - application/json;+charset=utf-8 2
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+        Executing endpoint 'HTTP: POST /password/reset'
+  info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+        Setting HTTP status code 200.
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+        Executed endpoint 'HTTP: POST /password/reset'
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+        Request finished HTTP/1.1 POST http://ewan.test/password/reset - 200 - - 0.2628ms
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+        Request starting HTTP/1.1 GET http://ewan.test/broadcasting/auth - application/json;+charset=utf-8 2
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+        Executing endpoint 'HTTP: GET /broadcasting/auth'
+  info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+        Setting HTTP status code 200.
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+        Executed endpoint 'HTTP: GET /broadcasting/auth'
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+        Request finished HTTP/1.1 GET http://ewan.test/broadcasting/auth - 200 - - 0.6572ms
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+        Request starting HTTP/1.1 POST http://ewan.test/password/email - application/json;+charset=utf-8 2
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+        Executing endpoint 'HTTP: POST /password/email'
+  info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+        Setting HTTP status code 200.
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+        Executed endpoint 'HTTP: POST /password/email'
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+        Request finished HTTP/1.1 POST http://ewan.test/password/email - 200 - - 0.2393ms
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+        Request starting HTTP/1.1 GET http://ewan.test/activate/abc - application/json;+charset=utf-8 2
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+        Executing endpoint 'HTTP: GET /activate/{confirmationCode}'
+  info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+        Setting HTTP status code 200.
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+        Executed endpoint 'HTTP: GET /activate/{confirmationCode}'
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+        Request finished HTTP/1.1 GET http://ewan.test/activate/abc - 200 - - 0.3237ms
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+        Request starting HTTP/1.1 POST http://ewan.test/setPassword - application/json;+charset=utf-8 2
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+        Executing endpoint 'HTTP: POST /setPassword'
+  info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+        Setting HTTP status code 200.
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+        Executed endpoint 'HTTP: POST /setPassword'
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+        Request finished HTTP/1.1 POST http://ewan.test/setPassword - 200 - - 0.2763ms
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+        Request starting HTTP/1.1 GET http://ewan.test/dashboard/login - application/json;+charset=utf-8 2
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+        Executing endpoint 'HTTP: GET /dashboard/login'
+  info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+        Setting HTTP status code 200.
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+        Executed endpoint 'HTTP: GET /dashboard/login'
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+        Request finished HTTP/1.1 GET http://ewan.test/dashboard/login - 200 - - 0.2517ms
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+        Request starting HTTP/1.1 POST http://ewan.test/broadcasting/auth - application/json;+charset=utf-8 2
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+        Executing endpoint 'HTTP: POST /broadcasting/auth'
+  info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+        Setting HTTP status code 200.
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+        Executed endpoint 'HTTP: POST /broadcasting/auth'
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+        Request finished HTTP/1.1 POST http://ewan.test/broadcasting/auth - 200 - - 0.2501ms
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+        Request starting HTTP/1.1 POST http://ewan.test/dashboard/login - application/json;+charset=utf-8 2
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+        Executing endpoint 'HTTP: POST /dashboard/login'
+  info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+        Setting HTTP status code 200.
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+        Executed endpoint 'HTTP: POST /dashboard/login'
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+        Request finished HTTP/1.1 POST http://ewan.test/dashboard/login - 200 - - 0.2765ms
+  dbug: Microsoft.Extensions.Hosting.Internal.Host[3]
+        Hosting stopping
+  info: Microsoft.Hosting.Lifetime[0]
+        Application is shutting down...
+  dbug: Microsoft.Extensions.Hosting.Internal.Host[3]
+        Hosting stopping
+  dbug: Microsoft.Extensions.Hosting.Internal.Host[4]
+        Hosting stopped
+  dbug: Microsoft.Extensions.Hosting.Internal.Host[4]
+        Hosting stopped
+
+Test run summary: Failed!
+  total: 12
+  failed: 12
+  succeeded: 0
+  skipped: 0
+  duration: 1m 07s 509ms
+Test run completed with non-success exit code: 2 (see: https://aka.ms/testingplatform/exitcodes)

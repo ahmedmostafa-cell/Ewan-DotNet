@@ -25,6 +25,7 @@ using Ewan.API.Endpoints.Ratings;
 using Ewan.API.Endpoints.RejectReasons;
 using Ewan.API.Endpoints.Staff;
 using Ewan.API.Endpoints.Wallets;
+using Ewan.API.Endpoints.Web;
 using Ewan.Application;
 using Ewan.Domain;
 using Ewan.Infrastructure;
@@ -84,6 +85,7 @@ app.MapWithdrawals();
 app.MapNotifications();
 app.MapDashboardNotifications();
 app.MapHome();
+app.MapWebRoutes();
 app.MapOwnProducts();
 app.MapDashboardProducts();
 
