@@ -181,17 +181,6 @@ public sealed class ProviderOrderHandlers(IAppDb db, TimeProvider clock) :
         return query;
     }
 
-    /// <summary>Each order alone with its client (<c>SimpleClientResource</c>; a deleted client prints null).</summary>
-    private async Task<IReadOnlyList<ProviderOrderView>> ViewsAsync(List<Order> orders, long viewerId, CancellationToken cancellationToken)
-    {
-        var people = await OrderPeople.LoadAsync(db, orders.Select(o => o.UserId), cancellationToken).ConfigureAwait(false);
-        var views = new List<ProviderOrderView>();
-        foreach (var order in orders)
-        {
-            views.Add(new ProviderOrderView(await ClientOrderLoader.LoadAsync(db, [order], viewerId, cancellationToken).ConfigureAwait(false),
-                people.GetValueOrDefault(order.UserId)));
-        }
-
-        return views;
-    }
+    private Task<IReadOnlyList<ProviderOrderView>> ViewsAsync(List<Order> orders, long viewerId, CancellationToken cancellationToken) =>
+        OrderPeople.ProviderViewsAsync(db, orders, viewerId, cancellationToken);
 }

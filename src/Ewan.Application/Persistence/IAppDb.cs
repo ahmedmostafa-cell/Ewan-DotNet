@@ -76,6 +76,8 @@ public interface IAppDb
 
     DbSet<OrderReturn> Returns { get; }
 
+    DbSet<ReturnItem> ReturnItems { get; }
+
     DbSet<Coupon> Coupons { get; }
 
     DbSet<CouponTarget> CouponTargets { get; }

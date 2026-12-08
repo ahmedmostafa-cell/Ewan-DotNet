@@ -91,7 +91,7 @@ public static class ClientOrderEndpoints
         }
 
         var root = ProviderProductEndpoints.Root(http);
-        await NotifyCancelAsync(view.Order, outcome.Client!, outcome.ProviderLocale, root, disk, notifications, push, http.RequestAborted);
+        await NotifyProviderAsync("client_cancel", view.Order, outcome.Client!, outcome.ProviderLocale, root, disk, notifications, push, http.RequestAborted);
         return new PhpJsonResult(Php.Obj(("status", "success"), ("data", Order(view, root, locale.Value, disk)),
             ("message", LaravelTranslator.Default.Get("dashboard.provider.order.client_cancel", locale.Value))));
     }
@@ -121,18 +121,18 @@ public static class ClientOrderEndpoints
             ("total_price", (double)o.Total),
             ("currency", T("api.messages.EGP")),
             ("media", ProviderProductEndpoints.Media(summary.Media, root, disk)),
-            ("item_returned", 0L),
+            ("item_returned", summary.Returned ? 1L : 0L),
             ("created_at", CountryResources.Date(o.CreatedAt)));
     }
 
     /// <summary>
-    /// <c>clientCancel</c>: the provider's database <c>ChangeOrderStatusNotification</c> and its FCM push in the provider's
-    /// locale (decision 7); no staff copy.
+    /// <c>clientCancel</c> (event <c>client_cancel</c>) and the return request's <c>notifyProvider</c> (<c>return_order</c>, S-047): the
+    /// provider's database <c>Client\ChangeOrderStatusNotification</c> and its FCM push in the provider's locale (decision 7); no staff copy.
     /// </summary>
-    private static async Task NotifyCancelAsync(Order order, User client, string locale, string root, IPublicDisk disk, INotificationWriter notifications, IPushNotifier push,
-        CancellationToken cancellationToken)
+    internal static async Task NotifyProviderAsync(string eventKey, Order order, User client, string locale, string root, IPublicDisk disk, INotificationWriter notifications,
+        IPushNotifier push, CancellationToken cancellationToken)
     {
-        string Text(string part, string locale) => LaravelTranslator.Default.Get($"dashboard.provider.order.notifications.{part}.client_cancel", locale,
+        string Text(string part, string locale) => LaravelTranslator.Default.Get($"dashboard.provider.order.notifications.{part}.{eventKey}", locale,
             new Dictionary<string, string> { ["order_id"] = order.Id.ToString(System.Globalization.CultureInfo.InvariantCulture), ["client_name"] = client.FullName });
         PhpMap Both(string part) => Php.Obj(("ar", Text(part, "ar")), ("en", Text(part, "en")));
         var data = Php.Obj(("sender_data", Php.Obj(("id", client.Id), ("full_name", client.FullName), ("avatar", Avatar(client, root, disk)))), ("title", Both("title")),
@@ -208,8 +208,7 @@ public static class ClientOrderEndpoints
 
     /// <summary>
     /// Client <c>Order/OrderResource</c>; with <paramref name="provider"/>, the provider's (<c>pay_type_trans</c>, <c>client</c>,
-    /// items without the viewer's rating). Returns are S-047's: none yet, so <c>item_returned</c> is false and
-    /// <c>return_order_items</c> empty.
+    /// items without the viewer's rating). <c>item_returned</c> and <c>return_order_items</c> come from the order's return (S-047).
     /// </summary>
     internal static PhpMap Order(ClientOrderView view, string root, string locale, IPublicDisk disk, ProviderOrderView? provider = null)
     {
@@ -233,7 +232,7 @@ public static class ClientOrderEndpoints
             ("status_trans", T("api.orders.status." + o.Status)),
             ("desc_status_trans", T("api.orders.status.desc." + o.Status)),
             ("icon", Icon(o.Status, root)),
-            ("item_returned", false),
+            ("item_returned", view.Return is not null),
             ("note", o.Notes),
             ("address", view.Address is { } address ? ClientAccountEndpoints.Address(address, root, locale, disk) : null),
         ]);
@@ -249,7 +248,7 @@ public static class ClientOrderEndpoints
             ("items", Php.List(view.Lines.Select(line => (object?)Item(line, view, root, locale, disk, provider is null)))),
             ("user_cancel_reason", null),
             ("provider_reject_reason", o.RejectReason),
-            ("return_order_items", Php.List([])),
+            ("return_order_items", Php.List((view.Return?.Lines ?? []).Select(l => (object?)ReturnLine(l, view, root, locale, disk, provider is null)))),
             ("order_status", Php.List(Timeline.Select(step => (object?)Php.Obj(
                 ("key", step.Key),
                 ("value", T("api.orders.status." + step.Key)),
@@ -260,7 +259,10 @@ public static class ClientOrderEndpoints
         return Php.Obj([.. fields]);
     }
 
-    /// <summary><c>OrderPriceResource</c>: <c>total_item_price_after_discount</c> is never written (0); nothing is returned yet.</summary>
+    /// <summary>
+    /// <c>OrderPriceResource</c>: <c>total_item_price_after_discount</c> is never written (0); <c>total_price_after_returned</c> is 0 until
+    /// a return line is accepted (PHP's <c>!= null</c> also prints a zero as 0).
+    /// </summary>
     private static PhpMap Prices(ClientOrderPrices p, string locale) => Php.Obj(
         ("id", p.Id),
         ("coupon_price", (double)p.CouponPrice),
@@ -272,8 +274,21 @@ public static class ClientOrderEndpoints
         ("app_price", (double)p.AppPrice),
         ("shipping_price", (double)p.Shipping),
         ("total_price", (double)p.Total),
-        ("total_price_after_returned", 0L),
+        ("total_price_after_returned", p.AfterReturned is { } after && after != 0 ? (double)after : 0L),
         ("currency", LaravelTranslator.Default.Get("api.messages.EGP", locale)));
+
+    /// <summary>
+    /// <c>ReturnOrderItemResource</c> (client's, or with <paramref name="rated"/> false the provider's): the provider's reason is never
+    /// stored (Laravel calls <c>rejectReturn</c> without it, decision 6), so <c>reject_reason</c> is empty.
+    /// </summary>
+    internal static PhpMap ReturnLine(ClientReturnLine line, ClientOrderView view, string root, string locale, IPublicDisk disk, bool rated) => Php.Obj(
+        ("id", line.Item.Id),
+        ("item", Item(line.Line, view, root, locale, disk, rated)),
+        ("returned_quantity", (long)line.Item.Quantity),
+        ("returned_price", (double)line.Item.ReturnedPrice),
+        ("status", line.Item.Status),
+        ("status_trans", LaravelTranslator.Default.Get("api.orders.status." + line.Item.Status, locale)),
+        ("reject_reason", ""));
 
     /// <summary><c>OrderItemResource</c>: the client's adds the currency and the viewer's rating of the line; the dashboard's has neither.</summary>
     internal static PhpMap Item(ClientOrderLine line, ClientOrderView view, string root, string locale, IPublicDisk disk, bool rated, bool currency = true)

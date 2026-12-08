@@ -16,31 +16,40 @@ internal static class OrderMoney
         var items = await db.OrderItems.AsNoTracking().Where(i => i.OrderId == orderId).ToListAsync(cancellationToken).ConfigureAwait(false);
         foreach (var item in items)
         {
-            var (variantId, quantity) = (item.ProviderListingVariantId, item.Quantity);
-            await db.ProviderListingVariants.Where(v => v.Id == variantId)
-                .ExecuteUpdateAsync(s => s.SetProperty(v => v.Quantity, v => v.Quantity + quantity), cancellationToken).ConfigureAwait(false);
-            var productVariantId = await db.ProviderListingVariants.Where(v => v.Id == variantId).Select(v => v.ProductVariantId)
-                .FirstAsync(cancellationToken).ConfigureAwait(false);
-            await db.ProductVariants.IgnoreQueryFilters().Where(v => v.Id == productVariantId)
-                .ExecuteUpdateAsync(s => s.SetProperty(v => v.Quantity, v => v.Quantity + quantity), cancellationToken).ConfigureAwait(false);
+            await RestockAsync(db, item.ProviderListingVariantId, item.Quantity, cancellationToken).ConfigureAwait(false);
         }
 
-        await RefundAsync(db, orderId, clientId, reason, cancellationToken).ConfigureAwait(false);
+        await RefundAsync(db, orderId, clientId, null, reason, string.Create(CultureInfo.InvariantCulture, $"{reason}:{orderId}"), null, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>Puts <paramref name="quantity"/> back on the listing variant and on its product variant (atomic increments).</summary>
+    internal static async Task RestockAsync(IAppDb db, long variantId, int quantity, CancellationToken cancellationToken)
+    {
+        await db.ProviderListingVariants.Where(v => v.Id == variantId)
+            .ExecuteUpdateAsync(s => s.SetProperty(v => v.Quantity, v => v.Quantity + quantity), cancellationToken).ConfigureAwait(false);
+        var productVariantId = await db.ProviderListingVariants.Where(v => v.Id == variantId).Select(v => v.ProductVariantId)
+            .FirstAsync(cancellationToken).ConfigureAwait(false);
+        await db.ProductVariants.IgnoreQueryFilters().Where(v => v.Id == productVariantId)
+            .ExecuteUpdateAsync(s => s.SetProperty(v => v.Quantity, v => v.Quantity + quantity), cancellationToken).ConfigureAwait(false);
     }
 
     /// <summary>
-    /// S-044 decision 4 (R-01 §7.6/§8.4): every captured allocation of the order not yet refunded is refunded to the client's wallet
-    /// as a <c>charge</c>; nothing was captured, nothing is credited.
+    /// S-044 decision 4 (R-01 §7.6/§8.4): the order's captured allocations are refunded to the client's wallet as a <c>charge</c>, each
+    /// up to what it has left after earlier refunds — all of it, or at most <paramref name="limit"/> in total (a return, S-047);
+    /// nothing captured, nothing credited. Each refund's operation key is <paramref name="key"/> and the allocation id. Returns the amount credited.
     /// </summary>
-    private static async Task RefundAsync(IAppDb db, long orderId, long userId, string reason, CancellationToken cancellationToken)
+    internal static async Task<decimal> RefundAsync(IAppDb db, long orderId, long userId, decimal? limit, string reason, string key, long? returnId,
+        CancellationToken cancellationToken)
     {
-        var allocations = await db.PaymentAllocations.AsNoTracking().Where(a => a.OrderId == orderId)
+        var allocations = (await db.PaymentAllocations.AsNoTracking().Where(a => a.OrderId == orderId)
             .Join(db.Payments.Where(p => p.Status == "captured"), a => a.PaymentId, p => p.Id, (a, p) => a)
-            .Where(a => !db.Refunds.Any(r => r.PaymentAllocationId == a.Id))
-            .OrderBy(a => a.Id).ToListAsync(cancellationToken).ConfigureAwait(false);
+            .Select(a => new { Allocation = a, Refunded = db.Refunds.Where(r => r.PaymentAllocationId == a.Id).Sum(r => (decimal?)r.Amount) ?? 0 })
+            .OrderBy(a => a.Allocation.Id).ToListAsync(cancellationToken).ConfigureAwait(false))
+            .Select(a => (a.Allocation, Left: a.Allocation.Amount - a.Refunded)).Where(a => a.Left > 0).ToList();
+        var wanted = limit ?? allocations.Sum(a => a.Left);
         if (allocations.Count == 0)
         {
-            return;
+            return 0;
         }
 
         var wallet = await db.Wallets.AsNoTracking().FirstOrDefaultAsync(w => w.UserId == userId, cancellationToken).ConfigureAwait(false);
@@ -52,10 +61,17 @@ internal static class OrderMoney
         }
 
         var walletId = wallet.Id;
-        foreach (var allocation in allocations)
+        var credited = 0m;
+        foreach (var (allocation, left) in allocations)
         {
             // An atomic credit: a concurrent wallet movement is never overwritten.
-            var amount = allocation.Amount;
+            var amount = Math.Min(left, wanted - credited);
+            if (amount <= 0)
+            {
+                break;
+            }
+
+            credited += amount;
             await db.Wallets.Where(w => w.Id == walletId).ExecuteUpdateAsync(s => s.SetProperty(w => w.Balance, w => w.Balance + amount), cancellationToken)
                 .ConfigureAwait(false);
             var after = await db.Wallets.AsNoTracking().Where(w => w.Id == walletId).Select(w => w.Balance).FirstAsync(cancellationToken).ConfigureAwait(false);
@@ -64,10 +80,11 @@ internal static class OrderMoney
                 PaymentId = allocation.PaymentId,
                 PaymentAllocationId = allocation.Id,
                 OrderId = orderId,
+                ReturnId = returnId,
                 Amount = amount,
                 Reason = reason,
                 Status = "succeeded",
-                OperationKey = string.Create(CultureInfo.InvariantCulture, $"{reason}:{orderId}:{allocation.Id}"),
+                OperationKey = string.Create(CultureInfo.InvariantCulture, $"{key}:{allocation.Id}"),
             });
             db.WalletTransactions.Add(new WalletTransaction
             {
@@ -81,6 +98,8 @@ internal static class OrderMoney
                 PaymentId = allocation.PaymentId,
             });
         }
+
+        return credited;
     }
 }
 

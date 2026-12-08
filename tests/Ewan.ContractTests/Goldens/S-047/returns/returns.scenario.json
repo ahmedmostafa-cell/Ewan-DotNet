@@ -1,0 +1,1242 @@
+{
+  "story": "S-047",
+  "routeId": "route:POST /api/client/return_orders",
+  "name": "returns",
+  "seed": "full+checkout+media",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "messages",
+    "errors",
+    "meta.total",
+    "meta.last_page",
+    "meta.current_page",
+    "data.item_returned",
+    "data.status",
+    "data.price_details.total_price",
+    "data.price_details.total_price_after_returned",
+    "data.price_details.coupon_price",
+    "data.return_order_items.0.returned_quantity",
+    "data.return_order_items.0.returned_price",
+    "data.return_order_items.0.status",
+    "data.return_order_items.0.status_trans",
+    "data.return_order_items.0.reject_reason",
+    "data.return_order_items.1.returned_quantity",
+    "data.return_order_items.1.returned_price",
+    "data.return_order_items.1.status",
+    "data.return_order_items.1.status_trans",
+    "data.returned_quantity",
+    "data.returned_price",
+    "data.status_trans",
+    "data.reject_reason",
+    "data.item.quantity",
+    "data.item.price",
+    "data.0.emoji",
+    "data.0.text",
+    "data.0.total_returned_price",
+    "data.0.images",
+    "data.0.user.full_name",
+    "data.0.order.item_returned",
+    "data.0.return_order_items.0.status",
+    "data.0.return_order_items.0.returned_price",
+    "data.0.order.price_details.total_price_after_returned",
+    "data.1.emoji",
+    "data.1.text",
+    "data.1.total_returned_price",
+    "data.1.return_order_items.0.status",
+    "data.1.return_order_items.1.status",
+    "data.1.order.price_details.total_price_after_returned",
+    "data.0.item_returned",
+    "data.1.item_returned"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/provider/first_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Return Flow"
+        },
+        {
+          "name": "email",
+          "value": "chk047@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512870047"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512870047",
+        "country_id": 1,
+        "code": "1111"
+      },
+      "captures": {
+        "v": "data.token"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/second_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{v}}"
+      },
+      "json": {
+        "store_name": "Return Store",
+        "email": "chkstore047@ewan.test",
+        "country_id": 1,
+        "phone": "512880047",
+        "category_ids": [
+          2
+        ],
+        "city_id": 1,
+        "district_id": 1
+      },
+      "captures": {
+        "t": "data.token",
+        "uid": "data.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/dashboard/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "provider_id": "{{uid}}",
+        "category_ids": [
+          2
+        ],
+        "code": "RET-B",
+        "is_active": 1,
+        "product_details": [
+          {
+            "quantity": 5,
+            "price": 50,
+            "offer_price": 40,
+            "limit_num": 2,
+            "features": [
+              {
+                "feature_id": 1,
+                "value_id": 1
+              }
+            ]
+          }
+        ],
+        "products_image": [
+          {
+            "image": null
+          }
+        ],
+        "ar": {
+          "name": "Return Blue ar",
+          "desc": "وصف"
+        },
+        "en": {
+          "name": "Return Blue",
+          "desc": "Checkout"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/dashboard/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "provider_id": "{{uid}}",
+        "category_ids": [
+          2
+        ],
+        "code": "RET-A",
+        "is_active": 1,
+        "product_details": [
+          {
+            "quantity": 5,
+            "price": 50,
+            "offer_price": 40,
+            "limit_num": 2,
+            "features": [
+              {
+                "feature_id": 1,
+                "value_id": 1
+              }
+            ]
+          }
+        ],
+        "products_image": [
+          {
+            "image": null
+          }
+        ],
+        "ar": {
+          "name": "Return Red ar",
+          "desc": "وصف"
+        },
+        "en": {
+          "name": "Return Red",
+          "desc": "Checkout"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/category/2/products?provider_id={{uid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "captures": {
+        "va": "data.0.product_details.0.id",
+        "vb": "data.1.product_details.0.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/coupon",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "code": "GLD047",
+        "start_at": "2030-01-01 10:00",
+        "end_at": "2030-12-31 22:00",
+        "discount_type": "percentage",
+        "discount_amount": 10,
+        "max_discount": 50,
+        "max_used_num": 100,
+        "max_used_for_user": 2,
+        "is_active": 1
+      },
+      "captures": {
+        "cp": "data.id"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/coupon/{{cp}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "start_at": "2020-01-01 08:00"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/coupon",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "code": "OFF047",
+        "start_at": "2030-01-01 10:00",
+        "end_at": "2030-12-31 22:00",
+        "discount_type": "value",
+        "discount_amount": 5,
+        "max_used_num": 100,
+        "is_active": 0
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Buyer 1"
+        },
+        {
+          "name": "email",
+          "value": "buyer0471@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "secret1"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512360047"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512360047",
+        "phone_code": "966",
+        "country_id": 1,
+        "code": "1111",
+        "device_token": "buy-device-0471",
+        "type": "android"
+      },
+      "captures": {
+        "c1": "data.token",
+        "u1": "data.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/addresses",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "form": [
+        {
+          "name": "lat",
+          "value": "24.71234567"
+        },
+        {
+          "name": "lng",
+          "value": "46.6"
+        },
+        {
+          "name": "is_default",
+          "value": "1"
+        },
+        {
+          "name": "full_name",
+          "value": "Home"
+        },
+        {
+          "name": "name",
+          "value": "Main"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "city_id",
+          "value": "1"
+        },
+        {
+          "name": "postal_code",
+          "value": "11564"
+        },
+        {
+          "name": "phone_code",
+          "value": "966"
+        },
+        {
+          "name": "phone",
+          "value": "0512360047"
+        },
+        {
+          "name": "location_description",
+          "value": "Olaya"
+        },
+        {
+          "name": "desc",
+          "value": "gate 2"
+        }
+      ],
+      "captures": {
+        "a1": "data.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Buyer 2"
+        },
+        {
+          "name": "email",
+          "value": "buyer0472@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "secret1"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512360146"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512360146",
+        "phone_code": "966",
+        "country_id": 1,
+        "code": "1111",
+        "device_token": "buy-device-0472",
+        "type": "android"
+      },
+      "captures": {
+        "c2": "data.token",
+        "u2": "data.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/addresses",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c2}}"
+      },
+      "form": [
+        {
+          "name": "lat",
+          "value": "24.71234567"
+        },
+        {
+          "name": "lng",
+          "value": "46.6"
+        },
+        {
+          "name": "is_default",
+          "value": "1"
+        },
+        {
+          "name": "full_name",
+          "value": "Home"
+        },
+        {
+          "name": "name",
+          "value": "Main"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "city_id",
+          "value": "1"
+        },
+        {
+          "name": "postal_code",
+          "value": "11564"
+        },
+        {
+          "name": "phone_code",
+          "value": "966"
+        },
+        {
+          "name": "phone",
+          "value": "0512360146"
+        },
+        {
+          "name": "location_description",
+          "value": "Olaya"
+        },
+        {
+          "name": "desc",
+          "value": "gate 2"
+        }
+      ],
+      "captures": {
+        "a2": "data.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Buyer 3"
+        },
+        {
+          "name": "email",
+          "value": "buyer0473@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "secret1"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512360246"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512360246",
+        "phone_code": "966",
+        "country_id": 1,
+        "code": "1111",
+        "device_token": "buy-device-0473",
+        "type": "android"
+      },
+      "captures": {
+        "c3": "data.token",
+        "u3": "data.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/addresses",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c3}}"
+      },
+      "form": [
+        {
+          "name": "lat",
+          "value": "24.71234567"
+        },
+        {
+          "name": "lng",
+          "value": "46.6"
+        },
+        {
+          "name": "is_default",
+          "value": "1"
+        },
+        {
+          "name": "full_name",
+          "value": "Home"
+        },
+        {
+          "name": "name",
+          "value": "Main"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "city_id",
+          "value": "1"
+        },
+        {
+          "name": "postal_code",
+          "value": "11564"
+        },
+        {
+          "name": "phone_code",
+          "value": "966"
+        },
+        {
+          "name": "phone",
+          "value": "0512360246"
+        },
+        {
+          "name": "location_description",
+          "value": "Olaya"
+        },
+        {
+          "name": "desc",
+          "value": "gate 2"
+        }
+      ],
+      "captures": {
+        "a3": "data.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/carts",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "provider_product_detail_id": "{{va}}",
+        "quantity": 2
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/carts",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "provider_product_detail_id": "{{vb}}",
+        "quantity": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "pay_type": "cash",
+        "address_id": "{{a1}}"
+      },
+      "captures": {
+        "o1": "data.id",
+        "i1a": "data.items.0.id",
+        "i1b": "data.items.1.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/change_status/{{o1}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "status": "preparing"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/change_status/{{o1}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "status": "delivered"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/carts",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c2}}"
+      },
+      "json": {
+        "provider_product_detail_id": "{{va}}",
+        "quantity": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c2}}"
+      },
+      "json": {
+        "pay_type": "card",
+        "address_id": "{{a2}}",
+        "code": "GLD047"
+      },
+      "captures": {
+        "o2": "data.id",
+        "i2": "data.items.0.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/orders/{{o2}}/is_payment",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c2}}"
+      },
+      "json": {
+        "transactionId": "chg_047_a"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/change_status/{{o2}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "status": "preparing"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/change_status/{{o2}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "status": "delivered"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/return_orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "items": [
+          {
+            "id": "{{i1a}}",
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/return_orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "order_id": "{{o1}}",
+        "items": [
+          {
+            "id": "{{i1a}}",
+            "quantity": 5
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/return_orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "order_id": "{{o1}}",
+        "items": [
+          {
+            "id": "{{i2}}",
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/return_orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "order_id": "{{o1}}",
+        "emoji": 7,
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "items": [
+          {
+            "id": "{{i1a}}",
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/return_orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "order_id": "999999",
+        "items": [
+          {
+            "id": "{{i1a}}",
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/return_orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c2}}"
+      },
+      "json": {
+        "order_id": "{{o1}}",
+        "items": [
+          {
+            "id": "{{i1a}}",
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/return_orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "order_id": "{{o1}}",
+        "items": [
+          {
+            "id": "{{i1a}}",
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/return_orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "order_id": "{{o1}}",
+        "emoji": 4,
+        "text": "too big",
+        "items": [
+          {
+            "id": "{{i1a}}",
+            "quantity": 1
+          },
+          {
+            "id": "{{i1b}}",
+            "quantity": 1
+          }
+        ]
+      },
+      "captures": {
+        "r1a": "data.return_order_items.0.id",
+        "r1b": "data.return_order_items.1.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/return_orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "order_id": "{{o1}}",
+        "items": [
+          {
+            "id": "{{i1a}}",
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/return_orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c2}}"
+      },
+      "json": {
+        "order_id": "{{o2}}",
+        "items": [
+          {
+            "id": "{{i2}}",
+            "quantity": 1
+          }
+        ]
+      },
+      "captures": {
+        "r2": "data.return_order_items.0.id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/return_orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/return_orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/return_orders/1",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/delete_return_order/1",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/change_return_status/{{r1a}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/change_return_status/{{r1a}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "status": "maybe"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/change_return_status/{{r1b}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "status": "rejected"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/change_return_status/{{r1b}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "status": "rejected",
+        "rejected_reason": "x"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/change_return_status/{{r1a}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "status": "accepted"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/change_return_status/{{r1a}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "status": "accepted"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/change_return_status/{{r1b}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "status": "rejected",
+        "rejected_reason": "worn out"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/change_return_status/{{r2}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "status": "accepted"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/change_return_status/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "status": "accepted"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/change_return_status/abc",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      },
+      "json": {
+        "status": "rejected",
+        "rejected_reason": "worn out"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/change_return_status/{{r2}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "json": {
+        "status": "accepted"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/orders/{{o1}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/orders/{{o2}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{c2}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/client/orders?status=returned",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c2}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/orders/{{o2}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/return_orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/return_orders?user_id={{u1}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/return_orders?provider_id={{uid}}&user_id={{u2}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/return_orders?from_date=2999-01-01&to_date=2999-01-02",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/return_orders?user_id={{u1}}&from_date=2999-01-01",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/return_orders?user_id={{u1}}&page=2",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/return_orders/abc",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/return_orders/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/return_orders",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "path": "data.token",
+      "kind": "jwt"
+    }
+  ]
+}
