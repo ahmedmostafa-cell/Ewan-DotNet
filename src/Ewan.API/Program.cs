@@ -81,6 +81,7 @@ app.MapRatings();
 app.MapWallets();
 app.MapWithdrawals();
 app.MapNotifications();
+app.MapDashboardNotifications();
 app.MapOwnProducts();
 app.MapDashboardProducts();
 

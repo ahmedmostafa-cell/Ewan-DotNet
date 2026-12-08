@@ -653,7 +653,10 @@
     {
       "id": "route:DELETE /api/dashboard/notifications/{notification}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-052/dashboard-notifications/dashboard-notifications",
+        "test:DashboardNotificationEndpointTests.A_broadcast_reaches_the_chosen_audience_and_staff_notifications_are_shown_read_and_deleted"
+      ],
       "owner": "S-052",
       "source": "Api/Dashboard/Notification/NotificationController@destroy",
       "description": "DELETE /api/dashboard/notifications/{notification} behaves as Laravel (all branches)"
@@ -1923,7 +1926,10 @@
     {
       "id": "route:GET /api/dashboard/notifications",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-052/dashboard-notifications/dashboard-notifications",
+        "test:DashboardNotificationEndpointTests.The_staff_list_filters_by_read_state_and_counts_the_page_unread"
+      ],
       "owner": "S-052",
       "source": "Api/Dashboard/Notification/NotificationController@index",
       "description": "GET /api/dashboard/notifications behaves as Laravel (all branches)"
@@ -1931,7 +1937,10 @@
     {
       "id": "route:GET /api/dashboard/notifications/{notification}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-052/dashboard-notifications/dashboard-notifications",
+        "test:DashboardNotificationEndpointTests.A_broadcast_reaches_the_chosen_audience_and_staff_notifications_are_shown_read_and_deleted"
+      ],
       "owner": "S-052",
       "source": "Api/Dashboard/Notification/NotificationController@show",
       "description": "GET /api/dashboard/notifications/{notification} behaves as Laravel (all branches)"
@@ -2422,7 +2431,10 @@
     {
       "id": "route:GET /api/dashboard/unread-notification-count",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-052/dashboard-notifications/dashboard-notifications",
+        "test:DashboardNotificationEndpointTests.The_staff_list_filters_by_read_state_and_counts_the_page_unread"
+      ],
       "owner": "S-052",
       "source": "Api/Dashboard/Notification/NotificationController@unreadNotificationCount",
       "description": "GET /api/dashboard/unread-notification-count behaves as Laravel (all branches)"
@@ -3556,7 +3568,10 @@
     {
       "id": "route:POST /api/dashboard/notifications",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-052/dashboard-notifications/dashboard-notifications",
+        "test:DashboardNotificationEndpointTests.A_broadcast_reaches_the_chosen_audience_and_staff_notifications_are_shown_read_and_deleted"
+      ],
       "owner": "S-052",
       "source": "Api/Dashboard/Notification/NotificationController@store",
       "description": "POST /api/dashboard/notifications behaves as Laravel (all branches)"
@@ -3735,7 +3750,10 @@
     {
       "id": "route:POST /api/dashboard/{notification}/read_notification",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-052/dashboard-notifications/dashboard-notifications",
+        "test:DashboardNotificationEndpointTests.A_broadcast_reaches_the_chosen_audience_and_staff_notifications_are_shown_read_and_deleted"
+      ],
       "owner": "S-052",
       "source": "Api/Dashboard/Notification/NotificationController@readNotification",
       "description": "POST /api/dashboard/{notification}/read_notification behaves as Laravel (all branches)"

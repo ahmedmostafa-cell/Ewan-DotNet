@@ -75,8 +75,7 @@ public static class WalletEndpoints
 
         // The client's request tells every staff account (ManagementNotification); the provider's tells no one, as Laravel.
         var root = ProviderProductEndpoints.Root(http);
-        var sender = PhpJson.Serialize(Php.Obj(("phone", user.Phone), ("full_name", user.FullName), ("phone_code", user.PhoneCode),
-            ("avatar", ClientOrderEndpoints.Avatar(user, root, disk)), ("image", root + "/dashboardAssets/images/backgrounds/avatar.jpg"), ("name", user.FullName)));
+        var sender = ClientOrderEndpoints.StaffSender(user, root, disk);
         PhpMap Text() => Php.Obj(("ar", Pending(created.Id, "ar")), ("en", Pending(created.Id, "en")));
         var staff = PhpJson.Serialize(Php.Obj(("sender_data", sender), ("notify_type", "withdrawal"), ("notify_id", created.Id), ("title", Text()), ("body", Text())));
         foreach (var staffId in outcome.StaffIds)
