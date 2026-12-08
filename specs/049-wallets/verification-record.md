@@ -9,7 +9,7 @@
 | `WalletEndpointTests` + `OrderMathLessTests` (Trait S049) | 4/4 pass |
 | Red demos R1–R6 (`evidence/red/`) | each fails its target test; sources restored |
 | Migration | none |
-| Full suite + coverage gate | run on the PR branch after S-048 merges (recorded in the PR) |
+| Full suite + coverage gate | this PR's CI (same gate as `tools/coverage-gate.ps1`) |
 
 ## Decisions taken for the owner (please review)
 `spec.md` Clarifications: decision 1 (a gateway transaction id credits once; top-ups flagged for the accountant's review; **E1** gateway verification still open), decision 4 (staff debits cannot overdraw).

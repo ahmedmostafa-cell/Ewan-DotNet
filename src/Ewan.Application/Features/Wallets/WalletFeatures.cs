@@ -83,46 +83,52 @@ public sealed class WalletHandlers(IAppDb db, ISettings settings, TimeProvider c
 
         try
         {
-            await using var transaction = await db.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
-            var wallet = await WalletAsync(userId, cancellationToken).ConfigureAwait(false);
-            var payment = new Payment
-            {
-                Purpose = "wallet_topup",
-                WalletId = wallet.Id,
-                UserId = userId,
-                Method = "card",
-                Amount = amount,
-                Status = "captured",
-                GatewayProvider = "tap",
-                GatewayReference = reference,
-                IdempotencyKey = "tap:" + reference,
-                NeedsReview = true,
-                CapturedAt = clock.GetUtcNow().UtcDateTime,
-            };
-            db.Payments.Add(payment);
-            await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
-            var after = await CreditAsync(wallet.Id, amount, cancellationToken).ConfigureAwait(false);
-            var movement = new WalletTransaction
-            {
-                UserId = userId,
-                WalletId = wallet.Id,
-                Type = "charge",
-                BalanceBefore = OrderMath.Less(after, amount),
-                BalanceAfter = after,
-                Amount = amount,
-                TransactionId = reference,
-                PaymentId = payment.Id,
-            };
-            db.WalletTransactions.Add(movement);
-            await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
-            await transaction.CommitAsync(cancellationToken).ConfigureAwait(false);
-            return movement;
+            return await TopUpAsync(userId, reference, amount, cancellationToken).ConfigureAwait(false);
         }
         catch (DbUpdateException)
         {
             // A concurrent call with the same transaction id won the unique gateway reference: Laravel's failure body.
             return null;
         }
+    }
+
+    /// <summary>The top-up payment (flagged for review), the credit and its ledger movement, in one transaction.</summary>
+    private async Task<WalletTransaction> TopUpAsync(long userId, string reference, decimal amount, CancellationToken cancellationToken)
+    {
+        await using var transaction = await db.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
+        var wallet = await WalletAsync(userId, cancellationToken).ConfigureAwait(false);
+        var payment = new Payment
+        {
+            Purpose = "wallet_topup",
+            WalletId = wallet.Id,
+            UserId = userId,
+            Method = "card",
+            Amount = amount,
+            Status = "captured",
+            GatewayProvider = "tap",
+            GatewayReference = reference,
+            IdempotencyKey = "tap:" + reference,
+            NeedsReview = true,
+            CapturedAt = clock.GetUtcNow().UtcDateTime,
+        };
+        db.Payments.Add(payment);
+        await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+        var after = await CreditAsync(wallet.Id, amount, cancellationToken).ConfigureAwait(false);
+        var movement = new WalletTransaction
+        {
+            UserId = userId,
+            WalletId = wallet.Id,
+            Type = "charge",
+            BalanceBefore = OrderMath.Less(after, amount),
+            BalanceAfter = after,
+            Amount = amount,
+            TransactionId = reference,
+            PaymentId = payment.Id,
+        };
+        db.WalletTransactions.Add(movement);
+        await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+        await transaction.CommitAsync(cancellationToken).ConfigureAwait(false);
+        return movement;
     }
 
     public async ValueTask<WithdrawalOutcome> Handle(RequestWithdrawal request, CancellationToken cancellationToken)
