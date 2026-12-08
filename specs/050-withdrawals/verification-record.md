@@ -9,7 +9,7 @@
 | `WithdrawalEndpointTests` (Trait S050) | 2/2 pass; integration module alone covers the new classes 100% line + branch |
 | Red demos R1–R6 (`evidence/red/`) | each fails its target test; sources restored |
 | Migration | none |
-| Full suite + coverage gate | run on the PR branch (recorded in the PR) |
+| Full suite + coverage gate | this PR's CI |
 
 ## Decisions taken for the owner (please review)
 `spec.md` Clarifications: decision 3 (decided once; conditional debit — concurrent acceptances cannot pay twice or overdraw), decision 5 (rejection reason stored and printed), decision 2 (store/update/destroy keep Laravel's 500).
