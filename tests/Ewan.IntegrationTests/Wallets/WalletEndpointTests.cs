@@ -283,7 +283,13 @@ public sealed class WalletEndpointTests(ClientAuthFixture api) : IClassFixture<C
             {
                 db.WalletTransactions.Add(new WalletTransaction
                 {
-                    UserId = user, WalletId = wallet.Id, Type = "charge", Amount = 1, BalanceBefore = 0, BalanceAfter = 1, CreatedAt = DateTime.UtcNow.AddDays(-1),
+                    UserId = user,
+                    WalletId = wallet.Id,
+                    Type = "charge",
+                    Amount = 1,
+                    BalanceBefore = 0,
+                    BalanceAfter = 1,
+                    CreatedAt = DateTime.UtcNow.AddDays(-1),
                 });
             }
 
