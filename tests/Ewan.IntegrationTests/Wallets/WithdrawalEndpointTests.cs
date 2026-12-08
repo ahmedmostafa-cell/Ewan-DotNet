@@ -70,7 +70,11 @@ public sealed class WithdrawalEndpointTests(ClientAuthFixture api) : IClassFixtu
     {
         var body = new JsonObject
         {
-            ["amount"] = JsonValue.Create(amount), ["iban"] = "SA0380000000608010167519", ["bank_name"] = "Rajhi", ["city"] = "Riyadh", ["account_number"] = "608010167519",
+            ["amount"] = JsonValue.Create(amount),
+            ["iban"] = "SA0380000000608010167519",
+            ["bank_name"] = "Rajhi",
+            ["city"] = "Riyadh",
+            ["account_number"] = "608010167519",
         };
         if (store)
         {
