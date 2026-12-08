@@ -100,6 +100,8 @@ public interface IAppDb
 
     DbSet<Wallet> Wallets { get; }
 
+    DbSet<Withdrawal> Withdrawals { get; }
+
     DbSet<Device> Devices { get; }
 
     DbSet<Favourite> Favourites { get; }
