@@ -4,6 +4,7 @@ using Ewan.API.Compat.Output;
 using Ewan.API.Compat.Throttle;
 using Ewan.API.Endpoints.Categories;
 using Ewan.API.Endpoints.Countries;
+using Ewan.API.Endpoints.Products;
 using Ewan.Application.Features.Auth;
 using Ewan.Application.Features.Categories;
 using Ewan.Application.Localization;
@@ -169,7 +170,7 @@ public static class ProviderAuthEndpoints
             ("id", p.Id),
             ("user_id", p.UserId),
             ("store_name", CountryResources.Nullable(p.StoreName)),
-            ("image", p.ImageFile is { } image ? disk.Url("images/providers/" + image, root) : root + "/dashboardAssets/images/backgrounds/avatar.jpg"),
+            ("image", ClientCatalogEndpoints.StoreImage(p, root, disk)),
             ("email", CountryResources.Nullable(p.Email)),
             ("phone_code", CountryResources.Nullable(p.PhoneCode)),
             ("phone", CountryResources.Nullable(p.Phone)),

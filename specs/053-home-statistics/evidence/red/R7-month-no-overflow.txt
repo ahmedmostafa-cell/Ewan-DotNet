@@ -1,0 +1,30 @@
+# R7-month-no-overflow: src/Ewan.Application/Features/Home/HomeFeatures.cs
+# mutation: '.AddMonths(-1).AddDays(riyadhNow.Day - 1)' -> '.AddMonths(-1)'
+
+Running tests from D:\Ewan-DotNet\Ewan-DotNet-p37\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+failed Ewan.UnitTests.Features.LaravelPeriodsTests.The_previous_month_overflows_like_carbon_sub_month (512ms)
+  from D:\Ewan-DotNet\Ewan-DotNet-p37\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64)
+  Expected LaravelPeriods.PreviousMonth(new DateTime(2026, 3, 31, 1, 0, 0, DateTimeKind.Unspecified)) to be equal to
+  {
+      Item1 = <2026-02-28 21:00:00>,
+      Item2 = <2026-03-31 21:00:00>
+  }, but found
+  {
+      Item1 = <2026-01-31 21:00:00>,
+      Item2 = <2026-02-28 21:00:00>
+  }.
+    at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at AwesomeAssertions.Numeric.ComparableTypeAssertions`2.Be(T expected, String because, Object[] becauseArgs)
+    at Ewan.UnitTests.Features.LaravelPeriodsTests.The_previous_month_overflows_like_carbon_sub_month() in D:\Ewan-DotNet\Ewan-DotNet-p37\tests\Ewan.UnitTests\Features\LaravelPeriodsTests.cs:27
+    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+D:\Ewan-DotNet\Ewan-DotNet-p37\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) failed with 1 error(s) (2s 666ms)
+Exit code: 2
+
+Test run summary: Failed!
+  total: 1
+  failed: 1
+  succeeded: 0
+  skipped: 0
+  duration: 5s 730ms
+Test run completed with non-success exit code: 2 (see: https://aka.ms/testingplatform/exitcodes)
