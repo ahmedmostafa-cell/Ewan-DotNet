@@ -12,3 +12,9 @@ Scope read: `HomeFeatures.cs`, `HomeEndpoints.cs`, `ProviderAuthEndpoints.cs` / 
 | 6 | INFO | `products.count` can be negative; statistics ids are random. | Reproduced; FE-29. |
 
 Red demos R1–R9 (`evidence/red/`): each mutation fails its target test; sources restored.
+
+## Findings from the golden replay
+| # | Severity | Finding | Resolution |
+|---|---|---|---|
+| 7 | MEDIUM | The golden comparer checked every array element against the first recorded one, so a fixed list of differently shaped entries (the provider home's four sections) could never match — not even Laravel against itself. | `GoldenComparer`: when the recorded elements differ in keys, the array is compared entry by entry and must have the same length; uniform arrays are unchanged (all 108 other contract tests still pass). Unit test `A_list_of_differently_shaped_entries_is_compared_entry_by_entry`. |
+| 8 | LOW | The scenario's exact paths used index notation (`data.0.type`), which the comparer ignores. | Replaced with `[*]` paths. |

@@ -7,21 +7,8 @@
   "exactPaths": [
     "status",
     "message",
-    "data.0.type",
-    "data.1.type",
-    "data.2.type",
-    "data.3.type",
-    "data.1.text",
-    "data.2.text",
-    "data.2.currency",
-    "data.3.text",
-    "data.0.title",
-    "data.13.title",
-    "data.17.title",
-    "data.0.route",
-    "data.13.route",
-    "data.17.route",
-    "data.0.is_active"
+    "data[*].text",
+    "data[*].currency"
   ],
   "steps": [
     {

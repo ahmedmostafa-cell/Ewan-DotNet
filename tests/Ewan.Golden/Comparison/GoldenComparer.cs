@@ -87,7 +87,8 @@ public static class GoldenComparer
     /// <summary>
     /// Shape mode: same keys and value kinds; <c>null</c> on either side matches any kind (nullable data); an empty array
     /// matches an object (PHP's empty map); array elements
-    /// are compared with the first recorded element and an empty array on either side matches (row counts are data);
+    /// are compared with the first recorded element and an empty array on either side matches (row counts are data) — unless
+    /// the recorded elements differ in keys: then the array is a fixed list compared entry by entry, with the same length;
     /// a path listed in <paramref name="exactPaths"/> (dotted, <c>[*]</c> for elements; side effects under
     /// <c>sideEffects[*]</c>) must match exactly.
     /// </summary>
@@ -134,12 +135,25 @@ public static class GoldenComparer
         }
         else if (golden is JsonArray gArray && gArray.Count > 0)
         {
-            foreach (var element in (JsonArray)actual)
+            // A fixed list of differently shaped entries (Laravel's provider home sections) is compared entry by entry.
+            var aArray = (JsonArray)actual;
+            var positional = gArray.Any(e => !SameKeys(e, gArray[0]));
+            if (positional && aArray.Count != gArray.Count)
             {
-                ShapeDiff(differences, step, gArray[0], element, exactPaths, path + "[*]", effects);
+                differences.Add(new Difference(step, where, $"{gArray.Count} entries", $"{aArray.Count} entries"));
+                return;
+            }
+
+            for (var i = 0; i < aArray.Count; i++)
+            {
+                ShapeDiff(differences, step, positional ? gArray[i] : gArray[0], aArray[i], exactPaths, path + "[*]", effects);
             }
         }
     }
+
+    private static bool SameKeys(JsonNode? one, JsonNode? other) =>
+        one is not JsonObject a || other is not JsonObject b
+        || a.Select(p => p.Key).Order(StringComparer.Ordinal).SequenceEqual(b.Select(p => p.Key).Order(StringComparer.Ordinal), StringComparer.Ordinal);
 
     private static bool EmptyPhpArray(JsonNode one, JsonNode other) => one is JsonArray { Count: 0 } && other is JsonObject;
 

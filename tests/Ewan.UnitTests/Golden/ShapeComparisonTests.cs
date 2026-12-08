@@ -45,6 +45,17 @@ public sealed class ShapeComparisonTests
     }
 
     [Fact]
+    public void A_list_of_differently_shaped_entries_is_compared_entry_by_entry()
+    {
+        var golden = Json("""{"data":[{"type":"a","data":null},{"type":"b","data":[],"count":0},["x"],1]}""");
+
+        Differences(Shape, golden, Json("""{"data":[{"type":"a","data":{"id":1}},{"type":"b","data":[{"id":2}],"count":-3},["y"],2]}""")).Should().BeEmpty();
+        Differences(Shape, golden, Json("""{"data":[{"type":"a","data":null,"count":0},{"type":"b","data":[]},["x"],1]}"""))
+            .Should().Equal("body:data[*].count <absent>->present", "body:data[*].count present-><absent>");
+        Differences(Shape, golden, Json("""{"data":[{"type":"a","data":null}]}""")).Should().Equal("body:data 4 entries->1 entries");
+    }
+
+    [Fact]
     public void Side_effects_compare_by_shape_with_exact_paths()
     {
         var push = new SideEffect("fcm.googleapis.com", "POST", "/v1/send", JsonNode.Parse("""{"token":"a"}"""), null);
