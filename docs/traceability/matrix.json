@@ -2395,7 +2395,12 @@
     {
       "id": "route:GET /api/dashboard/statistics",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-053/home-statistics/home-statistics",
+        "test:HomeEndpointTests.Statistics_count_users_products_orders_and_finished_earnings_like_laravel",
+        "test:HomeEndpointTests.Statistics_are_for_staff_only",
+        "test:LaravelPeriodsTests.The_previous_month_overflows_like_carbon_sub_month"
+      ],
       "owner": "S-053",
       "source": "Api/Dashboard/Home/HomeController@index",
       "description": "GET /api/dashboard/statistics behaves as Laravel (all branches)"
@@ -2627,7 +2632,11 @@
     {
       "id": "route:GET /api/provider/home",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-053/home-statistics/home-statistics",
+        "test:HomeEndpointTests.The_provider_home_shows_the_store_one_image_per_product_the_listing_count_and_the_balance",
+        "test:HomeEndpointTests.The_variant_image_is_stored_under_the_variant_and_a_client_token_fails_as_laravel"
+      ],
       "owner": "S-053",
       "source": "Api/Provider/Home/HomeController@index",
       "description": "GET /api/provider/home behaves as Laravel (all branches)"
@@ -2815,7 +2824,10 @@
     {
       "id": "route:GET /api/provider/reject_reasons",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-053/home-statistics/home-statistics",
+        "test:HomeEndpointTests.The_provider_reject_reasons_need_no_login_and_filter_by_type"
+      ],
       "owner": "S-053",
       "source": "Api/Provider/Home/HomeController@getRejectReason",
       "description": "GET /api/provider/reject_reasons behaves as Laravel (all branches)"

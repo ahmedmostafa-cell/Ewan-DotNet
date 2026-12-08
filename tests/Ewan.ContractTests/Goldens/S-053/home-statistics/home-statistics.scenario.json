@@ -1,0 +1,394 @@
+{
+  "story": "S-053",
+  "routeId": "route:GET /api/dashboard/statistics",
+  "name": "home-statistics",
+  "seed": "full+checkout+media",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "data[*].text",
+    "data[*].currency"
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/api/provider/first_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Home Flow"
+        },
+        {
+          "name": "email",
+          "value": "home053@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "Secret12!"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512870053"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512870053",
+        "country_id": 1,
+        "code": "1111"
+      },
+      "captures": {
+        "v": "data.token"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/provider/second_step_for_register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{v}}"
+      },
+      "json": {
+        "store_name": "Home Store",
+        "email": "homestore053@ewan.test",
+        "country_id": 1,
+        "phone": "512880053",
+        "category_ids": [
+          2
+        ],
+        "city_id": 1,
+        "district_id": 1
+      },
+      "captures": {
+        "t": "data.token",
+        "uid": "data.id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/home",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/home",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/dashboard/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "provider_id": "{{uid}}",
+        "category_ids": [
+          2
+        ],
+        "code": "HOM-A",
+        "is_active": 1,
+        "product_details": [
+          {
+            "quantity": 5,
+            "price": 50,
+            "offer_price": 40,
+            "limit_num": 2,
+            "features": [
+              {
+                "feature_id": 1,
+                "value_id": 1
+              }
+            ]
+          }
+        ],
+        "products_image": [
+          {
+            "image": null
+          }
+        ],
+        "ar": {
+          "name": "Home Blue ar",
+          "desc": "وصف"
+        },
+        "en": {
+          "name": "Home Blue",
+          "desc": "Checkout"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/dashboard/products",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "provider_id": "{{uid}}",
+        "category_ids": [
+          2
+        ],
+        "code": "HOM-B",
+        "is_active": 1,
+        "product_details": [
+          {
+            "quantity": 5,
+            "price": 50,
+            "offer_price": 40,
+            "limit_num": 2,
+            "features": [
+              {
+                "feature_id": 1,
+                "value_id": 1
+              }
+            ]
+          }
+        ],
+        "products_image": [
+          {
+            "image": null
+          }
+        ],
+        "ar": {
+          "name": "Home Red ar",
+          "desc": "وصف"
+        },
+        "en": {
+          "name": "Home Red",
+          "desc": "Checkout"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/home",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/register",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "form": [
+        {
+          "name": "full_name",
+          "value": "Buyer 1"
+        },
+        {
+          "name": "email",
+          "value": "buyer0521@ewan.test"
+        },
+        {
+          "name": "password",
+          "value": "secret1"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "phone",
+          "value": "512360053"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/verify",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      },
+      "json": {
+        "phone": "512360053",
+        "phone_code": "966",
+        "country_id": 1,
+        "code": "1111",
+        "device_token": "buy-device-0521",
+        "type": "android"
+      },
+      "captures": {
+        "c1": "data.token",
+        "u1": "data.id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/client/addresses",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      },
+      "form": [
+        {
+          "name": "lat",
+          "value": "24.71234567"
+        },
+        {
+          "name": "lng",
+          "value": "46.6"
+        },
+        {
+          "name": "is_default",
+          "value": "1"
+        },
+        {
+          "name": "full_name",
+          "value": "Home"
+        },
+        {
+          "name": "name",
+          "value": "Main"
+        },
+        {
+          "name": "country_id",
+          "value": "1"
+        },
+        {
+          "name": "city_id",
+          "value": "1"
+        },
+        {
+          "name": "postal_code",
+          "value": "11564"
+        },
+        {
+          "name": "phone_code",
+          "value": "966"
+        },
+        {
+          "name": "phone",
+          "value": "0512360053"
+        },
+        {
+          "name": "location_description",
+          "value": "Olaya"
+        },
+        {
+          "name": "desc",
+          "value": "gate 2"
+        }
+      ],
+      "captures": {
+        "a1": "data.id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/home",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{c1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/home",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/reject_reasons",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/reject_reasons?type=provider",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/reject_reasons?type=client",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{t}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/reject_reasons?type=nothing",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/statistics",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/statistics",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/statistics",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "path": "data.token",
+      "kind": "jwt"
+    }
+  ]
+}

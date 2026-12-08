@@ -329,7 +329,7 @@ public static class DashboardProductEndpoints
         return Php.Obj(
             ("id", store.Id),
             ("store_name", CountryResources.Nullable(store.StoreName)),
-            ("image", store.ImageFile is { } image ? disk.Url("images/providers/" + image, root) : root + "/dashboardAssets/images/backgrounds/avatar.jpg"),
+            ("image", ClientCatalogEndpoints.StoreImage(store, root, disk)),
             ("email", CountryResources.Nullable(store.Email)),
             ("phone_code", CountryResources.Nullable(store.PhoneCode)),
             ("phone", CountryResources.Nullable(store.Phone)),

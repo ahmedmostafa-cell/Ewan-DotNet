@@ -139,7 +139,8 @@ public static class ClientCatalogEndpoints
         return Collection(titles.Select(t => (object?)Php.Obj(("id", t.Id), ("title", t.Names.GetValueOrDefault(locale.Value)))), "");
     }
 
-    private static async Task<IResult> RejectReasons(HttpContext http, IMediator mediator, RequestLocale locale)
+    /// <summary>Help <c>RejectReasonResource</c> list (client and provider <c>reject_reasons</c>, no login).</summary>
+    internal static async Task<IResult> RejectReasons(HttpContext http, IMediator mediator, RequestLocale locale)
     {
         var reasons = await mediator.Send(new ClientRejectReasons(http.LaravelInput().Get("type")), http.RequestAborted);
         return Collection(reasons.Select(r =>

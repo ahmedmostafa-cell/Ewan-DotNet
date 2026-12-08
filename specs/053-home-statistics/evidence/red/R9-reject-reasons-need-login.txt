@@ -1,0 +1,57 @@
+# R9-reject-reasons-need-login: src/Ewan.API/Endpoints/Home/HomeEndpoints.cs
+# mutation: 'routes.MapLaravelApi().MapGet("/api/provider/reject_reasons"' -> 'routes.MapLaravelApi().RequireLaravelAuth().MapGet("/api/provider/reject_reasons"'
+
+Running tests from D:\Ewan-DotNet\Ewan-DotNet-p37\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+failed Ewan.IntegrationTests.Home.HomeEndpointTests.The_provider_reject_reasons_need_no_login_and_filter_by_type (4s 740ms)
+  from D:\Ewan-DotNet\Ewan-DotNet-p37\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Expected status to be HttpStatusCode.OK {value: 200}, but found HttpStatusCode.Unauthorized {value: 401}.
+    at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at AwesomeAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)
+    at Ewan.IntegrationTests.Home.HomeEndpointTests.The_provider_reject_reasons_need_no_login_and_filter_by_type() in D:\Ewan-DotNet\Ewan-DotNet-p37\tests\Ewan.IntegrationTests\Home\HomeEndpointTests.cs:327
+    --- End of stack trace from previous location ---
+D:\Ewan-DotNet\Ewan-DotNet-p37\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) failed with 1 error(s) (1m 32s 712ms)
+Exit code: 2
+    Host: npipe://./pipe/docker_engine
+    Server Version: 28.3.0
+    Kernel Version: 6.18.33.2-microsoft-standard-WSL2
+    API Version: 1.51
+    Operating System: Docker Desktop
+    Total Memory: 9.67 GB
+    Labels: 
+      com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+  dbug: Microsoft.Extensions.Hosting.Internal.Host[1]
+        Hosting starting
+  info: Microsoft.Hosting.Lifetime[0]
+        Application started. Press Ctrl+C to shut down.
+  info: Microsoft.Hosting.Lifetime[0]
+        Hosting environment: Development
+  info: Microsoft.Hosting.Lifetime[0]
+        Content root path: D:\Ewan-DotNet\Ewan-DotNet-p37\src\Ewan.API
+  dbug: Microsoft.Extensions.Hosting.Internal.Host[2]
+        Hosting started
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+        Request starting HTTP/1.1 GET http://ewan.test/api/provider/reject_reasons?type=provider - application/json;+charset=utf-8 2
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+        Executing endpoint 'HTTP: GET /api/provider/reject_reasons => RejectReasons'
+  info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+        Executed endpoint 'HTTP: GET /api/provider/reject_reasons => RejectReasons'
+  info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+        Request finished HTTP/1.1 GET http://ewan.test/api/provider/reject_reasons?type=provider - 401 - application/json 1624.6263ms
+  dbug: Microsoft.Extensions.Hosting.Internal.Host[3]
+        Hosting stopping
+  dbug: Microsoft.Extensions.Hosting.Internal.Host[3]
+        Hosting stopping
+  info: Microsoft.Hosting.Lifetime[0]
+        Application is shutting down...
+  dbug: Microsoft.Extensions.Hosting.Internal.Host[4]
+        Hosting stopped
+  dbug: Microsoft.Extensions.Hosting.Internal.Host[4]
+        Hosting stopped
+
+Test run summary: Failed!
+  total: 1
+  failed: 1
+  succeeded: 0
+  skipped: 0
+  duration: 1m 35s 609ms
+Test run completed with non-success exit code: 2 (see: https://aka.ms/testingplatform/exitcodes)

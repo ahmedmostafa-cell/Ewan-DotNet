@@ -1,0 +1,1109 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-08",
+    "seed": "full+checkout+media"
+  },
+  "steps": [
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "you are registered successfully",
+        "dev_message": 1111
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "id": 10,
+          "full_name": "Home Flow",
+          "email": "home053@ewan.test",
+          "phone_code": "966",
+          "phone": "512870053",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "is_pay_his_arrears": false,
+          "token": "<jwt>"
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 10,
+          "full_name": "Home Flow",
+          "email": "home053@ewan.test",
+          "phone_code": "966",
+          "phone": "512870053",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "token": "<jwt>",
+          "is_pay_his_arrears": true,
+          "is_allow_notification": true,
+          "categories": [
+            {
+              "id": 1,
+              "name": "Electronics",
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "sub_categories": [
+                {
+                  "id": 2,
+                  "name": "Phones",
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "sub_categories": [],
+                  "name_ar": "جوالات",
+                  "name_en": "Phones"
+                }
+              ],
+              "name_ar": "إلكترونيات",
+              "name_en": "Electronics"
+            }
+          ],
+          "provider_data": {
+            "id": 4,
+            "user_id": 10,
+            "store_name": "Home Store",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "email": "homestore053@ewan.test",
+            "phone_code": "966",
+            "phone": "512880053",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "city": {
+              "id": 1,
+              "name": "Riyadh"
+            },
+            "district": {
+              "id": 1,
+              "name": "North Riyadh"
+            },
+            "location_instruction": null,
+            "lat": null,
+            "lng": null,
+            "location_description": null,
+            "categories": [
+              {
+                "id": 1,
+                "name": "Electronics",
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "sub_categories": [
+                  {
+                    "id": 2,
+                    "name": "Phones",
+                    "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                    "sub_categories": [],
+                    "name_ar": "جوالات",
+                    "name_en": "Phones"
+                  }
+                ],
+                "name_ar": "إلكترونيات",
+                "name_en": "Electronics"
+              }
+            ],
+            "is_open": true,
+            "is_pay_his_arrears": true
+          }
+        },
+        "message": "you are registered successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "data": [
+          {
+            "type": "provider_data",
+            "text": null,
+            "data": {
+              "id": 4,
+              "store_name": "Home Store",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "location_instruction": null,
+              "lat": null,
+              "lng": null,
+              "location_description": null,
+              "is_open": true,
+              "is_pay_his_arrears": true
+            }
+          },
+          {
+            "type": "products",
+            "text": " Products",
+            "data": [],
+            "count": 0
+          },
+          {
+            "type": "balance",
+            "text": "Your balance",
+            "data": null,
+            "wallet": 0,
+            "currency": "SAR"
+          },
+          {
+            "type": "finance_request",
+            "text": "finance Request",
+            "data": null
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "data": [
+          {
+            "type": "provider_data",
+            "text": null,
+            "data": {
+              "id": 4,
+              "store_name": "Home Store",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "location_instruction": null,
+              "lat": null,
+              "lng": null,
+              "location_description": null,
+              "is_open": true,
+              "is_pay_his_arrears": true
+            }
+          },
+          {
+            "type": "products",
+            "text": "المنتجات",
+            "data": [],
+            "count": 0
+          },
+          {
+            "type": "balance",
+            "text": "رصيدك",
+            "data": null,
+            "wallet": 0,
+            "currency": "ر.س"
+          },
+          {
+            "type": "finance_request",
+            "text": "طلب تمويل",
+            "data": null
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 5,
+          "code": "HOM-A",
+          "size_guide": null,
+          "rate_avg": 0,
+          "number_of_orders": 0,
+          "is_active": true,
+          "ordering": 0,
+          "provider": {
+            "id": 10,
+            "full_name": "Home Flow",
+            "email": "home053@ewan.test",
+            "phone_code": "966",
+            "phone": "512870053",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 0,
+            "user_type": "provider",
+            "is_active": true,
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            }
+          },
+          "categories": [
+            {
+              "id": 2,
+              "is_active": true,
+              "provider_add_product": true,
+              "have_size": false,
+              "have_color": true,
+              "parent": {
+                "id": 1,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": null,
+                "ordering": 1,
+                "label": "Electronics",
+                "slug": "electronics",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 1,
+                "count_of_products": 0
+              },
+              "ordering": 1,
+              "label": "Phones",
+              "slug": "phones",
+              "desc": null,
+              "tag": null,
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 0,
+              "count_of_products": 4
+            }
+          ],
+          "product_details": [
+            {
+              "id": 6,
+              "color": null,
+              "size": null,
+              "features": [
+                {
+                  "feature": {
+                    "id": 1,
+                    "name": "Storage"
+                  },
+                  "value": {
+                    "id": 1,
+                    "value": "128GB"
+                  },
+                  "values": [
+                    {
+                      "id": 1,
+                      "value": "128GB",
+                      "ar": {
+                        "value": "128 جيجا"
+                      },
+                      "en": {
+                        "value": "128GB"
+                      }
+                    },
+                    {
+                      "id": 2,
+                      "value": "256GB",
+                      "ar": {
+                        "value": "256 جيجا"
+                      },
+                      "en": {
+                        "value": "256GB"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "provider": null,
+              "quantity": 5,
+              "limit_num": 2,
+              "rate_avg": 0,
+              "media": []
+            }
+          ],
+          "media": [
+            {
+              "id": 5,
+              "image": "http://ewan.test/storage/images/products/5/golden.png"
+            }
+          ],
+          "created_at": "2026-12-08",
+          "is_parent": true,
+          "is_child": false,
+          "verification_status": "verified",
+          "verification_date": null,
+          "verification_comment": null,
+          "has_pending_update": false,
+          "pending_child_id": null,
+          "ar": {
+            "name": "Home Blue ar",
+            "desc": "وصف"
+          },
+          "en": {
+            "name": "Home Blue",
+            "desc": "Checkout"
+          }
+        },
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 6,
+          "code": "HOM-B",
+          "size_guide": null,
+          "rate_avg": 0,
+          "number_of_orders": 0,
+          "is_active": true,
+          "ordering": 0,
+          "provider": {
+            "id": 10,
+            "full_name": "Home Flow",
+            "email": "home053@ewan.test",
+            "phone_code": "966",
+            "phone": "512870053",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 0,
+            "user_type": "provider",
+            "is_active": true,
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            }
+          },
+          "categories": [
+            {
+              "id": 2,
+              "is_active": true,
+              "provider_add_product": true,
+              "have_size": false,
+              "have_color": true,
+              "parent": {
+                "id": 1,
+                "is_active": true,
+                "provider_add_product": true,
+                "have_size": false,
+                "have_color": true,
+                "parent": null,
+                "ordering": 1,
+                "label": "Electronics",
+                "slug": "electronics",
+                "desc": null,
+                "tag": null,
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "count_of_children": 1,
+                "count_of_products": 0
+              },
+              "ordering": 1,
+              "label": "Phones",
+              "slug": "phones",
+              "desc": null,
+              "tag": null,
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 0,
+              "count_of_products": 5
+            }
+          ],
+          "product_details": [
+            {
+              "id": 7,
+              "color": null,
+              "size": null,
+              "features": [
+                {
+                  "feature": {
+                    "id": 1,
+                    "name": "Storage"
+                  },
+                  "value": {
+                    "id": 1,
+                    "value": "128GB"
+                  },
+                  "values": [
+                    {
+                      "id": 1,
+                      "value": "128GB",
+                      "ar": {
+                        "value": "128 جيجا"
+                      },
+                      "en": {
+                        "value": "128GB"
+                      }
+                    },
+                    {
+                      "id": 2,
+                      "value": "256GB",
+                      "ar": {
+                        "value": "256 جيجا"
+                      },
+                      "en": {
+                        "value": "256GB"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "provider": null,
+              "quantity": 5,
+              "limit_num": 2,
+              "rate_avg": 0,
+              "media": []
+            }
+          ],
+          "media": [
+            {
+              "id": 6,
+              "image": "http://ewan.test/storage/images/products/6/golden.png"
+            }
+          ],
+          "created_at": "2026-12-08",
+          "is_parent": true,
+          "is_child": false,
+          "verification_status": "verified",
+          "verification_date": null,
+          "verification_comment": null,
+          "has_pending_update": false,
+          "pending_child_id": null,
+          "ar": {
+            "name": "Home Red ar",
+            "desc": "وصف"
+          },
+          "en": {
+            "name": "Home Red",
+            "desc": "Checkout"
+          }
+        },
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "data": [
+          {
+            "type": "provider_data",
+            "text": null,
+            "data": {
+              "id": 4,
+              "store_name": "Home Store",
+              "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "location_instruction": null,
+              "lat": null,
+              "lng": null,
+              "location_description": null,
+              "is_open": true,
+              "is_pay_his_arrears": true
+            }
+          },
+          {
+            "type": "products",
+            "text": " Products",
+            "data": [
+              {
+                "id": 5,
+                "image": "http://ewan.test/storage/images/products/5/golden.png"
+              },
+              {
+                "id": 6,
+                "image": "http://ewan.test/storage/images/products/6/golden.png"
+              }
+            ],
+            "count": 0
+          },
+          {
+            "type": "balance",
+            "text": "Your balance",
+            "data": null,
+            "wallet": 0,
+            "currency": "SAR"
+          },
+          {
+            "type": "finance_request",
+            "text": "finance Request",
+            "data": null
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "you are registered successfully",
+        "dev_message": 1111
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "id": 11,
+          "full_name": "Buyer 1",
+          "email": "buyer0521@ewan.test",
+          "phone_code": "966",
+          "phone": "512360053",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "token": "<jwt>",
+          "is_allow_notification": true
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": {
+          "id": 4,
+          "name": "Main",
+          "full_name": "Home",
+          "phone_code": "966",
+          "phone": "512360053",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "city": {
+            "id": 1,
+            "name": "Riyadh"
+          },
+          "lat": 24.71234567,
+          "lng": 46.6,
+          "location_description": "Olaya",
+          "desc": null,
+          "postal_code": "11564",
+          "is_default": true
+        },
+        "status": "success",
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 500,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "message": "Server Error"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "status": "fail",
+        "message": "قم بتسجيل الدخول أولا",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "name": "Changed my mind",
+            "type": "client",
+            "desc": null,
+            "created_at": "2025-03-01"
+          },
+          {
+            "id": 2,
+            "name": "Out of stock",
+            "type": "provider",
+            "desc": null,
+            "created_at": "2025-03-01"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 2,
+            "name": "نفدت الكمية",
+            "type": "provider",
+            "desc": null,
+            "created_at": "2025-03-01"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "name": "Changed my mind",
+            "type": "client",
+            "desc": null,
+            "created_at": "2025-03-01"
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "data": [],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 972,
+            "title": "Clients",
+            "count": 5,
+            "route": "/users/show-all",
+            "is_active": 1
+          },
+          {
+            "id": 929,
+            "title": "Active Clients",
+            "count": 4,
+            "route": "/users/show-all?status=active",
+            "is_active": 1
+          },
+          {
+            "id": 41,
+            "title": "Providers",
+            "count": 4,
+            "route": "/providers/show-all",
+            "is_active": 1
+          },
+          {
+            "id": 567,
+            "title": "Active Providers",
+            "count": 3,
+            "route": "/providers/show-all?status=active",
+            "is_active": 1
+          },
+          {
+            "id": 255,
+            "title": "Products",
+            "count": 6,
+            "route": "/products/show-all",
+            "is_active": 1
+          },
+          {
+            "id": 72,
+            "title": "New Orders",
+            "count": 1,
+            "route": "/orders/show-all?status=pending",
+            "is_active": 1
+          },
+          {
+            "id": 207,
+            "title": "Accepted Orders",
+            "count": 1,
+            "route": "/orders/show-all?status=preparing",
+            "is_active": 1
+          },
+          {
+            "id": 521,
+            "title": "Orders In The Way To Clients",
+            "count": 1,
+            "route": "/orders/show-all?status=in_the_way",
+            "is_active": 1
+          },
+          {
+            "id": 271,
+            "title": "Delivered Orders",
+            "count": 1,
+            "route": "/orders/show-all?status=delivered",
+            "is_active": 1
+          },
+          {
+            "id": 501,
+            "title": "Finished Orders",
+            "count": 1,
+            "route": "/orders/show-all?status=finished",
+            "is_active": 1
+          },
+          {
+            "id": 756,
+            "title": "Orders Canceled By Clients",
+            "count": 1,
+            "route": "/orders/show-all?status=client_cancel",
+            "is_active": 1
+          },
+          {
+            "id": 808,
+            "title": "Orders Canceled By Providers",
+            "count": 1,
+            "route": "/orders/show-all?status=provider_cancel",
+            "is_active": 1
+          },
+          {
+            "id": 595,
+            "title": "Rejected Orders",
+            "count": 1,
+            "route": "/orders/show-all?status=provider_reject",
+            "is_active": 1
+          },
+          {
+            "id": 864,
+            "title": "Returned Orders",
+            "count": 1,
+            "route": "/orders/show-all?status=returned_orders",
+            "is_active": 1
+          },
+          {
+            "id": 500,
+            "title": "Daily Earnings",
+            "count": null,
+            "route": null,
+            "is_active": 1
+          },
+          {
+            "id": 310,
+            "title": "Weekly Earnings",
+            "count": null,
+            "route": null,
+            "is_active": 1
+          },
+          {
+            "id": 451,
+            "title": "Monthly Earnings",
+            "count": null,
+            "route": null,
+            "is_active": 1
+          },
+          {
+            "id": 804,
+            "title": "Yearly Earnings",
+            "count": null,
+            "route": null,
+            "is_active": 1
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 25,
+            "title": "العملاء",
+            "count": 5,
+            "route": "/users/show-all",
+            "is_active": 1
+          },
+          {
+            "id": 441,
+            "title": "العملاء المفعلون",
+            "count": 4,
+            "route": "/users/show-all?status=active",
+            "is_active": 1
+          },
+          {
+            "id": 423,
+            "title": "مقدموا الخدمات",
+            "count": 4,
+            "route": "/providers/show-all",
+            "is_active": 1
+          },
+          {
+            "id": 171,
+            "title": "مقدموا الخدمات المفعلون",
+            "count": 3,
+            "route": "/providers/show-all?status=active",
+            "is_active": 1
+          },
+          {
+            "id": 62,
+            "title": "المنتجات",
+            "count": 6,
+            "route": "/products/show-all",
+            "is_active": 1
+          },
+          {
+            "id": 904,
+            "title": "الطلبات الجديدة",
+            "count": 1,
+            "route": "/orders/show-all?status=pending",
+            "is_active": 1
+          },
+          {
+            "id": 345,
+            "title": "الطلبات المقبولة",
+            "count": 1,
+            "route": "/orders/show-all?status=preparing",
+            "is_active": 1
+          },
+          {
+            "id": 994,
+            "title": "طلبات في الطريق الى العميل",
+            "count": 1,
+            "route": "/orders/show-all?status=in_the_way",
+            "is_active": 1
+          },
+          {
+            "id": 426,
+            "title": "طلبات تم توصيلها",
+            "count": 1,
+            "route": "/orders/show-all?status=delivered",
+            "is_active": 1
+          },
+          {
+            "id": 795,
+            "title": "طلبات مكتملة",
+            "count": 1,
+            "route": "/orders/show-all?status=finished",
+            "is_active": 1
+          },
+          {
+            "id": 841,
+            "title": "طلبات تم إلغاءها من قبل العميل",
+            "count": 1,
+            "route": "/orders/show-all?status=client_cancel",
+            "is_active": 1
+          },
+          {
+            "id": 316,
+            "title": "طلبات تم إلغاءها من قبل مقدم الخدمة",
+            "count": 1,
+            "route": "/orders/show-all?status=provider_cancel",
+            "is_active": 1
+          },
+          {
+            "id": 725,
+            "title": "طلبات مرفوضة",
+            "count": 1,
+            "route": "/orders/show-all?status=provider_reject",
+            "is_active": 1
+          },
+          {
+            "id": 876,
+            "title": "طلبات حدث عليها إسترجاع",
+            "count": 1,
+            "route": "/orders/show-all?status=returned_orders",
+            "is_active": 1
+          },
+          {
+            "id": 88,
+            "title": "إيرادات يومية",
+            "count": null,
+            "route": null,
+            "is_active": 1
+          },
+          {
+            "id": 887,
+            "title": "إيرادات اسبوعية",
+            "count": null,
+            "route": null,
+            "is_active": 1
+          },
+          {
+            "id": 636,
+            "title": "إيرادات شهرية",
+            "count": null,
+            "route": null,
+            "is_active": 1
+          },
+          {
+            "id": 331,
+            "title": "إيرادات سنوية",
+            "count": null,
+            "route": null,
+            "is_active": 1
+          }
+        ],
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "status": "fail",
+        "message": "قم بتسجيل الدخول أولا",
+        "data": null
+      },
+      "sideEffects": []
+    }
+  ]
+}
