@@ -395,7 +395,10 @@
     {
       "id": "compat:R33",
       "kind": "compat",
-      "evidence": [],
+      "evidence": [
+        "golden:S-051/notifications/notifications",
+        "test:NotificationEndpointTests.The_list_pages_newest_first_and_then_marks_everything_read"
+      ],
       "owner": "S-051",
       "source": "analysis/10-contract-reconciliation.md §7 rule 33",
       "description": "GETs that mutate stay GETs (cart read, notification reads, search, profile, managers active)"
@@ -485,7 +488,10 @@
     {
       "id": "route:DELETE /api/client/delete_all_notifications",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-051/notifications/notifications",
+        "test:NotificationEndpointTests.The_list_pages_newest_first_and_then_marks_everything_read"
+      ],
       "owner": "S-051",
       "source": "Api/Client/Notification/NotificationController@delete_all_notifications",
       "description": "DELETE /api/client/delete_all_notifications behaves as Laravel (all branches)"
@@ -504,7 +510,10 @@
     {
       "id": "route:DELETE /api/client/notifications/{notification}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-051/notifications/notifications",
+        "test:NotificationEndpointTests.The_list_pages_newest_first_and_then_marks_everything_read"
+      ],
       "owner": "S-051",
       "source": "Api/Client/Notification/NotificationController@destroy",
       "description": "DELETE /api/client/notifications/{notification} behaves as Laravel (all branches)"
@@ -843,7 +852,10 @@
     {
       "id": "route:DELETE /api/provider/delete_all_notifications",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-051/notifications/notifications",
+        "test:NotificationEndpointTests.Show_marks_read_and_prints_the_stored_data_as_Laravel"
+      ],
       "owner": "S-051",
       "source": "Api/Provider/Notification/NotificationController@delete_all_notifications",
       "description": "DELETE /api/provider/delete_all_notifications behaves as Laravel (all branches)"
@@ -861,7 +873,10 @@
     {
       "id": "route:DELETE /api/provider/notifications/{notification}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-051/notifications/notifications",
+        "test:NotificationEndpointTests.Show_marks_read_and_prints_the_stored_data_as_Laravel"
+      ],
       "owner": "S-051",
       "source": "Api/Provider/Notification/NotificationController@destroy",
       "description": "DELETE /api/provider/notifications/{notification} behaves as Laravel (all branches)"
@@ -1215,7 +1230,10 @@
     {
       "id": "route:GET /api/client/notifications",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-051/notifications/notifications",
+        "test:NotificationEndpointTests.The_list_pages_newest_first_and_then_marks_everything_read"
+      ],
       "owner": "S-051",
       "source": "Api/Client/Notification/NotificationController@index",
       "description": "GET /api/client/notifications behaves as Laravel (all branches)"
@@ -1223,7 +1241,10 @@
     {
       "id": "route:GET /api/client/notifications/unread_notifications_count",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-051/notifications/notifications",
+        "test:NotificationEndpointTests.The_list_pages_newest_first_and_then_marks_everything_read"
+      ],
       "owner": "S-051",
       "source": "Api/Client/Notification/NotificationController@getUnreadNotificationsCount",
       "description": "GET /api/client/notifications/unread_notifications_count behaves as Laravel (all branches)"
@@ -1231,7 +1252,10 @@
     {
       "id": "route:GET /api/client/notifications/{notification}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-051/notifications/notifications",
+        "test:NotificationEndpointTests.Show_marks_read_and_prints_the_stored_data_as_Laravel"
+      ],
       "owner": "S-051",
       "source": "Api/Client/Notification/NotificationController@show",
       "description": "GET /api/client/notifications/{notification} behaves as Laravel (all branches)"
@@ -2598,7 +2622,10 @@
     {
       "id": "route:GET /api/provider/notifications",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-051/notifications/notifications",
+        "test:NotificationEndpointTests.Show_marks_read_and_prints_the_stored_data_as_Laravel"
+      ],
       "owner": "S-051",
       "source": "Api/Provider/Notification/NotificationController@index",
       "description": "GET /api/provider/notifications behaves as Laravel (all branches)"
@@ -2606,7 +2633,10 @@
     {
       "id": "route:GET /api/provider/notifications/{notification}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-051/notifications/notifications",
+        "test:NotificationEndpointTests.Show_marks_read_and_prints_the_stored_data_as_Laravel"
+      ],
       "owner": "S-051",
       "source": "Api/Provider/Notification/NotificationController@show",
       "description": "GET /api/provider/notifications/{notification} behaves as Laravel (all branches)"

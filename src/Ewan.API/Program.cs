@@ -15,6 +15,7 @@ using Ewan.API.Endpoints.Coupons;
 using Ewan.API.Endpoints.Districts;
 using Ewan.API.Endpoints.Features;
 using Ewan.API.Endpoints.Help;
+using Ewan.API.Endpoints.Notifications;
 using Ewan.API.Endpoints.Orders;
 using Ewan.API.Endpoints.People;
 using Ewan.API.Endpoints.Products;
@@ -79,6 +80,7 @@ app.MapReturns();
 app.MapRatings();
 app.MapWallets();
 app.MapWithdrawals();
+app.MapNotifications();
 app.MapOwnProducts();
 app.MapDashboardProducts();
 
