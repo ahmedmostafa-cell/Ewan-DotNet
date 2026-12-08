@@ -157,7 +157,14 @@ public sealed class WalletEndpointTests(ClientAuthFixture api) : IClassFixture<C
         {
             (status, body) = await api.PostAsync("/api/client/charge", Charge("chg-" + tag + "-max", 60), token);
             status.Should().Be(HttpStatusCode.UnprocessableEntity);
-            body["errors"]!["amount"].Should().NotBeNull();
+            body["errors"]!["amount"]![0]!.GetValue<string>().Should().Be("Maximun charge value is 50");
+
+            // The client's request words the bounds itself; the provider's uses Laravel's default messages.
+            (status, body) = await api.PostAsync("/api/client/charge", Charge("chg-" + tag + "-min", 0), token);
+            body["errors"]!["amount"]![0]!.GetValue<string>().Should().Be("Minimum charge value is 1");
+            (status, body) = await api.PostAsync("/api/provider/charge", Charge("chg-" + tag + "-pmax", 60), token);
+            status.Should().Be(HttpStatusCode.UnprocessableEntity);
+            body["errors"]!["amount"]![0]!.GetValue<string>().Should().NotBe("Maximun charge value is 50");
         }
         finally
         {

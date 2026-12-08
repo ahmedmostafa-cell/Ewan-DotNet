@@ -9,3 +9,10 @@ Scope read: `WalletFeatures.cs`, `WalletEndpoints.cs`, `IAppDb.cs`, `Program.cs`
 | 3 | INFO | E1 (gateway verification of a top-up) still open; each top-up is a `needs_review` payment. | Escalation kept open (as S-043). |
 
 Red demos R1–R6 (`evidence/red/`): each mutation fails its target test; sources restored and rebuilt.
+
+## Findings from the golden replay
+| # | Severity | Finding | Resolution |
+|---|---|---|---|
+| 4 | HIGH | A first top-up printed `balance_before: -0`: .NET decimal subtraction of equal values of different scale (150.50 − 150.5) yields a negative zero, which survives the cast to double and prints as PHP's `-0`. | `OrderMath.Less` (one declaration, unit-tested) for every "balance before" computed by subtraction (top-up, staff credit, order refund). |
+| 5 | MEDIUM | The client's top-up words its bounds itself (`min_charge_value`, `max_charge_value`); the provider's uses the default messages. | `ChargeWallet.AsProvider`; integration test asserts both. |
+| 6 | INFO | Seeds differ in `max_charge` (Laravel 5000, .NET 10000), so golden steps that hit the maximum compare seed data, not behaviour. | Those steps removed from the scenario; the bound is covered by `WalletEndpointTests`. |
