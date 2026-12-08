@@ -1,4 +1,5 @@
 {
+  "reference": true,
   "story": "S-052",
   "routeId": "POST /api/dashboard/notifications",
   "name": "store-push-all",

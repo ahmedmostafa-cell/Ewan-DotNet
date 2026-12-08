@@ -478,20 +478,6 @@
         "Accept": "application/json",
         "Accept-Language": "en"
       }
-    },
-    {
-      "method": "POST",
-      "path": "/api/dashboard/notifications",
-      "headers": {
-        "Accept": "application/json",
-        "Accept-Language": "en",
-        "Authorization": "Bearer {{c1}}"
-      },
-      "json": {
-        "type": "all",
-        "title": "Hello",
-        "body": "Hello all"
-      }
     }
   ],
   "rules": [
