@@ -1,0 +1,1363 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-08",
+    "seed": "full+checkout+media"
+  },
+  "steps": [
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "you are registered successfully",
+        "dev_message": 1111
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "id": 10,
+          "full_name": "Wallet Flow",
+          "email": "chk049@ewan.test",
+          "phone_code": "966",
+          "phone": "512870049",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "is_pay_his_arrears": false,
+          "token": "<jwt>"
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "id": 10,
+          "full_name": "Wallet Flow",
+          "email": "chk049@ewan.test",
+          "phone_code": "966",
+          "phone": "512870049",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "token": "<jwt>",
+          "is_pay_his_arrears": true,
+          "is_allow_notification": true,
+          "categories": [
+            {
+              "id": 1,
+              "name": "Electronics",
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "sub_categories": [
+                {
+                  "id": 2,
+                  "name": "Phones",
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "sub_categories": [],
+                  "name_ar": "جوالات",
+                  "name_en": "Phones"
+                }
+              ],
+              "name_ar": "إلكترونيات",
+              "name_en": "Electronics"
+            }
+          ],
+          "provider_data": {
+            "id": 4,
+            "user_id": 10,
+            "store_name": "Wallet Store",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "email": "chkstore049@ewan.test",
+            "phone_code": "966",
+            "phone": "512880049",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "phone_code": "966",
+              "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+            },
+            "city": {
+              "id": 1,
+              "name": "Riyadh"
+            },
+            "district": {
+              "id": 1,
+              "name": "North Riyadh"
+            },
+            "location_instruction": null,
+            "lat": null,
+            "lng": null,
+            "location_description": null,
+            "categories": [
+              {
+                "id": 1,
+                "name": "Electronics",
+                "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                "sub_categories": [
+                  {
+                    "id": 2,
+                    "name": "Phones",
+                    "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                    "sub_categories": [],
+                    "name_ar": "جوالات",
+                    "name_en": "Phones"
+                  }
+                ],
+                "name_ar": "إلكترونيات",
+                "name_en": "Electronics"
+              }
+            ],
+            "is_open": true,
+            "is_pay_his_arrears": true
+          }
+        },
+        "message": "you are registered successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "message": "you are registered successfully",
+        "dev_message": 1111
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "id": 11,
+          "full_name": "Buyer 1",
+          "email": "buyer0491@ewan.test",
+          "phone_code": "966",
+          "phone": "512360049",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "token": "<jwt>",
+          "is_allow_notification": true
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": {
+          "id": 4,
+          "name": "Main",
+          "full_name": "Home",
+          "phone_code": "966",
+          "phone": "512360049",
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "phone_code": "966",
+            "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+          },
+          "city": {
+            "id": 1,
+            "name": "Riyadh"
+          },
+          "lat": 24.71234567,
+          "lng": 46.6,
+          "location_description": "Olaya",
+          "desc": null,
+          "postal_code": "11564",
+          "is_default": true
+        },
+        "status": "success",
+        "message": "added successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": [],
+        "balance": 0,
+        "currency": "SAR"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "transaction_id": [
+            "The حقل رقم عملية الدفع field is required."
+          ],
+          "amount": [
+            "The مقدار المال  field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "amount": [
+            "أقل قيمة للشحن هي 1"
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "amount": [
+            "The مقدار المال  must be a number."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "status": "success",
+        "message": "Charge wallet successfully",
+        "data": {
+          "id": 4,
+          "balance_before": 0,
+          "balance_after": 150.5,
+          "amount": 150.5,
+          "type": "charge",
+          "object": {
+            "key": "user",
+            "key_data": {
+              "id": 11,
+              "full_name": "Buyer 1",
+              "phone_code": "966",
+              "phone": "512360049",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            }
+          },
+          "currency": "SAR",
+          "create_at": "2026-12-08",
+          "create_time": "09:14 am"
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "status": "success",
+        "message": "تم الشحن بنجاح",
+        "data": {
+          "id": 5,
+          "balance_before": 150.5,
+          "balance_after": 170.5,
+          "amount": 20,
+          "type": "charge",
+          "object": {
+            "key": "user",
+            "key_data": {
+              "id": 11,
+              "full_name": "Buyer 1",
+              "phone_code": "966",
+              "phone": "512360049",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            }
+          },
+          "currency": "ر.س",
+          "create_at": "2026-12-08",
+          "create_time": "09:14 am"
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "status": "fail",
+        "message": "قم بتسجيل الدخول أولا",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": [
+          {
+            "id": 5,
+            "balance_before": 150.5,
+            "balance_after": 170.5,
+            "amount": 20,
+            "type": "charge",
+            "object": {
+              "key": "user",
+              "key_data": {
+                "id": 11,
+                "full_name": "Buyer 1",
+                "phone_code": "966",
+                "phone": "512360049",
+                "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+              }
+            },
+            "currency": "SAR",
+            "create_at": "2026-12-08",
+            "create_time": "09:14 am"
+          },
+          {
+            "id": 4,
+            "balance_before": 0,
+            "balance_after": 150.5,
+            "amount": 150.5,
+            "type": "charge",
+            "object": {
+              "key": "user",
+              "key_data": {
+                "id": 11,
+                "full_name": "Buyer 1",
+                "phone_code": "966",
+                "phone": "512360049",
+                "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+              }
+            },
+            "currency": "SAR",
+            "create_at": "2026-12-08",
+            "create_time": "09:14 am"
+          }
+        ],
+        "balance": 170.5,
+        "currency": "SAR"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": [
+          {
+            "id": 5,
+            "balance_before": 150.5,
+            "balance_after": 170.5,
+            "amount": 20,
+            "type": "charge",
+            "object": {
+              "key": "user",
+              "key_data": {
+                "id": 11,
+                "full_name": "Buyer 1",
+                "phone_code": "966",
+                "phone": "512360049",
+                "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+              }
+            },
+            "currency": "ر.س",
+            "create_at": "2026-12-08",
+            "create_time": "09:14 am"
+          },
+          {
+            "id": 4,
+            "balance_before": 0,
+            "balance_after": 150.5,
+            "amount": 150.5,
+            "type": "charge",
+            "object": {
+              "key": "user",
+              "key_data": {
+                "id": 11,
+                "full_name": "Buyer 1",
+                "phone_code": "966",
+                "phone": "512360049",
+                "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+              }
+            },
+            "currency": "ر.س",
+            "create_at": "2026-12-08",
+            "create_time": "09:14 am"
+          }
+        ],
+        "balance": 170.5,
+        "currency": "ر.س"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "50"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": [
+          {
+            "id": 5,
+            "balance_before": 150.5,
+            "balance_after": 170.5,
+            "amount": 20,
+            "type": "charge",
+            "object": {
+              "key": "user",
+              "key_data": {
+                "id": 11,
+                "full_name": "Buyer 1",
+                "phone_code": "966",
+                "phone": "512360049",
+                "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+              }
+            },
+            "currency": "SAR",
+            "create_at": "2026-12-08",
+            "create_time": "09:14 am"
+          },
+          {
+            "id": 4,
+            "balance_before": 0,
+            "balance_after": 150.5,
+            "amount": 150.5,
+            "type": "charge",
+            "object": {
+              "key": "user",
+              "key_data": {
+                "id": 11,
+                "full_name": "Buyer 1",
+                "phone_code": "966",
+                "phone": "512360049",
+                "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+              }
+            },
+            "currency": "SAR",
+            "create_at": "2026-12-08",
+            "create_time": "09:14 am"
+          }
+        ]
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "49"
+      },
+      "body": {
+        "status": "fail",
+        "message": "There is not enough balance to withdraw",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "48"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لا يوجد رصيد كافي للسحب",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "47"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "amount": [
+            "The مقدار المال  field is required."
+          ],
+          "iban": [
+            "The ايبان field is required."
+          ],
+          "bank_name": [
+            "The اسم البنك field is required."
+          ],
+          "account_number": [
+            "The رقم الحساب field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "46"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "iban": [
+            "The ايبان format is invalid.",
+            "The ايبان must be at least 15 characters."
+          ],
+          "bank_name": [
+            "The اسم البنك must not be greater than 225 characters."
+          ],
+          "account_number": [
+            "The رقم الحساب must be at least 9 characters."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "45"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "amount": [
+            "يجب أن تكون قيمة   مساوية أو أكبر من 1."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "44"
+      },
+      "body": {
+        "status": "success",
+        "message": "Wait for the withdrawal confirmation",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "43"
+      },
+      "body": {
+        "status": "fail",
+        "message": " لديك طلب سحب آخر قيد الإنتظار ,برجاء إنتظار رد المسئول عليه",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "42"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": [
+          {
+            "id": 5,
+            "balance_before": 150.5,
+            "balance_after": 170.5,
+            "amount": 20,
+            "type": "charge",
+            "object": {
+              "key": "user",
+              "key_data": {
+                "id": 11,
+                "full_name": "Buyer 1",
+                "phone_code": "966",
+                "phone": "512360049",
+                "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+              }
+            },
+            "currency": "ر.س",
+            "create_at": "2026-12-08",
+            "create_time": "09:14 am"
+          },
+          {
+            "id": 4,
+            "balance_before": 0,
+            "balance_after": 150.5,
+            "amount": 150.5,
+            "type": "charge",
+            "object": {
+              "key": "user",
+              "key_data": {
+                "id": 11,
+                "full_name": "Buyer 1",
+                "phone_code": "966",
+                "phone": "512360049",
+                "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+              }
+            },
+            "currency": "ر.س",
+            "create_at": "2026-12-08",
+            "create_time": "09:14 am"
+          }
+        ]
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": [],
+        "balance": 0,
+        "currency": "SAR"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "transaction_id": [
+            "The حقل رقم عملية الدفع field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "status": "success",
+        "message": "Charge wallet successfully",
+        "data": {
+          "id": 6,
+          "balance_before": 0,
+          "balance_after": 300,
+          "amount": 300,
+          "type": "charge",
+          "object": {
+            "key": "user",
+            "key_data": {
+              "id": 10,
+              "full_name": "Wallet Flow",
+              "phone_code": "966",
+              "phone": "512870049",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+            }
+          },
+          "currency": "SAR",
+          "create_at": "2026-12-08",
+          "create_time": "09:14 am"
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": [
+          {
+            "id": 6,
+            "balance_before": 0,
+            "balance_after": 300,
+            "amount": 300,
+            "type": "charge",
+            "object": {
+              "key": "user",
+              "key_data": {
+                "id": 10,
+                "full_name": "Wallet Flow",
+                "phone_code": "966",
+                "phone": "512870049",
+                "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+              }
+            },
+            "currency": "ر.س",
+            "create_at": "2026-12-08",
+            "create_time": "09:14 am"
+          }
+        ],
+        "balance": 300,
+        "currency": "ر.س"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": [
+          {
+            "id": 6,
+            "balance_before": 0,
+            "balance_after": 300,
+            "amount": 300,
+            "type": "charge",
+            "object": {
+              "key": "user",
+              "key_data": {
+                "id": 10,
+                "full_name": "Wallet Flow",
+                "phone_code": "966",
+                "phone": "512870049",
+                "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+              }
+            },
+            "currency": "SAR",
+            "create_at": "2026-12-08",
+            "create_time": "09:14 am"
+          }
+        ]
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "status": "fail",
+        "message": "There is not enough balance to withdraw",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "iban": [
+            "The ايبان field is required."
+          ],
+          "bank_name": [
+            "The اسم البنك field is required."
+          ],
+          "account_number": [
+            "The رقم الحساب field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "status": "success",
+        "message": "Wait for the withdrawal confirmation",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "50"
+      },
+      "body": {
+        "status": "fail",
+        "message": " لديك طلب سحب آخر قيد الإنتظار ,برجاء إنتظار رد المسئول عليه",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "balance": 170.5,
+          "transactions": [
+            {
+              "id": 4,
+              "balance_before": 0,
+              "balance_after": 150.5,
+              "amount": 150.5,
+              "type": "charge",
+              "bank_data": null,
+              "order": null,
+              "transaction_id": "chg_049_a",
+              "create_at": "2026-12-08"
+            },
+            {
+              "id": 5,
+              "balance_before": 150.5,
+              "balance_after": 170.5,
+              "amount": 20,
+              "type": "charge",
+              "bank_data": null,
+              "order": null,
+              "transaction_id": "chg_049_b",
+              "create_at": "2026-12-08"
+            }
+          ]
+        },
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "balance": 300,
+          "transactions": [
+            {
+              "id": 6,
+              "balance_before": 0,
+              "balance_after": 300,
+              "amount": 300,
+              "type": "charge",
+              "bank_data": null,
+              "order": null,
+              "transaction_id": "chg_049_p",
+              "create_at": "2026-12-08"
+            }
+          ]
+        },
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "balance": 170.5,
+          "transactions": []
+        },
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "type": [
+            "The device type field is required."
+          ],
+          "amount": [
+            "The مقدار المال  field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "type": [
+            "النوع غير موجود."
+          ],
+          "amount": [
+            "يجب أن تكون قيمة   مساوية أو أكبر من 1."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "data": null,
+        "status": "fail",
+        "message": "User balance is not enough"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "50"
+      },
+      "body": {
+        "data": null,
+        "status": "success",
+        "message": "تم السحب بنجاح"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "49"
+      },
+      "body": {
+        "data": null,
+        "status": "success",
+        "message": "wallet charged successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "48"
+      },
+      "body": {
+        "status": "success",
+        "data": {
+          "balance": 185.25,
+          "transactions": [
+            {
+              "id": 7,
+              "balance_before": 170.5,
+              "balance_after": 160.25,
+              "amount": 10.25,
+              "type": "withdrawal",
+              "bank_data": "[]",
+              "order": null,
+              "transaction_id": null,
+              "create_at": "2026-12-08"
+            },
+            {
+              "id": 8,
+              "balance_before": 160.25,
+              "balance_after": 185.25,
+              "amount": 25,
+              "type": "charge",
+              "bank_data": null,
+              "order": null,
+              "transaction_id": null,
+              "create_at": "2026-12-08"
+            },
+            {
+              "id": 4,
+              "balance_before": 0,
+              "balance_after": 150.5,
+              "amount": 150.5,
+              "type": "charge",
+              "bank_data": null,
+              "order": null,
+              "transaction_id": "chg_049_a",
+              "create_at": "2026-12-08"
+            },
+            {
+              "id": 5,
+              "balance_before": 150.5,
+              "balance_after": 170.5,
+              "amount": 20,
+              "type": "charge",
+              "bank_data": null,
+              "order": null,
+              "transaction_id": "chg_049_b",
+              "create_at": "2026-12-08"
+            }
+          ]
+        },
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "41"
+      },
+      "body": {
+        "status": "success",
+        "message": "",
+        "data": [
+          {
+            "id": 8,
+            "balance_before": 160.25,
+            "balance_after": 185.25,
+            "amount": 25,
+            "type": "charge",
+            "object": {
+              "key": "user",
+              "key_data": {
+                "id": 11,
+                "full_name": "Buyer 1",
+                "phone_code": "966",
+                "phone": "512360049",
+                "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+              }
+            },
+            "currency": "SAR",
+            "create_at": "2026-12-08",
+            "create_time": "09:14 am"
+          },
+          {
+            "id": 7,
+            "balance_before": 170.5,
+            "balance_after": 160.25,
+            "amount": 10.25,
+            "type": "withdrawal",
+            "object": {
+              "key": "user",
+              "key_data": {
+                "id": 11,
+                "full_name": "Buyer 1",
+                "phone_code": "966",
+                "phone": "512360049",
+                "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+              }
+            },
+            "currency": "SAR",
+            "create_at": "2026-12-08",
+            "create_time": "09:14 am"
+          },
+          {
+            "id": 5,
+            "balance_before": 150.5,
+            "balance_after": 170.5,
+            "amount": 20,
+            "type": "charge",
+            "object": {
+              "key": "user",
+              "key_data": {
+                "id": 11,
+                "full_name": "Buyer 1",
+                "phone_code": "966",
+                "phone": "512360049",
+                "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+              }
+            },
+            "currency": "SAR",
+            "create_at": "2026-12-08",
+            "create_time": "09:14 am"
+          },
+          {
+            "id": 4,
+            "balance_before": 0,
+            "balance_after": 150.5,
+            "amount": 150.5,
+            "type": "charge",
+            "object": {
+              "key": "user",
+              "key_data": {
+                "id": 11,
+                "full_name": "Buyer 1",
+                "phone_code": "966",
+                "phone": "512360049",
+                "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+              }
+            },
+            "currency": "SAR",
+            "create_at": "2026-12-08",
+            "create_time": "09:14 am"
+          }
+        ],
+        "balance": 185.25,
+        "currency": "SAR"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "status": "fail",
+        "message": "قم بتسجيل الدخول أولا",
+        "data": null
+      },
+      "sideEffects": []
+    }
+  ]
+}
