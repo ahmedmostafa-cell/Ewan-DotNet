@@ -833,7 +833,9 @@
     {
       "id": "route:DELETE /api/dashboard/withdrawals/{withdrawal}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "test:WithdrawalEndpointTests.The_dashboard_lists_requests_newest_first_by_status_and_shows_one"
+      ],
       "owner": "S-050",
       "source": "Api/Dashboard/Wallet/WithdrawalController@destroy",
       "description": "DELETE /api/dashboard/withdrawals/{withdrawal} behaves as Laravel (all branches)"
@@ -2415,7 +2417,10 @@
     {
       "id": "route:GET /api/dashboard/withdrawals",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-050/withdrawals/withdrawals",
+        "test:WithdrawalEndpointTests.The_dashboard_lists_requests_newest_first_by_status_and_shows_one"
+      ],
       "owner": "S-050",
       "source": "Api/Dashboard/Wallet/WithdrawalController@index",
       "description": "GET /api/dashboard/withdrawals behaves as Laravel (all branches)"
@@ -2423,7 +2428,10 @@
     {
       "id": "route:GET /api/dashboard/withdrawals/{withdrawal}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-050/withdrawals/withdrawals",
+        "test:WithdrawalEndpointTests.The_dashboard_lists_requests_newest_first_by_status_and_shows_one"
+      ],
       "owner": "S-050",
       "source": "Api/Dashboard/Wallet/WithdrawalController@show",
       "description": "GET /api/dashboard/withdrawals/{withdrawal} behaves as Laravel (all branches)"
@@ -3354,7 +3362,10 @@
     {
       "id": "route:POST /api/dashboard/change_status/{Withdrawal_request_id}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-050/withdrawals/withdrawals",
+        "test:WithdrawalEndpointTests.Acceptance_debits_once_within_the_balance_and_rejection_keeps_the_reason"
+      ],
       "owner": "S-050",
       "source": "Api/Dashboard/Wallet/WithdrawalController@changeStatus",
       "description": "POST /api/dashboard/change_status/{Withdrawal_request_id} behaves as Laravel (all branches)"
@@ -3684,7 +3695,9 @@
     {
       "id": "route:POST /api/dashboard/withdrawals",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "test:WithdrawalEndpointTests.The_dashboard_lists_requests_newest_first_by_status_and_shows_one"
+      ],
       "owner": "S-050",
       "source": "Api/Dashboard/Wallet/WithdrawalController@store",
       "description": "POST /api/dashboard/withdrawals behaves as Laravel (all branches)"
@@ -4383,7 +4396,9 @@
     {
       "id": "route:PUT /api/dashboard/withdrawals/{withdrawal}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "test:WithdrawalEndpointTests.The_dashboard_lists_requests_newest_first_by_status_and_shows_one"
+      ],
       "owner": "S-050",
       "source": "Api/Dashboard/Wallet/WithdrawalController@update",
       "description": "PUT /api/dashboard/withdrawals/{withdrawal} behaves as Laravel (all branches)"
