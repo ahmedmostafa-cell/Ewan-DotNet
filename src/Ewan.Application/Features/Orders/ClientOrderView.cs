@@ -82,10 +82,10 @@ internal static class ClientOrderLoader
 
     private static async Task<ClientOrderReturn?> ReturnAsync(IAppDb db, long orderId, IReadOnlyList<ClientOrderLine> lines, CancellationToken cancellationToken)
     {
-        var found = await db.Returns.AsNoTracking().Include(r => r.Items).Include(r => r.Images).FirstOrDefaultAsync(r => r.OrderId == orderId, cancellationToken)
+        var found = await db.Returns.AsNoTracking().Include(r => r.Items.OrderBy(i => i.Id)).Include(r => r.Images.OrderBy(i => i.Sort).ThenBy(i => i.Id)).FirstOrDefaultAsync(r => r.OrderId == orderId, cancellationToken)
             .ConfigureAwait(false);
         return found is null ? null : new ClientOrderReturn(found,
-            found.Items.OrderBy(i => i.Id).Select(i => new ClientReturnLine(i, lines.Single(l => l.Item.Id == i.OrderItemId))).ToList(),
-            found.Images.OrderBy(i => i.Sort).ThenBy(i => i.Id).ToList());
+            found.Items.Select(i => new ClientReturnLine(i, lines.Single(l => l.Item.Id == i.OrderItemId))).ToList(),
+            found.Images.ToList());
     }
 }
