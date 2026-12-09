@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using Ewan.Application.Features.Auth;
 using Ewan.Application.Features.Common;
 using Ewan.Application.Features.Content;
 using Ewan.Application.Persistence;
@@ -46,7 +47,9 @@ public sealed class HelpHandlers(IAppDb db, ISettings settings) :
         [
             new("full_name", $"{required}|string|between:2,250"),
             new("phone_code", "nullable|exists:countries,phone_code"),
-            new("phone", $"{required}|numeric|digits_between:10,23"),
+            // Q-01: Laravel's 10–23 refused 9-digit Saudi numbers (QC F104). A contact phone is not an account phone and no
+            // app sends phone_code with it, so the bound is the 8–23 the rest of the API uses.
+            new("phone", $"{required}|numeric|{PhoneDigits.AnyCountry}"),
             new("email", "nullable|email"),
             new("title", "nullable|string|between:2,250"),
             new("content", "required|string|between:2,10000"),

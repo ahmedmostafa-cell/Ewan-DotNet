@@ -439,7 +439,11 @@ public sealed class ProviderAuthHandlers(IAppDb db, ISmsSender sms, ISettings se
         ArgumentNullException.ThrowIfNull(request);
         var (input, phone, phoneCode) = await PhoneRequestAsync(request.Input, cancellationToken).ConfigureAwait(false);
         var verified = await OwnerVerifiedAsync(phone, phoneCode, cancellationToken).ConfigureAwait(false);
-        await ValidateCodeRequestAsync(input, verified, phone, phoneCode, "required|numeric|digits_between:10,23|exists:users,phone", null, request.Locale, cancellationToken)
+
+        // Q-01: Laravel's 10–23 refused every 9-digit Saudi number, so a Saudi provider could never finish a reset (QC
+        // F200); the phone takes sign-up's rule, the country's digit count.
+        var phoneDigits = await PhoneDigits.ByCountryLimitAsync(db, phoneCode, cancellationToken).ConfigureAwait(false);
+        await ValidateCodeRequestAsync(input, verified, phone, phoneCode, $"required|numeric|{phoneDigits}|exists:users,phone", null, request.Locale, cancellationToken)
             .ConfigureAwait(false);
 
         // exists:users,phone,phone_code,<code> above guarantees this account.

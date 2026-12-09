@@ -255,7 +255,7 @@
       },
       "json": {
         "phone": "05128100333",
-        "phone_code": "966"
+        "phone_code": "20"
       }
     },
     {
@@ -268,7 +268,7 @@
       },
       "json": {
         "phone": "5128100333",
-        "phone_code": "966",
+        "phone_code": "20",
         "code": "2222"
       }
     },
@@ -282,7 +282,7 @@
       },
       "json": {
         "phone": "5128100333",
-        "phone_code": "966",
+        "phone_code": "20",
         "code": "1111"
       }
     },

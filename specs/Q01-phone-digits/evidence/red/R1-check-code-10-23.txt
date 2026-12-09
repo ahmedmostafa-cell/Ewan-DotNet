@@ -1,0 +1,21 @@
+# Red demo R1-check-code-10-23: src/Ewan.Application/Features/Auth/ProviderAuthFeatures.cs
+# mutation: '$"required|numeric|{phoneDigits}|exists:users,phone"' -> '"required|numeric|digits_between:10,23|exists:users,phone"'
+@@ -443,7 +443,7 @@
+         // Q-01: Laravel's 10–23 refused every 9-digit Saudi number, so a Saudi provider could never finish a reset (QC
+         // F200); the phone takes sign-up's rule, the country's digit count.
+         var phoneDigits = await PhoneDigits.ByCountryLimitAsync(db, phoneCode, cancellationToken).ConfigureAwait(false);
+-        await ValidateCodeRequestAsync(input, verified, phone, phoneCode, $"required|numeric|{phoneDigits}|exists:users,phone", null, request.Locale, cancellationToken)
++        await ValidateCodeRequestAsync(input, verified, phone, phoneCode, "required|numeric|digits_between:10,23|exists:users,phone", null, request.Locale, cancellationToken)
+             .ConfigureAwait(false);
+ 
+         // exists:users,phone,phone_code,<code> above guarantees this account.
+
+failed Ewan.IntegrationTests.Account.PhoneDigitRuleTests.Provider_check_code_uses_the_8_to_23_bound_for_a_country_without_a_digit_count (489ms)
+  Expected ok to be HttpStatusCode.OK {value: 200} because {"message":"The given data was invalid.","errors":{"phone":["The phone must be between 10 and 23 digits."]}}, but found HttpStatusCode.UnprocessableEntity {value: 422}.
+failed Ewan.IntegrationTests.Account.PhoneDigitRuleTests.Provider_password_reset_finishes_for_a_nine_digit_saudi_phone (182ms)
+  Expected checkStatus to be HttpStatusCode.OK {value: 200} because {"message":"The given data was invalid.","errors":{"phone":["The phone must be between 10 and 23 digits."]}}, but found HttpStatusCode.UnprocessableEntity {value: 422}.
+failed Ewan.IntegrationTests.Account.PhoneDigitRuleTests.Provider_check_code_refuses_a_phone_off_the_countrys_digit_count (138ms)
+  Expected status to be HttpStatusCode.UnprocessableEntity {value: 422}, but found HttpStatusCode.OK {value: 200}.
+  total: 9
+  failed: 3
+  succeeded: 6

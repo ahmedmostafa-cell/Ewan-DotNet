@@ -1,0 +1,21 @@
+# Red demo R2-phone-change-10-23: src/Ewan.Application/Features/Account/ClientAccountFeatures.cs
+# mutation: '[new("phone", phoneRule),' -> '[new("phone", "required|digits_between:10,23"),'
+@@ -238,7 +238,7 @@
+         var input = new OverlayValidationData(raw, overlay);
+         var phoneRule = "required|numeric|" + PhoneDigits.ByCountry(input.Value("phone_code") is { } code ? PhpInput.Text(code) : null);
+         await LaravelValidator.ValidateAsync(input,
+-            [new("phone", phoneRule), new("phone_code", "required|exists:countries,phone_code"), .. extra],
++            [new("phone", "required|digits_between:10,23"), new("phone_code", "required|exists:countries,phone_code"), .. extra],
+             locale, cancellationToken,
+             exists: (_, value, _, ct) => db.Countries.AnyAsync(c => c.PhoneCode == PhpInput.Text(value), ct)).ConfigureAwait(false);
+         return (input, PhpInput.Text(input.Value("phone")), PhpInput.Text(input.Value("phone_code")));
+
+failed Ewan.IntegrationTests.Account.PhoneDigitRuleTests.Phone_change_accepts_a_nine_digit_saudi_phone(accountType: "provider") (650ms)
+  Expected added to be HttpStatusCode.OK {value: 200} because {"message":"The given data was invalid.","errors":{"phone":["The phone must be between 10 and 23 digits."]}}, but found HttpStatusCode.UnprocessableEntity {value: 422}.
+failed Ewan.IntegrationTests.Account.PhoneDigitRuleTests.Phone_change_accepts_a_nine_digit_saudi_phone(accountType: "client") (317ms)
+  Expected added to be HttpStatusCode.OK {value: 200} because {"message":"The given data was invalid.","errors":{"phone":["The phone must be between 10 and 23 digits."]}}, but found HttpStatusCode.UnprocessableEntity {value: 422}.
+failed Ewan.IntegrationTests.Account.PhoneDigitRuleTests.Phone_change_refuses_numbers_the_country_does_not_allow (297ms)
+  Expected status to be HttpStatusCode.UnprocessableEntity {value: 422} because 5120001141, but found HttpStatusCode.OK {value: 200}.
+  total: 9
+  failed: 3
+  succeeded: 6
