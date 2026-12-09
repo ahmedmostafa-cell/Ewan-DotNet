@@ -3450,6 +3450,11 @@ namespace Ewan.Infrastructure.Data.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("slider_id");
 
+                    b.Property<string>("Slug")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)")
+                        .HasColumnName("slug");
+
                     b.Property<string>("Title")
                         .HasMaxLength(255)
                         .HasColumnType("varchar(255)")

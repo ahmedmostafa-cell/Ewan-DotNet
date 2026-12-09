@@ -51,6 +51,9 @@ public class SliderTranslation : Translation
 
     public string? Desc { get; set; }
 
+    /// <summary>Laravel's translated <c>slug</c> (S-021: the dashboard sends, searches and prints it).</summary>
+    public string? Slug { get; set; }
+
     public string? ImageFile { get; set; }
 }
 

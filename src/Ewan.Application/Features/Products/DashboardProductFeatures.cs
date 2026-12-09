@@ -30,6 +30,9 @@ public sealed record DashboardCategoryProducts(string Id) : IRequest<DashboardPr
 
 public sealed record FindDashboardProduct(string Id) : IRequest<DashboardProductPage>;
 
+/// <summary><c>Product::whereIn('id', $ids)-&gt;get()</c> (S-021 slider products): the live ones among the ids, by id.</summary>
+public sealed record DashboardProductsByIds(IReadOnlyList<long> Ids) : IRequest<DashboardProductPage>;
+
 /// <summary>Store (<see cref="Id"/> null) or update; <see cref="V2"/> is <c>V2/Dashboard/Product/ProductController</c> (S-037).</summary>
 public sealed record SaveDashboardProduct(string? Id, IValidationData Input, string Locale, bool V2 = false) : IRequest<DashboardProductSaved>;
 
@@ -72,6 +75,7 @@ public sealed class DashboardProductHandlers(IAppDb db, LaravelUploads uploads, 
     IRequestHandler<DashboardProductsAll, DashboardProductPage>,
     IRequestHandler<DashboardCategoryProducts, DashboardProductPage>,
     IRequestHandler<FindDashboardProduct, DashboardProductPage>,
+    IRequestHandler<DashboardProductsByIds, DashboardProductPage>,
     IRequestHandler<SaveDashboardProduct, DashboardProductSaved>,
     IRequestHandler<DeleteDashboardProduct, Unit>,
     IRequestHandler<DeleteDashboardProductImage, Unit>,
@@ -233,6 +237,15 @@ public sealed class DashboardProductHandlers(IAppDb db, LaravelUploads uploads, 
         }
 
         return await OneAsync(id, cancellationToken).ConfigureAwait(false);
+    }
+
+    public async ValueTask<DashboardProductPage> Handle(DashboardProductsByIds request, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        var ids = await db.Products.AsNoTracking().Where(p => request.Ids.Contains(p.Id)).OrderBy(p => p.Id).Select(p => p.Id)
+            .ToListAsync(cancellationToken).ConfigureAwait(false);
+        var catalog = await CatalogData.LoadAsync(db, cancellationToken).ConfigureAwait(false);
+        return await PageAsync(catalog, ids, ids.Count, 1, cancellationToken).ConfigureAwait(false);
     }
 
     public async ValueTask<DashboardProductSaved> Handle(SaveDashboardProduct request, CancellationToken cancellationToken)
