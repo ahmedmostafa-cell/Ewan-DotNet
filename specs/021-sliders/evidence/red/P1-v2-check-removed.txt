@@ -1,0 +1,11 @@
+failed Ewan.IntegrationTests.Sliders.SliderEndpointTests.V2_refuses_products_that_are_not_verified_and_updates_with_the_store_rules (3s 279ms)
+  from D:\Ewan-DotNet\Ewan-DotNet-p40\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Expected refused.Status to be HttpStatusCode.UnprocessableEntity {value: 422}, but found HttpStatusCode.Created {value: 201}.
+    at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at AwesomeAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)
+--
+  total: 1
+  failed: 1
+  succeeded: 0
+  skipped: 0
+  duration: 1m 15s 423ms

@@ -1,0 +1,14 @@
+failed Ewan.IntegrationTests.Sliders.SliderEndpointTests.Slider_routes_need_staff_with_the_slider_permission(method: "PUT", path: "/api/v2/dashboard/slider/1") (2s 688ms)
+  from D:\Ewan-DotNet\Ewan-DotNet-p40\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Expected (api.SendJsonAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.UnprocessableEntity {value: 422}.
+    at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at AwesomeAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)
+--
+failed Ewan.IntegrationTests.Sliders.SliderEndpointTests.Slider_routes_need_staff_with_the_slider_permission(method: "GET", path: "/api/dashboard/slider/1") (326ms)
+  from D:\Ewan-DotNet\Ewan-DotNet-p40\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Expected (api.SendJsonAsync(new HttpMethod(method), path, api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.OK {value: 200}.
+    at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at AwesomeAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)
+--
+failed Ewan.IntegrationTests.Sliders.SliderEndpointTests.Slider_routes_need_staff_with_the_slider_permission(method: "DELETE", path: "/api/dashboard/slider/1") (78ms)
+  from D:\Ewan-DotNet\Ewan-DotNet-p40\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)

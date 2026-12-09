@@ -1,0 +1,11 @@
+failed Ewan.IntegrationTests.Sliders.SliderEndpointTests.Update_switches_the_target_keeps_its_own_ordering_and_replaces_images (3s 426ms)
+  from D:\Ewan-DotNet\Ewan-DotNet-p40\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Expected provider.Status to be HttpStatusCode.OK {value: 200} because {"message":"The given data was invalid.","errors":{"ordering":["The \u062D\u0642\u0644 \u0627\u0644\u062A\u0631\u062A\u064A\u0628 has already been taken."]}}, but found HttpStatusCode.UnprocessableEntity {value: 422}.
+    at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at AwesomeAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)
+--
+  total: 1
+  failed: 1
+  succeeded: 0
+  skipped: 0
+  duration: 1m 18s 508ms

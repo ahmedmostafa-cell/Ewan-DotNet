@@ -333,7 +333,7 @@ public static class ClientCatalogEndpoints
         return Php.Obj(
             ("id", slider.Id),
             ("name", CountryResources.Nullable(text.Name)),
-            ("image", text.ImageFile is { } file ? disk.Url("images/sliders/" + file, root) : root + "/dashboardAssets/global/images/cover/consult-cover2.jpg"),
+            ("image", Sliders.SliderEndpoints.Image(text.ImageFile, root, disk)),
             ("category_id", slider.Category?.Id),
             ("category_name", slider.Category?.Text(locale).Name),
             ("provider", slider.Store is { } store ? Store(store, root, disk) : null));

@@ -1,0 +1,789 @@
+{
+  "metadata": {
+    "source": "laravel",
+    "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
+    "mySqlVersion": "8.0.46",
+    "recordedAtUtc": "2026-12-09",
+    "seed": "full"
+  },
+  "steps": [
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 3,
+            "ordering": 3,
+            "name": "Clothes",
+            "desc": null,
+            "slug": "s3",
+            "is_active": false,
+            "image": "http://ewan.test/dashboardAssets/global/images/cover/consult-cover2.jpg",
+            "category_id": {
+              "id": 3,
+              "is_active": true,
+              "provider_add_product": true,
+              "have_size": true,
+              "have_color": true,
+              "parent": null,
+              "ordering": 2,
+              "label": "Clothes",
+              "slug": "clothes",
+              "desc": null,
+              "tag": null,
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 1,
+              "count_of_products": 0
+            },
+            "type": "category",
+            "provider": null,
+            "created_at": "2025-03-01"
+          },
+          {
+            "id": 2,
+            "ordering": 2,
+            "name": "Electronics",
+            "desc": null,
+            "slug": "s2",
+            "is_active": true,
+            "image": "http://ewan.test/dashboardAssets/global/images/cover/consult-cover2.jpg",
+            "category_id": {
+              "id": 1,
+              "is_active": true,
+              "provider_add_product": true,
+              "have_size": false,
+              "have_color": true,
+              "parent": null,
+              "ordering": 1,
+              "label": "Electronics",
+              "slug": "electronics",
+              "desc": null,
+              "tag": null,
+              "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+              "count_of_children": 1,
+              "count_of_products": 0
+            },
+            "type": "category",
+            "provider": null,
+            "created_at": "2025-03-01"
+          },
+          {
+            "id": 1,
+            "ordering": 1,
+            "name": "Store deals",
+            "desc": null,
+            "slug": "s1",
+            "is_active": true,
+            "image": "http://ewan.test/dashboardAssets/global/images/cover/consult-cover2.jpg",
+            "category_id": null,
+            "type": "provider",
+            "provider": {
+              "id": 5,
+              "full_name": "Store One Owner",
+              "email": "store1@ewan.test",
+              "phone_code": "966",
+              "phone": "500000005",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "number_of_orders": 9,
+              "user_type": "provider",
+              "is_active": true,
+              "country": {
+                "id": 1,
+                "name": "Saudi Arabia",
+                "nationality": "Saudi",
+                "currency": "SAR",
+                "slug": "saudi",
+                "continent": "asia",
+                "phone_code": "966",
+                "phone_number_limit": 9,
+                "short_name": "SA",
+                "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+                "created_at": "2025-01-01"
+              }
+            },
+            "created_at": "2025-03-01"
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/slider?page=1",
+          "last": "http://ewan.test/api/dashboard/slider?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/slider?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/slider",
+          "per_page": 15,
+          "to": 3,
+          "total": 3
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
+        "data": [],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/slider?page=1",
+          "last": "http://ewan.test/api/dashboard/slider?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": null,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/slider?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/slider",
+          "per_page": 15,
+          "to": null,
+          "total": 0
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "57"
+      },
+      "body": {
+        "data": [],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/slider?page=1",
+          "last": "http://ewan.test/api/dashboard/slider?page=1",
+          "prev": "http://ewan.test/api/dashboard/slider?page=1",
+          "next": null
+        },
+        "meta": {
+          "current_page": 2,
+          "from": null,
+          "last_page": 1,
+          "links": [
+            {
+              "url": "http://ewan.test/api/dashboard/slider?page=1",
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/slider?page=1",
+              "label": "1",
+              "active": false
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/slider",
+          "per_page": 15,
+          "to": null,
+          "total": 3
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56"
+      },
+      "body": {
+        "data": {
+          "id": 3,
+          "ordering": 3,
+          "is_active": false,
+          "images": [],
+          "image": "http://ewan.test/dashboardAssets/global/images/cover/consult-cover2.jpg",
+          "product_ids": null,
+          "products": [],
+          "category_id": {
+            "id": 3,
+            "is_active": true,
+            "provider_add_product": true,
+            "have_size": true,
+            "have_color": true,
+            "parent": null,
+            "ordering": 2,
+            "label": "Clothes",
+            "slug": "clothes",
+            "desc": null,
+            "tag": null,
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "count_of_children": 1,
+            "count_of_products": 0
+          },
+          "type": "category",
+          "provider": null,
+          "created_at": "2025-03-01",
+          "ar": {
+            "name": "ملابس",
+            "desc": null
+          },
+          "en": {
+            "name": "Clothes",
+            "desc": null
+          }
+        },
+        "status": "success",
+        "message": ""
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "ordering": [
+            "The حقل الترتيب field is required."
+          ],
+          "type": [
+            "The device type field is required."
+          ],
+          "ar.name": [
+            "The field dashboard.ar.name field is required."
+          ],
+          "ar.image": [
+            "The field dashboard.ar.image field is required."
+          ],
+          "en.name": [
+            "The field dashboard.en.name field is required."
+          ],
+          "en.image": [
+            "The field dashboard.en.image field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "ordering": [
+            "The حقل الترتيب has already been taken."
+          ],
+          "is_active": [
+            "The selected حقل الحالة من التفعيل is invalid."
+          ],
+          "provider_id": [
+            "The selected provider id is invalid."
+          ],
+          "ar.image": [
+            "The field dashboard.ar.image field is required."
+          ],
+          "en.image": [
+            "The field dashboard.en.image field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "52"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "ordering": [
+            "The حقل الترتيب field is required."
+          ],
+          "category_id": [
+            "The حقل القسم  field is required when device type is category."
+          ],
+          "product_ids": [
+            "The product ids field is required."
+          ],
+          "ar.name": [
+            "The field dashboard.ar.name field is required."
+          ],
+          "ar.image": [
+            "The field dashboard.ar.image field is required."
+          ],
+          "en.name": [
+            "The field dashboard.en.name field is required."
+          ],
+          "en.image": [
+            "The field dashboard.en.image field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "51"
+      },
+      "body": {
+        "data": {
+          "id": 3,
+          "ordering": 3,
+          "is_active": false,
+          "images": [],
+          "image": "http://ewan.test/dashboardAssets/global/images/cover/consult-cover2.jpg",
+          "product_ids": [
+            "2"
+          ],
+          "products": [
+            {
+              "id": 2,
+              "name": "Cotton T-Shirt",
+              "desc": "100% cotton",
+              "code": "P-0002",
+              "provider": {
+                "id": 6,
+                "full_name": "Store Two Owner",
+                "email": "store2@ewan.test",
+                "phone_code": "966",
+                "phone": "500000006",
+                "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+                "number_of_orders": 0,
+                "user_type": "provider",
+                "is_active": true,
+                "country": {
+                  "id": 1,
+                  "name": "Saudi Arabia",
+                  "nationality": "Saudi",
+                  "currency": "SAR",
+                  "slug": "saudi",
+                  "continent": "asia",
+                  "phone_code": "966",
+                  "phone_number_limit": 9,
+                  "short_name": "SA",
+                  "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+                  "created_at": "2025-01-01"
+                }
+              },
+              "size_guide": "http://ewan.test/storage/images/products/2/tshirtsizeguidetshirtsizeguidetshirtsize.png",
+              "is_active": true,
+              "ordering": 2,
+              "media": [
+                {
+                  "id": 3,
+                  "image": "http://ewan.test/storage/images/products/2/tshirtmaintshirtmaintshirtmaintshirtmain.jpg"
+                }
+              ],
+              "categories": [
+                {
+                  "id": 4,
+                  "is_active": true,
+                  "provider_add_product": true,
+                  "have_size": true,
+                  "have_color": true,
+                  "parent": {
+                    "id": 3,
+                    "is_active": true,
+                    "provider_add_product": true,
+                    "have_size": true,
+                    "have_color": true,
+                    "parent": null,
+                    "ordering": 2,
+                    "label": "Clothes",
+                    "slug": "clothes",
+                    "desc": null,
+                    "tag": null,
+                    "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                    "count_of_children": 1,
+                    "count_of_products": 0
+                  },
+                  "ordering": 1,
+                  "label": "T-Shirts",
+                  "slug": "t-shirts",
+                  "desc": null,
+                  "tag": null,
+                  "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                  "count_of_children": 0,
+                  "count_of_products": 1
+                }
+              ],
+              "product_details": [
+                {
+                  "id": 3,
+                  "color": {
+                    "id": 1,
+                    "name": "Black",
+                    "hex": "#000000",
+                    "image": "",
+                    "ordering": 1
+                  },
+                  "size": {
+                    "id": 2,
+                    "name": "Medium",
+                    "tag": "M",
+                    "desc": null,
+                    "categories": [
+                      {
+                        "id": 4,
+                        "is_active": true,
+                        "provider_add_product": true,
+                        "have_size": true,
+                        "have_color": true,
+                        "parent": {
+                          "id": 3,
+                          "is_active": true,
+                          "provider_add_product": true,
+                          "have_size": true,
+                          "have_color": true,
+                          "parent": null,
+                          "ordering": 2,
+                          "label": "Clothes",
+                          "slug": "clothes",
+                          "desc": null,
+                          "tag": null,
+                          "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                          "count_of_children": 1,
+                          "count_of_products": 0
+                        },
+                        "ordering": 1,
+                        "label": "T-Shirts",
+                        "slug": "t-shirts",
+                        "desc": null,
+                        "tag": null,
+                        "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+                        "count_of_children": 0,
+                        "count_of_products": 1
+                      }
+                    ],
+                    "ordering": 2
+                  },
+                  "features": null,
+                  "provider": null,
+                  "quantity": 50,
+                  "limit_num": 5,
+                  "rate_avg": 0,
+                  "media": []
+                }
+              ],
+              "is_verified": true,
+              "verification_date": "2025-03-01",
+              "verification_status": "verified",
+              "verification_comment": null,
+              "has_pending_update": false,
+              "is_child": false,
+              "is_parent": true,
+              "pending_child_id": null,
+              "created_at": "2025-03-01"
+            }
+          ],
+          "category_id": {
+            "id": 1,
+            "is_active": true,
+            "provider_add_product": true,
+            "have_size": false,
+            "have_color": true,
+            "parent": null,
+            "ordering": 1,
+            "label": "Electronics",
+            "slug": "electronics",
+            "desc": null,
+            "tag": null,
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "count_of_children": 1,
+            "count_of_products": 0
+          },
+          "type": "category",
+          "provider": null,
+          "created_at": "2025-03-01",
+          "ar": {
+            "name": "ملابس",
+            "desc": null
+          },
+          "en": {
+            "name": "Updated slider",
+            "desc": "New text"
+          }
+        },
+        "status": "success",
+        "message": "update successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "50"
+      },
+      "body": {
+        "data": {
+          "id": 3,
+          "ordering": 3,
+          "is_active": false,
+          "images": [],
+          "image": "http://ewan.test/dashboardAssets/global/images/cover/consult-cover2.jpg",
+          "product_ids": null,
+          "products": [],
+          "category_id": {
+            "id": 1,
+            "is_active": true,
+            "provider_add_product": true,
+            "have_size": false,
+            "have_color": true,
+            "parent": null,
+            "ordering": 1,
+            "label": "Electronics",
+            "slug": "electronics",
+            "desc": null,
+            "tag": null,
+            "image": "http://ewan.test/dashboardAssets/images/banner/banner-2.jpg",
+            "count_of_children": 1,
+            "count_of_products": 0
+          },
+          "type": "provider",
+          "provider": {
+            "id": 1,
+            "full_name": "Super Admin",
+            "email": "super@ewan.test",
+            "phone_code": "966",
+            "phone": "500000001",
+            "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "number_of_orders": 0,
+            "user_type": "superadmin",
+            "is_active": true,
+            "country": null
+          },
+          "created_at": "2025-03-01",
+          "ar": {
+            "name": "ملابس",
+            "desc": null
+          },
+          "en": {
+            "name": "Updated slider",
+            "desc": "New text"
+          }
+        },
+        "status": "success",
+        "message": "update successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "49"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "category_id": [
+            "The حقل القسم  field is required when device type is category."
+          ],
+          "product_ids": [
+            "The product ids field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "48"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "ordering": [
+            "The حقل الترتيب field is required."
+          ],
+          "type": [
+            "The device type field is required."
+          ],
+          "ar.name": [
+            "The field dashboard.ar.name field is required."
+          ],
+          "ar.image": [
+            "The field dashboard.ar.image field is required."
+          ],
+          "en.name": [
+            "The field dashboard.en.name field is required."
+          ],
+          "en.image": [
+            "The field dashboard.en.image field is required."
+          ]
+        }
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "47"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "46"
+      },
+      "body": {
+        "status": "success",
+        "data": null,
+        "messages": "deleted successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "45"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "44"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "status": "fail",
+        "message": "قم بتسجيل الدخول أولا",
+        "data": null
+      },
+      "sideEffects": []
+    }
+  ]
+}

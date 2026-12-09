@@ -1,0 +1,218 @@
+{
+  "story": "S-021",
+  "routeId": "GET /api/dashboard/slider",
+  "name": "dashboard-sliders",
+  "seed": "full",
+  "compare": "shape",
+  "exactPaths": [
+    "status",
+    "message",
+    "messages",
+    "errors",
+    "meta.per_page",
+    "meta.current_page",
+    "meta.total"
+  ],
+  "steps": [
+    {
+      "method": "GET",
+      "path": "/api/dashboard/slider",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "captures": {
+        "sid": "data.0.id",
+        "cat": "data.1.category_id.id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/slider?keyword=zz-no-such-slider",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/slider?page=2",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/slider/{{sid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "captures": {
+        "ord": "data.ordering"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/slider/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/slider",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/slider",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "type": "provider",
+        "ordering": 1,
+        "provider_id": 999999,
+        "is_active": 5,
+        "ar": {
+          "name": "x"
+        },
+        "en": {
+          "name": "y"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/slider",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "type": "category"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/slider/{{sid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "type": "category",
+        "category_id": "{{cat}}",
+        "product_ids": [
+          "2"
+        ],
+        "en": {
+          "name": "Updated slider",
+          "desc": "New text"
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/slider/{{sid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "type": "provider",
+        "provider_id": 1,
+        "ordering": "{{ord}}",
+        "is_active": 0
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/slider/{{sid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "type": "category"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/dashboard/slider/{{sid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {}
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/slider/999999",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "type": "provider",
+        "provider_id": 1
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/slider/{{sid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/slider/{{sid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboard/slider/{{sid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/slider",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en"
+      }
+    }
+  ]
+}
