@@ -1,0 +1,11 @@
+failed Ewan.IntegrationTests.Sliders.SliderEndpointTests.Update_switches_the_target_keeps_its_own_ordering_and_replaces_images (3s 688ms)
+  from D:\Ewan-DotNet\Ewan-DotNet-p40\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64)
+  Expected (File.Exists(api.StoredPath(oldImage)), File.Exists(api.StoredPath(newImage))) to be equal to
+  {
+      Item1 = False,
+--
+  total: 1
+  failed: 1
+  succeeded: 0
+  skipped: 0
+  duration: 1m 18s 209ms

@@ -23,6 +23,27 @@
       ]
     },
     {
+      "id": "branch:S-021:v2-provider-without-products",
+      "kind": "branch",
+      "owner": "S-021",
+      "source": "Api/V2/Dashboard/Slider/SliderController@store/update (Product::whereIn('id', null) TypeError)",
+      "description": "V2 provider slider (no product_ids): Laravel's verified-products check crashed with 500; the check is skipped when no ids are sent (S-021 decision D2)",
+      "evidence": [
+        "test:SliderEndpointTests.V2_refuses_products_that_are_not_verified_and_updates_with_the_store_rules"
+      ]
+    },
+    {
+      "id": "branch:S-021:v2-update-uses-store-rules",
+      "kind": "branch",
+      "owner": "S-021",
+      "source": "App/Http/Requests/Dashboard/Slider/SliderRequest ($this->slider unset under V2's {id} route parameter)",
+      "description": "V2 update validates with the store rules (names, images and ordering required; its own ordering counts as taken), as Laravel does",
+      "evidence": [
+        "golden:S-021/dashboard-sliders/sliders",
+        "test:SliderEndpointTests.V2_refuses_products_that_are_not_verified_and_updates_with_the_store_rules"
+      ]
+    },
+    {
       "id": "compat:R01",
       "kind": "compat",
       "evidence": [
@@ -824,7 +845,12 @@
     {
       "id": "route:DELETE /api/dashboard/slider/{slider}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-021/dashboard-sliders/sliders",
+        "test:SliderEndpointTests.Destroy_removes_the_slider_and_its_images",
+        "test:SliderEndpointTests.Failed_image_deletes_are_logged_and_the_slider_is_still_removed",
+        "test:SliderEndpointTests.Slider_routes_need_staff_with_the_slider_permission"
+      ],
       "owner": "S-021",
       "source": "Api/Dashboard/Slider/SliderController@destroy",
       "description": "DELETE /api/dashboard/slider/{slider} behaves as Laravel (all branches)"
@@ -2383,7 +2409,12 @@
     {
       "id": "route:GET /api/dashboard/slider",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-021/dashboard-sliders/sliders",
+        "test:SliderEndpointTests.Store_answers_the_created_model_and_lists_it_newest_first",
+        "test:SliderEndpointTests.Keyword_searches_any_locales_name_slug_or_desc",
+        "test:SliderEndpointTests.Slider_routes_need_staff_with_the_slider_permission"
+      ],
       "owner": "S-021",
       "source": "Api/Dashboard/Slider/SliderController@index",
       "description": "GET /api/dashboard/slider behaves as Laravel (all branches)"
@@ -2391,7 +2422,11 @@
     {
       "id": "route:GET /api/dashboard/slider/{slider}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-021/dashboard-sliders/sliders",
+        "test:SliderEndpointTests.Category_sliders_keep_product_ids_as_sent_and_render_the_live_products",
+        "test:SliderEndpointTests.Slider_routes_need_staff_with_the_slider_permission"
+      ],
       "owner": "S-021",
       "source": "Api/Dashboard/Slider/SliderController@show",
       "description": "GET /api/dashboard/slider/{slider} behaves as Laravel (all branches)"
@@ -3759,7 +3794,12 @@
     {
       "id": "route:POST /api/dashboard/slider",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-021/dashboard-sliders/sliders",
+        "test:SliderEndpointTests.Store_answers_the_created_model_and_lists_it_newest_first",
+        "test:SliderEndpointTests.Validation_follows_slider_request",
+        "test:SliderEndpointTests.Slider_routes_need_staff_with_the_slider_permission"
+      ],
       "owner": "S-021",
       "source": "Api/Dashboard/Slider/SliderController@store",
       "description": "POST /api/dashboard/slider behaves as Laravel (all branches)"
@@ -4133,7 +4173,10 @@
     {
       "id": "route:POST /api/v2/dashboard/slider",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "test:SliderEndpointTests.V2_refuses_products_that_are_not_verified_and_updates_with_the_store_rules",
+        "test:SliderEndpointTests.Slider_routes_need_staff_with_the_slider_permission"
+      ],
       "owner": "S-021",
       "source": "Api/V2/Dashboard/Slider/SliderController@store",
       "description": "POST /api/v2/dashboard/slider behaves as Laravel (all branches)"
@@ -4490,7 +4533,12 @@
     {
       "id": "route:PUT /api/dashboard/slider/{slider}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-021/dashboard-sliders/sliders",
+        "test:SliderEndpointTests.Update_switches_the_target_keeps_its_own_ordering_and_replaces_images",
+        "test:SliderEndpointTests.Validation_follows_slider_request",
+        "test:SliderEndpointTests.Slider_routes_need_staff_with_the_slider_permission"
+      ],
       "owner": "S-021",
       "source": "Api/Dashboard/Slider/SliderController@update",
       "description": "PUT /api/dashboard/slider/{slider} behaves as Laravel (all branches)"
@@ -4565,7 +4613,11 @@
     {
       "id": "route:PUT /api/v2/dashboard/slider/{id}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-021/dashboard-sliders/sliders",
+        "test:SliderEndpointTests.V2_refuses_products_that_are_not_verified_and_updates_with_the_store_rules",
+        "test:SliderEndpointTests.Slider_routes_need_staff_with_the_slider_permission"
+      ],
       "owner": "S-021",
       "source": "Api/V2/Dashboard/Slider/SliderController@update",
       "description": "PUT /api/v2/dashboard/slider/{id} behaves as Laravel (all branches)"
