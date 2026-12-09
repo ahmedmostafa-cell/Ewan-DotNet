@@ -217,7 +217,7 @@ public sealed class OwnProductEndpointTests(ClientAuthFixture api) : IClassFixtu
             foreign.Translations.Add(new ProductTranslation { Locale = "en", Name = $"Lamp{c.N} too", Desc = "x", Slug = "x" });
             db.Products.Add(foreign);
             await db.SaveChangesAsync(Ct);
-            (await api.SendAsync(HttpMethod.Get, $"{V1}/{foreign.Id}", token: token)).Status.Should().Be(HttpStatusCode.OK, "show is not scoped (Laravel)");
+            (await api.SendAsync(HttpMethod.Get, $"{V1}/{foreign.Id}", token: token)).Status.Should().Be(HttpStatusCode.NotFound, "Q-02 (QC F218): show is scoped to the owner");
             db.OrderItems.Add(new OrderItem { OrderId = (await db.Orders.OrderBy(o => o.Id).FirstAsync(Ct)).Id, ProviderListingVariantId = listed.Id, Quantity = 1, Price = 5, MainPrice = 5, TotalPrice = 5 });
             await db.SaveChangesAsync(Ct);
         }

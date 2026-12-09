@@ -1,0 +1,27 @@
+# Red demo R1-non-provider-login: src/Ewan.Application/Features/Auth/ProviderAuthFeatures.cs
+# mutation: 'if (user.AccountType != AccountTypes.Provider)' -> 'if (user.AccountType == "-")'
+@@ -229,7 +229,7 @@
+         var user = await db.Users.Include(u => u.Provider).FirstAsync(u => u.Id == request.UserId, cancellationToken).ConfigureAwait(false);
+ 
+         // Q-02 (QC F201): a client (or staff) token may not open a store; Laravel's auth:api let any account through.
+-        if (user.AccountType != AccountTypes.Provider)
++        if (user.AccountType == "-")
+         {
+             throw new HttpStatusException(403);
+         }
+@@ -368,7 +368,7 @@
+ 
+         // Q-02 (QC F201): only a provider account may go on. Laravel checked staff last and clients never, so an account
+         // without a store got "complete your register" with a usable token, and step 2 turned it into a store.
+-        if (user.AccountType != AccountTypes.Provider)
++        if (user.AccountType == "-")
+         {
+             return new ProviderLoginOutcome(user.AccountType == AccountTypes.Staff ? ProviderLoginResult.Staff : ProviderLoginResult.NotProvider, user);
+         }
+## tests/Ewan.IntegrationTests (Category=Q02)
+failed Ewan.IntegrationTests.Auth.ProviderAccessTests.A_client_account_is_refused_by_the_provider_portal_and_cannot_open_a_store (250ms)
+  Expected status to be HttpStatusCode.OK {value: 200} because the staff answer's shape, which the portal shows as a message, but found HttpStatusCode.Forbidden {value: 403}.
+  total: 6
+  failed: 1
+  succeeded: 5
+  skipped: 0

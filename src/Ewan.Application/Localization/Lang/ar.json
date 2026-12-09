@@ -19,6 +19,7 @@
             "account_is_not_activated": "الحساب غير مفعل",
             "account_banned_by_admin": "الحساب محظور من الإدارى بسبب:ban_reason",
             "Trying_to_sign_up_for_admin_account": "محاولة تسجيل بحساب إدارى",
+            "not_provider_account": "هذا الحساب ليس حساب متجر",
             "code_is_true": "الكود المدخل صحيح",
             "phone_not_true_or_account_deactive": "تأكد من بيانات حسابك",
             "first_verify_account": "تأكد من تفعيل الحساب أولاً",

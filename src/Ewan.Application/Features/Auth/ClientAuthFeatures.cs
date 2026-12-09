@@ -50,16 +50,13 @@ public enum LoginResult
     /// <summary>403 with <c>is_verify</c> and <c>dev_message</c>: never verified (a new code is stored).</summary>
     NotVerified,
 
-    /// <summary>403 <c>account_is_not_activated</c>.</summary>
-    Inactive,
-
-    /// <summary>403 <c>account_banned_by_admin</c>.</summary>
-    Banned,
+    /// <summary>403 <c>account_is_not_activated</c> or <c>account_banned_by_admin</c> (<see cref="LoginOutcome.Refusal"/>).</summary>
+    Refused,
 
     Success,
 }
 
-public sealed record LoginOutcome(LoginResult Result, User? User = null, long? Code = null);
+public sealed record LoginOutcome(LoginResult Result, User? User = null, long? Code = null, AccountRefusal? Refusal = null);
 
 /// <summary>origin/release <c>Api/Client/Auth/AuthController</c> and its FormRequests (S-026).</summary>
 public sealed class ClientAuthHandlers(IAppDb db, ISmsSender sms, ISettings settings, LaravelUploads uploads, TimeProvider clock) :
@@ -350,14 +347,9 @@ public sealed class ClientAuthHandlers(IAppDb db, ISmsSender sms, ISettings sett
             return new LoginOutcome(LoginResult.NotVerified, user, code);
         }
 
-        if (!user.IsActive)
+        if (AccountStanding.Of(user) is { } refusal)
         {
-            return new LoginOutcome(LoginResult.Inactive, user);
-        }
-
-        if (user.IsBanned)
-        {
-            return new LoginOutcome(LoginResult.Banned, user);
+            return new LoginOutcome(LoginResult.Refused, user, Refusal: refusal);
         }
 
         // Laravel writes locale = null when none is sent; the new schema keeps the account's locale (S-026 decision 1).

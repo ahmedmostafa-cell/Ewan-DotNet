@@ -21,10 +21,11 @@ public sealed record PickBroadcastRecipients(IValidationData Body, string Locale
 public sealed record BroadcastRecipients(IReadOnlyList<long> UserIds, string Title, string Body);
 
 /// <summary>
-/// <c>GET|DELETE dashboard/notifications/{id}</c> and <c>POST dashboard/{id}/read_notification</c>: a notification of any staff account by its UUID
-/// (else 404); <see cref="Delete"/> removes it, otherwise it is marked read (decision 3).
+/// <c>GET|DELETE dashboard/notifications/{id}</c> and <c>POST dashboard/{id}/read_notification</c>: one of the caller's own
+/// notifications by its UUID (else 404; S-052 decision 3 took any staff account's, Q-02 / QC F311 the caller's only, as
+/// FE-28 describes); <see cref="Delete"/> removes it, otherwise it is marked read.
 /// </summary>
-public sealed record TouchStaffNotification(string Id, bool Delete) : IRequest<Notification>;
+public sealed record TouchStaffNotification(string Id, long UserId, bool Delete) : IRequest<Notification>;
 
 /// <summary>S-052: the dashboard's notifications.</summary>
 public sealed class DashboardNotificationHandlers(IAppDb db, TimeProvider clock) :
@@ -86,8 +87,8 @@ public sealed class DashboardNotificationHandlers(IAppDb db, TimeProvider clock)
     {
         ArgumentNullException.ThrowIfNull(request);
         var key = Guid.TryParseExact(request.Id, "D", out var uuid) ? uuid : Guid.Empty;
-        var notification = await db.Notifications
-            .FirstOrDefaultAsync(n => n.Uuid == key && key != Guid.Empty && db.Users.Any(u => u.Id == n.UserId && u.AccountType == AccountTypes.Staff), cancellationToken)
+        var userId = request.UserId;
+        var notification = await db.Notifications.FirstOrDefaultAsync(n => n.Uuid == key && key != Guid.Empty && n.UserId == userId, cancellationToken)
             .ConfigureAwait(false) ?? throw new ModelNotFoundException();
         if (request.Delete)
         {

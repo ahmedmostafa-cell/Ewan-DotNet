@@ -1,6 +1,8 @@
 using Ewan.API.Compat.Input;
 using Ewan.Application.Errors;
+using Ewan.Application.Features.Auth;
 using Ewan.Application.Identity;
+using Ewan.Application.Localization;
 using Ewan.Domain.Model;
 
 namespace Ewan.API.Compat.Auth;
@@ -101,14 +103,22 @@ public sealed class LaravelAuth(
     private HttpContext Context() => accessor.HttpContext ?? throw new InvalidOperationException("No current HTTP request.");
 }
 
-/// <summary>Laravel's <c>auth:api</c> route middleware as an endpoint filter.</summary>
-public sealed class LaravelAuthFilter(LaravelAuth auth) : IEndpointFilter
+/// <summary>
+/// Laravel's <c>auth:api</c> route middleware as an endpoint filter. Q-02 (QC F203): an inactive or banned client or
+/// provider gets login's 403 on every request (Laravel checked only at login), except on the routes that sign out.
+/// </summary>
+public sealed class LaravelAuthFilter(LaravelAuth auth, RequestLocale locale) : IEndpointFilter
 {
     public async ValueTask<object?> InvokeAsync(EndpointFilterInvocationContext context, EndpointFilterDelegate next)
     {
         ArgumentNullException.ThrowIfNull(context);
         ArgumentNullException.ThrowIfNull(next);
-        await auth.RequireUserAsync(context.HttpContext.RequestAborted).ConfigureAwait(false);
+        var user = await auth.RequireUserAsync(context.HttpContext.RequestAborted).ConfigureAwait(false);
+        if (AccountStanding.Of(user) is { } refusal && context.HttpContext.GetEndpoint()?.Metadata.GetMetadata<AllowsRefusedAccountMetadata>() is null)
+        {
+            return AccountStandingAnswer.For(refusal, user, locale.Value);
+        }
+
         return await next(context).ConfigureAwait(false);
     }
 }
@@ -121,6 +131,14 @@ public static class LaravelAuthEndpointExtensions
     {
         ArgumentNullException.ThrowIfNull(builder);
         return builder.WithMetadata(LaravelAuthMetadata.Instance).AddEndpointFilter<TBuilder, LaravelAuthFilter>();
+    }
+
+    /// <summary>Lets an inactive or banned account call the route (logout), past the Q-02 standing check.</summary>
+    public static TBuilder AllowRefusedAccount<TBuilder>(this TBuilder builder)
+        where TBuilder : IEndpointConventionBuilder
+    {
+        ArgumentNullException.ThrowIfNull(builder);
+        return builder.WithMetadata(AllowsRefusedAccountMetadata.Instance);
     }
 }
 

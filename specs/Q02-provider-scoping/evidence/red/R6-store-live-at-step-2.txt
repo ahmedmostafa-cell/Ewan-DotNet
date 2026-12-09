@@ -1,0 +1,18 @@
+# Red demo R6-store-live-at-step-2: src/Ewan.Application/Features/Auth/ProviderAuthFeatures.cs
+# mutation: 'user.IsActive = false;\n        }' -> 'user.IsActive = true;\n        }'
+@@ -293,7 +293,7 @@
+         // leaves the account as it is.
+         if (provider.RegisterCompleteStep != 2)
+         {
+-            user.IsActive = false;
++            user.IsActive = true;
+         }
+ 
+         provider.RegisterCompleteStep = 2;
+## tests/Ewan.IntegrationTests (Category=Q02)
+failed Ewan.IntegrationTests.Auth.ProviderAccessTests.A_self_registered_store_stays_hidden_and_signed_out_until_an_admin_activates_it (513ms)
+  Expected status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.OK {value: 200}.
+  total: 6
+  failed: 1
+  succeeded: 5
+  skipped: 0

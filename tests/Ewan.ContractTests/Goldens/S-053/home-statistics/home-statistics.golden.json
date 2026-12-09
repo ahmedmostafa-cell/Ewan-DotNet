@@ -3,7 +3,7 @@
     "source": "laravel",
     "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
     "mySqlVersion": "8.0.46",
-    "recordedAtUtc": "2026-12-08",
+    "recordedAtUtc": "2026-12-09",
     "seed": "full+checkout+media"
   },
   "steps": [
@@ -160,6 +160,99 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": {
+          "id": 10,
+          "full_name": "Home Flow",
+          "email": "home053@ewan.test",
+          "phone_code": "966",
+          "phone": "512870053",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "is_active": true,
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "currency": "SAR",
+            "slug": "saudi",
+            "continent": "asia",
+            "phone_code": "966",
+            "phone_number_limit": 9,
+            "short_name": "SA",
+            "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+            "created_at": "2025-01-01"
+          },
+          "store_data": {
+            "id": 4,
+            "store_name": "Home Store",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "email": "homestore053@ewan.test",
+            "phone_code": "966",
+            "phone": "512880053",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            },
+            "city": {
+              "id": 1,
+              "name": "Riyadh",
+              "short_name": "RUH",
+              "slug": null,
+              "postal_code": "11564",
+              "is_shapping": true,
+              "shipping_price": 20,
+              "created_at": "2025-03-01"
+            },
+            "district": {
+              "id": 1,
+              "city": {
+                "id": 1,
+                "name": "Riyadh",
+                "short_name": "RUH",
+                "slug": null,
+                "postal_code": "11564",
+                "is_shapping": true,
+                "shipping_price": 20,
+                "created_at": "2025-03-01"
+              },
+              "name": "North Riyadh",
+              "slug": null,
+              "short_name": "NR",
+              "postal_code": "13321",
+              "created_at": "2025-03-01"
+            },
+            "location_instruction": null,
+            "lat": null,
+            "lng": null,
+            "location_description": null,
+            "categories": [],
+            "is_open": true
+          },
+          "products": [],
+          "categories": []
+        },
+        "status": "success",
+        "message": "update successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
         "X-RateLimit-Remaining": "58"
       },
       "body": {
@@ -258,7 +351,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "59"
+        "X-RateLimit-Remaining": "58"
       },
       "body": {
         "status": "success",
@@ -379,7 +472,7 @@
               "image": "http://ewan.test/storage/images/products/5/golden.png"
             }
           ],
-          "created_at": "2026-12-08",
+          "created_at": "2026-12-09",
           "is_parent": true,
           "is_child": false,
           "verification_status": "verified",
@@ -406,7 +499,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "58"
+        "X-RateLimit-Remaining": "57"
       },
       "body": {
         "status": "success",
@@ -527,7 +620,7 @@
               "image": "http://ewan.test/storage/images/products/6/golden.png"
             }
           ],
-          "created_at": "2026-12-08",
+          "created_at": "2026-12-09",
           "is_parent": true,
           "is_child": false,
           "verification_status": "verified",
@@ -578,12 +671,12 @@
             "text": " Products",
             "data": [
               {
-                "id": 5,
-                "image": "http://ewan.test/storage/images/products/5/golden.png"
-              },
-              {
                 "id": 6,
                 "image": "http://ewan.test/storage/images/products/6/golden.png"
+              },
+              {
+                "id": 5,
+                "image": "http://ewan.test/storage/images/products/5/golden.png"
               }
             ],
             "count": 0
@@ -814,131 +907,131 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "57"
+        "X-RateLimit-Remaining": "56"
       },
       "body": {
         "data": [
           {
-            "id": 972,
+            "id": 289,
             "title": "Clients",
             "count": 5,
             "route": "/users/show-all",
             "is_active": 1
           },
           {
-            "id": 929,
+            "id": 385,
             "title": "Active Clients",
             "count": 4,
             "route": "/users/show-all?status=active",
             "is_active": 1
           },
           {
-            "id": 41,
+            "id": 622,
             "title": "Providers",
             "count": 4,
             "route": "/providers/show-all",
             "is_active": 1
           },
           {
-            "id": 567,
+            "id": 891,
             "title": "Active Providers",
             "count": 3,
             "route": "/providers/show-all?status=active",
             "is_active": 1
           },
           {
-            "id": 255,
+            "id": 398,
             "title": "Products",
             "count": 6,
             "route": "/products/show-all",
             "is_active": 1
           },
           {
-            "id": 72,
+            "id": 13,
             "title": "New Orders",
             "count": 1,
             "route": "/orders/show-all?status=pending",
             "is_active": 1
           },
           {
-            "id": 207,
+            "id": 779,
             "title": "Accepted Orders",
             "count": 1,
             "route": "/orders/show-all?status=preparing",
             "is_active": 1
           },
           {
-            "id": 521,
+            "id": 304,
             "title": "Orders In The Way To Clients",
             "count": 1,
             "route": "/orders/show-all?status=in_the_way",
             "is_active": 1
           },
           {
-            "id": 271,
+            "id": 782,
             "title": "Delivered Orders",
             "count": 1,
             "route": "/orders/show-all?status=delivered",
             "is_active": 1
           },
           {
-            "id": 501,
+            "id": 6,
             "title": "Finished Orders",
             "count": 1,
             "route": "/orders/show-all?status=finished",
             "is_active": 1
           },
           {
-            "id": 756,
+            "id": 163,
             "title": "Orders Canceled By Clients",
             "count": 1,
             "route": "/orders/show-all?status=client_cancel",
             "is_active": 1
           },
           {
-            "id": 808,
+            "id": 595,
             "title": "Orders Canceled By Providers",
             "count": 1,
             "route": "/orders/show-all?status=provider_cancel",
             "is_active": 1
           },
           {
-            "id": 595,
+            "id": 425,
             "title": "Rejected Orders",
             "count": 1,
             "route": "/orders/show-all?status=provider_reject",
             "is_active": 1
           },
           {
-            "id": 864,
+            "id": 787,
             "title": "Returned Orders",
             "count": 1,
             "route": "/orders/show-all?status=returned_orders",
             "is_active": 1
           },
           {
-            "id": 500,
+            "id": 859,
             "title": "Daily Earnings",
             "count": null,
             "route": null,
             "is_active": 1
           },
           {
-            "id": 310,
+            "id": 782,
             "title": "Weekly Earnings",
             "count": null,
             "route": null,
             "is_active": 1
           },
           {
-            "id": 451,
+            "id": 63,
             "title": "Monthly Earnings",
             "count": null,
             "route": null,
             "is_active": 1
           },
           {
-            "id": 804,
+            "id": 725,
             "title": "Yearly Earnings",
             "count": null,
             "route": null,
@@ -956,131 +1049,131 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "56"
+        "X-RateLimit-Remaining": "55"
       },
       "body": {
         "data": [
           {
-            "id": 25,
+            "id": 754,
             "title": "العملاء",
             "count": 5,
             "route": "/users/show-all",
             "is_active": 1
           },
           {
-            "id": 441,
+            "id": 215,
             "title": "العملاء المفعلون",
             "count": 4,
             "route": "/users/show-all?status=active",
             "is_active": 1
           },
           {
-            "id": 423,
+            "id": 329,
             "title": "مقدموا الخدمات",
             "count": 4,
             "route": "/providers/show-all",
             "is_active": 1
           },
           {
-            "id": 171,
+            "id": 323,
             "title": "مقدموا الخدمات المفعلون",
             "count": 3,
             "route": "/providers/show-all?status=active",
             "is_active": 1
           },
           {
-            "id": 62,
+            "id": 192,
             "title": "المنتجات",
             "count": 6,
             "route": "/products/show-all",
             "is_active": 1
           },
           {
-            "id": 904,
+            "id": 530,
             "title": "الطلبات الجديدة",
             "count": 1,
             "route": "/orders/show-all?status=pending",
             "is_active": 1
           },
           {
-            "id": 345,
+            "id": 429,
             "title": "الطلبات المقبولة",
             "count": 1,
             "route": "/orders/show-all?status=preparing",
             "is_active": 1
           },
           {
-            "id": 994,
+            "id": 604,
             "title": "طلبات في الطريق الى العميل",
             "count": 1,
             "route": "/orders/show-all?status=in_the_way",
             "is_active": 1
           },
           {
-            "id": 426,
+            "id": 437,
             "title": "طلبات تم توصيلها",
             "count": 1,
             "route": "/orders/show-all?status=delivered",
             "is_active": 1
           },
           {
-            "id": 795,
+            "id": 251,
             "title": "طلبات مكتملة",
             "count": 1,
             "route": "/orders/show-all?status=finished",
             "is_active": 1
           },
           {
-            "id": 841,
+            "id": 690,
             "title": "طلبات تم إلغاءها من قبل العميل",
             "count": 1,
             "route": "/orders/show-all?status=client_cancel",
             "is_active": 1
           },
           {
-            "id": 316,
+            "id": 680,
             "title": "طلبات تم إلغاءها من قبل مقدم الخدمة",
             "count": 1,
             "route": "/orders/show-all?status=provider_cancel",
             "is_active": 1
           },
           {
-            "id": 725,
+            "id": 866,
             "title": "طلبات مرفوضة",
             "count": 1,
             "route": "/orders/show-all?status=provider_reject",
             "is_active": 1
           },
           {
-            "id": 876,
+            "id": 996,
             "title": "طلبات حدث عليها إسترجاع",
             "count": 1,
             "route": "/orders/show-all?status=returned_orders",
             "is_active": 1
           },
           {
-            "id": 88,
+            "id": 94,
             "title": "إيرادات يومية",
             "count": null,
             "route": null,
             "is_active": 1
           },
           {
-            "id": 887,
+            "id": 683,
             "title": "إيرادات اسبوعية",
             "count": null,
             "route": null,
             "is_active": 1
           },
           {
-            "id": 636,
+            "id": 836,
             "title": "إيرادات شهرية",
             "count": null,
             "route": null,
             "is_active": 1
           },
           {
-            "id": 331,
+            "id": 30,
             "title": "إيرادات سنوية",
             "count": null,
             "route": null,

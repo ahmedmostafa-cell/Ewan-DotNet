@@ -31,7 +31,7 @@ public static class ProviderAuthEndpoints
         api.MapPost("/api/provider/check_code", CheckCode);
         api.MapPost("/api/provider/reset_password", ResetPassword);
         api.MapPost("/api/provider/second_step_for_register", SecondStep).RequireLaravelAuth();
-        api.MapPost("/api/provider/logout", Logout).RequireLaravelAuth();
+        api.MapPost("/api/provider/logout", Logout).RequireLaravelAuth().AllowRefusedAccount();
         return routes;
     }
 
@@ -85,14 +85,13 @@ public static class ProviderAuthEndpoints
                 // The session stays logged in: the token is what the app sends to second_step_for_register.
                 return Json(403, ("status", "fail"), ("data", null), ("message", T("api.auth.complete_your_register", locale)), ("is_active", user!.IsActive),
                     ("is_ban", user.IsBanned), ("token", auth.Login(user)), ("register_complete_step", (long)outcome.Step));
-            case ProviderLoginResult.Inactive:
-                return Json(403, ("status", "fail"), ("data", null), ("message", T("api.auth.account_is_not_activated", locale)), ("is_active", user!.IsActive), ("is_ban", user.IsBanned));
-            case ProviderLoginResult.Banned:
-                return Json(403, ("status", "fail"), ("data", null),
-                    ("message", LaravelTranslator.Default.Get("api.auth.account_banned_by_admin", locale.Value, new Dictionary<string, string> { ["ban_reason"] = user!.BanReason ?? "" })),
-                    ("is_active", user.IsActive), ("is_ban", user.IsBanned));
+            case ProviderLoginResult.Refused:
+                return AccountStandingAnswer.For(outcome.Refusal!.Value, user!, locale.Value);
             case ProviderLoginResult.Staff:
                 return Json(("status", "fail"), ("data", null), ("message", T("api.auth.Trying_to_sign_up_for_admin_account", locale)));
+            case ProviderLoginResult.NotProvider:
+                // Q-02 (QC F201): the shape of the staff answer, which the portal's login form shows as a message.
+                return Json(("status", "fail"), ("data", null), ("message", T("api.auth.not_provider_account", locale)));
             default:
                 var token = auth.Login(user!);
                 return Json(("data", await UserResource(user!, token, http, mediator, locale, disk)), ("status", "success"), ("message", ""));

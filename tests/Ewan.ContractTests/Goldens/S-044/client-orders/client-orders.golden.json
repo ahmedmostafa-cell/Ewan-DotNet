@@ -3,7 +3,7 @@
     "source": "laravel",
     "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
     "mySqlVersion": "8.0.46",
-    "recordedAtUtc": "2026-12-07",
+    "recordedAtUtc": "2026-12-09",
     "seed": "full+checkout+media"
   },
   "steps": [
@@ -163,6 +163,99 @@
         "X-RateLimit-Remaining": "59"
       },
       "body": {
+        "data": {
+          "id": 10,
+          "full_name": "Checkout Flow",
+          "email": "chk044@ewan.test",
+          "phone_code": "966",
+          "phone": "512870044",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "is_active": true,
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "currency": "SAR",
+            "slug": "saudi",
+            "continent": "asia",
+            "phone_code": "966",
+            "phone_number_limit": 9,
+            "short_name": "SA",
+            "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+            "created_at": "2025-01-01"
+          },
+          "store_data": {
+            "id": 4,
+            "store_name": "Checkout Store",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "email": "chkstore044@ewan.test",
+            "phone_code": "966",
+            "phone": "512880044",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            },
+            "city": {
+              "id": 1,
+              "name": "Riyadh",
+              "short_name": "RUH",
+              "slug": null,
+              "postal_code": "11564",
+              "is_shapping": true,
+              "shipping_price": 20,
+              "created_at": "2025-03-01"
+            },
+            "district": {
+              "id": 1,
+              "city": {
+                "id": 1,
+                "name": "Riyadh",
+                "short_name": "RUH",
+                "slug": null,
+                "postal_code": "11564",
+                "is_shapping": true,
+                "shipping_price": 20,
+                "created_at": "2025-03-01"
+              },
+              "name": "North Riyadh",
+              "slug": null,
+              "short_name": "NR",
+              "postal_code": "13321",
+              "created_at": "2025-03-01"
+            },
+            "location_instruction": null,
+            "lat": null,
+            "lng": null,
+            "location_description": null,
+            "categories": [],
+            "is_open": true
+          },
+          "products": [],
+          "categories": []
+        },
+        "status": "success",
+        "message": "update successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
         "status": "success",
         "data": {
           "id": 5,
@@ -281,7 +374,7 @@
               "image": "http://ewan.test/storage/images/products/5/golden.png"
             }
           ],
-          "created_at": "2026-12-07",
+          "created_at": "2026-12-09",
           "is_parent": true,
           "is_child": false,
           "verification_status": "verified",
@@ -308,7 +401,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "58"
+        "X-RateLimit-Remaining": "57"
       },
       "body": {
         "status": "success",
@@ -429,7 +522,7 @@
               "image": "http://ewan.test/storage/images/products/6/golden.png"
             }
           ],
-          "created_at": "2026-12-07",
+          "created_at": "2026-12-09",
           "is_parent": true,
           "is_child": false,
           "verification_status": "verified",
@@ -586,7 +679,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "57"
+        "X-RateLimit-Remaining": "56"
       },
       "body": {
         "data": {
@@ -607,7 +700,7 @@
           "apply_coupon_on": "all",
           "apply_on_product": [],
           "applly_on_category": [],
-          "created_at": "2026-12-07"
+          "created_at": "2026-12-09"
         },
         "status": "success",
         "message": "added successfully"
@@ -620,7 +713,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "56"
+        "X-RateLimit-Remaining": "55"
       },
       "body": {
         "data": {
@@ -641,7 +734,7 @@
           "apply_coupon_on": "all",
           "apply_on_product": [],
           "applly_on_category": [],
-          "created_at": "2026-12-07"
+          "created_at": "2026-12-09"
         },
         "status": "success",
         "message": "update successfully"
@@ -654,7 +747,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "55"
+        "X-RateLimit-Remaining": "54"
       },
       "body": {
         "data": {
@@ -675,7 +768,7 @@
           "apply_coupon_on": "all",
           "apply_on_product": [],
           "applly_on_category": [],
-          "created_at": "2026-12-07"
+          "created_at": "2026-12-09"
         },
         "status": "success",
         "message": "added successfully"
@@ -858,7 +951,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "54"
+        "X-RateLimit-Remaining": "53"
       },
       "body": {
         "data": {
@@ -867,7 +960,7 @@
           "type": "client",
           "category": null,
           "desc": null,
-          "created_at": "2026-12-07",
+          "created_at": "2026-12-09",
           "ar": {
             "name": "غيرت رأيي",
             "desc": null
@@ -1733,7 +1826,7 @@
               }
             ],
             "item_returned": 0,
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           },
           {
             "id": 10,
@@ -1750,7 +1843,7 @@
               }
             ],
             "item_returned": 0,
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           }
         ],
         "status": "success",
@@ -1843,7 +1936,7 @@
               }
             ],
             "item_returned": 0,
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           },
           {
             "id": 10,
@@ -1860,7 +1953,7 @@
               }
             ],
             "item_returned": 0,
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           }
         ],
         "status": "success",
@@ -1953,7 +2046,7 @@
               }
             ],
             "item_returned": 0,
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           },
           {
             "id": 10,
@@ -1970,7 +2063,7 @@
               }
             ],
             "item_returned": 0,
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           }
         ],
         "status": "success",
@@ -2213,7 +2306,7 @@
               }
             ],
             "item_returned": 0,
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           },
           {
             "id": 10,
@@ -2230,7 +2323,7 @@
               }
             ],
             "item_returned": 0,
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           }
         ],
         "status": "success",
@@ -2323,7 +2416,7 @@
               }
             ],
             "item_returned": 0,
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           },
           {
             "id": 10,
@@ -2340,7 +2433,7 @@
               }
             ],
             "item_returned": 0,
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           }
         ],
         "status": "success",
@@ -2508,7 +2601,7 @@
               }
             ],
             "item_returned": 0,
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           },
           {
             "id": 10,
@@ -2525,7 +2618,7 @@
               }
             ],
             "item_returned": 0,
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           }
         ],
         "status": "success",
@@ -2618,7 +2711,7 @@
               }
             ],
             "item_returned": 0,
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           },
           {
             "id": 10,
@@ -2635,7 +2728,7 @@
               }
             ],
             "item_returned": 0,
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           }
         ],
         "status": "success",
@@ -3794,7 +3887,7 @@
               }
             ],
             "item_returned": 0,
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           },
           {
             "id": 10,
@@ -3811,7 +3904,7 @@
               }
             ],
             "item_returned": 0,
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           }
         ],
         "status": "success",
@@ -4038,351 +4131,6 @@
         },
         "status": "success",
         "message": ""
-      },
-      "sideEffects": []
-    },
-    {
-      "status": 200,
-      "headers": {
-        "Access-Control-Allow-Origin": "*",
-        "Content-Type": "application/json",
-        "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "53"
-      },
-      "body": {
-        "data": [
-          {
-            "id": 11,
-            "is_payment": "not_paid",
-            "is_payment_trans": "not paid",
-            "pay_type": "card",
-            "status": "client_cancel",
-            "status_trans": "canceled order by client",
-            "desc_status_trans": "order canceled by client",
-            "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png",
-            "item_returned": false,
-            "note": null,
-            "address": {
-              "id": 4,
-              "name": "Main",
-              "full_name": "Home",
-              "phone_code": "966",
-              "phone": "512360044",
-              "country": {
-                "id": 1,
-                "name": "Saudi Arabia",
-                "nationality": "Saudi",
-                "phone_code": "966",
-                "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
-              },
-              "city": {
-                "id": 1,
-                "name": "Riyadh"
-              },
-              "lat": 24.7123,
-              "lng": 46.6,
-              "location_description": "Olaya",
-              "desc": null,
-              "postal_code": "11564",
-              "is_default": true
-            },
-            "distance": 5712.83,
-            "price_details": {
-              "id": 11,
-              "coupon_price": 0,
-              "vat_percentage": 15,
-              "vat_price": 6,
-              "total_item_price_before_discount": 40,
-              "total_item_price_after_discount": 0,
-              "app_percentage": 15,
-              "app_price": 17145.4,
-              "shipping_price": 114256.68,
-              "total_price": 114302.68,
-              "total_price_after_returned": 0,
-              "currency": "SAR"
-            },
-            "items": [
-              {
-                "id": 11,
-                "product_detail": {
-                  "id": 5,
-                  "quantity": 4,
-                  "name": "Check Blue",
-                  "price": 50,
-                  "is_offer": true,
-                  "percentage": 20,
-                  "price_after": 40,
-                  "currency": "SAR",
-                  "color": null,
-                  "size": null,
-                  "media": [],
-                  "is_fav": false,
-                  "rate": 0
-                },
-                "main_price": 50,
-                "quantity": 1,
-                "note": null,
-                "have_offer": true,
-                "price": 40,
-                "total_price": 40,
-                "currency": "SAR",
-                "is_rated": 0,
-                "rate": 0
-              }
-            ],
-            "user_cancel_reason": null,
-            "provider_reject_reason": null,
-            "return_order_items": [],
-            "order_status": [
-              {
-                "key": "pending",
-                "value": "new order",
-                "desc": "we have received your order",
-                "status": "done",
-                "icon": "http://ewan.test/dashboardAssets/order_icons/pending.png"
-              },
-              {
-                "key": "preparing",
-                "value": "accepted order",
-                "desc": "order accepted",
-                "status": "waiting",
-                "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png"
-              },
-              {
-                "key": "exit_from_the_store",
-                "value": "order exit from the store",
-                "desc": "order exit from the store",
-                "status": "waiting",
-                "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png"
-              },
-              {
-                "key": "in_the_way",
-                "value": "in the way",
-                "desc": "order in the way",
-                "status": "waiting",
-                "icon": "http://ewan.test/dashboardAssets/order_icons/shipping.png"
-              },
-              {
-                "key": "delivered",
-                "value": "delivered order",
-                "desc": "order delivered",
-                "status": "waiting",
-                "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-bag-2.png"
-              },
-              {
-                "key": "finished",
-                "value": "finished order",
-                "desc": "order finished",
-                "status": "waiting",
-                "icon": "http://ewan.test/dashboardAssets/order_icons/completed.png"
-              },
-              {
-                "key": "client_cancel",
-                "value": "canceled order by client",
-                "desc": "order canceled by client",
-                "status": "in_progress",
-                "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png"
-              },
-              {
-                "key": "provider_cancel",
-                "value": "canceled order by shop",
-                "desc": "order canceled by shop",
-                "status": "waiting",
-                "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png"
-              },
-              {
-                "key": "provider_reject",
-                "value": "rejected order by shop",
-                "desc": "order rejected by shop",
-                "status": "waiting",
-                "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png"
-              }
-            ]
-          },
-          {
-            "id": 10,
-            "is_payment": "not_paid",
-            "is_payment_trans": "not paid",
-            "pay_type": "cash",
-            "status": "client_cancel",
-            "status_trans": "canceled order by client",
-            "desc_status_trans": "order canceled by client",
-            "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png",
-            "item_returned": false,
-            "note": "ring twice",
-            "address": {
-              "id": 4,
-              "name": "Main",
-              "full_name": "Home",
-              "phone_code": "966",
-              "phone": "512360044",
-              "country": {
-                "id": 1,
-                "name": "Saudi Arabia",
-                "nationality": "Saudi",
-                "phone_code": "966",
-                "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
-              },
-              "city": {
-                "id": 1,
-                "name": "Riyadh"
-              },
-              "lat": 24.7123,
-              "lng": 46.6,
-              "location_description": "Olaya",
-              "desc": null,
-              "postal_code": "11564",
-              "is_default": true
-            },
-            "distance": 5712.83,
-            "price_details": {
-              "id": 10,
-              "coupon_price": 0,
-              "vat_percentage": 15,
-              "vat_price": 12,
-              "total_item_price_before_discount": 80,
-              "total_item_price_after_discount": 0,
-              "app_percentage": 15,
-              "app_price": 17152.3,
-              "shipping_price": 114256.68,
-              "total_price": 114348.68,
-              "total_price_after_returned": 0,
-              "currency": "SAR"
-            },
-            "items": [
-              {
-                "id": 10,
-                "product_detail": {
-                  "id": 6,
-                  "quantity": 5,
-                  "name": "Check Red",
-                  "price": 50,
-                  "is_offer": true,
-                  "percentage": 20,
-                  "price_after": 40,
-                  "currency": "SAR",
-                  "color": null,
-                  "size": null,
-                  "media": [],
-                  "is_fav": false,
-                  "rate": 0
-                },
-                "main_price": 50,
-                "quantity": 2,
-                "note": null,
-                "have_offer": true,
-                "price": 40,
-                "total_price": 80,
-                "currency": "SAR",
-                "is_rated": 0,
-                "rate": 0
-              }
-            ],
-            "user_cancel_reason": null,
-            "provider_reject_reason": "changed my mind",
-            "return_order_items": [],
-            "order_status": [
-              {
-                "key": "pending",
-                "value": "new order",
-                "desc": "we have received your order",
-                "status": "done",
-                "icon": "http://ewan.test/dashboardAssets/order_icons/pending.png"
-              },
-              {
-                "key": "preparing",
-                "value": "accepted order",
-                "desc": "order accepted",
-                "status": "waiting",
-                "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png"
-              },
-              {
-                "key": "exit_from_the_store",
-                "value": "order exit from the store",
-                "desc": "order exit from the store",
-                "status": "waiting",
-                "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png"
-              },
-              {
-                "key": "in_the_way",
-                "value": "in the way",
-                "desc": "order in the way",
-                "status": "waiting",
-                "icon": "http://ewan.test/dashboardAssets/order_icons/shipping.png"
-              },
-              {
-                "key": "delivered",
-                "value": "delivered order",
-                "desc": "order delivered",
-                "status": "waiting",
-                "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-bag-2.png"
-              },
-              {
-                "key": "finished",
-                "value": "finished order",
-                "desc": "order finished",
-                "status": "waiting",
-                "icon": "http://ewan.test/dashboardAssets/order_icons/completed.png"
-              },
-              {
-                "key": "client_cancel",
-                "value": "canceled order by client",
-                "desc": "order canceled by client",
-                "status": "in_progress",
-                "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png"
-              },
-              {
-                "key": "provider_cancel",
-                "value": "canceled order by shop",
-                "desc": "order canceled by shop",
-                "status": "waiting",
-                "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png"
-              },
-              {
-                "key": "provider_reject",
-                "value": "rejected order by shop",
-                "desc": "order rejected by shop",
-                "status": "waiting",
-                "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png"
-              }
-            ]
-          }
-        ],
-        "links": {
-          "first": "http://ewan.test/api/dashboard/client_orders/11?page=1",
-          "last": "http://ewan.test/api/dashboard/client_orders/11?page=1",
-          "prev": null,
-          "next": null
-        },
-        "meta": {
-          "current_page": 1,
-          "from": 1,
-          "last_page": 1,
-          "links": [
-            {
-              "url": null,
-              "label": "&laquo; Previous",
-              "active": false
-            },
-            {
-              "url": "http://ewan.test/api/dashboard/client_orders/11?page=1",
-              "label": "1",
-              "active": true
-            },
-            {
-              "url": null,
-              "label": "Next &raquo;",
-              "active": false
-            }
-          ],
-          "path": "http://ewan.test/api/dashboard/client_orders/11",
-          "per_page": 15,
-          "to": 2,
-          "total": 2
-        },
-        "status": "success",
-        "message": "",
-        "profit": 34297.7
       },
       "sideEffects": []
     },
@@ -4888,6 +4636,351 @@
                 "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png"
               }
             ]
+          },
+          {
+            "id": 10,
+            "is_payment": "not_paid",
+            "is_payment_trans": "not paid",
+            "pay_type": "cash",
+            "status": "client_cancel",
+            "status_trans": "canceled order by client",
+            "desc_status_trans": "order canceled by client",
+            "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png",
+            "item_returned": false,
+            "note": "ring twice",
+            "address": {
+              "id": 4,
+              "name": "Main",
+              "full_name": "Home",
+              "phone_code": "966",
+              "phone": "512360044",
+              "country": {
+                "id": 1,
+                "name": "Saudi Arabia",
+                "nationality": "Saudi",
+                "phone_code": "966",
+                "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+              },
+              "city": {
+                "id": 1,
+                "name": "Riyadh"
+              },
+              "lat": 24.7123,
+              "lng": 46.6,
+              "location_description": "Olaya",
+              "desc": null,
+              "postal_code": "11564",
+              "is_default": true
+            },
+            "distance": 5712.83,
+            "price_details": {
+              "id": 10,
+              "coupon_price": 0,
+              "vat_percentage": 15,
+              "vat_price": 12,
+              "total_item_price_before_discount": 80,
+              "total_item_price_after_discount": 0,
+              "app_percentage": 15,
+              "app_price": 17152.3,
+              "shipping_price": 114256.68,
+              "total_price": 114348.68,
+              "total_price_after_returned": 0,
+              "currency": "SAR"
+            },
+            "items": [
+              {
+                "id": 10,
+                "product_detail": {
+                  "id": 6,
+                  "quantity": 5,
+                  "name": "Check Red",
+                  "price": 50,
+                  "is_offer": true,
+                  "percentage": 20,
+                  "price_after": 40,
+                  "currency": "SAR",
+                  "color": null,
+                  "size": null,
+                  "media": [],
+                  "is_fav": false,
+                  "rate": 0
+                },
+                "main_price": 50,
+                "quantity": 2,
+                "note": null,
+                "have_offer": true,
+                "price": 40,
+                "total_price": 80,
+                "currency": "SAR",
+                "is_rated": 0,
+                "rate": 0
+              }
+            ],
+            "user_cancel_reason": null,
+            "provider_reject_reason": "changed my mind",
+            "return_order_items": [],
+            "order_status": [
+              {
+                "key": "pending",
+                "value": "new order",
+                "desc": "we have received your order",
+                "status": "done",
+                "icon": "http://ewan.test/dashboardAssets/order_icons/pending.png"
+              },
+              {
+                "key": "preparing",
+                "value": "accepted order",
+                "desc": "order accepted",
+                "status": "waiting",
+                "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png"
+              },
+              {
+                "key": "exit_from_the_store",
+                "value": "order exit from the store",
+                "desc": "order exit from the store",
+                "status": "waiting",
+                "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png"
+              },
+              {
+                "key": "in_the_way",
+                "value": "in the way",
+                "desc": "order in the way",
+                "status": "waiting",
+                "icon": "http://ewan.test/dashboardAssets/order_icons/shipping.png"
+              },
+              {
+                "key": "delivered",
+                "value": "delivered order",
+                "desc": "order delivered",
+                "status": "waiting",
+                "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-bag-2.png"
+              },
+              {
+                "key": "finished",
+                "value": "finished order",
+                "desc": "order finished",
+                "status": "waiting",
+                "icon": "http://ewan.test/dashboardAssets/order_icons/completed.png"
+              },
+              {
+                "key": "client_cancel",
+                "value": "canceled order by client",
+                "desc": "order canceled by client",
+                "status": "in_progress",
+                "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png"
+              },
+              {
+                "key": "provider_cancel",
+                "value": "canceled order by shop",
+                "desc": "order canceled by shop",
+                "status": "waiting",
+                "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png"
+              },
+              {
+                "key": "provider_reject",
+                "value": "rejected order by shop",
+                "desc": "order rejected by shop",
+                "status": "waiting",
+                "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png"
+              }
+            ]
+          }
+        ],
+        "links": {
+          "first": "http://ewan.test/api/dashboard/client_orders/11?page=1",
+          "last": "http://ewan.test/api/dashboard/client_orders/11?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "active": false
+            },
+            {
+              "url": "http://ewan.test/api/dashboard/client_orders/11?page=1",
+              "label": "1",
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "active": false
+            }
+          ],
+          "path": "http://ewan.test/api/dashboard/client_orders/11",
+          "per_page": 15,
+          "to": 2,
+          "total": 2
+        },
+        "status": "success",
+        "message": "",
+        "profit": 34297.7
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "50"
+      },
+      "body": {
+        "data": [
+          {
+            "id": 11,
+            "is_payment": "not_paid",
+            "is_payment_trans": "not paid",
+            "pay_type": "card",
+            "status": "client_cancel",
+            "status_trans": "canceled order by client",
+            "desc_status_trans": "order canceled by client",
+            "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png",
+            "item_returned": false,
+            "note": null,
+            "address": {
+              "id": 4,
+              "name": "Main",
+              "full_name": "Home",
+              "phone_code": "966",
+              "phone": "512360044",
+              "country": {
+                "id": 1,
+                "name": "Saudi Arabia",
+                "nationality": "Saudi",
+                "phone_code": "966",
+                "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+              },
+              "city": {
+                "id": 1,
+                "name": "Riyadh"
+              },
+              "lat": 24.7123,
+              "lng": 46.6,
+              "location_description": "Olaya",
+              "desc": null,
+              "postal_code": "11564",
+              "is_default": true
+            },
+            "distance": 5712.83,
+            "price_details": {
+              "id": 11,
+              "coupon_price": 0,
+              "vat_percentage": 15,
+              "vat_price": 6,
+              "total_item_price_before_discount": 40,
+              "total_item_price_after_discount": 0,
+              "app_percentage": 15,
+              "app_price": 17145.4,
+              "shipping_price": 114256.68,
+              "total_price": 114302.68,
+              "total_price_after_returned": 0,
+              "currency": "SAR"
+            },
+            "items": [
+              {
+                "id": 11,
+                "product_detail": {
+                  "id": 5,
+                  "quantity": 4,
+                  "name": "Check Blue",
+                  "price": 50,
+                  "is_offer": true,
+                  "percentage": 20,
+                  "price_after": 40,
+                  "currency": "SAR",
+                  "color": null,
+                  "size": null,
+                  "media": [],
+                  "is_fav": false,
+                  "rate": 0
+                },
+                "main_price": 50,
+                "quantity": 1,
+                "note": null,
+                "have_offer": true,
+                "price": 40,
+                "total_price": 40,
+                "currency": "SAR",
+                "is_rated": 0,
+                "rate": 0
+              }
+            ],
+            "user_cancel_reason": null,
+            "provider_reject_reason": null,
+            "return_order_items": [],
+            "order_status": [
+              {
+                "key": "pending",
+                "value": "new order",
+                "desc": "we have received your order",
+                "status": "done",
+                "icon": "http://ewan.test/dashboardAssets/order_icons/pending.png"
+              },
+              {
+                "key": "preparing",
+                "value": "accepted order",
+                "desc": "order accepted",
+                "status": "waiting",
+                "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png"
+              },
+              {
+                "key": "exit_from_the_store",
+                "value": "order exit from the store",
+                "desc": "order exit from the store",
+                "status": "waiting",
+                "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png"
+              },
+              {
+                "key": "in_the_way",
+                "value": "in the way",
+                "desc": "order in the way",
+                "status": "waiting",
+                "icon": "http://ewan.test/dashboardAssets/order_icons/shipping.png"
+              },
+              {
+                "key": "delivered",
+                "value": "delivered order",
+                "desc": "order delivered",
+                "status": "waiting",
+                "icon": "http://ewan.test/dashboardAssets/order_icons/vuesax-linear-bag-2.png"
+              },
+              {
+                "key": "finished",
+                "value": "finished order",
+                "desc": "order finished",
+                "status": "waiting",
+                "icon": "http://ewan.test/dashboardAssets/order_icons/completed.png"
+              },
+              {
+                "key": "client_cancel",
+                "value": "canceled order by client",
+                "desc": "order canceled by client",
+                "status": "in_progress",
+                "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png"
+              },
+              {
+                "key": "provider_cancel",
+                "value": "canceled order by shop",
+                "desc": "order canceled by shop",
+                "status": "waiting",
+                "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png"
+              },
+              {
+                "key": "provider_reject",
+                "value": "rejected order by shop",
+                "desc": "order rejected by shop",
+                "status": "waiting",
+                "icon": "http://ewan.test/dashboardAssets/order_icons/cancel.png"
+              }
+            ]
           }
         ],
         "links": {
@@ -4934,7 +5027,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "50"
+        "X-RateLimit-Remaining": "49"
       },
       "body": {
         "data": [],
@@ -4982,7 +5075,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "49"
+        "X-RateLimit-Remaining": "48"
       },
       "body": {
         "data": [
@@ -5179,7 +5272,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "48"
+        "X-RateLimit-Remaining": "47"
       },
       "body": {
         "status": "fail",

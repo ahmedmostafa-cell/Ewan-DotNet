@@ -1,0 +1,27 @@
+# Red demo R4-no-standing-check: src/Ewan.API/Compat/Auth/LaravelAuth.cs
+# mutation: 'if (AccountStanding.Of(user) is { } refusal && context' -> 'if (AccountStanding.Of(user) is { } refusal && refusal == (AccountRefusal)99 && context'
+@@ -114,7 +114,7 @@
+         ArgumentNullException.ThrowIfNull(context);
+         ArgumentNullException.ThrowIfNull(next);
+         var user = await auth.RequireUserAsync(context.HttpContext.RequestAborted).ConfigureAwait(false);
+-        if (AccountStanding.Of(user) is { } refusal && context.HttpContext.GetEndpoint()?.Metadata.GetMetadata<AllowsRefusedAccountMetadata>() is null)
++        if (AccountStanding.Of(user) is { } refusal && refusal == (AccountRefusal)99 && context.HttpContext.GetEndpoint()?.Metadata.GetMetadata<AllowsRefusedAccountMetadata>() is null)
+         {
+             return AccountStandingAnswer.For(refusal, user, locale.Value);
+         }
+## tests/Ewan.IntegrationTests (Category=Q02)
+failed Ewan.IntegrationTests.Auth.ProviderAccessTests.A_self_registered_store_stays_hidden_and_signed_out_until_an_admin_activates_it (475ms)
+  Expected (api.SendAsync(HttpMethod.Get, "/api/provider/profile", token: storeToken)).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.OK {value: 200}.
+failed Ewan.IntegrationTests.Auth.ProviderAccessTests.A_provider_or_client_banned_or_deactivated_while_signed_in_is_refused_on_the_next_request (326ms)
+  Expected status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.OK {value: 200}.
+  total: 6
+  failed: 2
+  succeeded: 4
+  skipped: 0
+## tests/Ewan.UnitTests (Category=Q02)
+failed Ewan.UnitTests.Identity.LaravelAuthTests.Auth_api_filter_refuses_inactive_and_banned_app_accounts_except_on_sign_out (215ms)
+  Expected called to be False, but found True.
+  total: 2
+  failed: 1
+  succeeded: 1
+  skipped: 0

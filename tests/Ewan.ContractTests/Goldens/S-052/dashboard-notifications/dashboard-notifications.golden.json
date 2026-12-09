@@ -3,7 +3,7 @@
     "source": "laravel",
     "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
     "mySqlVersion": "8.0.46",
-    "recordedAtUtc": "2026-12-08",
+    "recordedAtUtc": "2026-12-09",
     "seed": "full+checkout+media"
   },
   "steps": [
@@ -160,6 +160,99 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": {
+          "id": 10,
+          "full_name": "Wallet Flow",
+          "email": "chk052@ewan.test",
+          "phone_code": "966",
+          "phone": "512870052",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "is_active": true,
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "currency": "SAR",
+            "slug": "saudi",
+            "continent": "asia",
+            "phone_code": "966",
+            "phone_number_limit": 9,
+            "short_name": "SA",
+            "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+            "created_at": "2025-01-01"
+          },
+          "store_data": {
+            "id": 4,
+            "store_name": "Wallet Store",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "email": "chkstore052@ewan.test",
+            "phone_code": "966",
+            "phone": "512880052",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            },
+            "city": {
+              "id": 1,
+              "name": "Riyadh",
+              "short_name": "RUH",
+              "slug": null,
+              "postal_code": "11564",
+              "is_shapping": true,
+              "shipping_price": 20,
+              "created_at": "2025-03-01"
+            },
+            "district": {
+              "id": 1,
+              "city": {
+                "id": 1,
+                "name": "Riyadh",
+                "short_name": "RUH",
+                "slug": null,
+                "postal_code": "11564",
+                "is_shapping": true,
+                "shipping_price": 20,
+                "created_at": "2025-03-01"
+              },
+              "name": "North Riyadh",
+              "slug": null,
+              "short_name": "NR",
+              "postal_code": "13321",
+              "created_at": "2025-03-01"
+            },
+            "location_instruction": null,
+            "lat": null,
+            "lng": null,
+            "location_description": null,
+            "categories": [],
+            "is_open": true
+          },
+          "products": [],
+          "categories": []
+        },
+        "status": "success",
+        "message": "update successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
         "X-RateLimit-Remaining": "57"
       },
       "body": {
@@ -267,8 +360,8 @@
             }
           },
           "currency": "SAR",
-          "create_at": "2026-12-08",
-          "create_time": "11:17 am"
+          "create_at": "2026-12-09",
+          "create_time": "09:49 am"
         }
       },
       "sideEffects": []
@@ -294,7 +387,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "59"
+        "X-RateLimit-Remaining": "58"
       },
       "body": {
         "status": "success",
@@ -311,14 +404,14 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "58"
+        "X-RateLimit-Remaining": "57"
       },
       "body": {
         "data": [
           {
-            "id": "2f2a4604-7aaf-41b7-b63b-05f2fbe4b2f2",
+            "id": "009c49e1-edc6-4727-9cf5-532d69970bbc",
             "created_time": "1 second ago",
-            "created_at": "08/12/2026",
+            "created_at": "09/12/2026",
             "read_at": null,
             "is_readed": false,
             "sender_data": {
@@ -379,14 +472,14 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "57"
+        "X-RateLimit-Remaining": "56"
       },
       "body": {
         "data": [
           {
-            "id": "2f2a4604-7aaf-41b7-b63b-05f2fbe4b2f2",
+            "id": "009c49e1-edc6-4727-9cf5-532d69970bbc",
             "created_time": "منذ ثانية",
-            "created_at": "08/12/2026",
+            "created_at": "09/12/2026",
             "read_at": null,
             "is_readed": false,
             "sender_data": {
@@ -447,7 +540,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "56"
+        "X-RateLimit-Remaining": "55"
       },
       "body": {
         "data": [],
@@ -495,14 +588,14 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "55"
+        "X-RateLimit-Remaining": "54"
       },
       "body": {
         "data": [
           {
-            "id": "2f2a4604-7aaf-41b7-b63b-05f2fbe4b2f2",
+            "id": "009c49e1-edc6-4727-9cf5-532d69970bbc",
             "created_time": "2 seconds ago",
-            "created_at": "08/12/2026",
+            "created_at": "09/12/2026",
             "read_at": null,
             "is_readed": false,
             "sender_data": {
@@ -563,14 +656,14 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "54"
+        "X-RateLimit-Remaining": "53"
       },
       "body": {
         "data": {
-          "id": "2f2a4604-7aaf-41b7-b63b-05f2fbe4b2f2",
+          "id": "009c49e1-edc6-4727-9cf5-532d69970bbc",
           "created_time": "2 seconds ago",
-          "created_at": "08/12/2026",
-          "read_at": "2026-12-08T08:17:43.000000Z",
+          "created_at": "09/12/2026",
+          "read_at": "2026-12-09T06:50:00.000000Z",
           "is_readed": true,
           "sender_data": {
             "phone": "512360052",
@@ -596,14 +689,14 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "53"
+        "X-RateLimit-Remaining": "52"
       },
       "body": {
         "data": {
-          "id": "2f2a4604-7aaf-41b7-b63b-05f2fbe4b2f2",
+          "id": "009c49e1-edc6-4727-9cf5-532d69970bbc",
           "created_time": "منذ ثانيتين",
-          "created_at": "08/12/2026",
-          "read_at": "2026-12-08T08:17:43.000000Z",
+          "created_at": "09/12/2026",
+          "read_at": "2026-12-09T06:50:00.000000Z",
           "is_readed": true,
           "sender_data": {
             "phone": "512360052",
@@ -629,7 +722,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "52"
+        "X-RateLimit-Remaining": "51"
       },
       "body": {
         "status": "fail",
@@ -644,7 +737,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "51"
+        "X-RateLimit-Remaining": "50"
       },
       "body": {
         "status": "success",
@@ -659,7 +752,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "50"
+        "X-RateLimit-Remaining": "49"
       },
       "body": {
         "status": "fail",
@@ -674,15 +767,15 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "49"
+        "X-RateLimit-Remaining": "48"
       },
       "body": {
         "data": [
           {
-            "id": "2f2a4604-7aaf-41b7-b63b-05f2fbe4b2f2",
+            "id": "009c49e1-edc6-4727-9cf5-532d69970bbc",
             "created_time": "3 seconds ago",
-            "created_at": "08/12/2026",
-            "read_at": "2026-12-08T08:17:44.000000Z",
+            "created_at": "09/12/2026",
+            "read_at": "2026-12-09T06:50:01.000000Z",
             "is_readed": true,
             "sender_data": {
               "phone": "512360052",
@@ -742,7 +835,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "48"
+        "X-RateLimit-Remaining": "47"
       },
       "body": {
         "message": "The given data was invalid.",
@@ -766,7 +859,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "47"
+        "X-RateLimit-Remaining": "46"
       },
       "body": {
         "message": "The given data was invalid.",
@@ -787,7 +880,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "46"
+        "X-RateLimit-Remaining": "45"
       },
       "body": {
         "message": "The given data was invalid.",
@@ -805,7 +898,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "45"
+        "X-RateLimit-Remaining": "44"
       },
       "body": {
         "message": "The given data was invalid.",
@@ -826,7 +919,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "44"
+        "X-RateLimit-Remaining": "43"
       },
       "body": {
         "status": "success",
@@ -870,9 +963,9 @@
       "body": {
         "data": [
           {
-            "id": "1441f9a1-3c32-4cf2-bed6-f5f9270fe6d8",
+            "id": "4e1789a6-2a19-4a19-8a18-55df2e546ade",
             "created_time": "1 second ago",
-            "created_at": "08/12/2026",
+            "created_at": "09/12/2026",
             "read_at": null,
             "is_readed": false,
             "sender_data": "{\"phone\":\"500000001\",\"full_name\":\"Super Admin\",\"phone_code\":\"966\",\"avatar\":\"http:\\/\\/ewan.test\\/dashboardAssets\\/images\\/backgrounds\\/avatar.jpg\",\"image\":\"http:\\/\\/ewan.test\\/dashboardAssets\\/images\\/backgrounds\\/avatar.jpg\",\"name\":\"Super Admin\"}",
@@ -925,7 +1018,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "43"
+        "X-RateLimit-Remaining": "42"
       },
       "body": {
         "status": "success",
@@ -990,9 +1083,9 @@
       "body": {
         "data": [
           {
-            "id": "95674c78-c89b-4494-a85a-a374f8d5cd07",
+            "id": "66a5c8c5-d6f1-4cf2-8c85-264d2a46f775",
             "created_time": "1 second ago",
-            "created_at": "08/12/2026",
+            "created_at": "09/12/2026",
             "read_at": null,
             "is_readed": false,
             "sender_data": "{\"phone\":\"500000001\",\"full_name\":\"Super Admin\",\"phone_code\":\"966\",\"avatar\":\"http:\\/\\/ewan.test\\/dashboardAssets\\/images\\/backgrounds\\/avatar.jpg\",\"image\":\"http:\\/\\/ewan.test\\/dashboardAssets\\/images\\/backgrounds\\/avatar.jpg\",\"name\":\"Super Admin\"}",
@@ -1045,7 +1138,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "42"
+        "X-RateLimit-Remaining": "41"
       },
       "body": {
         "status": "success",
@@ -1060,7 +1153,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "41"
+        "X-RateLimit-Remaining": "40"
       },
       "body": {
         "status": "fail",
@@ -1075,7 +1168,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "40"
+        "X-RateLimit-Remaining": "39"
       },
       "body": {
         "status": "fail",

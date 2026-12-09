@@ -49,9 +49,10 @@ public static class OwnProductEndpoints
             LaravelAuth.RequestUrl(http.Request), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
     }
 
-    private static async Task<IResult> Show(string own_product, HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk)
+    private static async Task<IResult> Show(string own_product, HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk, LaravelAuth auth)
     {
-        var page = await mediator.Send(new FindProduct(own_product), http.RequestAborted);
+        var user = await auth.RequireUserAsync(http.RequestAborted);
+        var page = await mediator.Send(new FindProduct(own_product, user.Id), http.RequestAborted);
         return new PhpJsonResult(Php.Obj(("status", "success"), ("data", Product(page, locale.Value, http, disk)), ("message", "")));
     }
 

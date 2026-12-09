@@ -15,8 +15,11 @@ namespace Ewan.Application.Features.Products;
 /// <summary><c>products</c> index: the catalogue products the provider sells (<c>category_id</c> narrows them).</summary>
 public sealed record ProviderProductPage(long UserId, object? CategoryId, int Page) : IRequest<ProductPage>;
 
-/// <summary><c>products/{id}</c>: any provider's listing (Laravel does not scope <c>show</c>).</summary>
-public sealed record FindListing(string Id) : IRequest<ListingView>;
+/// <summary>
+/// <c>products/{id}</c>: the provider's own listing of product <see cref="Id"/>. Laravel read the id as any store's listing
+/// id, but the portal links the page with a product id (Q-02, QC F214).
+/// </summary>
+public sealed record FindListing(string Id, long UserId) : IRequest<ListingView>;
 
 /// <summary>Store (<see cref="Id"/> null) or update a listing; null when the save fails (Laravel's caught 422).</summary>
 public sealed record SaveListing(string? Id, long UserId, IValidationData Input, string Locale) : IRequest<ListingView?>;
@@ -84,12 +87,10 @@ public sealed class ProviderListingHandlers(IAppDb db, IPublicDisk disk) :
     public async ValueTask<ListingView> Handle(FindListing request, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
-        var id = RouteId(request.Id);
-        if (!await db.ProviderListings.AnyAsync(l => l.Id == id, cancellationToken).ConfigureAwait(false))
-        {
-            throw new ModelNotFoundException();
-        }
-
+        var productId = RouteId(request.Id);
+        var userId = request.UserId;
+        var id = await db.ProviderListings.Where(l => l.ProductId == productId && l.ProviderUserId == userId).OrderBy(l => l.Id).Select(l => (long?)l.Id)
+            .FirstOrDefaultAsync(cancellationToken).ConfigureAwait(false) ?? throw new ModelNotFoundException();
         return (await ProductLoader.ListingsAsync(db, [id], cancellationToken).ConfigureAwait(false))[0];
     }
 

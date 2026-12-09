@@ -1,0 +1,152 @@
+[
+  {
+    "story": "S-028",
+    "scenario": "register-verify-login",
+    "step": 20,
+    "path": "body:data.country",
+    "laravel": "{\n  \"id\": 1,\n  \"name\": \"Saudi Arabia\",\n  \"nationality\": \"Saudi\",\n  \"currency\": \"SAR\",\n  \"slug\": \"saudi\",\n  \"continent\": \"asia\",\n  \"phone_code\": \"966\",\n  \"phone_number_limit\": 9,\n  \"short_name\": \"SA\",\n  \"image\": \"http://ewan.test/dashboardAssets/images/cover/cover_sm.png\",\n  \"created_at\": \"2025-01-01\"\n}",
+    "dotNet": "{\n  \"id\": 1,\n  \"name\": \"Saudi Arabia\",\n  \"nationality\": \"Saudi\",\n  \"currency\": \"SAR\",\n  \"slug\": \"sa\",\n  \"continent\": \"asia\",\n  \"phone_code\": \"966\",\n  \"phone_number_limit\": 9,\n  \"short_name\": \"SA\",\n  \"image\": \"http://ewan.test/dashboardAssets/images/cover/cover_sm.png\",\n  \"created_at\": \"2026-12-01\"\n}",
+    "reason": "Q-02 (E6) admin approval step inserted after the store's first step 2: PUT dashboard/provider/{id} answers the dashboard ProviderResource, whose country object carries seed rows (Laravel recording seed: slug 'saudi', created_at 2025-01-01; .NET simulation seed: slug 'sa', created_at 2026-12-01). The scenario's exactPaths list data.country for the provider app's answers; the step itself behaves the same on both runtimes (200, same keys).",
+    "designRef": "Q-02 decision 6 / 7 (approval step; seed data, not behaviour)"
+  },
+  {
+    "story": "S-029",
+    "scenario": "account-settings",
+    "step": 3,
+    "path": "body:data.country",
+    "laravel": "{\n  \"id\": 1,\n  \"name\": \"Saudi Arabia\",\n  \"nationality\": \"Saudi\",\n  \"currency\": \"SAR\",\n  \"slug\": \"saudi\",\n  \"continent\": \"asia\",\n  \"phone_code\": \"966\",\n  \"phone_number_limit\": 9,\n  \"short_name\": \"SA\",\n  \"image\": \"http://ewan.test/dashboardAssets/images/cover/cover_sm.png\",\n  \"created_at\": \"2025-01-01\"\n}",
+    "dotNet": "{\n  \"id\": 1,\n  \"name\": \"Saudi Arabia\",\n  \"nationality\": \"Saudi\",\n  \"currency\": \"SAR\",\n  \"slug\": \"sa\",\n  \"continent\": \"asia\",\n  \"phone_code\": \"966\",\n  \"phone_number_limit\": 9,\n  \"short_name\": \"SA\",\n  \"image\": \"http://ewan.test/dashboardAssets/images/cover/cover_sm.png\",\n  \"created_at\": \"2026-12-01\"\n}",
+    "reason": "Q-02 (E6) admin approval step inserted after the store's first step 2: PUT dashboard/provider/{id} answers the dashboard ProviderResource, whose country object carries seed rows (Laravel recording seed: slug 'saudi', created_at 2025-01-01; .NET simulation seed: slug 'sa', created_at 2026-12-01). The scenario's exactPaths list data.country for the provider app's answers; the step itself behaves the same on both runtimes (200, same keys).",
+    "designRef": "Q-02 decision 6 / 7 (approval step; seed data, not behaviour)"
+  },
+  {
+    "story": "S-029",
+    "scenario": "profile-and-store",
+    "step": 5,
+    "path": "body:data.country",
+    "laravel": "{\n  \"id\": 1,\n  \"name\": \"Saudi Arabia\",\n  \"nationality\": \"Saudi\",\n  \"currency\": \"SAR\",\n  \"slug\": \"saudi\",\n  \"continent\": \"asia\",\n  \"phone_code\": \"966\",\n  \"phone_number_limit\": 9,\n  \"short_name\": \"SA\",\n  \"image\": \"http://ewan.test/dashboardAssets/images/cover/cover_sm.png\",\n  \"created_at\": \"2025-01-01\"\n}",
+    "dotNet": "{\n  \"id\": 1,\n  \"name\": \"Saudi Arabia\",\n  \"nationality\": \"Saudi\",\n  \"currency\": \"SAR\",\n  \"slug\": \"sa\",\n  \"continent\": \"asia\",\n  \"phone_code\": \"966\",\n  \"phone_number_limit\": 9,\n  \"short_name\": \"SA\",\n  \"image\": \"http://ewan.test/dashboardAssets/images/cover/cover_sm.png\",\n  \"created_at\": \"2026-12-01\"\n}",
+    "reason": "Q-02 (E6) admin approval step inserted after the store's first step 2: PUT dashboard/provider/{id} answers the dashboard ProviderResource, whose country object carries seed rows (Laravel recording seed: slug 'saudi', created_at 2025-01-01; .NET simulation seed: slug 'sa', created_at 2026-12-01). The scenario's exactPaths list data.country for the provider app's answers; the step itself behaves the same on both runtimes (200, same keys).",
+    "designRef": "Q-02 decision 6 / 7 (approval step; seed data, not behaviour)"
+  },
+  {
+    "story": "S-035",
+    "scenario": "own-products",
+    "step": 9,
+    "path": "body:message",
+    "laravel": "\"\"",
+    "dotNet": "\"لم يتم العثور علي بيانات\"",
+    "reason": "QC F218: own_products/{id} with {{pid}}, a catalogue product the new store does not own. Laravel's OwnProductsController@show used Product::findOrFail and answered any product; .NET answers only the store's own products (Q-02 decision 3) and gives the standard 404 for others.",
+    "designRef": "rev 4 §2 (fix bugs; keep URLs, request fields and response shapes) - Q-02, FE-34"
+  },
+  {
+    "story": "S-035",
+    "scenario": "own-products",
+    "step": 9,
+    "path": "body:status",
+    "laravel": "\"success\"",
+    "dotNet": "\"fail\"",
+    "reason": "QC F218: own_products/{id} with {{pid}}, a catalogue product the new store does not own. Laravel's OwnProductsController@show used Product::findOrFail and answered any product; .NET answers only the store's own products (Q-02 decision 3) and gives the standard 404 for others.",
+    "designRef": "rev 4 §2 (fix bugs; keep URLs, request fields and response shapes) - Q-02, FE-34"
+  },
+  {
+    "story": "S-035",
+    "scenario": "own-products",
+    "step": 9,
+    "path": "status",
+    "laravel": "200",
+    "dotNet": "404",
+    "reason": "QC F218: own_products/{id} with {{pid}}, a catalogue product the new store does not own. Laravel's OwnProductsController@show used Product::findOrFail and answered any product; .NET answers only the store's own products (Q-02 decision 3) and gives the standard 404 for others.",
+    "designRef": "rev 4 §2 (fix bugs; keep URLs, request fields and response shapes) - Q-02, FE-34"
+  },
+  {
+    "story": "S-035",
+    "scenario": "own-products",
+    "step": 10,
+    "path": "body:message",
+    "laravel": "\"\"",
+    "dotNet": "\"لم يتم العثور علي بيانات\"",
+    "reason": "QC F218: own_products/{id} with {{pid}}, a catalogue product the new store does not own. Laravel's OwnProductsController@show used Product::findOrFail and answered any product; .NET answers only the store's own products (Q-02 decision 3) and gives the standard 404 for others.",
+    "designRef": "rev 4 §2 (fix bugs; keep URLs, request fields and response shapes) - Q-02, FE-34"
+  },
+  {
+    "story": "S-035",
+    "scenario": "own-products",
+    "step": 10,
+    "path": "body:status",
+    "laravel": "\"success\"",
+    "dotNet": "\"fail\"",
+    "reason": "QC F218: own_products/{id} with {{pid}}, a catalogue product the new store does not own. Laravel's OwnProductsController@show used Product::findOrFail and answered any product; .NET answers only the store's own products (Q-02 decision 3) and gives the standard 404 for others.",
+    "designRef": "rev 4 §2 (fix bugs; keep URLs, request fields and response shapes) - Q-02, FE-34"
+  },
+  {
+    "story": "S-035",
+    "scenario": "own-products",
+    "step": 10,
+    "path": "status",
+    "laravel": "200",
+    "dotNet": "404",
+    "reason": "QC F218: own_products/{id} with {{pid}}, a catalogue product the new store does not own. Laravel's OwnProductsController@show used Product::findOrFail and answered any product; .NET answers only the store's own products (Q-02 decision 3) and gives the standard 404 for others.",
+    "designRef": "rev 4 §2 (fix bugs; keep URLs, request fields and response shapes) - Q-02, FE-34"
+  },
+  {
+    "story": "S-035",
+    "scenario": "own-products-v2",
+    "step": 9,
+    "path": "body:message",
+    "laravel": "\"\"",
+    "dotNet": "\"لم يتم العثور علي بيانات\"",
+    "reason": "QC F218: own_products/{id} with {{pid}}, a catalogue product the new store does not own. Laravel's OwnProductsController@show used Product::findOrFail and answered any product; .NET answers only the store's own products (Q-02 decision 3) and gives the standard 404 for others.",
+    "designRef": "rev 4 §2 (fix bugs; keep URLs, request fields and response shapes) - Q-02, FE-34"
+  },
+  {
+    "story": "S-035",
+    "scenario": "own-products-v2",
+    "step": 9,
+    "path": "body:status",
+    "laravel": "\"success\"",
+    "dotNet": "\"fail\"",
+    "reason": "QC F218: own_products/{id} with {{pid}}, a catalogue product the new store does not own. Laravel's OwnProductsController@show used Product::findOrFail and answered any product; .NET answers only the store's own products (Q-02 decision 3) and gives the standard 404 for others.",
+    "designRef": "rev 4 §2 (fix bugs; keep URLs, request fields and response shapes) - Q-02, FE-34"
+  },
+  {
+    "story": "S-035",
+    "scenario": "own-products-v2",
+    "step": 9,
+    "path": "status",
+    "laravel": "200",
+    "dotNet": "404",
+    "reason": "QC F218: own_products/{id} with {{pid}}, a catalogue product the new store does not own. Laravel's OwnProductsController@show used Product::findOrFail and answered any product; .NET answers only the store's own products (Q-02 decision 3) and gives the standard 404 for others.",
+    "designRef": "rev 4 §2 (fix bugs; keep URLs, request fields and response shapes) - Q-02, FE-34"
+  },
+  {
+    "story": "S-035",
+    "scenario": "own-products-v2",
+    "step": 10,
+    "path": "body:message",
+    "laravel": "\"\"",
+    "dotNet": "\"لم يتم العثور علي بيانات\"",
+    "reason": "QC F218: own_products/{id} with {{pid}}, a catalogue product the new store does not own. Laravel's OwnProductsController@show used Product::findOrFail and answered any product; .NET answers only the store's own products (Q-02 decision 3) and gives the standard 404 for others.",
+    "designRef": "rev 4 §2 (fix bugs; keep URLs, request fields and response shapes) - Q-02, FE-34"
+  },
+  {
+    "story": "S-035",
+    "scenario": "own-products-v2",
+    "step": 10,
+    "path": "body:status",
+    "laravel": "\"success\"",
+    "dotNet": "\"fail\"",
+    "reason": "QC F218: own_products/{id} with {{pid}}, a catalogue product the new store does not own. Laravel's OwnProductsController@show used Product::findOrFail and answered any product; .NET answers only the store's own products (Q-02 decision 3) and gives the standard 404 for others.",
+    "designRef": "rev 4 §2 (fix bugs; keep URLs, request fields and response shapes) - Q-02, FE-34"
+  },
+  {
+    "story": "S-035",
+    "scenario": "own-products-v2",
+    "step": 10,
+    "path": "status",
+    "laravel": "200",
+    "dotNet": "404",
+    "reason": "QC F218: own_products/{id} with {{pid}}, a catalogue product the new store does not own. Laravel's OwnProductsController@show used Product::findOrFail and answered any product; .NET answers only the store's own products (Q-02 decision 3) and gives the standard 404 for others.",
+    "designRef": "rev 4 §2 (fix bugs; keep URLs, request fields and response shapes) - Q-02, FE-34"
+  }
+]

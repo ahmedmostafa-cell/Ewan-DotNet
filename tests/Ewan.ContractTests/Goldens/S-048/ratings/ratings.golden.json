@@ -3,7 +3,7 @@
     "source": "laravel",
     "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
     "mySqlVersion": "8.0.46",
-    "recordedAtUtc": "2026-12-07",
+    "recordedAtUtc": "2026-12-09",
     "seed": "full+checkout+media"
   },
   "steps": [
@@ -163,6 +163,99 @@
         "X-RateLimit-Remaining": "59"
       },
       "body": {
+        "data": {
+          "id": 10,
+          "full_name": "Rate Flow",
+          "email": "chk048@ewan.test",
+          "phone_code": "966",
+          "phone": "512870048",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "is_active": true,
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "currency": "SAR",
+            "slug": "saudi",
+            "continent": "asia",
+            "phone_code": "966",
+            "phone_number_limit": 9,
+            "short_name": "SA",
+            "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+            "created_at": "2025-01-01"
+          },
+          "store_data": {
+            "id": 4,
+            "store_name": "Rate Store",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "email": "chkstore048@ewan.test",
+            "phone_code": "966",
+            "phone": "512880048",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            },
+            "city": {
+              "id": 1,
+              "name": "Riyadh",
+              "short_name": "RUH",
+              "slug": null,
+              "postal_code": "11564",
+              "is_shapping": true,
+              "shipping_price": 20,
+              "created_at": "2025-03-01"
+            },
+            "district": {
+              "id": 1,
+              "city": {
+                "id": 1,
+                "name": "Riyadh",
+                "short_name": "RUH",
+                "slug": null,
+                "postal_code": "11564",
+                "is_shapping": true,
+                "shipping_price": 20,
+                "created_at": "2025-03-01"
+              },
+              "name": "North Riyadh",
+              "slug": null,
+              "short_name": "NR",
+              "postal_code": "13321",
+              "created_at": "2025-03-01"
+            },
+            "location_instruction": null,
+            "lat": null,
+            "lng": null,
+            "location_description": null,
+            "categories": [],
+            "is_open": true
+          },
+          "products": [],
+          "categories": []
+        },
+        "status": "success",
+        "message": "update successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
         "status": "success",
         "data": {
           "id": 5,
@@ -281,7 +374,7 @@
               "image": "http://ewan.test/storage/images/products/5/golden.png"
             }
           ],
-          "created_at": "2026-12-07",
+          "created_at": "2026-12-09",
           "is_parent": true,
           "is_child": false,
           "verification_status": "verified",
@@ -308,7 +401,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "58"
+        "X-RateLimit-Remaining": "57"
       },
       "body": {
         "status": "success",
@@ -429,7 +522,7 @@
               "image": "http://ewan.test/storage/images/products/6/golden.png"
             }
           ],
-          "created_at": "2026-12-07",
+          "created_at": "2026-12-09",
           "is_parent": true,
           "is_child": false,
           "verification_status": "verified",
@@ -586,7 +679,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "57"
+        "X-RateLimit-Remaining": "56"
       },
       "body": {
         "data": {
@@ -607,7 +700,7 @@
           "apply_coupon_on": "all",
           "apply_on_product": [],
           "applly_on_category": [],
-          "created_at": "2026-12-07"
+          "created_at": "2026-12-09"
         },
         "status": "success",
         "message": "added successfully"
@@ -620,7 +713,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "56"
+        "X-RateLimit-Remaining": "55"
       },
       "body": {
         "data": {
@@ -641,7 +734,7 @@
           "apply_coupon_on": "all",
           "apply_on_product": [],
           "applly_on_category": [],
-          "created_at": "2026-12-07"
+          "created_at": "2026-12-09"
         },
         "status": "success",
         "message": "update successfully"
@@ -654,7 +747,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "55"
+        "X-RateLimit-Remaining": "54"
       },
       "body": {
         "data": {
@@ -675,7 +768,7 @@
           "apply_coupon_on": "all",
           "apply_on_product": [],
           "applly_on_category": [],
-          "created_at": "2026-12-07"
+          "created_at": "2026-12-09"
         },
         "status": "success",
         "message": "added successfully"
@@ -943,12 +1036,12 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "54"
+        "X-RateLimit-Remaining": "53"
       },
       "body": {
         "data": {
           "id": 3,
-          "created_at": "2026-12-07",
+          "created_at": "2026-12-09",
           "ar": {
             "title": "الخامة"
           },
@@ -2091,7 +2184,7 @@
           "review": "Soft and warm",
           "emoji": "3",
           "images": [],
-          "created_at": "2026-12-07"
+          "created_at": "2026-12-09"
         },
         "status": "success",
         "message": ""
@@ -2130,7 +2223,7 @@
           "review": null,
           "emoji": null,
           "images": [],
-          "created_at": "2026-12-07"
+          "created_at": "2026-12-09"
         },
         "status": "success",
         "message": ""
@@ -2169,7 +2262,7 @@
           "review": "Too small",
           "emoji": null,
           "images": [],
-          "created_at": "2026-12-07"
+          "created_at": "2026-12-09"
         },
         "status": "success",
         "message": ""
@@ -2186,6 +2279,31 @@
       },
       "body": {
         "data": [
+          {
+            "id": 4,
+            "user": {
+              "id": 12,
+              "full_name": "Buyer 2",
+              "email": "buyer0482@ewan.test",
+              "phone_code": "966",
+              "phone": "512360148",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "country": {
+                "id": 1,
+                "name": "Saudi Arabia",
+                "nationality": "Saudi",
+                "phone_code": "966",
+                "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+              },
+              "is_allow_notification": true
+            },
+            "rate_title": null,
+            "rate": 2,
+            "review": "Too small",
+            "emoji": null,
+            "images": [],
+            "created_at": "2026-12-09"
+          },
           {
             "id": 2,
             "user": {
@@ -2212,32 +2330,7 @@
             "review": "Soft and warm",
             "emoji": "3",
             "images": [],
-            "created_at": "2026-12-07"
-          },
-          {
-            "id": 4,
-            "user": {
-              "id": 12,
-              "full_name": "Buyer 2",
-              "email": "buyer0482@ewan.test",
-              "phone_code": "966",
-              "phone": "512360148",
-              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
-              "country": {
-                "id": 1,
-                "name": "Saudi Arabia",
-                "nationality": "Saudi",
-                "phone_code": "966",
-                "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
-              },
-              "is_allow_notification": true
-            },
-            "rate_title": null,
-            "rate": 2,
-            "review": "Too small",
-            "emoji": null,
-            "images": [],
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           }
         ],
         "status": "success",
@@ -2262,6 +2355,31 @@
       },
       "body": {
         "data": [
+          {
+            "id": 4,
+            "user": {
+              "id": 12,
+              "full_name": "Buyer 2",
+              "email": "buyer0482@ewan.test",
+              "phone_code": "966",
+              "phone": "512360148",
+              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+              "country": {
+                "id": 1,
+                "name": "السعودية",
+                "nationality": "سعودي",
+                "phone_code": "966",
+                "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
+              },
+              "is_allow_notification": true
+            },
+            "rate_title": null,
+            "rate": 2,
+            "review": "Too small",
+            "emoji": null,
+            "images": [],
+            "created_at": "2026-12-09"
+          },
           {
             "id": 2,
             "user": {
@@ -2288,32 +2406,7 @@
             "review": "Soft and warm",
             "emoji": "3",
             "images": [],
-            "created_at": "2026-12-07"
-          },
-          {
-            "id": 4,
-            "user": {
-              "id": 12,
-              "full_name": "Buyer 2",
-              "email": "buyer0482@ewan.test",
-              "phone_code": "966",
-              "phone": "512360148",
-              "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
-              "country": {
-                "id": 1,
-                "name": "السعودية",
-                "nationality": "سعودي",
-                "phone_code": "966",
-                "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
-              },
-              "is_allow_notification": true
-            },
-            "rate_title": null,
-            "rate": 2,
-            "review": "Too small",
-            "emoji": null,
-            "images": [],
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           }
         ],
         "status": "success",
@@ -2361,7 +2454,7 @@
             "review": null,
             "emoji": null,
             "images": [],
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           }
         ],
         "status": "success",
@@ -2446,7 +2539,7 @@
           "review": "Soft and warm",
           "emoji": "3",
           "images": [],
-          "created_at": "2026-12-07"
+          "created_at": "2026-12-09"
         },
         "status": "success",
         "message": ""
@@ -2488,7 +2581,7 @@
           "review": "Soft and warm",
           "emoji": "3",
           "images": [],
-          "created_at": "2026-12-07"
+          "created_at": "2026-12-09"
         },
         "status": "success",
         "message": ""
@@ -2551,7 +2644,7 @@
             },
             "rate": 4,
             "review": "Soft and warm",
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           },
           {
             "id": 3,
@@ -2566,7 +2659,7 @@
             "rate_title": null,
             "rate": 5,
             "review": null,
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           }
         ],
         "status": "success",
@@ -2597,7 +2690,7 @@
             "rate_title": null,
             "rate": 2,
             "review": "Too small",
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           }
         ],
         "status": "success",
@@ -2631,6 +2724,21 @@
       "body": {
         "data": [
           {
+            "id": 4,
+            "provider_product": {
+              "id": 6,
+              "name": "Rate Red",
+              "media": {
+                "id": 6,
+                "image": "http://ewan.test/storage/images/products/6/golden.png"
+              }
+            },
+            "rate_title": null,
+            "rate": 2,
+            "review": "Too small",
+            "created_at": "2026-12-09"
+          },
+          {
             "id": 2,
             "provider_product": {
               "id": 6,
@@ -2646,7 +2754,7 @@
             },
             "rate": 4,
             "review": "Soft and warm",
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           },
           {
             "id": 3,
@@ -2661,22 +2769,7 @@
             "rate_title": null,
             "rate": 5,
             "review": null,
-            "created_at": "2026-12-07"
-          },
-          {
-            "id": 4,
-            "provider_product": {
-              "id": 6,
-              "name": "Rate Red",
-              "media": {
-                "id": 6,
-                "image": "http://ewan.test/storage/images/products/6/golden.png"
-              }
-            },
-            "rate_title": null,
-            "rate": 2,
-            "review": "Too small",
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           }
         ],
         "status": "success",
@@ -2695,6 +2788,21 @@
       "body": {
         "data": [
           {
+            "id": 4,
+            "provider_product": {
+              "id": 6,
+              "name": "Rate Red ar",
+              "media": {
+                "id": 6,
+                "image": "http://ewan.test/storage/images/products/6/golden.png"
+              }
+            },
+            "rate_title": null,
+            "rate": 2,
+            "review": "Too small",
+            "created_at": "2026-12-09"
+          },
+          {
             "id": 2,
             "provider_product": {
               "id": 6,
@@ -2710,7 +2818,7 @@
             },
             "rate": 4,
             "review": "Soft and warm",
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           },
           {
             "id": 3,
@@ -2725,22 +2833,7 @@
             "rate_title": null,
             "rate": 5,
             "review": null,
-            "created_at": "2026-12-07"
-          },
-          {
-            "id": 4,
-            "provider_product": {
-              "id": 6,
-              "name": "Rate Red ar",
-              "media": {
-                "id": 6,
-                "image": "http://ewan.test/storage/images/products/6/golden.png"
-              }
-            },
-            "rate_title": null,
-            "rate": 2,
-            "review": "Too small",
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           }
         ],
         "status": "success",
@@ -2754,7 +2847,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "53"
+        "X-RateLimit-Remaining": "52"
       },
       "body": {
         "data": {
@@ -2802,7 +2895,7 @@
               }
             ],
             "item_returned": 0,
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           },
           "provider_product": {
             "id": 5,
@@ -2864,7 +2957,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "52"
+        "X-RateLimit-Remaining": "51"
       },
       "body": {
         "data": {
@@ -2908,7 +3001,7 @@
               }
             ],
             "item_returned": 0,
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           },
           "provider_product": {
             "id": 5,
@@ -2967,7 +3060,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "51"
+        "X-RateLimit-Remaining": "50"
       },
       "body": {
         "status": "fail",
@@ -2982,7 +3075,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "50"
+        "X-RateLimit-Remaining": "49"
       },
       "body": {
         "status": "fail",
@@ -2997,7 +3090,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "49"
+        "X-RateLimit-Remaining": "48"
       },
       "body": {
         "data": [],
@@ -3044,7 +3137,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "48"
+        "X-RateLimit-Remaining": "47"
       },
       "body": {
         "data": [],
@@ -3091,7 +3184,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "47"
+        "X-RateLimit-Remaining": "46"
       },
       "body": {
         "data": [],
@@ -3151,7 +3244,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "46"
+        "X-RateLimit-Remaining": "45"
       },
       "body": {
         "status": "success",
@@ -3166,7 +3259,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "45"
+        "X-RateLimit-Remaining": "44"
       },
       "body": {
         "status": "fail",
@@ -3181,7 +3274,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "44"
+        "X-RateLimit-Remaining": "43"
       },
       "body": {
         "status": "fail",
@@ -3226,7 +3319,7 @@
             "review": "Soft and warm",
             "emoji": "3",
             "images": [],
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           }
         ],
         "status": "success",
@@ -3267,7 +3360,7 @@
             },
             "rate": 4,
             "review": "Soft and warm",
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           },
           {
             "id": 3,
@@ -3282,7 +3375,7 @@
             "rate_title": null,
             "rate": 5,
             "review": null,
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           }
         ],
         "status": "success",

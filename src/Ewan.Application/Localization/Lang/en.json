@@ -19,6 +19,7 @@
             "account_is_not_activated": "The account is not activated",
             "account_banned_by_admin": "The account is banned by admin :ban_reason",
             "Trying_to_sign_up_for_admin_account": "Trying to sign up for admin account",
+            "not_provider_account": "This account is not a store account",
             "phone_not_true_or_account_deactive": "verify your account data",
             "first_verify_account": "first verify your account data",
             "signed_out_successfully": "signed out successfully",
