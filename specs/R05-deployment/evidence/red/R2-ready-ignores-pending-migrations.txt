@@ -1,0 +1,14 @@
+Mutation: src/Ewan.API/Hosting/HostCommands.cs
+- if (pending.Count > 0)
+        {
+            await output.WriteLineAsync($"Not ready
++ if (pending.Count < 0)
+        {
+            await output.WriteLineAsync($"Not ready
+Build: ok
+[Ewan.IntegrationTests]
+failed Ewan.IntegrationTests.Hosting.DeploymentCommandTests.Migrate_applies_the_schema_once_and_ready_then_passes (19s 858ms)
+  Expected (code, output.Trim()) to be equal to
+  total: 3
+  failed: 1
+  succeeded: 2

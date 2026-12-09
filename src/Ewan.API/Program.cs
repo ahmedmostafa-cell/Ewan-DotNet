@@ -27,6 +27,7 @@ using Ewan.API.Endpoints.Sliders;
 using Ewan.API.Endpoints.Staff;
 using Ewan.API.Endpoints.Wallets;
 using Ewan.API.Endpoints.Web;
+using Ewan.API.Hosting;
 using Ewan.Application;
 using Ewan.Domain;
 using Ewan.Infrastructure;
@@ -41,9 +42,19 @@ builder.Services
 
 var app = builder.Build();
 
+// R-05: `dotnet Ewan.API.dll migrate|ready` runs a one-shot deployment command instead of the web host.
+if (HostCommands.Parse(args) is { } command)
+{
+    Environment.ExitCode = await HostCommands.RunAsync(command, app.Services, app.Configuration, Console.Out, CancellationToken.None).ConfigureAwait(false);
+    return;
+}
+
+
 // Laravel's request path (design D8/D9/D12): nginx body limit; HandleCors headers on every api/* response;
 // Handler::render around everything below; input + method override; CORS preflight; setLocale; routing with
 // Laravel's 404 / case-sensitive / wrong-verb outcomes.
+// R-05: files nginx served beside PHP (uploads on the public disk, dashboardAssets placeholders) come first, as nginx did.
+app.UseLaravelStaticFiles();
 app.UseMiddleware<RequestSizeLimitMiddleware>();
 app.UseMiddleware<LaravelCorsMiddleware>();
 app.UseMiddleware<LaravelExceptionMiddleware>();

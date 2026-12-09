@@ -1,0 +1,11 @@
+$ docker compose ps
+api Up 53 seconds (healthy)
+mysql Up About a minute (healthy)
+redis Up About a minute
+
+$ docker logs api | grep -v EF command noise (startup)
+Warning: Laravel:FirebaseCredentials is empty: push notifications are not sent.
+Warning: Laravel:SmsToken is empty: SMS sending fails unless SMS is switched off in settings.
+Applied 17 migration(s): 20261204174737_InitialSchema, 20261204183039_PermissionKeys, 20261205022750_DistrictFields, 20261205032252_ContentSlugs, 20261205041647_ContactPhoneCode, 20261205055705_CategoryTag, 20261205072347_ColorSizeFields, 20261205092020_FeatureFields, 20261205144336_RejectReasonFields, 20261205160319_ClientLocation, 20261206000137_OrderAddressSetNull, 20261206143055_ProviderListingFlags, 20261206170026_ProductOrdering, 20261207010902_CouponLimitsNullable, 20261207023437_OrderAppPrice, 20261207082821_ReturnFields, 20261207103419_RatingRateDecimal
+      Now listening on: http://[::]:8080
+      Application started. Press Ctrl+C to shut down.

@@ -1,0 +1,20 @@
+$ docker compose up -d --force-recreate api   (new container, same volumes)
+ Container ewanr05-api-1  Started
+api health: healthy
+Schema up to date.
+$ GET <data.avatar> after recreate
+HTTP 200 image/png
+
+$ docker compose down -v
+Container ewanr05-api-1  Removing
+Container ewanr05-api-1  Removed
+Container ewanr05-redis-1  Removing
+Container ewanr05-redis-1  Removed
+Container ewanr05-mysql-1  Removing
+Container ewanr05-mysql-1  Removed
+Volume ewanr05_storage  Removing
+Volume ewanr05_mysql  Removing
+Network ewanr05_default  Removing
+Volume ewanr05_storage  Removed
+Volume ewanr05_mysql  Removed
+Network ewanr05_default  Removed
