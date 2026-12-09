@@ -12,7 +12,7 @@
 | Affected stories | `--filter-trait` `S041` `S043` `S047` `S049` | 20/20 pass |
 | Goldens | S-003 replay (all active stories) | 110/111 before the delta; the one difference is S-047 `returns` steps 55 and 58, `data.price_details.total_price_after_returned` 114294.68 (Laravel) vs 114262.68 (.NET): the coupon share Laravel over-credited (E3, decision 7) → `deltas/Q-04.json`; S-047 replay with the delta 1/1 pass. Recorded goldens not edited |
 | Red demos R1–R5 (`evidence/red/`) | each restores the old behaviour at one site, rebuilds, runs Category=Q04 | R1 Tap not verified: 1 unit + 2 integration red · R2 out-of-limit money dropped: 1 · R3 `charge/check` unmapped: 1 · R4 checkout free shipping by coupon only: 2 unit + 1 · R5 return credit = coupon percentage: 5 unit + 1; sources restored and rebuilt (0 warnings) |
-| Full suite + coverage | CI `build-test` (CI is the gate, same script as local) | see PR |
+| Full suite + coverage | CI `build-test` (CI is the gate, same script as local) | 1st run (PR #66 head 18d5494): tests green, coverage FAIL on `WalletHandlers` — `Claimed`'s type pattern (branches 11/14) and the unreachable concurrent-duplicate `catch` in `KeepAsync`; fixed: `Claimed` = `not bool && is_numeric` with unit facts for every input kind, the `catch` removed (a concurrent duplicate meets the unique reference, deep review 6); 2nd run: see PR |
 | Route table | approved additions `POST /api/{client,provider}/charge/check` (owner S-049) | route gate runs in CI |
 | Secret scan | added lines checked for keys, tokens, JWTs; `Tap:SecretKey` unset in every committed file | none |
 

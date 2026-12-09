@@ -146,9 +146,9 @@ public sealed class WalletHandlers(IAppDb db, ISettings settings, TimeProvider c
             ["amount.max"] = LaravelTranslator.Default.Get("api.messages.max_charge_value", locale, new Dictionary<string, string> { ["max"] = max }),
         };
 
-    /// <summary>A JSON or form number the <c>numeric</c> rule accepts, else null.</summary>
-    private static decimal? Claimed(object? value) =>
-        value is string or long or int or double or decimal && PhpInput.IsNumeric(PhpInput.Text(value)) ? (decimal)PhpInput.Number(value) : null;
+    /// <summary>A JSON or form number the <c>numeric</c> rule accepts (PHP <c>is_numeric</c>: never a boolean), else null.</summary>
+    internal static decimal? Claimed(object? value) =>
+        value is not bool && PhpInput.IsNumeric(PhpInput.Text(value)) ? (decimal)PhpInput.Number(value) : null;
 
     private Task<bool> RecordedAsync(string reference, CancellationToken cancellationToken) =>
         db.Payments.AnyAsync(p => p.GatewayProvider == "tap" && p.GatewayReference == reference, cancellationToken);
@@ -161,15 +161,9 @@ public sealed class WalletHandlers(IAppDb db, ISettings settings, TimeProvider c
         payment.Scope = "unallocated";
         payment.NeedsReview = true;
         db.Payments.Add(payment);
-        try
-        {
-            await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
-        }
-        catch (DbUpdateException)
-        {
-            // A concurrent call kept the same id first.
-            db.Payments.Remove(payment);
-        }
+
+        // RecordedAsync ran first; a concurrent call keeping the same id meets the unique gateway reference (deep review 6).
+        await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
     }
 
     private Payment TopUpPayment(long walletId, long userId, string reference, decimal amount, TapLookup lookup) => new()

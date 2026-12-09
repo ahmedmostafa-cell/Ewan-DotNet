@@ -1,3 +1,4 @@
+using Ewan.Application.Features.Wallets;
 using Ewan.Application.Orders;
 
 namespace Ewan.UnitTests.Orders;
@@ -76,4 +77,21 @@ public sealed class MoneyCorrectnessTests
         // 150.50 − 150.5 is −0 in .NET decimals; the credit prints 0.
         OrderMath.ReturnCredit(150.50m, 150.5m, 150.5m).ToString(System.Globalization.CultureInfo.InvariantCulture).Should().Be("0");
     }
+
+    [Theory]
+    [InlineData("150", 150.0)]
+    [InlineData(" 99.5 ", 99.5)]
+    [InlineData(150L, 150.0)]
+    [InlineData(12.25, 12.25)]
+    public void A_top_up_claim_reads_any_number_the_numeric_rule_accepts(object value, double expected) =>
+        WalletHandlers.Claimed(value).Should().Be((decimal)expected);
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    [InlineData("abc")]
+    [InlineData("")]
+    [InlineData(null)]
+    public void A_top_up_claim_that_is_not_a_number_is_none(object? value) =>
+        WalletHandlers.Claimed(value).Should().BeNull("PHP is_numeric refuses booleans, words and nothing");
 }
