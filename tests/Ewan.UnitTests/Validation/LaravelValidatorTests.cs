@@ -29,8 +29,8 @@ public sealed class LaravelValidatorTests
     [Fact]
     public async Task Required_fails_on_absent_null_blank_and_empty_values_and_stops_the_attribute()
     {
-        (await Errors([], ("name", "required|string|between:2,45"))).Should().Equal(["name: The حقل الاسم field is required."], "Ewan's en attribute names are Arabic (Laravel parity)");
-        (await Errors(new() { ["name"] = " \t" }, ("name", "required|string"))).Should().Equal("name: The حقل الاسم field is required.");
+        (await Errors([], ("name", "required|string|between:2,45"))).Should().Equal(["name: The name field is required."], "Q-03: the en file names no attribute in Arabic, so Laravel prints the field name");
+        (await Errors(new() { ["name"] = " \t" }, ("name", "required|string"))).Should().Equal("name: The name field is required.");
         (await Errors(new() { ["area"] = new List<object?>() }, ("area", "required|array"))).Should().ContainSingle();
         (await Errors(new() { ["image"] = Broken }, ("image", "required|file"))).Should().ContainSingle();
         (await Errors(new() { ["image"] = Image, ["n"] = 0L, ["b"] = false }, ("image", "required|file"), ("n", "required"), ("b", "required"))).Should().BeEmpty();
@@ -102,7 +102,7 @@ public sealed class LaravelValidatorTests
             .Should().Equal("d: The selected d is invalid.", "e: The selected e is invalid.");
         (await Errors(new() { ["n"] = "مصر", ["m"] = "م" }, ("n", "string|between:2,45"), ("m", "string|between:2,45")))
             .Should().Equal("m: The m must be between 2 and 45 characters.");
-        (await Errors(new() { ["area"] = new List<object?> { 1L, 2L, 3L } }, ("area", "array|min:4"))).Should().Equal("area: The الاحداثيات must have at least 4 items.");
+        (await Errors(new() { ["area"] = new List<object?> { 1L, 2L, 3L } }, ("area", "array|min:4"))).Should().Equal("area: The area must have at least 4 items.");
         (await Errors(new() { ["l"] = "5" }, ("l", "numeric|min:9"))).Should().Equal("l: The l must be at least 9.");
         (await Errors(new() { ["f"] = Image }, ("f", "file|between:1,1"))).Should().Equal("f: The f must be between 1 and 1 kilobytes.");
         (await Errors(new() { ["f"] = Image }, ("f", "file|min:2"))).Should().BeEmpty();
@@ -175,7 +175,7 @@ public sealed class LaravelValidatorTests
     [Fact]
     public async Task Unique_runs_last_only_while_the_attribute_is_clean()
     {
-        (await Errors(new() { ["phone_code"] = "966" }, ("phone_code", "required|numeric|unique:countries"))).Should().Equal("phone_code: The كود الدولة  has already been taken.");
+        (await Errors(new() { ["phone_code"] = "966" }, ("phone_code", "required|numeric|unique:countries"))).Should().Equal("phone_code: The phone code has already been taken.");
         (await Errors(new() { ["phone_code"] = "966" }, ("phone_code", "required|numeric|unique:countries,1"))).Should().BeEmpty("the ignored row");
         (await Errors(new() { ["phone_code"] = "9661x" }, ("phone_code", "numeric|unique:countries"))).Should().ContainSingle().Which.Should().EndWith("must be a number.");
         await FluentActions.Awaiting(() => LaravelValidator.ValidateAsync(new Data(new() { ["p"] = "1" }), [KeyValuePair.Create("p", "unique:countries")], "en", CancellationToken.None))
@@ -193,7 +193,7 @@ public sealed class LaravelValidatorTests
         }
 
         (await Run(new() { ["country_id"] = "1" }, "required|exists:countries,id")).Should().BeEmpty();
-        (await Run(new() { ["country_id"] = "9" }, "required|exists:countries,id")).Should().Equal("country_id: The selected حقل الدولة is invalid.");
+        (await Run(new() { ["country_id"] = "9" }, "required|exists:countries,id")).Should().Equal("country_id: The selected country id is invalid.");
         (await Run(new() { ["country_id"] = "x" }, "numeric|exists:countries,id")).Should().ContainSingle().Which.Should().EndWith("must be a number.");
         await FluentActions.Awaiting(() => LaravelValidator.ValidateAsync(new Data(new() { ["c"] = "1" }), [KeyValuePair.Create("c", "exists:countries,id")], "en", CancellationToken.None))
             .Should().ThrowAsync<InvalidOperationException>().WithMessage("*exists on*");

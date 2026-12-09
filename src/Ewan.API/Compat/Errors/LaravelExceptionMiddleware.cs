@@ -21,9 +21,9 @@ public sealed partial class LaravelExceptionMiddleware(RequestDelegate next, ILo
             var result = exception switch
             {
                 LaravelValidationException validation => LaravelErrors.Validation(validation.Errors),
-                ModelNotFoundException => LaravelErrors.ModelNotFound(),
-                UnauthenticatedException => LaravelErrors.Unauthenticated(),
-                HttpStatusException http => LaravelErrors.ForStatus(http.StatusCode),
+                ModelNotFoundException => LaravelErrors.ModelNotFound(LaravelErrors.Locale(context)),
+                UnauthenticatedException => LaravelErrors.Unauthenticated(LaravelErrors.Locale(context)),
+                HttpStatusException http => LaravelErrors.ForStatus(http.StatusCode, LaravelErrors.Locale(context)),
                 _ => null,
             };
             if (result is null)

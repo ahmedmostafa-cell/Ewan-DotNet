@@ -39,7 +39,8 @@ public sealed record VerificationCounts(int Pending, int NewPending, int Updates
 
 /// <summary>
 /// A review's result: <paramref name="Failure"/> is Laravel's 422 message; otherwise <paramref name="Message"/> and, when the
-/// product has a live provider, the notification to send.
+/// product has a live provider, the notification to send. Both are translation keys (Q-03, QC F513: Laravel answered
+/// English literals in every language).
 /// </summary>
 public sealed record ReviewOutcome(string? Failure, string? Message, ReviewNotice? Notice);
 
@@ -128,7 +129,7 @@ public sealed class ProductVerificationHandlers(IAppDb db, IPublicDisk disk, Tim
                 if (await RevisionMerge.ApplyAsync(db, disk, product, cancellationToken).ConfigureAwait(false) is null)
                 {
                     // Laravel throws and rolls back: the original is gone.
-                    return new ReviewOutcome("Failed to verify product: Failed to apply child changes to parent product", null, null);
+                    return new ReviewOutcome("dashboard.verification.apply_failed", null, null);
                 }
 
                 await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
@@ -139,10 +140,10 @@ public sealed class ProductVerificationHandlers(IAppDb db, IPublicDisk disk, Tim
 
         var message = (request.Approve, revision) switch
         {
-            (true, true) => "Product update has been verified and applied successfully",
-            (true, false) => "Product has been verified successfully",
-            (false, true) => "Product update has been rejected",
-            _ => "Product has been rejected",
+            (true, true) => "dashboard.verification.update_verified",
+            (true, false) => "dashboard.verification.product_verified",
+            (false, true) => "dashboard.verification.update_rejected",
+            _ => "dashboard.verification.product_rejected",
         };
         var provider = await db.Users.AsNoTracking().Where(u => u.Id == product.OwnerProviderUserId).Select(u => new { u.Id, u.Locale })
             .SingleOrDefaultAsync(cancellationToken).ConfigureAwait(false);

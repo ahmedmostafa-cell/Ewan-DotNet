@@ -48,7 +48,7 @@ public static class ContentEndpoints
         var page = await mediator.Send(new ContentPageQuery(route.Kind, LaravelPaginator.CurrentPage(http.LaravelInput().Get("page"))), http.RequestAborted);
         return new PhpJsonResult(LaravelPaginator.ResourceCollection(
             page.Items.Select(c => (object?)Simple(route, c, locale.Value, Root(http), disk)).ToList(),
-            page.Total, page.PerPage, page.Page, LaravelAuth.RequestUrl(http.Request), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
+            page.Total, page.PerPage, page.Page, PageUrl.Of(http), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
     }
 
     private static async Task<IResult> Show(Route route, HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk) =>

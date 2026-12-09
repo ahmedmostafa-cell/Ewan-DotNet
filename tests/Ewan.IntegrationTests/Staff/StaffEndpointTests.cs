@@ -153,7 +153,7 @@ public sealed class StaffEndpointTests(ClientAuthFixture api) : IClassFixture<Cl
             [("full_name", "Staff Renamed"), ("email", "renamed" + user.Phone + "@ewan.com"), ("phone", "01012" + user.Phone[3..]), ("country_id", "2"), ("gender", "female"),
              ("password", "Changed12"), ("password_confirmation", "Changed12")], "avatar", token);
         status.Should().Be(HttpStatusCode.OK, body.ToJsonString());
-        body["message"]!.GetValue<string>().Should().Be("app/driver.auth.personal_info_added_successfully");
+        body["message"]!.GetValue<string>().Should().Be("تم حفظ البيانات بنجاح", "Q-03 (F404): Laravel printed the raw key");
         File.Exists(oldFile).Should().BeFalse("the replaced avatar is deleted");
         await using (var db = api.CreateContext())
         {
@@ -219,7 +219,7 @@ public sealed class StaffEndpointTests(ClientAuthFixture api) : IClassFixture<Cl
             ["new_password_confirmation"] = "Newpass12",
         }, token);
         wrong.Should().Be(HttpStatusCode.UnprocessableEntity);
-        body["errors"]!["password"]![0]!.GetValue<string>().Should().Be("dashboard.incorrect_password");
+        body["errors"]!["password"]![0]!.GetValue<string>().Should().Be("The current password is incorrect");
 
         var (ok, _) = await api.PostAsync("/api/dashboard/change_password", new JsonObject
         {
@@ -288,7 +288,7 @@ public sealed class StaffEndpointTests(ClientAuthFixture api) : IClassFixture<Cl
         var twin = ManagerBody(Next(), admin);
         twin["phone"] = "0514" + n;
         var (duplicate, duplicateBody) = await api.PostAsync("/api/dashboard/managers", twin, super);
-        (duplicate, duplicateBody["message"]!.GetValue<string>()).Should().Be((HttpStatusCode.UnprocessableEntity, "app/driver.auth.not_registered_try_again"));
+        (duplicate, duplicateBody["message"]!.GetValue<string>()).Should().Be((HttpStatusCode.UnprocessableEntity, "Not registered, please try again"));
 
         var update = ManagerBody(n, admin);
         update.Remove("password");
@@ -306,15 +306,15 @@ public sealed class StaffEndpointTests(ClientAuthFixture api) : IClassFixture<Cl
         }
 
         var other = ManagerBody(Next(), admin);
-        (await api.SendAsync(HttpMethod.Put, "/api/dashboard/managers/abc", other, super)).Body["message"]!.GetValue<string>().Should().Be("app/driver.auth.not_registered_try_again");
-        (await api.SendAsync(HttpMethod.Patch, "/api/dashboard/managers/1", other, super)).Body["message"]!.GetValue<string>().Should().Be("dashboard.messages.this_user_not_store");
+        (await api.SendAsync(HttpMethod.Put, "/api/dashboard/managers/abc", other, super)).Body["message"]!.GetValue<string>().Should().Be("Not registered, please try again");
+        (await api.SendAsync(HttpMethod.Patch, "/api/dashboard/managers/1", other, super)).Body["message"]!.GetValue<string>().Should().Be("This user is not a store");
         long clientId;
         await using (var db = api.CreateContext())
         {
             clientId = await db.Users.Where(u => u.AccountType == AccountTypes.Client).Select(u => u.Id).FirstAsync(Ct);
         }
 
-        (await api.SendAsync(HttpMethod.Patch, $"/api/dashboard/managers/{clientId}", other, super)).Body["message"]!.GetValue<string>().Should().Be("dashboard.messages.this_user_not_store");
+        (await api.SendAsync(HttpMethod.Patch, $"/api/dashboard/managers/{clientId}", other, super)).Body["message"]!.GetValue<string>().Should().Be("This user is not a store");
 
         (await api.SendAsync(HttpMethod.Get, $"/api/dashboard/managers/{id}abc", token: super)).Body["data"]!["id"]!.GetValue<long>().Should().Be(id, "MySQL reads '5abc' as 5");
         (await api.SendAsync(HttpMethod.Get, $"/api/dashboard/managers/{clientId}", token: super)).Status.Should().Be(HttpStatusCode.NotFound);

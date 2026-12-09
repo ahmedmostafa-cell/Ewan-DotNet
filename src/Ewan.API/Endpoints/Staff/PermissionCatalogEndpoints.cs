@@ -106,7 +106,7 @@ public static class PermissionCatalogEndpoints
         ("en", Php.Obj(("name", c.Names.GetValueOrDefault("en")))));
 
     private static PhpJsonResult Paginated(List<object?> items, long total, int page, HttpContext http, RequestLocale locale) =>
-        new(LaravelPaginator.ResourceCollection(items, total, CatalogPage<object>.PerPage, page, LaravelAuth.RequestUrl(http.Request), locale.Value,
+        new(LaravelPaginator.ResourceCollection(items, total, CatalogPage<object>.PerPage, page, PageUrl.Of(http), locale.Value,
             Php.Obj(("message", ""), ("status", "success"))));
 
     private static PhpJsonResult List(IEnumerable<PhpMap> items) => new(Php.Obj(("data", Php.List(items)), ("message", ""), ("status", "success")));

@@ -367,7 +367,7 @@ public sealed class CountryEndpointTests(CountriesApiFixture api) : IClassFixtur
         var refused = await SendAsync(HttpMethod.Post, $"/api/dashboard/countries/{id}", await Admin(), form: Form(("_method", "PUT"), ("phone_code", "978")), image: true);
 
         refused.Status.Should().Be(HttpStatusCode.UnprocessableEntity);
-        refused.Body.ToJsonString().Should().Be("""{"status":"fail","data":null,"message":"dashboard/api.update.fail"}""");
+        refused.Body.ToJsonString().Should().Be("""{"status":"fail","data":null,"message":"The update failed: the change would clash with existing data"}""");
         Directory.GetFiles(Path.GetDirectoryName(oldImage)!).Length.Should().Be(before, "the new upload is deleted on rollback");
         File.Exists(oldImage).Should().BeTrue();
         await using var check = api.CreateContext();

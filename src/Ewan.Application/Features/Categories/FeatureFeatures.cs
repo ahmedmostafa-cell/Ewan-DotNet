@@ -25,7 +25,10 @@ public sealed record FeatureDetail(
 
 public sealed record FeaturePage(CategoryCatalog Catalog, IReadOnlyList<FeatureDetail> Items, long Total, int PerPage, int Page);
 
-/// <summary>Index: <c>whereTranslationLike('name', keyword)</c> (no wildcards), latest, 15 per page.</summary>
+/// <summary>
+/// Index: name contains the keyword (<c>%keyword%</c>, as the other dashboard searches), latest, 15 per page. Q-03 (QC
+/// F414): Laravel's <c>whereTranslationLike('name', keyword)</c> had no wildcards and matched the whole name only.
+/// </summary>
 public sealed record FeatureList(string? Keyword, int Page) : IRequest<FeaturePage>
 {
     public const int PerPage = 15;
@@ -80,8 +83,8 @@ public sealed class FeatureHandlers(IAppDb db) :
         var query = db.Features.AsNoTracking().AsQueryable();
         if (PhpInput.Truthy(request.Keyword))
         {
-            var keyword = request.Keyword!;
-            query = query.Where(f => f.Translations.Any(t => EF.Functions.Like(t.Name!, keyword)));
+            var pattern = "%" + request.Keyword + "%";
+            query = query.Where(f => f.Translations.Any(t => EF.Functions.Like(t.Name!, pattern)));
         }
 
         query = query.OrderByDescending(f => f.CreatedAt).ThenByDescending(f => f.Id);

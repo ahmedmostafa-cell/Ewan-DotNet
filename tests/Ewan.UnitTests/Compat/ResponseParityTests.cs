@@ -56,7 +56,7 @@ public sealed class ResponseParityTests
         var items = total == 0 ? [] : Enumerable.Range(first, Math.Min(total, page * perPage) - first + 1)
             .Select(id => (object?)Php.Obj(("id", (long)id))).ToList();
 
-        var response = LaravelPaginator.ResourceCollection(items, total, perPage, page, "http://ewan.test/api/client/orders", parts[3],
+        var response = LaravelPaginator.ResourceCollection(items, total, perPage, page, new PageUrl("http://ewan.test/api/client/orders", new()), parts[3],
             Php.Obj(("status", "success"), ("message", "")));
 
         PhpJson.Serialize(response).Should().Be((string)Expected["pages"]![key]!);

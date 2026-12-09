@@ -247,7 +247,7 @@ public static class ClientCatalogEndpoints
                 var paying = await mediator.Send(new ProviderArrears(user?.Id), http.RequestAborted);
                 return new PhpJsonResult(LaravelPaginator.ResourceCollection(
                     stores.Items.Select(s => (object?)ProviderAuthEndpoints.ProviderResource(s, categories, paying, http, locale, disk)).ToList(),
-                    stores.Total, ClientListingPage.PerPage, stores.Page, LaravelAuth.RequestUrl(http.Request), locale.Value,
+                    stores.Total, ClientListingPage.PerPage, stores.Page, PageUrl.Of(http), locale.Value,
                     Php.Obj(("status", "success"), ("message", ""))));
             default:
                 // The controller returns nothing for another type: an empty 200 (S-039 decision 8).
@@ -498,7 +498,7 @@ public static class ClientCatalogEndpoints
         var root = ProviderProductEndpoints.Root(http);
         return new(LaravelPaginator.ResourceCollection(
             page.Items.Select(l => (object?)SimpleProduct(page.Catalog, l, locale.Value, root, disk)).ToList(),
-            page.Total, ClientListingPage.PerPage, page.Page, LaravelAuth.RequestUrl(http.Request), locale.Value,
+            page.Total, ClientListingPage.PerPage, page.Page, PageUrl.Of(http), locale.Value,
             Php.Obj(("status", "success"), ("message", message))));
     }
 

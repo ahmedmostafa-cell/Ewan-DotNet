@@ -20,7 +20,7 @@ public static class RateTitleEndpoints
         {
             var page = await mediator.Send(new RateTitleList(LaravelPaginator.CurrentPage(http.LaravelInput().Get("page"))), http.RequestAborted);
             var items = page.Items.Select(t => (object?)RateTitle(t)).ToList();
-            return new PhpJsonResult(LaravelPaginator.ResourceCollection(items, page.Total, page.PerPage, page.Page, LaravelAuth.RequestUrl(http.Request), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
+            return new PhpJsonResult(LaravelPaginator.ResourceCollection(items, page.Total, page.PerPage, page.Page, PageUrl.Of(http), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
         });
         dashboard.MapPost("/api/dashboard/rate_titles", (HttpContext http, IMediator mediator, RequestLocale locale) => Save(null, http, mediator, locale));
         dashboard.MapGet("/api/dashboard/rate_titles/{rate_title}", async (string rate_title, HttpContext http, IMediator mediator) =>

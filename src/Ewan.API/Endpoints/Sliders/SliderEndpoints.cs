@@ -49,7 +49,7 @@ public static class SliderEndpoints
         var root = Root(http);
         return new PhpJsonResult(LaravelPaginator.ResourceCollection(
             page.Items.Select(s => (object?)Simple(page, s, locale.Value, root, disk)).ToList(),
-            page.Total, DashboardSliders.PerPage, page.Page, LaravelAuth.RequestUrl(http.Request), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
+            page.Total, DashboardSliders.PerPage, page.Page, PageUrl.Of(http), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
     }
 
     private static async Task<IResult> Show(string slider, HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk)

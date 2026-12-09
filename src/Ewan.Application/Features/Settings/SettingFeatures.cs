@@ -28,7 +28,18 @@ public sealed class SettingHandlers(IAppDb db) :
     IRequestHandler<SettingPageQuery, SettingPage>,
     IRequestHandler<SaveSettings, IReadOnlyList<SettingView>>
 {
-    /// <summary>SettingRequest::rules() (the doubled <c>||</c> is Laravel's own text; empty rules are ignored).</summary>
+    /// <summary>
+    /// The store balance at or below which a store takes no orders (checkout, <c>is_pay_his_arrears</c>): a positive
+    /// value is a deposit the store must keep, zero or a negative value the debt it may run (Laravel's only option, kept).
+    /// ±1,000,000 bounds a typo that would stop every store at once (Q-03 decision 2).
+    /// </summary>
+    public const string MinProviderWalletRule = "required|numeric|between:-1000000,1000000";
+
+    /// <summary>
+    /// SettingRequest::rules() (the doubled <c>||</c> is Laravel's own text; empty rules are ignored). Q-03 (QC F406):
+    /// Laravel's <c>min_provider_wallet</c> rule was <c>max:0</c>, so no positive minimum could be saved; it is now
+    /// <see cref="MinProviderWalletRule"/>.
+    /// </summary>
     public static readonly IReadOnlyList<KeyValuePair<string, string>> Rules =
     [
         new("app_percentage", "required|integer|min:0"),
@@ -46,7 +57,7 @@ public sealed class SettingHandlers(IAppDb db) :
         new("lat", "nullable|numeric"),
         new("lng", "nullable|numeric"),
         new("max_charge", "nullable|numeric|min:0"),
-        new("min_provider_wallet", "required|numeric|max:0"),
+        new("min_provider_wallet", MinProviderWalletRule),
         new("return_policy_ar", "nullable|string|between:3,100000"),
         new("return_policy_en", "nullable|string|between:3,100000"),
     ];

@@ -134,7 +134,7 @@ public static class CouponEndpoints
     private static long Truncated(decimal? value) => (long)decimal.Truncate(value.GetValueOrDefault());
 
     private static PhpJsonResult Page(CouponPage page, IEnumerable<object?> items, HttpContext http, RequestLocale locale) =>
-        new(LaravelPaginator.ResourceCollection(items.ToList(), page.Total, page.PerPage, page.Page, LaravelAuth.RequestUrl(http.Request), locale.Value,
+        new(LaravelPaginator.ResourceCollection(items.ToList(), page.Total, page.PerPage, page.Page, PageUrl.Of(http), locale.Value,
             Php.Obj(("status", "success"), ("message", ""))));
 
     private static PhpJsonResult Single(PhpMap item, string message, int status) =>

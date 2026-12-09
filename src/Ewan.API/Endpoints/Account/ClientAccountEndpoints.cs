@@ -13,7 +13,10 @@ using Mediator;
 
 namespace Ewan.API.Endpoints.Account;
 
-/// <summary>S-027: <c>Api/Client/User/UserController</c> + <c>Api/Client/Address/AddressController</c> (all <c>auth:api</c>).</summary>
+/// <summary>
+/// S-027: <c>Api/Client/User/UserController</c> + <c>Api/Client/Address/AddressController</c> (all <c>auth:api</c>), and
+/// the approved addition <c>contributor/fcm_update</c> (Q-03, QC F122; <c>docs/architecture/approved-route-additions.md</c>).
+/// </summary>
 public static class ClientAccountEndpoints
 {
     public static IEndpointRouteBuilder MapClientAccount(this IEndpointRouteBuilder routes)
@@ -35,6 +38,7 @@ public static class ClientAccountEndpoints
         api.MapMethods("/api/client/addresses/{address}", ["PUT", "PATCH"], UpdateAddress);
         api.MapDelete("/api/client/addresses/{address}", DeleteAddress);
         api.MapPost("/api/client/addresses/{address_id}/is_default", SetDefault);
+        api.MapPost("/api/contributor/fcm_update", UpdateDeviceToken);
         return routes;
     }
 
@@ -43,6 +47,14 @@ public static class ClientAccountEndpoints
         var user = await auth.RequireUserAsync(http.RequestAborted);
         await mediator.Send(new UpdateClientLocale(user.Id, Input(http), locale.Value), http.RequestAborted);
         return Json(("status", "success"), ("data", null), ("message", T("api.messages.edited_successfully", locale)));
+    }
+
+    /// <summary>Analysis 10 FN-2: the device token is recorded for the signed-in account; the app reads only the 200.</summary>
+    private static async Task<IResult> UpdateDeviceToken(HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth)
+    {
+        var user = await auth.RequireUserAsync(http.RequestAborted);
+        await mediator.Send(new UpdateDeviceToken(user.Id, Input(http), locale.Value), http.RequestAborted);
+        return Json(("status", "success"), ("data", null), ("message", ""));
     }
 
     private static async Task<IResult> ToggleNotifications(HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth)

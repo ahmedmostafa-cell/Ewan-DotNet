@@ -97,7 +97,7 @@ public sealed class PhoneDigitRuleTests(ClientAuthFixture api) : IClassFixture<C
         (await api.PostAsync("/api/provider/forgot_password", new JsonObject { ["phone"] = "0" + user.Phone, ["country_id"] = saudi.Id })).Status.Should().Be(HttpStatusCode.OK);
         var (checkStatus, check) = await api.PostAsync("/api/provider/check_code", new JsonObject { ["phone"] = "0" + user.Phone, ["country_id"] = saudi.Id, ["code"] = "1111" });
         checkStatus.Should().Be(HttpStatusCode.OK, check.ToJsonString());
-        (check["message"]!.GetValue<string>(), check["is_active"]!.GetValue<bool>()).Should().Be(("api.auth.code_is_true", true));
+        (check["message"]!.GetValue<string>(), check["is_active"]!.GetValue<bool>()).Should().Be(("The entered code is correct", true), "Q-03 (F404): the key had no English line");
 
         var (resetStatus, reset) = await api.PostAsync("/api/provider/reset_password",
             new JsonObject { ["phone"] = user.Phone, ["country_id"] = saudi.Id, ["code"] = "1111", ["password"] = "Fresh-Pass9" });

@@ -49,7 +49,7 @@ public static class CategoryEndpoints
         var root = Root(http);
         return new PhpJsonResult(LaravelPaginator.ResourceCollection(
             page.Items.Select(n => (object?)Simple(page.Catalog, n, locale.Value, root, disk)).ToList(), page.Total, page.PerPage, page.Page,
-            LaravelAuth.RequestUrl(http.Request), locale.Value, Php.Obj(("status", "success"), ("message", null))));
+            PageUrl.Of(http), locale.Value, Php.Obj(("status", "success"), ("message", null))));
     }
 
     private static async Task<IResult> List(CategoryList kind, HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk)
@@ -212,11 +212,12 @@ public static class CategoryEndpoints
             LaravelTranslator.Default.Get(id is null ? "dashboard.messages.success_add" : "dashboard.messages.success_update", locale.Value), created: id is null);
     }
 
-    private static async Task<IResult> Destroy(string category, HttpContext http, IMediator mediator, RequestLocale locale)
-    {
-        await mediator.Send(new DestroyCategory(Id(category)), http.RequestAborted);
-        return new PhpJsonResult(Php.Obj(("status", "success"), ("data", null), ("messages", LaravelTranslator.Default.Get("dashboard.messages.deleted_successfully", locale.Value))));
-    }
+    /// <summary>Q-03 (QC F412): a category in use is refused with the dashboard's in-use answer (422, as FE-3/4/5).</summary>
+    private static async Task<IResult> Destroy(string category, HttpContext http, IMediator mediator, RequestLocale locale) =>
+        await mediator.Send(new DestroyCategory(Id(category)), http.RequestAborted)
+            ? new PhpJsonResult(Php.Obj(("status", "success"), ("data", null), ("messages", LaravelTranslator.Default.Get("dashboard.messages.deleted_successfully", locale.Value))))
+            : new PhpJsonResult(Php.Obj(("status", "fail"), ("data", null), ("messages", LaravelTranslator.Default.Get("dashboard.messages.category_in_use", locale.Value))),
+                StatusCodes.Status422UnprocessableEntity);
 
     /// <summary>SimpleCategoryResource (recursive <c>parent</c>; <c>tag</c> is not a translated attribute, so always null).</summary>
     internal static PhpMap Simple(CategoryCatalog catalog, CategoryNode node, string locale, string root, IPublicDisk disk)

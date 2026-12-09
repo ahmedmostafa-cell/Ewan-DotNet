@@ -54,11 +54,11 @@ public sealed class CompatOutputTests
     [Fact]
     public void Paginator_defaults_unknown_locales_to_english_and_omits_missing_additional()
     {
-        var page = LaravelPaginator.ResourceCollection([Php.Obj(("id", 1L))], 1, 15, 1, "http://ewan.test/x", "fr");
+        var page = LaravelPaginator.ResourceCollection([Php.Obj(("id", 1L))], 1, 15, 1, new PageUrl("http://ewan.test/x", new()), "fr");
 
         PhpJson.Serialize(page).Should().Contain("&laquo; Previous").And.EndWith("\"total\":1}}");
-        FluentActions.Invoking(() => LaravelPaginator.ResourceCollection(null!, 0, 1, 1, "p", "en")).Should().Throw<ArgumentNullException>();
-        FluentActions.Invoking(() => LaravelPaginator.ResourceCollection([], 0, 1, 1, "", "en")).Should().Throw<ArgumentException>();
+        FluentActions.Invoking(() => LaravelPaginator.ResourceCollection(null!, 0, 1, 1, new PageUrl("p", new()), "en")).Should().Throw<ArgumentNullException>();
+        FluentActions.Invoking(() => LaravelPaginator.ResourceCollection([], 0, 1, 1, null!, "en")).Should().Throw<ArgumentNullException>();
     }
 
     [Fact]

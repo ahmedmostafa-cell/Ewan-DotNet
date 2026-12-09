@@ -1,0 +1,18 @@
+# Red demo R6-category-search-ungrouped: src/Ewan.Application/Features/Categories/CategoryFeatures.cs
+# mutation: 'node => scope(node) && (Matches(node, t => t.Name, keyword) || Matches(node, t => t.Desc, keyword))' -> 'node => (scope(node) && Matches(node, t => t.Name, keyword)) || Matches(node, t => t.Desc, keyword)'
+@@ -117,7 +117,7 @@
+         var keyword = request.Keyword;
+         Func<CategoryNode, bool> filter = string.IsNullOrEmpty(keyword)
+             ? scope
+-            : node => scope(node) && (Matches(node, t => t.Name, keyword) || Matches(node, t => t.Desc, keyword));
++            : node => (scope(node) && Matches(node, t => t.Name, keyword)) || Matches(node, t => t.Desc, keyword);
+         var matching = Latest(catalog.All.Where(filter)).ToList();
+         var items = matching.Skip((request.Page - 1) * DashboardCategoryPage.PerPage).Take(DashboardCategoryPage.PerPage).ToList();
+         return new CategorySelection(catalog, items, matching.Count, DashboardCategoryPage.PerPage, request.Page);
+## tests/Ewan.IntegrationTests (Category=Q03)
+failed Ewan.IntegrationTests.Api.SmallFixesTests.The_sub_category_search_stays_inside_its_parent (500ms)
+  Expected (SearchAsync($"category_id={parent}&keyword={word}")) to be equal to {15L} because F413: a description match from another level leaked into the sub-category list, but {16L, 15L, 14L} contains 2 item(s) too many.
+  total: 7
+  failed: 1
+  succeeded: 6
+  skipped: 0

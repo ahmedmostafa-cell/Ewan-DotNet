@@ -1,3 +1,4 @@
+using Ewan.API.Compat.Errors;
 using Ewan.Application.Localization;
 
 namespace Ewan.API.Compat.Http;
@@ -9,8 +10,7 @@ public sealed class LaravelLocaleMiddleware(RequestDelegate next)
     {
         ArgumentNullException.ThrowIfNull(context);
         ArgumentNullException.ThrowIfNull(locale);
-        // PHP-FPM receives repeated header lines merged by nginx with ", ".
-        locale.Value = RequestLocale.FromAcceptLanguage(string.Join(", ", context.Request.Headers.AcceptLanguage.ToArray()));
+        locale.Value = LaravelErrors.Locale(context);
         return next(context);
     }
 }

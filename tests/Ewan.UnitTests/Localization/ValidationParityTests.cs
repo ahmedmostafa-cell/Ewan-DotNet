@@ -51,7 +51,63 @@ public sealed class ValidationParityTests
         }
         else
         {
-            format().Should().Be((string)c["message"]!, $"{c["locale"]} {c["attribute"]} {c["rule"]}");
+            ShouldMatchQ03(format(), c);
+        }
+    }
+
+    /// <summary>
+    /// Laravel's en file named 146 attributes in Arabic (an English answer read "The كود الدولة  field …"); Q-03 (QC
+    /// F308) removed those names, so English and unknown locales print the field name (snake → spaces). Recorded here
+    /// as Laravel had them.
+    /// </summary>
+    private static readonly Dictionary<string, string> Q03RemovedEnglishNames = JsonNode.Parse(File.ReadAllText(Path.Combine(
+        RepoPaths.Root, "tests", "Ewan.UnitTests", "Localization", "q03-removed-english-attribute-names.json")))!.AsObject()
+        .ToDictionary(p => p.Key, p => (string)p.Value!, StringComparer.Ordinal);
+
+    /// <summary>Q-03: the ar file lacked these four rule lines (Arabic answers fell back to English); its new lines.</summary>
+    private static readonly Dictionary<string, string> Q03ArabicLines = new(StringComparer.Ordinal)
+    {
+        ["MultipleOf"] = "يجب أن تكون قيمة كود الدولة  من مضاعفات 5.",
+        ["Prohibited"] = "حقل كود الدولة  محظور.",
+        ["ProhibitedIf"] = "حقل كود الدولة  محظور إذا كانت قيمة النوع تساوي admin.",
+        ["ProhibitedUnless"] = "حقل كود الدولة  محظور ما لم تكن قيمة النوع ضمن admin.",
+    };
+
+    /// <summary>
+    /// The recorded Laravel message with exactly the two Q-03 lang-file changes applied: an Arabic attribute name of the
+    /// field or of a field the rule names becomes the field name (compared case-insensitively — Laravel's <c>:Attribute</c>
+    /// and <c>:ATTRIBUTE</c> variants left the Arabic text as it was), and the four new Arabic lines.
+    /// </summary>
+    private static void ShouldMatchQ03(string actual, JsonObject c)
+    {
+        var recorded = (string)c["message"]!;
+        var (locale, rule) = ((string)c["locale"]!, (string)c["rule"]!);
+        if (locale == "ar" && Q03ArabicLines.TryGetValue(rule, out var line))
+        {
+            actual.Should().Be(line);
+            return;
+        }
+
+        var adjusted = recorded;
+        if (locale != "ar")
+        {
+            foreach (var field in c["parameters"]!.AsArray().Select(p => (string)p!).Prepend((string)c["attribute"]!))
+            {
+                // A custom attribute name given to the validator still wins.
+                if (!c["attributes"]!.AsObject().ContainsKey(field) && Q03RemovedEnglishNames.TryGetValue(field, out var arabic))
+                {
+                    adjusted = adjusted.Replace(arabic, field.Replace('_', ' '), StringComparison.Ordinal);
+                }
+            }
+        }
+
+        if (adjusted == recorded)
+        {
+            actual.Should().Be(recorded, $"{locale} {c["attribute"]} {rule}");
+        }
+        else
+        {
+            actual.Should().BeEquivalentTo(adjusted, $"{locale} {c["attribute"]} {rule} (Q-03 English attribute names)");
         }
     }
 

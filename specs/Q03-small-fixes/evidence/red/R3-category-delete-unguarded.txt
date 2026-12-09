@@ -1,0 +1,18 @@
+# Red demo R3-category-delete-unguarded: src/Ewan.Application/Features/Categories/CategoryFeatures.cs
+# mutation: 'if (inUse)' -> 'if (inUse && request.Id < 0)'
+@@ -238,7 +238,7 @@
+             ?? throw new ModelNotFoundException();
+         var inUse = await db.Categories.AnyAsync(c => c.ParentId == category.Id, cancellationToken).ConfigureAwait(false)
+                     || await db.ProductCategories.AnyAsync(pc => pc.CategoryId == category.Id && db.Products.Any(p => p.Id == pc.ProductId), cancellationToken).ConfigureAwait(false);
+-        if (inUse)
++        if (inUse && request.Id < 0)
+         {
+             return false;
+         }
+## tests/Ewan.IntegrationTests (Category=Q03)
+failed Ewan.IntegrationTests.Api.SmallFixesTests.A_category_with_sub_categories_or_products_is_not_deleted (479ms)
+  Expected (status, body["status"]!.GetValue<string>(), body["data"], body["messages"]!.GetValue<string>()) to be equal to
+  total: 7
+  failed: 1
+  succeeded: 6
+  skipped: 0

@@ -36,7 +36,7 @@ public static class NotificationEndpoints
         var user = await auth.RequireUserAsync(http.RequestAborted);
         var page = await mediator.Send(new ListNotifications(user.Id, LaravelPaginator.CurrentPage(http.LaravelInput().Get("page"))), http.RequestAborted);
         var data = page.Items.Select(n => (object?)Resource(n, locale.Value, clock)).ToList();
-        return new PhpJsonResult(LaravelPaginator.ResourceCollection(data, page.Total, NotificationHandlers.PerPage, page.Page, LaravelAuth.RequestUrl(http.Request),
+        return new PhpJsonResult(LaravelPaginator.ResourceCollection(data, page.Total, NotificationHandlers.PerPage, page.Page, PageUrl.Of(http),
             locale.Value, Php.Obj(("status", "success"), ("message", ""))));
     }
 

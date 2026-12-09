@@ -375,7 +375,7 @@ public sealed class ClientAuthEndpointTests(ClientAuthFixture api) : IClassFixtu
         body.ToJsonString().Should().Be("""{"status":"success","data":null,"message":"first verify your account data","is_active":true}""");
 
         (status, body) = await api.PostAsync("/api/client/check_code", new JsonObject { ["phone"] = user.Phone, ["country_id"] = (await SaudiAsync()).Id, ["code"] = 6666 });
-        body.ToJsonString().Should().Be("""{"status":"success","data":null,"message":"api.auth.code_is_true","is_active":true}""");
+        body.ToJsonString().Should().Be("""{"status":"success","data":null,"message":"The entered code is correct","is_active":true}""");
 
         var unverified = await ClientAsync(NextPhone(), u => (u.PhoneVerifiedAt, u.IsActive, u.VerifiedCode) = (null, false, "4545"));
         await ClientAsync(NextPhone(), u => (u.PhoneVerifiedAt, u.IsActive, u.VerifiedCode) = (null, false, "5656"));
@@ -383,7 +383,7 @@ public sealed class ClientAuthEndpointTests(ClientAuthFixture api) : IClassFixtu
         (status, body) = await api.PostAsync("/api/client/check_code", new JsonObject { ["phone"] = unverified.Phone, ["country_id"] = saudi, ["code"] = "5656" });
         body["message"]!.GetValue<string>().Should().Be("first verify your account data", "an unverified account with another account's code");
         (_, body) = await api.PostAsync("/api/client/check_code", new JsonObject { ["phone"] = unverified.Phone, ["country_id"] = saudi, ["code"] = "4545" });
-        body.ToJsonString().Should().Be("""{"status":"success","data":null,"message":"api.auth.code_is_true","is_active":false}""");
+        body.ToJsonString().Should().Be("""{"status":"success","data":null,"message":"The entered code is correct","is_active":false}""");
         (status, _) = await api.PostAsync("/api/client/check_code", new JsonObject { ["phone"] = "598765431", ["country_id"] = saudi, ["code"] = "1" });
         status.Should().Be(HttpStatusCode.NotFound, "CheckCodeRequest::rules() runs firstOrFail on the phone");
 

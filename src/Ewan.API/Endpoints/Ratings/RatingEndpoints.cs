@@ -108,7 +108,7 @@ public static class RatingEndpoints
             data.Add(await DashboardRateAsync(view, root, http, mediator, locale, disk));
         }
 
-        return new PhpJsonResult(LaravelPaginator.ResourceCollection(data, found.Total, RatingHandlers.PerPage, found.Page, LaravelAuth.RequestUrl(http.Request), locale.Value,
+        return new PhpJsonResult(LaravelPaginator.ResourceCollection(data, found.Total, RatingHandlers.PerPage, found.Page, PageUrl.Of(http), locale.Value,
             Php.Obj(("status", "success"), ("message", ""))));
     }
 

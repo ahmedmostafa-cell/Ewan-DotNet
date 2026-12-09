@@ -104,7 +104,7 @@ public static class ClientOrderEndpoints
         var root = ProviderProductEndpoints.Root(http);
         return new PhpJsonResult(LaravelPaginator.ResourceCollection(
             page.Orders.Select(v => (object?)Order(v, root, locale.Value, disk)).ToList(), page.Total, OrderFilter.PerPage, page.Page,
-            LaravelAuth.RequestUrl(http.Request), locale.Value, Php.Obj(("status", "success"), ("message", ""), ("profit", (double)page.Profit))));
+            PageUrl.Of(http), locale.Value, Php.Obj(("status", "success"), ("message", ""), ("profit", (double)page.Profit))));
     }
 
     /// <summary>Client <c>SimpleOrderResource</c>.</summary>

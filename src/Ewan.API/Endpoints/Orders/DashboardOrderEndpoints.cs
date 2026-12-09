@@ -39,7 +39,7 @@ public static class DashboardOrderEndpoints
         var page = await mediator.Send(new ListDashboardOrders(ClientOrderEndpoints.Filter(http), code, staff.Id), http.RequestAborted);
         var root = ProviderProductEndpoints.Root(http);
         return new PhpJsonResult(LaravelPaginator.ResourceCollection(page.Orders.Select(v => (object?)Order(v, root, locale.Value, disk)).ToList(), page.Total,
-            OrderFilter.PerPage, page.Page, LaravelAuth.RequestUrl(http.Request), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
+            OrderFilter.PerPage, page.Page, PageUrl.Of(http), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
     }
 
     private static async Task<IResult> Show(string order, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk)

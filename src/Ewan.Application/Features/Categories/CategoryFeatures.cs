@@ -62,7 +62,11 @@ public sealed record SaveCategory(long? Id, IValidationData Input, string Locale
 /// <summary>A saved category, or CategoryRequest's own 422 message key (thrown from <c>rules()</c> before validation).</summary>
 public sealed record SaveCategoryResult(CategorySelection? Saved, string? FailureMessageKey);
 
-public sealed record DestroyCategory(long Id) : IRequest;
+/// <summary>
+/// Dashboard destroy (soft delete): false when the category is still in use — it has sub-categories or products (Q-03,
+/// QC F412; Laravel deleted it anyway, its sub-categories became main categories and its products kept the link).
+/// </summary>
+public sealed record DestroyCategory(long Id) : IRequest<bool>;
 
 public sealed class CategoryHandlers(IAppDb db, LaravelUploads uploads, IPublicDisk disk) :
     IRequestHandler<DashboardCategoryPage, CategorySelection>,
@@ -72,7 +76,7 @@ public sealed class CategoryHandlers(IAppDb db, LaravelUploads uploads, IPublicD
     IRequestHandler<BrowseCategories, CategorySelection>,
     IRequestHandler<ProviderLinks, ProviderCategoryLinks>,
     IRequestHandler<SaveCategory, SaveCategoryResult>,
-    IRequestHandler<DestroyCategory>
+    IRequestHandler<DestroyCategory, bool>
 {
     public const string ImageFolder = "categories";
 
@@ -108,12 +112,12 @@ public sealed class CategoryHandlers(IAppDb db, LaravelUploads uploads, IPublicD
             ? catalog.IsRoot
             : node => Number(request.CategoryId!) is { } parent && node.ParentId == parent;
 
-        // Laravel appends ->whereTranslationLike(name)->orWhereTranslationLike(desc) without grouping:
-        // (scope AND name LIKE) OR desc LIKE.
+        // Q-03 (QC F413): scope AND (name LIKE OR desc LIKE). Laravel appended ->whereTranslationLike(name)
+        // ->orWhereTranslationLike(desc) without grouping, so a description match from any level leaked into the list.
         var keyword = request.Keyword;
         Func<CategoryNode, bool> filter = string.IsNullOrEmpty(keyword)
             ? scope
-            : node => (scope(node) && Matches(node, t => t.Name, keyword)) || Matches(node, t => t.Desc, keyword);
+            : node => scope(node) && (Matches(node, t => t.Name, keyword) || Matches(node, t => t.Desc, keyword));
         var matching = Latest(catalog.All.Where(filter)).ToList();
         var items = matching.Skip((request.Page - 1) * DashboardCategoryPage.PerPage).Take(DashboardCategoryPage.PerPage).ToList();
         return new CategorySelection(catalog, items, matching.Count, DashboardCategoryPage.PerPage, request.Page);
@@ -227,14 +231,21 @@ public sealed class CategoryHandlers(IAppDb db, LaravelUploads uploads, IPublicD
         return new SaveCategoryResult(await Handle(new FindCategory(category.Id), cancellationToken).ConfigureAwait(false), null);
     }
 
-    public async ValueTask<Unit> Handle(DestroyCategory request, CancellationToken cancellationToken)
+    public async ValueTask<bool> Handle(DestroyCategory request, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
         var category = await db.Categories.FirstOrDefaultAsync(c => c.Id == request.Id, cancellationToken).ConfigureAwait(false)
             ?? throw new ModelNotFoundException();
+        var inUse = await db.Categories.AnyAsync(c => c.ParentId == category.Id, cancellationToken).ConfigureAwait(false)
+                    || await db.ProductCategories.AnyAsync(pc => pc.CategoryId == category.Id && db.Products.Any(p => p.Id == pc.ProductId), cancellationToken).ConfigureAwait(false);
+        if (inUse)
+        {
+            return false;
+        }
+
         category.DeletedAt = DateTime.UtcNow;
         await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
-        return Unit.Value;
+        return true;
     }
 
     private static void Apply(Category category, IValidationData input)

@@ -21,7 +21,7 @@ not merge while any row is open.** The fence `tests/Ewan.UnitTests/OpenPoints/Op
 **When a story ships:** set its rows to `closed` (or `wont-fix` with the reason) with Evidence, add the story to
 **Delivered stories**, and update the counts.
 
-Delivered stories: Q-01, Q-02
+Delivered stories: Q-01, Q-02, Q-03
 
 **Closing stories.** Q-01 phone digit rules · Q-02 provider access and scoping · Q-03 small backend fixes · Q-04 money
 correctness · **Q-05 further backend fixes** — added because Q-03 would have become too large: the backend bugs, gaps
@@ -34,7 +34,7 @@ confirmations, deferred and doc-only items). Rows already closed by a merged sto
 **Front-end findings.** A QC finding whose fix is front-end only is assigned to Z-01: the backend side is done, and
 Z-01 closes it as `wont-fix` with "front-end only, handoff FE-n delivered" once the consolidated handoff exists, or as
 `closed` when the front-end team confirms the fix. A finding marked "both" is assigned to the story that does the
-backend part. `fe-handoff` rows (FE-1, FE-23, FE-26, FE-32, FE-33, FE-34) close when the front-end team confirms.
+backend part. `fe-handoff` rows (FE-1, FE-23, FE-26, FE-32, FE-33, FE-34, FE-35) close when the front-end team confirms.
 
 **Kinds.** bug · gap · design · escalation · blocked-access · fe-handoff · deferred. **Statuses.** open · closed · wont-fix.
 
@@ -48,9 +48,9 @@ follow-up work, which is an open row in the story that will do it.
 |---|---|---|---|---|
 | Q-01 | 0 | 3 | 0 | 3 |
 | Q-02 | 0 | 7 | 0 | 7 |
-| Q-03 | 10 | 0 | 0 | 10 |
+| Q-03 | 0 | 13 | 0 | 13 |
 | Q-04 | 6 | 0 | 0 | 6 |
-| Q-05 | 23 | 0 | 0 | 23 |
+| Q-05 | 21 | 0 | 0 | 21 |
 | F-01 | 0 | 0 | 0 | 0 |
 | F-02 | 0 | 1 | 0 | 1 |
 | F-03 | 2 | 0 | 0 | 2 |
@@ -59,9 +59,9 @@ follow-up work, which is an open row in the story that will do it.
 | F-06 | 1 | 0 | 0 | 1 |
 | F-07 | 1 | 0 | 0 | 1 |
 | F-08 | 0 | 1 | 0 | 1 |
-| Z-01 | 79 | 2 | 0 | 81 |
+| Z-01 | 80 | 2 | 0 | 82 |
 | Merged S-0NN / R-0N | 0 | 46 | 7 | 53 |
-| Total | 128 | 60 | 7 | 195 |
+| Total | 117 | 73 | 7 | 197 |
 
 ## Register
 
@@ -80,7 +80,7 @@ follow-up work, which is an open row in the story that will do it.
 | F101 | QC Medium (CA1) | Client e-mail login sends neither e-mail nor phone, so it always fails | bug | Z-01 | open | |
 | F104 | QC Medium (CA1) | Client phone change and contact form require 10–23 digits; 9-digit Saudi numbers refused | bug | Q-01 | closed | Q-01, PR #63: phone change takes `phone_number_by_country`, contact 8–23; `PhoneDigitRuleTests.Phone_change_accepts_a_nine_digit_saudi_phone`, `…Contact_accepts_a_nine_digit_saudi_phone_and_keeps_the_8_to_23_bound`; FE-33 |
 | F106 | QC Medium (CA2) | Client product list: colour/size/feature filters commented out | gap | Z-01 | open | |
-| F107 | QC Medium (CA2) | Page 2+ of a filtered product list drops the filters (`links.next` carries only `page`) | bug | Q-03 | open | |
+| F107 | QC Medium (CA2) | Page 2+ of a filtered product list drops the filters (`links.next` carries only `page`) | bug | Q-03 | closed | Q-03 decision 1: `PageUrl` in `LaravelPaginator.cs` keeps the query on every paginated list; `SmallFixesTests.Page_two_of_a_filtered_product_list_keeps_the_filters`, `PageUrlTests` |
 | F108 | QC Medium (CA3) | My Orders and Notifications never load page 2 (orders send no next link; `linkss` typo) | bug | Q-05 | open | |
 | F109 | QC Medium (CA3) | Return/Rate shown only for finished orders; FE-23 allows returns once delivered | bug | Z-01 | open | |
 | F111 | QC Medium (CA3) | No re-rating and half stars disabled (FE-24) | gap | Z-01 | open | |
@@ -104,10 +104,10 @@ follow-up work, which is an open row in the story that will do it.
 | F310 | QC Medium (AD1) | Admin profile save requires an e-mail ending in `@letters.com`; seeded `@ewan.test` staff cannot save | design | Q-05 | open | |
 | F312 | QC Medium (AD1) | The 60-requests-per-minute limit answers 403, which looks like access denied | design | S-010 | wont-fix | Laravel parity kept: 429 answers 403 as Laravel's handler did (design §12 R2-7, S-008/S-010); the apps rely on the status. Decision recorded under the owner's 2026-12-09 delegation |
 | F402 | QC Medium (AD3) | A refused in-use delete shows an empty "Sorry!" pop-up: API sends `messages`, dialog reads `message` (= F502) | bug | Z-01 | open | |
-| F406 | QC Medium (AD4) | `min_provider_wallet` rule is `max:0`, so any positive minimum is refused | bug | Q-03 | open | |
+| F406 | QC Medium (AD4) | `min_provider_wallet` rule is `max:0`, so any positive minimum is refused | bug | Q-03 | closed | Q-03 decision 2: `between:-1000000,1000000` (`SettingFeatures.MinProviderWalletRule`); `SmallFixesTests.A_positive_minimum_store_wallet_saves_and_absurd_values_are_still_refused`; FE-35 |
 | F407 | QC Medium (AD4) | VAT, shipping mode/price, contact e-mail and app-store links cannot be edited from the dashboard | gap | Q-05 | open | |
 | F411 | QC Medium (AD3) | Rate titles have a backend but no admin screen | gap | Z-01 | open | |
-| F412 | QC Medium (AD3) | Deleting a main category has no in-use guard: sub-categories become main, products keep the link | bug | Q-03 | open | |
+| F412 | QC Medium (AD3) | Deleting a main category has no in-use guard: sub-categories become main, products keep the link | bug | Q-03 | closed | Q-03 decision 3: 422 `dashboard.messages.category_in_use` (`DestroyCategory`); `SmallFixesTests.A_category_with_sub_categories_or_products_is_not_deleted`; FE-35 |
 | F415 | QC Medium (AD3) | Category flag `provider_add_product` is stored but never read | gap | Q-05 | open | |
 | F416 | QC Medium (CA3) | Client cancel dialog loads reasons without a type, so provider reasons show too | bug | Z-01 | open | |
 | F417 | QC Medium (PP2) | Provider reject dialog is free text and never offers the dashboard's provider reasons | gap | Z-01 | open | |
@@ -127,7 +127,7 @@ follow-up work, which is an open row in the story that will do it.
 | F118 | QC Low (CA2) | Review `images` print as an object keyed "1","2"… (checked: `ClientCatalogEndpoints.RatingImages` still does), which broke the reviews screen | bug | Q-05 | open | |
 | F119 | QC Low (CA3) | Tapping a push always opens Notifications; the .NET push has no `notify_type`, so order screens do not refresh | design | Q-05 | open | |
 | F121 | QC Low (CA1) | Social login: UI commented out, route not in .NET | gap | S-026 | wont-fix | Out of scope by design: backend design §11 and review R1-12 ("social login dropped"); the app's UI is commented out |
-| F122 | QC Low (CA1) | `POST contributor/fcm_update` not in .NET (fails silently) | gap | Q-03 | open | |
+| F122 | QC Low (CA1) | `POST contributor/fcm_update` not in .NET (fails silently) | gap | Q-03 | closed | Q-03 decision 4: approved addition `POST /api/contributor/fcm_update` (owner S-027); `SmallFixesTests.The_apps_push_token_refresh_is_recorded_for_the_signed_in_account` |
 | F123 | QC Low (CA1) | Login and OTP need a push token, so the emulator must have Google Play | design | S-026 | wont-fix | Laravel parity kept: `device_token` is required on login/verify (S-026 goldens, PR #30); a test-environment note, not a defect. Decision recorded under the owner's 2026-12-09 delegation |
 | F124 | QC Low (CA1) | Guest cart badge always 0 (inverted guest-token condition) | bug | Z-01 | open | |
 | F125 | QC Low (CA2) | Free-shipping threshold shown in the cart is not applied at checkout (E-43a) | bug | Q-04 | open | |
@@ -141,7 +141,7 @@ follow-up work, which is an open row in the story that will do it.
 | F209 | QC Low (PP1) | Provider login takes a phone only, though the API accepts e-mail | design | Z-01 | open | |
 | F210 | QC Low (PP1) | No provider screens for delete account, notification toggle, extra phone, counters, help pages | gap | Z-01 | open | |
 | F211 | QC Low (PP1) | Provider "unread" notifications are tracked per browser | design | S-051 | wont-fix | Laravel parity kept: S-051 decision 1 (PR #55), opening the list marks every notification read; FE-27 |
-| F213 | QC Low (PP1) | "Pending changes" refusal on product edit is English-only | design | Q-05 | open | |
+| F213 | QC Low (PP1) | "Pending changes" refusal on product edit is English-only | design | Q-03 | closed | Q-03 decision 5: key `dashboard.verification.pending_changes_first` (en/ar); `LocalizationCoverageTests` |
 | F217 | QC Low (PP2) | Provider product lists have no "view details" action and no export | gap | Z-01 | open | |
 | F220 | QC Low (PP2) | A stale second Accept says "saved, but the server reported an error" instead of not found | bug | Z-01 | open | |
 | F221 | QC Low (PP2) | Provider orders Payment filter has no Wallet option | bug | Z-01 | open | |
@@ -153,7 +153,7 @@ follow-up work, which is an open row in the story that will do it.
 | F228 | QC Low (PP1) | A provider withdrawal request notifies no staff | design | F-05 | open | |
 | F229 | QC Low (PP2) | Every provider product save lands on "Pending review" | design | Z-01 | open | |
 | F306 | QC Low (AD2) | Stale help texts on the Roles page and the category delete confirmation | design | Z-01 | open | |
-| F308 | QC Low (AD2) | Raw translation keys or Arabic text in the English UI (≈ F403) | design | Q-03 | open | |
+| F308 | QC Low (AD2) | Raw translation keys or Arabic text in the English UI (≈ F403) | design | Q-03 | closed | Q-03 decision 5 (instances listed in `specs/Q03-small-fixes/spec.md`); `LocalizationCoverageTests`, `SmallFixesTests.English_answers_are_english_and_arabic_answers_stay_arabic` |
 | F309 | QC Low (AD2) | A role can never be deleted, even an unused one (Laravel's always-true check kept) | design | Q-05 | open | |
 | F311 | QC Low (AD1) | Notification show/read/delete accept any staff member's notification (FE-28 says own only) | bug | Q-02 | closed | Q-02, PR #64: own notification only (404 otherwise); `ProviderAccessTests.A_staff_member_shows_reads_and_deletes_only_their_own_notifications` |
 | F313 | QC Low (AD1) | Error-page URLs swapped (`/402` and `/403`) | design | Z-01 | open | |
@@ -164,13 +164,13 @@ follow-up work, which is an open row in the story that will do it.
 | F318 | QC Low (AD1) | Orders in `exit_from_the_store` are counted nowhere on Home | design | Q-05 | open | |
 | F400 | QC (AD3) | = F300, no role-aware UI (reference-data screens) | gap | Z-01 | open | |
 | F401 | QC Low (AD3) | Route permission keys differ from the API keys; cancel-reason add/edit keys swapped | design | Z-01 | open | |
-| F403 | QC Low (AD3) | English "something went wrong" text is Arabic (= F503) | bug | Q-03 | open | |
-| F404 | QC Low (AD4) | Raw translation keys as toasts (`dashboard/api.update.fail`, settings save) | bug | Q-03 | open | |
+| F403 | QC Low (AD3) | English "something went wrong" text is Arabic (= F503) | bug | Q-03 | closed | Q-03 decision 5: en `dashboard.messages` translated; `SmallFixesTests.English_answers_are_english_and_arabic_answers_stay_arabic` |
+| F404 | QC Low (AD4) | Raw translation keys as toasts (`dashboard/api.update.fail`, settings save) | bug | Q-03 | closed | Q-03 decision 5: missing keys added in both languages; `LocalizationCoverageTests.Every_key_the_api_answers_has_an_english_and_an_arabic_line`, `SmallFixesTests.A_positive_minimum_store_wallet_saves_and_absurd_values_are_still_refused` |
 | F405 | QC Low (AD3) | Country delete confirmation still says cities stay linked | bug | Z-01 | open | |
 | F408 | QC Low (AD3) | District form has no map/polygon area | gap | Z-01 | open | |
 | F409 | QC Low (AD3) | The form allows whole digit counts only, so FE-3's 9.5 rounding is unreachable from the UI | design | S-016 | wont-fix | Not a defect: FE-3 rounding is the backend's guard for other callers (S-016, PR #21); whole digit counts are the intended UI. Decision recorded under the owner's 2026-12-09 delegation |
-| F413 | QC Low (AD3) | Category search is `(level AND name) OR description` | bug | Q-03 | open | |
-| F414 | QC Low (AD3) | Feature search matches the whole name only | bug | Q-03 | open | |
+| F413 | QC Low (AD3) | Category search is `(level AND name) OR description` | bug | Q-03 | closed | Q-03 decision 6: `level AND (name OR desc)`; `SmallFixesTests.The_sub_category_search_stays_inside_its_parent`; FE-35 |
+| F414 | QC Low (AD3) | Feature search matches the whole name only | bug | Q-03 | closed | Q-03 decision 7: `%keyword%`; `SmallFixesTests.The_feature_search_matches_part_of_a_name` |
 | F418 | QC Low (AD4) | Content lists sort by ordering only within the page | design | Z-01 | open | |
 | F419 | QC Low (CA1) | App shows Privacy under a menu item labelled "Return policy" | bug | Z-01 | open | |
 | F420 | QC Low (CA1) | App Contact Us ignores phone, WhatsApp, address and Snapchat/TikTok | gap | Z-01 | open | |
@@ -178,12 +178,12 @@ follow-up work, which is an open row in the story that will do it.
 | F422 | QC Low (AD3) | Cities list has no country column or filter | design | Z-01 | open | |
 | F501 | QC Medium (AD5, AD6, AD7) | = F300: buttons shown to every role, refusal only after the click | gap | Z-01 | open | |
 | F502 | QC Medium (AD7) | = F402: empty delete pop-up on refused order/coupon deletes | bug | Z-01 | open | |
-| F503 | QC Low (AD7) | = F403 (orders/finance messages) | bug | Q-03 | open | |
+| F503 | QC Low (AD7) | = F403 (orders/finance messages) | bug | Q-03 | closed | Q-03 decision 5: handler texts from `api.errors.*` per language (`LaravelErrors`); `LocalizationCoverageTests.Error_answers_follow_the_request_language`, `SmallFixesTests.English_answers_are_english_and_arabic_answers_stay_arabic` |
 | F506 | QC Low (AD5) | Legacy list: a failed Verify shows a success toast; Reject has no required reason | bug | Z-01 | open | |
 | F509 | QC Low (AD5) | Edit product: colour/size options empty until a category is re-ticked | bug | Z-01 | open | |
 | F510 | QC Low (AD5) | No UI to delete a variant or add stock; dead call targets `feature/{id}/details/{id}` | gap | Z-01 | open | |
 | F512 | QC Low (AD6) | Provider page's Products tab has no search (FE-12 fix unused) | gap | Z-01 | open | |
-| F513 | QC Low (AD5) | Verify/reject success messages are English-only | design | Q-05 | open | |
+| F513 | QC Low (AD5) | Verify/reject success messages are English-only | design | Q-03 | closed | Q-03 decision 5: keys `dashboard.verification.{product_verified,product_rejected,update_verified,update_rejected,apply_failed}`; `SmallFixesTests.English_answers_are_english_and_arabic_answers_stay_arabic` |
 | F514 | QC Low (AD5) | Image and size-guide changes show as URL text, not thumbnails | design | Z-01 | open | |
 | F515 | QC Low (AD5, AD6, AD7) | Products-area and other backend features have no UI (stats, `products_without_paginate`, `withdrawals/{id}`, …) | gap | Z-01 | open | |
 | F516 | QC Low (AD6) | Banned clients are not marked; no ban/unban action | gap | Z-01 | open | |
@@ -219,6 +219,7 @@ follow-up work, which is an open row in the story that will do it.
 | FE-32 | `frontend-handoff/FE-32-sliders.md` | Admin portal: slider buttons check `sliders.*`; align to the backend keys `slider.*` | fe-handoff | Z-01 | open | |
 | FE-33 | `frontend-handoff/FE-33-phone-digits.md` | Provider portal: Profile › Store checks 10–23 digits itself; use the per-code check of the sign-up store step (966 → 9) | fe-handoff | Z-01 | open | |
 | FE-34 | `frontend-handoff/FE-34-provider-access.md` | Provider portal: "account under review" after sign-up and on a login 403 `is_active: false`; log out on a 403 with `is_ban` / `is_active: false` instead of `/402` (Q-02) | fe-handoff | Z-01 | open | |
+| FE-35 | `frontend-handoff/FE-35-small-fixes.md` | Admin portal: drop the `minWalletApiBug` warning; `Deleter.vue` shows `messages` on failure (category in use); optional clean-ups (category keyword label, `pay_type_trans` workaround) (Q-03) | fe-handoff | Z-01 | open | |
 | S055-Q1 | `specs/055-full-qc/spec.md` | Flutter sign-up OTP never completed: `client/verify` without `phone_code` answered 404 | bug | S-055 | closed | PR #60: `phone_code` from `country_id` (`ClientAuthFeatures`); `deltas/S-026.json`; `AppJourneyTests.A_new_client_buys_the_store_delivers_and_the_client_rates_it` |
 | S055-Q2 | `specs/055-full-qc/spec.md` | Product details 404 on `release` builds (v2 alias missing) (= F100) | gap | S-055 | closed | PR #60: `GET /api/v2/client/products/{id}` in `ClientCatalogEndpoints.cs`; route gate demands delivered approved additions |
 | S055-Q3 | `specs/055-full-qc/spec.md` | A push failure turned a committed request into a 500 | bug | S-055 | closed | PR #60: `FcmPushNotifier` logs and counts the push as not sent; `AppJourneyTests.A_client_cancels_and_withdraws_and_the_accountant_decides_within_the_accountant_role` |
@@ -232,6 +233,7 @@ follow-up work, which is an open row in the story that will do it.
 | Q02-N1 | `specs/Q02-provider-scoping/spec.md` (ground check) | Provider routes accept any account's token (only `auth:api`; design §4 class 1 user-type guard never built); Q-02 closed only login and step 2 | gap | Q-05 | open | |
 | Q02-N2 | `specs/Q02-provider-scoping/spec.md` decision 6 | Products of a store an admin deactivated or banned stay in client product lists, carts and checkout (Q-02 hides only the store lists) | gap | Q-05 | open | |
 | DEC-Q02 | `specs/Q02-provider-scoping/spec.md` Clarifications | Decisions 1–8: non-provider login refusal shape, `products/{id}` = product id, standing check on `auth:api` (optional-auth routes unchecked), own notifications, new stores inactive until approved via `is_active` | design | Q-02 | closed | Decided (owner delegation 2026-12-09); Q-02 PR #64 |
+| DEC-Q03 | `specs/Q03-small-fixes/spec.md` Clarifications | Decisions 1–9: query kept on every page link, `min_provider_wallet` ±1,000,000, category in-use 422 (`messages`), `fcm_update` approved addition, each language in its own words (English attribute names dropped; F213/F513 included), level-scoped category search, substring feature search | design | Q-03 | closed | Decided (owner delegation 2026-12-09); Q-03 |
 | DEC-S027 | `specs/027-client-account/spec.md` Clarifications | Decisions 1–2: account delete is a soft delete with devices removed; orders' address FK SET NULL | design | S-027 | closed | Decided (owner delegation 2026-12-09); S-027 PR #31 |
 | DEC-S028 | `specs/028-provider-auth/spec.md` Clarifications | Decisions 1–4: registration step derived; one store per account; seeded step 2; category sync rules | design | S-028 | closed | Decided (owner delegation 2026-12-09); S-028 PR #32 |
 | DEC-S029 | `specs/029-provider-account/spec.md` Clarifications | Decisions 1–2: null in NOT NULL columns stored as `''`/`false`; type-agnostic routes reuse the client handlers | design | S-029 | closed | Decided (owner delegation 2026-12-09); S-029 PR #33 |

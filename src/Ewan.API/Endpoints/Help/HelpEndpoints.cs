@@ -85,7 +85,7 @@ public static class HelpEndpoints
         var page = await mediator.Send(new SettingPageQuery(LaravelPaginator.CurrentPage(http.LaravelInput().Get("page"))), http.RequestAborted);
         return new PhpJsonResult(LaravelPaginator.ResourceCollection(
             page.Items.Select(s => (object?)Setting(s)).ToList(), page.Total, page.PerPage, page.Page,
-            LaravelAuth.RequestUrl(http.Request), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
+            PageUrl.Of(http), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
     }
 
     private static async Task<IResult> SaveSettings(HttpContext http, IMediator mediator, RequestLocale locale)

@@ -1,0 +1,18 @@
+# Red demo R2-min-wallet-max-zero: src/Ewan.Application/Features/Settings/SettingFeatures.cs
+# mutation: '"required|numeric|between:-1000000,1000000"' -> '"required|numeric|max:0"'
+@@ -33,7 +33,7 @@
+     /// value is a deposit the store must keep, zero or a negative value the debt it may run (Laravel's only option, kept).
+     /// ±1,000,000 bounds a typo that would stop every store at once (Q-03 decision 2).
+     /// </summary>
+-    public const string MinProviderWalletRule = "required|numeric|between:-1000000,1000000";
++    public const string MinProviderWalletRule = "required|numeric|max:0";
+ 
+     /// <summary>
+     /// SettingRequest::rules() (the doubled <c>||</c> is Laravel's own text; empty rules are ignored). Q-03 (QC F406):
+## tests/Ewan.IntegrationTests (Category=Q03)
+failed Ewan.IntegrationTests.Api.SmallFixesTests.A_positive_minimum_store_wallet_saves_and_absurd_values_are_still_refused (4s 811ms)
+  Expected saved to be HttpStatusCode.OK {value: 200} because Laravel's max:0 refused any positive minimum (F406): {"message":"The given data was invalid.","errors":{"min_provider_wallet":["The min provider wallet must not be greater than 0."]}}, but found HttpStatusCode.UnprocessableEntity {value: 422}.
+  total: 7
+  failed: 1
+  succeeded: 6
+  skipped: 0

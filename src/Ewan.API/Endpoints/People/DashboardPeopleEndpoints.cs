@@ -105,7 +105,7 @@ public static class DashboardPeopleEndpoints
         var root = Root(http);
         return new PhpJsonResult(LaravelPaginator.ResourceCollection(
             page.Items.Select(u => (object?)CategoryEndpoints.SimpleUser(u, locale.Value, root, disk)).ToList(),
-            page.Total, PeopleFilter.PerPage, page.Page, LaravelAuth.RequestUrl(http.Request), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
+            page.Total, PeopleFilter.PerPage, page.Page, PageUrl.Of(http), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
     }
 
     private static PhpJsonResult List(IReadOnlyList<ClientView> users, HttpContext http, RequestLocale locale, IPublicDisk disk)
