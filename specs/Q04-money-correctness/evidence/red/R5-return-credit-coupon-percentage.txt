@@ -1,0 +1,32 @@
+# Red demo R5-return-credit-coupon-percentage: src/Ewan.Application/Orders/OrderMath.cs
+# mutation: 'return Math.Max(Less(returnedPrice, share), 0m);' -> 'return share;'
+@@ -53,6 +53,6 @@
+         }
+ 
+         var share = Round(Math.Min(orderDiscount, orderItemsTotal) * returnedPrice / orderItemsTotal);
+-        return Math.Max(Less(returnedPrice, share), 0m);
++        return share;
+     }
+ }
+## tests/Ewan.UnitTests (Category=Q04)
+failed Ewan.UnitTests.Orders.MoneyCorrectnessTests.A_coupon_larger_than_the_items_gives_back_nothing_and_never_less_than_nothing (501ms)
+  Expected OrderMath.ReturnCredit(40m, 40m, 60m) to be 0M, but found 40M (difference of 40).
+failed Ewan.UnitTests.Orders.MoneyCorrectnessTests.Shares_round_to_the_cent_half_away_from_zero (1ms)
+  Expected OrderMath.ReturnCredit(10m, 30m, 10m) to be 6.67M, but found 3.33M (difference of -3.34).
+failed Ewan.UnitTests.Orders.MoneyCorrectnessTests.A_value_coupon_is_shared_by_the_lines_in_proportion_to_their_price (22ms)
+  Expected credits to be equal to {45M, 30M, 15M}, but {15M, 10M, 5M} differs at index 0.
+failed Ewan.UnitTests.Orders.MoneyCorrectnessTests.An_equal_share_leaves_a_plain_zero (5ms)
+  Expected OrderMath.ReturnCredit(150.50m, 150.5m, 150.5m).ToString(System.Globalization.CultureInfo.InvariantCulture) to be the same string, but they differ at index 0:
+failed Ewan.UnitTests.Orders.MoneyCorrectnessTests.A_percentage_coupon_gives_back_the_price_less_the_lines_share_of_the_discount (1ms)
+  Expected OrderMath.ReturnCredit(50m, 200m, 20m) to be 45M, but found 5M (difference of -40).
+  total: 39
+  failed: 5
+  succeeded: 34
+  skipped: 0
+## tests/Ewan.IntegrationTests (Category=Q04)
+failed Ewan.IntegrationTests.Orders.ReturnEndpointTests.A_returned_line_gives_back_what_the_client_paid_for_it_after_the_coupon (5s 820ms)
+  Expected (BalanceAsync(s.Buyer) - before) to be 18M, but found 2.00M (difference of -16.00).
+  total: 5
+  failed: 1
+  succeeded: 4
+  skipped: 0

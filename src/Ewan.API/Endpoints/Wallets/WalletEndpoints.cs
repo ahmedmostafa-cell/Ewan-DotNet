@@ -32,6 +32,8 @@ public static class WalletEndpoints
                 HistoryAsync(false, http, mediator, locale, auth, disk));
             api.MapPost($"/api/{side}/charge", (HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk) =>
                 Charge(provider, http, mediator, locale, auth, disk));
+            api.MapPost($"/api/{side}/charge/check", (HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth) =>
+                CheckChargeAsync(provider, http, mediator, locale, auth));
             api.MapPost($"/api/{side}/withdrawals", (HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk,
                 INotificationWriter notifications) => WithdrawAsync(provider, http, mediator, locale, auth, disk, notifications));
         }
@@ -62,6 +64,18 @@ public static class WalletEndpoints
                 StatusCodes.Status422UnprocessableEntity)
             : new PhpJsonResult(Php.Obj(("status", "success"), ("message", T("api.messages.charge_wallet_successfully", locale)),
                 ("data", Movement(movement, user, ProviderProductEndpoints.Root(http), locale.Value, disk))));
+    }
+
+    /// <summary>
+    /// Q-04 (QC F129, approved addition): the top-up limits before the app opens Tap's payment sheet. 200 with the limits, or
+    /// <c>charge</c>'s own 422 for the amount.
+    /// </summary>
+    private static async Task<IResult> CheckChargeAsync(bool provider, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth)
+    {
+        await auth.RequireUserAsync(http.RequestAborted);
+        var limits = await mediator.Send(new CheckCharge(new LaravelValidationData(http.LaravelInput()), provider, locale.Value), http.RequestAborted);
+        return new PhpJsonResult(Php.Obj(("status", "success"), ("message", ""),
+            ("data", Php.Obj(("min_charge", (double)limits.Min), ("max_charge", (double)limits.Max)))));
     }
 
     private static async Task<IResult> WithdrawAsync(bool provider, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk,

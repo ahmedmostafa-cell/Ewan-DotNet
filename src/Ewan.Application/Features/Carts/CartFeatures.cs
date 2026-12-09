@@ -2,6 +2,7 @@ using Ewan.Application.Errors;
 using Ewan.Application.Features.Auth;
 using Ewan.Application.Features.Common;
 using Ewan.Application.Features.Products;
+using Ewan.Application.Orders;
 using Ewan.Application.Persistence;
 using Ewan.Application.SideEffects;
 using Ewan.Application.Validation;
@@ -288,8 +289,7 @@ public sealed class CartHandlers(IAppDb db, ISettings settings, IMediator mediat
 
         var address = await AddressAsync(viewer.UserId, addressId, cancellationToken).ConfigureAwait(false);
         var shipping = address is null ? 0 : await ShippingAsync(address, store, cancellationToken).ConfigureAwait(false);
-        var free = await settings.GetAsync("total_product_for_discount_shipping", "", cancellationToken).ConfigureAwait(false);
-        if (coupon?.AdditionOptions == "free_shipping" || (PhpInput.Truthy(free) && Num(free) != 0 && subTotal >= Num(free)))
+        if (await FreeShippingAsync(settings, coupon, (decimal)subTotal, cancellationToken).ConfigureAwait(false))
         {
             shipping = 0;
         }
@@ -337,6 +337,16 @@ public sealed class CartHandlers(IAppDb db, ISettings settings, IMediator mediat
             default:
                 return 0;
         }
+    }
+
+    /// <summary>
+    /// Free shipping for a cart or a checkout of <paramref name="itemsSubtotal"/> (<see cref="OrderMath.FreeShipping"/> with the
+    /// <c>total_product_for_discount_shipping</c> setting): one declaration, so the checkout charges what the cart showed (Q-04, QC F125).
+    /// </summary>
+    internal static async Task<bool> FreeShippingAsync(ISettings settings, Coupon? coupon, decimal itemsSubtotal, CancellationToken cancellationToken)
+    {
+        var threshold = await settings.GetAsync("total_product_for_discount_shipping", "", cancellationToken).ConfigureAwait(false);
+        return OrderMath.FreeShipping(coupon?.AdditionOptions == "free_shipping", PhpInput.Truthy(threshold) ? (decimal)Num(threshold) : 0, itemsSubtotal);
     }
 
     /// <summary><c>point2point_distance</c> in km (the cosine is clamped: Laravel's <c>acos</c> of 1 + ε gave NaN, a 500).</summary>

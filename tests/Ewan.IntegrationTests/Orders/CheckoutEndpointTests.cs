@@ -506,4 +506,138 @@ public sealed class CheckoutEndpointTests(ClientAuthFixture api) : IClassFixture
             (method["message"]!.GetValue<string>(), method["data"]!["address"]).Should().Be(("confirm the payment", (JsonNode?)null));
         }, Baseline());
     }
+
+    [Fact]
+    [Trait("Category", "Q04")]
+    public async Task With_the_tap_key_set_a_card_payment_pays_only_for_a_captured_charge_of_its_amount()
+    {
+        var s = await ShopAsync();
+        var tap = new FakeTap();
+        var verified = api.Factory.WithTap(tap);
+        var tag = "q04c" + s.N.ToString(CultureInfo.InvariantCulture);
+        await api.SqlAsync($"UPDATE provider_listing_variants SET quantity = 50 WHERE id IN ({s.V1}, {s.V3})");
+        await WithSettingsAsync(async () =>
+        {
+            async Task<List<Order>> CardAsync()
+            {
+                await CartAsync(s.Buyer, (s.V1, 1), (s.V3, 1));
+                var data = await PlaceAsync(s, Pay(s.Home, "card"));
+                await using var db = api.CreateContext();
+                var rep = await db.Orders.SingleAsync(o => o.Id == data["id"]!.GetValue<long>(), Ct);
+                return await db.Orders.Where(o => o.CheckoutId == rep.CheckoutId).OrderBy(o => o.Id).ToListAsync(Ct);
+            }
+
+            Task<(HttpStatusCode Status, JsonNode Body)> Confirm(long order, string reference) =>
+                verified.PostAsync($"{O}/{order}/is_payment", new JsonObject { ["transactionId"] = reference }, s.Token);
+
+            async Task<(string, string)> Paid(List<Order> orders)
+            {
+                await using var db = api.CreateContext();
+                var ids = orders.Select(o => o.Id).ToList();
+                var states = await db.Orders.Where(o => ids.Contains(o.Id)).OrderBy(o => o.Id).Select(o => o.IsPayment).ToListAsync(Ct);
+                return (states[0], states[1]);
+            }
+
+            async Task<List<Payment>> Recorded(string reference)
+            {
+                await using var db = api.CreateContext();
+                return await db.Payments.Include(p => p.Allocations).Where(p => p.GatewayReference == reference).ToListAsync(Ct);
+            }
+
+            var x = await CardAsync();
+            var (rep, total) = (x[^1], x.Sum(o => o.Total));
+
+            // F114 / E1: the SDK source id the release app sends is no Tap charge → the existing failure answer; nothing paid or kept.
+            var (status, body) = await Confirm(rep.Id, "tok_" + tag);
+            (status, body["status"]!.GetValue<string>(), body["data"], body["message"]!.GetValue<string>())
+                .Should().Be((HttpStatusCode.UnprocessableEntity, "fail", (JsonNode?)null, "The data was not saved, please try again"));
+            (await Recorded("tok_" + tag)).Should().BeEmpty();
+
+            tap.Charge("chg_declined_" + tag, "DECLINED", total);
+            (await Confirm(rep.Id, "chg_declined_" + tag)).Status.Should().Be(HttpStatusCode.UnprocessableEntity);
+            (await Recorded("chg_declined_" + tag)).Should().BeEmpty();
+
+            // Captured, but for 1: refused; the 1 Tap took waits, unallocated and flagged, for the accountant.
+            tap.Charge("chg_short_" + tag, "CAPTURED", 1);
+            (await Confirm(rep.Id, "chg_short_" + tag)).Status.Should().Be(HttpStatusCode.UnprocessableEntity);
+            (await Recorded("chg_short_" + tag)).Select(p => (p.Scope, p.Amount, p.NeedsReview, p.Allocations.Count)).Should().Equal(("unallocated", 1m, true, 0));
+            (await Paid(x)).Should().Be(("not_paid", "not_paid"));
+
+            // The legitimate payment: captured for the checkout total → both orders paid, verified (no review flag), Tap's answer kept.
+            tap.Charge("chg_ok_" + tag, "CAPTURED", total);
+            (status, body) = await Confirm(rep.Id, "chg_ok_" + tag);
+            (status, body["message"]!.GetValue<string>()).Should().Be((HttpStatusCode.OK, "Paid successfully"));
+            (await Paid(x)).Should().Be(("paid", "paid"));
+            var ok = (await Recorded("chg_ok_" + tag)).Single();
+            (ok.Scope, ok.Amount, ok.NeedsReview, ok.Allocations.Count, ok.GatewayResponse!.Contains("first_six", StringComparison.Ordinal))
+                .Should().Be(("checkout", total, false, 2, false));
+
+            // The id already used pays nothing else, and Tap is not asked again.
+            var y = await CardAsync();
+            var asked = tap.Requests.Count;
+            (await Confirm(y[^1].Id, "chg_ok_" + tag)).Status.Should().Be(HttpStatusCode.UnprocessableEntity);
+            tap.Requests.Count.Should().Be(asked);
+
+            // The representative paid later from its own screen (the app charges that order's total): it pays itself only.
+            tap.Charge("chg_own_" + tag, "CAPTURED", y[^1].Total);
+            (await Confirm(y[^1].Id, "chg_own_" + tag)).Body["message"]!.GetValue<string>().Should().Be("Paid successfully");
+            (await Paid(y)).Should().Be(("not_paid", "paid"));
+            (await Recorded("chg_own_" + tag)).Single().Scope.Should().Be("order");
+
+            // A new capture for the paid order: answered "prepaid" as before and kept at Tap's amount for the accountant.
+            tap.Charge("chg_late_" + tag, "CAPTURED", 5);
+            (await Confirm(y[^1].Id, "chg_late_" + tag)).Body["message"]!.GetValue<string>().Should().Be("The order has been paid");
+            (await Recorded("chg_late_" + tag)).Select(p => (p.Scope, p.Amount, p.NeedsReview)).Should().Equal(("unallocated", 5m, true));
+
+            // An unknown id for the paid order keeps nothing (no money moved).
+            (await Confirm(y[^1].Id, "tok_late_" + tag)).Body["message"]!.GetValue<string>().Should().Be("The order has been paid");
+            (await Recorded("tok_late_" + tag)).Should().BeEmpty();
+            tap.Requests.Should().OnlyContain(r => r.Auth == "Bearer " + TapTestHost.Key);
+
+            // Without the key (the default host): today's behaviour, any id trusted and flagged.
+            (await api.PostAsync($"{O}/{y[0].Id}/is_payment", new JsonObject { ["transactionId"] = "tok_y0_" + tag }, s.Token)).Status.Should().Be(HttpStatusCode.OK);
+            ((await Paid(y)), (await Recorded("tok_y0_" + tag)).Single().NeedsReview).Should().Be((("paid", "paid"), true));
+        }, Baseline());
+    }
+
+    [Fact]
+    [Trait("Category", "Q04")]
+    public async Task Checkout_charges_the_shipping_the_cart_showed_free_from_the_threshold()
+    {
+        var s = await ShopAsync();
+        await api.SqlAsync($"UPDATE provider_listing_variants SET quantity = 50 WHERE id IN ({s.V1}, {s.V2}, {s.V3})");
+        async Task<(decimal CartShipping, List<Order> Orders)> CartThenCheckoutAsync(params (long Variant, int Quantity)[] lines)
+        {
+            await CartAsync(s.Buyer, lines);
+            var (status, cart) = await api.SendAsync(HttpMethod.Get, "/api/client/carts", null, s.Token);
+            status.Should().Be(HttpStatusCode.OK, cart.ToJsonString());
+            var shown = cart["shipping_price"]!.GetValue<decimal>();
+            var data = await PlaceAsync(s, Pay(s.Home));
+            await using var db = api.CreateContext();
+            var rep = await db.Orders.SingleAsync(o => o.Id == data["id"]!.GetValue<long>(), Ct);
+            return (shown, await db.Orders.Where(o => o.CheckoutId == rep.CheckoutId).OrderBy(o => o.Id).ToListAsync(Ct));
+        }
+
+        await WithSettingsAsync(async () =>
+        {
+            // F125: items 20 × 3 + 30 × 2 = 120 ≥ 100 → the cart shows free shipping and both stores' orders now charge none
+            // (Laravel's checkout charged 5.25 each).
+            var (shown, orders) = await CartThenCheckoutAsync((s.V2, 3), (s.V3, 2));
+            shown.Should().Be(0m);
+            orders.Select(o => o.ShippingPrice).Should().Equal(0m, 0m);
+            orders.Sum(o => o.Total).Should().Be(120m + 18m, "items + 15% VAT, no shipping");
+
+            // Below the threshold nothing changes: the cart shows shipping and the checkout charges it.
+            (shown, orders) = await CartThenCheckoutAsync((s.V2, 1), (s.V3, 1));
+            shown.Should().BeGreaterThan(0);
+            orders.Select(o => o.ShippingPrice).Should().Equal(5.25m, 5.25m);
+        }, Baseline(("total_product_for_discount_shipping", "100")));
+
+        await WithSettingsAsync(async () =>
+        {
+            // No threshold ("0"): shipping is charged at any subtotal, as before.
+            var (_, orders) = await CartThenCheckoutAsync((s.V2, 3), (s.V3, 2));
+            orders.Select(o => o.ShippingPrice).Should().Equal(5.25m, 5.25m);
+        }, Baseline(("total_product_for_discount_shipping", "0")));
+    }
 }

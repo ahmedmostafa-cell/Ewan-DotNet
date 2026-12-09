@@ -1,0 +1,17 @@
+# Red demo R3-charge-check-unmapped: src/Ewan.API/Endpoints/Wallets/WalletEndpoints.cs
+# mutation: 'api.MapPost($"/api/{side}/charge/check"' -> 'api.MapPost($"/api/{side}/charge/check-disabled"'
+@@ -32,7 +32,7 @@
+                 HistoryAsync(false, http, mediator, locale, auth, disk));
+             api.MapPost($"/api/{side}/charge", (HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk) =>
+                 Charge(provider, http, mediator, locale, auth, disk));
+-            api.MapPost($"/api/{side}/charge/check", (HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth) =>
++            api.MapPost($"/api/{side}/charge/check-disabled", (HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth) =>
+                 CheckChargeAsync(provider, http, mediator, locale, auth));
+             api.MapPost($"/api/{side}/withdrawals", (HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk,
+                 INotificationWriter notifications) => WithdrawAsync(provider, http, mediator, locale, auth, disk, notifications));
+## tests/Ewan.IntegrationTests (Category=Q04)
+failed Ewan.IntegrationTests.Wallets.WalletEndpointTests.Top_up_limits_are_checked_before_the_card_is_charged_and_money_taken_past_them_is_kept (1s 976ms)
+  total: 5
+  failed: 1
+  succeeded: 4
+  skipped: 0

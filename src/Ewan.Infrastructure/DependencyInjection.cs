@@ -72,6 +72,28 @@ public static class DependencyInjection
         services.TryAddScoped<Application.SideEffects.ISettings, SideEffects.LaravelSettings>();
         services.TryAddScoped<Application.SideEffects.INotificationWriter, SideEffects.NotificationWriter>();
 
+        // Tap charge verification (Q-04, E1): on only when Tap:SecretKey is set (BA-04, the owner's key; never committed).
+        var tap = configuration.GetSection(Payments.TapOptions.Section);
+        var tapOptions = new Payments.TapOptions { SecretKey = tap["SecretKey"] ?? "" };
+        if (Uri.TryCreate(tap["BaseUrl"], UriKind.Absolute, out var tapUrl))
+        {
+            tapOptions.BaseUrl = tapUrl;
+        }
+
+        if (!string.IsNullOrWhiteSpace(tap["Currency"]))
+        {
+            tapOptions.Currency = tap["Currency"]!;
+        }
+
+        if (int.TryParse(tap["TimeoutSeconds"], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var tapSeconds) && tapSeconds > 0)
+        {
+            tapOptions.Timeout = TimeSpan.FromSeconds(tapSeconds);
+        }
+
+        services.TryAddSingleton(tapOptions);
+        services.AddHttpClient(Payments.TapOptions.HttpClientName);
+        services.TryAddScoped<Application.Payments.ITapGateway, Payments.TapGateway>();
+
         return services;
     }
 }

@@ -2307,7 +2307,7 @@
       "kind": "route",
       "evidence": [
         "golden:S-047/returns/returns",
-        "test:ReturnEndpointTests.Coupon_percentages_and_captured_money_bound_the_credit_and_the_dashboard_lists_returns"
+        "test:ReturnEndpointTests.Coupon_shares_and_captured_money_bound_the_credit_and_the_dashboard_lists_returns"
       ],
       "owner": "S-047",
       "source": "Api/Dashboard/Order/ReturnOrderController@index",
@@ -2318,7 +2318,7 @@
       "kind": "route",
       "evidence": [
         "golden:S-047/returns/returns",
-        "test:ReturnEndpointTests.Coupon_percentages_and_captured_money_bound_the_credit_and_the_dashboard_lists_returns"
+        "test:ReturnEndpointTests.Coupon_shares_and_captured_money_bound_the_credit_and_the_dashboard_lists_returns"
       ],
       "owner": "S-047",
       "source": "Api/Dashboard/Order/ReturnOrderController@show",
@@ -3866,7 +3866,7 @@
       "evidence": [
         "golden:S-047/returns/returns",
         "test:ReturnEndpointTests.Decisions_restock_refund_captured_money_and_reverse_the_vendor_sale",
-        "test:ReturnEndpointTests.Coupon_percentages_and_captured_money_bound_the_credit_and_the_dashboard_lists_returns"
+        "test:ReturnEndpointTests.Coupon_shares_and_captured_money_bound_the_credit_and_the_dashboard_lists_returns"
       ],
       "owner": "S-047",
       "source": "Api/Provider/Order/ReturnOrderController@changeStatus",
@@ -4900,6 +4900,66 @@
         "test:LocalizationCoverageTests.Every_key_the_api_answers_has_an_english_and_an_arabic_line",
         "test:LocalizationCoverageTests.The_english_file_holds_no_arabic_line",
         "test:SmallFixesTests.English_answers_are_english_and_arabic_answers_stay_arabic"
+      ]
+    },
+    {
+      "id": "branch:Q-04:card-payment-verified-with-tap",
+      "kind": "branch",
+      "owner": "S-043",
+      "source": "Ewan-Laravel origin/release app/Http/Controllers/Api/Client/Order/OrderController.php:158 (isPayment marks the order paid for any transactionId; no gateway call)",
+      "description": "Q-04 (QC F114, E1): with Tap:SecretKey set, is_payment pays only for an unused Tap charge CAPTURED for the checkout total (or the representative order's own total) in SAR; unknown/uncaptured ids are refused with the existing 422 and keep nothing, captured mismatches are kept unallocated for review; without the key today's behaviour (trusted, needs_review)",
+      "evidence": [
+        "test:CheckoutEndpointTests.With_the_tap_key_set_a_card_payment_pays_only_for_a_captured_charge_of_its_amount",
+        "test:CheckoutEndpointTests.Card_payments_are_recorded_once_and_scoped",
+        "test:TapVerificationTests.With_a_key_only_a_captured_charge_for_the_same_amount_and_currency_pays"
+      ]
+    },
+    {
+      "id": "branch:Q-04:top-up-verified-with-tap",
+      "kind": "branch",
+      "owner": "S-049",
+      "source": "Ewan-Laravel origin/release app/Http/Controllers/Api/Client/Wallet/WalletController.php:35 and Api/Provider/Wallet/WalletController.php:33 (charge credits any transaction_id)",
+      "description": "Q-04 (QC F114, E1, BA-04): with Tap:SecretKey set, a top-up credits only an unused Tap charge CAPTURED for the amount in SAR; otherwise the existing 422 fail, captured mismatches kept unallocated for review; without the key trusted and flagged; Tap asked with a typed client (timeout, failures = no charge)",
+      "evidence": [
+        "test:WalletEndpointTests.With_the_tap_key_set_a_top_up_credits_only_a_captured_charge_of_that_amount",
+        "test:WalletEndpointTests.A_top_up_credits_once_per_gateway_transaction_and_is_recorded_for_review",
+        "test:TapVerificationTests.The_gateway_gets_the_charge_with_the_secret_key_and_keeps_only_the_checked_fields",
+        "test:TapVerificationTests.Anything_but_a_readable_charge_is_no_charge",
+        "test:TapVerificationTests.A_network_failure_or_a_slow_tap_is_no_charge_but_the_callers_cancellation_is_not_swallowed"
+      ]
+    },
+    {
+      "id": "branch:Q-04:top-up-limits-before-the-charge",
+      "kind": "branch",
+      "owner": "S-049",
+      "source": "Ewan-Laravel origin/release app/Http/Requests/Api/Client/Wallet/ChargeRequest.php:24 (min:1|max:{max_charge} validated after the app charged the card)",
+      "description": "Q-04 (QC F129): POST {client,provider}/charge/check (approved addition) validates the amount with charge's rule and messages before the card is charged and answers the limits; an out-of-limit charge keeps its 422 but records the money uncredited, unallocated, needs_review",
+      "evidence": [
+        "test:WalletEndpointTests.Top_up_limits_are_checked_before_the_card_is_charged_and_money_taken_past_them_is_kept"
+      ]
+    },
+    {
+      "id": "branch:Q-04:checkout-free-shipping-threshold",
+      "kind": "branch",
+      "owner": "S-043",
+      "source": "Ewan-Laravel origin/release app/Traits/OrderOperation.php addProduct/shippingCalculation (coupon only) vs app/Traits/Cart.php:96 (threshold total_product_for_discount_shipping)",
+      "description": "Q-04 (QC F125, E-43a): the checkout applies the cart's free-shipping rule (free_shipping coupon or items subtotal >= threshold), one declaration OrderMath.FreeShipping / CartHandlers.FreeShippingAsync",
+      "evidence": [
+        "test:CheckoutEndpointTests.Checkout_charges_the_shipping_the_cart_showed_free_from_the_threshold",
+        "test:MoneyCorrectnessTests.Shipping_is_free_with_the_coupon_or_from_the_threshold"
+      ]
+    },
+    {
+      "id": "branch:Q-04:return-credit-coupon-share",
+      "kind": "branch",
+      "owner": "S-047",
+      "source": "Ewan-Laravel origin/release app/Http/Controllers/Api/Provider/Order/ReturnOrderController.php:74,142,161 (returned_price x coupon_percentage / 100)",
+      "description": "Q-04 (E3): an accepted return line credits its price less its share of the order's coupon discount (OrderMath.ReturnCredit), never below zero, capped by the order's captured money",
+      "evidence": [
+        "test:ReturnEndpointTests.A_returned_line_gives_back_what_the_client_paid_for_it_after_the_coupon",
+        "test:ReturnEndpointTests.Coupon_shares_and_captured_money_bound_the_credit_and_the_dashboard_lists_returns",
+        "test:MoneyCorrectnessTests.A_percentage_coupon_gives_back_the_price_less_the_lines_share_of_the_discount",
+        "test:MoneyCorrectnessTests.A_value_coupon_is_shared_by_the_lines_in_proportion_to_their_price"
       ]
     }
   ]

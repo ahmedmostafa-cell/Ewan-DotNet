@@ -1,0 +1,27 @@
+# Red demo R4-checkout-free-shipping-coupon-only: src/Ewan.Application/Orders/OrderMath.cs
+# mutation: 'freeShippingCoupon || (threshold != 0 && itemsSubtotal >= threshold);' -> 'freeShippingCoupon;'
+@@ -37,7 +37,7 @@
+     /// <c>calculationItemsPrice</c>); Q-04 (QC F125) applies the same rule at checkout, which Laravel's <c>addProduct</c> never did.
+     /// </summary>
+     public static bool FreeShipping(bool freeShippingCoupon, decimal threshold, decimal itemsSubtotal) =>
+-        freeShippingCoupon || (threshold != 0 && itemsSubtotal >= threshold);
++        freeShippingCoupon;
+ 
+     /// <summary>
+     /// What an accepted return line gives back (Q-04, escalation E3): what the client paid for it — its price less its share
+## tests/Ewan.UnitTests (Category=Q04)
+failed Ewan.UnitTests.Orders.MoneyCorrectnessTests.Shipping_is_free_with_the_coupon_or_from_the_threshold(coupon: False, threshold: 300, subtotal: 450, free: True) (198ms)
+  Expected OrderMath.FreeShipping(coupon, (decimal)threshold, (decimal)subtotal) to be True, but found False.
+failed Ewan.UnitTests.Orders.MoneyCorrectnessTests.Shipping_is_free_with_the_coupon_or_from_the_threshold(coupon: False, threshold: 300, subtotal: 300, free: True) (1ms)
+  Expected OrderMath.FreeShipping(coupon, (decimal)threshold, (decimal)subtotal) to be True, but found False.
+  total: 39
+  failed: 2
+  succeeded: 37
+  skipped: 0
+## tests/Ewan.IntegrationTests (Category=Q04)
+failed Ewan.IntegrationTests.Orders.CheckoutEndpointTests.Checkout_charges_the_shipping_the_cart_showed_free_from_the_threshold (2s 975ms)
+  Expected shown to be 0M, but found 10.5M (difference of 10.5).
+  total: 5
+  failed: 1
+  succeeded: 4
+  skipped: 0
