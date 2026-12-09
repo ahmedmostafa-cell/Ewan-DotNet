@@ -1,0 +1,29 @@
+$ exec -e ASPNETCORE_ENVIRONMENT=Production api dotnet /seeder/Ewan.Seeder.dll seed
+Refused: the environment is Production. The seeder only runs on local or dev databases.
+exit=2
+
+$ exec api dotnet /seeder/Ewan.Seeder.dll seed   (ASPNETCORE_ENVIRONMENT=Staging; password line removed)
+exit=0
+Seeded (scale Small, seed 42) in 16.6s:
+  users                        39
+  products                     33
+  provider_listing_variants    90
+  checkouts                    90
+  orders                       112
+  payments                     92
+  vendor_ledger_entries        108
+  wallet_transactions          51
+
+  superadmin  966 510000001  superadmin@ewan.test
+  admin       966 510000002  admin@ewan.test
+  accountant  966 510000003  accountant@ewan.test
+  provider    966 510001000  provider1@ewan.test
+  client      966 510100000  client1@ewan.test
+
+$ exec api dotnet Ewan.API.dll migrate   (second run)
+Warning: Laravel:FirebaseCredentials is empty: push notifications are not sent.
+Warning: Laravel:SmsToken is empty: SMS sending fails unless SMS is switched off in settings.
+Schema up to date.
+
+$ exec api dotnet Ewan.API.dll ready
+Ready.

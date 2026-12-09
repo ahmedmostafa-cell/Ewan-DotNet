@@ -1,14 +1,25 @@
-# Local stack: API + MySQL 8.0 (as Laravel's compose) + Redis 7. Credentials come from .env (git-ignored);
-# copy .env.example to .env and fill local values. Never commit real credentials (design D19).
+# Ewan stack for local runs and the dev server (R-05): API + MySQL 8.0 + Redis 7, uploads on a named volume.
+# Every credential comes from .env (git-ignored): copy .env.example to .env and fill it. Never commit real values (D19).
 services:
   api:
     build: .
     ports:
       - "${API_PORT:-8080}:8080"
     environment:
-      ASPNETCORE_ENVIRONMENT: Development
+      # Development | Staging (dev server: the seeder may run) | Production (the seeder refuses).
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
       ConnectionStrings__Ewan: "Server=mysql;Port=3306;Database=${MYSQL_DATABASE};User ID=${MYSQL_USER};Password=${MYSQL_PASSWORD}"
       ConnectionStrings__Redis: "redis:6379"
+      Laravel__JwtSecret: ${JWT_SECRET}
+      Laravel__AppUrl: ${APP_URL}
+      Laravel__AssetUrl: ${ASSET_URL:-}
+      Laravel__TrustedProxies: ${TRUSTED_PROXIES:-}
+      Laravel__FirebaseCredentials: ${FIREBASE_CREDENTIALS:-}
+      Laravel__SmsToken: ${SMS_TOKEN:-}
+      Laravel__SmsSource: ${SMS_SOURCE:-Ewan-Q}
+      EWAN_MIGRATE_ON_START: ${EWAN_MIGRATE_ON_START:-true}
+    volumes:
+      - storage:/data/storage
     depends_on:
       mysql:
         condition: service_healthy
@@ -25,6 +36,8 @@ services:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     ports:
       - "${MYSQL_HOST_PORT:-3308}:3306"
+    volumes:
+      - mysql:/var/lib/mysql
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
       interval: 5s
@@ -35,3 +48,7 @@ services:
     image: redis:7-alpine
     ports:
       - "${REDIS_HOST_PORT:-6381}:6379"
+
+volumes:
+  storage:
+  mysql:

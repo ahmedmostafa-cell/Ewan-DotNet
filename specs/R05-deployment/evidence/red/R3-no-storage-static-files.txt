@@ -1,0 +1,10 @@
+Mutation: src/Ewan.API/Hosting/StaticAssets.cs
+- app.UseStaticFiles(new StaticFileOptions
++ _ = (new StaticFileOptions
+Build: ok
+[Ewan.IntegrationTests]
+failed Ewan.IntegrationTests.Hosting.DeploymentCommandTests.Uploaded_files_and_dashboard_assets_are_served_like_nginx_did (21s 883ms)
+  Expected (upload.StatusCode, upload.Content.Headers.ContentType?.MediaType) to be equal to
+  total: 3
+  failed: 1
+  succeeded: 2
