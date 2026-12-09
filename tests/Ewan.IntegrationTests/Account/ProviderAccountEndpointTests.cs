@@ -212,7 +212,7 @@ public sealed class ProviderAccountEndpointTests(ClientAuthFixture api) : IClass
         [
             ("store_name", "Form Store"), ("country_id", saudi.Id.ToString(CultureInfo.InvariantCulture)), ("city_id", city.ToString(CultureInfo.InvariantCulture)),
             ("district_id", district.ToString(CultureInfo.InvariantCulture)), ("lat", "24.71234567"), ("is_open", "0"), ("email", "form" + user.Phone + "@ewan.test"),
-            ("phone", "05" + user.Phone[1..] + "9"), ("location_description", "Form HQ"), ("category_id[]", otherChild.ToString(CultureInfo.InvariantCulture)),
+            ("phone", "05" + user.Phone[2..] + "9"), ("location_description", "Form HQ"), ("category_id[]", otherChild.ToString(CultureInfo.InvariantCulture)),
         ], "image", token);
 
         status.Should().Be(HttpStatusCode.OK, body.ToJsonString());
@@ -282,7 +282,7 @@ public sealed class ProviderAccountEndpointTests(ClientAuthFixture api) : IClass
     public async Task Add_phone_refuses_a_phone_another_provider_holds()
     {
         var (_, token) = await ProviderAsync();
-        var holder = NextPhone("1012");
+        var holder = NextPhone();
         await ProviderAsync(arrange: u => u.Phone = holder);
         var (status, body) = await api.PostAsync("/api/provider/add_phone", new JsonObject { ["phone"] = holder, ["phone_code"] = "966" }, token);
         status.Should().Be(HttpStatusCode.UnprocessableEntity);

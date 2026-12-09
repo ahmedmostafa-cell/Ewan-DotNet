@@ -220,7 +220,11 @@ public sealed class ClientAccountHandlers(IAppDb db, LaravelUploads uploads, IPu
         return Unit.Value;
     }
 
-    /// <summary>AddPhoneRequest / VerifyCodeRequest: one leading 0 dropped, then the shared rules.</summary>
+    /// <summary>
+    /// AddPhoneRequest / VerifyCodeRequest (client and provider): one leading 0 dropped, then the shared rules. Laravel's
+    /// <c>digits_between:10,23</c> refused every 9-digit Saudi number (QC F104); the phone is checked against the sent
+    /// phone code's country as client sign-up checks it (Q-01).
+    /// </summary>
     private async Task<(IValidationData Input, string Phone, string PhoneCode)> PhoneInputAsync(
         IValidationData raw, List<KeyValuePair<string, string>> extra, string locale, CancellationToken cancellationToken)
     {
@@ -232,8 +236,9 @@ public sealed class ClientAccountHandlers(IAppDb db, LaravelUploads uploads, IPu
         }
 
         var input = new OverlayValidationData(raw, overlay);
+        var phoneRule = "required|numeric|" + PhoneDigits.ByCountry(input.Value("phone_code") is { } code ? PhpInput.Text(code) : null);
         await LaravelValidator.ValidateAsync(input,
-            [new("phone", "required|digits_between:10,23"), new("phone_code", "required|exists:countries,phone_code"), .. extra],
+            [new("phone", phoneRule), new("phone_code", "required|exists:countries,phone_code"), .. extra],
             locale, cancellationToken,
             exists: (_, value, _, ct) => db.Countries.AnyAsync(c => c.PhoneCode == PhpInput.Text(value), ct)).ConfigureAwait(false);
         return (input, PhpInput.Text(input.Value("phone")), PhpInput.Text(input.Value("phone_code")));

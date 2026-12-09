@@ -3,7 +3,7 @@
     "source": "laravel",
     "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
     "mySqlVersion": "8.0.46",
-    "recordedAtUtc": "2026-12-06",
+    "recordedAtUtc": "2026-12-09",
     "seed": "full"
   },
   "steps": [
@@ -668,13 +668,13 @@
           "store_name": "Renamed Store",
           "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
           "email": "renamedstore2@ewan.test",
-          "phone_code": "966",
+          "phone_code": "20",
           "phone": "5128200999",
           "country": {
-            "id": 1,
-            "name": "السعودية",
-            "nationality": "سعودي",
-            "phone_code": "966",
+            "id": 2,
+            "name": "مصر",
+            "nationality": "مصري",
+            "phone_code": "20",
             "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
           },
           "city": {
@@ -731,13 +731,13 @@
           "store_name": null,
           "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
           "email": "renamedstore2@ewan.test",
-          "phone_code": "966",
+          "phone_code": "20",
           "phone": "5128200999",
           "country": {
-            "id": 1,
-            "name": "Saudi Arabia",
-            "nationality": "Saudi",
-            "phone_code": "966",
+            "id": 2,
+            "name": "Egypt",
+            "nationality": "Egyptian",
+            "phone_code": "20",
             "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
           },
           "city": {
@@ -794,13 +794,13 @@
           "store_name": null,
           "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
           "email": "renamedstore2@ewan.test",
-          "phone_code": "966",
+          "phone_code": "20",
           "phone": "5128200999",
           "country": {
-            "id": 1,
-            "name": "Saudi Arabia",
-            "nationality": "Saudi",
-            "phone_code": "966",
+            "id": 2,
+            "name": "Egypt",
+            "nationality": "Egyptian",
+            "phone_code": "20",
             "flag": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png"
           },
           "city": {

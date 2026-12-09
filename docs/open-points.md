@@ -21,7 +21,7 @@ not merge while any row is open.** The fence `tests/Ewan.UnitTests/OpenPoints/Op
 **When a story ships:** set its rows to `closed` (or `wont-fix` with the reason) with Evidence, add the story to
 **Delivered stories**, and update the counts.
 
-Delivered stories: none
+Delivered stories: Q-01
 
 **Closing stories.** Q-01 phone digit rules · Q-02 provider access and scoping · Q-03 small backend fixes · Q-04 money
 correctness · **Q-05 further backend fixes** — added because Q-03 would have become too large: the backend bugs, gaps
@@ -46,7 +46,7 @@ follow-up work, which is an open row in the story that will do it.
 
 | Closing story | open | closed | wont-fix | total |
 |---|---|---|---|---|
-| Q-01 | 3 | 0 | 0 | 3 |
+| Q-01 | 0 | 3 | 0 | 3 |
 | Q-02 | 6 | 0 | 0 | 6 |
 | Q-03 | 10 | 0 | 0 | 10 |
 | Q-04 | 6 | 0 | 0 | 6 |
@@ -59,9 +59,9 @@ follow-up work, which is an open row in the story that will do it.
 | F-06 | 1 | 0 | 0 | 1 |
 | F-07 | 1 | 0 | 0 | 1 |
 | F-08 | 0 | 1 | 0 | 1 |
-| Z-01 | 77 | 2 | 0 | 79 |
+| Z-01 | 78 | 2 | 0 | 80 |
 | Merged S-0NN / R-0N | 0 | 46 | 7 | 53 |
-| Total | 133 | 50 | 7 | 190 |
+| Total | 131 | 53 | 7 | 191 |
 
 ## Register
 
@@ -69,7 +69,7 @@ follow-up work, which is an open row in the story that will do it.
 |---|---|---|---|---|---|---|
 | F100 | QC High (CA2) | `GET /api/v2/client/products/{id}` missing, so product details never opened in the `release` app | gap | S-055 | closed | S-055 Q2, PR #60: route in `ClientCatalogEndpoints.cs`; `AppJourneyTests.A_new_client_buys_the_store_delivers_and_the_client_rates_it`; FE-31 |
 | F114 | QC High (CA2, CA3) | Card payments and wallet top-ups trust the Tap id without verifying with Tap (= E1) | escalation | Q-04 | open | |
-| F200 | QC High (PP1) | Provider reset-password `check_code` requires 10–23 digits; 9-digit Saudi numbers refused | bug | Q-01 | open | |
+| F200 | QC High (PP1) | Provider reset-password `check_code` requires 10–23 digits; 9-digit Saudi numbers refused | bug | Q-01 | closed | Q-01: country digit count (sign-up rule); `PhoneDigitRuleTests.Provider_password_reset_finishes_for_a_nine_digit_saudi_phone`, `…Provider_check_code_refuses_a_phone_off_the_countrys_digit_count`; delta `deltas/Q-01.json` |
 | F201 | QC High (PP1) | A client account signing in to the provider portal can complete provider registration and becomes a provider | bug | Q-02 | open | |
 | F214 | QC High (PP2) | Provider `products/{id}` looks the id up as an unscoped store listing: wrong product or another store's listing | bug | Q-02 | open | |
 | F300 | QC High (AD2, RB) | Admin portal has no role-aware UI; FE permission keys differ from the API keys (= F400, F501; FE-1 optional improvement) | gap | Z-01 | open | |
@@ -78,7 +78,7 @@ follow-up work, which is an open row in the story that will do it.
 | F410 | QC High (AD3) | Admin Sliders screen failed: S-021 not ported (= F315) | gap | S-021 | closed | S-021 PR #59: `SliderEndpoints.cs` (v1 CRUD, V2 store/update); `SliderEndpointTests`; FE-32 |
 | F500 | QC High (AD5, AD6, AD7) | Background calls the accountant may not make (filters, Home alerts, search) answer 403 and push it to access denied | bug | F-04 | open | |
 | F101 | QC Medium (CA1) | Client e-mail login sends neither e-mail nor phone, so it always fails | bug | Z-01 | open | |
-| F104 | QC Medium (CA1) | Client phone change and contact form require 10–23 digits; 9-digit Saudi numbers refused | bug | Q-01 | open | |
+| F104 | QC Medium (CA1) | Client phone change and contact form require 10–23 digits; 9-digit Saudi numbers refused | bug | Q-01 | closed | Q-01: phone change takes `phone_number_by_country`, contact 8–23; `PhoneDigitRuleTests.Phone_change_accepts_a_nine_digit_saudi_phone`, `…Contact_accepts_a_nine_digit_saudi_phone_and_keeps_the_8_to_23_bound`; FE-33 |
 | F106 | QC Medium (CA2) | Client product list: colour/size/feature filters commented out | gap | Z-01 | open | |
 | F107 | QC Medium (CA2) | Page 2+ of a filtered product list drops the filters (`links.next` carries only `page`) | bug | Q-03 | open | |
 | F108 | QC Medium (CA3) | My Orders and Notifications never load page 2 (orders send no next link; `linkss` typo) | bug | Q-05 | open | |
@@ -91,7 +91,7 @@ follow-up work, which is an open row in the story that will do it.
 | F203 | QC Medium (PP1) | A provider banned or deactivated while signed in keeps working until logout | design | Q-02 | open | |
 | F205 | QC Medium (PP1) | Provider notifications for new orders, cancellations and returns show as "Management" with no link | bug | Z-01 | open | |
 | F206 | QC Medium (PP1) | Provider cannot see their withdrawal requests, statuses or reject reasons | gap | F-05 | open | |
-| F212 | QC Medium (PP1) | Provider sign-up wants a 9-digit store phone, Profile › Store wants 10–23 digits | bug | Q-01 | open | |
+| F212 | QC Medium (PP1) | Provider sign-up wants a 9-digit store phone, Profile › Store wants 10–23 digits | bug | Q-01 | closed | Q-01: store phone takes the country digit count, as sign-up step 2; `PhoneDigitRuleTests.Store_phone_takes_the_digit_count_of_the_phone_code_in_effect`; Vue form check in FE-33 |
 | F215 | QC Medium (PP2) | Removing a saved image on provider Edit product is not saved (the image delete route of S-034 is never called) | bug | Z-01 | open | |
 | F216 | QC Medium (PP2) | Provider product form has no colour/size/feature variants | gap | Z-01 | open | |
 | F218 | QC Medium (PP2) | `GET own_products/{id}` not limited to the owner: the edit form loads another store's product | design | Q-02 | open | |
@@ -217,6 +217,7 @@ follow-up work, which is an open row in the story that will do it.
 | FE-23 | `frontend-handoff/FE-23-returns.md` | Client app: show the return button once the order is delivered (= F109) | fe-handoff | Z-01 | open | |
 | FE-26 | `frontend-handoff/FE-26-withdrawals.md` | Admin portal: reload the withdrawals list on a 404 from `change_status` (= F504) | fe-handoff | Z-01 | open | |
 | FE-32 | `frontend-handoff/FE-32-sliders.md` | Admin portal: slider buttons check `sliders.*`; align to the backend keys `slider.*` | fe-handoff | Z-01 | open | |
+| FE-33 | `frontend-handoff/FE-33-phone-digits.md` | Provider portal: Profile › Store checks 10–23 digits itself; use the per-code check of the sign-up store step (966 → 9) | fe-handoff | Z-01 | open | |
 | S055-Q1 | `specs/055-full-qc/spec.md` | Flutter sign-up OTP never completed: `client/verify` without `phone_code` answered 404 | bug | S-055 | closed | PR #60: `phone_code` from `country_id` (`ClientAuthFeatures`); `deltas/S-026.json`; `AppJourneyTests.A_new_client_buys_the_store_delivers_and_the_client_rates_it` |
 | S055-Q2 | `specs/055-full-qc/spec.md` | Product details 404 on `release` builds (v2 alias missing) (= F100) | gap | S-055 | closed | PR #60: `GET /api/v2/client/products/{id}` in `ClientCatalogEndpoints.cs`; route gate demands delivered approved additions |
 | S055-Q3 | `specs/055-full-qc/spec.md` | A push failure turned a committed request into a 500 | bug | S-055 | closed | PR #60: `FcmPushNotifier` logs and counts the push as not sent; `AppJourneyTests.A_client_cancels_and_withdraws_and_the_accountant_decides_within_the_accountant_role` |

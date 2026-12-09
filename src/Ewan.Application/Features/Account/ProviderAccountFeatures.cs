@@ -136,6 +136,10 @@ public sealed class ProviderAccountHandlers(IAppDb db, LaravelUploads uploads, I
         overlay["phone_code"] = phoneCode;
         var input = new OverlayValidationData(request.Input, overlay);
         var phone = input.Value("phone") is { } given ? PhpInput.Text(given) : null;
+
+        // Q-01: Laravel's 10–23 refused the 9-digit Saudi store phone sign-up step 2 demands (QC F212); the store phone
+        // takes step 2's rule, the digit count of the phone code in effect.
+        var phoneDigits = await PhoneDigits.ByCountryLimitAsync(db, phoneCode, cancellationToken).ConfigureAwait(false);
         await LaravelValidator.ValidateAsync(input,
         [
             new("store_name", "nullable|string|between:3,250"),
@@ -152,7 +156,7 @@ public sealed class ProviderAccountHandlers(IAppDb db, LaravelUploads uploads, I
             new("is_open", "nullable|in:0,1"),
             new("email", @"nullable|email|regex:/^\S+@\S+\.\S+$/|unique"),
             new("phone_code", "nullable|string"),
-            new("phone", "nullable|numeric|digits_between:10,23|unique"),
+            new("phone", $"nullable|numeric|{phoneDigits}|unique"),
         ], request.Locale, cancellationToken,
             unique: async (attribute, value, _, ct) => attribute == "email"
                 ? !await db.Providers.AnyAsync(p => p.Email == PhpInput.Text(value) && p.Id != provider.Id, ct).ConfigureAwait(false)

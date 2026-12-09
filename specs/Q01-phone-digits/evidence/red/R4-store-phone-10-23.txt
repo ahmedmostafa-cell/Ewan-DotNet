@@ -1,0 +1,19 @@
+# Red demo R4-store-phone-10-23: src/Ewan.Application/Features/Account/ProviderAccountFeatures.cs
+# mutation: '$"nullable|numeric|{phoneDigits}|unique"' -> '"nullable|numeric|digits_between:10,23|unique"'
+@@ -156,7 +156,7 @@
+             new("is_open", "nullable|in:0,1"),
+             new("email", @"nullable|email|regex:/^\S+@\S+\.\S+$/|unique"),
+             new("phone_code", "nullable|string"),
+-            new("phone", $"nullable|numeric|{phoneDigits}|unique"),
++            new("phone", "nullable|numeric|digits_between:10,23|unique"),
+         ], request.Locale, cancellationToken,
+             unique: async (attribute, value, _, ct) => attribute == "email"
+                 ? !await db.Providers.AnyAsync(p => p.Email == PhpInput.Text(value) && p.Id != provider.Id, ct).ConfigureAwait(false)
+
+failed Ewan.IntegrationTests.Account.PhoneDigitRuleTests.Store_phone_uses_the_8_to_23_bound_when_the_code_names_no_country (4s 564ms)
+  Expected Errors(body, "phone") to be equal to {"The phone must be between 8 and 23 digits."}, but {"The phone must be between 10 and 23 digits."} differs at index 0.
+failed Ewan.IntegrationTests.Account.PhoneDigitRuleTests.Store_phone_takes_the_digit_count_of_the_phone_code_in_effect (281ms)
+  Expected saved to be HttpStatusCode.OK {value: 200} because {"message":"The given data was invalid.","errors":{"phone":["The phone must be between 10 and 23 digits."]}}, but found HttpStatusCode.UnprocessableEntity {value: 422}.
+  total: 9
+  failed: 2
+  succeeded: 7

@@ -256,6 +256,7 @@
         "store_name": "Renamed Store",
         "email": "renamedstore2@ewan.test",
         "phone": "05128200999",
+        "country_id": 2,
         "lat": "24.71234567",
         "lng": 46.65,
         "is_open": "0",

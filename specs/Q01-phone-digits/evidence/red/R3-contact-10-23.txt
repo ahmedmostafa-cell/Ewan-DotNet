@@ -1,0 +1,17 @@
+# Red demo R3-contact-10-23: src/Ewan.Application/Features/Help/HelpFeatures.cs
+# mutation: '{PhoneDigits.AnyCountry}' -> 'digits_between:10,23'
+@@ -49,7 +49,7 @@
+             new("phone_code", "nullable|exists:countries,phone_code"),
+             // Q-01: Laravel's 10–23 refused 9-digit Saudi numbers (QC F104). A contact phone is not an account phone and no
+             // app sends phone_code with it, so the bound is the 8–23 the rest of the API uses.
+-            new("phone", $"{required}|numeric|{PhoneDigits.AnyCountry}"),
++            new("phone", $"{required}|numeric|digits_between:10,23"),
+             new("email", "nullable|email"),
+             new("title", "nullable|string|between:2,250"),
+             new("content", "required|string|between:2,10000"),
+
+failed Ewan.IntegrationTests.Account.PhoneDigitRuleTests.Contact_accepts_a_nine_digit_saudi_phone_and_keeps_the_8_to_23_bound (415ms)
+  Expected sent to be HttpStatusCode.OK {value: 200} because {"message":"The given data was invalid.","errors":{"phone":["The phone must be between 10 and 23 digits."]}}, but found HttpStatusCode.UnprocessableEntity {value: 422}.
+  total: 9
+  failed: 1
+  succeeded: 8
