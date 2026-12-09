@@ -20,6 +20,7 @@ public static class DependencyInjection
         services.AddScoped<Localization.RequestLocale>();
         services.AddScoped<RateLimiting.LaravelRateLimiter>();
         services.AddScoped<Storage.LaravelUploads>();
+        services.AddScoped<Payments.TapVerifier>();
         services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly, includeInternalTypes: true);
         return services;
     }

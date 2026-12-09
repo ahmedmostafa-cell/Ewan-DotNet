@@ -4,6 +4,7 @@ using Ewan.Application.Errors;
 using Ewan.Application.Features.Common;
 using Ewan.Application.Localization;
 using Ewan.Application.Orders;
+using Ewan.Application.Payments;
 using Ewan.Application.Persistence;
 using Ewan.Application.SideEffects;
 using Ewan.Application.Validation;
@@ -22,6 +23,15 @@ public sealed record WalletHistory(IReadOnlyList<WalletTransaction> Transactions
 /// <summary><c>POST client|provider/charge</c>: a card top-up of the token user's wallet (decision 1).</summary>
 public sealed record ChargeWallet(IValidationData Body, long UserId, bool AsProvider, string Locale) : IRequest<WalletTransaction?>;
 
+/// <summary>
+/// <c>POST client|provider/charge/check</c> (Q-04, QC F129; approved addition): the top-up limits checked before the app opens
+/// Tap's payment sheet, with <c>charge</c>'s own amount rule and messages. Answers the limits; refusals are the same 422.
+/// </summary>
+public sealed record CheckCharge(IValidationData Body, bool AsProvider, string Locale) : IRequest<ChargeLimits>;
+
+/// <summary>The top-up bounds: at least <see cref="Min"/>, at most <see cref="Max"/> (<c>setting('max_charge') ?: 10000</c>).</summary>
+public sealed record ChargeLimits(decimal Min, decimal Max);
+
 /// <summary><c>POST client|provider/withdrawals</c>: a pending withdrawal request (decision 3); the client's also notifies the staff.</summary>
 public sealed record RequestWithdrawal(IValidationData Body, long UserId, bool AsProvider, string Locale) : IRequest<WithdrawalOutcome>;
 
@@ -38,9 +48,10 @@ public sealed record AdjustWallet(string UserId, IValidationData Body, long Staf
 public sealed record WalletAdjustment(string Type, string Amount, bool InsufficientBalance);
 
 /// <summary>S-049 wallets: history, top-ups, withdrawal requests, staff adjustments (R-01 §7.6, §8.6).</summary>
-public sealed class WalletHandlers(IAppDb db, ISettings settings, TimeProvider clock) :
+public sealed class WalletHandlers(IAppDb db, ISettings settings, TimeProvider clock, TapVerifier tap) :
     IRequestHandler<ListWalletTransactions, WalletHistory>,
     IRequestHandler<ChargeWallet, WalletTransaction?>,
+    IRequestHandler<CheckCharge, ChargeLimits>,
     IRequestHandler<RequestWithdrawal, WithdrawalOutcome>,
     IRequestHandler<ShowUserWallet, WalletHistory>,
     IRequestHandler<AdjustWallet, WalletAdjustment>
@@ -61,29 +72,47 @@ public sealed class WalletHandlers(IAppDb db, ISettings settings, TimeProvider c
         ArgumentNullException.ThrowIfNull(request);
         var body = request.Body;
         var max = await MaxChargeAsync(cancellationToken).ConfigureAwait(false);
-
-        // The client's ChargeRequest words the bounds itself; the provider's uses the default messages.
-        await LaravelValidator.ValidateAsync(body, [new("transaction_id", "required|string"), new("amount", "required|numeric|min:1|max:" + max)], request.Locale,
-            cancellationToken, messages: request.AsProvider
-                ? null
-                : new Dictionary<string, string>(StringComparer.Ordinal)
-                {
-                    ["amount.min"] = LaravelTranslator.Default.Get("api.messages.min_charge_value", request.Locale),
-                    ["amount.max"] = LaravelTranslator.Default.Get("api.messages.max_charge_value", request.Locale, new Dictionary<string, string> { ["max"] = max }),
-                }).ConfigureAwait(false);
         var userId = request.UserId;
         var reference = PhpInput.Text(body.Value("transaction_id"));
+
+        // Q-04 (QC F129): the app has already charged the card when it posts here. An amount outside the limits is still refused
+        // with the same validation answer, but money Tap took (or that cannot be verified) is first kept, uncredited and flagged,
+        // for the accountant to refund — never silently dropped.
+        if (body.Value("transaction_id") is string { Length: > 0 } && Claimed(body.Value("amount")) is { } claimed && (claimed < ChargeMin || claimed > (decimal)PhpInput.Number(max))
+            && !await RecordedAsync(reference, cancellationToken).ConfigureAwait(false))
+        {
+            var lookup = await tap.LookUpAsync(reference, cancellationToken).ConfigureAwait(false);
+            if (lookup.MoneyTaken)
+            {
+                await KeepAsync(userId, reference, lookup.Charge?.Amount ?? claimed, lookup, cancellationToken).ConfigureAwait(false);
+            }
+        }
+
+        await LaravelValidator.ValidateAsync(body, ChargeRules(max), request.Locale, cancellationToken, messages: ChargeMessages(request.AsProvider, max, request.Locale))
+            .ConfigureAwait(false);
         var amount = (decimal)PhpInput.Number(body.Value("amount"));
 
         // Decision 1: a gateway transaction credits once (Laravel credited the same id again on every call).
-        if (await db.Payments.AnyAsync(p => p.GatewayProvider == "tap" && p.GatewayReference == reference, cancellationToken).ConfigureAwait(false))
+        if (await RecordedAsync(reference, cancellationToken).ConfigureAwait(false))
         {
             return null;
         }
 
         try
         {
-            return await TopUpAsync(userId, reference, amount, cancellationToken).ConfigureAwait(false);
+            // Q-04 (E1): verified with Tap when configured — captured, same amount and currency — else trusted and flagged.
+            var lookup = await tap.LookUpAsync(reference, cancellationToken).ConfigureAwait(false);
+            if (!lookup.Pays(amount))
+            {
+                if (lookup.Captured)
+                {
+                    await KeepAsync(userId, reference, lookup.Charge!.Amount, lookup, cancellationToken).ConfigureAwait(false);
+                }
+
+                return null;
+            }
+
+            return await TopUpAsync(userId, reference, amount, lookup, cancellationToken).ConfigureAwait(false);
         }
         catch (DbUpdateException)
         {
@@ -92,25 +121,74 @@ public sealed class WalletHandlers(IAppDb db, ISettings settings, TimeProvider c
         }
     }
 
-    /// <summary>The top-up payment (flagged for review), the credit and its ledger movement, in one transaction.</summary>
-    private async Task<WalletTransaction> TopUpAsync(long userId, string reference, decimal amount, CancellationToken cancellationToken)
+    public async ValueTask<ChargeLimits> Handle(CheckCharge request, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        var max = await MaxChargeAsync(cancellationToken).ConfigureAwait(false);
+        await LaravelValidator.ValidateAsync(request.Body, ChargeRules(max).Where(r => r.Key == "amount").ToList(), request.Locale, cancellationToken,
+            messages: ChargeMessages(request.AsProvider, max, request.Locale)).ConfigureAwait(false);
+        return new ChargeLimits(ChargeMin, (decimal)PhpInput.Number(max));
+    }
+
+    /// <summary>The smallest top-up (<c>min:1</c> of ChargeRequest).</summary>
+    private const decimal ChargeMin = 1;
+
+    /// <summary>ChargeRequest::rules(): one declaration for <c>charge</c> and <c>charge/check</c>.</summary>
+    private static List<KeyValuePair<string, string>> ChargeRules(string max) =>
+        [new("transaction_id", "required|string"), new("amount", "required|numeric|min:" + ChargeMin.ToString(CultureInfo.InvariantCulture) + "|max:" + max)];
+
+    /// <summary>The client's ChargeRequest words the bounds itself; the provider's uses the default messages.</summary>
+    private static Dictionary<string, string>? ChargeMessages(bool asProvider, string max, string locale) => asProvider
+        ? null
+        : new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["amount.min"] = LaravelTranslator.Default.Get("api.messages.min_charge_value", locale),
+            ["amount.max"] = LaravelTranslator.Default.Get("api.messages.max_charge_value", locale, new Dictionary<string, string> { ["max"] = max }),
+        };
+
+    /// <summary>A JSON or form number the <c>numeric</c> rule accepts (PHP <c>is_numeric</c>: never a boolean), else null.</summary>
+    internal static decimal? Claimed(object? value) =>
+        value is not bool && PhpInput.IsNumeric(PhpInput.Text(value)) ? (decimal)PhpInput.Number(value) : null;
+
+    private Task<bool> RecordedAsync(string reference, CancellationToken cancellationToken) =>
+        db.Payments.AnyAsync(p => p.GatewayProvider == "tap" && p.GatewayReference == reference, cancellationToken);
+
+    /// <summary>Money taken but not credited (outside the limits, or another amount/currency than claimed): kept unallocated and flagged.</summary>
+    private async Task KeepAsync(long userId, string reference, decimal amount, TapLookup lookup, CancellationToken cancellationToken)
+    {
+        var wallet = await WalletAsync(userId, cancellationToken).ConfigureAwait(false);
+        var payment = TopUpPayment(wallet.Id, userId, reference, amount, lookup);
+        payment.Scope = "unallocated";
+        payment.NeedsReview = true;
+        db.Payments.Add(payment);
+
+        // RecordedAsync ran first; a concurrent call keeping the same id meets the unique gateway reference (deep review 6).
+        await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    private Payment TopUpPayment(long walletId, long userId, string reference, decimal amount, TapLookup lookup) => new()
+    {
+        Purpose = "wallet_topup",
+        WalletId = walletId,
+        UserId = userId,
+        Method = "card",
+        Currency = lookup.Charge?.Currency ?? lookup.Currency,
+        Amount = amount,
+        Status = "captured",
+        GatewayProvider = "tap",
+        GatewayReference = reference,
+        IdempotencyKey = "tap:" + reference,
+        NeedsReview = lookup.NeedsReview,
+        GatewayResponse = lookup.Charge?.Raw,
+        CapturedAt = clock.GetUtcNow().UtcDateTime,
+    };
+
+    /// <summary>The top-up payment (flagged for review when unverified), the credit and its ledger movement, in one transaction.</summary>
+    private async Task<WalletTransaction> TopUpAsync(long userId, string reference, decimal amount, TapLookup lookup, CancellationToken cancellationToken)
     {
         await using var transaction = await db.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
         var wallet = await WalletAsync(userId, cancellationToken).ConfigureAwait(false);
-        var payment = new Payment
-        {
-            Purpose = "wallet_topup",
-            WalletId = wallet.Id,
-            UserId = userId,
-            Method = "card",
-            Amount = amount,
-            Status = "captured",
-            GatewayProvider = "tap",
-            GatewayReference = reference,
-            IdempotencyKey = "tap:" + reference,
-            NeedsReview = true,
-            CapturedAt = clock.GetUtcNow().UtcDateTime,
-        };
+        var payment = TopUpPayment(wallet.Id, userId, reference, amount, lookup);
         db.Payments.Add(payment);
         await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
         var after = await CreditAsync(wallet.Id, amount, cancellationToken).ConfigureAwait(false);

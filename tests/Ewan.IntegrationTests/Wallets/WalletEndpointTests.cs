@@ -323,4 +323,130 @@ public sealed class WalletEndpointTests(ClientAuthFixture api) : IClassFixture<C
         // Staff only.
         (await api.SendAsync(HttpMethod.Get, "/api/dashboard/transactions/" + user, token: noneToken)).Status.Should().Be(HttpStatusCode.Forbidden);
     }
+
+    /// <summary>The payments recorded for a gateway id (Q-04).</summary>
+    private async Task<List<Payment>> PaymentsAsync(string reference)
+    {
+        await using var db = api.CreateContext();
+        return await db.Payments.Where(p => p.GatewayReference == reference).ToListAsync(Ct);
+    }
+
+    [Fact]
+    [Trait("Category", "Q04")]
+    public async Task With_the_tap_key_set_a_top_up_credits_only_a_captured_charge_of_that_amount()
+    {
+        var (user, token) = await AccountAsync(false, balance: 10);
+        var tag = "q04w" + user.ToString(CultureInfo.InvariantCulture);
+        var tap = new FakeTap();
+        var verified = api.Factory.WithTap(tap);
+
+        // F114 / E1: what the release app sends today (the SDK's source id) is no Tap charge: refused, nothing kept, nothing credited.
+        var (status, body) = await verified.PostAsync("/api/client/charge", Charge("tok_" + tag, 100), token);
+        (status, body["status"]!.GetValue<string>(), body["data"], body["message"]!.GetValue<string>())
+            .Should().Be((HttpStatusCode.UnprocessableEntity, "fail", (JsonNode?)null, "The data was not saved, please try again"), "the existing failure answer");
+        (await PaymentsAsync("tok_" + tag)).Should().BeEmpty();
+
+        // Not captured (declined): refused, nothing kept.
+        tap.Charge("chg_declined_" + tag, "DECLINED", 100);
+        (await verified.PostAsync("/api/client/charge", Charge("chg_declined_" + tag, 100), token)).Status.Should().Be(HttpStatusCode.UnprocessableEntity);
+        (await PaymentsAsync("chg_declined_" + tag)).Should().BeEmpty();
+
+        // Captured for 1 while 100 is claimed: refused; the 1 Tap took is kept uncredited and flagged for the accountant.
+        tap.Charge("chg_small_" + tag, "CAPTURED", 1);
+        (await verified.PostAsync("/api/client/charge", Charge("chg_small_" + tag, 100), token)).Status.Should().Be(HttpStatusCode.UnprocessableEntity);
+        var kept = (await PaymentsAsync("chg_small_" + tag)).Should().ContainSingle().Subject;
+        (kept.Purpose, kept.Scope, kept.Amount, kept.NeedsReview, kept.Currency).Should().Be(("wallet_topup", "unallocated", 1m, true, "SAR"));
+        kept.GatewayResponse.Should().Be("""{"id":"chg_small_TAG","status":"CAPTURED","amount":1,"currency":"SAR"}""".Replace("TAG", tag, StringComparison.Ordinal),
+            "only the checked fields are kept, never card or customer data");
+
+        // Captured in another currency: refused and kept.
+        tap.Charge("chg_kwd_" + tag, "CAPTURED", 100, "KWD");
+        (await verified.PostAsync("/api/client/charge", Charge("chg_kwd_" + tag, 100), token)).Status.Should().Be(HttpStatusCode.UnprocessableEntity);
+        (await PaymentsAsync("chg_kwd_" + tag)).Single().Currency.Should().Be("KWD");
+        (await BalanceAsync(user)).Should().Be(10m);
+
+        // The legitimate top-up: captured, same amount and currency → credited, verified (no review flag).
+        tap.Charge("chg_ok_" + tag, "CAPTURED", 100.5m);
+        (status, body) = await verified.PostAsync("/api/client/charge", Charge("chg_ok_" + tag, 100.5), token);
+        (status, body["message"]!.GetValue<string>(), body["data"]!["balance_after"]!.GetValue<double>()).Should().Be((HttpStatusCode.OK, "Charge wallet successfully", 110.5));
+        var paid = (await PaymentsAsync("chg_ok_" + tag)).Single();
+        (paid.Scope, paid.NeedsReview, paid.Amount).Should().Be(((string?)null, false, 100.5m));
+
+        // The id already used: refused without asking Tap again.
+        var asked = tap.Requests.Count;
+        (await verified.PostAsync("/api/client/charge", Charge("chg_ok_" + tag, 100.5), token)).Status.Should().Be(HttpStatusCode.UnprocessableEntity);
+        (tap.Requests.Count, await BalanceAsync(user)).Should().Be((asked, 110.5m));
+        tap.Requests.Should().OnlyContain(r => r.Auth == "Bearer " + TapTestHost.Key && r.Url.StartsWith("https://api.tap.company/v2/charges/", StringComparison.Ordinal));
+
+        // The provider's top-up is verified the same way.
+        tap.Charge("chg_p_" + tag, "CAPTURED", 5);
+        (await verified.PostAsync("/api/provider/charge", Charge("chg_p_" + tag, 5), token)).Status.Should().Be(HttpStatusCode.OK);
+        (await BalanceAsync(user)).Should().Be(115.5m);
+
+        // Without the key (the default host): today's behaviour, trusted and flagged.
+        (await api.PostAsync("/api/client/charge", Charge("tok_" + tag, 4.5), token)).Status.Should().Be(HttpStatusCode.OK);
+        ((await PaymentsAsync("tok_" + tag)).Single().NeedsReview, await BalanceAsync(user)).Should().Be((true, 120m));
+    }
+
+    [Fact]
+    [Trait("Category", "Q04")]
+    public async Task Top_up_limits_are_checked_before_the_card_is_charged_and_money_taken_past_them_is_kept()
+    {
+        var (user, token) = await AccountAsync(false, balance: 0);
+        var tag = "q04l" + user.ToString(CultureInfo.InvariantCulture);
+        await api.SettingAsync("max_charge", "500");
+        try
+        {
+            // F129: the check the app calls before opening Tap's sheet answers the limits, or charge's own 422.
+            var (status, body) = await api.PostAsync("/api/client/charge/check", new JsonObject { ["amount"] = 100 }, token);
+            (status, body["status"]!.GetValue<string>(), body["message"]!.GetValue<string>(), body["data"]!["min_charge"]!.GetValue<double>(),
+                    body["data"]!["max_charge"]!.GetValue<double>())
+                .Should().Be((HttpStatusCode.OK, "success", "", 1d, 500d));
+            (status, body) = await api.PostAsync("/api/client/charge/check", new JsonObject { ["amount"] = 600 }, token);
+            (status, body["errors"]!["amount"]![0]!.GetValue<string>()).Should().Be((HttpStatusCode.UnprocessableEntity, "Maximun charge value is 500"));
+            (status, body) = await api.PostAsync("/api/client/charge/check", new JsonObject { ["amount"] = 0 }, token);
+            body["errors"]!["amount"]![0]!.GetValue<string>().Should().Be("Minimum charge value is 1");
+            (status, body) = await api.PostAsync("/api/client/charge/check", new JsonObject(), token);
+            status.Should().Be(HttpStatusCode.UnprocessableEntity);
+            body["errors"]!.AsObject().Select(e => e.Key).Should().Equal(["amount"], "no transaction id is asked yet");
+            (status, body) = await api.PostAsync("/api/provider/charge/check", new JsonObject { ["amount"] = 600 }, token);
+            status.Should().Be(HttpStatusCode.UnprocessableEntity);
+            body["errors"]!["amount"]![0]!.GetValue<string>().Should().Contain("500").And.NotBe("Maximun charge value is 500", "the provider's request uses the default message");
+            (await api.PostAsync("/api/provider/charge/check", new JsonObject { ["amount"] = "500" }, token)).Status.Should().Be(HttpStatusCode.OK);
+            (await api.SendAsync(HttpMethod.Post, "/api/client/charge/check", new JsonObject { ["amount"] = 1 })).Status.Should().Be(HttpStatusCode.Unauthorized);
+
+            // Charged anyway (an older app): the same 422 as before, but the money is kept uncredited and flagged, not dropped.
+            (status, body) = await api.PostAsync("/api/client/charge", Charge("tok_over_" + tag, 600), token);
+            (status, body["errors"]!["amount"]![0]!.GetValue<string>()).Should().Be((HttpStatusCode.UnprocessableEntity, "Maximun charge value is 500"));
+            var kept = (await PaymentsAsync("tok_over_" + tag)).Should().ContainSingle().Subject;
+            (kept.Purpose, kept.Scope, kept.Amount, kept.NeedsReview).Should().Be(("wallet_topup", "unallocated", 600m, true));
+            (await BalanceAsync(user)).Should().Be(0m);
+
+            // Posted again: still refused, kept once.
+            (await api.PostAsync("/api/client/charge", Charge("tok_over_" + tag, 600), token)).Status.Should().Be(HttpStatusCode.UnprocessableEntity);
+            (await PaymentsAsync("tok_over_" + tag)).Should().ContainSingle();
+
+            // A request that is invalid anyway (no id, a non-numeric amount) keeps nothing.
+            (await api.PostAsync("/api/client/charge", new JsonObject { ["amount"] = 600 }, token)).Status.Should().Be(HttpStatusCode.UnprocessableEntity);
+            (await api.PostAsync("/api/client/charge", Charge("tok_text_" + tag, "lots"), token)).Status.Should().Be(HttpStatusCode.UnprocessableEntity);
+            (await PaymentsAsync("tok_text_" + tag)).Should().BeEmpty();
+
+            // With the Tap key: a captured charge past the limit is kept at Tap's amount; an unknown id keeps nothing.
+            var tap = new FakeTap();
+            var verified = api.Factory.WithTap(tap);
+            tap.Charge("chg_over_" + tag, "CAPTURED", 750);
+            (await verified.PostAsync("/api/client/charge", Charge("chg_over_" + tag, 750), token)).Status.Should().Be(HttpStatusCode.UnprocessableEntity);
+            (await PaymentsAsync("chg_over_" + tag)).Single().Should().Match<Payment>(p => p.Amount == 750m && p.NeedsReview && p.Scope == "unallocated" && p.GatewayResponse != null);
+            (await verified.PostAsync("/api/client/charge", Charge("tok_under_" + tag, 0), token)).Status.Should().Be(HttpStatusCode.UnprocessableEntity);
+            (await PaymentsAsync("tok_under_" + tag)).Should().BeEmpty();
+
+            // Within the limits nothing changes: credited.
+            (await api.PostAsync("/api/client/charge", Charge("tok_in_" + tag, 500), token)).Status.Should().Be(HttpStatusCode.OK);
+            (await BalanceAsync(user)).Should().Be(500m);
+        }
+        finally
+        {
+            await api.SettingAsync("max_charge", null);
+        }
+    }
 }

@@ -30,4 +30,29 @@ public static class OrderMath
 
     /// <summary>Ewan's commission on a delivered order (R-01 §8.6: on the items total; coupons are Ewan-funded).</summary>
     public static decimal Commission(decimal itemsTotal, decimal appPercentage) => Round(appPercentage * itemsTotal / 100m);
+
+    /// <summary>
+    /// Shipping is free with a <c>free_shipping</c> coupon, or when the items subtotal reaches the
+    /// <c>total_product_for_discount_shipping</c> threshold (0 = no threshold). Laravel's cart rule (<c>Traits/Cart.php</c>
+    /// <c>calculationItemsPrice</c>); Q-04 (QC F125) applies the same rule at checkout, which Laravel's <c>addProduct</c> never did.
+    /// </summary>
+    public static bool FreeShipping(bool freeShippingCoupon, decimal threshold, decimal itemsSubtotal) =>
+        freeShippingCoupon || (threshold != 0 && itemsSubtotal >= threshold);
+
+    /// <summary>
+    /// What an accepted return line gives back (Q-04, escalation E3): what the client paid for it — its price less its share
+    /// of the order's coupon discount, the share proportional to the line's part of the order's items — never below zero.
+    /// The discount counts at most the items total (the order's total floors <c>items − discount</c> at zero). Laravel
+    /// credited the coupon <em>percentage</em> of the price (a 10% coupon gave back 10%).
+    /// </summary>
+    public static decimal ReturnCredit(decimal returnedPrice, decimal orderItemsTotal, decimal orderDiscount)
+    {
+        if (orderDiscount <= 0 || orderItemsTotal <= 0)
+        {
+            return returnedPrice;
+        }
+
+        var share = Round(Math.Min(orderDiscount, orderItemsTotal) * returnedPrice / orderItemsTotal);
+        return Math.Max(Less(returnedPrice, share), 0m);
+    }
 }

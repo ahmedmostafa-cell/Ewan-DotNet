@@ -322,26 +322,13 @@ public sealed class ReturnEndpointTests(ClientAuthFixture api) : IClassFixture<C
     }
 
     [Fact]
-    public async Task Coupon_percentages_and_captured_money_bound_the_credit_and_the_dashboard_lists_returns()
+    public async Task Coupon_shares_and_captured_money_bound_the_credit_and_the_dashboard_lists_returns()
     {
         var s = await ShopAsync();
         var admin = await AdminAsync();
-        await using (var db = api.CreateContext())
-        {
-            // The coupons the orders' checkouts redeemed (E3).
-            db.Coupons.AddRange(
-                new Coupon { Code = "RTP" + s.Buyer, DiscountType = "percentage", DiscountAmount = 10, IsActive = true },
-                new Coupon { Code = "RTV" + s.Buyer, DiscountType = "value", DiscountAmount = 5, IsActive = true });
-            await db.SaveChangesAsync(Ct);
-        }
-
-        async Task RedeemAsync(Order order, string code)
-        {
-            await using var db = api.CreateContext();
-            var coupon = await db.Coupons.SingleAsync(c => c.Code == code, Ct);
-            db.CouponRedemptions.Add(new CouponRedemption { CouponId = coupon.Id, CheckoutId = order.CheckoutId, UserId = s.Buyer, Discount = 5 });
-            await db.SaveChangesAsync(Ct);
-        }
+        // The coupon share each store's order carried (Q-04, E3: the credit is the line price less its share of it).
+        async Task RedeemAsync(Order order, decimal discount) => await api.SqlAsync(
+            string.Create(CultureInfo.InvariantCulture, $"UPDATE orders SET discount = {discount} WHERE id = {order.Id}"));
 
         await api.SqlAsync($"UPDATE wallets SET balance = 1000 WHERE user_id = {s.Buyer}");
         var (percent, percentItems) = await PlaceAsync(s, "wallet", true, (s.V1, 1));
@@ -350,9 +337,9 @@ public sealed class ReturnEndpointTests(ClientAuthFixture api) : IClassFixture<C
         var (card, cardItems) = await PlaceAsync(s, "card", true, (s.V2, 1));
         var (unrecognized, unrecognizedItems) = await PlaceAsync(s, "cash", false, (s.V2, 1));
         await api.SqlAsync($"UPDATE orders SET status = 'delivered' WHERE id = {unrecognized.Id}");
-        await RedeemAsync(percent, "RTP" + s.Buyer);
-        await RedeemAsync(value, "RTV" + s.Buyer);
-        await RedeemAsync(big, "RTV" + s.Buyer);
+        await RedeemAsync(percent, 1);
+        await RedeemAsync(value, 5);
+        await RedeemAsync(big, 5);
         await using (var db = api.CreateContext())
         {
             // The card order captured 3 only: its 20 credit stops there.
@@ -408,15 +395,16 @@ public sealed class ReturnEndpointTests(ClientAuthFixture api) : IClassFixture<C
             (await DecideAsync(s.Seller, await ReturnLineAsync(item), "accepted")).Status.Should().Be(HttpStatusCode.OK);
         }
 
-        // 10% of 10 (from the first payment only), 100 − (10 − 5) = 95% of 10, 100 − (120 − 5) = −15% credits nothing; the card order's 20 stops at its captured 3.
-        (await BalanceAsync(s.Buyer) - paid).Should().Be(1m + 9.5m + 3m);
+        // Q-04 (E3): 10 − 1 = 9 (from the first payment only), 10 − 5 = 5, 20 − 5 × 20/120 (0.83) = 19.17; the card order's 20
+        // (no coupon) stops at its captured 3. Laravel's coupon percentages gave 1, 9.5 and nothing.
+        (await BalanceAsync(s.Buyer) - paid).Should().Be(9m + 5m + 19.17m + 3m);
         await using (var db = api.CreateContext())
         {
             (await db.ReturnItems.Where(i => i.OrderItemId == valueItems[0]).Select(i => i.AcceptedPrice).SingleAsync(Ct),
                     await db.ReturnItems.Where(i => i.OrderItemId == bigItems[0]).Select(i => i.AcceptedPrice).SingleAsync(Ct),
                     await db.Refunds.Where(r => r.OrderId == percent.Id && r.ReturnId != null).Select(r => r.Amount).SingleAsync(Ct),
                     await db.VendorLedgerEntries.CountAsync(e => e.OrderId == unrecognized.Id, Ct))
-                .Should().Be((9.5m, -3m, 1m, 0), "E3 as Laravel; a sale never recognized has nothing to reverse");
+                .Should().Be((5m, 19.17m, 9m, 0), "Q-04 (E3); a sale never recognized has nothing to reverse");
             (await db.Refunds.Where(r => r.OrderId == card.Id).SumAsync(r => r.Amount, Ct), await db.VendorLedgerEntries.CountAsync(e => e.OrderId == card.Id && e.Type == "sale_reversal", Ct),
                     await db.Returns.Where(r => r.OrderId == card.Id).Select(r => r.Status).SingleAsync(Ct))
                 .Should().Be((3m, 1, "accepted"));
@@ -438,11 +426,86 @@ public sealed class ReturnEndpointTests(ClientAuthFixture api) : IClassFixture<C
 
         var (_, shown) = await api.SendAsync(HttpMethod.Get, $"{DR}/{returnId}", null, admin);
         (shown["data"]!["id"]!.GetValue<long>(), shown["data"]!["order"]!["price_details"]!["total_price_after_returned"]!.GetValue<double>(), shown["status"]!.GetValue<string>())
-            .Should().Be((returnId, (double)(value.Total - 9.5m), "success"));
+            .Should().Be((returnId, (double)(value.Total - 5m), "success"));
         await api.SqlAsync($"UPDATE users SET deleted_at = UTC_TIMESTAMP() WHERE id = {s.Buyer}");
         (await api.SendAsync(HttpMethod.Get, $"{DR}/{returnId}", null, admin)).Body["data"]!["user"].Should().BeNull("decision 7");
         await api.SqlAsync($"UPDATE users SET deleted_at = NULL WHERE id = {s.Buyer}");
         (await api.SendAsync(HttpMethod.Get, $"{DR}/abc", null, admin)).Status.Should().Be(HttpStatusCode.NotFound);
         (await api.SendAsync(HttpMethod.Get, $"{DR}/999999999", null, admin)).Status.Should().Be(HttpStatusCode.NotFound);
+    }
+
+    [Fact]
+    [Trait("Category", "Q04")]
+    public async Task A_returned_line_gives_back_what_the_client_paid_for_it_after_the_coupon()
+    {
+        var s = await ShopAsync();
+        await api.SqlAsync($"UPDATE wallets SET balance = 1000 WHERE user_id = {s.Buyer}");
+        var code = "Q04R" + s.Buyer.ToString(CultureInfo.InvariantCulture);
+        await using (var db = api.CreateContext())
+        {
+            db.Coupons.Add(new Coupon
+            {
+                Code = code,
+                DiscountType = "percentage",
+                DiscountAmount = 10,
+                MaxDiscount = 50,
+                MaxUsedNum = 5,
+                StartAt = DateTime.UtcNow.AddDays(-1),
+                EndAt = DateTime.UtcNow.AddDays(1),
+            });
+            await db.SaveChangesAsync(Ct);
+        }
+
+        // A wallet order of 2 × 10 + 1 × 20 = 40 with a 10% coupon (4 off), placed through the API and delivered.
+        await using (var db = api.CreateContext())
+        {
+            db.Carts.Add(new Cart { UserId = s.Buyer, Items = { new CartItem { ProviderListingVariantId = s.V1, Quantity = 2 }, new CartItem { ProviderListingVariantId = s.V2, Quantity = 1 } } });
+            await db.SaveChangesAsync(Ct);
+        }
+
+        var (status, placed) = await api.PostAsync(O, new JsonObject { ["address_id"] = s.Home, ["pay_type"] = "wallet", ["code"] = code }, s.Token);
+        status.Should().Be(HttpStatusCode.OK, placed.ToJsonString());
+        var orderId = placed["data"]!["id"]!.GetValue<long>();
+        foreach (var next in new[] { "preparing", "delivered" })
+        {
+            (await api.SendAsync(HttpMethod.Post, "/api/provider/change_status/" + orderId, new JsonObject { ["status"] = next }, s.Seller)).Status.Should().Be(HttpStatusCode.OK);
+        }
+
+        Order order;
+        List<long> items;
+        await using (var db = api.CreateContext())
+        {
+            order = await db.Orders.SingleAsync(o => o.Id == orderId, Ct);
+            items = await db.OrderItems.Where(i => i.OrderId == orderId).OrderBy(i => i.Id).Select(i => i.Id).ToListAsync(Ct);
+        }
+
+        (order.ItemsTotal, order.Discount).Should().Be((40m, 4m));
+        var before = await BalanceAsync(s.Buyer);
+
+        // The 20 line: 20 − 4 × 20/40 = 18 (Laravel: 10% of 20 = 2). Then one of the two 10s: 10 − 4 × 10/40 = 9 (Laravel: 1).
+        (await api.PostAsync(R, Request(orderId, (items[1], 1), (items[0], 1)), s.Token)).Status.Should().Be(HttpStatusCode.OK);
+        (await DecideAsync(s.Seller, await ReturnLineAsync(items[1]), "accepted")).Status.Should().Be(HttpStatusCode.OK);
+        (await BalanceAsync(s.Buyer) - before).Should().Be(18m);
+        (await DecideAsync(s.Seller, await ReturnLineAsync(items[0]), "accepted")).Status.Should().Be(HttpStatusCode.OK);
+        (await BalanceAsync(s.Buyer) - before).Should().Be(27m, "the client paid 36 for the items and kept one 10 line (9 paid)");
+
+        await using (var db = api.CreateContext())
+        {
+            (await db.ReturnItems.Where(i => items.Contains(i.OrderItemId)).OrderBy(i => i.OrderItemId).Select(i => i.AcceptedPrice).ToListAsync(Ct))
+                .Should().Equal(9m, 18m);
+
+            // The vendor's sale is still reversed at the line prices (coupons are Ewan-funded, R-01 §8.6).
+            (await db.VendorLedgerEntries.Where(e => e.OrderId == orderId && e.Type == "sale_reversal").SumAsync(e => e.Amount, Ct)).Should().Be(-30m);
+        }
+
+        var (_, shown) = await api.SendAsync(HttpMethod.Get, $"{O}/{orderId}", null, s.Token);
+        shown["data"]!["price_details"]!["total_price_after_returned"]!.GetValue<double>().Should().Be((double)(order.Total - 27m));
+
+        // Without a coupon a line still gives back its full price (S-047 unchanged).
+        var (plain, plainItems) = await PlaceAsync(s, "wallet", true, (s.V2, 1));
+        var middle = await BalanceAsync(s.Buyer);
+        (await api.PostAsync(R, Request(plain.Id, (plainItems[0], 1)), s.Token)).Status.Should().Be(HttpStatusCode.OK);
+        (await DecideAsync(s.Seller, await ReturnLineAsync(plainItems[0]), "accepted")).Status.Should().Be(HttpStatusCode.OK);
+        (await BalanceAsync(s.Buyer) - middle).Should().Be(20m);
     }
 }

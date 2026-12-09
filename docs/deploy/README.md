@@ -33,6 +33,8 @@ images. `/dashboardAssets/*` serves the placeholder and order-status images the 
 | `Laravel__TrustedProxies` | `TRUSTED_PROXIES` | no | `*` behind Railway's proxy, so the client IP and HTTPS scheme are read from forwarded headers |
 | `Laravel__FirebaseCredentials` | `FIREBASE_CREDENTIALS` | no | Base64 of the Firebase service-account JSON; empty = no push |
 | `Laravel__SmsToken` / `Laravel__SmsSource` | `SMS_TOKEN` / `SMS_SOURCE` | no | OurSMS; empty token = SMS fails unless SMS is switched off in settings |
+| `Tap__SecretKey` | `TAP_SECRET_KEY` | no | Tap secret API key. Set = every card payment (`is_payment`) and wallet top-up (`charge`) is checked with Tap (`GET /v2/charges/{id}`: captured, same amount and currency, id unused) and refused otherwise; empty = trusted and flagged `needs_review` (QC F114 / E1, Q-04). See **Tap payment verification** below before setting it |
+| `Tap__Currency` / `Tap__BaseUrl` / `Tap__TimeoutSeconds` | — | no | Defaults `SAR` (the app's charge currency), `https://api.tap.company/v2/`, `10` |
 | `ASPNETCORE_ENVIRONMENT` | `ASPNETCORE_ENVIRONMENT` | — | `Staging` on the dev server (the seeder may run); `Production` makes the seeder refuse |
 | `EWAN_MIGRATE_ON_START` | same | — | `true` (default) |
 
@@ -63,6 +65,22 @@ The seeder prints the demo accounts (superadmin, admin, accountant, provider, cl
    - Flutter reads its base URL from Firebase RTDB at runtime;
    - Vue Admin and Vue Provider use their `.env` API URL (frontend team).
 
+## Tap payment verification (Q-04, owner action BA-04)
+The key is the owner's and is never committed. Until it is set, card payments and top-ups behave as before (trusted,
+`payments.needs_review = 1`, a warning in the log per payment).
+
+1. **First** ship the app change in `frontend-handoff/FE-36-money-correctness.md`: the `release` app sends the payment
+   SDK's `source_id` (not a charge id), which Tap cannot look up — with the key set, every card payment would be refused.
+2. Use a **new** secret key from the Tap dashboard (the keys built into the current app must be treated as exposed — FE-36
+   item 3). Live key on the production service only; a test key (`sk_test_…`) on the dev server together with a sandbox app.
+3. On Railway, service **api** → Variables: set `Tap__SecretKey` to that key and redeploy. Nothing else changes.
+4. Check: one real top-up of 1 SAR is credited and its `payments` row has `needs_review = 0` and `gateway_response` filled;
+   a `transaction_id` Tap does not know answers 422 `fail` and credits nothing (log: "is not a captured charge").
+5. To switch verification off again, remove the variable and redeploy.
+
+Money Tap took but the API refused (another amount or currency, a top-up outside the limits, a capture for an order that
+was already paid) is kept as a `payments` row with `scope = 'unallocated'`, `needs_review = 1`, for the accountant to refund.
+
 ## Rollback
 - **Code:** redeploy the previous successful Railway deployment (Deployments → Redeploy).
 - **Migrations:** they are forward-only. A rollback to an image older than the newest migration still starts, but `ready` keeps passing only if the older model matches. For a schema rollback, restore the MySQL plugin's backup taken before the deploy. **Take a backup before every deploy that adds a migration** (`git diff --stat origin/main -- src/Ewan.Infrastructure/Data/Migrations`).
@@ -70,4 +88,5 @@ The seeder prints the demo accounts (superadmin, admin, accountant, provider, cl
 ## Waiting on the owner
 - Railway access to create the services and run the first deploy (rev 4 open item 4).
 - Firebase service-account credentials (push) and the OurSMS token (SMS).
-- Tap/Tabby/Tamara keys (F-06/F-07). Card payments are not verified with Tap today (escalation E1).
+- Tap secret key for payment verification: the slot `Tap__SecretKey` exists (Q-04); set it as in **Tap payment verification** once FE-36 has shipped.
+- Tabby/Tamara keys (F-06/F-07).

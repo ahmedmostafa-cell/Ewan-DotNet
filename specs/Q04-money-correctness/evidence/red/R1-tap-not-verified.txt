@@ -1,0 +1,27 @@
+# Red demo R1-tap-not-verified: src/Ewan.Application/Payments/TapPayments.cs
+# mutation: 'public bool Pays(decimal amount) => !Enabled ||' -> 'public bool Pays(decimal amount) => true ||'
+@@ -35,7 +35,7 @@
+     public bool NeedsReview => !Enabled;
+ 
+     /// <summary>The id pays <paramref name="amount"/>: unverified (today's behaviour), or captured in the app's currency for that amount (to the cent).</summary>
+-    public bool Pays(decimal amount) => !Enabled || (Captured && string.Equals(Charge!.Currency, Currency, StringComparison.OrdinalIgnoreCase)
++    public bool Pays(decimal amount) => true || (Captured && string.Equals(Charge!.Currency, Currency, StringComparison.OrdinalIgnoreCase)
+         && OrderMath.Round(Charge.Amount) == OrderMath.Round(amount));
+ }
+ 
+## tests/Ewan.UnitTests (Category=Q04)
+failed Ewan.UnitTests.Payments.TapVerificationTests.With_a_key_only_a_captured_charge_for_the_same_amount_and_currency_pays (190ms)
+  Expected (captured.Pays(115.5m), captured.Pays(115.50m), captured.Pays(115.49m), captured.Pays(116m), captured.NeedsReview, captured.MoneyTaken) to be equal to
+  total: 39
+  failed: 1
+  succeeded: 38
+  skipped: 0
+## tests/Ewan.IntegrationTests (Category=Q04)
+failed Ewan.IntegrationTests.Orders.CheckoutEndpointTests.With_the_tap_key_set_a_card_payment_pays_only_for_a_captured_charge_of_its_amount (3s 050ms)
+  Expected (status, body["status"]!.GetValue<string>(), body["data"], body["message"]!.GetValue<string>()) to be equal to
+failed Ewan.IntegrationTests.Wallets.WalletEndpointTests.With_the_tap_key_set_a_top_up_credits_only_a_captured_charge_of_that_amount (2s 040ms)
+  Expected (status, body["status"]!.GetValue<string>(), body["data"], body["message"]!.GetValue<string>()) to be equal to
+  total: 5
+  failed: 2
+  succeeded: 3
+  skipped: 0

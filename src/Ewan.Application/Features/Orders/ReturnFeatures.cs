@@ -42,7 +42,7 @@ public sealed record ShowDashboardReturn(string Id, long ViewerId) : IRequest<Re
 /// <summary>
 /// S-047 returns. A return's views are its order's provider view (<see cref="ClientOrderView.Return"/> holds the request). Laravel's
 /// money is reworked on R-01 (decision 4): an accepted line refunds the client from the order's captured money only and reverses the
-/// vendor's recognized sale; the coupon-percentage price (E3) is ported as-is.
+/// vendor's recognized sale; the credited price is what the client paid for the line (Q-04, E3).
 /// </summary>
 public sealed class ReturnHandlers(IAppDb db, ISettings settings, LaravelUploads uploads, TimeProvider clock) :
     IRequestHandler<StoreReturn, ReturnStoreOutcome>,
@@ -196,7 +196,7 @@ public sealed class ReturnHandlers(IAppDb db, ISettings settings, LaravelUploads
         var (item, order) = (found.Item, found.Order);
 
         await using var transaction = await db.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
-        var price = rejecting ? (decimal?)null : await CreditedPriceAsync(order, item.ReturnedPrice, cancellationToken).ConfigureAwait(false);
+        var price = rejecting ? (decimal?)null : CreditedPrice(order, item.ReturnedPrice);
 
         // Only a still-pending line is decided: a decided line, or one a concurrent request decided first, is Laravel's 404.
         var decided = await db.ReturnItems.Where(i => i.Id == key && i.Status == "pending").ExecuteUpdateAsync(s => s
@@ -223,25 +223,11 @@ public sealed class ReturnHandlers(IAppDb db, ISettings settings, LaravelUploads
     }
 
     /// <summary>
-    /// E3 (ported as-is): with a coupon on the order, the line is credited at the coupon percentage of its price — the coupon's
-    /// percentage, or for a value coupon <c>100 − (checkout items total − discount)</c> as Laravel stored it.
+    /// Q-04 (escalation E3): the line is credited what the client paid for it — its price less its share of the coupon discount
+    /// this store's order carried (<see cref="OrderMath.ReturnCredit"/>); the refund is further capped by the order's captured
+    /// money (<see cref="OrderMoney.RefundAsync"/>). Laravel credited the coupon percentage of the price.
     /// </summary>
-    private async Task<decimal> CreditedPriceAsync(Order order, decimal returnedPrice, CancellationToken cancellationToken)
-    {
-        var checkoutId = order.CheckoutId;
-        var redemption = await db.CouponRedemptions.AsNoTracking().FirstOrDefaultAsync(r => r.CheckoutId == checkoutId, cancellationToken).ConfigureAwait(false);
-        if (redemption is null)
-        {
-            return returnedPrice;
-        }
-
-        var couponId = redemption.CouponId;
-        var coupon = await db.Coupons.IgnoreQueryFilters().AsNoTracking().FirstAsync(c => c.Id == couponId, cancellationToken).ConfigureAwait(false);
-        var percentage = coupon.DiscountType == "value"
-            ? 100 - (await db.Orders.Where(o => o.CheckoutId == checkoutId).SumAsync(o => o.ItemsTotal, cancellationToken).ConfigureAwait(false) - redemption.Discount)
-            : coupon.DiscountAmount;
-        return OrderMath.Round(returnedPrice * percentage / 100);
-    }
+    private static decimal CreditedPrice(Order order, decimal returnedPrice) => OrderMath.ReturnCredit(returnedPrice, order.ItemsTotal, order.Discount);
 
     /// <summary>
     /// <c>acceptReturn</c>: the line's quantity goes back on sale; a card or wallet order refunds the credited price to the client's

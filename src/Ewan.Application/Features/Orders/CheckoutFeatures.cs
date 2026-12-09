@@ -7,6 +7,7 @@ using Ewan.Application.Features.Common;
 using Ewan.Application.Features.Coupons;
 using Ewan.Application.Features.Products;
 using Ewan.Application.Orders;
+using Ewan.Application.Payments;
 using Ewan.Application.Persistence;
 using Ewan.Application.SideEffects;
 using Ewan.Application.Validation;
@@ -35,7 +36,7 @@ public sealed record ConfirmCardPayment(string OrderId, IValidationData Body, lo
 public sealed record PaymentOutcome(ClientOrderView? View, string Message, bool Refused = false);
 
 /// <summary>origin/release <c>Api/Client/Order/OrderController@store|isPayment</c> and <c>App\Traits\OrderOperation</c> (S-043).</summary>
-public sealed class CheckoutHandlers(IAppDb db, ISettings settings, IMediator mediator, TimeProvider clock) :
+public sealed class CheckoutHandlers(IAppDb db, ISettings settings, IMediator mediator, TimeProvider clock, TapVerifier tap) :
     IRequestHandler<PlaceOrder, CheckoutOutcome>,
     IRequestHandler<ConfirmCardPayment, PaymentOutcome>
 {
@@ -182,10 +183,13 @@ public sealed class CheckoutHandlers(IAppDb db, ISettings settings, IMediator me
         var reference = PhpInput.Text(body.Value("transactionId"));
         var recorded = await db.Payments.AnyAsync(p => p.GatewayProvider == "tap" && p.GatewayReference == reference, cancellationToken).ConfigureAwait(false);
         var payable = order.IsPayment != "paid" && !Cancelled.Contains(order.Status);
-        if (!payable && !recorded)
+
+        // Q-04 (E1): a new id is looked up with Tap when verification is configured; without a key it is trusted and flagged.
+        var lookup = recorded ? null : await tap.LookUpAsync(reference, cancellationToken).ConfigureAwait(false);
+        if (!payable && lookup is { MoneyTaken: true })
         {
             // A new capture for a paid or cancelled order is kept, unallocated, for the accountant — never moved to a sibling.
-            db.Payments.Add(Capture(order, reference, "unallocated", 0));
+            db.Payments.Add(Capture(order, reference, "unallocated", lookup.Charge?.Amount ?? 0, lookup));
             await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
         }
 
@@ -194,20 +198,38 @@ public sealed class CheckoutHandlers(IAppDb db, ISettings settings, IMediator me
             return new PaymentOutcome(await ClientOrderLoader.LoadAsync(db, [order], userId, cancellationToken).ConfigureAwait(false), "api.orders.the_order_has_been_prepaid");
         }
 
-        if (!payable || recorded)
+        if (!payable || lookup is null)
         {
             return new PaymentOutcome(null, SomethingWentWrong, Refused: true);
         }
 
         // Scope (decision 8): the representative order pays the checkout's unpaid card orders (the app charged the checkout
-        // total), any other order only itself. Unverified with the gateway (E1 open), so flagged for review.
+        // total), any other order only itself. Q-04: a verified charge must pay exactly that amount; a representative order
+        // paid later from its own screen (the app charges that order's total) pays itself only.
         var checkout = await db.Checkouts.AsNoTracking().FirstAsync(c => c.Id == order.CheckoutId, cancellationToken).ConfigureAwait(false);
         var whole = checkout.RepresentativeOrderId == order.Id;
         var targets = whole
             ? await db.Orders.Where(o => o.CheckoutId == order.CheckoutId && o.PayType == "card" && o.IsPayment != "paid" && !Cancelled.Contains(o.Status))
                 .OrderBy(o => o.Id).ToListAsync(cancellationToken).ConfigureAwait(false)
             : [order];
-        var payment = Capture(order, reference, whole ? "checkout" : "order", targets.Sum(o => o.Total));
+        if (!lookup.Pays(targets.Sum(o => o.Total)))
+        {
+            if (!lookup.Pays(order.Total))
+            {
+                // Unverified, or captured for another amount or currency: refused; money Tap did take waits for the accountant.
+                if (lookup.Captured)
+                {
+                    db.Payments.Add(Capture(order, reference, "unallocated", lookup.Charge!.Amount, lookup));
+                    await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+                }
+
+                return new PaymentOutcome(null, SomethingWentWrong, Refused: true);
+            }
+
+            (whole, targets) = (false, [order]);
+        }
+
+        var payment = Capture(order, reference, whole ? "checkout" : "order", targets.Sum(o => o.Total), lookup);
         foreach (var target in targets)
         {
             target.IsPayment = "paid";
@@ -219,21 +241,26 @@ public sealed class CheckoutHandlers(IAppDb db, ISettings settings, IMediator me
         return new PaymentOutcome(await ClientOrderLoader.LoadAsync(db, [order], userId, cancellationToken).ConfigureAwait(false), "api.orders.paid_successfully");
     }
 
-    /// <summary>A captured card payment through Tap, trusted as Laravel trusted it and flagged for the accountant (E1).</summary>
-    private Payment Capture(Order order, string reference, string scope, decimal amount) => new()
+    /// <summary>
+    /// A card payment through Tap: verified (Tap's answer kept), or — verification off — trusted as Laravel trusted it and
+    /// flagged for the accountant (E1). An unallocated capture is always flagged: its money must be refunded or placed by hand.
+    /// </summary>
+    private Payment Capture(Order order, string reference, string scope, decimal amount, TapLookup lookup) => new()
     {
         Purpose = scope == "checkout" ? "checkout" : "order",
         CheckoutId = order.CheckoutId,
         OrderId = scope == "checkout" ? null : order.Id,
         UserId = order.UserId,
         Method = "card",
+        Currency = lookup.Charge?.Currency ?? lookup.Currency,
         Amount = amount,
         Status = "captured",
         Scope = scope,
         GatewayProvider = "tap",
         GatewayReference = reference,
         IdempotencyKey = "tap:" + reference,
-        NeedsReview = true,
+        NeedsReview = lookup.NeedsReview || scope == "unallocated",
+        GatewayResponse = lookup.Charge?.Raw,
         CapturedAt = clock.GetUtcNow().UtcDateTime,
     };
 
@@ -287,6 +314,8 @@ public sealed class CheckoutHandlers(IAppDb db, ISettings settings, IMediator me
             address.Note,
         });
 
+        // Q-04 (QC F125): the cart's free-shipping rule (coupon or subtotal threshold) on the whole checkout, as the cart showed it.
+        var freeShipping = await CartHandlers.FreeShippingAsync(settings, coupon, subTotal, cancellationToken).ConfigureAwait(false);
         var orders = new List<Order>();
         var allocated = 0m;
         foreach (var group in groups)
@@ -297,7 +326,7 @@ public sealed class CheckoutHandlers(IAppDb db, ISettings settings, IMediator me
             var store = stores.GetValueOrDefault(group.Key);
             var distance = byCity ? 0 : (decimal)CartHandlers.Distance((double)address.Lat.GetValueOrDefault(), (double)address.Lng.GetValueOrDefault(),
                 (double)store.Lat.GetValueOrDefault(), (double)store.Lng.GetValueOrDefault());
-            var shipping = coupon?.AdditionOptions == "free_shipping" ? 0
+            var shipping = freeShipping ? 0
                 : byCity ? (city is { IsShipping: true } ? city.ShippingPrice * 75 / 100 : 0)
                 : distance * (PhpInput.Truthy(perKm) ? Num(PhpInput.Text(perKm)) : 1);
 

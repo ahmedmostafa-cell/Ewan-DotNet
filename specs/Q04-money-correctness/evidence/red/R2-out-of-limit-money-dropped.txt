@@ -1,0 +1,18 @@
+# Red demo R2-out-of-limit-money-dropped: src/Ewan.Application/Features/Wallets/WalletFeatures.cs
+# mutation: 'if (lookup.MoneyTaken)\n            {' -> 'if (lookup.MoneyTaken && reference == "red-demo")\n            {'
+@@ -82,7 +82,7 @@
+             && !await RecordedAsync(reference, cancellationToken).ConfigureAwait(false))
+         {
+             var lookup = await tap.LookUpAsync(reference, cancellationToken).ConfigureAwait(false);
+-            if (lookup.MoneyTaken)
++            if (lookup.MoneyTaken && reference == "red-demo")
+             {
+                 await KeepAsync(userId, reference, lookup.Charge?.Amount ?? claimed, lookup, cancellationToken).ConfigureAwait(false);
+             }
+## tests/Ewan.IntegrationTests (Category=Q04)
+failed Ewan.IntegrationTests.Wallets.WalletEndpointTests.Top_up_limits_are_checked_before_the_card_is_charged_and_money_taken_past_them_is_kept (2s 304ms)
+  Expected var kept = (PaymentsAsync("tok_over_" + tag)) to contain a single item, but the collection is empty.
+  total: 5
+  failed: 1
+  succeeded: 4
+  skipped: 0

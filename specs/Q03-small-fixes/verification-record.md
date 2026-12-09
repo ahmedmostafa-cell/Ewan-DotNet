@@ -18,9 +18,10 @@ other test depended on the changes. The unit suite needed the same for English v
 | Affected stories | integration `Q01 Q02 Q03 S020 S021 S022 S024 S046`; then `S030 S036` | 77/77; 18/18 |
 | Unit suite incl. OPEN fence | `dotnet test --project tests/Ewan.UnitTests` | 1507/1507 pass |
 | Full suite (S003 replay, S005 traceability, all integration, unit) | `dotnet test --solution Ewan.sln --no-build --coverage …` | 1970/1972 (60 min); the 2 failures were tests asserting old text in steps the first pass had not reached (S-038 Arabic verify message, S-030 `this_user_not_store`) — updated, S030/S036 re-run green; replay 111/111 |
-| Coverage | `tools/coverage-gate.ps1 -ResultsDirectory TestResults` | first run: `PageUrl` branch 95% (the compiler's null branch of `string + StringBuilder`); fixed with `query.ToString()`; final run in the Evidence below |
+| Coverage | `tools/coverage-gate.ps1 -ResultsDirectory TestResults` | first run: `PageUrl` branch 95% (the compiler's null branch of `string + StringBuilder`); fixed with `query.ToString()`; final full run: **PASS — 614 classes at 100% line and branch**; tests 1971/1972, the one failure a MySQL "Command Timeout expired" in S-025 `reject-reasons-writes` (environmental, the Docker MySQL; the same scenario passed in the first full run) |
 | Red demos R1–R8 (`evidence/red/`) | Laravel's behaviour restored at one site each | R1 1 + 5 unit · R2 1 · R3 1 · R4 1 · R5 2 · R6 1 · R7 1 · R8 1 + 3 unit; sources restored, rebuilt |
 | Goldens | none edited; S-003 replay with a temporary (uncommitted) dump hook | 1st replay: 67/111 scenarios differed at 357 points, all classified (handler texts 194, English field names 112 + 2 updated Q-01 deltas, raw keys 27, `pay_type` 10, English dashboard lines 4, `min_provider_wallet` 1) → `deltas/Q-03.json`; 4 earlier deltas (Q-01 ×2 `code_is_true`, Q-02 ×2 not-found) got their new `.NET` text; 2nd replay: 3 S-028 copies duplicated S-026 entries of the same scenario name (deltas match by name) → removed; full-suite replay 111/111 |
+| CI | `build-test` on PR #65 head `fb4974e` | pass (14m39s) |
 | Route table | approved addition `POST /api/contributor/fcm_update` (owner S-027) | route gate in the full suite green |
 | Secret scan | added lines grepped for keys, tokens, private keys, JWTs | none |
 
