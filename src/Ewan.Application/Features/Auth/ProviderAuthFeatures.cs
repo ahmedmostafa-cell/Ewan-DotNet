@@ -56,20 +56,20 @@ public enum ProviderLoginResult
     /// <summary>403 <c>complete_your_register</c> with a usable token and the step.</summary>
     Incomplete,
 
-    /// <summary>403 <c>account_is_not_activated</c>.</summary>
-    Inactive,
-
-    /// <summary>403 <c>account_banned_by_admin</c>.</summary>
-    Banned,
+    /// <summary>403 <c>account_is_not_activated</c> or <c>account_banned_by_admin</c> (<see cref="ProviderLoginOutcome.Refusal"/>).</summary>
+    Refused,
 
     /// <summary>HTTP 200 with <c>status: fail</c>: a dashboard account.</summary>
     Staff,
+
+    /// <summary>HTTP 200 with <c>status: fail</c>: a client account (Q-02, QC F201).</summary>
+    NotProvider,
 
     /// <summary>200 UserResource.</summary>
     Success,
 }
 
-public sealed record ProviderLoginOutcome(ProviderLoginResult Result, User? User = null, long? Code = null, int Step = 0);
+public sealed record ProviderLoginOutcome(ProviderLoginResult Result, User? User = null, long? Code = null, int Step = 0, AccountRefusal? Refusal = null);
 
 /// <summary>origin/release <c>Api/Provider/Auth/AuthController</c> and its FormRequests (S-028).</summary>
 public sealed class ProviderAuthHandlers(IAppDb db, ISmsSender sms, ISettings settings, LaravelUploads uploads, TimeProvider clock) :
@@ -226,9 +226,16 @@ public sealed class ProviderAuthHandlers(IAppDb db, ISmsSender sms, ISettings se
     public async ValueTask<User> Handle(CompleteProviderRegistration request, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
+        var user = await db.Users.Include(u => u.Provider).FirstAsync(u => u.Id == request.UserId, cancellationToken).ConfigureAwait(false);
+
+        // Q-02 (QC F201): a client (or staff) token may not open a store; Laravel's auth:api let any account through.
+        if (user.AccountType != AccountTypes.Provider)
+        {
+            throw new HttpStatusException(403);
+        }
+
         var (input, phone, phoneCode) = await PhoneRequestAsync(request.Input, cancellationToken).ConfigureAwait(false);
         var limit = await PhoneLimitAsync(phoneCode, cancellationToken).ConfigureAwait(false);
-        var user = await db.Users.Include(u => u.Provider).FirstAsync(u => u.Id == request.UserId, cancellationToken).ConfigureAwait(false);
         await LaravelValidator.ValidateAsync(input,
         [
             new("store_name", "required|string|between:3,250"),
@@ -279,6 +286,14 @@ public sealed class ProviderAuthHandlers(IAppDb db, ISmsSender sms, ISettings se
         if (input.Value("is_open") is { } open)
         {
             provider.IsOpen = PhpInput.Text(open) == "1";
+        }
+
+        // Q-02 (escalation E6): a store finishing sign-up waits for an admin, who activates it from the dashboard's provider
+        // form (is_active). Until then login answers "not activated" and clients do not see it; re-running step 2 later
+        // leaves the account as it is.
+        if (provider.RegisterCompleteStep != 2)
+        {
+            user.IsActive = false;
         }
 
         provider.RegisterCompleteStep = 2;
@@ -351,6 +366,13 @@ public sealed class ProviderAuthHandlers(IAppDb db, ISmsSender sms, ISettings se
             return new ProviderLoginOutcome(ProviderLoginResult.Failed);
         }
 
+        // Q-02 (QC F201): only a provider account may go on. Laravel checked staff last and clients never, so an account
+        // without a store got "complete your register" with a usable token, and step 2 turned it into a store.
+        if (user.AccountType != AccountTypes.Provider)
+        {
+            return new ProviderLoginOutcome(user.AccountType == AccountTypes.Staff ? ProviderLoginResult.Staff : ProviderLoginResult.NotProvider, user);
+        }
+
         if (!user.IsActive && user.PhoneVerifiedAt is null)
         {
             var code = 1111L;
@@ -372,19 +394,9 @@ public sealed class ProviderAuthHandlers(IAppDb db, ISmsSender sms, ISettings se
             return new ProviderLoginOutcome(ProviderLoginResult.Incomplete, user, Step: step);
         }
 
-        if (!user.IsActive)
+        if (AccountStanding.Of(user) is { } refusal)
         {
-            return new ProviderLoginOutcome(ProviderLoginResult.Inactive, user);
-        }
-
-        if (user.IsBanned)
-        {
-            return new ProviderLoginOutcome(ProviderLoginResult.Banned, user);
-        }
-
-        if (user.AccountType == AccountTypes.Staff)
-        {
-            return new ProviderLoginOutcome(ProviderLoginResult.Staff, user);
+            return new ProviderLoginOutcome(ProviderLoginResult.Refused, user, Refusal: refusal);
         }
 
         // Laravel writes locale = null when none is sent; the account keeps its locale (S-026 decision 1).

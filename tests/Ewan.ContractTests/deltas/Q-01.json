@@ -62,7 +62,7 @@
   {
     "story": "S-028",
     "scenario": "register-verify-login",
-    "step": 24,
+    "step": 25,
     "path": "status",
     "laravel": "422",
     "dotNet": "200",
@@ -72,7 +72,7 @@
   {
     "story": "S-028",
     "scenario": "register-verify-login",
-    "step": 24,
+    "step": 25,
     "path": "body:message",
     "laravel": "\"The given data was invalid.\"",
     "dotNet": "\"api.auth.code_is_true\"",
@@ -82,7 +82,7 @@
   {
     "story": "S-028",
     "scenario": "register-verify-login",
-    "step": 24,
+    "step": 25,
     "path": "body:errors",
     "laravel": "present",
     "dotNet": "<absent>",
@@ -92,7 +92,7 @@
   {
     "story": "S-028",
     "scenario": "register-verify-login",
-    "step": 24,
+    "step": 25,
     "path": "body:status",
     "laravel": "<absent>",
     "dotNet": "present",
@@ -102,7 +102,7 @@
   {
     "story": "S-028",
     "scenario": "register-verify-login",
-    "step": 24,
+    "step": 25,
     "path": "body:data",
     "laravel": "<absent>",
     "dotNet": "present",
@@ -112,7 +112,7 @@
   {
     "story": "S-028",
     "scenario": "register-verify-login",
-    "step": 24,
+    "step": 25,
     "path": "body:is_active",
     "laravel": "<absent>",
     "dotNet": "present",
@@ -162,7 +162,7 @@
   {
     "story": "S-029",
     "scenario": "profile-and-store",
-    "step": 11,
+    "step": 12,
     "path": "body:errors",
     "laravel": "{\n  \"store_name\": [\n    \"The اسم المتجر must be between 3 and 250 characters.\"\n  ],\n  \"city_id\": [\n    \"The selected حقل المدينة is invalid.\"\n  ],\n  \"lat\": [\n    \"The حقل الاحداثيات must be a number.\"\n  ],\n  \"is_open\": [\n    \"The selected حاله المتجر is invalid.\"\n  ],\n  \"email\": [\n    \"The email must be a valid email address.\",\n    \"The email format is invalid.\"\n  ],\n  \"phone\": [\n    \"The phone must be between 10 and 23 digits.\"\n  ],\n  \"category_id.0\": [\n    \"The selected category_id.0 is invalid.\"\n  ]\n}",
     "dotNet": "{\n  \"store_name\": [\n    \"The اسم المتجر must be between 3 and 250 characters.\"\n  ],\n  \"city_id\": [\n    \"The selected حقل المدينة is invalid.\"\n  ],\n  \"lat\": [\n    \"The حقل الاحداثيات must be a number.\"\n  ],\n  \"is_open\": [\n    \"The selected حاله المتجر is invalid.\"\n  ],\n  \"email\": [\n    \"The email must be a valid email address.\",\n    \"The email format is invalid.\"\n  ],\n  \"phone\": [\n    \"The phone must be 9 digits.\"\n  ],\n  \"category_id.0\": [\n    \"The selected category_id.0 is invalid.\"\n  ]\n}",
@@ -172,7 +172,7 @@
   {
     "story": "S-029",
     "scenario": "account-settings",
-    "step": 12,
+    "step": 13,
     "path": "status",
     "laravel": "422",
     "dotNet": "200",
@@ -182,7 +182,7 @@
   {
     "story": "S-029",
     "scenario": "account-settings",
-    "step": 12,
+    "step": 13,
     "path": "body:message",
     "laravel": "\"The given data was invalid.\"",
     "dotNet": "\"verified code send successfully\"",
@@ -192,7 +192,7 @@
   {
     "story": "S-029",
     "scenario": "account-settings",
-    "step": 12,
+    "step": 13,
     "path": "body:errors",
     "laravel": "present",
     "dotNet": "<absent>",
@@ -202,7 +202,7 @@
   {
     "story": "S-029",
     "scenario": "account-settings",
-    "step": 12,
+    "step": 13,
     "path": "body:status",
     "laravel": "<absent>",
     "dotNet": "present",
@@ -212,7 +212,7 @@
   {
     "story": "S-029",
     "scenario": "account-settings",
-    "step": 12,
+    "step": 13,
     "path": "body:data",
     "laravel": "<absent>",
     "dotNet": "present",

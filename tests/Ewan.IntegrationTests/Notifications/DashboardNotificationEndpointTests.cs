@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Ewan.IntegrationTests.Notifications;
 
-/// <summary>S-052: the dashboard's notifications — own list and unread count, broadcast, staff notifications show / read / delete.</summary>
+/// <summary>S-052: the dashboard's notifications — own list and unread count, broadcast, own notifications show / read / delete (Q-02).</summary>
 [Trait("Category", "S052")]
 [Collection(SeededDatabaseGroup.Name)]
 public sealed class DashboardNotificationEndpointTests(ClientAuthFixture api) : IClassFixture<ClientAuthFixture>
@@ -180,14 +180,15 @@ public sealed class DashboardNotificationEndpointTests(ClientAuthFixture api) : 
             (await db.Notifications.CountAsync(n => n.Data.Contains("Everyone news"), Ct)).Should().Be(await db.Users.CountAsync(u => u.AccountType != AccountTypes.Staff, Ct));
         }
 
-        // Show: any staff account's notification (another staff member's too), marked read; a client's is 404 (decision 3).
+        // Show: the caller's own notification, marked read; another staff member's (Q-02, QC F311) or a client's is 404.
         long otherStaff;
         await using (var db = api.CreateContext())
         {
             otherStaff = await db.Users.Where(u => u.AccountType == AccountTypes.Staff && u.Id != admin).Select(u => u.Id).FirstAsync(Ct);
         }
 
-        var staffNote = await NotifyAsync(otherStaff, Management);
+        (await api.SendAsync(HttpMethod.Get, "/api/dashboard/notifications/" + await NotifyAsync(otherStaff, Management), token: token)).Status.Should().Be(HttpStatusCode.NotFound);
+        var staffNote = await NotifyAsync(admin, Management);
         (status, body) = await api.SendAsync(HttpMethod.Get, "/api/dashboard/notifications/" + staffNote, token: token);
         status.Should().Be(HttpStatusCode.OK, body.ToJsonString());
         body.AsObject().Select(p => p.Key).Should().Equal("data", "status", "message");

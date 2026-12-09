@@ -1,0 +1,18 @@
+# Red demo R5-any-staff-notification: src/Ewan.Application/Features/Notifications/DashboardNotificationFeatures.cs
+# mutation: 'key != Guid.Empty && n.UserId == userId' -> 'key != Guid.Empty && userId > 0'
+@@ -88,7 +88,7 @@
+         ArgumentNullException.ThrowIfNull(request);
+         var key = Guid.TryParseExact(request.Id, "D", out var uuid) ? uuid : Guid.Empty;
+         var userId = request.UserId;
+-        var notification = await db.Notifications.FirstOrDefaultAsync(n => n.Uuid == key && key != Guid.Empty && n.UserId == userId, cancellationToken)
++        var notification = await db.Notifications.FirstOrDefaultAsync(n => n.Uuid == key && key != Guid.Empty && userId > 0, cancellationToken)
+             .ConfigureAwait(false) ?? throw new ModelNotFoundException();
+         if (request.Delete)
+         {
+## tests/Ewan.IntegrationTests (Category=Q02)
+failed Ewan.IntegrationTests.Auth.ProviderAccessTests.A_staff_member_shows_reads_and_deletes_only_their_own_notifications (224ms)
+  Expected (api.SendAsync(HttpMethod.Get, "/api/dashboard/notifications/"+ theirs, token: token)).Status to be HttpStatusCode.NotFound {value: 404}, but found HttpStatusCode.OK {value: 200}.
+  total: 6
+  failed: 1
+  succeeded: 5
+  skipped: 0

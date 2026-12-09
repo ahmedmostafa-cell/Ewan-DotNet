@@ -19,8 +19,8 @@ namespace Ewan.Application.Features.Products;
 public sealed record OwnProductPage(long UserId, bool V2, object? Keyword, object? Code, object? CategoryIds, object? VerificationStatus, string? Sorted, int Page)
     : IRequest<ProductPage>;
 
-/// <summary><c>own_products/{id}</c>: any live product (Laravel does not scope <c>show</c>).</summary>
-public sealed record FindProduct(string Id) : IRequest<ProductPage>;
+/// <summary><c>own_products/{id}</c>: one of the provider's own products (Laravel showed any product; Q-02, QC F218).</summary>
+public sealed record FindProduct(string Id, long UserId) : IRequest<ProductPage>;
 
 /// <summary>Store (<see cref="Id"/> null) or update one of the provider's own products.</summary>
 public sealed record SaveOwnProduct(string? Id, long UserId, IValidationData Input, string Locale) : IRequest<OwnProductSaved>;
@@ -169,7 +169,8 @@ public sealed class OwnProductHandlers(IAppDb db, LaravelUploads uploads, IPubli
     {
         ArgumentNullException.ThrowIfNull(request);
         var id = ProviderListingHandlers.RouteId(request.Id);
-        if (!await db.Products.AnyAsync(p => p.Id == id, cancellationToken).ConfigureAwait(false))
+        var userId = request.UserId;
+        if (!await db.Products.AnyAsync(p => p.Id == id && p.OwnerProviderUserId == userId, cancellationToken).ConfigureAwait(false))
         {
             throw new ModelNotFoundException();
         }

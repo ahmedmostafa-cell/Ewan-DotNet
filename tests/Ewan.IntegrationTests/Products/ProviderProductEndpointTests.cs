@@ -329,7 +329,10 @@ public sealed class ProviderProductEndpointTests(ClientAuthFixture api) : IClass
         (await api.SendAsync(HttpMethod.Put, "/api/provider/products/abc", new JsonObject(), token)).Status.Should().Be(HttpStatusCode.NotFound);
         var (_, other) = await ProviderAsync();
         (await api.SendAsync(HttpMethod.Put, path, new JsonObject(), other)).Status.Should().Be(HttpStatusCode.NotFound, "updates are scoped to the provider");
-        (await api.SendAsync(HttpMethod.Get, path, token: other)).Status.Should().Be(HttpStatusCode.OK, "Laravel's show is not");
+        var show = $"/api/provider/products/{c.PC}";
+        var (shown, own) = await api.SendAsync(HttpMethod.Get, show, token: token);
+        (shown, own["data"]!["id"]!.GetValue<long>()).Should().Be((HttpStatusCode.OK, listing), "Q-02 (QC F214): show takes the product id, answers the own listing");
+        (await api.SendAsync(HttpMethod.Get, show, token: other)).Status.Should().Be(HttpStatusCode.NotFound, "and is scoped to the provider");
         (await api.SendAsync(HttpMethod.Get, "/api/provider/products/999999999", token: token)).Status.Should().Be(HttpStatusCode.NotFound);
 
         (await IdsAsync("/api/provider/products", token)).Should().BeEquivalentTo([c.PC, c.PN1, c.PN2]);

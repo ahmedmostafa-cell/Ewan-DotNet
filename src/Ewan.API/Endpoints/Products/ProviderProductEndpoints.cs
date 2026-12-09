@@ -120,9 +120,10 @@ public static class ProviderProductEndpoints
         return ProductCollection(page, page.Items.Select(p => (object?)ProductDetail(page.Data, p, locale.Value, Root(http), disk)), http, locale, "");
     }
 
-    private static async Task<IResult> Show(string product, HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk)
+    private static async Task<IResult> Show(string product, HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk, LaravelAuth auth)
     {
-        var listing = await mediator.Send(new FindListing(product), http.RequestAborted);
+        var user = await auth.RequireUserAsync(http.RequestAborted);
+        var listing = await mediator.Send(new FindListing(product, user.Id), http.RequestAborted);
         return new PhpJsonResult(Php.Obj(("status", "success"), ("data", ProviderProduct(listing, locale.Value, Root(http), disk)), ("message", "")));
     }
 

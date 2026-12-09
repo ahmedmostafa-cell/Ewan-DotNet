@@ -4724,6 +4724,97 @@
         "test:PhoneDigitRuleTests.Store_phone_takes_the_digit_count_of_the_phone_code_in_effect",
         "test:PhoneDigitRuleTests.Store_phone_uses_the_8_to_23_bound_when_the_code_names_no_country"
       ]
+    },
+    {
+      "id": "branch:Q-02:provider-login-non-provider",
+      "kind": "branch",
+      "owner": "S-028",
+      "source": "Ewan-Laravel origin/release app/Http/Controllers/Api/Provider/Auth/AuthController.php:201 (register_complete_step != 2 answered with a token before the staff check at :236; clients never checked)",
+      "description": "Q-02 (QC F201): provider login refuses a client (200 status fail, api.auth.not_provider_account) or staff account (Trying_to_sign_up_for_admin_account) right after the password, before any register token",
+      "evidence": [
+        "golden:S-028/provider-auth/register-verify-login",
+        "test:ProviderAccessTests.A_client_account_is_refused_by_the_provider_portal_and_cannot_open_a_store"
+      ]
+    },
+    {
+      "id": "branch:Q-02:second-step-provider-only",
+      "kind": "branch",
+      "owner": "S-028",
+      "source": "Ewan-Laravel origin/release app/Http/Controllers/Api/Provider/Auth/AuthController.php:139 (secondStepForRegister for any auth:api user)",
+      "description": "Q-02 (QC F201): second_step_for_register answers 403 to a non-provider token before validation and creates nothing",
+      "evidence": [
+        "test:ProviderAccessTests.A_client_account_is_refused_by_the_provider_portal_and_cannot_open_a_store"
+      ]
+    },
+    {
+      "id": "branch:Q-02:self-registered-store-awaits-approval",
+      "kind": "branch",
+      "owner": "S-028",
+      "source": "Ewan-Laravel origin/release app/Http/Controllers/Api/Provider/Auth/AuthController.php:44 (is_admin_active_user = 0, never read; the store was live at step 2)",
+      "description": "Q-02 (E6): the first completion of step 2 leaves the account inactive until an admin sets is_active = 1 (PUT dashboard/provider/{id}); a later step 2 keeps the account as it is",
+      "evidence": [
+        "golden:S-028/provider-auth/register-verify-login",
+        "test:ProviderAccessTests.A_self_registered_store_stays_hidden_and_signed_out_until_an_admin_activates_it",
+        "test:ProviderAuthEndpointTests.Second_step_validates_creates_the_store_links_parents_and_updates_in_place"
+      ]
+    },
+    {
+      "id": "branch:Q-02:client-store-lists-good-standing",
+      "kind": "branch",
+      "owner": "S-039",
+      "source": "Ewan-Laravel origin/release app/Http/Controllers/Api/Client/Home/HomeController.php:88 (providers / showProviderDetails list every store)",
+      "description": "Q-02 (E6): client/providers, products/search?type=provider and client/providers/{id} show only stores whose account is active and not banned (404 for the store page)",
+      "evidence": [
+        "golden:S-039/catalogue/client-catalogue",
+        "test:ProviderAccessTests.A_self_registered_store_stays_hidden_and_signed_out_until_an_admin_activates_it"
+      ]
+    },
+    {
+      "id": "branch:Q-02:auth-api-account-standing",
+      "kind": "branch",
+      "owner": "S-009",
+      "source": "Ewan-Laravel origin/release routes/api/provider.php:29, routes/api/client.php:37 (auth:api only; ban and activation checked at login)",
+      "description": "Q-02 (QC F203): every auth:api route but logout refuses an inactive or banned client or provider with login's 403 body (account_is_not_activated / account_banned_by_admin, is_active, is_ban); staff are refused by the R-03 gate",
+      "evidence": [
+        "test:ProviderAccessTests.A_provider_or_client_banned_or_deactivated_while_signed_in_is_refused_on_the_next_request",
+        "test:LaravelAuthTests.Auth_api_filter_refuses_inactive_and_banned_app_accounts_except_on_sign_out",
+        "test:LaravelAuthTests.Sign_out_routes_are_marked_to_let_refused_accounts_through"
+      ]
+    },
+    {
+      "id": "branch:Q-02:provider-product-show-own-listing",
+      "kind": "branch",
+      "owner": "S-034",
+      "source": "Ewan-Laravel origin/release app/Http/Controllers/Api/Provider/Product/ProductController.php:60 (ProviderProduct::findOrFail($id), unscoped listing id)",
+      "description": "Q-02 (QC F214): provider products/{id} reads the product id the portal sends and answers the store's own listing of it; another store's product or a bare listing id is 404",
+      "evidence": [
+        "golden:S-034/products/products",
+        "test:ProviderAccessTests.Provider_product_details_take_the_product_id_and_show_only_the_stores_own_listing",
+        "test:ProviderProductEndpointTests.Listings_store_update_and_fail_where_laravel_fails"
+      ]
+    },
+    {
+      "id": "branch:Q-02:own-product-show-owner",
+      "kind": "branch",
+      "owner": "S-035",
+      "source": "Ewan-Laravel origin/release app/Http/Controllers/Api/Provider/Product/OwnProductsController.php:103 (Product::findOrFail($id); V2 OwnProductsController.php:81 likewise)",
+      "description": "Q-02 (QC F218): [v2/]own_products/{id} shows only the store's own product; another store's is the standard 404",
+      "evidence": [
+        "golden:S-035/products/own-products",
+        "test:ProviderAccessTests.The_own_product_edit_form_loads_only_the_stores_own_products"
+      ]
+    },
+    {
+      "id": "branch:Q-02:dashboard-notification-own",
+      "kind": "branch",
+      "owner": "S-052",
+      "source": "Ewan-Laravel origin/release app/Http/Controllers/Api/Dashboard/Notification/NotificationController.php:87 (any admin's notification; readNotification :113 any notification)",
+      "description": "Q-02 (QC F311): dashboard notification show, read and delete take only the caller's own notification; another staff member's is 404 and untouched",
+      "evidence": [
+        "golden:S-052/dashboard-notifications/dashboard-notifications",
+        "test:ProviderAccessTests.A_staff_member_shows_reads_and_deletes_only_their_own_notifications",
+        "test:DashboardNotificationEndpointTests.A_broadcast_reaches_the_chosen_audience_and_staff_notifications_are_shown_read_and_deleted"
+      ]
     }
   ]
 }

@@ -3,7 +3,7 @@
     "source": "laravel",
     "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
     "mySqlVersion": "8.0.46",
-    "recordedAtUtc": "2026-12-06",
+    "recordedAtUtc": "2026-12-09",
     "seed": "full"
   },
   "steps": [
@@ -163,6 +163,99 @@
         "X-RateLimit-Remaining": "59"
       },
       "body": {
+        "data": {
+          "id": 10,
+          "full_name": "Catalogue Flow",
+          "email": "catalogue039@ewan.test",
+          "phone_code": "966",
+          "phone": "512870039",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "is_active": true,
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "currency": "SAR",
+            "slug": "saudi",
+            "continent": "asia",
+            "phone_code": "966",
+            "phone_number_limit": 9,
+            "short_name": "SA",
+            "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+            "created_at": "2025-01-01"
+          },
+          "store_data": {
+            "id": 4,
+            "store_name": "Catalogue Store",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "email": "cataloguestore039@ewan.test",
+            "phone_code": "966",
+            "phone": "512880039",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            },
+            "city": {
+              "id": 1,
+              "name": "Riyadh",
+              "short_name": "RUH",
+              "slug": null,
+              "postal_code": "11564",
+              "is_shapping": true,
+              "shipping_price": 20,
+              "created_at": "2025-03-01"
+            },
+            "district": {
+              "id": 1,
+              "city": {
+                "id": 1,
+                "name": "Riyadh",
+                "short_name": "RUH",
+                "slug": null,
+                "postal_code": "11564",
+                "is_shapping": true,
+                "shipping_price": 20,
+                "created_at": "2025-03-01"
+              },
+              "name": "North Riyadh",
+              "slug": null,
+              "short_name": "NR",
+              "postal_code": "13321",
+              "created_at": "2025-03-01"
+            },
+            "location_instruction": null,
+            "lat": null,
+            "lng": null,
+            "location_description": null,
+            "categories": [],
+            "is_open": true
+          },
+          "products": [],
+          "categories": []
+        },
+        "status": "success",
+        "message": "update successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
         "status": "success",
         "data": {
           "id": 5,
@@ -276,7 +369,7 @@
             }
           ],
           "media": [],
-          "created_at": "2026-12-07",
+          "created_at": "2026-12-09",
           "is_parent": true,
           "is_child": false,
           "verification_status": "verified",
@@ -616,78 +709,6 @@
             "text": "الأكثر طلبا",
             "data": [
               {
-                "id": 4,
-                "user_id": 10,
-                "provider": {
-                  "id": 10,
-                  "user_id": 10,
-                  "full_name": "Catalogue Flow",
-                  "phone_code": "966",
-                  "phone": "512870039",
-                  "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
-                },
-                "store": {
-                  "id": 4,
-                  "store_name": "Catalogue Store",
-                  "is_open": 1,
-                  "phone_code": "966",
-                  "phone": "512880039",
-                  "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
-                },
-                "name": "منتج الكتالوج",
-                "media": [],
-                "product_details": [
-                  {
-                    "id": 5,
-                    "quantity": 4,
-                    "price": 100,
-                    "is_offer": true,
-                    "currency": "ر.س",
-                    "percentage": 20,
-                    "price_after": 80,
-                    "media": [],
-                    "is_fav": false,
-                    "rate": 0
-                  }
-                ]
-              },
-              {
-                "id": 3,
-                "user_id": 5,
-                "provider": {
-                  "id": 5,
-                  "user_id": 5,
-                  "full_name": "Store One Owner",
-                  "phone_code": "966",
-                  "phone": "500000005",
-                  "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
-                },
-                "store": {
-                  "id": 1,
-                  "store_name": "Store One",
-                  "is_open": 1,
-                  "phone_code": "966",
-                  "phone": "500000005",
-                  "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
-                },
-                "name": "سماعة",
-                "media": [],
-                "product_details": [
-                  {
-                    "id": 4,
-                    "quantity": 5,
-                    "price": 150,
-                    "is_offer": false,
-                    "currency": "ر.س",
-                    "percentage": 0,
-                    "price_after": 0,
-                    "media": [],
-                    "is_fav": false,
-                    "rate": 0
-                  }
-                ]
-              },
-              {
                 "id": 2,
                 "user_id": 6,
                 "provider": {
@@ -722,6 +743,42 @@
                     "id": 3,
                     "quantity": 50,
                     "price": 50,
+                    "is_offer": false,
+                    "currency": "ر.س",
+                    "percentage": 0,
+                    "price_after": 0,
+                    "media": [],
+                    "is_fav": false,
+                    "rate": 0
+                  }
+                ]
+              },
+              {
+                "id": 3,
+                "user_id": 5,
+                "provider": {
+                  "id": 5,
+                  "user_id": 5,
+                  "full_name": "Store One Owner",
+                  "phone_code": "966",
+                  "phone": "500000005",
+                  "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "store": {
+                  "id": 1,
+                  "store_name": "Store One",
+                  "is_open": 1,
+                  "phone_code": "966",
+                  "phone": "500000005",
+                  "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "name": "سماعة",
+                "media": [],
+                "product_details": [
+                  {
+                    "id": 4,
+                    "quantity": 5,
+                    "price": 150,
                     "is_offer": false,
                     "currency": "ر.س",
                     "percentage": 0,
@@ -788,6 +845,42 @@
                     "currency": "ر.س",
                     "percentage": 0,
                     "price_after": 0,
+                    "media": [],
+                    "is_fav": false,
+                    "rate": 0
+                  }
+                ]
+              },
+              {
+                "id": 4,
+                "user_id": 10,
+                "provider": {
+                  "id": 10,
+                  "user_id": 10,
+                  "full_name": "Catalogue Flow",
+                  "phone_code": "966",
+                  "phone": "512870039",
+                  "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "store": {
+                  "id": 4,
+                  "store_name": "Catalogue Store",
+                  "is_open": 1,
+                  "phone_code": "966",
+                  "phone": "512880039",
+                  "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg"
+                },
+                "name": "منتج الكتالوج",
+                "media": [],
+                "product_details": [
+                  {
+                    "id": 5,
+                    "quantity": 4,
+                    "price": 100,
+                    "is_offer": true,
+                    "currency": "ر.س",
+                    "percentage": 20,
+                    "price_after": 80,
                     "media": [],
                     "is_fav": false,
                     "rate": 0

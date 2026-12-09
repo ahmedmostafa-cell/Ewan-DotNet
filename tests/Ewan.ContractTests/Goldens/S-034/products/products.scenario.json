@@ -77,7 +77,24 @@
         "district_id": 1
       },
       "captures": {
-        "t": "data.token"
+        "t": "data.token",
+        "uid": "data.id"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/provider/{{uid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "is_active": 1,
+        "country_id": 1,
+        "category_ids": [
+          2
+        ]
       }
     },
     {
@@ -173,7 +190,7 @@
     },
     {
       "method": "GET",
-      "path": "/api/provider/products/{{lid}}",
+      "path": "/api/provider/products/{{pid}}",
       "headers": {
         "Accept": "application/json",
         "Accept-Language": "en",
@@ -224,7 +241,7 @@
     },
     {
       "method": "GET",
-      "path": "/api/provider/products/{{lid}}",
+      "path": "/api/provider/products/{{pid}}",
       "headers": {
         "Accept": "application/json",
         "Accept-Language": "ar",
@@ -377,7 +394,7 @@
     },
     {
       "method": "GET",
-      "path": "/api/provider/products/{{lid2}}",
+      "path": "/api/provider/products/{{pid}}",
       "headers": {
         "Accept": "application/json",
         "Accept-Language": "en",

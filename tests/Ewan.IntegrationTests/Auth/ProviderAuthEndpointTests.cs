@@ -454,8 +454,11 @@ public sealed class ProviderAuthEndpointTests(ClientAuthFixture api) : IClassFix
             (await db.ProviderCategories.Where(pc => pc.ProviderUserId == user.Id).Select(pc => pc.CategoryId).OrderBy(id => id).ToListAsync(Ct))
                 .Should().BeEquivalentTo([parent, child, root]);
             (await db.Providers.FirstAsync(p => p.UserId == user.Id, Ct)).RegisterCompleteStep.Should().Be(2);
+            (await db.Users.FirstAsync(u => u.Id == user.Id, Ct)).IsActive.Should().BeFalse("a new store waits for an admin (Q-02 E6)");
         }
 
+        // The admin activates it; a later step 2 (in place) leaves it active.
+        await api.SqlAsync($"UPDATE users SET is_active = 1 WHERE id = {user.Id}");
         var repeat = await StoreBody(NextPhone(), otherChild);
         repeat["is_open"] = "0";
         repeat["lat"] = 24.5;

@@ -3,7 +3,7 @@
     "source": "laravel",
     "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
     "mySqlVersion": "8.0.46",
-    "recordedAtUtc": "2026-12-07",
+    "recordedAtUtc": "2026-12-09",
     "seed": "full"
   },
   "steps": [
@@ -163,6 +163,99 @@
         "X-RateLimit-Remaining": "59"
       },
       "body": {
+        "data": {
+          "id": 10,
+          "full_name": "Cart Flow",
+          "email": "cart042@ewan.test",
+          "phone_code": "966",
+          "phone": "512870042",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "is_active": true,
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "currency": "SAR",
+            "slug": "saudi",
+            "continent": "asia",
+            "phone_code": "966",
+            "phone_number_limit": 9,
+            "short_name": "SA",
+            "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+            "created_at": "2025-01-01"
+          },
+          "store_data": {
+            "id": 4,
+            "store_name": "Cart Store",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "email": "cartstore042@ewan.test",
+            "phone_code": "966",
+            "phone": "512880042",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            },
+            "city": {
+              "id": 1,
+              "name": "Riyadh",
+              "short_name": "RUH",
+              "slug": null,
+              "postal_code": "11564",
+              "is_shapping": true,
+              "shipping_price": 20,
+              "created_at": "2025-03-01"
+            },
+            "district": {
+              "id": 1,
+              "city": {
+                "id": 1,
+                "name": "Riyadh",
+                "short_name": "RUH",
+                "slug": null,
+                "postal_code": "11564",
+                "is_shapping": true,
+                "shipping_price": 20,
+                "created_at": "2025-03-01"
+              },
+              "name": "North Riyadh",
+              "slug": null,
+              "short_name": "NR",
+              "postal_code": "13321",
+              "created_at": "2025-03-01"
+            },
+            "location_instruction": null,
+            "lat": null,
+            "lng": null,
+            "location_description": null,
+            "categories": [],
+            "is_open": true
+          },
+          "products": [],
+          "categories": []
+        },
+        "status": "success",
+        "message": "update successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58"
+      },
+      "body": {
         "status": "success",
         "data": {
           "id": 5,
@@ -276,7 +369,7 @@
             }
           ],
           "media": [],
-          "created_at": "2026-12-07",
+          "created_at": "2026-12-09",
           "is_parent": true,
           "is_child": false,
           "verification_status": "verified",
@@ -303,7 +396,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "58"
+        "X-RateLimit-Remaining": "57"
       },
       "body": {
         "status": "success",
@@ -419,7 +512,7 @@
             }
           ],
           "media": [],
-          "created_at": "2026-12-07",
+          "created_at": "2026-12-09",
           "is_parent": true,
           "is_child": false,
           "verification_status": "verified",
@@ -621,7 +714,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "57"
+        "X-RateLimit-Remaining": "56"
       },
       "body": {
         "data": [],
@@ -668,7 +761,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "56"
+        "X-RateLimit-Remaining": "55"
       },
       "body": {
         "message": "The given data was invalid.",
@@ -698,7 +791,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "55"
+        "X-RateLimit-Remaining": "54"
       },
       "body": {
         "data": {
@@ -719,7 +812,7 @@
           "apply_coupon_on": "all",
           "apply_on_product": [],
           "applly_on_category": [],
-          "created_at": "2026-12-07"
+          "created_at": "2026-12-09"
         },
         "status": "success",
         "message": "added successfully"
@@ -732,7 +825,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "54"
+        "X-RateLimit-Remaining": "53"
       },
       "body": {
         "message": "The given data was invalid.",
@@ -750,7 +843,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "53"
+        "X-RateLimit-Remaining": "52"
       },
       "body": {
         "message": "The given data was invalid.",
@@ -768,7 +861,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "52"
+        "X-RateLimit-Remaining": "51"
       },
       "body": {
         "message": "The given data was invalid.",
@@ -795,7 +888,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "51"
+        "X-RateLimit-Remaining": "50"
       },
       "body": {
         "data": {
@@ -816,7 +909,7 @@
           "apply_coupon_on": "all",
           "apply_on_product": [],
           "applly_on_category": [],
-          "created_at": "2026-12-07"
+          "created_at": "2026-12-09"
         },
         "status": "success",
         "message": "added successfully"
@@ -829,7 +922,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "50"
+        "X-RateLimit-Remaining": "49"
       },
       "body": {
         "data": {
@@ -850,7 +943,7 @@
           "apply_coupon_on": "all",
           "apply_on_product": [],
           "applly_on_category": [],
-          "created_at": "2026-12-07"
+          "created_at": "2026-12-09"
         },
         "status": "success",
         "message": ""
@@ -863,7 +956,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "49"
+        "X-RateLimit-Remaining": "48"
       },
       "body": {
         "status": "fail",
@@ -878,7 +971,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "48"
+        "X-RateLimit-Remaining": "47"
       },
       "body": {
         "data": {
@@ -899,7 +992,7 @@
           "apply_coupon_on": "all",
           "apply_on_product": [],
           "applly_on_category": [],
-          "created_at": "2026-12-07"
+          "created_at": "2026-12-09"
         },
         "status": "success",
         "message": "update successfully"
@@ -912,7 +1005,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "47"
+        "X-RateLimit-Remaining": "46"
       },
       "body": {
         "data": {
@@ -933,7 +1026,7 @@
           "apply_coupon_on": "all",
           "apply_on_product": [],
           "applly_on_category": [],
-          "created_at": "2026-12-07"
+          "created_at": "2026-12-09"
         },
         "status": "success",
         "message": "update successfully"
@@ -946,7 +1039,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "46"
+        "X-RateLimit-Remaining": "45"
       },
       "body": {
         "data": {
@@ -967,7 +1060,7 @@
           "apply_coupon_on": "all",
           "apply_on_product": [],
           "applly_on_category": [],
-          "created_at": "2026-12-07"
+          "created_at": "2026-12-09"
         },
         "status": "success",
         "message": "update successfully"
@@ -980,7 +1073,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "45"
+        "X-RateLimit-Remaining": "44"
       },
       "body": {
         "message": "The given data was invalid.",
@@ -998,7 +1091,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "44"
+        "X-RateLimit-Remaining": "43"
       },
       "body": {
         "status": "fail",
@@ -1013,7 +1106,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "43"
+        "X-RateLimit-Remaining": "42"
       },
       "body": {
         "data": [
@@ -1033,7 +1126,7 @@
             "max_used_for_user": null,
             "addtion_options": "free_shipping",
             "applly_coupon_on": null,
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           },
           {
             "id": 5,
@@ -1051,7 +1144,7 @@
             "max_used_for_user": 2,
             "addtion_options": null,
             "applly_coupon_on": null,
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           }
         ],
         "links": {
@@ -1097,7 +1190,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "42"
+        "X-RateLimit-Remaining": "41"
       },
       "body": {
         "data": [
@@ -1117,7 +1210,7 @@
             "max_used_for_user": 2,
             "addtion_options": null,
             "applly_coupon_on": null,
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           }
         ],
         "links": {
@@ -1163,7 +1256,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "41"
+        "X-RateLimit-Remaining": "40"
       },
       "body": {
         "data": [
@@ -1183,7 +1276,7 @@
             "max_used_for_user": null,
             "addtion_options": "free_shipping",
             "applly_coupon_on": null,
-            "created_at": "2026-12-07"
+            "created_at": "2026-12-09"
           }
         ],
         "links": {
@@ -1358,7 +1451,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "40"
+        "X-RateLimit-Remaining": "39"
       },
       "body": {
         "data": {
@@ -1379,7 +1472,7 @@
           "apply_coupon_on": "all",
           "apply_on_product": [],
           "applly_on_category": [],
-          "created_at": "2026-12-07"
+          "created_at": "2026-12-09"
         },
         "status": "success",
         "message": "update successfully"
@@ -1558,7 +1651,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "39"
+        "X-RateLimit-Remaining": "38"
       },
       "body": {
         "data": {
@@ -1579,7 +1672,7 @@
           "apply_coupon_on": "all",
           "apply_on_product": [],
           "applly_on_category": [],
-          "created_at": "2026-12-07"
+          "created_at": "2026-12-09"
         },
         "status": "success",
         "message": "update successfully"
@@ -1607,7 +1700,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "38"
+        "X-RateLimit-Remaining": "37"
       },
       "body": {
         "status": "success",
@@ -1622,7 +1715,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "37"
+        "X-RateLimit-Remaining": "36"
       },
       "body": {
         "status": "fail",
@@ -1637,7 +1730,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "36"
+        "X-RateLimit-Remaining": "35"
       },
       "body": {
         "status": "fail",

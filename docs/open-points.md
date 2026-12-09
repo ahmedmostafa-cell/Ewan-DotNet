@@ -21,7 +21,7 @@ not merge while any row is open.** The fence `tests/Ewan.UnitTests/OpenPoints/Op
 **When a story ships:** set its rows to `closed` (or `wont-fix` with the reason) with Evidence, add the story to
 **Delivered stories**, and update the counts.
 
-Delivered stories: Q-01
+Delivered stories: Q-01, Q-02
 
 **Closing stories.** Q-01 phone digit rules · Q-02 provider access and scoping · Q-03 small backend fixes · Q-04 money
 correctness · **Q-05 further backend fixes** — added because Q-03 would have become too large: the backend bugs, gaps
@@ -34,7 +34,7 @@ confirmations, deferred and doc-only items). Rows already closed by a merged sto
 **Front-end findings.** A QC finding whose fix is front-end only is assigned to Z-01: the backend side is done, and
 Z-01 closes it as `wont-fix` with "front-end only, handoff FE-n delivered" once the consolidated handoff exists, or as
 `closed` when the front-end team confirms the fix. A finding marked "both" is assigned to the story that does the
-backend part. `fe-handoff` rows (FE-1, FE-23, FE-26, FE-32) close when the front-end team confirms.
+backend part. `fe-handoff` rows (FE-1, FE-23, FE-26, FE-32, FE-33, FE-34) close when the front-end team confirms.
 
 **Kinds.** bug · gap · design · escalation · blocked-access · fe-handoff · deferred. **Statuses.** open · closed · wont-fix.
 
@@ -47,10 +47,10 @@ follow-up work, which is an open row in the story that will do it.
 | Closing story | open | closed | wont-fix | total |
 |---|---|---|---|---|
 | Q-01 | 0 | 3 | 0 | 3 |
-| Q-02 | 6 | 0 | 0 | 6 |
+| Q-02 | 0 | 7 | 0 | 7 |
 | Q-03 | 10 | 0 | 0 | 10 |
 | Q-04 | 6 | 0 | 0 | 6 |
-| Q-05 | 21 | 0 | 0 | 21 |
+| Q-05 | 23 | 0 | 0 | 23 |
 | F-01 | 0 | 0 | 0 | 0 |
 | F-02 | 0 | 1 | 0 | 1 |
 | F-03 | 2 | 0 | 0 | 2 |
@@ -59,9 +59,9 @@ follow-up work, which is an open row in the story that will do it.
 | F-06 | 1 | 0 | 0 | 1 |
 | F-07 | 1 | 0 | 0 | 1 |
 | F-08 | 0 | 1 | 0 | 1 |
-| Z-01 | 78 | 2 | 0 | 80 |
+| Z-01 | 79 | 2 | 0 | 81 |
 | Merged S-0NN / R-0N | 0 | 46 | 7 | 53 |
-| Total | 131 | 53 | 7 | 191 |
+| Total | 128 | 60 | 7 | 195 |
 
 ## Register
 
@@ -70,8 +70,8 @@ follow-up work, which is an open row in the story that will do it.
 | F100 | QC High (CA2) | `GET /api/v2/client/products/{id}` missing, so product details never opened in the `release` app | gap | S-055 | closed | S-055 Q2, PR #60: route in `ClientCatalogEndpoints.cs`; `AppJourneyTests.A_new_client_buys_the_store_delivers_and_the_client_rates_it`; FE-31 |
 | F114 | QC High (CA2, CA3) | Card payments and wallet top-ups trust the Tap id without verifying with Tap (= E1) | escalation | Q-04 | open | |
 | F200 | QC High (PP1) | Provider reset-password `check_code` requires 10–23 digits; 9-digit Saudi numbers refused | bug | Q-01 | closed | Q-01, PR #63: country digit count (sign-up rule); `PhoneDigitRuleTests.Provider_password_reset_finishes_for_a_nine_digit_saudi_phone`, `…Provider_check_code_refuses_a_phone_off_the_countrys_digit_count`; delta `deltas/Q-01.json` |
-| F201 | QC High (PP1) | A client account signing in to the provider portal can complete provider registration and becomes a provider | bug | Q-02 | open | |
-| F214 | QC High (PP2) | Provider `products/{id}` looks the id up as an unscoped store listing: wrong product or another store's listing | bug | Q-02 | open | |
+| F201 | QC High (PP1) | A client account signing in to the provider portal can complete provider registration and becomes a provider | bug | Q-02 | closed | Q-02, PR #TBD: provider login refuses non-provider accounts (200 `status: fail`, `not_provider_account`), step 2 answers 403; `ProviderAccessTests.A_client_account_is_refused_by_the_provider_portal_and_cannot_open_a_store`; FE-34 |
+| F214 | QC High (PP2) | Provider `products/{id}` looks the id up as an unscoped store listing: wrong product or another store's listing | bug | Q-02 | closed | Q-02, PR #TBD: `{id}` is the product id, answered with the store's own listing (404 otherwise); `ProviderAccessTests.Provider_product_details_take_the_product_id_and_show_only_the_stores_own_listing`; FE-34 |
 | F300 | QC High (AD2, RB) | Admin portal has no role-aware UI; FE permission keys differ from the API keys (= F400, F501; FE-1 optional improvement) | gap | Z-01 | open | |
 | F301 | QC High (AD1, RB) | Home calls products/orders/withdrawals for every role, so the accountant and custom roles bounce to access denied | bug | Z-01 | open | |
 | F303 | QC High (AD6) | Accountant cannot open the Clients/Providers lists: their country/city filters need `countries.index` / `cities.index` (backend: lookups for staff) | bug | F-04 | open | |
@@ -88,13 +88,13 @@ follow-up work, which is an open row in the story that will do it.
 | F120 | QC Medium (CA2) | Cart coupon preview accepts inactive or expired codes; refused only at checkout | design | S-041 | wont-fix | Laravel parity kept: S-041 decision 4 (PR #45), preview applies any existing code; checkout refuses it (`CheckoutEndpointTests.Refusals_come_in_Laravels_order`) |
 | F129 | QC Medium (CA3) | Top-up limits checked only after Tap has charged the card: charged but not credited | bug | Q-04 | open | |
 | F130 | QC Medium (CA3) | Provider portal has no screen to accept or reject returns (= F223) | gap | Z-01 | open | |
-| F203 | QC Medium (PP1) | A provider banned or deactivated while signed in keeps working until logout | design | Q-02 | open | |
+| F203 | QC Medium (PP1) | A provider banned or deactivated while signed in keeps working until logout | design | Q-02 | closed | Q-02, PR #TBD: `auth:api` refuses inactive/banned clients and providers with login's 403 body (logout exempt); staff already refused per request (R-03 gate); `ProviderAccessTests.A_provider_or_client_banned_or_deactivated_while_signed_in_is_refused_on_the_next_request`, `LaravelAuthTests.Auth_api_filter_refuses_inactive_and_banned_app_accounts_except_on_sign_out`; FE-34 |
 | F205 | QC Medium (PP1) | Provider notifications for new orders, cancellations and returns show as "Management" with no link | bug | Z-01 | open | |
 | F206 | QC Medium (PP1) | Provider cannot see their withdrawal requests, statuses or reject reasons | gap | F-05 | open | |
 | F212 | QC Medium (PP1) | Provider sign-up wants a 9-digit store phone, Profile › Store wants 10–23 digits | bug | Q-01 | closed | Q-01, PR #63: store phone takes the country digit count, as sign-up step 2; `PhoneDigitRuleTests.Store_phone_takes_the_digit_count_of_the_phone_code_in_effect`; Vue form check in FE-33 |
 | F215 | QC Medium (PP2) | Removing a saved image on provider Edit product is not saved (the image delete route of S-034 is never called) | bug | Z-01 | open | |
 | F216 | QC Medium (PP2) | Provider product form has no colour/size/feature variants | gap | Z-01 | open | |
-| F218 | QC Medium (PP2) | `GET own_products/{id}` not limited to the owner: the edit form loads another store's product | design | Q-02 | open | |
+| F218 | QC Medium (PP2) | `GET own_products/{id}` not limited to the owner: the edit form loads another store's product | design | Q-02 | closed | Q-02, PR #TBD: V1 and V2 show only the store's own product (404 otherwise); `ProviderAccessTests.The_own_product_edit_form_loads_only_the_stores_own_products` |
 | F219 | QC Medium (PP2) | Orders in `exit_from_the_store` show no action buttons although the API allows the next steps | bug | Z-01 | open | |
 | F223 | QC Medium (PP2) | Provider portal has no returns list or return decision | gap | Z-01 | open | |
 | F302 | QC Medium (AD1) | Admin global search queries every group; a 403 on one group navigates to access denied | bug | Z-01 | open | |
@@ -155,7 +155,7 @@ follow-up work, which is an open row in the story that will do it.
 | F306 | QC Low (AD2) | Stale help texts on the Roles page and the category delete confirmation | design | Z-01 | open | |
 | F308 | QC Low (AD2) | Raw translation keys or Arabic text in the English UI (≈ F403) | design | Q-03 | open | |
 | F309 | QC Low (AD2) | A role can never be deleted, even an unused one (Laravel's always-true check kept) | design | Q-05 | open | |
-| F311 | QC Low (AD1) | Notification show/read/delete accept any staff member's notification (FE-28 says own only) | bug | Q-02 | open | |
+| F311 | QC Low (AD1) | Notification show/read/delete accept any staff member's notification (FE-28 says own only) | bug | Q-02 | closed | Q-02, PR #TBD: own notification only (404 otherwise); `ProviderAccessTests.A_staff_member_shows_reads_and_deletes_only_their_own_notifications` |
 | F313 | QC Low (AD1) | Error-page URLs swapped (`/402` and `/403`) | design | Z-01 | open | |
 | F314 | QC Low (AD1) | `/profile/provider` is a dead URL-only page | gap | Z-01 | open | |
 | F315 | QC Low (RB) | = F410 sliders, seen in the role matrix | gap | S-021 | closed | Same fix as F410: S-021 PR #59, `SliderEndpointTests` |
@@ -195,7 +195,7 @@ follow-up work, which is an open row in the story that will do it.
 | E3 | Design §4 (escalation) | Return refund with coupon computed as coupon % of price (S-047, ported as-is) | escalation | Q-04 | open | |
 | E4 | Design §4 (escalation) | Fine-grained admin permission enforcement | escalation | R-03 | closed | R-03 PR #19: `DashboardAuthorizationTests`, `DashboardAuthorizationFilterTests`; FE-1 |
 | E5 | Design §4 (escalation) | Fixed OTP `1111` and codes returned in responses (`dev_message`, `data.code`) when SMS is off (R-08, S-026) | escalation | Q-05 | open | |
-| E6 | Design §4 (escalation) | Self-registered providers go live without admin approval | escalation | Q-02 | open | |
+| E6 | Design §4 (escalation) | Self-registered providers go live without admin approval | escalation | Q-02 | closed | Q-02 decision 6, PR #TBD: step 2's first completion leaves the account inactive until the admin sets `is_active` (existing provider form); client store lists, search and page skip inactive/banned stores; no migration; `ProviderAccessTests.A_self_registered_store_stays_hidden_and_signed_out_until_an_admin_activates_it`; FE-34 |
 | E7 | Design §4 (escalation) | Never-expiring tokens (JWT ttl null) | escalation | Q-05 | open | |
 | E8 | Design §4 (escalation); S-045 E-45b | Order-status history records only `pending`; provider steps never marked (= F222) | escalation | F-03 | open | |
 | E9 | Design §4 (escalation) | Cancelling an unpaid card order credited the wallet | escalation | S-044 | closed | S-044 decision 4 (PR #48), `OrderMoney` refunds captured money only; `ClientOrderListEndpointTests.Cancelling_returns_the_stock_and_refunds_only_what_was_captured` |
@@ -218,6 +218,7 @@ follow-up work, which is an open row in the story that will do it.
 | FE-26 | `frontend-handoff/FE-26-withdrawals.md` | Admin portal: reload the withdrawals list on a 404 from `change_status` (= F504) | fe-handoff | Z-01 | open | |
 | FE-32 | `frontend-handoff/FE-32-sliders.md` | Admin portal: slider buttons check `sliders.*`; align to the backend keys `slider.*` | fe-handoff | Z-01 | open | |
 | FE-33 | `frontend-handoff/FE-33-phone-digits.md` | Provider portal: Profile › Store checks 10–23 digits itself; use the per-code check of the sign-up store step (966 → 9) | fe-handoff | Z-01 | open | |
+| FE-34 | `frontend-handoff/FE-34-provider-access.md` | Provider portal: "account under review" after sign-up and on a login 403 `is_active: false`; log out on a 403 with `is_ban` / `is_active: false` instead of `/402` (Q-02) | fe-handoff | Z-01 | open | |
 | S055-Q1 | `specs/055-full-qc/spec.md` | Flutter sign-up OTP never completed: `client/verify` without `phone_code` answered 404 | bug | S-055 | closed | PR #60: `phone_code` from `country_id` (`ClientAuthFeatures`); `deltas/S-026.json`; `AppJourneyTests.A_new_client_buys_the_store_delivers_and_the_client_rates_it` |
 | S055-Q2 | `specs/055-full-qc/spec.md` | Product details 404 on `release` builds (v2 alias missing) (= F100) | gap | S-055 | closed | PR #60: `GET /api/v2/client/products/{id}` in `ClientCatalogEndpoints.cs`; route gate demands delivered approved additions |
 | S055-Q3 | `specs/055-full-qc/spec.md` | A push failure turned a committed request into a 500 | bug | S-055 | closed | PR #60: `FcmPushNotifier` logs and counts the push as not sent; `AppJourneyTests.A_client_cancels_and_withdraws_and_the_accountant_decides_within_the_accountant_role` |
@@ -228,6 +229,9 @@ follow-up work, which is an open row in the story that will do it.
 | DEC-S053-2 | `specs/053-home-statistics/verification-record.md` | "Daily earnings" compare with the current second, so they are practically always empty | design | Q-05 | open | |
 | DEC-S021 | `specs/021-sliders/verification-record.md` | Deviations D2 (V2 without `product_ids` saves), D6 (only MySQL-refused writes become the masked 422) | design | S-021 | closed | Decided (owner delegation 2026-12-09); S-021 PR #59; FE-32 |
 | DEC-S026 | `specs/026-client-auth/spec.md` Clarifications | Decisions 1–2: login keeps the account's locale; a device token moves to the account that logged in (R-08 → E5) | design | S-026 | closed | Decided (owner delegation 2026-12-09); S-026 PR #30 |
+| Q02-N1 | `specs/Q02-provider-scoping/spec.md` (ground check) | Provider routes accept any account's token (only `auth:api`; design §4 class 1 user-type guard never built); Q-02 closed only login and step 2 | gap | Q-05 | open | |
+| Q02-N2 | `specs/Q02-provider-scoping/spec.md` decision 6 | Products of a store an admin deactivated or banned stay in client product lists, carts and checkout (Q-02 hides only the store lists) | gap | Q-05 | open | |
+| DEC-Q02 | `specs/Q02-provider-scoping/spec.md` Clarifications | Decisions 1–8: non-provider login refusal shape, `products/{id}` = product id, standing check on `auth:api` (optional-auth routes unchecked), own notifications, new stores inactive until approved via `is_active` | design | Q-02 | closed | Decided (owner delegation 2026-12-09); Q-02 PR #TBD |
 | DEC-S027 | `specs/027-client-account/spec.md` Clarifications | Decisions 1–2: account delete is a soft delete with devices removed; orders' address FK SET NULL | design | S-027 | closed | Decided (owner delegation 2026-12-09); S-027 PR #31 |
 | DEC-S028 | `specs/028-provider-auth/spec.md` Clarifications | Decisions 1–4: registration step derived; one store per account; seeded step 2; category sync rules | design | S-028 | closed | Decided (owner delegation 2026-12-09); S-028 PR #32 |
 | DEC-S029 | `specs/029-provider-account/spec.md` Clarifications | Decisions 1–2: null in NOT NULL columns stored as `''`/`false`; type-agnostic routes reuse the client handlers | design | S-029 | closed | Decided (owner delegation 2026-12-09); S-029 PR #33 |

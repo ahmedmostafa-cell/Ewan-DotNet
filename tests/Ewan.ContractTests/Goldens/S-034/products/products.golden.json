@@ -3,7 +3,7 @@
     "source": "laravel",
     "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
     "mySqlVersion": "8.0.46",
-    "recordedAtUtc": "2026-12-06",
+    "recordedAtUtc": "2026-12-09",
     "seed": "full"
   },
   "steps": [
@@ -151,6 +151,99 @@
           }
         },
         "message": "you are registered successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": {
+          "id": 10,
+          "full_name": "Catalog Flow 2",
+          "email": "catalog2@ewan.test",
+          "phone_code": "966",
+          "phone": "512840002",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "is_active": true,
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "currency": "SAR",
+            "slug": "saudi",
+            "continent": "asia",
+            "phone_code": "966",
+            "phone_number_limit": 9,
+            "short_name": "SA",
+            "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+            "created_at": "2025-01-01"
+          },
+          "store_data": {
+            "id": 4,
+            "store_name": "Catalog Store 2",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "email": "catalogstore2@ewan.test",
+            "phone_code": "966",
+            "phone": "512850002",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            },
+            "city": {
+              "id": 1,
+              "name": "Riyadh",
+              "short_name": "RUH",
+              "slug": null,
+              "postal_code": "11564",
+              "is_shapping": true,
+              "shipping_price": 20,
+              "created_at": "2025-03-01"
+            },
+            "district": {
+              "id": 1,
+              "city": {
+                "id": 1,
+                "name": "Riyadh",
+                "short_name": "RUH",
+                "slug": null,
+                "postal_code": "11564",
+                "is_shapping": true,
+                "shipping_price": 20,
+                "created_at": "2025-03-01"
+              },
+              "name": "North Riyadh",
+              "slug": null,
+              "short_name": "NR",
+              "postal_code": "13321",
+              "created_at": "2025-03-01"
+            },
+            "location_instruction": null,
+            "lat": null,
+            "lng": null,
+            "location_description": null,
+            "categories": [],
+            "is_open": true
+          },
+          "products": [],
+          "categories": []
+        },
+        "status": "success",
+        "message": "update successfully"
       },
       "sideEffects": []
     },
@@ -732,7 +825,7 @@
       "body": {
         "status": "success",
         "data": {
-          "id": 4,
+          "id": 1,
           "product_id": 1,
           "name": "Phone X",
           "media": [
@@ -743,15 +836,46 @@
           ],
           "product_details": [
             {
-              "id": 5,
+              "id": 1,
               "product_detail_id": 1,
-              "limit_num": 0,
-              "quantity": 5,
-              "price": 100,
+              "limit_num": 3,
+              "quantity": 10,
+              "price": 1000,
               "offer_price": 0,
               "currency": "SAR",
               "is_offer": false,
               "percentage": 10,
+              "price_after": 0,
+              "media": [
+                {
+                  "id": 1,
+                  "image": "http://ewan.test/storage/images/products/1/phonexmainimagephonexmainimagephonexmai.jpg"
+                },
+                {
+                  "id": 2,
+                  "image": "http://ewan.test/storage/images/products/1/1/phonexblackphonexblackphonexblackphonexb.jpg"
+                }
+              ],
+              "ar": {
+                "name": "جوال إكس",
+                "desc": "جوال ذكي بشاشة كبيرة"
+              },
+              "en": {
+                "name": "Phone X",
+                "desc": "Smartphone with a large screen"
+              },
+              "categories": null
+            },
+            {
+              "id": 2,
+              "product_detail_id": 2,
+              "limit_num": 3,
+              "quantity": 0,
+              "price": 1200,
+              "offer_price": 0,
+              "currency": "SAR",
+              "is_offer": false,
+              "percentage": 0,
               "price_after": 0,
               "media": [
                 {
@@ -889,7 +1013,7 @@
       "body": {
         "status": "success",
         "data": {
-          "id": 4,
+          "id": 1,
           "product_id": 1,
           "name": "جوال إكس",
           "media": [
@@ -900,15 +1024,46 @@
           ],
           "product_details": [
             {
-              "id": 5,
+              "id": 1,
               "product_detail_id": 1,
-              "limit_num": 0,
-              "quantity": 5,
-              "price": 100,
+              "limit_num": 3,
+              "quantity": 10,
+              "price": 1000,
               "offer_price": 0,
               "currency": "ر.س",
               "is_offer": false,
               "percentage": 10,
+              "price_after": 0,
+              "media": [
+                {
+                  "id": 1,
+                  "image": "http://ewan.test/storage/images/products/1/phonexmainimagephonexmainimagephonexmai.jpg"
+                },
+                {
+                  "id": 2,
+                  "image": "http://ewan.test/storage/images/products/1/1/phonexblackphonexblackphonexblackphonexb.jpg"
+                }
+              ],
+              "ar": {
+                "name": "جوال إكس",
+                "desc": "جوال ذكي بشاشة كبيرة"
+              },
+              "en": {
+                "name": "Phone X",
+                "desc": "Smartphone with a large screen"
+              },
+              "categories": null
+            },
+            {
+              "id": 2,
+              "product_detail_id": 2,
+              "limit_num": 3,
+              "quantity": 0,
+              "price": 1200,
+              "offer_price": 0,
+              "currency": "ر.س",
+              "is_offer": false,
+              "percentage": 0,
               "price_after": 0,
               "media": [
                 {
@@ -1215,7 +1370,7 @@
       "body": {
         "status": "success",
         "data": {
-          "id": 5,
+          "id": 1,
           "product_id": 1,
           "name": "Phone X",
           "media": [
@@ -1226,15 +1381,46 @@
           ],
           "product_details": [
             {
-              "id": 6,
+              "id": 1,
               "product_detail_id": 1,
-              "limit_num": 0,
-              "quantity": 7,
-              "price": 90,
+              "limit_num": 3,
+              "quantity": 10,
+              "price": 1000,
               "offer_price": 0,
               "currency": "SAR",
               "is_offer": false,
               "percentage": 10,
+              "price_after": 0,
+              "media": [
+                {
+                  "id": 1,
+                  "image": "http://ewan.test/storage/images/products/1/phonexmainimagephonexmainimagephonexmai.jpg"
+                },
+                {
+                  "id": 2,
+                  "image": "http://ewan.test/storage/images/products/1/1/phonexblackphonexblackphonexblackphonexb.jpg"
+                }
+              ],
+              "ar": {
+                "name": "جوال إكس",
+                "desc": "جوال ذكي بشاشة كبيرة"
+              },
+              "en": {
+                "name": "Phone X",
+                "desc": "Smartphone with a large screen"
+              },
+              "categories": null
+            },
+            {
+              "id": 2,
+              "product_detail_id": 2,
+              "limit_num": 3,
+              "quantity": 0,
+              "price": 1200,
+              "offer_price": 0,
+              "currency": "SAR",
+              "is_offer": false,
+              "percentage": 0,
               "price_after": 0,
               "media": [
                 {

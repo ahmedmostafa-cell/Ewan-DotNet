@@ -143,7 +143,24 @@
         "district_id": 1
       },
       "captures": {
-        "t2": "data.token"
+        "t2": "data.token",
+        "uid": "data.id"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboard/provider/{{uid}}",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer {{jwt:1}}"
+      },
+      "json": {
+        "is_active": 1,
+        "country_id": 1,
+        "category_ids": [
+          2
+        ]
       }
     },
     {

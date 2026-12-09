@@ -135,7 +135,8 @@ public sealed class ClientCatalogHandlers(IAppDb db) :
     public async ValueTask<IReadOnlyList<Provider>> Handle(ClientProviders request, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
-        var query = db.Providers.AsNoTracking();
+        // Q-02 (E6): a store awaiting approval, deactivated or banned is not listed.
+        var query = db.Providers.AsNoTracking().Listed(db);
         if (PhpInput.Truthy(request.CityId))
         {
             var city = PhpInput.IntVal(request.CityId);
@@ -149,7 +150,9 @@ public sealed class ClientCatalogHandlers(IAppDb db) :
     {
         ArgumentNullException.ThrowIfNull(request);
         var id = Number(request.Id);
-        var user = await db.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Id == id, cancellationToken).ConfigureAwait(false) ?? throw new ModelNotFoundException();
+        // Q-02 (E6): a store awaiting approval, deactivated or banned is not found.
+        var user = await db.Users.AsNoTracking().Where(AccountStanding.InGoodStanding).FirstOrDefaultAsync(u => u.Id == id, cancellationToken).ConfigureAwait(false)
+            ?? throw new ModelNotFoundException();
         var productIds = await db.Products.AsNoTracking().Where(p => p.OwnerProviderUserId == user.Id).OrderBy(p => p.Id).Select(p => p.Id)
             .ToListAsync(cancellationToken).ConfigureAwait(false);
         var (products, catalog) = await ClientCatalogLoader.ProductsAsync(db, productIds, request.Viewer, cancellationToken).ConfigureAwait(false);
@@ -334,7 +337,7 @@ public sealed class ClientCatalogHandlers(IAppDb db) :
     {
         ArgumentNullException.ThrowIfNull(request);
         var exists = await ExistsAsync(request.Name, request.GuestToken, cancellationToken).ConfigureAwait(false);
-        var query = db.Providers.AsNoTracking();
+        var query = db.Providers.AsNoTracking().Listed(db);
         if (PhpInput.Truthy(request.Name))
         {
             var pattern = "%" + request.Name + "%";

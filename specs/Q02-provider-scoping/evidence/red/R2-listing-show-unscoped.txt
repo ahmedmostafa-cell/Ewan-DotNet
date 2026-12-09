@@ -1,0 +1,18 @@
+# Red demo R2-listing-show-unscoped: src/Ewan.Application/Features/Products/ProviderListingFeatures.cs
+# mutation: 'l.ProductId == productId && l.ProviderUserId == userId' -> 'l.Id == productId && userId > 0'
+@@ -89,7 +89,7 @@
+         ArgumentNullException.ThrowIfNull(request);
+         var productId = RouteId(request.Id);
+         var userId = request.UserId;
+-        var id = await db.ProviderListings.Where(l => l.ProductId == productId && l.ProviderUserId == userId).OrderBy(l => l.Id).Select(l => (long?)l.Id)
++        var id = await db.ProviderListings.Where(l => l.Id == productId && userId > 0).OrderBy(l => l.Id).Select(l => (long?)l.Id)
+             .FirstOrDefaultAsync(cancellationToken).ConfigureAwait(false) ?? throw new ModelNotFoundException();
+         return (await ProductLoader.ListingsAsync(db, [id], cancellationToken).ConfigureAwait(false))[0];
+     }
+## tests/Ewan.IntegrationTests (Category=Q02)
+failed Ewan.IntegrationTests.Auth.ProviderAccessTests.Provider_product_details_take_the_product_id_and_show_only_the_stores_own_listing (318ms)
+  Expected (api.SendAsync(HttpMethod.Get, "/api/provider/products/"+ foreign, token: token)).Status to be HttpStatusCode.NotFound {value: 404} because another store's product, but found HttpStatusCode.OK {value: 200}.
+  total: 6
+  failed: 1
+  succeeded: 5
+  skipped: 0

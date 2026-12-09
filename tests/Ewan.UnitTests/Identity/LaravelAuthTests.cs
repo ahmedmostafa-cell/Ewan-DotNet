@@ -1,7 +1,9 @@
 using Ewan.API.Compat.Auth;
 using Ewan.API.Compat.Input;
 using Ewan.Application.Errors;
+using Ewan.Application.Features.Auth;
 using Ewan.Application.Identity;
+using Ewan.Application.Localization;
 using Ewan.Domain.Model;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -15,7 +17,7 @@ public sealed class LaravelAuthTests
     private const string Secret = "unit-test-secret";
     private static readonly DateTimeOffset Now = DateTimeOffset.FromUnixTimeSeconds(1_764_851_400);
     private readonly FakeRevocations _revocations = new();
-    private readonly FakeDirectory _users = new() { [3] = new User { Id = 3, FullName = "Ahmed Client" } };
+    private readonly FakeDirectory _users = new() { [3] = new User { Id = 3, FullName = "Ahmed Client", IsActive = true } };
 
     [Fact]
     public async Task No_token_is_a_guest_and_auth_api_rejects_it()
@@ -115,17 +117,76 @@ public sealed class LaravelAuthTests
     public async Task Auth_api_filter_lets_users_through_and_rejects_guests()
     {
         var user = Context(header: "Bearer " + Token(3));
-        var filter = new LaravelAuthFilter(Guard(user));
+        var filter = new LaravelAuthFilter(Guard(user), new RequestLocale());
         var called = false;
 
         await filter.InvokeAsync(new DefaultEndpointFilterInvocationContext(user), _ => { called = true; return ValueTask.FromResult<object?>(null); });
 
         called.Should().BeTrue();
         var guest = Context();
-        await FluentActions.Awaiting(() => new LaravelAuthFilter(Guard(guest)).InvokeAsync(new DefaultEndpointFilterInvocationContext(guest), _ => ValueTask.FromResult<object?>(null)).AsTask())
+        await FluentActions.Awaiting(() => new LaravelAuthFilter(Guard(guest), new RequestLocale()).InvokeAsync(new DefaultEndpointFilterInvocationContext(guest), _ => ValueTask.FromResult<object?>(null)).AsTask())
             .Should().ThrowAsync<UnauthenticatedException>();
         await FluentActions.Awaiting(() => filter.InvokeAsync(null!, _ => ValueTask.FromResult<object?>(null)).AsTask()).Should().ThrowAsync<ArgumentNullException>();
         await FluentActions.Awaiting(() => filter.InvokeAsync(new DefaultEndpointFilterInvocationContext(user), null!).AsTask()).Should().ThrowAsync<ArgumentNullException>();
+    }
+
+    [Fact]
+    [Trait("Category", "Q02")]
+    public async Task Auth_api_filter_refuses_inactive_and_banned_app_accounts_except_on_sign_out()
+    {
+        _users[4] = new User { Id = 4, AccountType = AccountTypes.Client, IsActive = false };
+        _users[5] = new User { Id = 5, AccountType = AccountTypes.Provider, IsActive = true, IsBanned = true, BanReason = "Fraud" };
+        _users[6] = new User { Id = 6, AccountType = AccountTypes.Staff, IsActive = false };
+        _users[7] = new User { Id = 7, AccountType = AccountTypes.Provider, IsActive = true, IsBanned = true };
+        var english = new RequestLocale { Value = "en" };
+
+        async Task<(bool Called, object? Result)> RunAsync(ulong id, bool signOut = false)
+        {
+            var context = Context(header: "Bearer " + Token(id));
+            if (signOut)
+            {
+                context.SetEndpoint(new Endpoint(null, new EndpointMetadataCollection(AllowsRefusedAccountMetadata.Instance), "logout"));
+            }
+
+            var called = false;
+            var result = await new LaravelAuthFilter(Guard(context), english).InvokeAsync(new DefaultEndpointFilterInvocationContext(context), _ =>
+            {
+                called = true;
+                return ValueTask.FromResult<object?>("next");
+            });
+            return (called, result);
+        }
+
+        var (called, result) = await RunAsync(4);
+        called.Should().BeFalse();
+        var inactive = result.Should().BeOfType<Ewan.API.Compat.Output.PhpJsonResult>().Subject;
+        inactive.StatusCode.Should().Be(StatusCodes.Status403Forbidden);
+        Ewan.API.Compat.Output.PhpJson.Serialize(inactive.Body).Should().Be("{\"status\":\"fail\",\"data\":null,\"message\":\"The account is not activated\",\"is_active\":false,\"is_ban\":false}");
+
+        (called, result) = await RunAsync(5);
+        called.Should().BeFalse();
+        Ewan.API.Compat.Output.PhpJson.Serialize(((Ewan.API.Compat.Output.PhpJsonResult)result!).Body).Should()
+            .Be("{\"status\":\"fail\",\"data\":null,\"message\":\"The account is banned by admin Fraud\",\"is_active\":true,\"is_ban\":true}");
+        Ewan.API.Compat.Output.PhpJson.Serialize(((Ewan.API.Compat.Output.PhpJsonResult)(await RunAsync(7)).Result!).Body).Should()
+            .Contain("\"message\":\"The account is banned by admin \"", "a ban without a reason prints an empty one, as login");
+
+        (await RunAsync(4, signOut: true)).Should().Be((true, (object?)"next"), "an inactive account may still sign out");
+        (await RunAsync(6)).Should().Be((true, (object?)"next"), "staff are refused by the dashboard gate (R-03), not here");
+        (await RunAsync(3)).Should().Be((true, (object?)"next"));
+
+        FluentActions.Invoking(() => AccountStandingAnswer.For(AccountRefusal.Banned, null!, "en")).Should().Throw<ArgumentNullException>();
+        FluentActions.Invoking(() => AccountStanding.Of(null!)).Should().Throw<ArgumentNullException>();
+        FluentActions.Invoking(() => Array.Empty<Provider>().AsQueryable().Listed(null!)).Should().Throw<ArgumentNullException>();
+    }
+
+    [Fact]
+    [Trait("Category", "Q02")]
+    public void Sign_out_routes_are_marked_to_let_refused_accounts_through()
+    {
+        var app = WebApplication.CreateSlimBuilder().Build();
+
+        app.MapPost("/logout", () => "ok").RequireLaravelAuth().AllowRefusedAccount().Should().NotBeNull();
+        FluentActions.Invoking(() => ((RouteHandlerBuilder)null!).AllowRefusedAccount()).Should().Throw<ArgumentNullException>();
     }
 
     [Fact]

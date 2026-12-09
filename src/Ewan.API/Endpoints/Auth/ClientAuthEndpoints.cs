@@ -28,7 +28,7 @@ public static class ClientAuthEndpoints
         api.MapPost("/api/client/forgot_password", ForgotPassword);
         api.MapPost("/api/client/check_code", CheckCode);
         api.MapPost("/api/client/reset_password", ResetPassword);
-        api.MapPost("/api/client/logout", Logout).RequireLaravelAuth();
+        api.MapPost("/api/client/logout", Logout).RequireLaravelAuth().AllowRefusedAccount();
         return routes;
     }
 
@@ -76,12 +76,8 @@ public static class ClientAuthEndpoints
             case LoginResult.NotVerified:
                 return Json(403, ("status", "fail"), ("data", null), ("message", T("api.auth.account_is_not_activated", locale)), ("is_active", user!.IsActive),
                     ("is_ban", user.IsBanned), ("is_verify", false), ("dev_message", outcome.Code));
-            case LoginResult.Inactive:
-                return Json(403, ("status", "fail"), ("data", null), ("message", T("api.auth.account_is_not_activated", locale)), ("is_active", user!.IsActive), ("is_ban", user.IsBanned));
-            case LoginResult.Banned:
-                return Json(403, ("status", "fail"), ("data", null),
-                    ("message", LaravelTranslator.Default.Get("api.auth.account_banned_by_admin", locale.Value, new Dictionary<string, string> { ["ban_reason"] = user!.BanReason ?? "" })),
-                    ("is_active", user.IsActive), ("is_ban", user.IsBanned));
+            case LoginResult.Refused:
+                return AccountStandingAnswer.For(outcome.Refusal!.Value, user!, locale.Value);
             default:
                 var token = auth.Login(user!);
                 return Json(("data", await SimpleUser(user!, token, http, mediator, locale, disk)), ("status", "success"), ("message", ""));

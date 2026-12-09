@@ -3,7 +3,7 @@
     "source": "laravel",
     "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
     "mySqlVersion": "8.0.46",
-    "recordedAtUtc": "2026-12-08",
+    "recordedAtUtc": "2026-12-09",
     "seed": "full+checkout+media"
   },
   "steps": [
@@ -160,6 +160,99 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59"
+      },
+      "body": {
+        "data": {
+          "id": 10,
+          "full_name": "Wallet Flow",
+          "email": "chk049@ewan.test",
+          "phone_code": "966",
+          "phone": "512870049",
+          "avatar": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+          "is_active": true,
+          "country": {
+            "id": 1,
+            "name": "Saudi Arabia",
+            "nationality": "Saudi",
+            "currency": "SAR",
+            "slug": "saudi",
+            "continent": "asia",
+            "phone_code": "966",
+            "phone_number_limit": 9,
+            "short_name": "SA",
+            "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+            "created_at": "2025-01-01"
+          },
+          "store_data": {
+            "id": 4,
+            "store_name": "Wallet Store",
+            "image": "http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg",
+            "email": "chkstore049@ewan.test",
+            "phone_code": "966",
+            "phone": "512880049",
+            "country": {
+              "id": 1,
+              "name": "Saudi Arabia",
+              "nationality": "Saudi",
+              "currency": "SAR",
+              "slug": "saudi",
+              "continent": "asia",
+              "phone_code": "966",
+              "phone_number_limit": 9,
+              "short_name": "SA",
+              "image": "http://ewan.test/dashboardAssets/images/cover/cover_sm.png",
+              "created_at": "2025-01-01"
+            },
+            "city": {
+              "id": 1,
+              "name": "Riyadh",
+              "short_name": "RUH",
+              "slug": null,
+              "postal_code": "11564",
+              "is_shapping": true,
+              "shipping_price": 20,
+              "created_at": "2025-03-01"
+            },
+            "district": {
+              "id": 1,
+              "city": {
+                "id": 1,
+                "name": "Riyadh",
+                "short_name": "RUH",
+                "slug": null,
+                "postal_code": "11564",
+                "is_shapping": true,
+                "shipping_price": 20,
+                "created_at": "2025-03-01"
+              },
+              "name": "North Riyadh",
+              "slug": null,
+              "short_name": "NR",
+              "postal_code": "13321",
+              "created_at": "2025-03-01"
+            },
+            "location_instruction": null,
+            "lat": null,
+            "lng": null,
+            "location_description": null,
+            "categories": [],
+            "is_open": true
+          },
+          "products": [],
+          "categories": []
+        },
+        "status": "success",
+        "message": "update successfully"
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
         "X-RateLimit-Remaining": "57"
       },
       "body": {
@@ -267,8 +360,8 @@
             }
           },
           "currency": "SAR",
-          "create_at": "2026-12-08",
-          "create_time": "08:49 am"
+          "create_at": "2026-12-09",
+          "create_time": "09:49 am"
         }
       },
       "sideEffects": []
@@ -301,8 +394,8 @@
             }
           },
           "currency": "SAR",
-          "create_at": "2026-12-08",
-          "create_time": "08:49 am"
+          "create_at": "2026-12-09",
+          "create_time": "09:49 am"
         }
       },
       "sideEffects": []
@@ -328,7 +421,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "59"
+        "X-RateLimit-Remaining": "58"
       },
       "body": {
         "data": [
@@ -367,7 +460,7 @@
                 "created_at": "2025-01-01"
               }
             },
-            "created_at": "2026-12-08"
+            "created_at": "2026-12-09"
           },
           {
             "id": 1,
@@ -450,7 +543,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "58"
+        "X-RateLimit-Remaining": "57"
       },
       "body": {
         "data": {
@@ -488,7 +581,7 @@
               "created_at": "2025-01-01"
             }
           },
-          "created_at": "2026-12-08"
+          "created_at": "2026-12-09"
         },
         "status": "success",
         "message": ""
@@ -501,7 +594,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "57"
+        "X-RateLimit-Remaining": "56"
       },
       "body": {
         "data": {
@@ -539,25 +632,10 @@
               "created_at": "2025-01-01"
             }
           },
-          "created_at": "2026-12-08"
+          "created_at": "2026-12-09"
         },
         "status": "success",
         "message": ""
-      },
-      "sideEffects": []
-    },
-    {
-      "status": 404,
-      "headers": {
-        "Access-Control-Allow-Origin": "*",
-        "Content-Type": "application/json",
-        "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "56"
-      },
-      "body": {
-        "status": "fail",
-        "message": "لم يتم العثور علي بيانات",
-        "data": null
       },
       "sideEffects": []
     },
@@ -577,12 +655,27 @@
       "sideEffects": []
     },
     {
-      "status": 422,
+      "status": 404,
       "headers": {
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
         "X-RateLimit-Remaining": "54"
+      },
+      "body": {
+        "status": "fail",
+        "message": "لم يتم العثور علي بيانات",
+        "data": null
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "53"
       },
       "body": {
         "message": "The given data was invalid.",
@@ -600,7 +693,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "53"
+        "X-RateLimit-Remaining": "52"
       },
       "body": {
         "message": "The given data was invalid.",
@@ -618,7 +711,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "52"
+        "X-RateLimit-Remaining": "51"
       },
       "body": {
         "message": "The given data was invalid.",
@@ -636,7 +729,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "51"
+        "X-RateLimit-Remaining": "50"
       },
       "body": {
         "message": "The given data was invalid.",
@@ -654,7 +747,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "50"
+        "X-RateLimit-Remaining": "49"
       },
       "body": {
         "status": "fail",
@@ -669,7 +762,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "49"
+        "X-RateLimit-Remaining": "48"
       },
       "body": {
         "data": null,
@@ -684,7 +777,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "48"
+        "X-RateLimit-Remaining": "47"
       },
       "body": {
         "data": {
@@ -722,7 +815,7 @@
               "created_at": "2025-01-01"
             }
           },
-          "created_at": "2026-12-08"
+          "created_at": "2026-12-09"
         },
         "status": "success",
         "message": ""
@@ -735,7 +828,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "47"
+        "X-RateLimit-Remaining": "46"
       },
       "body": {
         "status": "fail",
@@ -750,7 +843,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "46"
+        "X-RateLimit-Remaining": "45"
       },
       "body": {
         "data": [
@@ -789,7 +882,7 @@
                 "created_at": "2025-01-01"
               }
             },
-            "created_at": "2026-12-08"
+            "created_at": "2026-12-09"
           },
           {
             "id": 3,
@@ -887,7 +980,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "45"
+        "X-RateLimit-Remaining": "44"
       },
       "body": {
         "data": [
@@ -926,7 +1019,7 @@
                 "created_at": "2025-01-01"
               }
             },
-            "created_at": "2026-12-08"
+            "created_at": "2026-12-09"
           },
           {
             "id": 1,
@@ -1009,7 +1102,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "44"
+        "X-RateLimit-Remaining": "43"
       },
       "body": {
         "data": null,
@@ -1024,7 +1117,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "43"
+        "X-RateLimit-Remaining": "42"
       },
       "body": {
         "data": {
@@ -1062,7 +1155,7 @@
               "created_at": "2025-01-01"
             }
           },
-          "created_at": "2026-12-08"
+          "created_at": "2026-12-09"
         },
         "status": "success",
         "message": ""
@@ -1098,8 +1191,8 @@
               }
             },
             "currency": "SAR",
-            "create_at": "2026-12-08",
-            "create_time": "08:49 am"
+            "create_at": "2026-12-09",
+            "create_time": "09:49 am"
           },
           {
             "id": 5,
@@ -1118,8 +1211,8 @@
               }
             },
             "currency": "SAR",
-            "create_at": "2026-12-08",
-            "create_time": "08:49 am"
+            "create_at": "2026-12-09",
+            "create_time": "09:49 am"
           }
         ],
         "balance": 180,
@@ -1133,7 +1226,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "42"
+        "X-RateLimit-Remaining": "41"
       },
       "body": {
         "status": "success",
@@ -1149,7 +1242,7 @@
               "bank_data": "{\"iban\": \"SA0380000000608010167519\", \"branch\": \"Olaya\", \"bank_name\": \"Rajhi\", \"account_number\": \"608010167519\"}",
               "order": null,
               "transaction_id": null,
-              "create_at": "2026-12-08"
+              "create_at": "2026-12-09"
             },
             {
               "id": 5,
@@ -1160,7 +1253,7 @@
               "bank_data": null,
               "order": null,
               "transaction_id": "chg_050_p",
-              "create_at": "2026-12-08"
+              "create_at": "2026-12-09"
             }
           ]
         },
@@ -1189,7 +1282,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "41"
+        "X-RateLimit-Remaining": "40"
       },
       "body": {
         "data": [
@@ -1228,7 +1321,7 @@
                 "created_at": "2025-01-01"
               }
             },
-            "created_at": "2026-12-08"
+            "created_at": "2026-12-09"
           },
           {
             "id": 1,
@@ -1311,7 +1404,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "40"
+        "X-RateLimit-Remaining": "39"
       },
       "body": {
         "data": null,
@@ -1326,7 +1419,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "39"
+        "X-RateLimit-Remaining": "38"
       },
       "body": {
         "status": "fail",
@@ -1341,7 +1434,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "38"
+        "X-RateLimit-Remaining": "37"
       },
       "body": {
         "status": "fail",
@@ -1356,7 +1449,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "37"
+        "X-RateLimit-Remaining": "36"
       },
       "body": {
         "data": {
@@ -1394,7 +1487,7 @@
               "created_at": "2025-01-01"
             }
           },
-          "created_at": "2026-12-08"
+          "created_at": "2026-12-09"
         },
         "status": "success",
         "message": ""
@@ -1407,7 +1500,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "36"
+        "X-RateLimit-Remaining": "35"
       },
       "body": {
         "data": [
@@ -1446,7 +1539,7 @@
                 "created_at": "2025-01-01"
               }
             },
-            "created_at": "2026-12-08"
+            "created_at": "2026-12-09"
           },
           {
             "id": 5,
@@ -1483,7 +1576,7 @@
                 "created_at": "2025-01-01"
               }
             },
-            "created_at": "2026-12-08"
+            "created_at": "2026-12-09"
           },
           {
             "id": 4,
@@ -1520,7 +1613,7 @@
                 "created_at": "2025-01-01"
               }
             },
-            "created_at": "2026-12-08"
+            "created_at": "2026-12-09"
           },
           {
             "id": 1,
@@ -1677,7 +1770,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "35"
+        "X-RateLimit-Remaining": "34"
       },
       "body": {
         "data": [],
@@ -1724,7 +1817,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "34"
+        "X-RateLimit-Remaining": "33"
       },
       "body": {
         "data": [
@@ -1763,7 +1856,7 @@
                 "created_at": "2025-01-01"
               }
             },
-            "created_at": "2026-12-08"
+            "created_at": "2026-12-09"
           },
           {
             "id": 2,

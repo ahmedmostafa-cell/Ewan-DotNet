@@ -1,0 +1,18 @@
+# Red demo R3-own-product-show-unscoped: src/Ewan.Application/Features/Products/OwnProductFeatures.cs
+# mutation: 'p.Id == id && p.OwnerProviderUserId == userId' -> 'p.Id == id && userId > 0'
+@@ -170,7 +170,7 @@
+         ArgumentNullException.ThrowIfNull(request);
+         var id = ProviderListingHandlers.RouteId(request.Id);
+         var userId = request.UserId;
+-        if (!await db.Products.AnyAsync(p => p.Id == id && p.OwnerProviderUserId == userId, cancellationToken).ConfigureAwait(false))
++        if (!await db.Products.AnyAsync(p => p.Id == id && userId > 0, cancellationToken).ConfigureAwait(false))
+         {
+             throw new ModelNotFoundException();
+         }
+## tests/Ewan.IntegrationTests (Category=Q02)
+failed Ewan.IntegrationTests.Auth.ProviderAccessTests.The_own_product_edit_form_loads_only_the_stores_own_products (2s 904ms)
+  Expected status to be HttpStatusCode.NotFound {value: 404}, but found HttpStatusCode.OK {value: 200}.
+  total: 6
+  failed: 1
+  succeeded: 5
+  skipped: 0

@@ -72,22 +72,22 @@ public static class DashboardNotificationEndpoints
 
     private static async Task<IResult> Show(string notification, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, TimeProvider clock)
     {
-        await auth.RequireUserAsync(http.RequestAborted);
-        var shown = await mediator.Send(new TouchStaffNotification(notification, Delete: false), http.RequestAborted);
+        var user = await auth.RequireUserAsync(http.RequestAborted);
+        var shown = await mediator.Send(new TouchStaffNotification(notification, user.Id, Delete: false), http.RequestAborted);
         return new PhpJsonResult(Php.Obj(("data", NotificationEndpoints.Resource(shown, locale.Value, clock, dashboard: true)), ("status", "success"), ("message", "")));
     }
 
     private static async Task<IResult> Read(string notification, HttpContext http, IMediator mediator, LaravelAuth auth)
     {
-        await auth.RequireUserAsync(http.RequestAborted);
-        await mediator.Send(new TouchStaffNotification(notification, Delete: false), http.RequestAborted);
+        var user = await auth.RequireUserAsync(http.RequestAborted);
+        await mediator.Send(new TouchStaffNotification(notification, user.Id, Delete: false), http.RequestAborted);
         return new PhpJsonResult(Php.Obj(("status", "success"), ("data", null), ("messages", "")));
     }
 
     private static async Task<IResult> Destroy(string notification, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth)
     {
-        await auth.RequireUserAsync(http.RequestAborted);
-        await mediator.Send(new TouchStaffNotification(notification, Delete: true), http.RequestAborted);
+        var user = await auth.RequireUserAsync(http.RequestAborted);
+        await mediator.Send(new TouchStaffNotification(notification, user.Id, Delete: true), http.RequestAborted);
         return new PhpJsonResult(Php.Obj(("status", "success"), ("data", null), ("messages", LaravelTranslator.Default.Get("dashboard.messages.delete_successfully", locale.Value))));
     }
 }
