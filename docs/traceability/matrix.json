@@ -986,7 +986,9 @@
     {
       "id": "route:GET /",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "test:WebEndpointTests.A_retired_web_route_answers_page_not_found"
+      ],
       "owner": "S-054",
       "source": "Illuminate/Routing/ViewController",
       "description": "GET / behaves as Laravel (all branches)"
@@ -994,7 +996,9 @@
     {
       "id": "route:GET /activate/{confirmationCode}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "test:WebEndpointTests.A_retired_web_route_answers_page_not_found"
+      ],
       "owner": "S-054",
       "source": "Auth/LoginController@confirm",
       "description": "GET /activate/{confirmationCode} behaves as Laravel (all branches)"
@@ -2990,7 +2994,9 @@
     {
       "id": "route:GET /broadcasting/auth",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "test:WebEndpointTests.A_retired_web_route_answers_page_not_found"
+      ],
       "owner": "S-054",
       "source": "Illuminate/Broadcasting/BroadcastController@authenticate",
       "description": "GET /broadcasting/auth behaves as Laravel (all branches)"
@@ -2998,7 +3004,9 @@
     {
       "id": "route:GET /dashboard/login",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "test:WebEndpointTests.A_retired_web_route_answers_page_not_found"
+      ],
       "owner": "S-054",
       "source": "Auth/LoginController@showLoginForm",
       "description": "GET /dashboard/login behaves as Laravel (all branches)"
@@ -3006,7 +3014,9 @@
     {
       "id": "route:GET /password/reset",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "test:WebEndpointTests.A_retired_web_route_answers_page_not_found"
+      ],
       "owner": "S-054",
       "source": "Auth/ForgotPasswordController@showLinkRequestForm",
       "description": "GET /password/reset behaves as Laravel (all branches)"
@@ -3014,7 +3024,9 @@
     {
       "id": "route:GET /password/reset/{token}",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "test:WebEndpointTests.A_retired_web_route_answers_page_not_found"
+      ],
       "owner": "S-054",
       "source": "Auth/ResetPasswordController@showResetForm",
       "description": "GET /password/reset/{token} behaves as Laravel (all branches)"
@@ -3022,7 +3034,10 @@
     {
       "id": "route:GET /test",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "golden:S-054/web/test",
+        "test:WebEndpointTests.Test_answers_true_as_html_like_laravel"
+      ],
       "owner": "S-054",
       "source": "Closure",
       "description": "GET /test behaves as Laravel (all branches)"
@@ -4159,7 +4174,9 @@
     {
       "id": "route:POST /dashboard/login",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "test:WebEndpointTests.A_retired_web_route_answers_page_not_found"
+      ],
       "owner": "S-054",
       "source": "Auth/LoginController@login",
       "description": "POST /dashboard/login behaves as Laravel (all branches)"
@@ -4167,7 +4184,9 @@
     {
       "id": "route:POST /logout",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "test:WebEndpointTests.A_retired_web_route_answers_page_not_found"
+      ],
       "owner": "S-054",
       "source": "Auth/LoginController@logout",
       "description": "POST /logout behaves as Laravel (all branches)"
@@ -4175,7 +4194,9 @@
     {
       "id": "route:POST /password/email",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "test:WebEndpointTests.A_retired_web_route_answers_page_not_found"
+      ],
       "owner": "S-054",
       "source": "Auth/ForgotPasswordController@sendResetLinkEmail",
       "description": "POST /password/email behaves as Laravel (all branches)"
@@ -4183,7 +4204,9 @@
     {
       "id": "route:POST /password/reset",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "test:WebEndpointTests.A_retired_web_route_answers_page_not_found"
+      ],
       "owner": "S-054",
       "source": "Auth/ResetPasswordController@reset",
       "description": "POST /password/reset behaves as Laravel (all branches)"
@@ -4191,7 +4214,9 @@
     {
       "id": "route:POST /setPassword",
       "kind": "route",
-      "evidence": [],
+      "evidence": [
+        "test:WebEndpointTests.A_retired_web_route_answers_page_not_found"
+      ],
       "owner": "S-054",
       "source": "Auth/LoginController@storePassword",
       "description": "POST /setPassword behaves as Laravel (all branches)"

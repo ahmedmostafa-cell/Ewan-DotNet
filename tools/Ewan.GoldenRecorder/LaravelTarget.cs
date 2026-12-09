@@ -188,7 +188,10 @@ internal sealed class LaravelTarget : IScenarioTarget, IAsyncDisposable
             .WithWaitStrategy(Wait.ForUnixContainer().UntilHttpRequestIsSucceeded(r => r.ForPort(LaravelPort).ForPath("/health")))
             .Build();
         await _laravel.StartAsync(ct).ConfigureAwait(false);
-        Http = new HttpClient { BaseAddress = new Uri($"http://localhost:{_laravel.GetMappedPublicPort(LaravelPort)}/") };
+        // Redirects are recorded as answered (status + Location), not followed (S-054's web routes redirect to APP_URL).
+#pragma warning disable CA2000 // the handler is owned and disposed by the client
+        Http = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { BaseAddress = new Uri($"http://localhost:{_laravel.GetMappedPublicPort(LaravelPort)}/") };
+#pragma warning restore CA2000
     }
 
     private static void CopyDirectory(string source, string destination)

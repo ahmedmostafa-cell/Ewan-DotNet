@@ -1,0 +1,25 @@
+{
+  "story": "S-054",
+  "routeId": "route:GET /test",
+  "name": "test",
+  "seed": "minimal",
+  "steps": [
+    {
+      "method": "GET",
+      "path": "/test",
+      "headers": {
+        "Accept": "text/html",
+        "Accept-Language": "en"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/test",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "ar"
+      }
+    }
+  ],
+  "rules": []
+}
