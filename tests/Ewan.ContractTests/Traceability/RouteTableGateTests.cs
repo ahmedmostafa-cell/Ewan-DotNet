@@ -35,6 +35,24 @@ public sealed class RouteTableGateTests(WebApplicationFactory<ApiAssemblyMarker>
         missing.Should().BeEmpty();
     }
 
+    /// <summary>
+    /// S-055: an approved addition is owed by its owner story — S-039 shipped without the Flutter product-details alias
+    /// because only Laravel's routes were checked here.
+    /// </summary>
+    [Fact]
+    public void Every_approved_addition_of_a_delivered_story_is_served()
+    {
+        var served = DotNetRoutes();
+        var missing = TraceabilityMatrix.ApprovedAdditions
+            .Where(a => TraceabilityMatrix.Delivered.Contains(a.Owner))
+            .Select(a => (a.Method, TraceabilityMatrix.NormalisePath(a.Path)))
+            .Where(route => !served.Contains(route))
+            .ToList();
+
+        TraceabilityMatrix.ApprovedAdditions.Should().Contain(a => TraceabilityMatrix.Delivered.Contains(a.Owner));
+        missing.Should().BeEmpty();
+    }
+
     [Fact]
     public void Dotnet_serves_no_route_outside_laravels_table_or_the_approved_additions()
     {

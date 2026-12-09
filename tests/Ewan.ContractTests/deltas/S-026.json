@@ -1,0 +1,32 @@
+[
+  {
+    "story": "S-026",
+    "scenario": "verify-without-phone-code",
+    "step": 1,
+    "path": "status",
+    "laravel": "404",
+    "dotNet": "200",
+    "reason": "The Flutter release OTP screen posts client/verify with country_id, phone and code but no phone_code (check_code/bloc/events.dart:27). Laravel's VerifyRequest looked the account up by the raw phone_code (its country_id line is commented out), so the app's own request always answered 404 and sign-up never completed. .NET takes the phone code from country_id, as every other client auth request does; the success body is the one Laravel returns when phone_code is sent (register-verify-login).",
+    "designRef": "rev 4 §2 (fix bugs; keep URLs, requests and response shapes) - S-055 Q1, FE-31"
+  },
+  {
+    "story": "S-026",
+    "scenario": "verify-without-phone-code",
+    "step": 1,
+    "path": "body:status",
+    "laravel": "\"fail\"",
+    "dotNet": "\"success\"",
+    "reason": "The Flutter release OTP screen posts client/verify with country_id, phone and code but no phone_code (check_code/bloc/events.dart:27). Laravel's VerifyRequest looked the account up by the raw phone_code (its country_id line is commented out), so the app's own request always answered 404 and sign-up never completed. .NET takes the phone code from country_id, as every other client auth request does; the success body is the one Laravel returns when phone_code is sent (register-verify-login).",
+    "designRef": "rev 4 §2 (fix bugs; keep URLs, requests and response shapes) - S-055 Q1, FE-31"
+  },
+  {
+    "story": "S-026",
+    "scenario": "verify-without-phone-code",
+    "step": 1,
+    "path": "body:message",
+    "laravel": "\"لم يتم العثور علي بيانات\"",
+    "dotNet": "\"\"",
+    "reason": "The Flutter release OTP screen posts client/verify with country_id, phone and code but no phone_code (check_code/bloc/events.dart:27). Laravel's VerifyRequest looked the account up by the raw phone_code (its country_id line is commented out), so the app's own request always answered 404 and sign-up never completed. .NET takes the phone code from country_id, as every other client auth request does; the success body is the one Laravel returns when phone_code is sent (register-verify-login).",
+    "designRef": "rev 4 §2 (fix bugs; keep URLs, requests and response shapes) - S-055 Q1, FE-31"
+  }
+]

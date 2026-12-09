@@ -206,9 +206,14 @@ public sealed class ClientAuthHandlers(IAppDb db, ISmsSender sms, ISettings sett
         var input = new OverlayValidationData(request.Input, overlay);
         var phone = PhpInput.Text(input.Value("phone"));
         var sentCode = input.Value("phone_code");
-        var phoneCode = sentCode is null ? null : PhpInput.Text(sentCode);
 
-        // VerifyRequest::rules() looks the account up first (phone_code as sent; absent = IS NULL → never found).
+        // S-055 fix (rev 4 "fix bugs"): Laravel's VerifyRequest used the raw phone_code, and the app never sends one, so
+        // every sign-up OTP answered 404. Like the other auth requests, an absent phone_code now comes from country_id.
+        var phoneCode = sentCode is null
+            ? await ClientAuthInput.PhoneCodeAsync(db, input, cancellationToken).ConfigureAwait(false)
+            : PhpInput.Text(sentCode);
+
+        // VerifyRequest::rules() looks the account up first.
         var owner = await db.Users.Where(u => u.Phone == phone && phoneCode != null && u.PhoneCode == phoneCode)
             .Select(u => new { u.Id, Verified = u.PhoneVerifiedAt != null || u.EmailVerifiedAt != null })
             .FirstOrDefaultAsync(cancellationToken).ConfigureAwait(false) ?? throw new ModelNotFoundException();

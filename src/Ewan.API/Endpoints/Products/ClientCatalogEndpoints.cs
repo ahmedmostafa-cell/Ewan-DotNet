@@ -43,6 +43,10 @@ public static class ClientCatalogEndpoints
         api.MapGet("/api/client/category/{id}/products", CategoryProducts);
         api.MapGet("/api/client/products/search", Search);
         api.MapGet("/api/client/products/{id}", Show);
+
+        // Approved addition (D23, analysis 10 FN-1/R-46): Flutter release builds open product details here; no Laravel
+        // branch defined it (404). Same handler, same payload as v1. Owner S-039; served from S-055, which found it missing.
+        api.MapGet("/api/v2/client/products/{id}", Show);
         api.MapGet("/api/client/get_search_history", History);
         api.MapGet("/api/client/clear_search_history", ClearHistory);
         api.MapGet("/api/client/provider/{user}/category/{category}/products", ProviderCategoryProducts);
