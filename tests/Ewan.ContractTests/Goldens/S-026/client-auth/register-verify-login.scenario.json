@@ -289,21 +289,6 @@
       },
       "json": {
         "phone": "512340001",
-        "country_id": 1,
-        "code": 1111,
-        "device_token": "golden-device-1",
-        "type": "android"
-      }
-    },
-    {
-      "method": "POST",
-      "path": "/api/client/verify",
-      "headers": {
-        "Accept": "application/json",
-        "Accept-Language": "en"
-      },
-      "json": {
-        "phone": "512340001",
         "phone_code": "966",
         "country_id": 1,
         "code": 1111,

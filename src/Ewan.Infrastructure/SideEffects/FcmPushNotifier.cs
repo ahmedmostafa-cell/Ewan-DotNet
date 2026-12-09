@@ -6,6 +6,7 @@ using System.Text.Json.Nodes;
 using Ewan.Application.SideEffects;
 using Ewan.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace Ewan.Infrastructure.SideEffects;
 
@@ -13,9 +14,12 @@ namespace Ewan.Infrastructure.SideEffects;
 /// origin/release <c>pushFcmNotes</c> + <c>send</c> + <c>getToken</c>: distinct Android then iOS device tokens of the
 /// users (new schema <c>devices</c>; tokens are unique there), first-registered first; per token a fresh Google OAuth token (service-account JWT, RS256) and an
 /// FCM v1 POST with Laravel's payload; a send counts only on HTTP 200; network failures count 0. An OAuth network failure
-/// leaves the bearer empty (Laravel's <c>false</c>); an OAuth answer without <c>access_token</c> throws, as PHP does.
+/// leaves the bearer empty (Laravel's <c>false</c>). S-055 fix (rev 4): where PHP threw — missing or unreadable
+/// credentials, an OAuth answer without <c>access_token</c> — the push is logged and counted as not sent, so a push
+/// problem never fails the request whose work already committed (a client's cancelled order answered 500).
 /// </summary>
-public sealed class FcmPushNotifier(AppDbContext db, IHttpClientFactory http, LaravelServicesOptions options, TimeProvider clock) : IPushNotifier
+public sealed partial class FcmPushNotifier(AppDbContext db, IHttpClientFactory http, LaravelServicesOptions options, TimeProvider clock, ILogger<FcmPushNotifier> logger)
+    : IPushNotifier
 {
     public async Task<int?> PushAsync(string? title, string? body, IReadOnlyCollection<ulong> userIds, CancellationToken cancellationToken)
     {
@@ -68,7 +72,17 @@ public sealed class FcmPushNotifier(AppDbContext db, IHttpClientFactory http, La
 
     private async Task<int> SendAsync(JsonObject payload, CancellationToken cancellationToken)
     {
-        var bearer = await AccessTokenAsync(cancellationToken).ConfigureAwait(false);
+        string bearer;
+        try
+        {
+            bearer = await AccessTokenAsync(cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception e) when (e is InvalidOperationException or FormatException or JsonException or ArgumentException or CryptographicException)
+        {
+            PushSkipped(logger, e);
+            return 0;
+        }
+
         using var request = new HttpRequestMessage(HttpMethod.Post, options.FcmUrl)
         {
             Content = new StringContent(payload.ToJsonString(), Encoding.UTF8, "application/json"),
@@ -120,4 +134,7 @@ public sealed class FcmPushNotifier(AppDbContext db, IHttpClientFactory http, La
     }
 
     private static string Base64Url(byte[] bytes) => Convert.ToBase64String(bytes).Replace('+', '-').Replace('/', '_').TrimEnd('=');
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "FCM push not sent: the Firebase credentials or the OAuth answer are unusable")]
+    private static partial void PushSkipped(ILogger logger, Exception exception);
 }

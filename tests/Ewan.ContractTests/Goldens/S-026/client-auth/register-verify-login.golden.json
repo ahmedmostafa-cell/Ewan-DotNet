@@ -3,7 +3,7 @@
     "source": "laravel",
     "laravelRef": "origin/release@9be73a5836bf81906789372f3d4f4dc96dd91fbf",
     "mySqlVersion": "8.0.46",
-    "recordedAtUtc": "2026-12-06",
+    "recordedAtUtc": "2026-12-09",
     "seed": "full"
   },
   "steps": [
@@ -264,27 +264,12 @@
       "sideEffects": []
     },
     {
-      "status": 404,
-      "headers": {
-        "Access-Control-Allow-Origin": "*",
-        "Content-Type": "application/json",
-        "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "47"
-      },
-      "body": {
-        "status": "fail",
-        "message": "لم يتم العثور علي بيانات",
-        "data": null
-      },
-      "sideEffects": []
-    },
-    {
       "status": 200,
       "headers": {
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "46"
+        "X-RateLimit-Remaining": "47"
       },
       "body": {
         "status": "success",
@@ -315,7 +300,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "45"
+        "X-RateLimit-Remaining": "46"
       },
       "body": {
         "message": "The given data was invalid.",
@@ -333,7 +318,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "44"
+        "X-RateLimit-Remaining": "45"
       },
       "body": {
         "data": {
@@ -364,7 +349,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "43"
+        "X-RateLimit-Remaining": "44"
       },
       "body": {
         "data": {
@@ -395,7 +380,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "42"
+        "X-RateLimit-Remaining": "43"
       },
       "body": {
         "status": "success",
@@ -419,7 +404,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "41"
+        "X-RateLimit-Remaining": "42"
       },
       "body": {
         "message": "The given data was invalid.",
@@ -437,13 +422,31 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "40"
+        "X-RateLimit-Remaining": "41"
       },
       "body": {
         "status": "success",
         "data": null,
         "message": "api.auth.code_is_true",
         "is_active": true
+      },
+      "sideEffects": []
+    },
+    {
+      "status": 422,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "40"
+      },
+      "body": {
+        "message": "The given data was invalid.",
+        "errors": {
+          "password": [
+            "The حقل كلمة المرور format is invalid."
+          ]
+        }
       },
       "sideEffects": []
     },
@@ -466,30 +469,12 @@
       "sideEffects": []
     },
     {
-      "status": 422,
-      "headers": {
-        "Access-Control-Allow-Origin": "*",
-        "Content-Type": "application/json",
-        "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "38"
-      },
-      "body": {
-        "message": "The given data was invalid.",
-        "errors": {
-          "password": [
-            "The حقل كلمة المرور format is invalid."
-          ]
-        }
-      },
-      "sideEffects": []
-    },
-    {
       "status": 200,
       "headers": {
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "37"
+        "X-RateLimit-Remaining": "38"
       },
       "body": {
         "status": "success",
@@ -504,7 +489,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "36"
+        "X-RateLimit-Remaining": "37"
       },
       "body": {
         "status": "fail",
@@ -521,7 +506,7 @@
         "Access-Control-Allow-Origin": "*",
         "Content-Type": "application/json",
         "X-RateLimit-Limit": "60",
-        "X-RateLimit-Remaining": "35"
+        "X-RateLimit-Remaining": "36"
       },
       "body": {
         "data": {

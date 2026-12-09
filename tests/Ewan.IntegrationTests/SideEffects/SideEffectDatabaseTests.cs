@@ -116,10 +116,12 @@ public sealed class SideEffectDatabaseTests(NewSchemaFixture db) : IClassFixture
 
         fcmStatus = HttpStatusCode.Unauthorized;
         (await notifier.PushAsync("t", "b", [(ulong)_client], ct)).Should().Be(0);
-        await FluentActions.Awaiting(() => Notifier(r => r.RequestUri!.Host == "oauth2.googleapis.com" ? new HttpResponseMessage { Content = new StringContent("{}") } : new HttpResponseMessage()).PushAsync("t", "b", [(ulong)_client], ct))
-            .Should().ThrowAsync<InvalidOperationException>("an OAuth answer without access_token is PHP's undefined array key");
-        await FluentActions.Awaiting(() => Notifier(r => r.RequestUri!.Host == "oauth2.googleapis.com" ? new HttpResponseMessage { Content = new StringContent("not json") } : new HttpResponseMessage()).PushAsync("t", "b", [(ulong)_client], ct))
-            .Should().ThrowAsync<InvalidOperationException>();
+        (await Notifier(r => r.RequestUri!.Host == "oauth2.googleapis.com" ? new HttpResponseMessage { Content = new StringContent("{}") } : new HttpResponseMessage()).PushAsync("t", "b", [(ulong)_client], ct))
+            .Should().Be(0, "an OAuth answer without access_token (PHP's undefined array key) is not sent, never a failed request (S-055)");
+        (await Notifier(r => r.RequestUri!.Host == "oauth2.googleapis.com" ? new HttpResponseMessage { Content = new StringContent("not json") } : new HttpResponseMessage()).PushAsync("t", "b", [(ulong)_client], ct))
+            .Should().Be(0);
+        (await Notifier(_ => throw new InvalidOperationException("no request expected"), "").PushAsync("t", "b", [(ulong)_client], ct))
+            .Should().Be(0, "no Firebase credentials configured: nothing is sent and the caller carries on");
         (await Notifier(r => r.RequestUri!.Host == "oauth2.googleapis.com" ? new HttpResponseMessage { Content = new StringContent("""{"access_token":"x"}""") } : throw new HttpRequestException("down")).PushAsync("t", "b", [(ulong)_client], ct))
             .Should().Be(0, "a transport failure counts as not sent");
         (await notifier.PushAsync("t", "b", [999_999], ct)).Should().Be(0, "users without devices");
@@ -128,9 +130,10 @@ public sealed class SideEffectDatabaseTests(NewSchemaFixture db) : IClassFixture
 
     private static string Unique() => "5" + Guid.NewGuid().ToString("N")[..8];
 
-    private FcmPushNotifier Notifier(Func<HttpRequestMessage, HttpResponseMessage> respond) =>
+    private FcmPushNotifier Notifier(Func<HttpRequestMessage, HttpResponseMessage> respond, string? credentials = null) =>
         new(db.CreateContext(), new FakeFactory(respond),
-            new LaravelServicesOptions { FirebaseCredentials = SideEffectCapture.FakeFirebaseCredentials() }, TimeProvider.System);
+            new LaravelServicesOptions { FirebaseCredentials = credentials ?? SideEffectCapture.FakeFirebaseCredentials() }, TimeProvider.System,
+            Microsoft.Extensions.Logging.Abstractions.NullLogger<FcmPushNotifier>.Instance);
 
     private async Task Change(Func<AppDbContext, Task> change)
     {
