@@ -1,0 +1,259 @@
+# Open-points register
+
+**Purpose.** The single list of every point the programme still owes, or has already settled: the 123 QC findings
+(`docs/qc/`), the design escalations (backend design §4, §10 and rev 4 §4), every decision taken for the owner in a
+story's verification record, the front-end handoffs that need front-end code, the items blocked on access, and the
+deferred work. Every later story closes rows here.
+
+**Closure rule.** By the last story of the programme (**Z-01**) every row is `closed` or `wont-fix`. **The last story may
+not merge while any row is open.** The fence `tests/Ewan.UnitTests/OpenPoints/OpenPointsRegisterTests.cs`
+(Trait `OPEN`, runs in CI) enforces it:
+
+- every row has the seven columns, a known Kind, Status and Closing story, and a unique ID;
+- a `closed` or `wont-fix` row has Evidence (a PR number, test name or file; for `wont-fix`, the recorded reason, e.g.
+  "Laravel parity kept, …" or "front-end only, handoff FE-n delivered");
+- no row is `open` whose Closing story is delivered: an `S-0NN`/`R-0N` story (all merged), a story in
+  `tests/Ewan.ContractTests/active-stories.txt`, or a Q/F/Z story named in **Delivered stories** below;
+- once **Z-01** is delivered, no row at all may be open;
+- the status counts below match the rows (every planned story, the merged stories as one line, the total; a stale
+  table makes the fence print the expected one).
+
+**When a story ships:** set its rows to `closed` (or `wont-fix` with the reason) with Evidence, add the story to
+**Delivered stories**, and update the counts.
+
+Delivered stories: none
+
+**Closing stories.** Q-01 phone digit rules · Q-02 provider access and scoping · Q-03 small backend fixes · Q-04 money
+correctness · **Q-05 further backend fixes** — added because Q-03 would have become too large: the backend bugs, gaps
+and Laravel-parity decisions QC and the stories left that fit no other story · F-01 … F-08 per
+`docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md` §3 (F-01 delivery men CRUD, F-02 assign/print, F-03
+receipt confirmation, F-04 accountant statement, F-05 wallet/cash ledger, F-06 Tabby, F-07 Tamara, F-08 targeted
+coupons) · Z-01 final closing story (front-end-only findings closed through a consolidated handoff, front-end
+confirmations, deferred and doc-only items). Rows already closed by a merged story name that story (S-0NN, R-0N).
+
+**Front-end findings.** A QC finding whose fix is front-end only is assigned to Z-01: the backend side is done, and
+Z-01 closes it as `wont-fix` with "front-end only, handoff FE-n delivered" once the consolidated handoff exists, or as
+`closed` when the front-end team confirms the fix. A finding marked "both" is assigned to the story that does the
+backend part. `fe-handoff` rows (FE-1, FE-23, FE-26, FE-32) close when the front-end team confirms.
+
+**Kinds.** bug · gap · design · escalation · blocked-access · fe-handoff · deferred. **Statuses.** open · closed · wont-fix.
+
+**Decisions.** The owner delegated every decision on 2026-12-09 ("take every decision by your recommendation"). The
+decisions the stories recorded for the owner are therefore closed rows (`DEC-*`), unless the decision itself leaves
+follow-up work, which is an open row in the story that will do it.
+
+## Status counts per closing story
+
+| Closing story | open | closed | wont-fix | total |
+|---|---|---|---|---|
+| Q-01 | 3 | 0 | 0 | 3 |
+| Q-02 | 6 | 0 | 0 | 6 |
+| Q-03 | 10 | 0 | 0 | 10 |
+| Q-04 | 6 | 0 | 0 | 6 |
+| Q-05 | 21 | 0 | 0 | 21 |
+| F-01 | 0 | 0 | 0 | 0 |
+| F-02 | 0 | 1 | 0 | 1 |
+| F-03 | 2 | 0 | 0 | 2 |
+| F-04 | 3 | 0 | 0 | 3 |
+| F-05 | 3 | 0 | 0 | 3 |
+| F-06 | 1 | 0 | 0 | 1 |
+| F-07 | 1 | 0 | 0 | 1 |
+| F-08 | 0 | 1 | 0 | 1 |
+| Z-01 | 77 | 2 | 0 | 79 |
+| Merged S-0NN / R-0N | 0 | 46 | 7 | 53 |
+| Total | 133 | 50 | 7 | 190 |
+
+## Register
+
+| ID | Source | Summary | Kind | Closing story | Status | Evidence |
+|---|---|---|---|---|---|---|
+| F100 | QC High (CA2) | `GET /api/v2/client/products/{id}` missing, so product details never opened in the `release` app | gap | S-055 | closed | S-055 Q2, PR #60: route in `ClientCatalogEndpoints.cs`; `AppJourneyTests.A_new_client_buys_the_store_delivers_and_the_client_rates_it`; FE-31 |
+| F114 | QC High (CA2, CA3) | Card payments and wallet top-ups trust the Tap id without verifying with Tap (= E1) | escalation | Q-04 | open | |
+| F200 | QC High (PP1) | Provider reset-password `check_code` requires 10–23 digits; 9-digit Saudi numbers refused | bug | Q-01 | open | |
+| F201 | QC High (PP1) | A client account signing in to the provider portal can complete provider registration and becomes a provider | bug | Q-02 | open | |
+| F214 | QC High (PP2) | Provider `products/{id}` looks the id up as an unscoped store listing: wrong product or another store's listing | bug | Q-02 | open | |
+| F300 | QC High (AD2, RB) | Admin portal has no role-aware UI; FE permission keys differ from the API keys (= F400, F501; FE-1 optional improvement) | gap | Z-01 | open | |
+| F301 | QC High (AD1, RB) | Home calls products/orders/withdrawals for every role, so the accountant and custom roles bounce to access denied | bug | Z-01 | open | |
+| F303 | QC High (AD6) | Accountant cannot open the Clients/Providers lists: their country/city filters need `countries.index` / `cities.index` (backend: lookups for staff) | bug | F-04 | open | |
+| F410 | QC High (AD3) | Admin Sliders screen failed: S-021 not ported (= F315) | gap | S-021 | closed | S-021 PR #59: `SliderEndpoints.cs` (v1 CRUD, V2 store/update); `SliderEndpointTests`; FE-32 |
+| F500 | QC High (AD5, AD6, AD7) | Background calls the accountant may not make (filters, Home alerts, search) answer 403 and push it to access denied | bug | F-04 | open | |
+| F101 | QC Medium (CA1) | Client e-mail login sends neither e-mail nor phone, so it always fails | bug | Z-01 | open | |
+| F104 | QC Medium (CA1) | Client phone change and contact form require 10–23 digits; 9-digit Saudi numbers refused | bug | Q-01 | open | |
+| F106 | QC Medium (CA2) | Client product list: colour/size/feature filters commented out | gap | Z-01 | open | |
+| F107 | QC Medium (CA2) | Page 2+ of a filtered product list drops the filters (`links.next` carries only `page`) | bug | Q-03 | open | |
+| F108 | QC Medium (CA3) | My Orders and Notifications never load page 2 (orders send no next link; `linkss` typo) | bug | Q-05 | open | |
+| F109 | QC Medium (CA3) | Return/Rate shown only for finished orders; FE-23 allows returns once delivered | bug | Z-01 | open | |
+| F111 | QC Medium (CA3) | No re-rating and half stars disabled (FE-24) | gap | Z-01 | open | |
+| F113 | QC Medium (CA3) | Withdrawal account number sent with display spaces, exceeds the server's 18 characters | bug | Z-01 | open | |
+| F120 | QC Medium (CA2) | Cart coupon preview accepts inactive or expired codes; refused only at checkout | design | S-041 | wont-fix | Laravel parity kept: S-041 decision 4 (PR #45), preview applies any existing code; checkout refuses it (`CheckoutEndpointTests.Refusals_come_in_Laravels_order`) |
+| F129 | QC Medium (CA3) | Top-up limits checked only after Tap has charged the card: charged but not credited | bug | Q-04 | open | |
+| F130 | QC Medium (CA3) | Provider portal has no screen to accept or reject returns (= F223) | gap | Z-01 | open | |
+| F203 | QC Medium (PP1) | A provider banned or deactivated while signed in keeps working until logout | design | Q-02 | open | |
+| F205 | QC Medium (PP1) | Provider notifications for new orders, cancellations and returns show as "Management" with no link | bug | Z-01 | open | |
+| F206 | QC Medium (PP1) | Provider cannot see their withdrawal requests, statuses or reject reasons | gap | F-05 | open | |
+| F212 | QC Medium (PP1) | Provider sign-up wants a 9-digit store phone, Profile › Store wants 10–23 digits | bug | Q-01 | open | |
+| F215 | QC Medium (PP2) | Removing a saved image on provider Edit product is not saved (the image delete route of S-034 is never called) | bug | Z-01 | open | |
+| F216 | QC Medium (PP2) | Provider product form has no colour/size/feature variants | gap | Z-01 | open | |
+| F218 | QC Medium (PP2) | `GET own_products/{id}` not limited to the owner: the edit form loads another store's product | design | Q-02 | open | |
+| F219 | QC Medium (PP2) | Orders in `exit_from_the_store` show no action buttons although the API allows the next steps | bug | Z-01 | open | |
+| F223 | QC Medium (PP2) | Provider portal has no returns list or return decision | gap | Z-01 | open | |
+| F302 | QC Medium (AD1) | Admin global search queries every group; a 403 on one group navigates to access denied | bug | Z-01 | open | |
+| F304 | QC Medium (AD1) | Accountant cannot open their own Profile: the phone-code picker needs `countries.index` (backend: lookups for staff) | bug | F-04 | open | |
+| F305 | QC Medium (AD1) | A deactivated staff member or an app token gets 403 everywhere, logout included, and is stuck | bug | Q-05 | open | |
+| F307 | QC Medium (AD2) | Permissions form offers Laravel-era route names: UI-created permissions grant nothing, editing a seeded one breaks it | bug | Q-05 | open | |
+| F310 | QC Medium (AD1) | Admin profile save requires an e-mail ending in `@letters.com`; seeded `@ewan.test` staff cannot save | design | Q-05 | open | |
+| F312 | QC Medium (AD1) | The 60-requests-per-minute limit answers 403, which looks like access denied | design | S-010 | wont-fix | Laravel parity kept: 429 answers 403 as Laravel's handler did (design §12 R2-7, S-008/S-010); the apps rely on the status. Decision recorded under the owner's 2026-12-09 delegation |
+| F402 | QC Medium (AD3) | A refused in-use delete shows an empty "Sorry!" pop-up: API sends `messages`, dialog reads `message` (= F502) | bug | Z-01 | open | |
+| F406 | QC Medium (AD4) | `min_provider_wallet` rule is `max:0`, so any positive minimum is refused | bug | Q-03 | open | |
+| F407 | QC Medium (AD4) | VAT, shipping mode/price, contact e-mail and app-store links cannot be edited from the dashboard | gap | Q-05 | open | |
+| F411 | QC Medium (AD3) | Rate titles have a backend but no admin screen | gap | Z-01 | open | |
+| F412 | QC Medium (AD3) | Deleting a main category has no in-use guard: sub-categories become main, products keep the link | bug | Q-03 | open | |
+| F415 | QC Medium (AD3) | Category flag `provider_add_product` is stored but never read | gap | Q-05 | open | |
+| F416 | QC Medium (CA3) | Client cancel dialog loads reasons without a type, so provider reasons show too | bug | Z-01 | open | |
+| F417 | QC Medium (PP2) | Provider reject dialog is free text and never offers the dashboard's provider reasons | gap | Z-01 | open | |
+| F504 | QC Medium (AD7) | Two staff accept the same withdrawal: the second gets a toast but the list does not reload (FE-26) | bug | Z-01 | open | |
+| F505 | QC Medium (AD5) | Legacy `/products` list sends `status=`, which the API ignores | bug | Z-01 | open | |
+| F507 | QC Medium (AD5) | Admin product form has no price, offer, stock, limit, features or size-guide fields | gap | Z-01 | open | |
+| F508 | QC Medium (AD5) | Removing an existing image in the admin edit form only hides it | bug | Z-01 | open | |
+| F511 | QC Medium (AD6) | `/providers/requests` calls routes .NET lacks and lists every provider | bug | Z-01 | open | |
+| F102 | QC Low (CA1) | Main-category stepper is never opened | gap | Z-01 | open | |
+| F103 | QC Low (CA1) | App and server password rules use different special characters | design | Z-01 | open | |
+| F105 | QC Low (CA1) | On a 401 the app shows Login but keeps the stored user | design | Z-01 | open | |
+| F110 | QC Low (CA3) | App checks misspelt `provider_rejected`, so Repeat Order is missing on store-rejected orders | bug | Z-01 | open | |
+| F112 | QC Low (CA1, CA3) | No unread badge and no "delete all" for notifications | gap | Z-01 | open | |
+| F115 | QC Low (CA2) | A failed or cancelled Tap payment still shows the Confirmation screen | bug | Z-01 | open | |
+| F116 | QC Low (CA2) | "Cancel the order" on the Bill screen only navigates back | design | Z-01 | open | |
+| F117 | QC Low (CA3) | Some app toasts are hard-coded in English | bug | Z-01 | open | |
+| F118 | QC Low (CA2) | Review `images` print as an object keyed "1","2"… (checked: `ClientCatalogEndpoints.RatingImages` still does), which broke the reviews screen | bug | Q-05 | open | |
+| F119 | QC Low (CA3) | Tapping a push always opens Notifications; the .NET push has no `notify_type`, so order screens do not refresh | design | Q-05 | open | |
+| F121 | QC Low (CA1) | Social login: UI commented out, route not in .NET | gap | S-026 | wont-fix | Out of scope by design: backend design §11 and review R1-12 ("social login dropped"); the app's UI is commented out |
+| F122 | QC Low (CA1) | `POST contributor/fcm_update` not in .NET (fails silently) | gap | Q-03 | open | |
+| F123 | QC Low (CA1) | Login and OTP need a push token, so the emulator must have Google Play | design | S-026 | wont-fix | Laravel parity kept: `device_token` is required on login/verify (S-026 goldens, PR #30); a test-environment note, not a defect. Decision recorded under the owner's 2026-12-09 delegation |
+| F124 | QC Low (CA1) | Guest cart badge always 0 (inverted guest-token condition) | bug | Z-01 | open | |
+| F125 | QC Low (CA2) | Free-shipping threshold shown in the cart is not applied at checkout (E-43a) | bug | Q-04 | open | |
+| F126 | QC Low (CA3) | A 0-star review gets a late server error | bug | Z-01 | open | |
+| F127 | QC Low (CA2) | A 1-character checkout note gets a late server error | bug | Z-01 | open | |
+| F128 | QC Low (CA2) | `providers/{id}` answers `user_id` 0 / `store_name` null; the app crashes on a store category without sub-category | bug | Q-05 | open | |
+| F202 | QC Low (PP1) | Staff sign-in on the provider portal shows a generic "Sign-in failed" | bug | Z-01 | open | |
+| F204 | QC Low (PP1) | Provider sign-in errors (402/403) flash the error pages | design | Z-01 | open | |
+| F207 | QC Low (PP1) | No provider notification on withdrawal accept/reject | gap | F-05 | open | |
+| F208 | QC Low (PP1) | Provider language switch saves the language being left | bug | Z-01 | open | |
+| F209 | QC Low (PP1) | Provider login takes a phone only, though the API accepts e-mail | design | Z-01 | open | |
+| F210 | QC Low (PP1) | No provider screens for delete account, notification toggle, extra phone, counters, help pages | gap | Z-01 | open | |
+| F211 | QC Low (PP1) | Provider "unread" notifications are tracked per browser | design | S-051 | wont-fix | Laravel parity kept: S-051 decision 1 (PR #55), opening the list marks every notification read; FE-27 |
+| F213 | QC Low (PP1) | "Pending changes" refusal on product edit is English-only | design | Q-05 | open | |
+| F217 | QC Low (PP2) | Provider product lists have no "view details" action and no export | gap | Z-01 | open | |
+| F220 | QC Low (PP2) | A stale second Accept says "saved, but the server reported an error" instead of not found | bug | Z-01 | open | |
+| F221 | QC Low (PP2) | Provider orders Payment filter has no Wallet option | bug | Z-01 | open | |
+| F222 | QC Low (PP2) | Order timeline marks only "pending" as done (= E8, E-45b) | design | F-03 | open | |
+| F224 | QC Low (PP2) | No provider ratings screen | gap | Z-01 | open | |
+| F225 | QC Low (PP2) | Provider reject/cancel dialogs are free text only | gap | Z-01 | open | |
+| F226 | QC Low (PP2) | Dead accept/reject buttons on the provider product page call a missing route | design | Z-01 | open | |
+| F227 | QC Low (PP2) | Provider orders list has no total: tabs show "15+", pager is previous/next only | design | Q-05 | open | |
+| F228 | QC Low (PP1) | A provider withdrawal request notifies no staff | design | F-05 | open | |
+| F229 | QC Low (PP2) | Every provider product save lands on "Pending review" | design | Z-01 | open | |
+| F306 | QC Low (AD2) | Stale help texts on the Roles page and the category delete confirmation | design | Z-01 | open | |
+| F308 | QC Low (AD2) | Raw translation keys or Arabic text in the English UI (≈ F403) | design | Q-03 | open | |
+| F309 | QC Low (AD2) | A role can never be deleted, even an unused one (Laravel's always-true check kept) | design | Q-05 | open | |
+| F311 | QC Low (AD1) | Notification show/read/delete accept any staff member's notification (FE-28 says own only) | bug | Q-02 | open | |
+| F313 | QC Low (AD1) | Error-page URLs swapped (`/402` and `/403`) | design | Z-01 | open | |
+| F314 | QC Low (AD1) | `/profile/provider` is a dead URL-only page | gap | Z-01 | open | |
+| F315 | QC Low (RB) | = F410 sliders, seen in the role matrix | gap | S-021 | closed | Same fix as F410: S-021 PR #59, `SliderEndpointTests` |
+| F316 | QC Low (AD1) | "Selected users" in Send notification lists clients only | design | Z-01 | open | |
+| F317 | QC Low (AD2) | For superadmin `get_my_permissions` answers 422 and `admin_side_bar` answers `[]` | design | Q-05 | open | |
+| F318 | QC Low (AD1) | Orders in `exit_from_the_store` are counted nowhere on Home | design | Q-05 | open | |
+| F400 | QC (AD3) | = F300, no role-aware UI (reference-data screens) | gap | Z-01 | open | |
+| F401 | QC Low (AD3) | Route permission keys differ from the API keys; cancel-reason add/edit keys swapped | design | Z-01 | open | |
+| F403 | QC Low (AD3) | English "something went wrong" text is Arabic (= F503) | bug | Q-03 | open | |
+| F404 | QC Low (AD4) | Raw translation keys as toasts (`dashboard/api.update.fail`, settings save) | bug | Q-03 | open | |
+| F405 | QC Low (AD3) | Country delete confirmation still says cities stay linked | bug | Z-01 | open | |
+| F408 | QC Low (AD3) | District form has no map/polygon area | gap | Z-01 | open | |
+| F409 | QC Low (AD3) | The form allows whole digit counts only, so FE-3's 9.5 rounding is unreachable from the UI | design | S-016 | wont-fix | Not a defect: FE-3 rounding is the backend's guard for other callers (S-016, PR #21); whole digit counts are the intended UI. Decision recorded under the owner's 2026-12-09 delegation |
+| F413 | QC Low (AD3) | Category search is `(level AND name) OR description` | bug | Q-03 | open | |
+| F414 | QC Low (AD3) | Feature search matches the whole name only | bug | Q-03 | open | |
+| F418 | QC Low (AD4) | Content lists sort by ordering only within the page | design | Z-01 | open | |
+| F419 | QC Low (CA1) | App shows Privacy under a menu item labelled "Return policy" | bug | Z-01 | open | |
+| F420 | QC Low (CA1) | App Contact Us ignores phone, WhatsApp, address and Snapchat/TikTok | gap | Z-01 | open | |
+| F421 | QC Low (AD3) | Switching a sub-category to main fails with the colour/size error | bug | Z-01 | open | |
+| F422 | QC Low (AD3) | Cities list has no country column or filter | design | Z-01 | open | |
+| F501 | QC Medium (AD5, AD6, AD7) | = F300: buttons shown to every role, refusal only after the click | gap | Z-01 | open | |
+| F502 | QC Medium (AD7) | = F402: empty delete pop-up on refused order/coupon deletes | bug | Z-01 | open | |
+| F503 | QC Low (AD7) | = F403 (orders/finance messages) | bug | Q-03 | open | |
+| F506 | QC Low (AD5) | Legacy list: a failed Verify shows a success toast; Reject has no required reason | bug | Z-01 | open | |
+| F509 | QC Low (AD5) | Edit product: colour/size options empty until a category is re-ticked | bug | Z-01 | open | |
+| F510 | QC Low (AD5) | No UI to delete a variant or add stock; dead call targets `feature/{id}/details/{id}` | gap | Z-01 | open | |
+| F512 | QC Low (AD6) | Provider page's Products tab has no search (FE-12 fix unused) | gap | Z-01 | open | |
+| F513 | QC Low (AD5) | Verify/reject success messages are English-only | design | Q-05 | open | |
+| F514 | QC Low (AD5) | Image and size-guide changes show as URL text, not thumbnails | design | Z-01 | open | |
+| F515 | QC Low (AD5, AD6, AD7) | Products-area and other backend features have no UI (stats, `products_without_paginate`, `withdrawals/{id}`, …) | gap | Z-01 | open | |
+| F516 | QC Low (AD6) | Banned clients are not marked; no ban/unban action | gap | Z-01 | open | |
+| F517 | QC Low (AD6, AD7) | Forms require fields the API treats as optional | design | Z-01 | open | |
+| F518 | QC Low (AD7) | A single date shows as an active filter on Orders, though dates filter only in pairs | design | Z-01 | open | |
+| F519 | QC Low (AD6) | Wallet transfer accepts 0 < amount < 1; the API requires at least 1 | design | Z-01 | open | |
+| E1 | Design §4 (escalation) | Verify Tap payments server-side (`is_payment`, `charge`); today captures are only flagged `needs_review` (= F114) | escalation | Q-04 | open | |
+| E2 | Design §4 (escalation) | Multi-store checkout charged/notified only the last split order | escalation | S-043 | closed | S-043 decisions 1–4 (PR #47): one checkout, wallet pays the total, every provider notified; `CheckoutEndpointTests.A_multi_store_checkout_is_one_projection_paid_once_from_the_wallet` |
+| E3 | Design §4 (escalation) | Return refund with coupon computed as coupon % of price (S-047, ported as-is) | escalation | Q-04 | open | |
+| E4 | Design §4 (escalation) | Fine-grained admin permission enforcement | escalation | R-03 | closed | R-03 PR #19: `DashboardAuthorizationTests`, `DashboardAuthorizationFilterTests`; FE-1 |
+| E5 | Design §4 (escalation) | Fixed OTP `1111` and codes returned in responses (`dev_message`, `data.code`) when SMS is off (R-08, S-026) | escalation | Q-05 | open | |
+| E6 | Design §4 (escalation) | Self-registered providers go live without admin approval | escalation | Q-02 | open | |
+| E7 | Design §4 (escalation) | Never-expiring tokens (JWT ttl null) | escalation | Q-05 | open | |
+| E8 | Design §4 (escalation); S-045 E-45b | Order-status history records only `pending`; provider steps never marked (= F222) | escalation | F-03 | open | |
+| E9 | Design §4 (escalation) | Cancelling an unpaid card order credited the wallet | escalation | S-044 | closed | S-044 decision 4 (PR #48), `OrderMoney` refunds captured money only; `ClientOrderListEndpointTests.Cancelling_returns_the_stock_and_refunds_only_what_was_captured` |
+| E-45a | S-045 verification record | Store name empty in the provider-status push body (as Laravel) | escalation | Q-05 | open | |
+| DES10-A | Design §10 A | D25 storage mechanism | design | R-05 | closed | Decided 2026-12-04; superseded by rev 4 (no coexistence); R-05 D4 (PR #61): uploads on a volume served at `/storage/*` |
+| DES10-C | Design §10 C | Production schema export for D4 | design | R-01 | wont-fix | Superseded: rev 4 §2 replaced D4 with a new schema (R-01, PR #17) and no production data is used |
+| DES10-D | Design §10 D | Does a provider mobile app exist? (39 provider routes have no caller) | design | Z-01 | closed | Decided in design §10 D: the routes are ported anyway (route-story-manifest.md); no backend work depends on the answer |
+| DES10-E | Design §10 E | Installed Flutter build versions in the stores | design | Z-01 | closed | Rev 4 §1: Ewan is not in production and has no real users; the `release` build is the target (S-055 Q2 serves its v2 alias) |
+| REV4-2 | Rev 4 §4 item 2 | Targeted coupons still wanted? | design | F-08 | closed | Answered yes by the owner 2026-12-04 (rev 4 §4); the work itself is F-08 |
+| REV4-3 | Rev 4 §4 item 3 | Print sheet: who prints? | design | F-02 | closed | Answered 2026-12-04 (rev 4 §4): the backend provides the data, the admin page prints it; the work itself is F-02 |
+| BA-01 | Rev 4 §4 item 4; design §10 B | Railway access for the dev-server deploy | blocked-access | R-05 | closed | Built behind config + runbook: `docs/deploy/README.md` "Dev server on Railway" and settings table (R-05, PR #61); the deploy itself waits only on the owner's access |
+| BA-02 | `docs/deploy/README.md` "Waiting on the owner" | Firebase service-account credentials (push) | blocked-access | R-05 | closed | Built behind config: `Laravel__FirebaseCredentials` (settings table; `HostCommands` warns when empty; push failures never fail a request, S-055 Q3) — R-05 PR #61 |
+| BA-03 | `docs/deploy/README.md` "Waiting on the owner" | OurSMS token (SMS) | blocked-access | R-05 | closed | Built behind config: `Laravel__SmsToken` / `Laravel__SmsSource` (settings table; `HostCommands` warns when empty) — R-05 PR #61 |
+| BA-04 | `docs/deploy/README.md` "Waiting on the owner" | Tap secret key: needed to verify payments server-side (E1) | blocked-access | Q-04 | open | |
+| BA-05 | Rev 4 §4 item 1 | Tabby sandbox account and keys | blocked-access | F-06 | open | |
+| BA-06 | Rev 4 §4 item 1 | Tamara sandbox account and keys | blocked-access | F-07 | open | |
+| BA-07 | `docs/STORY-LOOP.md` §7 | `AppGenesis-EG/Ewan-DotNet` org repository (second push remote) does not exist yet | blocked-access | Z-01 | open | |
+| FE-1 | `frontend-handoff/FE-1-dashboard-permissions.md` | Admin portal: hide menu items and buttons by role via `admin_side_bar` / `get_my_permissions` (= F300) | fe-handoff | Z-01 | open | |
+| FE-23 | `frontend-handoff/FE-23-returns.md` | Client app: show the return button once the order is delivered (= F109) | fe-handoff | Z-01 | open | |
+| FE-26 | `frontend-handoff/FE-26-withdrawals.md` | Admin portal: reload the withdrawals list on a 404 from `change_status` (= F504) | fe-handoff | Z-01 | open | |
+| FE-32 | `frontend-handoff/FE-32-sliders.md` | Admin portal: slider buttons check `sliders.*`; align to the backend keys `slider.*` | fe-handoff | Z-01 | open | |
+| S055-Q1 | `specs/055-full-qc/spec.md` | Flutter sign-up OTP never completed: `client/verify` without `phone_code` answered 404 | bug | S-055 | closed | PR #60: `phone_code` from `country_id` (`ClientAuthFeatures`); `deltas/S-026.json`; `AppJourneyTests.A_new_client_buys_the_store_delivers_and_the_client_rates_it` |
+| S055-Q2 | `specs/055-full-qc/spec.md` | Product details 404 on `release` builds (v2 alias missing) (= F100) | gap | S-055 | closed | PR #60: `GET /api/v2/client/products/{id}` in `ClientCatalogEndpoints.cs`; route gate demands delivered approved additions |
+| S055-Q3 | `specs/055-full-qc/spec.md` | A push failure turned a committed request into a 500 | bug | S-055 | closed | PR #60: `FcmPushNotifier` logs and counts the push as not sent; `AppJourneyTests.A_client_cancels_and_withdraws_and_the_accountant_decides_within_the_accountant_role` |
+| R05-IMG | `specs/R05-deployment/spec.md` | Uploaded images and `dashboardAssets` placeholders were not served (Laravel's nginx served them) | gap | R-05 | closed | PR #61: `StaticAssets.cs` serves `/storage/*` and `wwwroot`; `DeploymentCommandTests.Uploaded_files_and_dashboard_assets_are_served_like_nginx_did` |
+| S055-D2 | `specs/055-full-qc/spec.md` decision 4; verification record | Browser E2E of the Vue portals (`qc-playwright-runner`) deferred until a deployed environment exists | deferred | Z-01 | open | |
+| S025-I7 | `specs/025-rate-titles-reject-reasons/deep-review.md` Issue 7 | S-016…S-024 update handlers look the row up before validating (404 where Laravel answers 422) | bug | Q-05 | open | |
+| DEC-S047-6 | `specs/047-returns/verification-record.md` | Provider's return `reject_reason` is not stored (always `""`, as Laravel); FE-23 says owner decision pending | design | Q-05 | open | |
+| DEC-S053-2 | `specs/053-home-statistics/verification-record.md` | "Daily earnings" compare with the current second, so they are practically always empty | design | Q-05 | open | |
+| DEC-S021 | `specs/021-sliders/verification-record.md` | Deviations D2 (V2 without `product_ids` saves), D6 (only MySQL-refused writes become the masked 422) | design | S-021 | closed | Decided (owner delegation 2026-12-09); S-021 PR #59; FE-32 |
+| DEC-S026 | `specs/026-client-auth/spec.md` Clarifications | Decisions 1–2: login keeps the account's locale; a device token moves to the account that logged in (R-08 → E5) | design | S-026 | closed | Decided (owner delegation 2026-12-09); S-026 PR #30 |
+| DEC-S027 | `specs/027-client-account/spec.md` Clarifications | Decisions 1–2: account delete is a soft delete with devices removed; orders' address FK SET NULL | design | S-027 | closed | Decided (owner delegation 2026-12-09); S-027 PR #31 |
+| DEC-S028 | `specs/028-provider-auth/spec.md` Clarifications | Decisions 1–4: registration step derived; one store per account; seeded step 2; category sync rules | design | S-028 | closed | Decided (owner delegation 2026-12-09); S-028 PR #32 |
+| DEC-S029 | `specs/029-provider-account/spec.md` Clarifications | Decisions 1–2: null in NOT NULL columns stored as `''`/`false`; type-agnostic routes reuse the client handlers | design | S-029 | closed | Decided (owner delegation 2026-12-09); S-029 PR #33 |
+| DEC-S030 | `specs/030-staff-auth-managers/verification-record.md` | Decisions 1–6: `user_type`, superadmin `role: null`, grouped keyword filter, superadmin not assignable, phone collision 422, soft delete | design | S-030 | closed | Decided (owner delegation 2026-12-09); S-030 PR #34 |
+| DEC-S031 | `specs/031-roles-permissions/verification-record.md` | Decisions 1–4: superadmin role hidden, repeated ids link once, unique `back_route_name`, permission delete removes role links | design | S-031 | closed | Decided (owner delegation 2026-12-09); S-031 PR #35 |
+| DEC-S032 | `specs/032-permission-labels-categories/verification-record.md` | Decisions 1–2: in-use label/category deletes refused (FE-9); new ones go last | design | S-032 | closed | Decided (owner delegation 2026-12-09); S-032 PR #36; FE-9 |
+| DEC-S033 | `specs/033-dashboard-clients-providers/verification-record.md` | Decisions 1–4: route ownership moves; client update keeps location; avatar stored; soft deletes | design | S-033 | closed | Decided (owner delegation 2026-12-09); S-033 PR #37 |
+| DEC-S034 | `specs/034-provider-products/verification-record.md` | Decisions 1–5: priced variant needs `product_detail_id`; colour/size filter works; history blocks delete; own images only; route moves | design | S-034 | closed | Decided (owner delegation 2026-12-09); S-034 PR #38; FE-10 |
+| DEC-S035 | `specs/035-provider-own-products/verification-record.md` | Decisions 1–7: own-products scoping, `offer_price` update, soft delete, V1 follows V2 verification, `code`, popularity sorts | design | S-035 | closed | Decided (owner delegation 2026-12-09); S-035 PR #39; FE-11 |
+| DEC-S036 | `specs/036-dashboard-products/verification-record.md` | Decisions 1–10: grouped keyword, sort whitelist, leaf categories, 500s turned into answers, provider store/update fixes | design | S-036 | closed | Decided (owner delegation 2026-12-09); S-036 PR #40; FE-12 |
+| DEC-S037 | `specs/037-dashboard-products-v2/verification-record.md` | Decisions 1–9: V2 keyword/sort, revision merge fixes, V2 routes need product permissions | design | S-037 | closed | Decided (owner delegation 2026-12-09); S-037 PR #41; FE-13 |
+| DEC-S038 | `specs/038-product-verification/verification-record.md` | Decisions 1–7: verification needs product permissions, one-time codes redacted, `changes` fixes, push locale, Riyadh "today" | design | S-038 | closed | Decided (owner delegation 2026-12-09); S-038 PR #42; FE-14 |
+| DEC-S039 | `specs/039-client-catalogue/verification-record.md` | Decisions 1–9: empty features, category filter, search shows only active verified products, search-history privacy | design | S-039 | closed | Decided (owner delegation 2026-12-09); S-039 PR #43; FE-15 |
+| DEC-S040 | `specs/040-favourites/spec.md` Clarifications | Decisions 1–6 (favourites) | design | S-040 | closed | Decided (owner delegation 2026-12-09); S-040 PR #44; FE-16 |
+| DEC-S041 | `specs/041-carts/spec.md` Clarifications | Decisions 1–8: empty cart 200 instead of 500; own-cart deletes; Laravel's totals and preview kept | design | S-041 | closed | Decided (owner delegation 2026-12-09); S-041 PR #45; FE-17 |
+| DEC-S042 | `specs/042-coupons/spec.md` Clarifications | Decisions 1–10 (coupons) | design | S-042 | closed | Decided (owner delegation 2026-12-09); S-042 PR #46; FE-18 |
+| DEC-S043 | `specs/043-checkout/spec.md` Clarifications | Decisions 1–11 (checkout; E2 decided; E1 → Q-04, E-43a → F125) | design | S-043 | closed | Decided (owner delegation 2026-12-09); S-043 PR #47; FE-19 |
+| DEC-S044 | `specs/044-client-orders/spec.md` Clarifications | Decisions 1–9: refund only what was captured (E9) | design | S-044 | closed | Decided (owner delegation 2026-12-09); S-044 PR #48; FE-20 |
+| DEC-S045 | `specs/045-provider-orders/spec.md` Clarifications | Decisions 1–10: own orders in allowed statuses, vendor ledger on delivery, captured refunds (E-45a → Q-05, E-45b → E8) | design | S-045 | closed | Decided (owner delegation 2026-12-09); S-045 PR #49; FE-21 |
+| DEC-S046 | `specs/046-dashboard-orders/spec.md` Clarifications | Decisions 1–5: orders with money or records are not deleted; dashboard orders need staff | design | S-046 | closed | Decided (owner delegation 2026-12-09); S-046 PR #50; FE-22 |
+| DEC-S047 | `specs/047-returns/spec.md` Clarifications | Decisions 3–4: returns only after delivery; refunds from captured money with vendor ledger reversal (E3 → Q-04, decision 6 → DEC-S047-6) | design | S-047 | closed | Decided (owner delegation 2026-12-09); S-047 PR #51; FE-23 |
+| DEC-S048 | `specs/048-ratings/spec.md` Clarifications | Decisions 1, 2, 4: own lines only, one rating per line (replace), half stars and recomputed average | design | S-048 | closed | Decided (owner delegation 2026-12-09); S-048 PR #52; FE-24 |
+| DEC-S049 | `specs/049-wallets/spec.md` Clarifications | Decisions 1, 4: a gateway id credits once and is flagged; staff debits cannot overdraw (E1 → Q-04) | design | S-049 | closed | Decided (owner delegation 2026-12-09); S-049 PR #53; FE-25 |
+| DEC-S050 | `specs/050-withdrawals/spec.md` Clarifications | Decisions 2, 3, 5: unimplemented routes keep 500; decided once with a conditional debit; reject reason stored | design | S-050 | closed | Decided (owner delegation 2026-12-09); S-050 PR #54; FE-26 |
+| DEC-S051 | `specs/051-notifications/spec.md` Clarifications | Decisions 1–2 reproduced from Laravel (list marks all read; title without the request locale fails as PHP) | design | S-051 | closed | Decided (owner delegation 2026-12-09); S-051 PR #55; FE-27 |
+| DEC-S052 | `specs/052-dashboard-notifications/spec.md` Clarifications | Decision 3: `read_notification` limited to staff notifications | design | S-052 | closed | Decided (owner delegation 2026-12-09); S-052 PR #56; FE-28 |
+| DEC-S054 | `specs/054-web-routes/spec.md` Clarifications | Decision 2: the 11 dead Blade-admin web routes and `broadcasting/auth` answer 404 | design | S-054 | closed | Decided (owner delegation 2026-12-09); S-054 PR #58; FE-30 |
+| DEC-S055 | `specs/055-full-qc/verification-record.md` | Decision 1: Q1–Q3 fixed under rev 4 "fix bugs" (decision 2 → S055-D2) | design | S-055 | closed | Decided (owner delegation 2026-12-09); S-055 PR #60; FE-31 |
+| DEC-R03 | `specs/R03-roles-permissions/spec.md` | FR-002 decision: allowed iff staff, active, not banned, and superadmin or the role grants the key (with Laravel's implications) | design | R-03 | closed | Decided (owner delegation 2026-12-09); R-03 PR #19; FE-1 |
+| DEC-R05 | `specs/R05-deployment/verification-record.md` | D1–D7: migrate on start, settings refused, readiness without a route, public storage, placeholders, `Staging` on the dev server, Railway untouched | design | R-05 | closed | Decided (owner delegation 2026-12-09); R-05 PR #61; `docs/deploy/README.md` |
