@@ -14,6 +14,13 @@ namespace Ewan.Application.Features.Account;
 /// <summary><c>updateLang</c>.</summary>
 public sealed record UpdateClientLocale(long UserId, IValidationData Input, string Locale) : IRequest;
 
+/// <summary>
+/// <c>POST contributor/fcm_update</c> (approved route addition, Q-03, QC F122): the Flutter app sends its refreshed push
+/// token (<c>type</c>, <c>device_token</c>) at start-up; it is recorded as login / profile record a device
+/// (<see cref="Auth.ClientDevices"/>). Laravel had no such route, so a refreshed token waited for the next login.
+/// </summary>
+public sealed record UpdateDeviceToken(long UserId, IValidationData Input, string Locale) : IRequest;
+
 /// <summary><c>isNotification</c>: the new <c>is_allow_notification</c>.</summary>
 public sealed record ToggleClientNotifications(long UserId) : IRequest<bool>;
 
@@ -41,6 +48,7 @@ public sealed record DeleteClientAccount(long UserId) : IRequest;
 /// <summary>origin/release <c>Api/Client/User/UserController</c> and its FormRequests (S-027).</summary>
 public sealed class ClientAccountHandlers(IAppDb db, LaravelUploads uploads, IPublicDisk disk, TimeProvider clock) :
     IRequestHandler<UpdateClientLocale>,
+    IRequestHandler<UpdateDeviceToken>,
     IRequestHandler<ToggleClientNotifications, bool>,
     IRequestHandler<ClientCounts, (long Cart, long Notifications)>,
     IRequestHandler<EditClientPassword>,
@@ -55,6 +63,19 @@ public sealed class ClientAccountHandlers(IAppDb db, LaravelUploads uploads, IPu
         await LaravelValidator.ValidateAsync(request.Input, [new("locale", "required|in:ar,en")], request.Locale, cancellationToken).ConfigureAwait(false);
         var user = await UserAsync(request.UserId, cancellationToken).ConfigureAwait(false);
         user.Locale = PhpInput.Text(request.Input.Value("locale"));
+        await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+        return Unit.Value;
+    }
+
+    public async ValueTask<Unit> Handle(UpdateDeviceToken request, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        await LaravelValidator.ValidateAsync(request.Input,
+        [
+            new("device_token", "required|string|max:255"),
+            new("type", "required|in:ios,android,huawei"),
+        ], request.Locale, cancellationToken).ConfigureAwait(false);
+        await ClientDevices.FirstOrCreateAsync(db, request.UserId, request.Input, cancellationToken).ConfigureAwait(false);
         await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
         return Unit.Value;
     }

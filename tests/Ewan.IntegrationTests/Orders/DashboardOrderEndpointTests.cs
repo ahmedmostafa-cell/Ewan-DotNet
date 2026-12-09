@@ -183,7 +183,7 @@ public sealed class DashboardOrderEndpointTests(ClientAuthFixture api) : IClassF
                 top["provider"]!["number_of_orders"]!.GetValue<long>(), top["pay_type_trans"]!.GetValue<string>(), top["order_status"]!.AsArray().Count,
                 top["items"]![0]!.AsObject().ContainsKey("currency"), top["items"]![0]!.AsObject().ContainsKey("is_rated"),
                 top["price_details"]!["discount_value"]!.GetValue<double>())
-            .Should().Be((6, s.Buyer, s.S1, 2L, "api.orders.pay_type.card", 5, false, false, 0d));
+            .Should().Be((6, s.Buyer, s.S1, 2L, "Credit card", 5, false, false, 0d));
 
         Ids(await GetAsync(D + "?match_order_code=" + code + mine, admin)).Should().Equal([both[1].Id, both[0].Id], "decision 1");
         Ids(await GetAsync(D + "?provider_id=" + s.S2 + mine, admin)).Should().Equal(both[1].Id);
@@ -256,7 +256,7 @@ public sealed class DashboardOrderEndpointTests(ClientAuthFixture api) : IClassF
         {
             var (status, body) = await api.SendAsync(HttpMethod.Delete, $"{D}/{kept}", null, admin);
             (status, body["status"]!.GetValue<string>(), body["data"], body["messages"]!.GetValue<string>())
-                .Should().Be((HttpStatusCode.UnprocessableEntity, "fail", (JsonNode?)null, "لم يتم حفظ البيانات رجاء المحاولة مره أخرى"), "decision 3");
+                .Should().Be((HttpStatusCode.UnprocessableEntity, "fail", (JsonNode?)null, "The data was not saved, please try again"), "decision 3; Q-03 (F403) English line");
         }
 
         await using (var db = api.CreateContext())

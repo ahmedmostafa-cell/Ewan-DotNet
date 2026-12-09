@@ -79,7 +79,7 @@ public static class ProductVerificationEndpoints
         var outcome = await mediator.Send(new ReviewProduct(id, approve, new LaravelValidationData(http.LaravelInput()), locale.Value, reviewer.Id), http.RequestAborted);
         if (outcome.Failure is { } failure)
         {
-            return new PhpJsonResult(Php.Obj(("status", "fail"), ("data", null), ("message", failure)), StatusCodes.Status422UnprocessableEntity);
+            return new PhpJsonResult(Php.Obj(("status", "fail"), ("data", null), ("message", LaravelTranslator.Default.Get(failure, locale.Value))), StatusCodes.Status422UnprocessableEntity);
         }
 
         if (outcome.Notice is { } notice)
@@ -87,7 +87,7 @@ public static class ProductVerificationEndpoints
             await NotifyAsync(notice, approve, reviewer, Root(http), disk, push, notifications, http.RequestAborted);
         }
 
-        return new PhpJsonResult(Php.Obj(("status", "success"), ("data", null), ("message", outcome.Message)));
+        return new PhpJsonResult(Php.Obj(("status", "success"), ("data", null), ("message", LaravelTranslator.Default.Get(outcome.Message!, locale.Value))));
     }
 
     /// <summary>

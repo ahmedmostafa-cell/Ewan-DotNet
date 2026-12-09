@@ -17,7 +17,7 @@ public sealed class LocalizationTests
         T.Get("validation.required", "ar").Should().Be(":attribute مطلوب.");
         T.Get("validation.required", "fr").Should().Be("The :attribute field is required.");
         T.Get("validation.required", "").Should().Be("The :attribute field is required.");
-        T.Get("dashboard.messages.send_successfully", "en").Should().Be("dashboard.messages.send_successfully");
+        T.Get("dashboard.messages.no_such_line", "en").Should().Be("dashboard.messages.no_such_line");
         T.Get("no_group.key", "ar").Should().Be("no_group.key");
         T.Get("validation", "ar").Should().Be("validation", "an array line is not a string");
         T.GetNode("validation.attributes", "ar").Should().BeOfType<JsonObject>();

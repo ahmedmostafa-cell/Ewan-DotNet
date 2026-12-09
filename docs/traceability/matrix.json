@@ -1540,7 +1540,7 @@
       "kind": "route",
       "evidence": [
         "golden:S-022/dashboard/reads",
-        "test:CategoryEndpointTests.Dashboard_index_lists_roots_or_children_with_laravels_unparenthesised_keyword",
+        "test:CategoryEndpointTests.Dashboard_index_lists_roots_or_children_and_keeps_the_keyword_in_its_level",
         "test:CategoryEndpointTests.Dashboard_routes_need_staff_with_the_category_permission"
       ],
       "owner": "S-022",
@@ -1836,7 +1836,7 @@
       "kind": "route",
       "evidence": [
         "golden:S-024/reads",
-        "test:FeatureEndpointTests.List_searches_whole_names_and_show_prints_values",
+        "test:FeatureEndpointTests.List_searches_part_of_names_and_show_prints_values",
         "test:FeatureEndpointTests.Routes_need_staff_with_the_permission"
       ],
       "owner": "S-024",
@@ -1848,7 +1848,7 @@
       "kind": "route",
       "evidence": [
         "golden:S-024/reads",
-        "test:FeatureEndpointTests.List_searches_whole_names_and_show_prints_values",
+        "test:FeatureEndpointTests.List_searches_part_of_names_and_show_prints_values",
         "test:FeatureEndpointTests.Routes_need_staff_with_the_permission"
       ],
       "owner": "S-024",
@@ -4814,6 +4814,92 @@
         "golden:S-052/dashboard-notifications/dashboard-notifications",
         "test:ProviderAccessTests.A_staff_member_shows_reads_and_deletes_only_their_own_notifications",
         "test:DashboardNotificationEndpointTests.A_broadcast_reaches_the_chosen_audience_and_staff_notifications_are_shown_read_and_deleted"
+      ]
+    },
+    {
+      "id": "branch:Q-03:page-links-keep-the-query",
+      "kind": "branch",
+      "owner": "S-007",
+      "source": "Ewan-Laravel origin/release app/Http/Controllers/Api/Client/Product/ProductController.php:114 (paginate(16) without withQueryString; every paginate likewise)",
+      "description": "Q-03 (QC F107): every paginated list's links and meta.links keep the request query (withQueryString semantics, one declaration PageUrl); no query still prints ?page=N",
+      "evidence": [
+        "test:SmallFixesTests.Page_two_of_a_filtered_product_list_keeps_the_filters",
+        "test:PageUrlTests.Every_link_of_a_page_keeps_the_filters",
+        "test:PageUrlTests.Values_are_encoded_like_http_build_query_rfc3986"
+      ]
+    },
+    {
+      "id": "branch:Q-03:min-provider-wallet-range",
+      "kind": "branch",
+      "owner": "S-020",
+      "source": "Ewan-Laravel origin/release app/Http/Requests/Api/Dashboard/Setting/SettingRequest.php:42 (required|numeric|max:0)",
+      "description": "Q-03 (QC F406): min_provider_wallet accepts -1000000..1000000 (positive = required balance, negative = allowed debt)",
+      "evidence": [
+        "golden:S-020/dashboard-settings/validation",
+        "test:SmallFixesTests.A_positive_minimum_store_wallet_saves_and_absurd_values_are_still_refused"
+      ]
+    },
+    {
+      "id": "branch:Q-03:category-delete-in-use",
+      "kind": "branch",
+      "owner": "S-022",
+      "source": "Ewan-Laravel origin/release app/Http/Controllers/Api/Dashboard/Category/CategoryController.php:100 (destroy without checks)",
+      "description": "Q-03 (QC F412): a category with a sub-category or a product link is refused (422 status fail, messages dashboard.messages.category_in_use); an unused one is deleted",
+      "evidence": [
+        "test:SmallFixesTests.A_category_with_sub_categories_or_products_is_not_deleted"
+      ]
+    },
+    {
+      "id": "branch:Q-03:category-search-in-level",
+      "kind": "branch",
+      "owner": "S-022",
+      "source": "Ewan-Laravel origin/release app/Http/Controllers/Api/Dashboard/Category/CategoryController.php:36 ((level AND name) OR desc)",
+      "description": "Q-03 (QC F413): the category keyword applies inside the level: level AND (name OR desc)",
+      "evidence": [
+        "test:SmallFixesTests.The_sub_category_search_stays_inside_its_parent"
+      ]
+    },
+    {
+      "id": "branch:Q-03:feature-search-substring",
+      "kind": "branch",
+      "owner": "S-024",
+      "source": "Ewan-Laravel origin/release app/Http/Controllers/Api/Dashboard/Feature/FeatureController.php:21 (whereTranslationLike without %)",
+      "description": "Q-03 (QC F414): the feature keyword matches part of the name (%keyword%)",
+      "evidence": [
+        "test:SmallFixesTests.The_feature_search_matches_part_of_a_name"
+      ]
+    },
+    {
+      "id": "branch:Q-03:fcm-update-route",
+      "kind": "branch",
+      "owner": "S-027",
+      "source": "Ewan-Laravel origin/release routes/api (no contributor/fcm_update; analysis 10 FN-2; Flutter lib/config/firebase_notifications.dart:38 posts it)",
+      "description": "Q-03 (QC F122): POST /api/contributor/fcm_update (approved addition) validates device_token and type and records the token for the signed-in account; 200 {status success, data null, message ''}",
+      "evidence": [
+        "test:SmallFixesTests.The_apps_push_token_refresh_is_recorded_for_the_signed_in_account"
+      ]
+    },
+    {
+      "id": "branch:Q-03:error-texts-follow-the-language",
+      "kind": "branch",
+      "owner": "S-008",
+      "source": "Ewan-Laravel origin/release app/Exceptions/Handler.php:87,101,105 (Arabic literals in every language)",
+      "description": "Q-03 (QC F503): the handler's not-found, unauthenticated, forbidden and page-not-found texts come from api.errors.* in the request language (Arabic unchanged)",
+      "evidence": [
+        "test:SmallFixesTests.English_answers_are_english_and_arabic_answers_stay_arabic",
+        "test:LocalizationCoverageTests.Error_answers_follow_the_request_language"
+      ]
+    },
+    {
+      "id": "branch:Q-03:every-key-in-both-languages",
+      "kind": "branch",
+      "owner": "S-008",
+      "source": "Ewan-Laravel origin/release resources/lang/{ar,en} (en dashboard.messages and validation.attributes copied from Arabic; keys missing in one or both)",
+      "description": "Q-03 (QC F308, F403, F404, F213, F513): every translation key the API answers has an English line without Arabic and an Arabic line; verification and pending-change answers are keys",
+      "evidence": [
+        "test:LocalizationCoverageTests.Every_key_the_api_answers_has_an_english_and_an_arabic_line",
+        "test:LocalizationCoverageTests.The_english_file_holds_no_arabic_line",
+        "test:SmallFixesTests.English_answers_are_english_and_arabic_answers_stay_arabic"
       ]
     }
   ]

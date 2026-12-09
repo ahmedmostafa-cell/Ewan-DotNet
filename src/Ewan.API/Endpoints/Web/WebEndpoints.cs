@@ -35,7 +35,7 @@ public static class WebEndpoints
         routes.MapGet("/test", WriteTrueAsync);
         foreach (var (method, path) in Retired)
         {
-            routes.MapMethods(path, [method], () => LaravelErrors.ForStatus(StatusCodes.Status404NotFound));
+            routes.MapMethods(path, [method], (HttpContext http) => LaravelErrors.ForStatus(StatusCodes.Status404NotFound, LaravelErrors.Locale(http)));
         }
 
         return routes;

@@ -301,7 +301,7 @@ public sealed class ProviderAccessTests(ClientAuthFixture api) : IClassFixture<C
 
             (status, body) = await api.SendAsync(HttpMethod.Get, prefix + theirs, token: token);
             status.Should().Be(HttpStatusCode.NotFound);
-            (body["status"]!.GetValue<string>(), body["message"]!.GetValue<string>(), body["data"]).Should().Be(("fail", "لم يتم العثور علي بيانات", (JsonNode?)null));
+            (body["status"]!.GetValue<string>(), body["message"]!.GetValue<string>(), body["data"]).Should().Be(("fail", "No data found", (JsonNode?)null));
         }
     }
 

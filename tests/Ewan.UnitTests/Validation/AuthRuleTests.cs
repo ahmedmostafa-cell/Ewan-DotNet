@@ -27,7 +27,7 @@ public sealed class AuthRuleTests
     {
         (await Errors(new() { ["password"] = "Abcdef1!" }, ("password", "required|min:6|" + StrongPassword))).Should().BeEmpty();
         (await Errors(new() { ["password"] = "abcdefg1" }, ("password", "required|min:6|" + StrongPassword)))
-            .Should().Equal("password: The حقل كلمة المرور format is invalid.");
+            .Should().Equal("password: The password format is invalid.");
         (await Errors(new() { ["e"] = "a@b.co", ["f"] = "a@b", ["n"] = 12L, ["l"] = new List<object?> { "a@b.co" } },
                 ("e", "regex:/^\\S+@\\S+\\.\\S+$/"), ("f", "regex:/^\\S+@\\S+\\.\\S+$/"), ("n", "regex:/^\\d+$/"), ("l", "regex:/./")))
             .Should().Equal("f: The f format is invalid.", "l: The l format is invalid.");
@@ -47,7 +47,7 @@ public sealed class AuthRuleTests
         (await Errors([], ("country_id", "required_with:city_id"))).Should().BeEmpty();
         (await Errors(new() { ["city_id"] = "  " }, ("country_id", "required_with:city_id"))).Should().BeEmpty("a blank other field is not present");
         (await Errors(new() { ["city_id"] = 3L }, ("country_id", "required_with:city_id|exists:countries,id")))
-            .Should().Equal("country_id: The حقل الدولة field is required when حقل المدينة is present.");
+            .Should().Equal("country_id: The country id field is required when city id is present.");
         (await Errors(new() { ["city_id"] = 3L, ["country_id"] = 1L }, ("country_id", "required_with:city_id"))).Should().BeEmpty();
     }
 

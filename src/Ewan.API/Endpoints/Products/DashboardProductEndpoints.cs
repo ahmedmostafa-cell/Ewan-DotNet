@@ -81,7 +81,7 @@ public static class DashboardProductEndpoints
         var root = Root(http);
         return new PhpJsonResult(LaravelPaginator.ResourceCollection(
             page.Items.Select(p => (object?)SimpleProduct(page.Data, p, locale.Value, root, disk)).ToList(), page.Total, DashboardProductPage.PerPage, page.Page,
-            LaravelAuth.RequestUrl(http.Request), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
+            PageUrl.Of(http), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
     }
 
     private static async Task<IResult> All(HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk)
@@ -133,7 +133,7 @@ public static class DashboardProductEndpoints
         var root = Root(http);
         return new PhpJsonResult(LaravelPaginator.ResourceCollection(
             page.Items.Select(p => (object?)OwnProductEndpoints.SimpleProduct(page.Data, p, false, locale.Value, root, disk)).ToList(), page.Total,
-            DashboardProviderHandlers.PerPage, page.Page, LaravelAuth.RequestUrl(http.Request), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
+            DashboardProviderHandlers.PerPage, page.Page, PageUrl.Of(http), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
     }
 
     private static async Task<IResult> SaveProvider(string? provider, HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk, LaravelAuth auth)

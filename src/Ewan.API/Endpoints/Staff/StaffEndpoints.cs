@@ -88,7 +88,7 @@ public static class StaffEndpoints
             http.RequestAborted);
         return new PhpJsonResult(LaravelPaginator.ResourceCollection(
             page.Items.Select(m => (object?)Admin(m, null, locale, http, disk)).ToList(),
-            page.Total, page.PerPage, page.Page, LaravelAuth.RequestUrl(http.Request), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
+            page.Total, page.PerPage, page.Page, PageUrl.Of(http), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
     }
 
     private static async Task<IResult> WithoutPagination(HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk)

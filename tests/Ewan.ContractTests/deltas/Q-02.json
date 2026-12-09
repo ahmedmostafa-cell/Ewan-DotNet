@@ -35,8 +35,8 @@
     "step": 9,
     "path": "body:message",
     "laravel": "\"\"",
-    "dotNet": "\"لم يتم العثور علي بيانات\"",
-    "reason": "QC F218: own_products/{id} with {{pid}}, a catalogue product the new store does not own. Laravel's OwnProductsController@show used Product::findOrFail and answered any product; .NET answers only the store's own products (Q-02 decision 3) and gives the standard 404 for others.",
+    "dotNet": "\"No data found\"",
+    "reason": "QC F218: own_products/{id} with {{pid}}, a catalogue product the new store does not own. Laravel's OwnProductsController@show used Product::findOrFail and answered any product; .NET answers only the store's own products (Q-02 decision 3) and gives the standard 404 for others. (.NET text updated by Q-03: the answer is now in the request language, QC F308/F404/F503.)",
     "designRef": "rev 4 §2 (fix bugs; keep URLs, request fields and response shapes) - Q-02, FE-34"
   },
   {
@@ -95,8 +95,8 @@
     "step": 9,
     "path": "body:message",
     "laravel": "\"\"",
-    "dotNet": "\"لم يتم العثور علي بيانات\"",
-    "reason": "QC F218: own_products/{id} with {{pid}}, a catalogue product the new store does not own. Laravel's OwnProductsController@show used Product::findOrFail and answered any product; .NET answers only the store's own products (Q-02 decision 3) and gives the standard 404 for others.",
+    "dotNet": "\"No data found\"",
+    "reason": "QC F218: own_products/{id} with {{pid}}, a catalogue product the new store does not own. Laravel's OwnProductsController@show used Product::findOrFail and answered any product; .NET answers only the store's own products (Q-02 decision 3) and gives the standard 404 for others. (.NET text updated by Q-03: the answer is now in the request language, QC F308/F404/F503.)",
     "designRef": "rev 4 §2 (fix bugs; keep URLs, request fields and response shapes) - Q-02, FE-34"
   },
   {

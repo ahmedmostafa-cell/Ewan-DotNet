@@ -30,7 +30,8 @@
             "the_old_password_is_incorrect": "كلمة المرور القديمة خطأ",
             "change_number_successfully": "تم تغيير رقم الهاتف بنجاح",
             "enter valid email": "من فضلك أدخل بريد الكتروني صالح",
-            "invalid credentials": "بيانات دخول خاطئة"
+            "invalid credentials": "بيانات دخول خاطئة",
+            "phone_used_before": "رقم الجوال مستخدم من قبل"
         },
         "messages": {
             "something_went_wrong_please_try_again": "لم يتم حفظ البيانات رجاء المحاولة مره أخرى",
@@ -56,7 +57,8 @@
             "the_store_is_not_available_now": "عفواً المحل غير متاح حالياً",
             "please_try_new_password": "من فضلك قم بإضافة كلمة مرور جديدة",
             "min_charge_value": "أقل قيمة للشحن هي 1",
-            "max_charge_value": "أقصى قيمة للشحن هي :max"
+            "max_charge_value": "أقصى قيمة للشحن هي :max",
+            "product_not_available": "المنتج غير متاح"
         },
         "carts": {
             "check_the_quantity_of_the_products": "تأكد من توافر كميات المنتجات",
@@ -100,7 +102,9 @@
             "pay_type": {
                 "cash": "نقدي",
                 "card": "بطاقة اِئْتمان",
-                "wallet": "محفظة"
+                "wallet": "محفظة",
+                "tabby": "تابي",
+                "tamara": "تمارا"
             }
         },
         "coupons": {
@@ -117,11 +121,18 @@
             "new_arrival": "الأحدث",
             "most_popular": "الشائع",
             "recommended": "مقترح"
+        },
+        "errors": {
+            "page_not_found": "الصفحة غير موجودة",
+            "forbidden": "ليس لديك صلاحيات الدخول",
+            "model_not_found": "لم يتم العثور علي بيانات",
+            "unauthenticated": "قم بتسجيل الدخول أولا"
         }
     },
     "auth": {
         "failed": "بيانات الإعتماد هذه غير متطابقة مع البيانات المسجلة لدينا.",
-        "throttle": "عدد كبير من محاولات الدخول. يرجى المحاولة مرة أخرى بعد :seconds ثانية."
+        "throttle": "عدد كبير من محاولات الدخول. يرجى المحاولة مرة أخرى بعد :seconds ثانية.",
+        "password": "كلمة المرور غير صحيحة."
     },
     "dashboard": {
         "chart": {
@@ -227,7 +238,8 @@
                         "client_cancel": "تم إلغاء طلبك رقم :order_id من قبل العميل",
                         "delivered": "تم إستلام طلبك رقم :order_id",
                         "reject_return": "تم رفض طلب الإسترجاع لديك :order_id",
-                        "return_order": "هناك طلب إسترجاع على الطلب :order_id"
+                        "return_order": "هناك طلب إسترجاع على الطلب :order_id",
+                        "accept_return": "تم قبول طلب الإسترجاع لديك :order_id"
                     },
                     "body": {
                         "preparing": "وافق :provider_name علي طلبك رقم :order_id",
@@ -240,7 +252,8 @@
                         "client_cancel": "تم إلغاء طلبك رقم :order_id من قبل العميل :client_name",
                         "pending": "لديك طلب جديد :order_id من قبل العميل :client_name",
                         "reject_return": "تم رفض طلب الإسترجاع لديك :order_id",
-                        "return_order": "هناك طلب إسترجاع على الطلب :order_id"
+                        "return_order": "هناك طلب إسترجاع على الطلب :order_id",
+                        "accept_return": "تم قبول طلب الإسترجاع لديك :order_id"
                     }
                 }
             },
@@ -714,7 +727,11 @@
             "r_u_sure_to_set_user_wallet_zero": "تأكيد عميلة تصفير محفظة العميل ؟",
             "success_set_update_user_wallet_by_zero": "تم تصفير المحفظة بنجاح 👋",
             "welcome_login_msg": "أهلاً بك في لوحة تحكم :project_name",
-            "cannot_edit_verified_product_with_children": "لا يمكن تعديل منتج موثق يحتوي على منتجات فرعية"
+            "cannot_edit_verified_product_with_children": "لا يمكن تعديل منتج موثق يحتوي على منتجات فرعية",
+            "product_not_verified": "توجد منتجات لم يتم التحقق منها",
+            "delete_successfully": "تم الحذف بنجاح",
+            "this_user_not_store": "هذا المستخدم ليس متجراً",
+            "category_in_use": "لا يمكن حذف هذا القسم لأنه يحتوي على أقسام فرعية أو منتجات. انقلها أو احذفها أولاً."
         },
         "about": {
             "about": "عن المركز",
@@ -807,6 +824,22 @@
         },
         "distances": {
             "km": "كـم"
+        },
+        "verification": {
+            "changes_submitted_for_verification": "تم إرسال التعديلات للمراجعة",
+            "changes_approved": "تم اعتماد التعديلات",
+            "changes_rejected": "تم رفض التعديلات",
+            "changes_pending": "التعديلات قيد المراجعة",
+            "pending_changes_first": "لهذا المنتج تعديلات قيد المراجعة. انتظر قبولها أو رفضها قبل إجراء تعديلات جديدة.",
+            "update_verified": "تم اعتماد تحديث المنتج وتطبيقه بنجاح",
+            "product_verified": "تم التحقق من المنتج بنجاح",
+            "update_rejected": "تم رفض تحديث المنتج",
+            "product_rejected": "تم رفض المنتج",
+            "apply_failed": "تعذر التحقق من المنتج: تعذر تطبيق التعديلات على المنتج الأصلي"
+        },
+        "incorrect_password": "كلمة المرور الحالية غير صحيحة",
+        "update": {
+            "success": "تم التعديل بنجاح"
         }
     },
     "pagination": {
@@ -1124,6 +1157,46 @@
             "en.question": " dashboard.en.question",
             "en.image": " الصورة باللغة الآنجليزية",
             "en.goals": " الاهداف باللغة الآنجليزية"
+        },
+        "multiple_of": "يجب أن تكون قيمة :attribute من مضاعفات :value.",
+        "prohibited": "حقل :attribute محظور.",
+        "prohibited_if": "حقل :attribute محظور إذا كانت قيمة :other تساوي :value.",
+        "prohibited_unless": "حقل :attribute محظور ما لم تكن قيمة :other ضمن :values."
+    },
+    "app/driver": {
+        "auth": {
+            "not_registered_try_again": "لم يتم التسجيل، رجاء المحاولة مرة أخرى",
+            "personal_info_added_successfully": "تم حفظ البيانات بنجاح"
+        }
+    },
+    "dashboard/admin": {
+        "Permission": {
+            "created": "تمت إضافة الصلاحية بنجاح",
+            "updated": "تم تعديل الصلاحية بنجاح",
+            "delete": "تم حذف الصلاحية بنجاح"
+        },
+        "PermissionCategory": {
+            "created": "تمت إضافة القسم بنجاح",
+            "updated": "تم تعديل القسم بنجاح",
+            "destroy": "تم حذف القسم بنجاح"
+        },
+        "PermissionLabel": {
+            "created": "تمت إضافة المجموعة بنجاح",
+            "updated": "تم تعديل المجموعة بنجاح",
+            "destroy": "تم حذف المجموعة بنجاح"
+        },
+        "role": {
+            "created": "تمت إضافة الدور بنجاح",
+            "updated": "تم تعديل الدور بنجاح",
+            "has_users": "لا يمكن حذف هذا الدور لأنه مسند إلى مديرين"
+        }
+    },
+    "dashboard/api": {
+        "delete": {
+            "city": "تم الحذف بنجاح"
+        },
+        "update": {
+            "fail": "تعذر التعديل لأنه يتعارض مع بيانات موجودة"
         }
     }
 }

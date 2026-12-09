@@ -22,7 +22,7 @@ public static class FeatureEndpoints
             var input = http.LaravelInput();
             var page = await mediator.Send(new FeatureList(input.GetString("keyword"), LaravelPaginator.CurrentPage(input.Get("page"))), http.RequestAborted);
             var items = page.Items.Select(f => (object?)SimpleFeature(page.Catalog, f, locale.Value, Root(http), disk)).ToList();
-            return new PhpJsonResult(LaravelPaginator.ResourceCollection(items, page.Total, page.PerPage, page.Page, LaravelAuth.RequestUrl(http.Request), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
+            return new PhpJsonResult(LaravelPaginator.ResourceCollection(items, page.Total, page.PerPage, page.Page, PageUrl.Of(http), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
         });
         dashboard.MapPost("/api/dashboard/feature", (HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk) => Save(null, http, mediator, locale, disk));
         dashboard.MapPost("/api/dashboard/feature/{feature}/values", async (string feature, HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk) =>

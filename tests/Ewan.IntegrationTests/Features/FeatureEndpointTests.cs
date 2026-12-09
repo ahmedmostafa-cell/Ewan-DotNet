@@ -17,7 +17,7 @@ public sealed class FeatureEndpointTests(CountriesApiFixture api) : IClassFixtur
     private Task<string> Admin() => api.TokenForAsync(u => u.Email == "superadmin@ewan.test");
 
     [Fact]
-    public async Task List_searches_whole_names_and_show_prints_values()
+    public async Task List_searches_part_of_names_and_show_prints_values()
     {
         var token = await Admin();
         var page = await api.SendJsonAsync(HttpMethod.Get, "/api/dashboard/feature", token);
@@ -28,7 +28,7 @@ public sealed class FeatureEndpointTests(CountriesApiFixture api) : IClassFixtur
         (await api.SendJsonAsync(HttpMethod.Get, "/api/dashboard/feature?keyword=" + Uri.EscapeDataString(name), token)).Body["data"]!.AsArray()
             .Select(f => f!["name"]!.GetValue<string>()).Should().Contain(name);
         (await api.SendJsonAsync(HttpMethod.Get, "/api/dashboard/feature?keyword=" + Uri.EscapeDataString(name[..3]), token)).Body["data"]!.AsArray()
-            .Should().BeEmpty("whereTranslationLike has no wildcards");
+            .Select(f => f!["name"]!.GetValue<string>()).Should().Contain(name, "Q-03 (F414): part of the name matches (Laravel: whole name only)");
         (await api.SendJsonAsync(HttpMethod.Get, "/api/dashboard/feature?keyword=0", token)).Body["meta"]!["total"]!.GetValue<int>()
             .Should().Be(page.Body["meta"]!["total"]!.GetValue<int>(), "a falsy keyword is ignored");
 

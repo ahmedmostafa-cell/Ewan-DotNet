@@ -41,7 +41,7 @@ public static class AccessEndpoints
         var page = await mediator.Send(new RolePageQuery(LaravelPaginator.CurrentPage(http.LaravelInput().Get("page"))), http.RequestAborted);
         return new PhpJsonResult(LaravelPaginator.ResourceCollection(
             page.Items.Select(r => (object?)AccessResources.Role(r, locale.Value)).ToList(),
-            page.Total, page.PerPage, page.Page, LaravelAuth.RequestUrl(http.Request), locale.Value, Php.Obj(("message", ""), ("status", "success"))));
+            page.Total, page.PerPage, page.Page, PageUrl.Of(http), locale.Value, Php.Obj(("message", ""), ("status", "success"))));
     }
 
     private static async Task<IResult> RolesNotPaginated(HttpContext http, IMediator mediator, RequestLocale locale)
@@ -87,7 +87,7 @@ public static class AccessEndpoints
                 ("permissions", Php.List(c.Permissions.Select(p => AccessResources.Permission(p, locale.Value)))),
                 ("ar", Php.Obj(("name", c.Names.GetValueOrDefault("ar")))),
                 ("en", Php.Obj(("name", c.Names.GetValueOrDefault("en")))))).ToList(),
-            page.Total, page.PerPage, page.Page, LaravelAuth.RequestUrl(http.Request), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
+            page.Total, page.PerPage, page.Page, PageUrl.Of(http), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
     }
 
     private static async Task<IResult> PermissionsNotPaginated(HttpContext http, IMediator mediator, RequestLocale locale)

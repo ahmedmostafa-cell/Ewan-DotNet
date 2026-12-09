@@ -1,0 +1,18 @@
+# Red demo R7-feature-search-whole-name: src/Ewan.Application/Features/Categories/FeatureFeatures.cs
+# mutation: 'var pattern = "%" + request.Keyword + "%";' -> 'var pattern = request.Keyword!;'
+@@ -83,7 +83,7 @@
+         var query = db.Features.AsNoTracking().AsQueryable();
+         if (PhpInput.Truthy(request.Keyword))
+         {
+-            var pattern = "%" + request.Keyword + "%";
++            var pattern = request.Keyword!;
+             query = query.Where(f => f.Translations.Any(t => EF.Functions.Like(t.Name!, pattern)));
+         }
+ 
+## tests/Ewan.IntegrationTests (Category=Q03)
+failed Ewan.IntegrationTests.Api.SmallFixesTests.The_feature_search_matches_part_of_a_name (435ms)
+  Expected (SearchAsync(name[3..^2])) to be equal to {2L} because F414: Laravel matched the whole name only, but found empty collection.
+  total: 7
+  failed: 1
+  succeeded: 6
+  skipped: 0

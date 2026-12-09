@@ -48,7 +48,7 @@ public static class CityEndpoints
         var page = await mediator.Send(new CityPageQuery(input.GetString("keyword"), LaravelPaginator.CurrentPage(input.Get("page"))), http.RequestAborted);
         return new PhpJsonResult(LaravelPaginator.ResourceCollection(
             page.Items.Select(c => (object?)CountryResources.SimpleCity(c, locale.Value)).ToList(),
-            page.Total, page.PerPage, page.Page, LaravelAuth.RequestUrl(http.Request), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
+            page.Total, page.PerPage, page.Page, PageUrl.Of(http), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
     }
 
     private static async Task<IResult> WithoutPagination(HttpContext http, IMediator mediator, RequestLocale locale)

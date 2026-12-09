@@ -16,7 +16,7 @@ public sealed class LaravelRouteMatchMiddleware(RequestDelegate next)
         var endpoint = context.GetEndpoint();
         if (endpoint is null || (endpoint is RouteEndpoint route && !LiteralsMatch(route.RoutePattern, context.Request.Path)))
         {
-            await LaravelErrors.ForStatus(StatusCodes.Status404NotFound).ExecuteAsync(context).ConfigureAwait(false);
+            await LaravelErrors.ForStatus(StatusCodes.Status404NotFound, LaravelErrors.Locale(context)).ExecuteAsync(context).ConfigureAwait(false);
             return;
         }
 
@@ -36,7 +36,7 @@ public sealed class LaravelRouteMatchMiddleware(RequestDelegate next)
         }
 
         response.Headers.Remove("Allow");
-        await LaravelErrors.ForStatus(StatusCodes.Status405MethodNotAllowed).ExecuteAsync(context).ConfigureAwait(false);
+        await LaravelErrors.ForStatus(StatusCodes.Status405MethodNotAllowed, LaravelErrors.Locale(context)).ExecuteAsync(context).ConfigureAwait(false);
     }
 
     internal static bool LiteralsMatch(RoutePattern pattern, PathString path)

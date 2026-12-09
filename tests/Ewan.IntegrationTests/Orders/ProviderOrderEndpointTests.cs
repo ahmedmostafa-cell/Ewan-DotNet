@@ -181,7 +181,7 @@ public sealed class ProviderOrderEndpointTests(ClientAuthFixture api) : IClassFi
         var top = all["data"]![0]!;
         (top["pay_type_trans"]!.GetValue<string>(), top["client"]!["id"]!.GetValue<long>(), top["client"]!["number_of_orders"]!.GetValue<long>(),
                 top["items"]![0]!.AsObject().ContainsKey("is_rated"), top["order_status"]![0]!["status"]!.GetValue<string>())
-            .Should().Be(("api.orders.pay_type.card", s.Buyer, 0L, false, "in_progress"), "the buyer account is a provider: its orders as provider count");
+            .Should().Be(("Credit card", s.Buyer, 0L, false, "in_progress"), "the buyer account is a provider: its orders as provider count");
         all["available_status"]!.AsArray().Should().HaveCount(8);
         (await GetAsync(PO, s.Seller, "ar"))["data"]![0]!["pay_type_trans"]!.GetValue<string>().Should().NotStartWith("api.");
 

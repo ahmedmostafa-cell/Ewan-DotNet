@@ -1,0 +1,29 @@
+# Red demo R8-english-line-in-arabic: src/Ewan.Application/Localization/Lang/en.json
+# mutation: '"basket_is_empty": "The basket is empty",\n            "something_went_wrong_please_try_again": "The data was not saved, please try again",' -> '"basket_is_empty": "The basket is empty",\n            "something_went_wrong_please_try_again": "لم يتم حفظ البيانات رجاء المحاولة مره أخرى",'
+@@ -162,7 +162,7 @@
+             "no_detect_driver_yet": "No delivery driver has been assigned yet, please wait",
+             "no_provider_deliver_driver": "The order has not been handed to the delivery driver",
+             "basket_is_empty": "The basket is empty",
+-            "something_went_wrong_please_try_again": "The data was not saved, please try again",
++            "something_went_wrong_please_try_again": "لم يتم حفظ البيانات رجاء المحاولة مره أخرى",
+             "cant_restore_products_after_grace_period": "Items cannot be returned more than :period day(s) after the purchase date",
+             "cant_sell_it_ur_ad": "You cannot order your own listing",
+             "cant_buy_it_ur_ad": "You cannot make an offer on your own listing",
+## tests/Ewan.IntegrationTests (Category=Q03)
+failed Ewan.IntegrationTests.Api.SmallFixesTests.English_answers_are_english_and_arabic_answers_stay_arabic (548ms)
+  Expected (refused, failure["messages"]!.GetValue<string>()) to be equal to
+  total: 7
+  failed: 1
+  succeeded: 6
+  skipped: 0
+## tests/Ewan.UnitTests (Category=Q03)
+failed Ewan.UnitTests.Localization.LocalizationCoverageTests.Error_answers_follow_the_request_language (427ms)
+  Expected LaravelTranslator.Default.Get("dashboard.messages.something_went_wrong_please_try_again", "en") to be the same string, but they differ at index 0:
+failed Ewan.UnitTests.Localization.LocalizationCoverageTests.The_english_file_holds_no_arabic_line (22ms)
+  Expected Leaves(Files["en"], "").Select(path => path[1..]).Where(key => Own("en", key) is JsonValue line && ArabicScript().IsMatch(line.GetValue<string>())) to be empty because English answers must not borrow Arabic text (validation attribute names included), but found at least one item {"dashboard.messages.something_went_wrong_please_try_again"}.
+failed Ewan.UnitTests.Localization.LocalizationCoverageTests.Every_key_the_api_answers_has_an_english_and_an_arabic_line(key: "dashboard.messages.something_went_wrong_please_try"···) (3ms)
+  Expected ArabicScript().IsMatch(english!.GetValue<string>()) to be False because the English line of dashboard.messages.something_went_wrong_please_try_again is Arabic, but found True.
+  total: 306
+  failed: 3
+  succeeded: 303
+  skipped: 0

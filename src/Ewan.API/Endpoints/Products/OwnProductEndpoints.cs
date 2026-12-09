@@ -15,10 +15,6 @@ namespace Ewan.API.Endpoints.Products;
 /// </summary>
 public static class OwnProductEndpoints
 {
-    /// <summary>V2's answer to an update while a revision is pending (Laravel's literal, not translated).</summary>
-    internal const string PendingMessage =
-        "This product has pending changes that need to be reviewed first. Please wait for the pending changes to be approved or rejected before making new updates.";
-
     public static IEndpointRouteBuilder MapOwnProducts(this IEndpointRouteBuilder routes)
     {
         ArgumentNullException.ThrowIfNull(routes);
@@ -46,7 +42,7 @@ public static class OwnProductEndpoints
         var root = ProviderProductEndpoints.Root(http);
         return new PhpJsonResult(LaravelPaginator.ResourceCollection(
             page.Items.Select(p => (object?)SimpleProduct(page.Data, p, v2, locale.Value, root, disk)).ToList(), page.Total, OwnProductHandlers.PerPage, page.Page,
-            LaravelAuth.RequestUrl(http.Request), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
+            PageUrl.Of(http), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
     }
 
     private static async Task<IResult> Show(string own_product, HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk, LaravelAuth auth)
@@ -69,7 +65,8 @@ public static class OwnProductEndpoints
                 return new PhpJsonResult(Php.Obj(("status", "fail"), ("data", null), ("messages", LaravelTranslator.Default.Get("dashboard.messages.something_went_wrong_please_try_again", code))),
                     StatusCodes.Status422UnprocessableEntity);
             case OwnProductOutcome.PendingRevision:
-                return new PhpJsonResult(Php.Obj(("status", "error"), ("data", null), ("message", PendingMessage), ("has_pending_update", true), ("requires_action", false)),
+                // Q-03 (QC F213): Laravel's English literal in every language, now translated.
+                return new PhpJsonResult(Php.Obj(("status", "error"), ("data", null), ("message", LaravelTranslator.Default.Get("dashboard.verification.pending_changes_first", code)), ("has_pending_update", true), ("requires_action", false)),
                     StatusCodes.Status422UnprocessableEntity);
         }
 

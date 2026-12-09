@@ -1,0 +1,18 @@
+# Red demo R4-fcm-update-unmapped: src/Ewan.API/Endpoints/Account/ClientAccountEndpoints.cs
+# mutation: 'api.MapPost("/api/contributor/fcm_update", UpdateDeviceToken);' -> '_ = (Delegate)UpdateDeviceToken;'
+@@ -38,7 +38,7 @@
+         api.MapMethods("/api/client/addresses/{address}", ["PUT", "PATCH"], UpdateAddress);
+         api.MapDelete("/api/client/addresses/{address}", DeleteAddress);
+         api.MapPost("/api/client/addresses/{address_id}/is_default", SetDefault);
+-        api.MapPost("/api/contributor/fcm_update", UpdateDeviceToken);
++        _ = (Delegate)UpdateDeviceToken;
+         return routes;
+     }
+ 
+## tests/Ewan.IntegrationTests (Category=Q03)
+failed Ewan.IntegrationTests.Api.SmallFixesTests.The_apps_push_token_refresh_is_recorded_for_the_signed_in_account (641ms)
+  Expected (status, body.ToJsonString()) to be equal to
+  total: 7
+  failed: 1
+  succeeded: 6
+  skipped: 0

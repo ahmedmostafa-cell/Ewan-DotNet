@@ -38,7 +38,7 @@ public static class DashboardNotificationEndpoints
         var data = page.Items.Select(n => (object?)NotificationEndpoints.Resource(n, locale.Value, clock, dashboard: true)).ToList();
 
         // Laravel's unread_count counts the unread notifications of the page, not of the user.
-        return new PhpJsonResult(LaravelPaginator.ResourceCollection(data, page.Total, NotificationHandlers.PerPage, page.Page, LaravelAuth.RequestUrl(http.Request),
+        return new PhpJsonResult(LaravelPaginator.ResourceCollection(data, page.Total, NotificationHandlers.PerPage, page.Page, PageUrl.Of(http),
             locale.Value, Php.Obj(("status", "success"), ("message", ""), ("unread_count", (long)page.Items.Count(n => n.ReadAt is null)))));
     }
 

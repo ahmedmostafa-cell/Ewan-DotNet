@@ -154,7 +154,7 @@ public static class ProviderProductEndpoints
         var root = Root(http);
         return new PhpJsonResult(LaravelPaginator.ResourceCollection(
             page.Items.Select(l => (object?)SimpleProduct(l, locale.Value, root, disk)).ToList(), page.Total, ProviderListingHandlers.PerPage, page.Page,
-            LaravelAuth.RequestUrl(http.Request), locale.Value,
+            PageUrl.Of(http), locale.Value,
             Php.Obj(("status", "success"), ("message", LaravelTranslator.Default.Get("api.messages.deleted_successfully", locale.Value)))));
     }
 
@@ -304,7 +304,7 @@ public static class ProviderProductEndpoints
     }
 
     private static PhpJsonResult ProductCollection(ProductPage page, IEnumerable<object?> items, HttpContext http, RequestLocale locale, string message) =>
-        new(LaravelPaginator.ResourceCollection(items.ToList(), page.Total, ProductPage.PerPage, page.Page, LaravelAuth.RequestUrl(http.Request), locale.Value,
+        new(LaravelPaginator.ResourceCollection(items.ToList(), page.Total, ProductPage.PerPage, page.Page, PageUrl.Of(http), locale.Value,
             Php.Obj(("status", "success"), ("message", message))));
 
     private static PhpJsonResult Collection(IEnumerable<object?> items, string message) =>

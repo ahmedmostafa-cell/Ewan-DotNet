@@ -23,7 +23,7 @@ public sealed class CategoryEndpointTests(CountriesApiFixture api) : IClassFixtu
     }
 
     [Fact]
-    public async Task Dashboard_index_lists_roots_or_children_with_laravels_unparenthesised_keyword()
+    public async Task Dashboard_index_lists_roots_or_children_and_keeps_the_keyword_in_its_level()
     {
         var token = await Admin();
         var women = await IdOfAsync("Women's Clothing");
@@ -45,7 +45,9 @@ public sealed class CategoryEndpointTests(CountriesApiFixture api) : IClassFixtu
         }
 
         (await api.SendJsonAsync(HttpMethod.Get, "/api/dashboard/category?keyword=evening", token)).Body["data"]!.AsArray()
-            .Select(c => c!["label"]!.GetValue<string>()).Should().Equal(["Dresses"], "OR desc LIKE escapes the root condition");
+            .Should().BeEmpty("Q-03 (F413): a sub-category's description no longer escapes the main list (Laravel: OR desc LIKE)");
+        (await api.SendJsonAsync(HttpMethod.Get, $"/api/dashboard/category?category_id={women}&keyword=evening", token)).Body["data"]!.AsArray()
+            .Select(c => c!["label"]!.GetValue<string>()).Should().Equal(["Dresses"], "a description match inside the level is found");
     }
 
     [Fact]

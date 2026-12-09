@@ -15,8 +15,8 @@
     "step": 11,
     "path": "body:message",
     "laravel": "\"The given data was invalid.\"",
-    "dotNet": "\"api.auth.code_is_true\"",
-    "reason": "QC F200: provider check_code with the 9-digit Saudi phone 512800001. Laravel's CheckCodeRequest required digits_between:10,23 and refused every Saudi number, so a Saudi provider could never finish a password reset. .NET checks country_id's phone_number_limit (9 for SA), as provider sign-up does (Q-01 decision 1), and answers the success body Laravel answers for a phone it accepts (S-028 Egyptian check-code paths).",
+    "dotNet": "\"The entered code is correct\"",
+    "reason": "QC F200: provider check_code with the 9-digit Saudi phone 512800001. Laravel's CheckCodeRequest required digits_between:10,23 and refused every Saudi number, so a Saudi provider could never finish a password reset. .NET checks country_id's phone_number_limit (9 for SA), as provider sign-up does (Q-01 decision 1), and answers the success body Laravel answers for a phone it accepts (S-028 Egyptian check-code paths). (.NET text updated by Q-03: the answer is now in the request language, QC F308/F404/F503.)",
     "designRef": "rev 4 §2 (fix bugs; keep URLs, request fields and response shapes) - Q-01, FE-33"
   },
   {
@@ -75,8 +75,8 @@
     "step": 25,
     "path": "body:message",
     "laravel": "\"The given data was invalid.\"",
-    "dotNet": "\"api.auth.code_is_true\"",
-    "reason": "QC F200: provider check_code with the 9-digit Saudi phone 512800001. Laravel's CheckCodeRequest required digits_between:10,23 and refused every Saudi number, so a Saudi provider could never finish a password reset. .NET checks country_id's phone_number_limit (9 for SA), as provider sign-up does (Q-01 decision 1), and answers the success body Laravel answers for a phone it accepts (S-028 Egyptian check-code paths).",
+    "dotNet": "\"The entered code is correct\"",
+    "reason": "QC F200: provider check_code with the 9-digit Saudi phone 512800001. Laravel's CheckCodeRequest required digits_between:10,23 and refused every Saudi number, so a Saudi provider could never finish a password reset. .NET checks country_id's phone_number_limit (9 for SA), as provider sign-up does (Q-01 decision 1), and answers the success body Laravel answers for a phone it accepts (S-028 Egyptian check-code paths). (.NET text updated by Q-03: the answer is now in the request language, QC F308/F404/F503.)",
     "designRef": "rev 4 §2 (fix bugs; keep URLs, request fields and response shapes) - Q-01, FE-33"
   },
   {
@@ -165,8 +165,8 @@
     "step": 12,
     "path": "body:errors",
     "laravel": "{\n  \"store_name\": [\n    \"The اسم المتجر must be between 3 and 250 characters.\"\n  ],\n  \"city_id\": [\n    \"The selected حقل المدينة is invalid.\"\n  ],\n  \"lat\": [\n    \"The حقل الاحداثيات must be a number.\"\n  ],\n  \"is_open\": [\n    \"The selected حاله المتجر is invalid.\"\n  ],\n  \"email\": [\n    \"The email must be a valid email address.\",\n    \"The email format is invalid.\"\n  ],\n  \"phone\": [\n    \"The phone must be between 10 and 23 digits.\"\n  ],\n  \"category_id.0\": [\n    \"The selected category_id.0 is invalid.\"\n  ]\n}",
-    "dotNet": "{\n  \"store_name\": [\n    \"The اسم المتجر must be between 3 and 250 characters.\"\n  ],\n  \"city_id\": [\n    \"The selected حقل المدينة is invalid.\"\n  ],\n  \"lat\": [\n    \"The حقل الاحداثيات must be a number.\"\n  ],\n  \"is_open\": [\n    \"The selected حاله المتجر is invalid.\"\n  ],\n  \"email\": [\n    \"The email must be a valid email address.\",\n    \"The email format is invalid.\"\n  ],\n  \"phone\": [\n    \"The phone must be 9 digits.\"\n  ],\n  \"category_id.0\": [\n    \"The selected category_id.0 is invalid.\"\n  ]\n}",
-    "reason": "QC F212: provider_data store phone '123'. Laravel's UpdateProviderDataRequest required digits_between:10,23 ('must be between 10 and 23 digits'); .NET checks the digit count sign-up step 2 used for the store's phone code (966: digits:9, Q-01 decision 1), so the same refusal carries Laravel's digits message 'The phone must be 9 digits.'.",
+    "dotNet": "{\n  \"store_name\": [\n    \"The store name must be between 3 and 250 characters.\"\n  ],\n  \"city_id\": [\n    \"The selected city id is invalid.\"\n  ],\n  \"lat\": [\n    \"The lat must be a number.\"\n  ],\n  \"is_open\": [\n    \"The selected is open is invalid.\"\n  ],\n  \"email\": [\n    \"The email must be a valid email address.\",\n    \"The email format is invalid.\"\n  ],\n  \"phone\": [\n    \"The phone must be 9 digits.\"\n  ],\n  \"category_id.0\": [\n    \"The selected category_id.0 is invalid.\"\n  ]\n}",
+    "reason": "QC F212: provider_data store phone '123'. Laravel's UpdateProviderDataRequest required digits_between:10,23 ('must be between 10 and 23 digits'); .NET checks the digit count sign-up step 2 used for the store's phone code (966: digits:9, Q-01 decision 1), so the same refusal carries Laravel's digits message 'The phone must be 9 digits.'. (.NET text updated by Q-03, QC F308: English messages name the field in English.)",
     "designRef": "rev 4 §2 (fix bugs; keep URLs, request fields and response shapes) - Q-01, FE-33"
   },
   {
@@ -225,8 +225,8 @@
     "step": 1,
     "path": "body",
     "laravel": "{\n  \"message\": \"The given data was invalid.\",\n  \"errors\": {\n    \"full_name\": [\n      \"The الاسم must be between 2 and 250 characters.\"\n    ],\n    \"phone_code\": [\n      \"The selected كود الدولة  is invalid.\"\n    ],\n    \"phone\": [\n      \"The phone must be between 10 and 23 digits.\"\n    ],\n    \"email\": [\n      \"The email must be a valid email address.\"\n    ],\n    \"content\": [\n      \"The حقل المُحتوى must be between 2 and 10000 characters.\"\n    ],\n    \"user_id\": [\n      \"The selected حقل حقل المستخدم is invalid.\"\n    ]\n  }\n}",
-    "dotNet": "{\n  \"message\": \"The given data was invalid.\",\n  \"errors\": {\n    \"full_name\": [\n      \"The الاسم must be between 2 and 250 characters.\"\n    ],\n    \"phone_code\": [\n      \"The selected كود الدولة  is invalid.\"\n    ],\n    \"phone\": [\n      \"The phone must be between 8 and 23 digits.\"\n    ],\n    \"email\": [\n      \"The email must be a valid email address.\"\n    ],\n    \"content\": [\n      \"The حقل المُحتوى must be between 2 and 10000 characters.\"\n    ],\n    \"user_id\": [\n      \"The selected حقل حقل المستخدم is invalid.\"\n    ]\n  }\n}",
-    "reason": "QC F104: contact phone '١٢٣' (3 digits) is refused either way; Laravel's ContactRequest bound 10-23 refused every 9-digit Saudi number, .NET uses the 8-23 bound of the rest of the API (Q-01 decision 2), so the refusal message reads 'between 8 and 23 digits'.",
+    "dotNet": "{\n  \"message\": \"The given data was invalid.\",\n  \"errors\": {\n    \"full_name\": [\n      \"The full name must be between 2 and 250 characters.\"\n    ],\n    \"phone_code\": [\n      \"The selected phone code is invalid.\"\n    ],\n    \"phone\": [\n      \"The phone must be between 8 and 23 digits.\"\n    ],\n    \"email\": [\n      \"The email must be a valid email address.\"\n    ],\n    \"content\": [\n      \"The content must be between 2 and 10000 characters.\"\n    ],\n    \"user_id\": [\n      \"The selected user id is invalid.\"\n    ]\n  }\n}",
+    "reason": "QC F104: contact phone '١٢٣' (3 digits) is refused either way; Laravel's ContactRequest bound 10-23 refused every 9-digit Saudi number, .NET uses the 8-23 bound of the rest of the API (Q-01 decision 2), so the refusal message reads 'between 8 and 23 digits'. (.NET text updated by Q-03, QC F308: English messages name the field in English.)",
     "designRef": "rev 4 §2 (fix bugs; keep URLs, request fields and response shapes) - Q-01, FE-33"
   }
 ]

@@ -406,7 +406,7 @@ public sealed class DashboardProductEndpointTests(ClientAuthFixture api) : IClas
         (status, body) = await api.SendAsync(HttpMethod.Patch, $"{P}/{id}/details/{variant}", new JsonObject { ["quantity"] = 0 }, token);
         (status, body["errors"]!.AsObject().Select(e => e.Key).Single()).Should().Be((HttpStatusCode.UnprocessableEntity, "quantity"));
         (status, body) = await api.SendAsync(HttpMethod.Patch, $"{P}/{id}/details/{variant}", new JsonObject { ["quantity"] = "4.9" }, token);
-        (status, body["message"]!.GetValue<string>()).Should().Be((HttpStatusCode.OK, "dashboard.update.success"));
+        (status, body["message"]!.GetValue<string>()).Should().Be((HttpStatusCode.OK, "Updated successfully"));
         (await api.SendAsync(HttpMethod.Patch, $"{P}/{sold}/details/{variant}", new JsonObject { ["quantity"] = 1 }, token)).Status.Should().Be(HttpStatusCode.NotFound);
 
         string[] files;
@@ -959,7 +959,7 @@ public sealed class DashboardProductEndpointTests(ClientAuthFixture api) : IClas
         (status, body) = await api.SendAsync(HttpMethod.Post, $"{Verification}/products/{revision}/reject", new JsonObject { ["rejection_reason"] = "Wrong name" }, token);
         (status, body["message"]!.GetValue<string>()).Should().Be((HttpStatusCode.OK, "Product update has been rejected"));
         (status, body) = await api.SendAsync(HttpMethod.Post, $"{Verification}/products/{revision}/verify", new JsonObject { ["notes"] = "Fine now" }, token, "ar");
-        (status, body["message"]!.GetValue<string>(), body["data"]).Should().Be((HttpStatusCode.OK, "Product update has been verified and applied successfully", (JsonNode?)null));
+        (status, body["message"]!.GetValue<string>(), body["data"]).Should().Be((HttpStatusCode.OK, "تم اعتماد تحديث المنتج وتطبيقه بنجاح", (JsonNode?)null), "Q-03 (F513): Laravel answered the English literal in Arabic too");
         await using (var db = api.CreateContext())
         {
             var merged = await db.Products.Include(p => p.Translations).SingleAsync(p => p.Id == original, Ct);

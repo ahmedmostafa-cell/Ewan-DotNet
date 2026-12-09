@@ -96,7 +96,7 @@ public static class ColorSizeEndpoints
         var page = await mediator.Send(new ColorList(paged ? input.GetString("keyword") : null, paged ? LaravelPaginator.CurrentPage(input.Get("page")) : null), http.RequestAborted);
         var items = page.Items.Select(c => (object?)ColorSizeResources.SimpleColor(c, locale.Value, Root(http), disk)).ToList();
         return paged
-            ? new PhpJsonResult(LaravelPaginator.ResourceCollection(items, page.Total, page.PerPage, page.Page, LaravelAuth.RequestUrl(http.Request), locale.Value, Php.Obj(("status", "success"), ("message", ""))))
+            ? new PhpJsonResult(LaravelPaginator.ResourceCollection(items, page.Total, page.PerPage, page.Page, PageUrl.Of(http), locale.Value, Php.Obj(("status", "success"), ("message", ""))))
             : new PhpJsonResult(Php.Obj(("data", Php.List(items)), ("status", "success"), ("message", "")));
     }
 
@@ -106,7 +106,7 @@ public static class ColorSizeEndpoints
         var page = await mediator.Send(new SizeList(paged ? input.GetString("category_id") : null, paged ? input.GetString("keyword") : null, paged ? LaravelPaginator.CurrentPage(input.Get("page")) : null), http.RequestAborted);
         var items = page.Items.Select(s => (object?)ColorSizeResources.SimpleSize(page.Catalog, s, locale.Value, Root(http), disk)).ToList();
         return paged
-            ? new PhpJsonResult(LaravelPaginator.ResourceCollection(items, page.Total, page.PerPage, page.Page, LaravelAuth.RequestUrl(http.Request), locale.Value, Php.Obj(("status", "success"), ("message", ""))))
+            ? new PhpJsonResult(LaravelPaginator.ResourceCollection(items, page.Total, page.PerPage, page.Page, PageUrl.Of(http), locale.Value, Php.Obj(("status", "success"), ("message", ""))))
             : new PhpJsonResult(Php.Obj(("data", Php.List(items)), ("status", "success"), ("message", "")));
     }
 

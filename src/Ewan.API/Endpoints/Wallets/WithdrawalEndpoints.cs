@@ -45,7 +45,7 @@ public static class WithdrawalEndpoints
         var page = await mediator.Send(new ListWithdrawals(status, LaravelPaginator.CurrentPage(input.Get("page"))), http.RequestAborted);
         var root = ProviderProductEndpoints.Root(http);
         var data = page.Items.Select(w => (object?)Resource(w, locale.Value, root, disk)).ToList();
-        return new PhpJsonResult(LaravelPaginator.ResourceCollection(data, page.Total, WithdrawalHandlers.PerPage, page.Page, LaravelAuth.RequestUrl(http.Request), locale.Value,
+        return new PhpJsonResult(LaravelPaginator.ResourceCollection(data, page.Total, WithdrawalHandlers.PerPage, page.Page, PageUrl.Of(http), locale.Value,
             Php.Obj(("status", "success"), ("message", ""))));
     }
 

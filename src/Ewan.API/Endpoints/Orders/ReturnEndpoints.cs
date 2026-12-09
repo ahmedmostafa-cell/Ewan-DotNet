@@ -98,7 +98,7 @@ public static class ReturnEndpoints
         }
 
         return new PhpJsonResult(LaravelPaginator.ResourceCollection(data, page.Total,
-            OrderFilter.PerPage, page.Page, LaravelAuth.RequestUrl(http.Request), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
+            OrderFilter.PerPage, page.Page, PageUrl.Of(http), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
     }
 
     private static async Task<IResult> DashboardShow(string return_order, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk)

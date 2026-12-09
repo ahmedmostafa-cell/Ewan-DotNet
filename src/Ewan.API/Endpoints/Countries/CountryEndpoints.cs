@@ -45,7 +45,7 @@ public static class CountryEndpoints
         var page = await mediator.Send(new CountryPageQuery(input.GetString("keyword"), LaravelPaginator.CurrentPage(input.Get("page"))), http.RequestAborted);
         return new PhpJsonResult(LaravelPaginator.ResourceCollection(
             page.Items.Select(c => (object?)CountryResources.Simple(c, locale.Value, Root(http), disk)).ToList(),
-            page.Total, page.PerPage, page.Page, Url(http), locale.Value, Success("")));
+            page.Total, page.PerPage, page.Page, PageUrl.Of(http), locale.Value, Success("")));
     }
 
     private static async Task<IResult> WithoutPagination(HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk)
@@ -99,7 +99,4 @@ public static class CountryEndpoints
 
     /// <summary>The request root (scheme + host) Laravel's <c>asset()</c> / <c>url()</c> build on.</summary>
     private static string Root(HttpContext http) => http.Request.Scheme + "://" + http.Request.Host.ToUriComponent();
-
-    /// <summary><c>$request-&gt;url()</c>: the paginator's path.</summary>
-    private static string Url(HttpContext http) => LaravelAuth.RequestUrl(http.Request);
 }

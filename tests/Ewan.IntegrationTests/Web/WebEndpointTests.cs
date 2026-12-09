@@ -46,7 +46,7 @@ public sealed class WebEndpointTests(ClientAuthFixture api) : IClassFixture<Clie
         status.Should().Be(HttpStatusCode.NotFound);
         body.AsObject().Select(p => p.Key).Should().Equal("status", "message", "data");
         body["status"]!.GetValue<string>().Should().Be("fail");
-        body["message"]!.GetValue<string>().Should().Be("الصفحة غير موجودة");
+        body["message"]!.GetValue<string>().Should().Be("Page not found", "Q-03 (F503): English request, English text (Laravel answered Arabic in every language)");
         body["data"].Should().BeNull();
     }
 }

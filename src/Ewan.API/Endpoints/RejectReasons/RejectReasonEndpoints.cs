@@ -27,7 +27,7 @@ public static class RejectReasonEndpoints
             var input = http.LaravelInput();
             var page = await mediator.Send(new RejectReasonList(input.GetString("keyword"), LaravelPaginator.CurrentPage(input.Get("page"))), http.RequestAborted);
             return new PhpJsonResult(LaravelPaginator.ResourceCollection(Items(page, locale.Value, Root(http), disk), page.Total, page.PerPage, page.Page,
-                LaravelAuth.RequestUrl(http.Request), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
+                PageUrl.Of(http), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
         });
         dashboard.MapGet("/api/dashboard/all_reject_reason", async (HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk) =>
         {

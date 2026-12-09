@@ -121,7 +121,7 @@ public sealed class HelpEndpointTests(CountriesApiFixture api) : IClassFixture<C
             ["youtube"] = null,
         });
 
-        saved.Body["message"]!.GetValue<string>().Should().Be("app/driver.auth.personal_info_added_successfully", "no translation file: Laravel prints the key");
+        saved.Body["message"]!.GetValue<string>().Should().Be("Data saved successfully", "Q-03 (F404): Laravel printed the raw key app/driver.auth.personal_info_added_successfully");
         var data = saved.Body["data"]!.AsArray();
         data.Single(s => s!["key"]!.GetValue<string>() == "app_percentage")!["value"]!.GetValue<string>().Should().Be("9");
         data.Should().NotContain(s => s!["key"]!.GetValue<string>() == "snapchat", "settings created by this request are not listed");

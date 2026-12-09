@@ -287,9 +287,9 @@ public sealed class ProviderAuthEndpointTests(ClientAuthFixture api) : IClassFix
         }
 
         var first = await Check(pending, "8001");
-        (first["message"]!.GetValue<string>(), first["is_active"]!.GetValue<bool>()).Should().Be(("api.auth.code_is_true", false), "the en file lacks the key, so Laravel prints it raw");
+        (first["message"]!.GetValue<string>(), first["is_active"]!.GetValue<bool>()).Should().Be(("The entered code is correct", false), "Q-03 (F404): Laravel printed the raw key, the en file lacked it");
         (await Check(verified, "8002"))["is_active"]!.GetValue<bool>().Should().BeTrue();
-        (await Check(verified, "8002"))["message"]!.GetValue<string>().Should().Be("api.auth.code_is_true");
+        (await Check(verified, "8002"))["message"]!.GetValue<string>().Should().Be("The entered code is correct");
         await AccountAsync(NextPhone(), u => u.ResetCode = "8003");
         (await Check(verified, "8003"))["message"]!.GetValue<string>().Should().Be("first verify your account data");
         await AccountAsync(NextPhone(), u => (u.IsActive, u.PhoneVerifiedAt, u.VerifiedCode) = (false, null, "8004"));
