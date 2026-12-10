@@ -2,6 +2,7 @@ using System.Globalization;
 using Ewan.Application.Features.Common;
 using Ewan.Application.Features.Coupons;
 using Ewan.Application.Orders;
+using Ewan.Application.Payments;
 using Ewan.Application.Persistence;
 using Ewan.Domain.Model;
 using Microsoft.EntityFrameworkCore;
@@ -75,8 +76,8 @@ internal static class OrderMoney
             credited += amount;
             var operationKey = string.Create(CultureInfo.InvariantCulture, $"{key}:{allocation.Id}");
 
-            // F-06 decision 6: instalment money goes back to the gateway (sent by the refund worker), never to the wallet.
-            if (method == "tabby")
+            // F-06 decision 6 (Tabby, F-07 Tamara): instalment money goes back to the gateway (sent by the refund worker), never to the wallet.
+            if (InstallmentMethods.All.Contains(method))
             {
                 db.Refunds.Add(new Refund
                 {

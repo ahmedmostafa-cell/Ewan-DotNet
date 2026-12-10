@@ -4,12 +4,12 @@ using Mediator;
 
 namespace Ewan.API.Payments;
 
-/// <summary>F-06 decision 7: sends the requested Tabby refunds every <see cref="TabbyOptions.RefundInterval"/> (zero = off).</summary>
-public sealed partial class TabbyRefundWorker(IServiceScopeFactory scopes, TabbyOptions options, ILogger<TabbyRefundWorker> logger) : BackgroundService
+/// <summary>F-06 decision 7: sends the requested Tabby and Tamara refunds every <see cref="InstallmentOptions.RefundInterval"/> (zero = off).</summary>
+public sealed partial class InstallmentRefundWorker(IServiceScopeFactory scopes, InstallmentOptions options, ILogger<InstallmentRefundWorker> logger) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        if (options.RefundInterval <= TimeSpan.Zero || string.IsNullOrWhiteSpace(options.SecretKey))
+        if (options.RefundInterval <= TimeSpan.Zero)
         {
             return;
         }
@@ -20,7 +20,7 @@ public sealed partial class TabbyRefundWorker(IServiceScopeFactory scopes, Tabby
             try
             {
                 await using var scope = scopes.CreateAsyncScope();
-                var refused = await scope.ServiceProvider.GetRequiredService<IMediator>().Send(new SendTabbyRefunds(), stoppingToken).ConfigureAwait(false);
+                var refused = await scope.ServiceProvider.GetRequiredService<IMediator>().Send(new SendInstallmentRefunds(), stoppingToken).ConfigureAwait(false);
                 if (refused > 0)
                 {
                     LogRefused(logger, refused);
@@ -33,9 +33,9 @@ public sealed partial class TabbyRefundWorker(IServiceScopeFactory scopes, Tabby
         }
     }
 
-    [LoggerMessage(Level = LogLevel.Warning, Message = "Tabby refused {Count} refund(s); staff were notified")]
+    [LoggerMessage(Level = LogLevel.Warning, Message = "The instalment gateways refused {Count} refund(s); staff were notified")]
     private static partial void LogRefused(ILogger logger, int count);
 
-    [LoggerMessage(Level = LogLevel.Error, Message = "The Tabby refund run failed")]
+    [LoggerMessage(Level = LogLevel.Error, Message = "The instalment refund run failed")]
     private static partial void LogRunFailed(ILogger logger, Exception exception);
 }

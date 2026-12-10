@@ -306,7 +306,7 @@ public sealed partial class CheckoutEndpointTests
     private static async Task<int> SendRefundsAsync(WebApplicationFactory<ApiAssemblyMarker> factory)
     {
         await using var scope = factory.Services.CreateAsyncScope();
-        return await scope.ServiceProvider.GetRequiredService<IMediator>().Send(new SendTabbyRefunds(), Ct);
+        return await scope.ServiceProvider.GetRequiredService<IMediator>().Send(new SendInstallmentRefunds(), Ct);
     }
 
     private static async Task<(HttpStatusCode Status, JsonNode? Body)> WebhookAsync(WebApplicationFactory<ApiAssemblyMarker> factory, string body, string? secret)

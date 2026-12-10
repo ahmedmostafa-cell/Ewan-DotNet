@@ -34,3 +34,6 @@ Routes .NET may serve that Laravel's `route:list` does not contain. Each needs a
 | POST | `/api/client/orders/{id}/tabby` | F-06 | Rev 4 §3 F-06: a Tabby checkout session for the client's unpaid Tabby order (Q-04 scope rule; FE-44) |
 | POST | `/api/client/orders/{id}/tabby/confirm` | F-06 | Rev 4 §3 F-06: the app confirms a Tabby payment; captured only after Tabby confirms the authorization (FE-44) |
 | POST | `/api/webhooks/tabby` | F-06 | Rev 4 §3 F-06: Tabby's payment webhook (secret header; the payment is re-read from Tabby) |
+| POST | `/api/client/orders/{id}/tamara` | F-07 | Rev 4 §3 F-07: a Tamara checkout for the client's unpaid Tamara order (same flow as Tabby; FE-45) |
+| POST | `/api/client/orders/{id}/tamara/confirm` | F-07 | Rev 4 §3 F-07: the app confirms a Tamara payment; authorised and captured only after Tamara approves (FE-45) |
+| POST | `/api/webhooks/tamara` | F-07 | Rev 4 §3 F-07: Tamara's notifications (HS256-signed token; the order is re-read from Tamara) |
