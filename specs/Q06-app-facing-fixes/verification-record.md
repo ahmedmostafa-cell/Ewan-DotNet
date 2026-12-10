@@ -10,4 +10,4 @@
 | Traceability | 10 rows `branch:Q-06:*` | evidence resolves in the contract run |
 | Open points | `Category=OPEN` | 11 Q-06 rows closed, FE-38 (Z-01) and DEC-Q06 added, counts updated; fence green |
 | Format | `dotnet format Ewan.sln --verify-no-changes` | clean before push |
-| Full suite + coverage gate | CI `build-test` (CI is the gate) | see the PR |
+| Full suite + coverage gate | CI `build-test` (CI is the gate) | PR #68 run 48472381177: green on the first run (build, every test, 100% line/branch gate, format) |
