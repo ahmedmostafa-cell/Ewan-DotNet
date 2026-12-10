@@ -255,6 +255,7 @@
             "products": "Products",
             "new_orders": "New Orders",
             "accepted_orders": "Accepted Orders",
+            "exit_from_the_store_orders": "Orders That Left the Store",
             "in_the_way_orders": "Orders In The Way To Clients",
             "delivered_orders": "Delivered Orders",
             "finished_orders": "Finished Orders",

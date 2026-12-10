@@ -1,0 +1,1472 @@
+[
+  {
+    "story": "S-052",
+    "scenario": "dashboard-notifications",
+    "step": 24,
+    "path": "sideEffects[*].body.message.data.notify_type",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-052",
+    "scenario": "dashboard-notifications",
+    "step": 25,
+    "path": "body:linkss",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: the client app reads page links from `linkss` (sic); client/orders and notifications add a copy of `links` under that name.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-052",
+    "scenario": "dashboard-notifications",
+    "step": 27,
+    "path": "body:linkss",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: the client app reads page links from `linkss` (sic); client/orders and notifications add a copy of `links` under that name.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 22,
+    "path": "sideEffects[*].body.message.data.notify_type",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 22,
+    "path": "sideEffects[*].body.message.data.notify_status",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 22,
+    "path": "sideEffects[*].body.message.data.notify_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 23,
+    "path": "sideEffects[*].body.message.data.notify_type",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 23,
+    "path": "sideEffects[*].body.message.data.notify_status",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 23,
+    "path": "sideEffects[*].body.message.data.notify_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 27,
+    "path": "sideEffects[*].body.message.data.notify_type",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 27,
+    "path": "sideEffects[*].body.message.data.notify_status",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 27,
+    "path": "sideEffects[*].body.message.data.notify_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 28,
+    "path": "sideEffects[*].body.message.data.notify_type",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 28,
+    "path": "sideEffects[*].body.message.data.notify_status",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 28,
+    "path": "sideEffects[*].body.message.data.notify_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 47,
+    "path": "sideEffects[*].body.message.data.notify_type",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 47,
+    "path": "sideEffects[*].body.message.data.notify_status",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 47,
+    "path": "sideEffects[*].body.message.data.notify_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 49,
+    "path": "body:data.reject_reason",
+    "laravel": "\"\"",
+    "dotNet": "\"worn out\"",
+    "reason": "Q-06 (DEC-S047-6) decision 8: the store's rejected_reason is stored (return_items.reject_reason) and printed; Laravel validated it and dropped it.",
+    "designRef": "Q-06 decision 8 (DEC-S047-6)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 49,
+    "path": "sideEffects[*].body.message.data.notify_type",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 49,
+    "path": "sideEffects[*].body.message.data.notify_status",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 49,
+    "path": "sideEffects[*].body.message.data.notify_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 50,
+    "path": "sideEffects[*].body.message.data.notify_type",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 50,
+    "path": "sideEffects[*].body.message.data.notify_status",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 50,
+    "path": "sideEffects[*].body.message.data.notify_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 54,
+    "path": "body:data.price_details.total_price_after_returned",
+    "laravel": "114354.68",
+    "dotNet": "114348.68",
+    "reason": "Q-06 (Q04-N2) decision 11: an accepted return also credits the VAT charged on the line (order VAT % of its price), so the total after returns is lower by it. On steps 55 and 58 the value also carries Q-04's coupon-share fix (escalation E3, its former delta here), which this one supersedes.",
+    "designRef": "Q-06 decision 11 (Q04-N2)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 55,
+    "path": "body:data.price_details.total_price_after_returned",
+    "laravel": "114294.68",
+    "dotNet": "114256.68",
+    "reason": "Q-06 (Q04-N2) decision 11: an accepted return also credits the VAT charged on the line (order VAT % of its price), so the total after returns is lower by it. On steps 55 and 58 the value also carries Q-04's coupon-share fix (escalation E3, its former delta here), which this one supersedes.",
+    "designRef": "Q-06 decision 11 (Q04-N2)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 56,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 56,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 56,
+    "path": "body:linkss",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: the client app reads page links from `linkss` (sic); client/orders and notifications add a copy of `links` under that name.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 57,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 57,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 57,
+    "path": "body:linkss",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: the client app reads page links from `linkss` (sic); client/orders and notifications add a copy of `links` under that name.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 58,
+    "path": "body:data.price_details.total_price_after_returned",
+    "laravel": "114294.68",
+    "dotNet": "114256.68",
+    "reason": "Q-06 (Q04-N2) decision 11: an accepted return also credits the VAT charged on the line (order VAT % of its price), so the total after returns is lower by it. On steps 55 and 58 the value also carries Q-04's coupon-share fix (escalation E3, its former delta here), which this one supersedes.",
+    "designRef": "Q-06 decision 11 (Q04-N2)"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 23,
+    "path": "sideEffects[*].body.message.data.notify_type",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 23,
+    "path": "sideEffects[*].body.message.data.notify_status",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 23,
+    "path": "sideEffects[*].body.message.data.notify_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 24,
+    "path": "sideEffects[*].body.message.data.notify_type",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 24,
+    "path": "sideEffects[*].body.message.data.notify_status",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 24,
+    "path": "sideEffects[*].body.message.data.notify_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 27,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 27,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 28,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 28,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 30,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 30,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 31,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 31,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 32,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 32,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 33,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 33,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 34,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 34,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 35,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 35,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 36,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 36,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 37,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 37,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 38,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 38,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 39,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 39,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 60,
+    "path": "sideEffects[*].body.message.data.notify_type",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 60,
+    "path": "sideEffects[*].body.message.data.notify_status",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 60,
+    "path": "sideEffects[*].body.message.data.notify_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 62,
+    "path": "sideEffects[*].body.message.data.notify_type",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 62,
+    "path": "sideEffects[*].body.message.data.notify_status",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 62,
+    "path": "sideEffects[*].body.message.data.notify_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 63,
+    "path": "sideEffects[*].body.message.data.notify_type",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 63,
+    "path": "sideEffects[*].body.message.data.notify_status",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 63,
+    "path": "sideEffects[*].body.message.data.notify_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 64,
+    "path": "sideEffects[*].body.message.data.notify_type",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 64,
+    "path": "sideEffects[*].body.message.data.notify_status",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 64,
+    "path": "sideEffects[*].body.message.data.notify_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 65,
+    "path": "sideEffects[*].body.message.data.notify_type",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 65,
+    "path": "sideEffects[*].body.message.data.notify_status",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 65,
+    "path": "sideEffects[*].body.message.data.notify_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 67,
+    "path": "sideEffects[*].body.message.data.notify_type",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 67,
+    "path": "sideEffects[*].body.message.data.notify_status",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 67,
+    "path": "sideEffects[*].body.message.data.notify_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 68,
+    "path": "sideEffects[*].body.message.data.notify_type",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 68,
+    "path": "sideEffects[*].body.message.data.notify_status",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 68,
+    "path": "sideEffects[*].body.message.data.notify_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 69,
+    "path": "sideEffects[*].body.message.data.notify_type",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 69,
+    "path": "sideEffects[*].body.message.data.notify_status",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 69,
+    "path": "sideEffects[*].body.message.data.notify_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 70,
+    "path": "sideEffects[*].body.message.data.notify_type",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 70,
+    "path": "sideEffects[*].body.message.data.notify_status",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 70,
+    "path": "sideEffects[*].body.message.data.notify_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 71,
+    "path": "sideEffects[*].body.message.data.notify_type",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 71,
+    "path": "sideEffects[*].body.message.data.notify_status",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 71,
+    "path": "sideEffects[*].body.message.data.notify_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 73,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 73,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 74,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 74,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F227) decision 5: provider/orders adds links and meta (total, last_page) after the existing keys; Laravel printed none.",
+    "designRef": "Q-06 decision 5 (F227)"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 24,
+    "path": "sideEffects[*].body.message.data.notify_type",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 24,
+    "path": "sideEffects[*].body.message.data.notify_status",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 24,
+    "path": "sideEffects[*].body.message.data.notify_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F119) decision 3: the FCM message data carries the notification's notify_type, notify_status and notify_id (strings); Laravel built them in toFcm but sent only click_action.",
+    "designRef": "Q-06 decision 3 (F119)"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 26,
+    "path": "body:linkss",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: the client app reads page links from `linkss` (sic); client/orders and notifications add a copy of `links` under that name.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 28,
+    "path": "body:linkss",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: the client app reads page links from `linkss` (sic); client/orders and notifications add a copy of `links` under that name.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 29,
+    "path": "body:linkss",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: the client app reads page links from `linkss` (sic); client/orders and notifications add a copy of `links` under that name.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 34,
+    "path": "body:linkss",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: the client app reads page links from `linkss` (sic); client/orders and notifications add a copy of `links` under that name.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 35,
+    "path": "body:linkss",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: the client app reads page links from `linkss` (sic); client/orders and notifications add a copy of `links` under that name.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 43,
+    "path": "body:linkss",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: the client app reads page links from `linkss` (sic); client/orders and notifications add a copy of `links` under that name.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 47,
+    "path": "body:linkss",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: the client app reads page links from `linkss` (sic); client/orders and notifications add a copy of `links` under that name.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 25,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 25,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 25,
+    "path": "body:linkss",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: the client app reads page links from `linkss` (sic); client/orders and notifications add a copy of `links` under that name.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 26,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 26,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 26,
+    "path": "body:linkss",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: the client app reads page links from `linkss` (sic); client/orders and notifications add a copy of `links` under that name.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 27,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 27,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 27,
+    "path": "body:linkss",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: the client app reads page links from `linkss` (sic); client/orders and notifications add a copy of `links` under that name.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 28,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 28,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 28,
+    "path": "body:linkss",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: the client app reads page links from `linkss` (sic); client/orders and notifications add a copy of `links` under that name.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 29,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 29,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 29,
+    "path": "body:linkss",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: the client app reads page links from `linkss` (sic); client/orders and notifications add a copy of `links` under that name.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 30,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 30,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 30,
+    "path": "body:linkss",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: the client app reads page links from `linkss` (sic); client/orders and notifications add a copy of `links` under that name.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 31,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 31,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 31,
+    "path": "body:linkss",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: the client app reads page links from `linkss` (sic); client/orders and notifications add a copy of `links` under that name.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 32,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 32,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 32,
+    "path": "body:linkss",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: the client app reads page links from `linkss` (sic); client/orders and notifications add a copy of `links` under that name.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 33,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 33,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 33,
+    "path": "body:linkss",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: the client app reads page links from `linkss` (sic); client/orders and notifications add a copy of `links` under that name.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 34,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 34,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 34,
+    "path": "body:linkss",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: the client app reads page links from `linkss` (sic); client/orders and notifications add a copy of `links` under that name.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 35,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 35,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 35,
+    "path": "body:linkss",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: the client app reads page links from `linkss` (sic); client/orders and notifications add a copy of `links` under that name.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 36,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 36,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 36,
+    "path": "body:linkss",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: the client app reads page links from `linkss` (sic); client/orders and notifications add a copy of `links` under that name.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 54,
+    "path": "body:links",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 54,
+    "path": "body:meta",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: client/orders adds Laravel's paginator keys (links, meta) after data/status/message/available_status; Laravel printed none, so the app never loaded page 2.",
+    "designRef": "Q-06 decision 1 (F108)"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 54,
+    "path": "body:linkss",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Q-06 (QC F108) decision 1: the client app reads page links from `linkss` (sic); client/orders and notifications add a copy of `links` under that name.",
+    "designRef": "Q-06 decision 1 (F108)"
+  }
+]

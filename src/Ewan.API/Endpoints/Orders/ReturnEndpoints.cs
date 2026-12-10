@@ -81,7 +81,8 @@ public static class ReturnEndpoints
         var decision = await mediator.Send(new ChangeReturnStatus(item_id, new LaravelValidationData(http.LaravelInput()), user.Id, locale.Value), http.RequestAborted);
         var root = ProviderProductEndpoints.Root(http);
         var verb = decision.Line.Item.Status == "accepted" ? "accept_return" : "reject_return";
-        await NotifyClientAsync(verb, decision, user, root, disk, notifications, push, http.RequestAborted);
+        var store = await mediator.Send(new StoreNameOf(user.Id), http.RequestAborted);
+        await NotifyClientAsync(verb, decision, user, store, root, disk, notifications, push, http.RequestAborted);
         return new PhpJsonResult(Php.Obj(("status", "success"), ("data", ClientOrderEndpoints.ReturnLine(decision.Line, decision.Order, root, locale.Value, disk, false)),
             ("message", LaravelTranslator.Default.Get("dashboard.provider.order." + verb, locale.Value))));
     }
@@ -138,20 +139,21 @@ public static class ReturnEndpoints
     }
 
     /// <summary>
-    /// <c>ChangeReturnOrderStatusNotification</c> to the client: the return's id as <c>order_id</c>, an empty <c>provider_name</c> (as
-    /// S-045 decision 7), <c>notify_status</c> the line's new status and <c>notify_id</c> the line; the push in the client's locale.
+    /// <c>ChangeReturnOrderStatusNotification</c> to the client: the return's id as <c>order_id</c>, the store's name as
+    /// <c>provider_name</c> (Q-06, E-45a; Laravel printed nothing), <c>notify_status</c> the line's new status and <c>notify_id</c> the
+    /// line; the push in the client's locale.
     /// </summary>
-    private static async Task NotifyClientAsync(string verb, ReturnDecision decision, User provider, string root, IPublicDisk disk, INotificationWriter notifications,
-        IPushNotifier push, CancellationToken cancellationToken)
+    private static async Task NotifyClientAsync(string verb, ReturnDecision decision, User provider, string store, string root, IPublicDisk disk,
+        INotificationWriter notifications, IPushNotifier push, CancellationToken cancellationToken)
     {
         var item = decision.Line.Item;
         string Text(string part, string locale) => LaravelTranslator.Default.Get($"dashboard.provider.order.notifications.{part}.{verb}", locale,
-            new Dictionary<string, string> { ["order_id"] = item.ReturnId.ToString(CultureInfo.InvariantCulture), ["provider_name"] = "" });
+            new Dictionary<string, string> { ["order_id"] = item.ReturnId.ToString(CultureInfo.InvariantCulture), ["provider_name"] = store });
         PhpMap Both(string part) => Php.Obj(("ar", Text(part, "ar")), ("en", Text(part, "en")));
         var data = Php.Obj(("sender_data", Php.Obj(("id", provider.Id), ("full_name", provider.FullName), ("avatar", ClientOrderEndpoints.Avatar(provider, root, disk)))),
             ("title", Both("title")), ("body", Both("body")), ("notify_type", "provider"), ("notify_status", item.Status), ("notify_id", item.Id));
         var client = decision.Client;
         await notifications.WriteAsync(@"App\Notifications\Order\Provider\ChangeReturnOrderStatusNotification", (ulong)client.Id, PhpJson.Serialize(data), cancellationToken);
-        await push.PushAsync(Text("title", client.Locale), Text("body", client.Locale), [(ulong)client.Id], cancellationToken);
+        await push.PushAsync(Text("title", client.Locale), Text("body", client.Locale), [(ulong)client.Id], PushData.Of("provider", item.Status, item.Id), cancellationToken);
     }
 }

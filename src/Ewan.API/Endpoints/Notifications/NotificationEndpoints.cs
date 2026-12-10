@@ -36,8 +36,13 @@ public static class NotificationEndpoints
         var user = await auth.RequireUserAsync(http.RequestAborted);
         var page = await mediator.Send(new ListNotifications(user.Id, LaravelPaginator.CurrentPage(http.LaravelInput().Get("page"))), http.RequestAborted);
         var data = page.Items.Select(n => (object?)Resource(n, locale.Value, clock)).ToList();
-        return new PhpJsonResult(LaravelPaginator.ResourceCollection(data, page.Total, NotificationHandlers.PerPage, page.Page, PageUrl.Of(http),
-            locale.Value, Php.Obj(("status", "success"), ("message", ""))));
+        var body = LaravelPaginator.ResourceCollection(data, page.Total, NotificationHandlers.PerPage, page.Page, PageUrl.Of(http),
+            locale.Value, Php.Obj(("status", "success"), ("message", "")));
+
+        // Q-06 (QC F108): the client app reads the first page's next link from `linkss` (sic).
+        body.TryGet("links", out var links);
+        body.Set("linkss", links);
+        return new PhpJsonResult(body);
     }
 
     private static async Task<IResult> UnreadCount(HttpContext http, IMediator mediator, LaravelAuth auth)

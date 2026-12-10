@@ -104,11 +104,11 @@ public static class ClientCatalogEndpoints
                 ("product_details", await DetailsAsync(view.Catalog, product.Variants, http, mediator, locale, disk))));
         }
 
-        // DetailedProviderResource on the user: no store fields of its own (user_id 0, store_name null).
+        // Q-06 (QC F128): Laravel gave DetailedProviderResource a user, so user_id printed 0 and store_name null.
         return Single(Php.Obj(
             ("id", view.User.Id),
-            ("user_id", 0L),
-            ("store_name", null),
+            ("user_id", view.User.Id),
+            ("store_name", view.User.Provider?.StoreName),
             ("image", UserAvatar(view.User, root, disk)),
             ("categories", Php.List(view.Mains.Select(m => (object?)ProviderCategory(catalog, m, view.Subs.Select(s => (object?)ProviderCategory(catalog, s,
                 catalog.Children(s).Select(c => (object?)CategoryEndpoints.App(catalog, c, code, root, disk, null)), code, root, disk)), code, root, disk)))),
@@ -452,27 +452,16 @@ public static class ClientCatalogEndpoints
     private static (long Id, IReadOnlyDictionary<string, string?> Names)? Lookup(IReadOnlyDictionary<long, IReadOnlyDictionary<string, string?>> table, string? id) =>
         long.TryParse(id, NumberStyles.None, CultureInfo.InvariantCulture, out var key) && table.TryGetValue(key, out var found) ? (key, found) : null;
 
-    /// <summary><c>getImagesAttribute</c>: an array keyed from 1 (a JSON object), or an empty list.</summary>
+    /// <summary>A review's images as a list (Q-06).</summary>
     private static PhpMap ReviewImages(ReviewView review, string root, IPublicDisk disk) => RatingImages(review.Images, root, disk);
 
-    /// <summary>A rating's <c>getImagesAttribute</c> (S-039, S-048).</summary>
-    internal static PhpMap RatingImages(IReadOnlyList<RatingImage> images, string root, IPublicDisk disk)
-    {
-        if (images.Count == 0)
-        {
-            return Php.List([]);
-        }
-
-        var map = Php.Obj();
-        var index = 0;
-        foreach (var image in images)
-        {
-            map.Set((++index).ToString(CultureInfo.InvariantCulture), Php.Obj(
-                ("id", image.Id), ("image", image.File), ("url", disk.Url("images/provider_product_rates/" + image.File, root))));
-        }
-
-        return map;
-    }
+    /// <summary>
+    /// A rating's <c>getImagesAttribute</c> (S-039, S-048) as a list. Q-06 (QC F118): Laravel keyed the array from 1, so it
+    /// printed as an object the client app's reviews screen could not read.
+    /// </summary>
+    internal static PhpMap RatingImages(IReadOnlyList<RatingImage> images, string root, IPublicDisk disk) =>
+        Php.List(images.Select(image => (object?)Php.Obj(
+            ("id", image.Id), ("image", image.File), ("url", disk.Url("images/provider_product_rates/" + image.File, root)))));
 
     /// <summary>The variant's first own image (<c>productDetail-&gt;media()-&gt;take(1)</c>); none when the variant is gone.</summary>
     internal static PhpMap VariantMedia(ClientVariantView v, string root, IPublicDisk disk) =>

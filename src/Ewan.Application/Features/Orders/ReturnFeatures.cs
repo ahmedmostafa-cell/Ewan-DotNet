@@ -199,9 +199,12 @@ public sealed class ReturnHandlers(IAppDb db, ISettings settings, LaravelUploads
         var price = rejecting ? (decimal?)null : CreditedPrice(order, item.ReturnedPrice);
 
         // Only a still-pending line is decided: a decided line, or one a concurrent request decided first, is Laravel's 404.
+        // Q-06 (DEC-S047-6): the store's reason is kept (Laravel validated it and dropped it).
+        var reason = rejecting ? PhpInput.Text(body.Value("rejected_reason")) : null;
         var decided = await db.ReturnItems.Where(i => i.Id == key && i.Status == "pending").ExecuteUpdateAsync(s => s
             .SetProperty(i => i.Status, rejecting ? "rejected" : "accepted")
-            .SetProperty(i => i.AcceptedPrice, price), cancellationToken).ConfigureAwait(false);
+            .SetProperty(i => i.AcceptedPrice, price)
+            .SetProperty(i => i.RejectReason, reason), cancellationToken).ConfigureAwait(false);
         if (decided == 0)
         {
             throw new ModelNotFoundException();
@@ -227,7 +230,7 @@ public sealed class ReturnHandlers(IAppDb db, ISettings settings, LaravelUploads
     /// this store's order carried (<see cref="OrderMath.ReturnCredit"/>); the refund is further capped by the order's captured
     /// money (<see cref="OrderMoney.RefundAsync"/>). Laravel credited the coupon percentage of the price.
     /// </summary>
-    private static decimal CreditedPrice(Order order, decimal returnedPrice) => OrderMath.ReturnCredit(returnedPrice, order.ItemsTotal, order.Discount);
+    private static decimal CreditedPrice(Order order, decimal returnedPrice) => OrderMath.ReturnCredit(returnedPrice, order.ItemsTotal, order.Discount, order.VatPercentage);
 
     /// <summary>
     /// <c>acceptReturn</c>: the line's quantity goes back on sale; a card or wallet order refunds the credited price to the client's

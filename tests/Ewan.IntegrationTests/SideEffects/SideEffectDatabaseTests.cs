@@ -1,4 +1,6 @@
 using System.Net;
+using System.Text.Json.Nodes;
+using Ewan.Application.SideEffects;
 using Ewan.Domain.Model;
 using Ewan.Golden;
 using Ewan.Infrastructure.Data;
@@ -111,24 +113,52 @@ public sealed class SideEffectDatabaseTests(NewSchemaFixture db) : IClassFixture
                 : new HttpResponseMessage(fcmStatus);
         });
 
-        (await notifier.PushAsync(null, null, [(ulong)_client, (ulong)_provider, ulong.MaxValue], ct)).Should().Be(2, "one Android and one iOS device; an id beyond the schema range is ignored");
+        (await notifier.PushAsync(null, null, [(ulong)_client, (ulong)_provider, ulong.MaxValue], null, ct)).Should().Be(2, "one Android and one iOS device; an id beyond the schema range is ignored");
         requests.Where(r => r.RequestUri!.Host == "fcm.googleapis.com").Should().OnlyContain(r => r.Headers.GetValues("Authorization").Single() == "Bearer ya29.test");
 
         fcmStatus = HttpStatusCode.Unauthorized;
-        (await notifier.PushAsync("t", "b", [(ulong)_client], ct)).Should().Be(0);
-        (await Notifier(r => r.RequestUri!.Host == "oauth2.googleapis.com" ? new HttpResponseMessage { Content = new StringContent("{}") } : new HttpResponseMessage()).PushAsync("t", "b", [(ulong)_client], ct))
+        (await notifier.PushAsync("t", "b", [(ulong)_client], null, ct)).Should().Be(0);
+        (await Notifier(r => r.RequestUri!.Host == "oauth2.googleapis.com" ? new HttpResponseMessage { Content = new StringContent("{}") } : new HttpResponseMessage()).PushAsync("t", "b", [(ulong)_client], null, ct))
             .Should().Be(0, "an OAuth answer without access_token (PHP's undefined array key) is not sent, never a failed request (S-055)");
-        (await Notifier(r => r.RequestUri!.Host == "oauth2.googleapis.com" ? new HttpResponseMessage { Content = new StringContent("not json") } : new HttpResponseMessage()).PushAsync("t", "b", [(ulong)_client], ct))
+        (await Notifier(r => r.RequestUri!.Host == "oauth2.googleapis.com" ? new HttpResponseMessage { Content = new StringContent("not json") } : new HttpResponseMessage()).PushAsync("t", "b", [(ulong)_client], null, ct))
             .Should().Be(0);
-        (await Notifier(_ => throw new InvalidOperationException("no request expected"), "").PushAsync("t", "b", [(ulong)_client], ct))
+        (await Notifier(_ => throw new InvalidOperationException("no request expected"), "").PushAsync("t", "b", [(ulong)_client], null, ct))
             .Should().Be(0, "no Firebase credentials configured: nothing is sent and the caller carries on");
-        (await Notifier(r => r.RequestUri!.Host == "oauth2.googleapis.com" ? new HttpResponseMessage { Content = new StringContent("""{"access_token":"x"}""") } : throw new HttpRequestException("down")).PushAsync("t", "b", [(ulong)_client], ct))
+        (await Notifier(r => r.RequestUri!.Host == "oauth2.googleapis.com" ? new HttpResponseMessage { Content = new StringContent("""{"access_token":"x"}""") } : throw new HttpRequestException("down")).PushAsync("t", "b", [(ulong)_client], null, ct))
             .Should().Be(0, "a transport failure counts as not sent");
-        (await notifier.PushAsync("t", "b", [999_999], ct)).Should().Be(0, "users without devices");
-        await FluentActions.Awaiting(() => notifier.PushAsync("t", "b", null!, ct)).Should().ThrowAsync<ArgumentNullException>();
+        (await notifier.PushAsync("t", "b", [999_999], null, ct)).Should().Be(0, "users without devices");
+        await FluentActions.Awaiting(() => notifier.PushAsync("t", "b", null!, null, ct)).Should().ThrowAsync<ArgumentNullException>();
     }
 
     private static string Unique() => "5" + Guid.NewGuid().ToString("N")[..8];
+
+    [Fact]
+    [Trait("Category", "Q06")]
+    public async Task Q06_F119_a_push_carries_the_notification_keys_on_both_platforms()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var sent = new List<JsonNode>();
+        var notifier = Notifier(request =>
+        {
+            if (request.RequestUri!.Host == "oauth2.googleapis.com")
+            {
+                return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("""{"access_token":"ya29.test"}""") };
+            }
+
+            sent.Add(JsonNode.Parse(request.Content!.ReadAsStringAsync(ct).GetAwaiter().GetResult())!["message"]!);
+            return new HttpResponseMessage(HttpStatusCode.OK);
+        });
+
+        (await notifier.PushAsync("t", "b", [(ulong)_client, (ulong)_provider], PushData.Of("provider", "preparing", 42), ct)).Should().Be(2);
+        sent.Select(m => m["data"]?.ToJsonString()).Should().Equal(
+            """{"click_action":"FLUTTER_NOTIFICATION_CLICK","notify_type":"provider","notify_status":"preparing","notify_id":"42"}""",
+            """{"notify_type":"provider","notify_status":"preparing","notify_id":"42"}""");
+
+        // Without keys the message is Laravel's: Android carries click_action only, iOS no data.
+        sent.Clear();
+        (await notifier.PushAsync("t", "b", [(ulong)_client, (ulong)_provider], new Dictionary<string, string>(), ct)).Should().Be(2);
+        sent.Select(m => m["data"]?.ToJsonString()).Should().Equal("""{"click_action":"FLUTTER_NOTIFICATION_CLICK"}""", null);
+    }
 
     private FcmPushNotifier Notifier(Func<HttpRequestMessage, HttpResponseMessage> respond, string? credentials = null) =>
         new(db.CreateContext(), new FakeFactory(respond),

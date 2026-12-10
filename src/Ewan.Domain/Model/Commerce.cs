@@ -267,6 +267,9 @@ public class ReturnItem : Entity
 
     /// <summary>pending, accepted, rejected.</summary>
     public string Status { get; set; } = "pending";
+
+    /// <summary>The store's reason for a rejection (Laravel <c>return_order_items.reject_reason</c>, never filled; Q-06 DEC-S047-6).</summary>
+    public string? RejectReason { get; set; }
 }
 
 public class ReturnImage : Entity

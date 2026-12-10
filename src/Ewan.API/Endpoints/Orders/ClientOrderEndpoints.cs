@@ -62,15 +62,38 @@ public static class ClientOrderEndpoints
     private static async Task<IResult> Index(HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk)
     {
         var user = await auth.RequireUserAsync(http.RequestAborted);
-        var orders = await mediator.Send(new ListClientOrders(user.Id, Filter(http)), http.RequestAborted);
+        var filter = Filter(http);
+        var page = await mediator.Send(new ListClientOrders(user.Id, filter), http.RequestAborted);
         var root = ProviderProductEndpoints.Root(http);
-        string T(string key) => LaravelTranslator.Default.Get(key, locale.Value);
-        return new PhpJsonResult(Php.Obj(
-            ("data", Php.List(orders.Select(o => (object?)SimpleOrder(o, root, locale.Value, disk)))),
+        var body = Php.Obj(
+            ("data", Php.List(page.Items.Select(o => (object?)SimpleOrder(o, root, locale.Value, disk)))),
             ("status", "success"),
             ("message", ""),
-            ("available_status", Php.List(Available.Select(a => (object?)Php.Obj(
-                ("key", a.Key), ("value", T("api.orders.status." + a.Key)), ("status", Php.List(a.Statuses.Select(x => (object?)x)))))))));
+            ("available_status", AvailableStatus(locale.Value)));
+
+        // Q-06 (QC F108): Laravel printed no page links, so the app never loaded page 2; it reads `linkss` (sic).
+        return new PhpJsonResult(WithPages(body, page.Items.Count, page.Total, filter.Page, http, locale.Value, typo: true));
+    }
+
+    /// <summary>The status tabs both apps' order lists print.</summary>
+    internal static PhpMap AvailableStatus(string locale) => Php.List(Available.Select(a => (object?)Php.Obj(
+        ("key", a.Key), ("value", LaravelTranslator.Default.Get("api.orders.status." + a.Key, locale)), ("status", Php.List(a.Statuses.Select(x => (object?)x))))));
+
+    /// <summary>
+    /// Q-06 (QC F108, F227): appends Laravel's paginator <c>links</c> and <c>meta</c> to an order list Laravel printed without
+    /// them; <paramref name="typo"/> adds the <c>linkss</c> copy the client app reads.
+    /// </summary>
+    internal static PhpMap WithPages(PhpMap body, int count, long total, int page, HttpContext http, string locale, bool typo)
+    {
+        var (links, meta) = LaravelPaginator.Pages(count, total, OrderFilter.PerPage, page, PageUrl.Of(http), locale);
+        body.Set("links", links);
+        body.Set("meta", meta);
+        if (typo)
+        {
+            body.Set("linkss", links);
+        }
+
+        return body;
     }
 
     private static async Task<IResult> Show(string id, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk)
@@ -139,7 +162,7 @@ public static class ClientOrderEndpoints
             ("body", Both("body")), ("notify_type", "client"), ("notify_status", order.Status), ("notify_id", order.Id));
         await notifications.WriteAsync(@"App\Notifications\Order\Client\ChangeOrderStatusNotification", (ulong)order.ProviderUserId, PhpJson.Serialize(data),
             cancellationToken);
-        await push.PushAsync(Text("title", locale), Text("body", locale), [(ulong)order.ProviderUserId], cancellationToken);
+        await push.PushAsync(Text("title", locale), Text("body", locale), [(ulong)order.ProviderUserId], PushData.Of("client", order.Status, order.Id), cancellationToken);
     }
 
     private static async Task<IResult> Store(HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk, INotificationWriter notifications)
@@ -284,8 +307,8 @@ public static class ClientOrderEndpoints
         ("currency", LaravelTranslator.Default.Get("api.messages.EGP", locale)));
 
     /// <summary>
-    /// <c>ReturnOrderItemResource</c> (client's, or with <paramref name="rated"/> false the provider's): the provider's reason is never
-    /// stored (Laravel calls <c>rejectReturn</c> without it, decision 6), so <c>reject_reason</c> is empty.
+    /// <c>ReturnOrderItemResource</c> (client's, or with <paramref name="rated"/> false the provider's): <c>reject_reason</c> is the store's
+    /// stored reason, "" when none (Q-06, DEC-S047-6; Laravel never stored it, so it was always empty).
     /// </summary>
     internal static PhpMap ReturnLine(ClientReturnLine line, ClientOrderView view, string root, string locale, IPublicDisk disk, bool rated) => Php.Obj(
         ("id", line.Item.Id),
@@ -294,7 +317,7 @@ public static class ClientOrderEndpoints
         ("returned_price", (double)line.Item.ReturnedPrice),
         ("status", line.Item.Status),
         ("status_trans", LaravelTranslator.Default.Get("api.orders.status." + line.Item.Status, locale)),
-        ("reject_reason", ""));
+        ("reject_reason", line.Item.RejectReason ?? ""));
 
     /// <summary><c>OrderItemResource</c>: the client's adds the currency and the viewer's rating of the line; the dashboard's has neither.</summary>
     internal static PhpMap Item(ClientOrderLine line, ClientOrderView view, string root, string locale, IPublicDisk disk, bool rated, bool currency = true)

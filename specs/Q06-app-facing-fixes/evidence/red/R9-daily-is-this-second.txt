@@ -1,0 +1,18 @@
+# Red demo R9-daily-is-this-second: src/Ewan.Application/Features/Home/HomeFeatures.cs
+# mutation: 'var today = LaravelPeriods.Today(riyadhNow);' -> 'var today = (From: second, To: second.AddSeconds(1));'
+@@ -94,7 +94,7 @@
+         var week = LaravelPeriods.PreviousWeek(riyadhNow);
+         var month = LaravelPeriods.PreviousMonth(riyadhNow);
+         // Q-06 (DEC-S053-2): Laravel compared created_at with the current second, so the day's earnings were always empty.
+-        var today = LaravelPeriods.Today(riyadhNow);
++        var today = (From: second, To: second.AddSeconds(1));
+         rows.Add(new("daily", null, await EarningsAsync(today.From, today.To, cancellationToken).ConfigureAwait(false)));
+         rows.Add(new("weekly", null, await EarningsAsync(week.From, week.To, cancellationToken).ConfigureAwait(false)));
+         rows.Add(new("monthly", null, await EarningsAsync(month.From, month.To, cancellationToken).ConfigureAwait(false)));
+## tests/Ewan.IntegrationTests (Category=Q06)
+failed Ewan.IntegrationTests.Home.HomeEndpointTests.Statistics_count_users_products_orders_and_finished_earnings_like_laravel (5s 351ms)
+  Expected (Money(after, "daily") - Money(before, "daily")) to be 7M, but found 0M (difference of -7).
+  total: 12
+  failed: 1
+  succeeded: 11
+  skipped: 0

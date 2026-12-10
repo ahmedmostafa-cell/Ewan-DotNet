@@ -43,16 +43,17 @@ public static class OrderMath
     /// What an accepted return line gives back (Q-04, escalation E3): what the client paid for it — its price less its share
     /// of the order's coupon discount, the share proportional to the line's part of the order's items — never below zero.
     /// The discount counts at most the items total (the order's total floors <c>items − discount</c> at zero). Laravel
-    /// credited the coupon <em>percentage</em> of the price (a 10% coupon gave back 10%).
+    /// credited the coupon <em>percentage</em> of the price (a 10% coupon gave back 10%). Q-06 (Q04-N2): plus the VAT charged on
+    /// the line, the order's VAT percentage of its price (VAT is charged on the items before the coupon); shipping is not given back.
     /// </summary>
-    public static decimal ReturnCredit(decimal returnedPrice, decimal orderItemsTotal, decimal orderDiscount)
+    public static decimal ReturnCredit(decimal returnedPrice, decimal orderItemsTotal, decimal orderDiscount, decimal vatPercentage)
     {
-        if (orderDiscount <= 0 || orderItemsTotal <= 0)
-        {
-            return returnedPrice;
-        }
+        var paid = orderDiscount <= 0 || orderItemsTotal <= 0
+            ? returnedPrice
+            : Math.Max(Less(returnedPrice, Round(Math.Min(orderDiscount, orderItemsTotal) * returnedPrice / orderItemsTotal)), 0m);
+        var vat = Round(vatPercentage * returnedPrice / 100m);
 
-        var share = Round(Math.Min(orderDiscount, orderItemsTotal) * returnedPrice / orderItemsTotal);
-        return Math.Max(Less(returnedPrice, share), 0m);
+        // Added only when there is some: 0 + 0.00 would print "0.00" where the credit printed "0".
+        return vat == 0 ? paid : paid + vat;
     }
 }

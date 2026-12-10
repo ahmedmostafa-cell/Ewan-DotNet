@@ -24,23 +24,23 @@ public sealed class MoneyCorrectnessTests
 
     [Fact]
     public void A_line_without_a_coupon_gives_back_its_price() =>
-        OrderMath.ReturnCredit(returnedPrice: 50m, orderItemsTotal: 200m, orderDiscount: 0m).Should().Be(50m);
+        OrderMath.ReturnCredit(returnedPrice: 50m, orderItemsTotal: 200m, orderDiscount: 0m, vatPercentage: 0m).Should().Be(50m);
 
     [Fact]
     public void A_percentage_coupon_gives_back_the_price_less_the_lines_share_of_the_discount()
     {
         // Items 200, a 10% coupon = 20 off. Returning a 50 line: 50 − 20 × 50/200 = 45 (Laravel gave back 10% of 50 = 5).
-        OrderMath.ReturnCredit(50m, 200m, 20m).Should().Be(45m);
+        OrderMath.ReturnCredit(50m, 200m, 20m, 0m).Should().Be(45m);
 
         // The whole order back: exactly what the items cost after the coupon.
-        OrderMath.ReturnCredit(200m, 200m, 20m).Should().Be(180m);
+        OrderMath.ReturnCredit(200m, 200m, 20m, 0m).Should().Be(180m);
     }
 
     [Fact]
     public void A_value_coupon_is_shared_by_the_lines_in_proportion_to_their_price()
     {
         // Items 120 (60 + 40 + 20), 30 off: the shares are 15, 10, 5 and the three lines give back 45 + 30 + 15 = 90 = 120 − 30.
-        var credits = Lines.Select(price => OrderMath.ReturnCredit(price, 120m, 30m)).ToList();
+        var credits = Lines.Select(price => OrderMath.ReturnCredit(price, 120m, 30m, 0m)).ToList();
 
         credits.Should().Equal(45m, 30m, 15m);
         credits.Sum().Should().Be(90m);
@@ -50,32 +50,32 @@ public sealed class MoneyCorrectnessTests
     public void Shares_round_to_the_cent_half_away_from_zero()
     {
         // Items 30 (three lines of 10), 10 off: each share is 3.333… → 3.33, so each line gives back 6.67.
-        OrderMath.ReturnCredit(10m, 30m, 10m).Should().Be(6.67m);
+        OrderMath.ReturnCredit(10m, 30m, 10m, 0m).Should().Be(6.67m);
 
         // 0.125 rounds up to 0.13: 1 − 0.13 = 0.87.
-        OrderMath.ReturnCredit(1m, 8m, 1m).Should().Be(0.87m);
+        OrderMath.ReturnCredit(1m, 8m, 1m, 0m).Should().Be(0.87m);
     }
 
     [Fact]
     public void A_coupon_larger_than_the_items_gives_back_nothing_and_never_less_than_nothing()
     {
         // Items 40 with 60 off: the client paid 0 for the items (the order floors them at zero), so a return gives back 0.
-        OrderMath.ReturnCredit(40m, 40m, 60m).Should().Be(0m);
-        OrderMath.ReturnCredit(10m, 40m, 60m).Should().Be(0m);
+        OrderMath.ReturnCredit(40m, 40m, 60m, 0m).Should().Be(0m);
+        OrderMath.ReturnCredit(10m, 40m, 60m, 0m).Should().Be(0m);
     }
 
     [Fact]
     public void A_free_order_gives_back_its_price_unchanged()
     {
-        OrderMath.ReturnCredit(0m, 0m, 5m).Should().Be(0m);
-        OrderMath.ReturnCredit(12.5m, 100m, -1m).Should().Be(12.5m, "a negative discount is not a discount");
+        OrderMath.ReturnCredit(0m, 0m, 5m, 0m).Should().Be(0m);
+        OrderMath.ReturnCredit(12.5m, 100m, -1m, 0m).Should().Be(12.5m, "a negative discount is not a discount");
     }
 
     [Fact]
     public void An_equal_share_leaves_a_plain_zero()
     {
         // 150.50 − 150.5 is −0 in .NET decimals; the credit prints 0.
-        OrderMath.ReturnCredit(150.50m, 150.5m, 150.5m).ToString(System.Globalization.CultureInfo.InvariantCulture).Should().Be("0");
+        OrderMath.ReturnCredit(150.50m, 150.5m, 150.5m, 0m).ToString(System.Globalization.CultureInfo.InvariantCulture).Should().Be("0");
     }
 
     [Theory]

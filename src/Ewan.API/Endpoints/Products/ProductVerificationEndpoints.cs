@@ -107,7 +107,8 @@ public static class ProductVerificationEndpoints
                 ? ("Your product update has been approved and applied successfully.", "تم قبول تحديث منتجك وتطبيقه بنجاح.")
                 : ("Your product has been verified and is now live.", "تم التحقق من منتجك وهو الآن متاح.");
         var arabic = notice.ProviderLocale == "ar";
-        await push.PushAsync(arabic ? titleAr : titleEn, arabic ? bodyAr : bodyEn, [(ulong)notice.ProviderUserId], cancellationToken);
+        await push.PushAsync(arabic ? titleAr : titleEn, arabic ? bodyAr : bodyEn, [(ulong)notice.ProviderUserId],
+            PushData.Of("product_verification", approve ? "approved" : "rejected", notice.ProductId), cancellationToken);
 
         var data = Php.Obj(
             ("sender_data", Php.Obj(("id", reviewer.Id), ("full_name", reviewer.FullName), ("avatar", Avatar(reviewer, root, disk)))),

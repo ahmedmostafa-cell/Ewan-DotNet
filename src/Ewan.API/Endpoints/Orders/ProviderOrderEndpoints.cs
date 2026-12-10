@@ -41,15 +41,17 @@ public static class ProviderOrderEndpoints
     private static async Task<IResult> Index(HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk)
     {
         var user = await auth.RequireUserAsync(http.RequestAborted);
-        var orders = await mediator.Send(new ListProviderOrders(user.Id, ClientOrderEndpoints.Filter(http)), http.RequestAborted);
+        var filter = ClientOrderEndpoints.Filter(http);
+        var page = await mediator.Send(new ListProviderOrders(user.Id, filter), http.RequestAborted);
         var root = ProviderProductEndpoints.Root(http);
-        string T(string key) => LaravelTranslator.Default.Get(key, locale.Value);
-        return new PhpJsonResult(Php.Obj(
-            ("data", Php.List(orders.Select(o => (object?)ClientOrderEndpoints.Order(o.Order, root, locale.Value, disk, o)))),
+        var body = Php.Obj(
+            ("data", Php.List(page.Items.Select(o => (object?)ClientOrderEndpoints.Order(o.Order, root, locale.Value, disk, o)))),
             ("status", "success"),
             ("message", ""),
-            ("available_status", Php.List(ClientOrderEndpoints.Available.Select(a => (object?)Php.Obj(
-                ("key", a.Key), ("value", T("api.orders.status." + a.Key)), ("status", Php.List(a.Statuses.Select(x => (object?)x)))))))));
+            ("available_status", ClientOrderEndpoints.AvailableStatus(locale.Value)));
+
+        // Q-06 (QC F227): the store portal gets the total and last page Laravel never printed.
+        return new PhpJsonResult(ClientOrderEndpoints.WithPages(body, page.Items.Count, page.Total, filter.Page, http, locale.Value, typo: false));
     }
 
     private static async Task<IResult> Show(string order, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk)
@@ -71,7 +73,8 @@ public static class ProviderOrderEndpoints
         }
 
         var root = ProviderProductEndpoints.Root(http);
-        await NotifyAsync(view.Order.Order, user, outcome.Client!, root, disk, notifications, push, http.RequestAborted);
+        var store = await mediator.Send(new StoreNameOf(user.Id), http.RequestAborted);
+        await NotifyAsync(view.Order.Order, user, store, outcome.Client!, root, disk, notifications, push, http.RequestAborted);
         return new PhpJsonResult(Php.Obj(("status", "success"), ("data", ClientOrderEndpoints.Order(view.Order, root, locale.Value, disk, view)),
             ("message", LaravelTranslator.Default.Get(outcome.Message!, locale.Value))));
     }
@@ -87,18 +90,18 @@ public static class ProviderOrderEndpoints
     }
 
     /// <summary>
-    /// The client's database <c>Order\Provider\ChangeOrderStatusNotification</c> and its push in the client's locale; the
-    /// provider name is empty as in Laravel (decision 7).
+    /// The client's database <c>Order\Provider\ChangeOrderStatusNotification</c> and its push in the client's locale. Q-06
+    /// (E-45a): the text names the store (Laravel read store_name off the user and printed nothing).
     /// </summary>
-    private static async Task NotifyAsync(Order order, User provider, User client, string root, IPublicDisk disk, INotificationWriter notifications,
+    private static async Task NotifyAsync(Order order, User provider, string store, User client, string root, IPublicDisk disk, INotificationWriter notifications,
         IPushNotifier push, CancellationToken cancellationToken)
     {
         string Text(string part, string locale) => LaravelTranslator.Default.Get($"dashboard.provider.order.notifications.{part}.{order.Status}", locale,
-            new Dictionary<string, string> { ["order_id"] = order.Id.ToString(CultureInfo.InvariantCulture), ["provider_name"] = "" });
+            new Dictionary<string, string> { ["order_id"] = order.Id.ToString(CultureInfo.InvariantCulture), ["provider_name"] = store });
         PhpMap Both(string part) => Php.Obj(("ar", Text(part, "ar")), ("en", Text(part, "en")));
         var data = Php.Obj(("sender_data", Php.Obj(("id", provider.Id), ("full_name", provider.FullName), ("avatar", ClientOrderEndpoints.Avatar(provider, root, disk)))),
             ("title", Both("title")), ("body", Both("body")), ("notify_type", "provider"), ("notify_status", order.Status), ("notify_id", order.Id));
         await notifications.WriteAsync(@"App\Notifications\Order\Provider\ChangeOrderStatusNotification", (ulong)client.Id, PhpJson.Serialize(data), cancellationToken);
-        await push.PushAsync(Text("title", client.Locale), Text("body", client.Locale), [(ulong)client.Id], cancellationToken);
+        await push.PushAsync(Text("title", client.Locale), Text("body", client.Locale), [(ulong)client.Id], PushData.Of("provider", order.Status, order.Id), cancellationToken);
     }
 }

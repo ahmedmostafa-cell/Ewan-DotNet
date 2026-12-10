@@ -3,8 +3,32 @@ namespace Ewan.Application.SideEffects;
 /// <summary>origin/release <c>pushFcmNotes($fcmData, $userIds)</c> — every push in Ewan goes through it (design S-012).</summary>
 public interface IPushNotifier
 {
-    /// <summary>Successful sends across the users' Android then iOS device tokens; null for Laravel's "No Users".</summary>
-    Task<int?> PushAsync(string? title, string? body, IReadOnlyCollection<ulong> userIds, CancellationToken cancellationToken);
+    /// <summary>
+    /// Successful sends across the users' Android then iOS device tokens; null for Laravel's "No Users". Q-06 (QC F119):
+    /// <paramref name="data"/> (the notification's <c>notify_*</c> keys, see <see cref="PushData"/>) travels in the message's
+    /// <c>data</c>; Laravel built it in <c>toFcm</c> but sent only <c>click_action</c>, so the app could not tell an order push.
+    /// </summary>
+    Task<int?> PushAsync(string? title, string? body, IReadOnlyCollection<ulong> userIds, IReadOnlyDictionary<string, string>? data, CancellationToken cancellationToken);
+}
+
+/// <summary>Q-06 (QC F119): a push's <c>data</c> keys, the same values as the database notification's (FCM data values are strings).</summary>
+public static class PushData
+{
+    public static IReadOnlyDictionary<string, string> Of(string type, string? status = null, long? id = null)
+    {
+        var data = new Dictionary<string, string>(StringComparer.Ordinal) { ["notify_type"] = type };
+        if (status is not null)
+        {
+            data["notify_status"] = status;
+        }
+
+        if (id is { } value)
+        {
+            data["notify_id"] = value.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        }
+
+        return data;
+    }
 }
 
 /// <summary>origin/release <c>send_sms($mobile, $msg)</c> through OurSMS (Saudi numbers: dests = "966" + mobile).</summary>

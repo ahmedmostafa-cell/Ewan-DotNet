@@ -1,0 +1,18 @@
+# Red demo R8-reject-reason-dropped: src/Ewan.Application/Features/Orders/ReturnFeatures.cs
+# mutation: '.SetProperty(i => i.RejectReason, reason)' -> '.SetProperty(i => i.RejectReason, reason != null ? null : reason)'
+@@ -204,7 +204,7 @@
+         var decided = await db.ReturnItems.Where(i => i.Id == key && i.Status == "pending").ExecuteUpdateAsync(s => s
+             .SetProperty(i => i.Status, rejecting ? "rejected" : "accepted")
+             .SetProperty(i => i.AcceptedPrice, price)
+-            .SetProperty(i => i.RejectReason, reason), cancellationToken).ConfigureAwait(false);
++            .SetProperty(i => i.RejectReason, reason != null ? null : reason), cancellationToken).ConfigureAwait(false);
+         if (decided == 0)
+         {
+             throw new ModelNotFoundException();
+## tests/Ewan.IntegrationTests (Category=Q06)
+failed Ewan.IntegrationTests.Orders.ReturnEndpointTests.Decisions_restock_refund_captured_money_and_reverse_the_vendor_sale (1s 761ms)
+  Expected (rejected, reply["data"]!["reject_reason"]!.GetValue<string>(), reply["message"]!.GetValue<string>()) to be equal to
+  total: 12
+  failed: 1
+  succeeded: 11
+  skipped: 0
