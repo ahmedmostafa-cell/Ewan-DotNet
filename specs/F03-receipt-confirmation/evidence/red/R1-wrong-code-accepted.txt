@@ -1,0 +1,18 @@
+# Red demo R1-wrong-code-accepted: src/Ewan.Application/Features/Orders/ReceiptFeatures.cs
+# mutation: 'Refuse(!string.Equals(code, order.ReceiptCode, StringComparison.OrdinalIgnoreCase), "code"' -> 'Refuse(code.Length == 0, "code"'
+@@ -39,7 +39,7 @@
+ 
+         Refuse(order.DeliveryAgentId is null || !OrderDelivery.WithCourier.Contains(order.Status), "order", "dashboard.messages.order_cannot_be_confirmed", request.Locale);
+         var code = PhpInput.Text(request.Input.Value("code")).Trim();
+-        Refuse(!string.Equals(code, order.ReceiptCode, StringComparison.OrdinalIgnoreCase), "code", "dashboard.messages.receipt_code_incorrect", request.Locale);
++        Refuse(code.Length == 0, "code", "dashboard.messages.receipt_code_incorrect", request.Locale);
+ 
+         await DeliverAsync(order, userId, confirmed: true, request.Locale, cancellationToken).ConfigureAwait(false);
+         var delivered = await db.Orders.AsNoTracking().FirstAsync(o => o.Id == orderId, cancellationToken).ConfigureAwait(false);
+## tests/Ewan.IntegrationTests (Category=F03)
+failed Ewan.IntegrationTests.Delivery.ReceiptConfirmationTests.The_client_confirms_with_the_code_and_the_order_is_delivered_once (5s 144ms)
+  Expected wrong.Status to be HttpStatusCode.UnprocessableEntity {value: 422}, but found HttpStatusCode.OK {value: 200}.
+  total: 4
+  failed: 1
+  succeeded: 3
+  skipped: 0

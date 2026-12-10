@@ -147,6 +147,10 @@
             "user_wallet_less_than_requested_amount": "User balance is not enough",
             "you_cant_add_color_or_size_with_sub_category": "It is not possible to specify a color or size with a sub category",
             "order_cannot_be_assigned": "This order cannot be assigned to a delivery man in its current status",
+            "receipt_confirmed": "Receipt confirmed",
+            "receipt_code_incorrect": "The receipt code is not correct",
+            "order_cannot_be_confirmed": "This order cannot be confirmed now",
+            "order_marked_delivered": "The order was marked as delivered",
             "success_add": "added successfully",
             "success_send": "send successfully",
             "success_update": "update successfully",
@@ -214,6 +218,7 @@
                         "delivered": "the order has been arrived :order_id",
                         "reject_return": "the order return request rejected :order_id",
                         "accept_return": "the order return request accepted :order_id",
+                        "receipt_confirmed": "the client :client_name confirmed receiving the order :order_id",
                         "return_order": "you have a new return order :order_id"
                     },
                     "body": {
@@ -227,6 +232,7 @@
                         "client_cancel": "the order :order_id has been canceled by the client :client_name",
                         "pending": "you have anew order :order_id from :client_name",
                         "accept_return": "the order return request accepted :order_id",
+                        "receipt_confirmed": "the client :client_name confirmed receiving the order :order_id",
                         "return_order": "you have a new return order :order_id",
                         "reject_return": "Your return request for order :order_id was rejected"
                     }

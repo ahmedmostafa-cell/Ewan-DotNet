@@ -10,4 +10,4 @@
 | Red demos | `evidence/red/R1..R5` | all red; sources restored, rebuilt clean |
 | Goldens | scoped S-046 replay with `deltas/F-02.json` (39) | green; full contract replay first showed only the S-030 superadmin-menu deltas (the new `orders.assign_delivery` key) → regenerated after rebasing on F-01's merge; full contract replay **115/115** |
 | Format | `dotnet format Ewan.sln --verify-no-changes` | clean before push |
-| Full suite + coverage gate | CI `build-test` | see the PR |
+| Full suite + coverage gate | CI `build-test` | PR #70 run 48498306925 **green** (merged 45a8841) |

@@ -50,6 +50,7 @@ ADDITIONS = [
     ("GET", "/api/dashboard/delivery_agents/{delivery_agent}/sheet", "delivery_agents.show", "F-02 DashboardOrderEndpoints@sheet"),
     ("POST", "/api/dashboard/orders/assign_delivery_agent", "orders.assign_delivery", "F-02 DashboardOrderEndpoints@assign"),
     ("POST", "/api/dashboard/orders/unassign_delivery_agent", "orders.assign_delivery", "F-02 DashboardOrderEndpoints@unassign"),
+    ("POST", "/api/dashboard/orders/{order}/mark_delivered", "orders.assign_delivery", "F-03 DashboardOrderEndpoints@markDelivered"),
 ]
 
 

@@ -1,0 +1,1372 @@
+[
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 18,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 18,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 18,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 20,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 20,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 20,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 22,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 22,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 22,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 23,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 23,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 23,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 37,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 37,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 37,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 38,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 38,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 38,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 51,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 51,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 51,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 53,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 53,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 53,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 55,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 55,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 55,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 56,
+    "path": "body:data[*].delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 56,
+    "path": "body:data[*].can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 56,
+    "path": "body:data[*].receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 57,
+    "path": "body:data[*].delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 57,
+    "path": "body:data[*].can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 57,
+    "path": "body:data[*].receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 58,
+    "path": "body:data[*].delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 58,
+    "path": "body:data[*].can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 58,
+    "path": "body:data[*].receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 60,
+    "path": "body:data[*].delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 60,
+    "path": "body:data[*].can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 60,
+    "path": "body:data[*].receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 20,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 20,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 20,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 22,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 22,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 22,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 20,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 20,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 20,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 22,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 22,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 22,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 24,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 24,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 24,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 25,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 25,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 25,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 27,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 27,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 27,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 47,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 47,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 47,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 18,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 18,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 18,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 20,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 20,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 20,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 22,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 22,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 22,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 23,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 23,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 23,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 25,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 25,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 25,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 62,
+    "path": "body:data.order_status",
+    "laravel": "[\n  {\n    \"key\": \"pending\",\n    \"value\": \"طلب جديد\",\n    \"desc\": \"لقد تلقينا طلبك\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/pending.png\"\n  },\n  {\n    \"key\": \"preparing\",\n    \"value\": \"طلب مقبول\",\n    \"desc\": \"تم قبول الطلب\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"exit_from_the_store\",\n    \"value\": \"طلب خرج من المتجر\",\n    \"desc\": \"طلب خرج من المتجر\",\n    \"status\": \"in_progress\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"in_the_way\",\n    \"value\": \"طلب في الطريق\",\n    \"desc\": \"الطلب في الطريق \",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/shipping.png\"\n  },\n  {\n    \"key\": \"delivered\",\n    \"value\": \"طلب تم تسليمه\",\n    \"desc\": \"تم تسليم الطلب\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-bag-2.png\"\n  },\n  {\n    \"key\": \"finished\",\n    \"value\": \"طلب منتهي\",\n    \"desc\": \"تم إنهاء الطلب\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/completed.png\"\n  },\n  {\n    \"key\": \"client_cancel\",\n    \"value\": \"طلب ألغي من قبل العميل\",\n    \"desc\": \"تم إلغاء الطلب من قبل العميل\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_cancel\",\n    \"value\": \"طلب ألغي من قبل المحل\",\n    \"desc\": \"تم إلغاء الطلب من قبل المحل\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_reject\",\n    \"value\": \"طلب تم رفضه من المحل\",\n    \"desc\": \"تم رفض الطلب من قبل المحل\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  }\n]",
+    "dotNet": "[\n  {\n    \"key\": \"pending\",\n    \"value\": \"طلب جديد\",\n    \"desc\": \"لقد تلقينا طلبك\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/pending.png\"\n  },\n  {\n    \"key\": \"preparing\",\n    \"value\": \"طلب مقبول\",\n    \"desc\": \"تم قبول الطلب\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"exit_from_the_store\",\n    \"value\": \"طلب خرج من المتجر\",\n    \"desc\": \"طلب خرج من المتجر\",\n    \"status\": \"in_progress\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"in_the_way\",\n    \"value\": \"طلب في الطريق\",\n    \"desc\": \"الطلب في الطريق \",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/shipping.png\"\n  },\n  {\n    \"key\": \"delivered\",\n    \"value\": \"طلب تم تسليمه\",\n    \"desc\": \"تم تسليم الطلب\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-bag-2.png\"\n  },\n  {\n    \"key\": \"finished\",\n    \"value\": \"طلب منتهي\",\n    \"desc\": \"تم إنهاء الطلب\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/completed.png\"\n  },\n  {\n    \"key\": \"client_cancel\",\n    \"value\": \"طلب ألغي من قبل العميل\",\n    \"desc\": \"تم إلغاء الطلب من قبل العميل\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_cancel\",\n    \"value\": \"طلب ألغي من قبل المحل\",\n    \"desc\": \"تم إلغاء الطلب من قبل المحل\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_reject\",\n    \"value\": \"طلب تم رفضه من المحل\",\n    \"desc\": \"تم رفض الطلب من قبل المحل\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  }\n]",
+    "reason": "F-03 decision 6 (owner escalation E8 / F222): the timeline marks done every step the order's history holds, whoever made it; Laravel marked only the client's own steps.",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 6"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 63,
+    "path": "body:data.order_status",
+    "laravel": "[\n  {\n    \"key\": \"pending\",\n    \"value\": \"new order\",\n    \"desc\": \"we have received your order\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/pending.png\"\n  },\n  {\n    \"key\": \"preparing\",\n    \"value\": \"accepted order\",\n    \"desc\": \"order accepted\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"exit_from_the_store\",\n    \"value\": \"order exit from the store\",\n    \"desc\": \"order exit from the store\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"in_the_way\",\n    \"value\": \"in the way\",\n    \"desc\": \"order in the way\",\n    \"status\": \"in_progress\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/shipping.png\"\n  },\n  {\n    \"key\": \"delivered\",\n    \"value\": \"delivered order\",\n    \"desc\": \"order delivered\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-bag-2.png\"\n  },\n  {\n    \"key\": \"finished\",\n    \"value\": \"finished order\",\n    \"desc\": \"order finished\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/completed.png\"\n  },\n  {\n    \"key\": \"client_cancel\",\n    \"value\": \"canceled order by client\",\n    \"desc\": \"order canceled by client\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_cancel\",\n    \"value\": \"canceled order by shop\",\n    \"desc\": \"order canceled by shop\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_reject\",\n    \"value\": \"rejected order by shop\",\n    \"desc\": \"order rejected by shop\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  }\n]",
+    "dotNet": "[\n  {\n    \"key\": \"pending\",\n    \"value\": \"new order\",\n    \"desc\": \"we have received your order\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/pending.png\"\n  },\n  {\n    \"key\": \"preparing\",\n    \"value\": \"accepted order\",\n    \"desc\": \"order accepted\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"exit_from_the_store\",\n    \"value\": \"order exit from the store\",\n    \"desc\": \"order exit from the store\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"in_the_way\",\n    \"value\": \"in the way\",\n    \"desc\": \"order in the way\",\n    \"status\": \"in_progress\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/shipping.png\"\n  },\n  {\n    \"key\": \"delivered\",\n    \"value\": \"delivered order\",\n    \"desc\": \"order delivered\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-bag-2.png\"\n  },\n  {\n    \"key\": \"finished\",\n    \"value\": \"finished order\",\n    \"desc\": \"order finished\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/completed.png\"\n  },\n  {\n    \"key\": \"client_cancel\",\n    \"value\": \"canceled order by client\",\n    \"desc\": \"order canceled by client\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_cancel\",\n    \"value\": \"canceled order by shop\",\n    \"desc\": \"order canceled by shop\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_reject\",\n    \"value\": \"rejected order by shop\",\n    \"desc\": \"order rejected by shop\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  }\n]",
+    "reason": "F-03 decision 6 (owner escalation E8 / F222): the timeline marks done every step the order's history holds, whoever made it; Laravel marked only the client's own steps.",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 6"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 64,
+    "path": "body:data.order_status",
+    "laravel": "[\n  {\n    \"key\": \"pending\",\n    \"value\": \"new order\",\n    \"desc\": \"we have received your order\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/pending.png\"\n  },\n  {\n    \"key\": \"preparing\",\n    \"value\": \"accepted order\",\n    \"desc\": \"order accepted\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"exit_from_the_store\",\n    \"value\": \"order exit from the store\",\n    \"desc\": \"order exit from the store\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"in_the_way\",\n    \"value\": \"in the way\",\n    \"desc\": \"order in the way\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/shipping.png\"\n  },\n  {\n    \"key\": \"delivered\",\n    \"value\": \"delivered order\",\n    \"desc\": \"order delivered\",\n    \"status\": \"in_progress\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-bag-2.png\"\n  },\n  {\n    \"key\": \"finished\",\n    \"value\": \"finished order\",\n    \"desc\": \"order finished\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/completed.png\"\n  },\n  {\n    \"key\": \"client_cancel\",\n    \"value\": \"canceled order by client\",\n    \"desc\": \"order canceled by client\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_cancel\",\n    \"value\": \"canceled order by shop\",\n    \"desc\": \"order canceled by shop\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_reject\",\n    \"value\": \"rejected order by shop\",\n    \"desc\": \"order rejected by shop\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  }\n]",
+    "dotNet": "[\n  {\n    \"key\": \"pending\",\n    \"value\": \"new order\",\n    \"desc\": \"we have received your order\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/pending.png\"\n  },\n  {\n    \"key\": \"preparing\",\n    \"value\": \"accepted order\",\n    \"desc\": \"order accepted\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"exit_from_the_store\",\n    \"value\": \"order exit from the store\",\n    \"desc\": \"order exit from the store\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"in_the_way\",\n    \"value\": \"in the way\",\n    \"desc\": \"order in the way\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/shipping.png\"\n  },\n  {\n    \"key\": \"delivered\",\n    \"value\": \"delivered order\",\n    \"desc\": \"order delivered\",\n    \"status\": \"in_progress\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-bag-2.png\"\n  },\n  {\n    \"key\": \"finished\",\n    \"value\": \"finished order\",\n    \"desc\": \"order finished\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/completed.png\"\n  },\n  {\n    \"key\": \"client_cancel\",\n    \"value\": \"canceled order by client\",\n    \"desc\": \"order canceled by client\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_cancel\",\n    \"value\": \"canceled order by shop\",\n    \"desc\": \"order canceled by shop\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_reject\",\n    \"value\": \"rejected order by shop\",\n    \"desc\": \"order rejected by shop\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  }\n]",
+    "reason": "F-03 decision 6 (owner escalation E8 / F222): the timeline marks done every step the order's history holds, whoever made it; Laravel marked only the client's own steps.",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 6"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 65,
+    "path": "body:data.order_status",
+    "laravel": "[\n  {\n    \"key\": \"pending\",\n    \"value\": \"new order\",\n    \"desc\": \"we have received your order\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/pending.png\"\n  },\n  {\n    \"key\": \"preparing\",\n    \"value\": \"accepted order\",\n    \"desc\": \"order accepted\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"exit_from_the_store\",\n    \"value\": \"order exit from the store\",\n    \"desc\": \"order exit from the store\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"in_the_way\",\n    \"value\": \"in the way\",\n    \"desc\": \"order in the way\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/shipping.png\"\n  },\n  {\n    \"key\": \"delivered\",\n    \"value\": \"delivered order\",\n    \"desc\": \"order delivered\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-bag-2.png\"\n  },\n  {\n    \"key\": \"finished\",\n    \"value\": \"finished order\",\n    \"desc\": \"order finished\",\n    \"status\": \"in_progress\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/completed.png\"\n  },\n  {\n    \"key\": \"client_cancel\",\n    \"value\": \"canceled order by client\",\n    \"desc\": \"order canceled by client\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_cancel\",\n    \"value\": \"canceled order by shop\",\n    \"desc\": \"order canceled by shop\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_reject\",\n    \"value\": \"rejected order by shop\",\n    \"desc\": \"order rejected by shop\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  }\n]",
+    "dotNet": "[\n  {\n    \"key\": \"pending\",\n    \"value\": \"new order\",\n    \"desc\": \"we have received your order\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/pending.png\"\n  },\n  {\n    \"key\": \"preparing\",\n    \"value\": \"accepted order\",\n    \"desc\": \"order accepted\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"exit_from_the_store\",\n    \"value\": \"order exit from the store\",\n    \"desc\": \"order exit from the store\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"in_the_way\",\n    \"value\": \"in the way\",\n    \"desc\": \"order in the way\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/shipping.png\"\n  },\n  {\n    \"key\": \"delivered\",\n    \"value\": \"delivered order\",\n    \"desc\": \"order delivered\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-bag-2.png\"\n  },\n  {\n    \"key\": \"finished\",\n    \"value\": \"finished order\",\n    \"desc\": \"order finished\",\n    \"status\": \"in_progress\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/completed.png\"\n  },\n  {\n    \"key\": \"client_cancel\",\n    \"value\": \"canceled order by client\",\n    \"desc\": \"order canceled by client\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_cancel\",\n    \"value\": \"canceled order by shop\",\n    \"desc\": \"order canceled by shop\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_reject\",\n    \"value\": \"rejected order by shop\",\n    \"desc\": \"order rejected by shop\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  }\n]",
+    "reason": "F-03 decision 6 (owner escalation E8 / F222): the timeline marks done every step the order's history holds, whoever made it; Laravel marked only the client's own steps.",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 6"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 68,
+    "path": "body:data.order_status",
+    "laravel": "[\n  {\n    \"key\": \"pending\",\n    \"value\": \"new order\",\n    \"desc\": \"we have received your order\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/pending.png\"\n  },\n  {\n    \"key\": \"preparing\",\n    \"value\": \"accepted order\",\n    \"desc\": \"order accepted\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"exit_from_the_store\",\n    \"value\": \"order exit from the store\",\n    \"desc\": \"order exit from the store\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"in_the_way\",\n    \"value\": \"in the way\",\n    \"desc\": \"order in the way\",\n    \"status\": \"in_progress\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/shipping.png\"\n  },\n  {\n    \"key\": \"delivered\",\n    \"value\": \"delivered order\",\n    \"desc\": \"order delivered\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-bag-2.png\"\n  },\n  {\n    \"key\": \"finished\",\n    \"value\": \"finished order\",\n    \"desc\": \"order finished\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/completed.png\"\n  },\n  {\n    \"key\": \"client_cancel\",\n    \"value\": \"canceled order by client\",\n    \"desc\": \"order canceled by client\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_cancel\",\n    \"value\": \"canceled order by shop\",\n    \"desc\": \"order canceled by shop\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_reject\",\n    \"value\": \"rejected order by shop\",\n    \"desc\": \"order rejected by shop\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  }\n]",
+    "dotNet": "[\n  {\n    \"key\": \"pending\",\n    \"value\": \"new order\",\n    \"desc\": \"we have received your order\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/pending.png\"\n  },\n  {\n    \"key\": \"preparing\",\n    \"value\": \"accepted order\",\n    \"desc\": \"order accepted\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"exit_from_the_store\",\n    \"value\": \"order exit from the store\",\n    \"desc\": \"order exit from the store\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"in_the_way\",\n    \"value\": \"in the way\",\n    \"desc\": \"order in the way\",\n    \"status\": \"in_progress\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/shipping.png\"\n  },\n  {\n    \"key\": \"delivered\",\n    \"value\": \"delivered order\",\n    \"desc\": \"order delivered\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-bag-2.png\"\n  },\n  {\n    \"key\": \"finished\",\n    \"value\": \"finished order\",\n    \"desc\": \"order finished\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/completed.png\"\n  },\n  {\n    \"key\": \"client_cancel\",\n    \"value\": \"canceled order by client\",\n    \"desc\": \"order canceled by client\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_cancel\",\n    \"value\": \"canceled order by shop\",\n    \"desc\": \"order canceled by shop\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_reject\",\n    \"value\": \"rejected order by shop\",\n    \"desc\": \"order rejected by shop\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  }\n]",
+    "reason": "F-03 decision 6 (owner escalation E8 / F222): the timeline marks done every step the order's history holds, whoever made it; Laravel marked only the client's own steps.",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 6"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 69,
+    "path": "body:data.order_status",
+    "laravel": "[\n  {\n    \"key\": \"pending\",\n    \"value\": \"طلب جديد\",\n    \"desc\": \"لقد تلقينا طلبك\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/pending.png\"\n  },\n  {\n    \"key\": \"preparing\",\n    \"value\": \"طلب مقبول\",\n    \"desc\": \"تم قبول الطلب\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"exit_from_the_store\",\n    \"value\": \"طلب خرج من المتجر\",\n    \"desc\": \"طلب خرج من المتجر\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"in_the_way\",\n    \"value\": \"طلب في الطريق\",\n    \"desc\": \"الطلب في الطريق \",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/shipping.png\"\n  },\n  {\n    \"key\": \"delivered\",\n    \"value\": \"طلب تم تسليمه\",\n    \"desc\": \"تم تسليم الطلب\",\n    \"status\": \"in_progress\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-bag-2.png\"\n  },\n  {\n    \"key\": \"finished\",\n    \"value\": \"طلب منتهي\",\n    \"desc\": \"تم إنهاء الطلب\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/completed.png\"\n  },\n  {\n    \"key\": \"client_cancel\",\n    \"value\": \"طلب ألغي من قبل العميل\",\n    \"desc\": \"تم إلغاء الطلب من قبل العميل\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_cancel\",\n    \"value\": \"طلب ألغي من قبل المحل\",\n    \"desc\": \"تم إلغاء الطلب من قبل المحل\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_reject\",\n    \"value\": \"طلب تم رفضه من المحل\",\n    \"desc\": \"تم رفض الطلب من قبل المحل\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  }\n]",
+    "dotNet": "[\n  {\n    \"key\": \"pending\",\n    \"value\": \"طلب جديد\",\n    \"desc\": \"لقد تلقينا طلبك\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/pending.png\"\n  },\n  {\n    \"key\": \"preparing\",\n    \"value\": \"طلب مقبول\",\n    \"desc\": \"تم قبول الطلب\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"exit_from_the_store\",\n    \"value\": \"طلب خرج من المتجر\",\n    \"desc\": \"طلب خرج من المتجر\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"in_the_way\",\n    \"value\": \"طلب في الطريق\",\n    \"desc\": \"الطلب في الطريق \",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/shipping.png\"\n  },\n  {\n    \"key\": \"delivered\",\n    \"value\": \"طلب تم تسليمه\",\n    \"desc\": \"تم تسليم الطلب\",\n    \"status\": \"in_progress\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-bag-2.png\"\n  },\n  {\n    \"key\": \"finished\",\n    \"value\": \"طلب منتهي\",\n    \"desc\": \"تم إنهاء الطلب\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/completed.png\"\n  },\n  {\n    \"key\": \"client_cancel\",\n    \"value\": \"طلب ألغي من قبل العميل\",\n    \"desc\": \"تم إلغاء الطلب من قبل العميل\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_cancel\",\n    \"value\": \"طلب ألغي من قبل المحل\",\n    \"desc\": \"تم إلغاء الطلب من قبل المحل\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_reject\",\n    \"value\": \"طلب تم رفضه من المحل\",\n    \"desc\": \"تم رفض الطلب من قبل المحل\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  }\n]",
+    "reason": "F-03 decision 6 (owner escalation E8 / F222): the timeline marks done every step the order's history holds, whoever made it; Laravel marked only the client's own steps.",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 6"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 75,
+    "path": "body:data.order_status",
+    "laravel": "[\n  {\n    \"key\": \"pending\",\n    \"value\": \"new order\",\n    \"desc\": \"we have received your order\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/pending.png\"\n  },\n  {\n    \"key\": \"preparing\",\n    \"value\": \"accepted order\",\n    \"desc\": \"order accepted\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"exit_from_the_store\",\n    \"value\": \"order exit from the store\",\n    \"desc\": \"order exit from the store\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"in_the_way\",\n    \"value\": \"in the way\",\n    \"desc\": \"order in the way\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/shipping.png\"\n  },\n  {\n    \"key\": \"delivered\",\n    \"value\": \"delivered order\",\n    \"desc\": \"order delivered\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-bag-2.png\"\n  },\n  {\n    \"key\": \"finished\",\n    \"value\": \"finished order\",\n    \"desc\": \"order finished\",\n    \"status\": \"in_progress\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/completed.png\"\n  },\n  {\n    \"key\": \"client_cancel\",\n    \"value\": \"canceled order by client\",\n    \"desc\": \"order canceled by client\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_cancel\",\n    \"value\": \"canceled order by shop\",\n    \"desc\": \"order canceled by shop\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_reject\",\n    \"value\": \"rejected order by shop\",\n    \"desc\": \"order rejected by shop\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  }\n]",
+    "dotNet": "[\n  {\n    \"key\": \"pending\",\n    \"value\": \"new order\",\n    \"desc\": \"we have received your order\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/pending.png\"\n  },\n  {\n    \"key\": \"preparing\",\n    \"value\": \"accepted order\",\n    \"desc\": \"order accepted\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"exit_from_the_store\",\n    \"value\": \"order exit from the store\",\n    \"desc\": \"order exit from the store\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"in_the_way\",\n    \"value\": \"in the way\",\n    \"desc\": \"order in the way\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/shipping.png\"\n  },\n  {\n    \"key\": \"delivered\",\n    \"value\": \"delivered order\",\n    \"desc\": \"order delivered\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-bag-2.png\"\n  },\n  {\n    \"key\": \"finished\",\n    \"value\": \"finished order\",\n    \"desc\": \"order finished\",\n    \"status\": \"in_progress\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/completed.png\"\n  },\n  {\n    \"key\": \"client_cancel\",\n    \"value\": \"canceled order by client\",\n    \"desc\": \"order canceled by client\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_cancel\",\n    \"value\": \"canceled order by shop\",\n    \"desc\": \"order canceled by shop\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_reject\",\n    \"value\": \"rejected order by shop\",\n    \"desc\": \"order rejected by shop\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  }\n]",
+    "reason": "F-03 decision 6 (owner escalation E8 / F222): the timeline marks done every step the order's history holds, whoever made it; Laravel marked only the client's own steps.",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 6"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 76,
+    "path": "body:data.order_status",
+    "laravel": "[\n  {\n    \"key\": \"pending\",\n    \"value\": \"new order\",\n    \"desc\": \"we have received your order\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/pending.png\"\n  },\n  {\n    \"key\": \"preparing\",\n    \"value\": \"accepted order\",\n    \"desc\": \"order accepted\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"exit_from_the_store\",\n    \"value\": \"order exit from the store\",\n    \"desc\": \"order exit from the store\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"in_the_way\",\n    \"value\": \"in the way\",\n    \"desc\": \"order in the way\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/shipping.png\"\n  },\n  {\n    \"key\": \"delivered\",\n    \"value\": \"delivered order\",\n    \"desc\": \"order delivered\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-bag-2.png\"\n  },\n  {\n    \"key\": \"finished\",\n    \"value\": \"finished order\",\n    \"desc\": \"order finished\",\n    \"status\": \"in_progress\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/completed.png\"\n  },\n  {\n    \"key\": \"client_cancel\",\n    \"value\": \"canceled order by client\",\n    \"desc\": \"order canceled by client\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_cancel\",\n    \"value\": \"canceled order by shop\",\n    \"desc\": \"order canceled by shop\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_reject\",\n    \"value\": \"rejected order by shop\",\n    \"desc\": \"order rejected by shop\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  }\n]",
+    "dotNet": "[\n  {\n    \"key\": \"pending\",\n    \"value\": \"new order\",\n    \"desc\": \"we have received your order\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/pending.png\"\n  },\n  {\n    \"key\": \"preparing\",\n    \"value\": \"accepted order\",\n    \"desc\": \"order accepted\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"exit_from_the_store\",\n    \"value\": \"order exit from the store\",\n    \"desc\": \"order exit from the store\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-refresh-circle.png\"\n  },\n  {\n    \"key\": \"in_the_way\",\n    \"value\": \"in the way\",\n    \"desc\": \"order in the way\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/shipping.png\"\n  },\n  {\n    \"key\": \"delivered\",\n    \"value\": \"delivered order\",\n    \"desc\": \"order delivered\",\n    \"status\": \"done\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/vuesax-linear-bag-2.png\"\n  },\n  {\n    \"key\": \"finished\",\n    \"value\": \"finished order\",\n    \"desc\": \"order finished\",\n    \"status\": \"in_progress\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/completed.png\"\n  },\n  {\n    \"key\": \"client_cancel\",\n    \"value\": \"canceled order by client\",\n    \"desc\": \"order canceled by client\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_cancel\",\n    \"value\": \"canceled order by shop\",\n    \"desc\": \"order canceled by shop\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  },\n  {\n    \"key\": \"provider_reject\",\n    \"value\": \"rejected order by shop\",\n    \"desc\": \"order rejected by shop\",\n    \"status\": \"waiting\",\n    \"icon\": \"http://ewan.test/dashboardAssets/order_icons/cancel.png\"\n  }\n]",
+    "reason": "F-03 decision 6 (owner escalation E8 / F222): the timeline marks done every step the order's history holds, whoever made it; Laravel marked only the client's own steps.",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 6"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 76,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 76,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 76,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 77,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 77,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 77,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 21,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 21,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 21,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 25,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 25,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 25,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 26,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 26,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 26,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 36,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 36,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 36,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 38,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 38,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 38,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 54,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 54,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 54,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 55,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 55,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 55,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 25,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 25,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 25,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 28,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 28,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 28,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 33,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 33,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 33,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 34,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 34,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 34,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 35,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 35,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 35,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 36,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 36,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 36,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 22,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 22,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 22,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 26,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 26,
+    "path": "body:data.can_confirm_receipt",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 26,
+    "path": "body:data.receipt_confirmed_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-03 decision 5: the client order resource adds delivery_agent, can_confirm_receipt and receipt_confirmed_at after order_status (additive, FE-41).",
+    "designRef": "specs/F03-receipt-confirmation/spec.md Decision 5"
+  }
+]

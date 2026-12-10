@@ -1,0 +1,18 @@
+# Red demo R5-preparing-confirmable: src/Ewan.Application/Features/Orders/OrderDelivery.cs
+# mutation: 'WithCourier = ["exit_from_the_store", "in_the_way"]' -> 'WithCourier = ["preparing", "exit_from_the_store", "in_the_way"]'
+@@ -8,7 +8,7 @@
+ internal static class OrderDelivery
+ {
+     /// <summary>The statuses in which the courier holds the order and its receipt can be confirmed (F-03 decision 2).</summary>
+-    public static readonly string[] WithCourier = ["exit_from_the_store", "in_the_way"];
++    public static readonly string[] WithCourier = ["preparing", "exit_from_the_store", "in_the_way"];
+ 
+     /// <summary>S-045 decision 3: the vendor's earnings on delivery, once per order (unique source keys).</summary>
+     public static void VendorEarnings(IAppDb db, Order order)
+## tests/Ewan.IntegrationTests (Category=F03)
+failed Ewan.IntegrationTests.Delivery.ReceiptConfirmationTests.Only_the_ordering_client_confirms_an_order_the_courier_holds (462ms)
+  Expected refused.Status to be HttpStatusCode.UnprocessableEntity {value: 422} because preparing, agent True, but found HttpStatusCode.OK {value: 200}.
+  total: 4
+  failed: 1
+  succeeded: 3
+  skipped: 0

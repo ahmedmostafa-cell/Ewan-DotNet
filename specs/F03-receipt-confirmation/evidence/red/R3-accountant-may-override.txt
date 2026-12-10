@@ -1,0 +1,18 @@
+# Red demo R3-accountant-may-override: src/Ewan.Application/Authorization/dashboard-permissions.json
+# mutation: '"uri": "/api/dashboard/orders/{order}/mark_delivered",\n  "access": "permission",\n  "key": "orders.assign_delivery"' -> '"uri": "/api/dashboard/orders/{order}/mark_delivered",\n  "access": "permission",\n  "key": "orders.index"'
+@@ -738,7 +738,7 @@
+   "method": "POST",
+   "uri": "/api/dashboard/orders/{order}/mark_delivered",
+   "access": "permission",
+-  "key": "orders.assign_delivery",
++  "key": "orders.index",
+   "action": "F-03 DashboardOrderEndpoints@markDelivered"
+  },
+  {
+## tests/Ewan.IntegrationTests (Category=F03)
+failed Ewan.IntegrationTests.Delivery.ReceiptConfirmationTests.Staff_mark_an_order_with_a_courier_delivered_without_the_code (579ms)
+  Expected (api.SendJsonAsync(HttpMethod.Post, $"/api/dashboard/orders/{plain}/mark_delivered", api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.UnprocessableEntity {value: 422}.
+  total: 4
+  failed: 1
+  succeeded: 3
+  skipped: 0

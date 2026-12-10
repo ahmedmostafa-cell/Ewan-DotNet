@@ -136,10 +136,7 @@ public sealed class ProviderOrderHandlers(IAppDb db, TimeProvider clock) :
 
         if (target == "delivered")
         {
-            // Decision 3: the vendor's earnings, once per order (unique source keys).
-            var commission = OrderMath.Round(order.AppPercentage * order.ItemsTotal / 100);
-            db.VendorLedgerEntries.Add(new VendorLedgerEntry { ProviderUserId = providerId, Type = "sale", Amount = order.ItemsTotal, OrderId = orderId, SourceKey = $"order:{orderId}:sale" });
-            db.VendorLedgerEntries.Add(new VendorLedgerEntry { ProviderUserId = providerId, Type = "commission", Amount = -commission, OrderId = orderId, SourceKey = $"order:{orderId}:commission" });
+            OrderDelivery.VendorEarnings(db, order);
         }
 
         await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);

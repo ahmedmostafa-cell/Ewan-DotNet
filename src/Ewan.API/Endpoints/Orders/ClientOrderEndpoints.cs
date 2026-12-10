@@ -40,6 +40,7 @@ public static class ClientOrderEndpoints
         api.MapGet("/api/client/orders", Index);
         api.MapGet("/api/client/orders/{id}", Show);
         api.MapPost("/api/client/orders/cancel_order/{order_id}", Cancel);
+        api.MapPost("/api/client/orders/{order}/confirm_receipt", ConfirmReceipt);
         routes.MapDashboard().RequireLaravelAuth().MapGet("/api/dashboard/client_orders/{id}", DashboardIndex);
         return routes;
     }
@@ -117,6 +118,22 @@ public static class ClientOrderEndpoints
         await NotifyProviderAsync("client_cancel", view.Order, outcome.Client!, outcome.ProviderLocale, root, disk, notifications, push, http.RequestAborted);
         return new PhpJsonResult(Php.Obj(("status", "success"), ("data", Order(view, root, locale.Value, disk)),
             ("message", LaravelTranslator.Default.Get("dashboard.provider.order.client_cancel", locale.Value))));
+    }
+
+    /// <summary>F-03 decisions 1–3: the client confirms receipt; the store is told once, on the change.</summary>
+    private static async Task<IResult> ConfirmReceipt(string order, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk,
+        INotificationWriter notifications, IPushNotifier push)
+    {
+        var user = await auth.RequireUserAsync(http.RequestAborted);
+        var outcome = await mediator.Send(new ConfirmReceipt(order, user.Id, new LaravelValidationData(http.LaravelInput()), locale.Value), http.RequestAborted);
+        var root = ProviderProductEndpoints.Root(http);
+        if (outcome.Changed)
+        {
+            await NotifyProviderAsync("receipt_confirmed", outcome.View.Order, outcome.Client, outcome.ProviderLocale, root, disk, notifications, push, http.RequestAborted);
+        }
+
+        return new PhpJsonResult(Php.Obj(("data", Order(outcome.View, root, locale.Value, disk)), ("status", "success"),
+            ("message", LaravelTranslator.Default.Get("dashboard.messages.receipt_confirmed", locale.Value))));
     }
 
     private static async Task<IResult> DashboardIndex(string id, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk)
@@ -285,6 +302,17 @@ public static class ClientOrderEndpoints
                 ("status", step.Key == o.Status ? "in_progress" : view.History.Contains(step.Key) ? "done" : "waiting"),
                 ("icon", root + "/dashboardAssets/order_icons/" + step.Icon))))),
         ]);
+        if (provider is null)
+        {
+            // F-03 decision 5: the client sees the courier and whether a receipt can be confirmed (never the code itself).
+            fields.AddRange(
+            [
+                ("delivery_agent", view.Agent is { } agent ? Php.Obj(("name", agent.Name), ("phone_code", agent.PhoneCode), ("phone", agent.Phone)) : null),
+                ("can_confirm_receipt", ReceiptHandlers.CanConfirm(o)),
+                ("receipt_confirmed_at", o.ReceiptConfirmedAt is { } confirmed ? DashboardOrderEndpoints.RiyadhTime(confirmed) : null),
+            ]);
+        }
+
         return Php.Obj([.. fields]);
     }
 
