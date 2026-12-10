@@ -1,0 +1,18 @@
+# Red demo R3-webhook-unauthenticated: src/Ewan.Application/Features/Orders/TabbyFeatures.cs
+# mutation: 'if (!tabby.WebhookAuthorized(request.Secret))' -> 'if (!tabby.WebhookAuthorized(request.Secret) && request.Secret == "never-sent")'
+@@ -178,7 +178,7 @@
+     public async ValueTask<bool> Handle(ReceiveTabbyWebhook request, CancellationToken cancellationToken)
+     {
+         ArgumentNullException.ThrowIfNull(request);
+-        if (!tabby.WebhookAuthorized(request.Secret))
++        if (!tabby.WebhookAuthorized(request.Secret) && request.Secret == "never-sent")
+         {
+             return false;
+         }
+## tests/Ewan.IntegrationTests (Category=F06)
+failed Ewan.IntegrationTests.Orders.CheckoutEndpointTests.Tabby_webhooks_need_the_secret_and_apply_once_and_refunds_go_back_to_Tabby (8s 284ms)
+  Expected (WebhookAsync(tabby, """{"id":"tp_a","status":"authorized"}""", null)).Status to be HttpStatusCode.Unauthorized {value: 401}, but found HttpStatusCode.OK {value: 200}.
+  total: 3
+  failed: 1
+  succeeded: 2
+  skipped: 0

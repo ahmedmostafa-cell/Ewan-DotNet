@@ -44,6 +44,7 @@ public sealed class MatrixTests
     [InlineData("golden:S-003/health/get-health", true)]
     [InlineData("golden:S-003/health/missing", false)]
     [InlineData("test:MatrixTests.All_37_compat_rules_have_an_owner", true)]
+    [InlineData("test:CheckoutEndpointTests.Tabby_webhooks_need_the_secret_and_apply_once_and_refunds_go_back_to_Tabby", true)]
     [InlineData("test:MatrixTests.No_such_test", false)]
     [InlineData("test:NoSuchClass.Method", false)]
     [InlineData("test:NoDot", false)]

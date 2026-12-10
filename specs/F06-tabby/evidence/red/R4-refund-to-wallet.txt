@@ -1,0 +1,18 @@
+# Red demo R4-refund-to-wallet: src/Ewan.Application/Features/Orders/OrderMoney.cs
+# mutation: 'if (method == "tabby")' -> 'if (method == "tabby-none")'
+@@ -76,7 +76,7 @@
+             var operationKey = string.Create(CultureInfo.InvariantCulture, $"{key}:{allocation.Id}");
+ 
+             // F-06 decision 6: instalment money goes back to the gateway (sent by the refund worker), never to the wallet.
+-            if (method == "tabby")
++            if (method == "tabby-none")
+             {
+                 db.Refunds.Add(new Refund
+                 {
+## tests/Ewan.IntegrationTests (Category=F06)
+failed Ewan.IntegrationTests.Orders.CheckoutEndpointTests.Tabby_webhooks_need_the_secret_and_apply_once_and_refunds_go_back_to_Tabby (10s 789ms)
+  Expected (db.Wallets.Where(w => w.UserId == s.Buyer).Select(w => (decimal?)w.Balance).FirstOrDefaultAsync(Ct) ?? 0) to be 0.00M because decision 6: not to the wallet, but found 43.35M (difference of 43.35).
+  total: 3
+  failed: 1
+  succeeded: 2
+  skipped: 0

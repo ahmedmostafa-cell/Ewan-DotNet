@@ -1,0 +1,18 @@
+# Red demo R5-retry-marked-failed: src/Ewan.Application/Features/Orders/TabbyFeatures.cs
+# mutation: 'if (answer.Outcome == TabbyRefundOutcome.Retry)' -> 'if (answer.Outcome == TabbyRefundOutcome.Retry && answer.RefundId == "x")'
+@@ -224,7 +224,7 @@
+         {
+             var refund = item.Refund;
+             var answer = await tabby.RefundAsync(item.Reference, refund.Amount, refund.OperationKey, cancellationToken).ConfigureAwait(false);
+-            if (answer.Outcome == TabbyRefundOutcome.Retry)
++            if (answer.Outcome == TabbyRefundOutcome.Retry && answer.RefundId == "x")
+             {
+                 continue;
+             }
+## tests/Ewan.IntegrationTests (Category=F06)
+failed Ewan.IntegrationTests.Orders.CheckoutEndpointTests.Tabby_webhooks_need_the_secret_and_apply_once_and_refunds_go_back_to_Tabby (9s 372ms)
+  Expected states.Skip(1).Select(x => x.Status) to be equal to {"failed", "requested"}, but {"failed", "failed"} differs at index 1.
+  total: 3
+  failed: 1
+  succeeded: 2
+  skipped: 0

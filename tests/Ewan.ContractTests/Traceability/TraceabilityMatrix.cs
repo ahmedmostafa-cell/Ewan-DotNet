@@ -58,7 +58,9 @@ internal static partial class TraceabilityMatrix
             }
 
             var (type, method) = (name[..dot], name[(dot + 1)..]);
+            // A partial test class may keep part of its tests in `Type.Topic.cs`.
             return Directory.GetFiles(Paths.Repo("tests"), type + ".cs", SearchOption.AllDirectories)
+                .Concat(Directory.GetFiles(Paths.Repo("tests"), type + ".*.cs", SearchOption.AllDirectories))
                 .Any(f => File.ReadAllText(f).Contains(" " + method + "(", StringComparison.Ordinal));
         }
 

@@ -5414,6 +5414,36 @@
       "evidence": [
         "test:CashCollectionTests.A_requester_sees_its_own_withdrawals_and_is_told_of_each_decision"
       ]
+    },
+    {
+      "id": "branch:F-06:tabby-session",
+      "kind": "branch",
+      "owner": "F-06",
+      "source": "Rev 4 §3 F-06 (docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md); R-01 §7.2; BA-05",
+      "description": "F-06 decisions 1-3: Tabby offered only with its key; session per payment with the Q-04 scope rule; refusals (other pay type, paid, cancelled, rejected, gateway down)",
+      "evidence": [
+        "test:CheckoutEndpointTests.Tabby_is_offered_only_with_its_key_and_a_checkout_is_paid_by_one_captured_session"
+      ]
+    },
+    {
+      "id": "branch:F-06:tabby-capture",
+      "kind": "branch",
+      "owner": "F-06",
+      "source": "Rev 4 §3 F-06 (docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md); R-01 §7.2; BA-05",
+      "description": "F-06 decision 4: captured once, only for the exact amount and currency while the orders are payable; rejected/expired fail; Tabby down waits; already-closed recorded without capture",
+      "evidence": [
+        "test:CheckoutEndpointTests.A_Tabby_payment_is_captured_only_for_its_exact_amount_while_its_orders_are_payable_and_only_once"
+      ]
+    },
+    {
+      "id": "branch:F-06:tabby-webhook-refunds",
+      "kind": "branch",
+      "owner": "F-06",
+      "source": "Rev 4 §3 F-06 (docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md); R-01 §7.2; BA-05",
+      "description": "F-06 decisions 5-7: webhook secret, applied once, unknown kept; refunds of Tabby money requested (not to the wallet) and sent by the worker: succeeded, failed + staff notice, retried",
+      "evidence": [
+        "test:CheckoutEndpointTests.Tabby_webhooks_need_the_secret_and_apply_once_and_refunds_go_back_to_Tabby"
+      ]
     }
   ]
 }

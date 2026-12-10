@@ -244,7 +244,7 @@ public sealed class ReturnHandlers(IAppDb db, ISettings settings, LaravelUploads
         await OrderMoney.RestockAsync(db, variantId, item.Quantity, cancellationToken).ConfigureAwait(false);
 
         var itemKey = item.Id.ToString(CultureInfo.InvariantCulture);
-        if (order.PayType is "card" or "wallet" && credited > 0)
+        if (order.PayType != "cash" && credited > 0)
         {
             await OrderMoney.RefundAsync(db, order.Id, order.UserId, credited, "return", "return_item:" + itemKey, item.ReturnId, cancellationToken).ConfigureAwait(false);
         }

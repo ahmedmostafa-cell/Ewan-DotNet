@@ -35,6 +35,10 @@ images. `/dashboardAssets/*` serves the placeholder and order-status images the 
 | `Laravel__SmsToken` / `Laravel__SmsSource` | `SMS_TOKEN` / `SMS_SOURCE` | no | OurSMS; empty token = SMS fails unless SMS is switched off in settings |
 | `Tap__SecretKey` | `TAP_SECRET_KEY` | no | Tap secret API key. Set = every card payment (`is_payment`) and wallet top-up (`charge`) is checked with Tap (`GET /v2/charges/{id}`: captured, same amount and currency, id unused) and refused otherwise; empty = trusted and flagged `needs_review` (QC F114 / E1, Q-04). See **Tap payment verification** below before setting it |
 | `Tap__Currency` / `Tap__BaseUrl` / `Tap__TimeoutSeconds` | — | no | Defaults `SAR` (the app's charge currency), `https://api.tap.company/v2/`, `10` |
+| `Tabby__SecretKey` | — | no | Tabby secret key. Empty = Tabby is not offered (checkout refuses `pay_type=tabby`). See **Tabby** below (F-06, BA-05) |
+| `Tabby__MerchantCode` / `Tabby__WebhookSecret` / `Tabby__WebhookHeader` | — | with the key | Merchant code from Tabby; the webhook secret and the header name (default `X-Tabby-Secret`) registered with Tabby's webhook |
+| `Tabby__SuccessUrl` / `Tabby__CancelUrl` / `Tabby__FailureUrl` | — | no | Pages Tabby returns the buyer to (defaults `https://ewan.sa/payments/tabby/{success,cancel,failure}`); the app's web view watches them (FE-44) |
+| `Tabby__BaseUrl` / `Tabby__Currency` / `Tabby__TimeoutSeconds` / `Tabby__RefundIntervalSeconds` | — | no | Defaults `https://api.tabby.ai/api/v2/`, `SAR`, 10, 60 (0 = refund worker off) |
 | `Laravel__JwtTtlMinutes` | `JWT_TTL_MINUTES` | no | Token lifetime in minutes, default `43200` (30 days). Tokens carry `exp`; tokens Laravel issued (no `exp`) expire this long after their `iat`, so the first deploy signs out sessions older than this (escalation E7, Q-05) |
 | `Otp__ExposeCodes` | `OTP_EXPOSE_CODES` | no | `true` = verification and reset codes appear in `dev_message` / `data.code`; default `true` everywhere but `Production`, where codes reach users **only by SMS** (escalation E5, Q-05). See **Codes and SMS** below |
 | `Otp__FixedCode` | — | no | Development only (`appsettings.Development.json`: `1111`): every code is this one. Ignored in `Production` |
@@ -84,6 +88,23 @@ The key is the owner's and is never committed. Until it is set, card payments an
 Money Tap took but the API refused (another amount or currency, a top-up outside the limits, a capture for an order that
 was already paid) is kept as a `payments` row with `scope = 'unallocated'`, `needs_review = 1`, for the accountant to refund.
 
+## Tabby (F-06, owner action BA-05)
+Built and proved against a fake Tabby; going live is configuration only. The keys are the owner's and never committed.
+
+1. Ship the app part first (`frontend-handoff/FE-44-tabby.md`): without it nobody can choose Tabby.
+2. In the Tabby merchant dashboard (sandbox first): copy the secret key and merchant code; register the webhook
+   `https://<api>/api/webhooks/tabby` with a header named `X-Tabby-Secret` (or your `Tabby__WebhookHeader`) carrying a
+   long random value.
+3. On Railway, service **api** → Variables: `Tabby__SecretKey`, `Tabby__MerchantCode`, `Tabby__WebhookSecret`; redeploy.
+4. Check in the sandbox: a Tabby checkout opens Tabby's page; after approval the order is `paid` and its `payments` row
+   (method `tabby`) is `captured`; cancelling it writes a `refunds` row `requested` that turns `succeeded` within a minute.
+5. A refund Tabby refuses (`failed`) notifies every staff account; handle it from the Tabby dashboard.
+6. The refund worker runs inside the API: keep **one** API instance (or set `Tabby__RefundIntervalSeconds=0` on all but
+   one), so a refund is never sent twice.
+
+The request and answer shapes follow Tabby's public API v2; if the sandbox differs, the only file to change is
+`src/Ewan.Infrastructure/Payments/TabbyGateway.cs`.
+
 ## Codes and SMS (Q-05, escalation E5)
 
 Every verification and reset code is random (1111–9999) and the code stored is the code sent. In `Production` the
@@ -100,4 +121,5 @@ shown, so testers can sign up without a phone; set `Otp__ExposeCodes=false` ther
 - Firebase service-account credentials (push) and the OurSMS token (SMS).
 - SMS (OurSMS token) before production: from Q-05 codes reach users only by SMS in `Production` (**Codes and SMS**).
 - Tap secret key for payment verification: the slot `Tap__SecretKey` exists (Q-04); set it as in **Tap payment verification** once FE-36 has shipped.
-- Tabby/Tamara keys (F-06/F-07).
+- Tabby keys: the slots exist (F-06); set them as in **Tabby** once FE-44 has shipped.
+- Tamara keys (F-07).

@@ -45,6 +45,7 @@ builder.Services
 // Q-05 (E5): codes shown in answers everywhere but Production unless configured; a fixed development code never in Production.
 var otp = builder.Configuration.GetSection(Ewan.Application.Identity.OtpOptions.Section);
 var production = builder.Environment.IsProduction();
+builder.Services.AddHostedService<Ewan.API.Payments.TabbyRefundWorker>();
 builder.Services.AddSingleton(new Ewan.Application.Identity.OtpOptions
 {
     ExposeCodes = bool.TryParse(otp["ExposeCodes"], out var expose) ? expose : !production,
@@ -101,6 +102,7 @@ app.MapClientCatalog();
 app.MapCarts();
 app.MapCoupons();
 app.MapClientOrders();
+app.MapTabby();
 app.MapProviderOrders();
 app.MapDashboardOrders();
 app.MapReturns();
