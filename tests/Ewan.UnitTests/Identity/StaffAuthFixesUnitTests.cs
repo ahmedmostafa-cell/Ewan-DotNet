@@ -1,9 +1,9 @@
 using Ewan.API.Compat.Auth;
 using Ewan.Application.Authorization;
+using Ewan.Application.Identity;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.AspNetCore.Routing.Patterns;
-using Ewan.Application.Identity;
 
 namespace Ewan.UnitTests.Identity;
 

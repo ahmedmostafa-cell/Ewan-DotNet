@@ -1,5 +1,3 @@
-using Microsoft.Extensions.DependencyInjection;
-using Ewan.Application.Identity;
 using Ewan.API.Compat.Auth;
 using Ewan.API.Compat.Input;
 using Ewan.API.Compat.Output;
@@ -9,11 +7,13 @@ using Ewan.API.Endpoints.Countries;
 using Ewan.API.Endpoints.Products;
 using Ewan.Application.Features.Auth;
 using Ewan.Application.Features.Categories;
+using Ewan.Application.Identity;
 using Ewan.Application.Localization;
 using Ewan.Application.Storage;
 using Ewan.Application.Validation;
 using Ewan.Domain.Model;
 using Mediator;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Ewan.API.Endpoints.Auth;
 
