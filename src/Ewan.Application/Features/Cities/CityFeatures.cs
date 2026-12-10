@@ -40,7 +40,7 @@ public sealed record CitiesOfCountry(long CountryId) : IRequest<IReadOnlyList<Ci
 public sealed record AllCities : IRequest<IReadOnlyList<CityView>>;
 
 /// <summary>Dashboard index: keyword over any locale's name or slug; <c>latest()-&gt;paginate(10)</c>.</summary>
-public sealed record CityPageQuery(string? Keyword, int Page) : IRequest<CityPage>
+public sealed record CityPageQuery(string? Keyword, int Page, long? CountryId = null) : IRequest<CityPage>
 {
     public const int PerPage = 10;
 }
@@ -108,6 +108,12 @@ public sealed class CityHandlers(IAppDb db, IDbErrors errors, ISettings settings
         {
             var keyword = request.Keyword;
             query = query.Where(c => c.Translations.Any(t => t.Name!.Contains(keyword) || t.Slug!.Contains(keyword)));
+        }
+
+        // Z-01 (QC F422): the dashboard list filters by country.
+        if (request.CountryId is { } countryId)
+        {
+            query = query.Where(c => c.CountryId == countryId);
         }
 
         var total = await query.LongCountAsync(cancellationToken).ConfigureAwait(false);
