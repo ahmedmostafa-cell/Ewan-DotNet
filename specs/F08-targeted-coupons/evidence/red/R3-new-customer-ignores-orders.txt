@@ -1,0 +1,18 @@
+# Red demo R3-new-customer-ignores-orders: src/Ewan.Application/Features/Coupons/CouponAudienceFeatures.cs
+# mutation: 'u.AccountType == AccountTypes.Client && !db.Orders.Any(' -> 'u.AccountType == AccountTypes.Client || !db.Orders.Any('
+@@ -47,7 +47,7 @@
+     {
+         "clients" => db.Users.Where(u => u.AccountType == AccountTypes.Client),
+         "providers" => db.Users.Where(u => u.AccountType == AccountTypes.Provider),
+-        _ => db.Users.Where(u => u.AccountType == AccountTypes.Client && !db.Orders.Any(o => o.UserId == u.Id && Completed.Contains(o.Status))),
++        _ => db.Users.Where(u => u.AccountType == AccountTypes.Client || !db.Orders.Any(o => o.UserId == u.Id && Completed.Contains(o.Status))),
+     };
+ 
+     /// <summary>The coupons <paramref name="userId"/> may use: everyone's, those naming the user, those of the user's segments.</summary>
+## tests/Ewan.IntegrationTests (Category=F08)
+failed Ewan.IntegrationTests.Coupons.TargetedCouponTests.A_coupon_for_segments_follows_its_members_and_tells_members_of_segments_as_they_are_added (1s 016ms)
+  Expected ((NoticesAsync(provider, id)), (NoticesAsync(fresh, id)), (NoticesAsync(returning, id))) to be equal to
+  total: 2
+  failed: 1
+  succeeded: 1
+  skipped: 0

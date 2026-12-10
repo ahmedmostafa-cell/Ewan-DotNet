@@ -1,0 +1,20 @@
+# Red demo R1-check-skips-audience: src/Ewan.Application/Features/Coupons/CouponFeatures.cs
+# mutation: 'message = "api.coupons.not_eligible";' -> 'message ??= null;'
+@@ -226,7 +226,7 @@
+         if (coupon.Audience != CouponAudiences.Everyone
+             && !await (await VisibleAsync(db.Coupons.Where(c => c.Id == coupon.Id), userId, cancellationToken).ConfigureAwait(false)).AnyAsync(cancellationToken).ConfigureAwait(false))
+         {
+-            message = "api.coupons.not_eligible";
++            message ??= null;
+         }
+ 
+         return message;
+## tests/Ewan.IntegrationTests (Category=F08)
+failed Ewan.IntegrationTests.Coupons.TargetedCouponTests.A_coupon_for_chosen_users_is_shown_to_and_redeemed_by_them_only_and_each_is_told_once (4s 349ms)
+  Expected (refused.Status, refused.Body["message"]!.GetValue<string>()) to be equal to
+failed Ewan.IntegrationTests.Coupons.TargetedCouponTests.A_coupon_for_segments_follows_its_members_and_tells_members_of_segments_as_they_are_added (1s 260ms)
+  Expected (CheckAsync(code, returningToken)).Body["message"]!.GetValue<string>() to be the same string, but they differ at index 0:
+  total: 2
+  failed: 2
+  succeeded: 0
+  skipped: 0

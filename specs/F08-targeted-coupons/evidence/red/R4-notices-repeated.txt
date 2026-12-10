@@ -1,0 +1,18 @@
+# Red demo R4-notices-repeated: src/Ewan.Application/Features/Coupons/CouponAudienceFeatures.cs
+# mutation: 'u.CouponId == id && u.NotifiedAt == null).ToListAsync' -> 'u.CouponId == id).ToListAsync'
+@@ -104,7 +104,7 @@
+ 
+         var told = wasNotifiable ? added : current.Select(s => s.Segment).ToList();
+         var now = clock.GetUtcNow().UtcDateTime;
+-        var chosen = await db.CouponUsers.Where(u => u.CouponId == id && u.NotifiedAt == null).ToListAsync(cancellationToken).ConfigureAwait(false);
++        var chosen = await db.CouponUsers.Where(u => u.CouponId == id).ToListAsync(cancellationToken).ConfigureAwait(false);
+         chosen.ForEach(u => u.NotifiedAt = now);
+         await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+ 
+## tests/Ewan.IntegrationTests (Category=F08)
+failed Ewan.IntegrationTests.Coupons.TargetedCouponTests.A_coupon_for_chosen_users_is_shown_to_and_redeemed_by_them_only_and_each_is_told_once (4s 114ms)
+  Expected ((NoticesAsync(chosen, id)), (NoticesAsync(later, id)), (NoticesAsync(other, id))) to be equal to
+  total: 2
+  failed: 1
+  succeeded: 1
+  skipped: 0
