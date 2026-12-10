@@ -12,7 +12,7 @@ namespace Ewan.IntegrationTests.Orders;
 /// <summary>S-043: checkout (one order per store, one projection, one payment) and the card confirmation.</summary>
 [Trait("Category", "S043")]
 [Collection(SeededDatabaseGroup.Name)]
-public sealed class CheckoutEndpointTests(ClientAuthFixture api) : IClassFixture<ClientAuthFixture>
+public sealed partial class CheckoutEndpointTests(ClientAuthFixture api) : IClassFixture<ClientAuthFixture>
 {
     private const string Password = "Secret12!";
     private const string O = "/api/client/orders";

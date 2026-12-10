@@ -10,4 +10,4 @@
 | Full contract replay | `tests/Ewan.ContractTests` | 115/115 (Q-05 superadmin-menu values regenerated for the cash keys) |
 | Red demos | `evidence/red/R1..R5` | all red |
 | Dead code | every new record referenced outside its declaration | yes |
-| Full suite + coverage gate | CI `build-test` | see the PR |
+| Full suite + coverage gate | CI `build-test` | run 48552887213 **green** (PR #73, merged ac543bc) |

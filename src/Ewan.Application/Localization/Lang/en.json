@@ -106,7 +106,10 @@
                 "wallet": "Wallet",
                 "tabby": "Tabby",
                 "tamara": "Tamara"
-            }
+            },
+            "payment_method_unavailable": "This payment method is not available",
+            "tabby_rejected": "Tabby could not approve this purchase, please choose another payment method",
+            "payment_not_completed": "The payment is not completed yet"
         },
         "coupons": {
             "not_active": "The coupon is not active",
@@ -202,7 +205,9 @@
             "send_successfully": "Sent successfully",
             "delete_successfully": "Deleted successfully",
             "this_user_not_store": "This user is not a store",
-            "category_in_use": "This category has sub-categories or products. Move or delete them first."
+            "category_in_use": "This category has sub-categories or products. Move or delete them first.",
+            "refund_failed_title": "Refund failed",
+            "refund_failed": "Tabby refused refund #:id of order #:order; it must be handled from the Tabby dashboard"
         },
         "provider": {
             "order": {

@@ -43,10 +43,10 @@ internal static class OrderMoney
         CancellationToken cancellationToken)
     {
         var allocations = (await db.PaymentAllocations.AsNoTracking().Where(a => a.OrderId == orderId)
-            .Join(db.Payments.Where(p => p.Status == "captured"), a => a.PaymentId, p => p.Id, (a, p) => a)
-            .Select(a => new { Allocation = a, Refunded = db.Refunds.Where(r => r.PaymentAllocationId == a.Id).Sum(r => (decimal?)r.Amount) ?? 0 })
+            .Join(db.Payments.Where(p => p.Status == "captured"), a => a.PaymentId, p => p.Id, (a, p) => new { Allocation = a, p.Method })
+            .Select(a => new { a.Allocation, a.Method, Refunded = db.Refunds.Where(r => r.PaymentAllocationId == a.Allocation.Id).Sum(r => (decimal?)r.Amount) ?? 0 })
             .OrderBy(a => a.Allocation.Id).ToListAsync(cancellationToken).ConfigureAwait(false))
-            .Select(a => (a.Allocation, Left: a.Allocation.Amount - a.Refunded)).Where(a => a.Left > 0).ToList();
+            .Select(a => (a.Allocation, a.Method, Left: a.Allocation.Amount - a.Refunded)).Where(a => a.Left > 0).ToList();
         var wanted = limit ?? allocations.Sum(a => a.Left);
         if (allocations.Count == 0)
         {
@@ -63,7 +63,7 @@ internal static class OrderMoney
 
         var walletId = wallet.Id;
         var credited = 0m;
-        foreach (var (allocation, left) in allocations)
+        foreach (var (allocation, method, left) in allocations)
         {
             // An atomic credit: a concurrent wallet movement is never overwritten.
             var amount = Math.Min(left, wanted - credited);
@@ -73,6 +73,25 @@ internal static class OrderMoney
             }
 
             credited += amount;
+            var operationKey = string.Create(CultureInfo.InvariantCulture, $"{key}:{allocation.Id}");
+
+            // F-06 decision 6: instalment money goes back to the gateway (sent by the refund worker), never to the wallet.
+            if (method == "tabby")
+            {
+                db.Refunds.Add(new Refund
+                {
+                    PaymentId = allocation.PaymentId,
+                    PaymentAllocationId = allocation.Id,
+                    OrderId = orderId,
+                    ReturnId = returnId,
+                    Amount = amount,
+                    Reason = reason,
+                    Status = "requested",
+                    OperationKey = operationKey,
+                });
+                continue;
+            }
+
             await db.Wallets.Where(w => w.Id == walletId).ExecuteUpdateAsync(s => s.SetProperty(w => w.Balance, w => w.Balance + amount), cancellationToken)
                 .ConfigureAwait(false);
             var after = await db.Wallets.AsNoTracking().Where(w => w.Id == walletId).Select(w => w.Balance).FirstAsync(cancellationToken).ConfigureAwait(false);
@@ -85,7 +104,7 @@ internal static class OrderMoney
                 Amount = amount,
                 Reason = reason,
                 Status = "succeeded",
-                OperationKey = string.Create(CultureInfo.InvariantCulture, $"{key}:{allocation.Id}"),
+                OperationKey = operationKey,
             });
             db.WalletTransactions.Add(new WalletTransaction
             {

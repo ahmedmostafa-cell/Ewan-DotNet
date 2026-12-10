@@ -100,6 +100,54 @@ public static class DependencyInjection
         services.AddHttpClient(Payments.TapOptions.HttpClientName);
         services.TryAddScoped<Application.Payments.ITapGateway, Payments.TapGateway>();
 
+        // Tabby (F-06 decision 1): offered only when Tabby:SecretKey is set (BA-05, the owner's keys; never committed).
+        var tabby = configuration.GetSection(Payments.TabbyOptions.Section);
+        var tabbyOptions = new Payments.TabbyOptions
+        {
+            SecretKey = tabby["SecretKey"] ?? "",
+            MerchantCode = tabby["MerchantCode"] ?? "",
+            WebhookSecret = tabby["WebhookSecret"] ?? "",
+        };
+        if (Uri.TryCreate(tabby["BaseUrl"], UriKind.Absolute, out var tabbyUrl))
+        {
+            tabbyOptions.BaseUrl = tabbyUrl;
+        }
+
+        foreach (var (key, set) in new (string, Action<Uri>)[]
+        {
+            ("SuccessUrl", u => tabbyOptions.SuccessUrl = u), ("CancelUrl", u => tabbyOptions.CancelUrl = u), ("FailureUrl", u => tabbyOptions.FailureUrl = u),
+        })
+        {
+            if (Uri.TryCreate(tabby[key], UriKind.Absolute, out var url))
+            {
+                set(url);
+            }
+        }
+
+        if (!string.IsNullOrWhiteSpace(tabby["Currency"]))
+        {
+            tabbyOptions.Currency = tabby["Currency"]!;
+        }
+
+        if (!string.IsNullOrWhiteSpace(tabby["WebhookHeader"]))
+        {
+            tabbyOptions.WebhookHeader = tabby["WebhookHeader"]!;
+        }
+
+        if (int.TryParse(tabby["TimeoutSeconds"], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var tabbySeconds) && tabbySeconds > 0)
+        {
+            tabbyOptions.Timeout = TimeSpan.FromSeconds(tabbySeconds);
+        }
+
+        if (int.TryParse(tabby["RefundIntervalSeconds"], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var refundSeconds))
+        {
+            tabbyOptions.RefundInterval = TimeSpan.FromSeconds(refundSeconds);
+        }
+
+        services.TryAddSingleton(tabbyOptions);
+        services.AddHttpClient(Payments.TabbyOptions.HttpClientName);
+        services.TryAddScoped<Application.Payments.ITabbyGateway, Payments.TabbyGateway>();
+
         return services;
     }
 }

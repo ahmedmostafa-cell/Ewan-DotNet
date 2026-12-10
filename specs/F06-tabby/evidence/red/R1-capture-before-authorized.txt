@@ -1,0 +1,20 @@
+# Red demo R1-capture-before-authorized: src/Ewan.Application/Features/Orders/TabbyFeatures.cs
+# mutation: 'switch (remote?.Status)' -> 'switch (remote is null || remote.Status == "CREATED" ? "AUTHORIZED" : remote.Status)'
+@@ -139,7 +139,7 @@
+ 
+         // The webhook body is never trusted: Tabby is always asked (decision 4).
+         var remote = await tabby.FindAsync(reference, cancellationToken).ConfigureAwait(false);
+-        switch (remote?.Status)
++        switch (remote is null || remote.Status == "CREATED" ? "AUTHORIZED" : remote.Status)
+         {
+             case "REJECTED" or "EXPIRED":
+                 return await FinishAsync(transaction, locked, "failed", remote!.Raw, TabbyConfirmation.Refused, cancellationToken).ConfigureAwait(false);
+## tests/Ewan.IntegrationTests (Category=F06)
+failed Ewan.IntegrationTests.Orders.CheckoutEndpointTests.Tabby_is_offered_only_with_its_key_and_a_checkout_is_paid_by_one_captured_session (3s 719ms)
+  Expected (early.Status, early.Body["message"]!.GetValue<string>()) to be equal to
+failed Ewan.IntegrationTests.Orders.CheckoutEndpointTests.A_Tabby_payment_is_captured_only_for_its_exact_amount_while_its_orders_are_payable_and_only_once (2s 982ms)
+  Expected (Confirm(order, lost)).Body["message"]!.GetValue<string>() to be the same string, but they differ at index 0:
+  total: 3
+  failed: 2
+  succeeded: 1
+  skipped: 0

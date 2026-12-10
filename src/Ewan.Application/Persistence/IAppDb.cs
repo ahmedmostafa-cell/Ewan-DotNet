@@ -70,6 +70,8 @@ public interface IAppDb
 
     DbSet<Refund> Refunds { get; }
 
+    DbSet<PaymentEvent> PaymentEvents { get; }
+
     DbSet<VendorLedgerEntry> VendorLedgerEntries { get; }
 
     DbSet<VendorPayout> VendorPayouts { get; }

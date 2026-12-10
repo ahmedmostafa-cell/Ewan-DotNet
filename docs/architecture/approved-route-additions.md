@@ -31,3 +31,6 @@ Routes .NET may serve that Laravel's `route:list` does not contain. Each needs a
 | POST | `/api/dashboard/cash_collections/{collection}/correct` | F-05 | R-01 §7.8: a correction row replaces a collection (`cash_collections.update`, FE-43) |
 | GET | `/api/client/withdrawals` | F-05 | QC F206: the client's own withdrawal requests and their status (FE-43) |
 | GET | `/api/provider/withdrawals` | F-05 | QC F206: the provider's own withdrawal requests, statuses and reject reasons (FE-43) |
+| POST | `/api/client/orders/{id}/tabby` | F-06 | Rev 4 §3 F-06: a Tabby checkout session for the client's unpaid Tabby order (Q-04 scope rule; FE-44) |
+| POST | `/api/client/orders/{id}/tabby/confirm` | F-06 | Rev 4 §3 F-06: the app confirms a Tabby payment; captured only after Tabby confirms the authorization (FE-44) |
+| POST | `/api/webhooks/tabby` | F-06 | Rev 4 §3 F-06: Tabby's payment webhook (secret header; the payment is re-read from Tabby) |
