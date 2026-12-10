@@ -1,0 +1,13 @@
+# CA-M-06 — Signed in, client1 also sees the coupon targeted at them (F-08; VIP50), next to the coupons for everyone.
+appId: com.ewanapp.ewan
+name: CA-M-06 targeted voucher visible to its client
+---
+- runFlow:
+    file: ../subflows/sign-in.yaml
+    env:
+      PHONE: "510100000"
+- tapOn: "(?s)Gift & Voucher.*"
+- extendedWaitUntil:
+    visible: ".*VIP50.*"
+    timeout: 15000
+- assertVisible: ".*WELCOME10.*"

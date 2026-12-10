@@ -1,0 +1,14 @@
+# CA-M-03 — client1 signs in with phone + password: the profile shows the account menu.
+appId: com.ewanapp.ewan
+name: CA-M-03 sign-in and account menu
+---
+- runFlow:
+    file: ../subflows/sign-in.yaml
+    env:
+      PHONE: "510100000"
+- extendedWaitUntil:
+    visible: "(?s)My Orders.*"
+    timeout: 20000
+- assertVisible: "(?s)My Wallet.*"
+- assertVisible: "(?s)My Addresses.*"
+- assertNotVisible: "(?s).*Sign In.*To enjoy.*"

@@ -1,0 +1,15 @@
+# CA-M-05 — My Wallet shows the balance from the API (client1 has none in the seed) and the withdraw action.
+appId: com.ewanapp.ewan
+name: CA-M-05 wallet
+---
+- runFlow:
+    file: ../subflows/sign-in.yaml
+    env:
+      PHONE: "510100000"
+- tapOn: "(?s)My Wallet.*"
+- extendedWaitUntil:
+    visible: "My Balance"
+    timeout: 15000
+- assertVisible: "0.00 SAR"
+- assertVisible: "withdraw"
+- assertVisible: "Your transactions will show here!"

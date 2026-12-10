@@ -1,0 +1,23 @@
+# Signs in a seeded client through the real sign-in screen (Profile tab → Sign In card).
+# Inputs: PHONE (Saudi number without +966), PASSWORD (the seeded demo password, from the environment).
+appId: com.ewanapp.ewan
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "(?s)Profile.*"
+    timeout: 30000
+- tapOn: "(?s)Profile.*"
+- tapOn:
+    point: "89%,17%"          # the arrow on the "Sign In — To enjoy the features…" card
+- extendedWaitUntil:
+    visible: "Welcome Back!"
+    timeout: 15000
+- tapOn: "(?s).*\\+20.*"
+- tapOn: "Saudi Arabia"
+- tapOn: "Phone number"
+- inputText: ${PHONE}
+- tapOn: "Password"
+- inputText: ${PASSWORD}
+- hideKeyboard
+- tapOn: "Sign In"            # the button (the screen title says "Welcome Back!")

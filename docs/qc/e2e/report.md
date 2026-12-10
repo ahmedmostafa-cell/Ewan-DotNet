@@ -57,8 +57,25 @@ closing story is delivered. E2E findings therefore live here until the owner sch
 (provider's own withdrawal list). **Dev-only note:** the admin's Vite HMR client tries `ws://127.0.0.1:3032` when served on
 another port (console error only).
 
+## Client app (Android emulator, Maestro)
+
+App: Flutter `release` @ `15ae214` debug build pointed at `10.0.2.2:8000` · emulator Pixel 6, Android 14 (API 34) ·
+Maestro 2.13.0. **6 / 6 flows passed** (5 min 15 s). Flows and how to run: [`e2e/mobile/`](../../../e2e/mobile/README.md).
+
+| ID | Check | Result |
+|---|---|---|
+| CA-M-01 | Visitor home: seeded categories (Women's / Men's clothing, Dresses …); vouchers list WELCOME10 and the QC coupons, **not** VIP50 (targeted, F-08) | ✅ |
+| CA-M-02 | Wrong password → stays on sign-in, no account menu | ✅ |
+| CA-M-03 | client1 signs in (+966 phone + password) → account menu | ✅ |
+| CA-M-04 | My Orders matches `client/orders` (newest #95, #52, #84 …); order #95 opens with its items and address | ✅ |
+| CA-M-05 | My Wallet: 0.00 SAR, as `client/wallet_transations`; withdraw action; empty movements | ✅ |
+| CA-M-06 | Signed in, client1 sees VIP50 (targeted at them) next to WELCOME10 — F-08 end to end | ✅ |
+
+Cross-app check: the coupons created by the browser suite (AD-FN-05) appear in the app's vouchers list minutes later.
+No new findings. Environment-only: images are placeholders (see the mobile README note).
+
 ## Not covered by this run
 
 Screens outside the requested set (products review, clients/providers, settings, notifications send, returns, ratings)
-remain covered by the manual suite (AD1–AD8, PP1–PP3). Card payments (Tap) need the sandbox and are manual. The Flutter
-client app is covered by the Maestro flows (next step of [the E2E plan](../e2e-plan.md)).
+remain covered by the manual suite (AD1–AD8, PP1–PP3). Card payments (Tap) need the sandbox and are manual. Client-app flows beyond the six above (cart, checkout, returns, notifications, Tap payments, the
+unbuilt FE-41/43/44/45 screens) stay in the manual suite (CA1–CA4).
