@@ -167,6 +167,28 @@ public sealed class StaffAuthFixesTests(ClientAuthFixture api) : IClassFixture<C
     }
 
     [Fact]
+    public async Task E5_a_new_phone_gets_its_stored_code_by_sms_when_the_service_is_on()
+    {
+        var client = await AccountAsync(AccountTypes.Client);
+        var token = await ClientTokenAsync(client);
+        var phone = "58" + Next() + "3";
+        await api.SettingAsync("use_sms_service", "enable");
+        try
+        {
+            var (status, body) = await api.PostAsync("/api/client/add_phone", new JsonObject { ["phone"] = phone, ["phone_code"] = "966" }, token);
+
+            status.Should().Be(HttpStatusCode.OK, body.ToJsonString());
+            await using var db = api.CreateContext();
+            var code = await db.PhoneChangeRequests.Where(r => r.UserId == client.Id).Select(r => r.Code).SingleAsync(Ct);
+            api.Sms.Sent.Should().Contain(s => s.Mobile == phone && s.Message.EndsWith(code!, StringComparison.Ordinal), "Laravel stored 1111 and texted nothing");
+        }
+        finally
+        {
+            await api.SettingAsync("use_sms_service", null);
+        }
+    }
+
+    [Fact]
     public async Task E5_codes_are_random_and_never_shown_when_exposure_is_off()
     {
         await using var hidden = api.Factory.WithWebHostBuilder(b => b.UseSetting("Otp:ExposeCodes", "false").UseSetting("Otp:FixedCode", ""));

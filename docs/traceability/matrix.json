@@ -5044,6 +5044,7 @@
       "description": "Q-05 (E5): every code comes from OtpCodes (random 1111-9999, a fixed code only outside Production); the stored code is the sent code; dev_message / data.code are null unless Otp:ExposeCodes (default off in Production)",
       "evidence": [
         "test:StaffAuthFixesTests.E5_codes_are_random_and_never_shown_when_exposure_is_off",
+        "test:StaffAuthFixesTests.E5_a_new_phone_gets_its_stored_code_by_sms_when_the_service_is_on",
         "test:StaffAuthFixesUnitTests.Codes_are_random_in_laravels_range_unless_fixed_and_shown_only_when_exposed",
         "test:ProviderAuthEndpointTests.Edit_number_rejects_unknown_input_moves_unverified_accounts_and_404s_verified_ones"
       ]
