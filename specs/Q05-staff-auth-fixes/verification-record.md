@@ -10,7 +10,7 @@
 | Red demos | `evidence/red/R1..R11` | every mutation turns its target facts red (R1 1, R2 15, R3 1, R4 1, R5 1, R6 1, R7 1, R8 2, R9 2, R10 2, R11 1 failures); sources restored and rebuilt |
 | Traceability | 11 rows `branch:Q-05:*`; two renamed tests re-pointed in older rows | evidence resolves in the contract run |
 | Contract project | `dotnet test --project tests/Ewan.ContractTests` | 115/115 green (every golden matches or is a registered delta, no stale delta, every matrix row resolves) |
-| Full suite + coverage gate | CI `build-test` (CI is the gate) | see PR |
+| Full suite + coverage gate | CI `build-test` (CI is the gate) | PR #67 run 48449619931: green (build, every test, 100% line/branch gate, format). Earlier runs caught a Home test still expecting the 500 for a client token on `provider/home`, the register not knowing Q-06, an uncovered SMS branch on `client/add_phone` (new E5 fact) and import ordering — each fixed |
 
 ## Review notes
 
