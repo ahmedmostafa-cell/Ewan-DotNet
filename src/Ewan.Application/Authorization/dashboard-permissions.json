@@ -407,6 +407,55 @@
  },
  {
   "method": "GET",
+  "uri": "/api/dashboard/delivery_agents",
+  "access": "permission",
+  "key": "delivery_agents.index",
+  "action": "F-01 DeliveryAgentEndpoints@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/delivery_agents",
+  "access": "permission",
+  "key": "delivery_agents.store",
+  "action": "F-01 DeliveryAgentEndpoints@store"
+ },
+ {
+  "method": "DELETE",
+  "uri": "/api/dashboard/delivery_agents/{delivery_agent}",
+  "access": "permission",
+  "key": "delivery_agents.destroy",
+  "action": "F-01 DeliveryAgentEndpoints@destroy"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/delivery_agents/{delivery_agent}",
+  "access": "permission",
+  "key": "delivery_agents.show",
+  "action": "F-01 DeliveryAgentEndpoints@show"
+ },
+ {
+  "method": "PATCH",
+  "uri": "/api/dashboard/delivery_agents/{delivery_agent}",
+  "access": "permission",
+  "key": "delivery_agents.update",
+  "action": "F-01 DeliveryAgentEndpoints@update"
+ },
+ {
+  "method": "PUT",
+  "uri": "/api/dashboard/delivery_agents/{delivery_agent}",
+  "access": "permission",
+  "key": "delivery_agents.update",
+  "action": "F-01 DeliveryAgentEndpoints@update"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/delivery_agents_without_pagination",
+  "access": "permission",
+  "key": "delivery_agents.index",
+  "action": "F-01 DeliveryAgentEndpoints@active"
+ },
+ {
+  "method": "GET",
   "uri": "/api/dashboard/districts",
   "access": "permission",
   "key": "districts.index",

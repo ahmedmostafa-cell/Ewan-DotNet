@@ -75,7 +75,7 @@ internal static class SeedData
         ("settings", "fa-cog", "الإعدادات", "Settings", ["countries", "cities", "districts", "settings", "about", "terms", "privacy", "slider", "reject_reason", "rate_titles"]),
         ("catalogue", "fa-box", "الكتالوج", "Catalogue", ["category", "color", "size", "feature", "products"]),
         ("users", "fa-users", "المستخدمون", "Users", ["client", "provider", "users", "managers"]),
-        ("orders", "fa-shopping-cart", "الطلبات", "Orders", ["orders", "return_orders", "rates", "coupon", "notifications"]),
+        ("orders", "fa-shopping-cart", "الطلبات", "Orders", ["orders", "delivery_agents", "return_orders", "rates", "coupon", "notifications"]),
         ("finance", "fa-wallet", "المالية", "Finance", ["wallet", "withdrawals"]),
         ("access", "fa-lock", "الصلاحيات", "Access", ["role", "permission", "permission_category", "permission_label"]),
     ];
@@ -83,7 +83,7 @@ internal static class SeedData
     /// <summary>The accountant: orders and money, read-only except withdrawal decisions.</summary>
     public static readonly HashSet<string> AccountantKeys = new(StringComparer.Ordinal)
     {
-        "orders.index", "orders.show", "return_orders.index", "return_orders.show", "rates.index", "client.index", "client.show",
+        "orders.index", "orders.show", "delivery_agents.index", "delivery_agents.show", "return_orders.index", "return_orders.show", "rates.index", "client.index", "client.show",
         "provider.index", "provider.show", "wallet.index", "withdrawals.index", "withdrawals.show", "withdrawals.update",
     };
 
@@ -109,6 +109,7 @@ internal static class SeedData
         ["users"] = ("المستخدمون", "Users"),
         ["managers"] = ("المشرفون", "Managers"),
         ["orders"] = ("الطلبات", "Orders"),
+        ["delivery_agents"] = ("المندوبون", "Delivery men"),
         ["return_orders"] = ("المرتجعات", "Returns"),
         ["rates"] = ("التقييمات", "Ratings"),
         ["coupon"] = ("الكوبونات", "Coupons"),

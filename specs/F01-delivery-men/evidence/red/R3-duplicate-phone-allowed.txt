@@ -1,0 +1,17 @@
+# Red demo R3-duplicate-phone-allowed: src/Ewan.Application/Features/Delivery/DeliveryAgentFeatures.cs
+# mutation: 'a.Phone == phone && a.Id != request.Id' -> 'a.Phone == phone && a.Id == -1'
+@@ -86,7 +86,7 @@
+             unique: async (_, value, _, ct) =>
+             {
+                 var phone = PhpInput.Text(value);
+-                return !await db.DeliveryAgents.AnyAsync(a => a.Phone == phone && a.Id != request.Id, ct).ConfigureAwait(false);
++                return !await db.DeliveryAgents.AnyAsync(a => a.Phone == phone && a.Id == -1, ct).ConfigureAwait(false);
+             }).ConfigureAwait(false);
+ 
+         DeliveryAgent agent;
+## tests/Ewan.IntegrationTests (Category=F01)
+failed Ewan.IntegrationTests.Delivery.DeliveryAgentEndpointTests.Store_validates_required_fields_the_country_digits_and_a_unique_phone (222ms)
+  total: 11
+  failed: 1
+  succeeded: 10
+  skipped: 0

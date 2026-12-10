@@ -8,6 +8,7 @@ Each dashboard route becomes {method, uri, access, key}:
                actions use their controller's resource and GET->index, DELETE->destroy, POST/PUT/PATCH->update.
 V2 dashboard routes (/api/v2/dashboard/, auth:api only in Laravel) are gated with the keys of their V1 counterparts
 (S-037 decision 9); the V2 product verification actions use the product keys.
+Dashboard routes .NET adds (docs/architecture/approved-route-additions.md) are listed in ADDITIONS with their key.
 Run from the repository root: python docs/dotnet-migration/tools/permission_catalog.py
 """
 import json
@@ -37,6 +38,16 @@ ACTION_KEY = {
 AUTHENTICATED = {"Auth/AuthController@logout"}
 STAFF_ACTIONS = {"Manager/ManagerController@sideBar",
                  "Manager/ManagerController@getMyPermissions", "Manager/ManagerController@getMyControlPermissions"}
+# Approved dashboard additions (no Laravel route): (method, uri, key, action).
+ADDITIONS = [
+    ("GET", "/api/dashboard/delivery_agents", "delivery_agents.index", "F-01 DeliveryAgentEndpoints@index"),
+    ("POST", "/api/dashboard/delivery_agents", "delivery_agents.store", "F-01 DeliveryAgentEndpoints@store"),
+    ("GET", "/api/dashboard/delivery_agents_without_pagination", "delivery_agents.index", "F-01 DeliveryAgentEndpoints@active"),
+    ("GET", "/api/dashboard/delivery_agents/{delivery_agent}", "delivery_agents.show", "F-01 DeliveryAgentEndpoints@show"),
+    ("PUT", "/api/dashboard/delivery_agents/{delivery_agent}", "delivery_agents.update", "F-01 DeliveryAgentEndpoints@update"),
+    ("PATCH", "/api/dashboard/delivery_agents/{delivery_agent}", "delivery_agents.update", "F-01 DeliveryAgentEndpoints@update"),
+    ("DELETE", "/api/dashboard/delivery_agents/{delivery_agent}", "delivery_agents.destroy", "F-01 DeliveryAgentEndpoints@destroy"),
+]
 
 
 def segment(uri):
@@ -81,6 +92,9 @@ def main():
                 key = f"{resource}.{act}"
             entry = {"access": "permission", "key": key}
         catalog.append({"method": method, "uri": uri, **entry, "action": action})
+    for method, uri, key, action in ADDITIONS:
+        catalog.append({"method": method, "uri": uri, "access": "permission", "key": key, "action": action})
+    catalog.sort(key=lambda c: (c["uri"], c["method"]))
 
     OUT.write_text(json.dumps(catalog, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"{len(catalog)} entries, {len({c['key'] for c in catalog if c['key']})} permission keys -> {OUT.relative_to(ROOT)}")

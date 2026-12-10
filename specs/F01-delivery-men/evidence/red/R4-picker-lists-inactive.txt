@@ -1,0 +1,18 @@
+# Red demo R4-picker-lists-inactive: src/Ewan.Application/Features/Delivery/DeliveryAgentFeatures.cs
+# mutation: '.Where(a => a.IsActive).OrderBy(a => a.Name)' -> '.Where(a => a.IsActive || a.Id > 0).OrderBy(a => a.Name)'
+@@ -61,7 +61,7 @@
+     }
+ 
+     public async ValueTask<IReadOnlyList<DeliveryAgentView>> Handle(ActiveDeliveryAgents request, CancellationToken cancellationToken) =>
+-        await ViewsAsync(db.DeliveryAgents.AsNoTracking().Where(a => a.IsActive).OrderBy(a => a.Name).ThenBy(a => a.Id), cancellationToken).ConfigureAwait(false);
++        await ViewsAsync(db.DeliveryAgents.AsNoTracking().Where(a => a.IsActive || a.Id > 0).OrderBy(a => a.Name).ThenBy(a => a.Id), cancellationToken).ConfigureAwait(false);
+ 
+     public async ValueTask<DeliveryAgentView> Handle(FindDeliveryAgent request, CancellationToken cancellationToken)
+     {
+## tests/Ewan.IntegrationTests (Category=F01)
+failed Ewan.IntegrationTests.Delivery.DeliveryAgentEndpointTests.The_list_pages_by_ten_filters_and_the_picker_lists_only_active_men (450ms)
+  Expected picker to contain only items matching a.get_Item("is_active").GetValue(), but {{[id, 7], [name, Picker Idle F01], [phone_code, 966], [phone, 579920002], [is_active, false], [orders_count, 0], [created_at, 2026-12-10]}, {[id, 4], [name, Turki], [phone_code, 966], [phone, 581000003], [is_active, false], [orders_count, 7], [created_at, 2026-10-22]}} do(es) not match.
+  total: 11
+  failed: 1
+  succeeded: 10
+  skipped: 0

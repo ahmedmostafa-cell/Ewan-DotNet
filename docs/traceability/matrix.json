@@ -5190,6 +5190,49 @@
         "test:ReturnEndpointTests.A_returned_line_gives_back_what_the_client_paid_for_it_after_the_coupon",
         "test:ReturnEndpointTests.Coupon_shares_and_captured_money_bound_the_credit_and_the_dashboard_lists_returns"
       ]
+    },
+    {
+      "id": "branch:F-01:delivery-men-crud",
+      "kind": "branch",
+      "owner": "F-01",
+      "source": "Rev 4 §3 F-01 (docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md); R-01 delivery_agents (no Laravel route)",
+      "description": "F-01 decisions 1-3: dashboard delivery_agents list (keyword, is_active, newest first, 10 per page), active picker, show, store, update (absent fields kept)",
+      "evidence": [
+        "test:DeliveryAgentEndpointTests.Admin_adds_reads_updates_and_deletes_a_delivery_man",
+        "test:DeliveryAgentEndpointTests.The_list_pages_by_ten_filters_and_the_picker_lists_only_active_men"
+      ]
+    },
+    {
+      "id": "branch:F-01:delivery-man-validation",
+      "kind": "branch",
+      "owner": "F-01",
+      "source": "Rev 4 §3 F-01 (docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md); R-01 delivery_agents (no Laravel route)",
+      "description": "F-01 decision 2: name, phone_code, phone required on store; the country's digit rule; phone unique on store and update; is_active boolean",
+      "evidence": [
+        "test:DeliveryAgentEndpointTests.Store_validates_required_fields_the_country_digits_and_a_unique_phone"
+      ]
+    },
+    {
+      "id": "branch:F-01:delivery-man-history-kept",
+      "kind": "branch",
+      "owner": "F-01",
+      "source": "Rev 4 §3 F-01 (docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md); R-01 delivery_agents (no Laravel route)",
+      "description": "F-01 decision 4: a delivery man with assigned orders or cash collections is not deleted (422 fail); one without history is deleted",
+      "evidence": [
+        "test:DeliveryAgentEndpointTests.A_delivery_man_with_history_cannot_be_deleted",
+        "test:DeliveryAgentEndpointTests.Admin_adds_reads_updates_and_deletes_a_delivery_man"
+      ]
+    },
+    {
+      "id": "branch:F-01:delivery-men-permissions",
+      "kind": "branch",
+      "owner": "F-01",
+      "source": "Rev 4 §3 F-01 (docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md); R-01 delivery_agents (no Laravel route)",
+      "description": "F-01 decision 5: delivery_agents.* catalog keys; the accountant reads, only admins change",
+      "evidence": [
+        "test:DeliveryAgentEndpointTests.Changes_need_the_delivery_men_permission",
+        "test:DeliveryAgentEndpointTests.Reads_are_open_to_the_accountant_and_closed_to_others"
+      ]
     }
   ]
 }
