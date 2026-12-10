@@ -74,6 +74,8 @@ public interface IAppDb
 
     DbSet<CashCollection> CashCollections { get; }
 
+    DbSet<DeliveryAgent> DeliveryAgents { get; }
+
     DbSet<OrderReturn> Returns { get; }
 
     DbSet<ReturnItem> ReturnItems { get; }

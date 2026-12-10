@@ -21,8 +21,15 @@ public sealed partial class DashboardAuthorizationTests
             .SelectMany(m => m.Groups[2].Value.Split('|').Where(v => v != "HEAD").Select(v => $"{v} {m.Groups[3].Value}"))
             .ToHashSet(StringComparer.Ordinal);
 
-        Catalog.Routes.Select(r => $"{r.Method} {r.Uri}").Should().BeEquivalentTo(manifest);
+        var additions = File.ReadAllLines(Path.Combine(RepoPaths.Root, "docs", "architecture", "approved-route-additions.md"))
+            .Select(line => AdditionRow().Match(line))
+            .Where(m => m.Success && m.Groups[2].Value.StartsWith("/api/dashboard/", StringComparison.Ordinal))
+            .Select(m => $"{m.Groups[1].Value} {m.Groups[2].Value}")
+            .ToHashSet(StringComparer.Ordinal);
+
+        Catalog.Routes.Select(r => $"{r.Method} {r.Uri}").Should().BeEquivalentTo(manifest.Concat(additions));
         manifest.Should().HaveCount(216, "194 V1 rows (five PUT|PATCH) and 16 V2 rows (one PUT|PATCH)");
+        additions.Should().HaveCount(7, "F-01 delivery men: five resource routes (PUT and PATCH) and the active list");
     }
 
     [Theory]
@@ -155,6 +162,9 @@ public sealed partial class DashboardAuthorizationTests
 
     [GeneratedRegex(@"^\| (\S+) \| (.+?) \| `([^`]+)` \| `([^`]+)` \|\s*$")]
     private static partial Regex ManifestRow();
+
+    [GeneratedRegex(@"^\| ([A-Z]+) \| `([^`]+)` \| ")]
+    private static partial Regex AdditionRow();
 
     private sealed class FakeStaff : Dictionary<ulong, StaffFacts>, IStaffDirectory
     {

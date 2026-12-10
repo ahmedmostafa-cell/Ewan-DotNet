@@ -1,0 +1,18 @@
+# Red demo R2-accountant-may-add: src/Ewan.Application/Authorization/dashboard-permissions.json
+# mutation: '"key": "delivery_agents.store"' -> '"key": "delivery_agents.index"'
+@@ -416,7 +416,7 @@
+   "method": "POST",
+   "uri": "/api/dashboard/delivery_agents",
+   "access": "permission",
+-  "key": "delivery_agents.store",
++  "key": "delivery_agents.index",
+   "action": "F-01 DeliveryAgentEndpoints@store"
+  },
+  {
+## tests/Ewan.IntegrationTests (Category=F01)
+failed Ewan.IntegrationTests.Delivery.DeliveryAgentEndpointTests.Changes_need_the_delivery_men_permission(method: "POST", path: "/api/dashboard/delivery_agents") (157ms)
+  Expected (api.SendJsonAsync(new HttpMethod(method), path, Accountant())).Status to be HttpStatusCode.Forbidden {value: 403} because the accountant only reads delivery men, but found HttpStatusCode.UnprocessableEntity {value: 422}.
+  total: 11
+  failed: 1
+  succeeded: 10
+  skipped: 0

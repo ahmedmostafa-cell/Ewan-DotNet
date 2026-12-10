@@ -1,0 +1,18 @@
+# Red demo R1-delete-ignores-orders: src/Ewan.Application/Features/Delivery/DeliveryAgentFeatures.cs
+# mutation: 'if (await db.Orders.AnyAsync(o => o.DeliveryAgentId == id' -> 'if (id < 0 && await db.Orders.AnyAsync(o => o.DeliveryAgentId == id'
+@@ -112,7 +112,7 @@
+         var agent = await db.DeliveryAgents.FirstOrDefaultAsync(a => a.Id == request.Id, cancellationToken).ConfigureAwait(false)
+             ?? throw new ModelNotFoundException();
+         var id = agent.Id;
+-        if (await db.Orders.AnyAsync(o => o.DeliveryAgentId == id, cancellationToken).ConfigureAwait(false)
++        if (id < 0 && await db.Orders.AnyAsync(o => o.DeliveryAgentId == id, cancellationToken).ConfigureAwait(false)
+             || await db.CashCollections.AnyAsync(c => c.DeliveryAgentId == id, cancellationToken).ConfigureAwait(false))
+         {
+             return false;
+## tests/Ewan.IntegrationTests (Category=F01)
+failed Ewan.IntegrationTests.Delivery.DeliveryAgentEndpointTests.A_delivery_man_with_history_cannot_be_deleted (259ms)
+  Expected refused.Status to be HttpStatusCode.UnprocessableEntity {value: 422}, but found HttpStatusCode.InternalServerError {value: 500}.
+  total: 11
+  failed: 1
+  succeeded: 10
+  skipped: 0

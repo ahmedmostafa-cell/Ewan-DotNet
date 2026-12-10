@@ -21,7 +21,7 @@ not merge while any row is open.** The fence `tests/Ewan.UnitTests/OpenPoints/Op
 **When a story ships:** set its rows to `closed` (or `wont-fix` with the reason) with Evidence, add the story to
 **Delivered stories**, and update the counts.
 
-Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05
+Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01
 
 **Closing stories.** Q-01 phone digit rules · Q-02 provider access and scoping · Q-03 small backend fixes · Q-04 money
 correctness · **Q-05 further backend fixes** — added because Q-03 would have become too large: the backend bugs, gaps
@@ -35,7 +35,7 @@ confirmations, deferred and doc-only items). Rows already closed by a merged sto
 **Front-end findings.** A QC finding whose fix is front-end only is assigned to Z-01: the backend side is done, and
 Z-01 closes it as `wont-fix` with "front-end only, handoff FE-n delivered" once the consolidated handoff exists, or as
 `closed` when the front-end team confirms the fix. A finding marked "both" is assigned to the story that does the
-backend part. `fe-handoff` rows (FE-1, FE-23, FE-26, FE-32, FE-33, FE-34, FE-35, FE-36, FE-37, FE-38) close when the front-end team confirms.
+backend part. `fe-handoff` rows (FE-1, FE-23, FE-26, FE-32, FE-33, FE-34, FE-35, FE-36, FE-37, FE-38, FE-39) close when the front-end team confirms.
 
 **Kinds.** bug · gap · design · escalation · blocked-access · fe-handoff · deferred. **Statuses.** open · closed · wont-fix.
 
@@ -53,7 +53,7 @@ follow-up work, which is an open row in the story that will do it.
 | Q-04 | 0 | 7 | 0 | 7 |
 | Q-05 | 0 | 12 | 0 | 12 |
 | Q-06 | 0 | 12 | 0 | 12 |
-| F-01 | 0 | 0 | 0 | 0 |
+| F-01 | 0 | 1 | 0 | 1 |
 | F-02 | 0 | 1 | 0 | 1 |
 | F-03 | 2 | 0 | 0 | 2 |
 | F-04 | 3 | 0 | 0 | 3 |
@@ -61,9 +61,9 @@ follow-up work, which is an open row in the story that will do it.
 | F-06 | 1 | 0 | 0 | 1 |
 | F-07 | 1 | 0 | 0 | 1 |
 | F-08 | 0 | 1 | 0 | 1 |
-| Z-01 | 84 | 2 | 0 | 86 |
+| Z-01 | 85 | 2 | 0 | 87 |
 | Merged S-0NN / R-0N | 0 | 46 | 7 | 53 |
-| Total | 94 | 104 | 7 | 205 |
+| Total | 95 | 105 | 7 | 207 |
 
 ## Register
 
@@ -225,6 +225,7 @@ follow-up work, which is an open row in the story that will do it.
 | FE-36 | `frontend-handoff/FE-36-money-correctness.md` | Flutter: send Tap's `charge_id` (not `source_id`) before the owner sets the Tap key; call `charge/check` before the payment sheet; emit `FaildChargeState`; stop shipping Tap secret keys (Q-04) | fe-handoff | Z-01 | open | |
 | FE-37 | `frontend-handoff/FE-37-staff-auth-fixes.md` | Vue Admin: sign out on 401, add the six settings fields, permission names are keys; Flutter/Vue Provider: codes no longer in answers in Production, tokens expire after 30 days, a client token on store routes is 401 (Q-05) | fe-handoff | Z-01 | open | |
 | FE-38 | `frontend-handoff/FE-38-app-facing-fixes.md` | Flutter: page links, review images as a list, push routing by `notify_type`; Vue Provider: orders `meta.total`; Vue Admin: new statistics row, daily earnings, rating images; off-sale stores' products disappear (Q-06) | fe-handoff | Z-01 | open | |
+| FE-39 | `frontend-handoff/FE-39-delivery-men.md` | Vue Admin: new Delivery men screen (list with keyword/active filters, add, edit, deactivate, delete refused with history) on `/api/dashboard/delivery_agents`; permission keys `delivery_agents.*` | fe-handoff | Z-01 | open | |
 | S055-Q1 | `specs/055-full-qc/spec.md` | Flutter sign-up OTP never completed: `client/verify` without `phone_code` answered 404 | bug | S-055 | closed | PR #60: `phone_code` from `country_id` (`ClientAuthFeatures`); `deltas/S-026.json`; `AppJourneyTests.A_new_client_buys_the_store_delivers_and_the_client_rates_it` |
 | S055-Q2 | `specs/055-full-qc/spec.md` | Product details 404 on `release` builds (v2 alias missing) (= F100) | gap | S-055 | closed | PR #60: `GET /api/v2/client/products/{id}` in `ClientCatalogEndpoints.cs`; route gate demands delivered approved additions |
 | S055-Q3 | `specs/055-full-qc/spec.md` | A push failure turned a committed request into a 500 | bug | S-055 | closed | PR #60: `FcmPushNotifier` logs and counts the push as not sent; `AppJourneyTests.A_client_cancels_and_withdraws_and_the_accountant_decides_within_the_accountant_role` |
@@ -274,3 +275,4 @@ follow-up work, which is an open row in the story that will do it.
 | DEC-S055 | `specs/055-full-qc/verification-record.md` | Decision 1: Q1–Q3 fixed under rev 4 "fix bugs" (decision 2 → S055-D2) | design | S-055 | closed | Decided (owner delegation 2026-12-09); S-055 PR #60; FE-31 |
 | DEC-R03 | `specs/R03-roles-permissions/spec.md` | FR-002 decision: allowed iff staff, active, not banned, and superadmin or the role grants the key (with Laravel's implications) | design | R-03 | closed | Decided (owner delegation 2026-12-09); R-03 PR #19; FE-1 |
 | DEC-R05 | `specs/R05-deployment/verification-record.md` | D1–D7: migrate on start, settings refused, readiness without a route, public storage, placeholders, `Staging` on the dev server, Railway untouched | design | R-05 | closed | Decided (owner delegation 2026-12-09); R-05 PR #61; `docs/deploy/README.md` |
+| DEC-F01 | `specs/F01-delivery-men/spec.md` Clarifications | Decisions 1–6: dashboard resource routes + active picker, fields and country digit rule, filters, no delete with history, `delivery_agents.*` keys (accountant reads), deactivation kept for F-02 | design | F-01 | closed | F-01 PR #TBD: `DeliveryAgentEndpointTests` (Category F01), FE-39 |
