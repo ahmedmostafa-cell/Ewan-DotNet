@@ -1,0 +1,19 @@
+# Red demo R1-capture-without-authorise: src/Ewan.Infrastructure/Payments/TamaraGateway.cs
+# mutation: '        await SendAsync(Api, HttpMethod.Post, "orders/" + Uri.EscapeDataString(paymentId) + "/authorise", new JsonObject(), cancellationToken).ConfigureAwait(false);\n' -> ''
+@@ -180,7 +180,6 @@
+     /// <summary>Authorises the approved order (Tamara answers an error for one already authorised — ignored), then captures it.</summary>
+     public async Task<bool> CaptureAsync(string paymentId, decimal amount, string reference, CancellationToken cancellationToken)
+     {
+-        await SendAsync(Api, HttpMethod.Post, "orders/" + Uri.EscapeDataString(paymentId) + "/authorise", new JsonObject(), cancellationToken).ConfigureAwait(false);
+         var body = new JsonObject
+         {
+             ["order_id"] = paymentId,
+## tests/Ewan.IntegrationTests (Category=F07)
+failed Ewan.IntegrationTests.Orders.CheckoutEndpointTests.Tamara_is_offered_only_with_its_key_and_an_approved_order_is_authorised_then_captured_once (8s 007ms)
+  Expected (paid.Status, paid.Body["message"]!.GetValue<string>()) to be equal to
+failed Ewan.IntegrationTests.Orders.CheckoutEndpointTests.Tamara_notifications_need_a_valid_signed_token_and_refunds_go_back_to_Tamara (3s 007ms)
+  Expected order.IsPayment to be the same string, but they differ at index 0:
+  total: 2
+  failed: 2
+  succeeded: 0
+  skipped: 0

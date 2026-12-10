@@ -37,7 +37,7 @@ public sealed record ConfirmCardPayment(string OrderId, IValidationData Body, lo
 public sealed record PaymentOutcome(ClientOrderView? View, string Message, bool Refused = false);
 
 /// <summary>origin/release <c>Api/Client/Order/OrderController@store|isPayment</c> and <c>App\Traits\OrderOperation</c> (S-043).</summary>
-public sealed class CheckoutHandlers(IAppDb db, ISettings settings, IMediator mediator, TimeProvider clock, TapVerifier tap, ITabbyGateway tabby) :
+public sealed class CheckoutHandlers(IAppDb db, ISettings settings, IMediator mediator, TimeProvider clock, TapVerifier tap, IEnumerable<IInstallmentGateway> installments) :
     IRequestHandler<PlaceOrder, CheckoutOutcome>,
     IRequestHandler<ConfirmCardPayment, PaymentOutcome>
 {
@@ -90,7 +90,7 @@ public sealed class CheckoutHandlers(IAppDb db, ISettings settings, IMediator me
         }
 
         await LaravelValidator.ValidateAsync(body,
-            [new("address_id", "required|exists:addresses,id,user_id," + userId.ToString(CultureInfo.InvariantCulture)), new("pay_type", tabby.Enabled ? "required|in:wallet,card,cash,tabby" : "required|in:wallet,card,cash"),
+            [new("address_id", "required|exists:addresses,id,user_id," + userId.ToString(CultureInfo.InvariantCulture)), new("pay_type", "required|in:wallet,card,cash" + string.Concat(installments.Where(g => g.Enabled).Select(g => "," + g.Name))),
              new("code", "nullable|exists:coupons,code"), new("address_data", "nullable"), new("note", "nullable|min:2|max:10000")],
             request.Locale, cancellationToken, exists: (attribute, value, _, ct) => attribute == "code"
                 ? db.Coupons.AnyAsync(c => c.Code == PhpInput.Text(value), ct)

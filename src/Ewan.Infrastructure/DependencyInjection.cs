@@ -139,14 +139,58 @@ public static class DependencyInjection
             tabbyOptions.Timeout = TimeSpan.FromSeconds(tabbySeconds);
         }
 
-        if (int.TryParse(tabby["RefundIntervalSeconds"], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var refundSeconds))
-        {
-            tabbyOptions.RefundInterval = TimeSpan.FromSeconds(refundSeconds);
-        }
-
         services.TryAddSingleton(tabbyOptions);
         services.AddHttpClient(Payments.TabbyOptions.HttpClientName);
-        services.TryAddScoped<Application.Payments.ITabbyGateway, Payments.TabbyGateway>();
+        services.AddScoped<Application.Payments.IInstallmentGateway, Payments.TabbyGateway>();
+
+        // Tamara (F-07 decision 1): offered only when Tamara:ApiToken is set (BA-06, the owner's keys; never committed).
+        var tamara = configuration.GetSection(Payments.TamaraOptions.Section);
+        var tamaraOptions = new Payments.TamaraOptions { ApiToken = tamara["ApiToken"] ?? "", NotificationKey = tamara["NotificationKey"] ?? "" };
+        foreach (var (key, set) in new (string, Action<Uri>)[]
+        {
+            ("BaseUrl", u => tamaraOptions.BaseUrl = u), ("SuccessUrl", u => tamaraOptions.SuccessUrl = u), ("CancelUrl", u => tamaraOptions.CancelUrl = u),
+            ("FailureUrl", u => tamaraOptions.FailureUrl = u), ("NotificationUrl", u => tamaraOptions.NotificationUrl = u),
+        })
+        {
+            if (Uri.TryCreate(tamara[key], UriKind.Absolute, out var url))
+            {
+                set(url);
+            }
+        }
+
+        if (!string.IsNullOrWhiteSpace(tamara["Currency"]))
+        {
+            tamaraOptions.Currency = tamara["Currency"]!;
+        }
+
+        if (!string.IsNullOrWhiteSpace(tamara["CountryCode"]))
+        {
+            tamaraOptions.CountryCode = tamara["CountryCode"]!;
+        }
+
+        if (int.TryParse(tamara["Instalments"], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var instalments) && instalments > 0)
+        {
+            tamaraOptions.Instalments = instalments;
+        }
+
+        if (int.TryParse(tamara["TimeoutSeconds"], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var tamaraSeconds) && tamaraSeconds > 0)
+        {
+            tamaraOptions.Timeout = TimeSpan.FromSeconds(tamaraSeconds);
+        }
+
+        services.TryAddSingleton(tamaraOptions);
+        services.AddHttpClient(Payments.TamaraOptions.HttpClientName);
+        services.AddScoped<Application.Payments.IInstallmentGateway, Payments.TamaraGateway>();
+
+        // The refund worker's pace, shared by the instalment gateways (F-06 decision 7).
+        var installments = new Payments.InstallmentOptions();
+        if (int.TryParse(configuration[Payments.InstallmentOptions.Section + ":RefundIntervalSeconds"], System.Globalization.NumberStyles.None,
+                System.Globalization.CultureInfo.InvariantCulture, out var refundSeconds))
+        {
+            installments.RefundInterval = TimeSpan.FromSeconds(refundSeconds);
+        }
+
+        services.TryAddSingleton(installments);
 
         return services;
     }

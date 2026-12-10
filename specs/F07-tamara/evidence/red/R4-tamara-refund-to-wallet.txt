@@ -1,0 +1,18 @@
+# Red demo R4-tamara-refund-to-wallet: src/Ewan.Application/Features/Orders/OrderMoney.cs
+# mutation: 'if (InstallmentMethods.All.Contains(method))' -> 'if (InstallmentMethods.All.Contains(method) && method != "tamara")'
+@@ -77,7 +77,7 @@
+             var operationKey = string.Create(CultureInfo.InvariantCulture, $"{key}:{allocation.Id}");
+ 
+             // F-06 decision 6 (Tabby, F-07 Tamara): instalment money goes back to the gateway (sent by the refund worker), never to the wallet.
+-            if (InstallmentMethods.All.Contains(method))
++            if (InstallmentMethods.All.Contains(method) && method != "tamara")
+             {
+                 db.Refunds.Add(new Refund
+                 {
+## tests/Ewan.IntegrationTests (Category=F07)
+failed Ewan.IntegrationTests.Orders.CheckoutEndpointTests.Tamara_notifications_need_a_valid_signed_token_and_refunds_go_back_to_Tamara (4s 132ms)
+  Expected rows to be equal to
+  total: 2
+  failed: 1
+  succeeded: 1
+  skipped: 0

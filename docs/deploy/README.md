@@ -38,7 +38,12 @@ images. `/dashboardAssets/*` serves the placeholder and order-status images the 
 | `Tabby__SecretKey` | — | no | Tabby secret key. Empty = Tabby is not offered (checkout refuses `pay_type=tabby`). See **Tabby** below (F-06, BA-05) |
 | `Tabby__MerchantCode` / `Tabby__WebhookSecret` / `Tabby__WebhookHeader` | — | with the key | Merchant code from Tabby; the webhook secret and the header name (default `X-Tabby-Secret`) registered with Tabby's webhook |
 | `Tabby__SuccessUrl` / `Tabby__CancelUrl` / `Tabby__FailureUrl` | — | no | Pages Tabby returns the buyer to (defaults `https://ewan.sa/payments/tabby/{success,cancel,failure}`); the app's web view watches them (FE-44) |
-| `Tabby__BaseUrl` / `Tabby__Currency` / `Tabby__TimeoutSeconds` / `Tabby__RefundIntervalSeconds` | — | no | Defaults `https://api.tabby.ai/api/v2/`, `SAR`, 10, 60 (0 = refund worker off) |
+| `Tabby__BaseUrl` / `Tabby__Currency` / `Tabby__TimeoutSeconds` | — | no | Defaults `https://api.tabby.ai/api/v2/`, `SAR`, 10 |
+| `Tamara__ApiToken` | — | no | Tamara API token. Empty = Tamara is not offered (checkout refuses `pay_type=tamara`). See **Tamara** below (F-07, BA-06) |
+| `Tamara__NotificationKey` / `Tamara__NotificationUrl` | — | with the token | The key Tamara signs notifications with (HS256) and the API's `https://<api>/api/webhooks/tamara` |
+| `Tamara__SuccessUrl` / `Tamara__CancelUrl` / `Tamara__FailureUrl` | — | no | Defaults `https://ewan.sa/payments/tamara/{success,cancel,failure}`; the app's web view watches them (FE-45) |
+| `Tamara__BaseUrl` / `Tamara__Currency` / `Tamara__CountryCode` / `Tamara__Instalments` / `Tamara__TimeoutSeconds` | — | no | Defaults `https://api.tamara.co/` (sandbox `https://api-sandbox.tamara.co/`), `SAR`, `SA`, 3, 10 |
+| `Payments__RefundIntervalSeconds` | — | no | How often Tabby/Tamara refunds are sent (default 60; 0 = worker off) |
 | `Laravel__JwtTtlMinutes` | `JWT_TTL_MINUTES` | no | Token lifetime in minutes, default `43200` (30 days). Tokens carry `exp`; tokens Laravel issued (no `exp`) expire this long after their `iat`, so the first deploy signs out sessions older than this (escalation E7, Q-05) |
 | `Otp__ExposeCodes` | `OTP_EXPOSE_CODES` | no | `true` = verification and reset codes appear in `dev_message` / `data.code`; default `true` everywhere but `Production`, where codes reach users **only by SMS** (escalation E5, Q-05). See **Codes and SMS** below |
 | `Otp__FixedCode` | — | no | Development only (`appsettings.Development.json`: `1111`): every code is this one. Ignored in `Production` |
@@ -99,11 +104,24 @@ Built and proved against a fake Tabby; going live is configuration only. The key
 4. Check in the sandbox: a Tabby checkout opens Tabby's page; after approval the order is `paid` and its `payments` row
    (method `tabby`) is `captured`; cancelling it writes a `refunds` row `requested` that turns `succeeded` within a minute.
 5. A refund Tabby refuses (`failed`) notifies every staff account; handle it from the Tabby dashboard.
-6. The refund worker runs inside the API: keep **one** API instance (or set `Tabby__RefundIntervalSeconds=0` on all but
-   one), so a refund is never sent twice.
+6. The refund worker runs inside the API: keep **one** API instance (or set `Payments__RefundIntervalSeconds=0` on all
+   but one), so a refund is never sent twice.
 
 The request and answer shapes follow Tabby's public API v2; if the sandbox differs, the only file to change is
 `src/Ewan.Infrastructure/Payments/TabbyGateway.cs`.
+
+## Tamara (F-07, owner action BA-06)
+Same flow as Tabby (one shared code path); going live is configuration only. The keys are the owner's and never committed.
+
+1. Ship the app part first (`frontend-handoff/FE-45-tamara.md`).
+2. In the Tamara partner portal (sandbox first, `Tamara__BaseUrl=https://api-sandbox.tamara.co/`): copy the API token and
+   the notification key; the notification URL is `https://<api>/api/webhooks/tamara`.
+3. On Railway, service **api** → Variables: `Tamara__ApiToken`, `Tamara__NotificationKey`, `Tamara__NotificationUrl`; redeploy.
+4. Check in the sandbox: a Tamara checkout opens Tamara's page; once approved the API authorises and captures it (order
+   `paid`, `payments` row method `tamara` `captured`); cancelling it writes a `requested` refund that turns `succeeded`.
+5. Refused refunds (`failed`) notify every staff account; handle them in the Tamara portal.
+
+All request/answer shapes live in `src/Ewan.Infrastructure/Payments/TamaraGateway.cs`.
 
 ## Codes and SMS (Q-05, escalation E5)
 
@@ -122,4 +140,4 @@ shown, so testers can sign up without a phone; set `Otp__ExposeCodes=false` ther
 - SMS (OurSMS token) before production: from Q-05 codes reach users only by SMS in `Production` (**Codes and SMS**).
 - Tap secret key for payment verification: the slot `Tap__SecretKey` exists (Q-04); set it as in **Tap payment verification** once FE-36 has shipped.
 - Tabby keys: the slots exist (F-06); set them as in **Tabby** once FE-44 has shipped.
-- Tamara keys (F-07).
+- Tamara keys: the slots exist (F-07); set them as in **Tamara** once FE-45 has shipped.

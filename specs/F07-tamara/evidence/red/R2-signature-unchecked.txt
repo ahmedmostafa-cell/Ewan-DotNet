@@ -1,0 +1,18 @@
+# Red demo R2-signature-unchecked: src/Ewan.Infrastructure/Payments/TamaraGateway.cs
+# mutation: 'if (!CryptographicOperations.FixedTimeEquals(expected, Base64Url(parts[2])))' -> 'if (expected.Length == 0 && !CryptographicOperations.FixedTimeEquals(expected, Base64Url(parts[2])))'
+@@ -83,7 +83,7 @@
+         {
+             using var hmac = new HMACSHA256(Encoding.UTF8.GetBytes(key));
+             var expected = hmac.ComputeHash(Encoding.ASCII.GetBytes(parts[0] + "." + parts[1]));
+-            if (!CryptographicOperations.FixedTimeEquals(expected, Base64Url(parts[2])))
++            if (expected.Length == 0 && !CryptographicOperations.FixedTimeEquals(expected, Base64Url(parts[2])))
+             {
+                 return false;
+             }
+## tests/Ewan.IntegrationTests (Category=F07)
+failed Ewan.IntegrationTests.Orders.CheckoutEndpointTests.Tamara_notifications_need_a_valid_signed_token_and_refunds_go_back_to_Tamara (2s 900ms)
+  Expected (NotifyAsync(tamara, body, TamaraTestHost.Token("another-key"), null)) to be HttpStatusCode.Unauthorized {value: 401}, but found HttpStatusCode.OK {value: 200}.
+  total: 2
+  failed: 1
+  succeeded: 1
+  skipped: 0

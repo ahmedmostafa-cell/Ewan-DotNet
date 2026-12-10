@@ -1,0 +1,18 @@
+# Red demo R5-declined-read-pending: src/Ewan.Infrastructure/Payments/TamaraGateway.cs
+# mutation: '"declined" or "expired" or "canceled" => InstallmentState.Failed,' -> '"expired" or "canceled" => InstallmentState.Failed,'
+@@ -225,7 +225,7 @@
+         {
+             "approved" or "authorised" => InstallmentState.Authorized,
+             "fully_captured" or "partially_captured" or "fully_refunded" or "partially_refunded" => InstallmentState.Captured,
+-            "declined" or "expired" or "canceled" => InstallmentState.Failed,
++            "expired" or "canceled" => InstallmentState.Failed,
+             _ => InstallmentState.Pending,
+         };
+         return new InstallmentPayment(id, state, amount, currency, JsonSerializer.Serialize(new { order_id = id, status = lower, amount, currency }));
+## tests/Ewan.IntegrationTests (Category=F07)
+failed Ewan.IntegrationTests.Orders.CheckoutEndpointTests.Tamara_is_offered_only_with_its_key_and_an_approved_order_is_authorised_then_captured_once (8s 544ms)
+  Expected (RowAsync(declined)).Status to be the same string, but they differ at index 0:
+  total: 2
+  failed: 1
+  succeeded: 1
+  skipped: 0

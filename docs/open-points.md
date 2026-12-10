@@ -21,7 +21,7 @@ not merge while any row is open.** The fence `tests/Ewan.UnitTests/OpenPoints/Op
 **When a story ships:** set its rows to `closed` (or `wont-fix` with the reason) with Evidence, add the story to
 **Delivered stories**, and update the counts.
 
-Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01, F-02, F-03, F-04, F-05, F-06
+Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01, F-02, F-03, F-04, F-05, F-06, F-07
 
 **Closing stories.** Q-01 phone digit rules · Q-02 provider access and scoping · Q-03 small backend fixes · Q-04 money
 correctness · **Q-05 further backend fixes** — added because Q-03 would have become too large: the backend bugs, gaps
@@ -35,7 +35,7 @@ confirmations, deferred and doc-only items). Rows already closed by a merged sto
 **Front-end findings.** A QC finding whose fix is front-end only is assigned to Z-01: the backend side is done, and
 Z-01 closes it as `wont-fix` with "front-end only, handoff FE-n delivered" once the consolidated handoff exists, or as
 `closed` when the front-end team confirms the fix. A finding marked "both" is assigned to the story that does the
-backend part. `fe-handoff` rows (FE-1, FE-23, FE-26, FE-32, FE-33, FE-34, FE-35, FE-36, FE-37, FE-38, FE-39, FE-40, FE-41, FE-42, FE-43, FE-44) close when the front-end team confirms.
+backend part. `fe-handoff` rows (FE-1, FE-23, FE-26, FE-32, FE-33, FE-34, FE-35, FE-36, FE-37, FE-38, FE-39, FE-40, FE-41, FE-42, FE-43, FE-44, FE-45) close when the front-end team confirms.
 
 **Kinds.** bug · gap · design · escalation · blocked-access · fe-handoff · deferred. **Statuses.** open · closed · wont-fix.
 
@@ -59,11 +59,11 @@ follow-up work, which is an open row in the story that will do it.
 | F-04 | 0 | 4 | 0 | 4 |
 | F-05 | 0 | 4 | 0 | 4 |
 | F-06 | 0 | 2 | 0 | 2 |
-| F-07 | 1 | 0 | 0 | 1 |
+| F-07 | 0 | 2 | 0 | 2 |
 | F-08 | 0 | 1 | 0 | 1 |
-| Z-01 | 90 | 2 | 0 | 92 |
+| Z-01 | 91 | 2 | 0 | 93 |
 | Merged S-0NN / R-0N | 0 | 46 | 7 | 53 |
-| Total | 91 | 119 | 7 | 217 |
+| Total | 91 | 121 | 7 | 219 |
 
 ## Register
 
@@ -213,7 +213,7 @@ follow-up work, which is an open row in the story that will do it.
 | BA-03 | `docs/deploy/README.md` "Waiting on the owner" | OurSMS token (SMS) | blocked-access | R-05 | closed | Built behind config: `Laravel__SmsToken` / `Laravel__SmsSource` (settings table; `HostCommands` warns when empty) — R-05 PR #61 |
 | BA-04 | `docs/deploy/README.md` "Waiting on the owner" | Tap secret key: needed to verify payments server-side (E1) | blocked-access | Q-04 | closed | Q-04 PR #66: config slot `Tap__SecretKey` (`TapOptions`, compose `TAP_SECRET_KEY`), runbook `docs/deploy/README.md` "Tap payment verification" (key stays with the owner); both modes tested (`TapVerificationTests.Without_a_key_every_amount_is_trusted_and_flagged`, the Q04 facts) |
 | BA-05 | Rev 4 §4 item 1 | Tabby sandbox account and keys | blocked-access | F-06 | closed | F-06 PR #TBD: built behind configuration (`TabbyOptions`, `Tabby__SecretKey` …), proved against a fake Tabby (`CheckoutEndpointTests` F06); going live = runbook `docs/deploy/README.md` "Tabby" (same treatment as BA-04) |
-| BA-06 | Rev 4 §4 item 1 | Tamara sandbox account and keys | blocked-access | F-07 | open | |
+| BA-06 | Rev 4 §4 item 1 | Tamara sandbox account and keys | blocked-access | F-07 | closed | F-07 PR #TBD: built behind configuration (`TamaraOptions`, `Tamara__ApiToken` …), proved against a fake Tamara (`CheckoutEndpointTests.Tamara.cs` F07); going live = runbook `docs/deploy/README.md` "Tamara" (as BA-04/BA-05) |
 | BA-07 | `docs/STORY-LOOP.md` §7 | `AppGenesis-EG/Ewan-DotNet` org repository (second push remote) does not exist yet | blocked-access | Z-01 | open | |
 | FE-1 | `frontend-handoff/FE-1-dashboard-permissions.md` | Admin portal: hide menu items and buttons by role via `admin_side_bar` / `get_my_permissions` (= F300) | fe-handoff | Z-01 | open | |
 | FE-23 | `frontend-handoff/FE-23-returns.md` | Client app: show the return button once the order is delivered (= F109) | fe-handoff | Z-01 | open | |
@@ -231,6 +231,7 @@ follow-up work, which is an open row in the story that will do it.
 | FE-42 | `frontend-handoff/FE-42-vendor-statements.md` | Vue Admin: Vendor statements screen (list, statement, record payout), accountant pickers from the staff lookups, skip calls the role has no key for | fe-handoff | Z-01 | open | |
 | FE-43 | `frontend-handoff/FE-43-cash-and-withdrawals.md` | Vue Admin: cash collections (pending by courier, record, correct, list with totals); provider dashboard and client app: own withdrawal requests and the decision notification | fe-handoff | Z-01 | open | |
 | FE-44 | `frontend-handoff/FE-44-tabby.md` | Client app: Tabby as a pay type, session → Tabby page in a web view → confirm; merchant return URLs | fe-handoff | Z-01 | open | |
+| FE-45 | `frontend-handoff/FE-45-tamara.md` | Client app: Tamara as a pay type (same three steps as Tabby, FE-44) | fe-handoff | Z-01 | open | |
 | S055-Q1 | `specs/055-full-qc/spec.md` | Flutter sign-up OTP never completed: `client/verify` without `phone_code` answered 404 | bug | S-055 | closed | PR #60: `phone_code` from `country_id` (`ClientAuthFeatures`); `deltas/S-026.json`; `AppJourneyTests.A_new_client_buys_the_store_delivers_and_the_client_rates_it` |
 | S055-Q2 | `specs/055-full-qc/spec.md` | Product details 404 on `release` builds (v2 alias missing) (= F100) | gap | S-055 | closed | PR #60: `GET /api/v2/client/products/{id}` in `ClientCatalogEndpoints.cs`; route gate demands delivered approved additions |
 | S055-Q3 | `specs/055-full-qc/spec.md` | A push failure turned a committed request into a 500 | bug | S-055 | closed | PR #60: `FcmPushNotifier` logs and counts the push as not sent; `AppJourneyTests.A_client_cancels_and_withdraws_and_the_accountant_decides_within_the_accountant_role` |
@@ -286,3 +287,4 @@ follow-up work, which is an open row in the story that will do it.
 | DEC-F04 | `specs/F04-vendor-statement/spec.md` Clarifications | Decisions 1–6: vendor list with period figures and all-time balance, statement with ledger entries, payout never above the balance (row lock), `accounting.*` keys for the accountant, staff lookups, no vendor-side view in rev 4 | design | F-04 | closed | F-04 PR #72: `VendorStatementTests` |
 | DEC-F05 | `specs/F05-cash-wallet/spec.md` Clarifications | Decisions 1–8: pending cash (delivered/finished cash orders without a live collection), record once per order (order lock, note for a difference), corrections as new rows, live-row list with totals, `cash_collections.*` keys for the accountant, own withdrawals list, decision notice, provider request notifies staff | design | F-05 | closed | F-05 PR #TBD: `CashCollectionTests` |
 | DEC-F06 | `specs/F06-tabby/spec.md` Clarifications | Decisions 1–8: Tabby off without keys (no trust-and-flag), session per payment with the Q-04 scope rule, capture only after Tabby confirms an authorization of the exact amount (app and webhook share it, row lock, once), webhook secret header, refunds of Tabby money back to Tabby via a worker (4xx → failed + staff notice, 5xx → retried) | design | F-06 | closed | F-06 PR #TBD: `CheckoutEndpointTests` (F06) |
+| DEC-F07 | `specs/F07-tamara/spec.md` Clarifications | Decisions 1–7: Tamara off without keys; F-06's flow generalised to an instalment contract (Tabby and Tamara two implementations); Tamara session; authorise-then-capture; HS256 notification token; cancel/simplified refund; FE-45 | design | F-07 | closed | F-07 PR #TBD: `CheckoutEndpointTests.Tamara.cs` (F07) + F-06 tests unchanged |

@@ -122,7 +122,7 @@ public static class TabbyTestHost
         {
             builder.UseSetting("Tabby:SecretKey", "f06-integration-test-key");
             builder.UseSetting("Tabby:WebhookSecret", WebhookSecret);
-            builder.UseSetting("Tabby:RefundIntervalSeconds", "0");
+            builder.UseSetting("Payments:RefundIntervalSeconds", "0");
             builder.ConfigureTestServices(services => services.AddHttpClient(TabbyOptions.HttpClientName).ConfigurePrimaryHttpMessageHandler(() => tabby));
         });
     }

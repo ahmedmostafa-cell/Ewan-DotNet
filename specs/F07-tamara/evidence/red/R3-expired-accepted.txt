@@ -1,0 +1,18 @@
+# Red demo R3-expired-accepted: src/Ewan.Infrastructure/Payments/TamaraGateway.cs
+# mutation: '(expires is null || expires > now)' -> '(expires is null || expires > now || now.Year > 2000)'
+@@ -91,7 +91,7 @@
+             var header = JsonNode.Parse(Base64Url(parts[0])) as JsonObject;
+             var payload = JsonNode.Parse(Base64Url(parts[1])) as JsonObject;
+             var expires = payload?["exp"] is JsonValue exp && exp.TryGetValue<long>(out var seconds) ? DateTimeOffset.FromUnixTimeSeconds(seconds) : (DateTimeOffset?)null;
+-            return Text(header?["alg"]) == "HS256" && (expires is null || expires > now);
++            return Text(header?["alg"]) == "HS256" && (expires is null || expires > now || now.Year > 2000);
+         }
+         catch (Exception e) when (e is FormatException or JsonException)
+         {
+## tests/Ewan.IntegrationTests (Category=F07)
+failed Ewan.IntegrationTests.Orders.CheckoutEndpointTests.Tamara_notifications_need_a_valid_signed_token_and_refunds_go_back_to_Tamara (3s 221ms)
+  Expected (NotifyAsync(tamara, body, TamaraTestHost.Token(key, DateTimeOffset.UtcNow.AddMinutes(-5).ToUnixTimeSeconds()), null)) to be HttpStatusCode.Unauthorized {value: 401}, but found HttpStatusCode.OK {value: 200}.
+  total: 2
+  failed: 1
+  succeeded: 1
+  skipped: 0
