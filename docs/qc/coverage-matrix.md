@@ -26,6 +26,9 @@ Source of truth for the per-endpoint rows is the **Traceability** table at the e
 | [Admin — clients & providers](functional/admin-people.md) | AD6 | 72 | 60 | 8 | 4 |
 | [Admin — orders & finance](functional/admin-orders-finance.md) | AD7 | 81 | 68 | 11 | 2 |
 | [Admin — role matrix](functional/admin-role-matrix.md) | RB | 92 | 72 | 15 | 5 |
+| [Admin — delivery & finance](functional/admin-delivery-finance.md) | AD8 | 57 | 7 | 0 | 50 |
+| [Client app — payments & delivery](functional/client-app-payments-delivery.md) | CA4 | 27 | 5 | 1 | 21 |
+| [Provider portal — finance & delivery](functional/provider-portal-finance-delivery.md) | PP3 | 7 | 3 | 2 | 2 |
 
 ## A. Story coverage (S-016 … S-054, R-03/R-04)
 
@@ -643,4 +646,153 @@ Cross-check of the full .NET route table (`src/Ewan.API/Endpoints/**`) against e
 | Flutter client | flash sale / offers / remind-me, installment payment, Paymob and PayTabs, stepper deep links, dynamic links | Dead code (never dispatched or commented out — 09 §3.10, 10 §2.1 FN-3 … FN-6) |
 | Provider app (Flutter) | the "provider app" named in FE-10/FE-11 | Not part of this QC scope; the Vue provider portal is the provider front-end tested here |
 
+## G. Features added after the first suite (F-01 … F-08, Z-01)
 
+| Story | Feature | File | Case IDs | Status |
+|---|---|---|---|---|
+| F-01 | Delivery men list / add / edit / deactivate / delete | [admin-delivery-finance](functional/admin-delivery-finance.md) | AD8-001…012 | GAP (FE-39) |
+| F-02 | Assign / unassign, courier filter, delivery sheet with QR | admin-delivery-finance | AD8-013…021 | GAP (FE-40) |
+| F-03 | Client confirms receipt (code / QR) | [client-app-payments-delivery](functional/client-app-payments-delivery.md) | CA4-001…008 | GAP (FE-41; timeline COVERED) |
+| F-03 | Staff mark delivered; store cannot deliver a courier order | admin-delivery-finance, [provider-portal-finance-delivery](functional/provider-portal-finance-delivery.md) | AD8-022…024, PP3-003…006 | PARTIAL (FE-41, F205, F220) |
+| F-04 | Vendor statements and payouts | admin-delivery-finance | AD8-025…032 | GAP (FE-42) |
+| F-05 | Cash collections | admin-delivery-finance | AD8-033…040 | GAP (FE-43) |
+| F-05 | Own withdrawal lists and decision notices | all three | AD8-041, AD8-042, CA4-019, CA4-020, PP3-001, PP3-002, PP3-007 | PARTIAL (notices COVERED; lists GAP FE-43) |
+| F-06 | Tabby | client-app-payments-delivery | CA4-009…014 | GAP (FE-44) |
+| F-07 | Tamara | client-app-payments-delivery | CA4-015…018 | GAP (FE-45) |
+| F-08 | Coupon audience (admin) | admin-delivery-finance | AD8-043…050 | GAP (FE-46) |
+| F-08 | Targeted coupons in the app (list, redeem, notice) | client-app-payments-delivery | CA4-021…025 | COVERED (notice PARTIAL FE-46) |
+| Z-01 | Cities: country column and filter | admin-delivery-finance | AD8-051, AD8-052 | GAP (FE-47 F422) |
+| F-01…F-05 | New permission keys and roles | admin-delivery-finance | AD8-053…055 | PARTIAL |
+
+## H. Status of every QC finding today (from `docs/open-points.md`)
+
+The findings F1xx–F5xx in the files above were raised on the first run. Since then the Q-, F- and Z-stories closed
+them: the backend fixes are in, and the front-end-only ones are listed in `frontend-handoff/FE-47-consolidated.md`.
+Read a finding's status here before logging a failure: **closed** = fixed (retest, the case should now pass);
+**wont-fix** = known (front-end work in FE-47, or a recorded Laravel-parity decision) — a failing case is expected.
+
+| Finding | Summary | Closed by | Status | Evidence |
+|---|---|---|---|---|
+| F100 | `GET /api/v2/client/products/{id}` missing, so product details never opened in the `release` app | S-055 | closed | S-055 Q2, PR #60: route in `ClientCatalogEndpoints.cs`; `AppJourneyTests.A_new_client_buys_the_store_delivers_and_the_client_rates_it`; FE-31 |
+| F101 | Client e-mail login sends neither e-mail nor phone, so it always fails | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Flutter@15ae214: NOT FIXED) |
+| F102 | Main-category stepper is never opened | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Flutter@15ae214: NOT FIXED) |
+| F103 | App and server password rules use different special characters | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Flutter@15ae214: NOT FIXED) |
+| F104 | Client phone change and contact form require 10–23 digits; 9-digit Saudi numbers refused | Q-01 | closed | Q-01, PR #63: phone change takes `phone_number_by_country`, contact 8–23; `PhoneDigitRuleTests.Phone_change_accepts_a_nine_digit_saudi_phone`, `…Co… |
+| F105 | On a 401 the app shows Login but keeps the stored user | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Flutter@15ae214: NOT FIXED) |
+| F106 | Client product list: colour/size/feature filters commented out | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Flutter@15ae214: NOT FIXED) |
+| F107 | Page 2+ of a filtered product list drops the filters (`links.next` carries only `page`) | Q-03 | closed | Q-03 PR #65, decision 1: `PageUrl` in `LaravelPaginator.cs` keeps the query on every paginated list; `SmallFixesTests.Page_two_of_a_filtered_produc… |
+| F108 | My Orders and Notifications never load page 2 (orders send no next link; `linkss` typo) | Q-06 | closed | Q-06 PR #68, decision 1: `client/orders` adds `links`, `meta` and a `linkss` copy; notifications add `linkss` (FE-38) |
+| F109 | Return/Rate shown only for finished orders; FE-23 allows returns once delivered | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Flutter@15ae214: NOT FIXED) |
+| F110 | App checks misspelt `provider_rejected`, so Repeat Order is missing on store-rejected orders | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Flutter@15ae214: NOT FIXED) |
+| F111 | No re-rating and half stars disabled (FE-24) | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Flutter@15ae214: NOT FIXED) |
+| F112 | No unread badge and no "delete all" for notifications | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Flutter@15ae214: NOT FIXED) |
+| F113 | Withdrawal account number sent with display spaces, exceeds the server's 18 characters | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Flutter@15ae214: NOT FIXED) |
+| F114 | Card payments and wallet top-ups trust the Tap id without verifying with Tap (= E1) | Q-04 | closed | Q-04 PR #66, decisions 1–4: Tap verification behind `Tap:SecretKey` (`TapGateway`, `TapLookup`); `CheckoutEndpointTests.With_the_tap_key_set_a_card… |
+| F115 | A failed or cancelled Tap payment still shows the Confirmation screen | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Flutter@15ae214: NOT FIXED) |
+| F116 | "Cancel the order" on the Bill screen only navigates back | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Flutter@15ae214: NOT FIXED) |
+| F117 | Some app toasts are hard-coded in English | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Flutter@15ae214: NOT FIXED) |
+| F118 | Review `images` print as an object keyed "1","2"… (checked: `ClientCatalogEndpoints.RatingImages` still does), which broke the reviews screen | Q-06 | closed | Q-06 PR #68, decision 2: review `images` print as a list |
+| F119 | Tapping a push always opens Notifications; the .NET push has no `notify_type`, so order screens do not refresh | Q-06 | closed | Q-06 PR #68, decision 3: every push carries `notify_type`, `notify_status`, `notify_id` in its FCM data |
+| F120 | Cart coupon preview accepts inactive or expired codes; refused only at checkout | S-041 | wont-fix | Laravel parity kept: S-041 decision 4 (PR #45), preview applies any existing code; checkout refuses it (`CheckoutEndpointTests.Refusals_come_in_Lar… |
+| F121 | Social login: UI commented out, route not in .NET | S-026 | wont-fix | Out of scope by design: backend design §11 and review R1-12 ("social login dropped"); the app's UI is commented out |
+| F122 | `POST contributor/fcm_update` not in .NET (fails silently) | Q-03 | closed | Q-03 PR #65, decision 4: approved addition `POST /api/contributor/fcm_update` (owner S-027); `SmallFixesTests.The_apps_push_token_refresh_is_record… |
+| F123 | Login and OTP need a push token, so the emulator must have Google Play | S-026 | wont-fix | Laravel parity kept: `device_token` is required on login/verify (S-026 goldens, PR #30); a test-environment note, not a defect. Decision recorded u… |
+| F124 | Guest cart badge always 0 (inverted guest-token condition) | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Flutter@15ae214: NOT FIXED) |
+| F125 | Free-shipping threshold shown in the cart is not applied at checkout (E-43a) | Q-04 | closed | Q-04 PR #66, decision 6: one rule `OrderMath.FreeShipping` via `CartHandlers.FreeShippingAsync` for cart and checkout; `CheckoutEndpointTests.Check… |
+| F126 | A 0-star review gets a late server error | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Flutter@15ae214: NOT FIXED) |
+| F127 | A 1-character checkout note gets a late server error | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Flutter@15ae214: NOT FIXED) |
+| F128 | `providers/{id}` answers `user_id` 0 / `store_name` null; the app crashes on a store category without sub-category | Q-06 | closed | Q-06 PR #68, decision 4: store details print the store id and name; `get_categories?provider_id` omits mains without a linked sub-category |
+| F129 | Top-up limits checked only after Tap has charged the card: charged but not credited | Q-04 | closed | Q-04 PR #66, decision 5: `POST {client,provider}/charge/check` (approved addition) before the charge; out-of-limit money kept unallocated for revie… |
+| F130 | Provider portal has no screen to accept or reject returns (= F223) | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Flutter@15ae214: Vue Provider) |
+| F200 | Provider reset-password `check_code` requires 10–23 digits; 9-digit Saudi numbers refused | Q-01 | closed | Q-01, PR #63: country digit count (sign-up rule); `PhoneDigitRuleTests.Provider_password_reset_finishes_for_a_nine_digit_saudi_phone`, `…Provider_c… |
+| F201 | A client account signing in to the provider portal can complete provider registration and becomes a provider | Q-02 | closed | Q-02, PR #64: provider login refuses non-provider accounts (200 `status: fail`, `not_provider_account`), step 2 answers 403; `ProviderAccessTests.A… |
+| F202 | Staff sign-in on the provider portal shows a generic "Sign-in failed" | Z-01 | closed | Z-01 PR #77: fixed in the front end — Ewan-Vue-Provider@cb2093a `src/views/auth/Login.vue:92-96` shows the server message (code check, FE-47) |
+| F203 | A provider banned or deactivated while signed in keeps working until logout | Q-02 | closed | Q-02, PR #64: `auth:api` refuses inactive/banned clients and providers with login's 403 body (logout exempt); staff already refused per request (R-… |
+| F204 | Provider sign-in errors (402/403) flash the error pages | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Provider@cb2093a: NOT FIXED) |
+| F205 | Provider notifications for new orders, cancellations and returns show as "Management" with no link | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Provider@cb2093a: NOT FIXED) |
+| F206 | Provider cannot see their withdrawal requests, statuses or reject reasons | F-05 | closed | F-05 PR #73 (decision 6): `GET provider/withdrawals` (and `client/withdrawals`) lists the account's own requests with status and reject reason; `Ca… |
+| F207 | No provider notification on withdrawal accept/reject | F-05 | closed | F-05 PR #73 (decision 7): accepting or rejecting writes a `WithdrawalStatusNotification` and pushes it in the requester's locale (reason included);… |
+| F208 | Provider language switch saves the language being left | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Provider@cb2093a: NOT FIXED) |
+| F209 | Provider login takes a phone only, though the API accepts e-mail | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Provider@cb2093a: NOT FIXED) |
+| F210 | No provider screens for delete account, notification toggle, extra phone, counters, help pages | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Provider@cb2093a: NOT FIXED) |
+| F211 | Provider "unread" notifications are tracked per browser | S-051 | wont-fix | Laravel parity kept: S-051 decision 1 (PR #55), opening the list marks every notification read; FE-27 |
+| F212 | Provider sign-up wants a 9-digit store phone, Profile › Store wants 10–23 digits | Q-01 | closed | Q-01, PR #63: store phone takes the country digit count, as sign-up step 2; `PhoneDigitRuleTests.Store_phone_takes_the_digit_count_of_the_phone_cod… |
+| F213 | "Pending changes" refusal on product edit is English-only | Q-03 | closed | Q-03 PR #65, decision 5: key `dashboard.verification.pending_changes_first` (en/ar); `LocalizationCoverageTests` |
+| F214 | Provider `products/{id}` looks the id up as an unscoped store listing: wrong product or another store's listing | Q-02 | closed | Q-02, PR #64: `{id}` is the product id, answered with the store's own listing (404 otherwise); `ProviderAccessTests.Provider_product_details_take_t… |
+| F215 | Removing a saved image on provider Edit product is not saved (the image delete route of S-034 is never called) | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Provider@cb2093a: NOT FIXED) |
+| F216 | Provider product form has no colour/size/feature variants | Z-01 | wont-fix | Laravel parity kept (Z-01 decision 3): provider-owned products are one price and quantity in the API (`OwnProductFeatures` rules); variants come fr… |
+| F217 | Provider product lists have no "view details" action and no export | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Provider@cb2093a: NOT FIXED) |
+| F218 | `GET own_products/{id}` not limited to the owner: the edit form loads another store's product | Q-02 | closed | Q-02, PR #64: V1 and V2 show only the store's own product (404 otherwise); `ProviderAccessTests.The_own_product_edit_form_loads_only_the_stores_own… |
+| F219 | Orders in `exit_from_the_store` show no action buttons although the API allows the next steps | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Provider@cb2093a: NOT FIXED) |
+| F220 | A stale second Accept says "saved, but the server reported an error" instead of not found | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Provider@cb2093a: NOT FIXED) |
+| F221 | Provider orders Payment filter has no Wallet option | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Provider@cb2093a: NOT FIXED) |
+| F222 | Order timeline marks only "pending" as done (= E8, E-45b) | F-03 | closed | F-03 PR #71: the timeline marks done every step the order's history holds, whoever made it (decision 6); `ReceiptConfirmationTests.The_timeline_mar… |
+| F223 | Provider portal has no returns list or return decision | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Provider@cb2093a: NOT FIXED) |
+| F224 | No provider ratings screen | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Provider@cb2093a: NOT FIXED) |
+| F225 | Provider reject/cancel dialogs are free text only | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Provider@cb2093a: NOT FIXED) |
+| F226 | Dead accept/reject buttons on the provider product page call a missing route | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Provider@cb2093a: NOT FIXED) |
+| F227 | Provider orders list has no total: tabs show "15+", pager is previous/next only | Q-06 | closed | Q-06 PR #68, decision 5: `provider/orders` adds `links` and `meta` (total, last page) |
+| F228 | A provider withdrawal request notifies no staff | F-05 | closed | F-05 PR #73 (decision 8): a provider's request notifies every staff account like a client's; same test |
+| F229 | Every provider product save lands on "Pending review" | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Provider@cb2093a: NOT FIXED) |
+| F300 | Admin portal has no role-aware UI; FE permission keys differ from the API keys (= F400, F501; FE-1 optional improvement) | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F301 | Home calls products/orders/withdrawals for every role, so the accountant and custom roles bounce to access denied | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: PARTLY) |
+| F302 | Admin global search queries every group; a 403 on one group navigates to access denied | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F303 | Accountant cannot open the Clients/Providers lists: their country/city filters need `countries.index` / `cities.index` (backend: lookups for staff) | F-04 | closed | F-04 PR #72 (decision 5): the lookups behind the Clients/Providers filters (`countries_without_pagination`, `country/{id}/cities`, `cities_without_… |
+| F304 | Accountant cannot open their own Profile: the phone-code picker needs `countries.index` (backend: lookups for staff) | F-04 | closed | F-04 PR #72 (decision 5): `countries_without_pagination` is a staff route for the profile phone-code picker (the paginated `countries` list stays t… |
+| F305 | A deactivated staff member or an app token gets 403 everywhere, logout included, and is stuck | Q-05 | closed | Q-05 PR #67, decision 2: logout is catalogued `authenticated` (any valid token signs out); an account that is not active, unbanned staff gets 401 f… |
+| F306 | Stale help texts on the Roles page and the category delete confirmation | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F307 | Permissions form offers Laravel-era route names: UI-created permissions grant nothing, editing a seeded one breaks it | Q-05 | closed | Q-05 PR #67, decision 3: `PermissionNames.Resolve` turns the form's Laravel-era names (`slider/.GET`, `client/*/.PUT`, `cashout-requests/*/accept/.… |
+| F308 | Raw translation keys or Arabic text in the English UI (≈ F403) | Q-03 | closed | Q-03 PR #65, decision 5 (instances listed in `specs/Q03-small-fixes/spec.md`); `LocalizationCoverageTests`, `SmallFixesTests.English_answers_are_en… |
+| F309 | A role can never be deleted, even an unused one (Laravel's always-true check kept) | Q-05 | closed | Q-05 PR #67, decision 4: `DeleteRole` deletes a role no manager holds (its permission links go with it); a held role keeps Laravel's 422 `has_users… |
+| F310 | Admin profile save requires an e-mail ending in `@letters.com`; seeded `@ewan.test` staff cannot save | Q-05 | closed | Q-05 PR #67, decision 5: profile e-mail rule required, email, unique (any valid address, `@ewan.test` included) |
+| F311 | Notification show/read/delete accept any staff member's notification (FE-28 says own only) | Q-02 | closed | Q-02, PR #64: own notification only (404 otherwise); `ProviderAccessTests.A_staff_member_shows_reads_and_deletes_only_their_own_notifications` |
+| F312 | The 60-requests-per-minute limit answers 403, which looks like access denied | S-010 | wont-fix | Laravel parity kept: 429 answers 403 as Laravel's handler did (design §12 R2-7, S-008/S-010); the apps rely on the status. Decision recorded under … |
+| F313 | Error-page URLs swapped (`/402` and `/403`) | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F314 | `/profile/provider` is a dead URL-only page | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F315 | = F410 sliders, seen in the role matrix | S-021 | closed | Same fix as F410: S-021 PR #59, `SliderEndpointTests` |
+| F316 | "Selected users" in Send notification lists clients only | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F317 | For superadmin `get_my_permissions` answers 422 and `admin_side_bar` answers `[]` | Q-05 | closed | Q-05 PR #67, decision 6: the superadmin holds every permission: `get_my_permissions`, `get_my_control_permissions` and `admin_side_bar` list them a… |
+| F318 | Orders in `exit_from_the_store` are counted nowhere on Home | Q-06 | closed | Q-06 PR #68, decision 6: Home statistics add an `exit_from_the_store_orders` row |
+| F400 | = F300, no role-aware UI (reference-data screens) | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F401 | Route permission keys differ from the API keys; cancel-reason add/edit keys swapped | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F402 | A refused in-use delete shows an empty "Sorry!" pop-up: API sends `messages`, dialog reads `message` (= F502) | Z-01 | closed | Z-01 PR #77: fixed in the front end — Ewan-Vue-Admin@55cb22a `src/components/ew/api.js:78` reads `messages`, `Deleter.vue:115` (code check, FE-47) |
+| F403 | English "something went wrong" text is Arabic (= F503) | Q-03 | closed | Q-03 PR #65, decision 5: en `dashboard.messages` translated; `SmallFixesTests.English_answers_are_english_and_arabic_answers_stay_arabic` |
+| F404 | Raw translation keys as toasts (`dashboard/api.update.fail`, settings save) | Q-03 | closed | Q-03 PR #65, decision 5: missing keys added in both languages; `LocalizationCoverageTests.Every_key_the_api_answers_has_an_english_and_an_arabic_li… |
+| F405 | Country delete confirmation still says cities stay linked | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F406 | `min_provider_wallet` rule is `max:0`, so any positive minimum is refused | Q-03 | closed | Q-03 PR #65, decision 2: `between:-1000000,1000000` (`SettingFeatures.MinProviderWalletRule`); `SmallFixesTests.A_positive_minimum_store_wallet_sav… |
+| F407 | VAT, shipping mode/price, contact e-mail and app-store links cannot be edited from the dashboard | Q-05 | closed | Q-05 PR #67, decision 7: `settings` validates and saves `vat_percentage` (0–100), `shipping_on` (distance/city), `shipping_price` (≥0), `email`, `i… |
+| F408 | District form has no map/polygon area | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F409 | The form allows whole digit counts only, so FE-3's 9.5 rounding is unreachable from the UI | S-016 | wont-fix | Not a defect: FE-3 rounding is the backend's guard for other callers (S-016, PR #21); whole digit counts are the intended UI. Decision recorded und… |
+| F410 | Admin Sliders screen failed: S-021 not ported (= F315) | S-021 | closed | S-021 PR #59: `SliderEndpoints.cs` (v1 CRUD, V2 store/update); `SliderEndpointTests`; FE-32 |
+| F411 | Rate titles have a backend but no admin screen | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F412 | Deleting a main category has no in-use guard: sub-categories become main, products keep the link | Q-03 | closed | Q-03 PR #65, decision 3: 422 `dashboard.messages.category_in_use` (`DestroyCategory`); `SmallFixesTests.A_category_with_sub_categories_or_products_… |
+| F413 | Category search is `(level AND name) OR description` | Q-03 | closed | Q-03 PR #65, decision 6: `level AND (name OR desc)`; `SmallFixesTests.The_sub_category_search_stays_inside_its_parent`; FE-35 |
+| F414 | Feature search matches the whole name only | Q-03 | closed | Q-03 PR #65, decision 7: `%keyword%`; `SmallFixesTests.The_feature_search_matches_part_of_a_name` |
+| F415 | Category flag `provider_add_product` is stored but never read | Q-05 | closed | Q-05 PR #67, decision 8: own-product store/update accept only a category with `provider_add_product` (422 `category_ids.*` otherwise); `provider/ca… |
+| F416 | Client cancel dialog loads reasons without a type, so provider reasons show too | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Flutter@15ae214: NOT FIXED) |
+| F417 | Provider reject dialog is free text and never offers the dashboard's provider reasons | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Provider@cb2093a: NOT FIXED) |
+| F418 | Content lists sort by ordering only within the page | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F419 | App shows Privacy under a menu item labelled "Return policy" | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Flutter@15ae214: NOT FIXED) |
+| F420 | App Contact Us ignores phone, WhatsApp, address and Snapchat/TikTok | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Flutter@15ae214: NOT FIXED) |
+| F421 | Switching a sub-category to main fails with the colour/size error | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F422 | Cities list has no country column or filter | Z-01 | closed | Z-01 PR #77: `GET dashboard/cities` items add `country_id` and take `?country_id=` (`CityEndpointTests.Dashboard_list_names_each_citys_country_and_… |
+| F500 | Background calls the accountant may not make (filters, Home alerts, search) answer 403 and push it to access denied | F-04 | closed | F-04 PR #72 (decision 5): backend part = staff lookups; calls to routes the role has no key for (Home verification alert, product search) stay 403 … |
+| F501 | = F300: buttons shown to every role, refusal only after the click | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F502 | = F402: empty delete pop-up on refused order/coupon deletes | Z-01 | closed | Z-01 PR #77: fixed in the front end (= F402) — Ewan-Vue-Admin@55cb22a `src/components/ew/api.js:78` (code check, FE-47) |
+| F503 | = F403 (orders/finance messages) | Q-03 | closed | Q-03 PR #65, decision 5: handler texts from `api.errors.*` per language (`LaravelErrors`); `LocalizationCoverageTests.Error_answers_follow_the_requ… |
+| F504 | Two staff accept the same withdrawal: the second gets a toast but the list does not reload (FE-26) | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F505 | Legacy `/products` list sends `status=`, which the API ignores | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F506 | Legacy list: a failed Verify shows a success toast; Reject has no required reason | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: PARTLY) |
+| F507 | Admin product form has no price, offer, stock, limit, features or size-guide fields | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F508 | Removing an existing image in the admin edit form only hides it | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F509 | Edit product: colour/size options empty until a category is re-ticked | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F510 | No UI to delete a variant or add stock; dead call targets `feature/{id}/details/{id}` | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F511 | `/providers/requests` calls routes .NET lacks and lists every provider | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F512 | Provider page's Products tab has no search (FE-12 fix unused) | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F513 | Verify/reject success messages are English-only | Q-03 | closed | Q-03 PR #65, decision 5: keys `dashboard.verification.{product_verified,product_rejected,update_verified,update_rejected,apply_failed}`; `SmallFixe… |
+| F514 | Image and size-guide changes show as URL text, not thumbnails | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F515 | Products-area and other backend features have no UI (stats, `products_without_paginate`, `withdrawals/{id}`, …) | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F516 | Banned clients are not marked; no ban/unban action | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F517 | Forms require fields the API treats as optional | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F518 | A single date shows as an active filter on Orders, though dates filter only in pairs | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
+| F519 | Wallet transfer accepts 0 < amount < 1; the API requires at least 1 | Z-01 | wont-fix | front-end only, handoff FE-47 delivered (Z-01 PR #77; current state Ewan-Vue-Admin@55cb22a: NOT FIXED) |
