@@ -10,4 +10,4 @@
 | Full contract replay | `tests/Ewan.ContractTests` | 116/116 (87 registered deltas, `deltas/F-08.json`) |
 | Red demos | `evidence/red/R1..R5` | all red |
 | Dead code | every new type referenced outside its declaration | yes |
-| Full suite + coverage gate | CI `build-test` | see the PR |
+| Full suite + coverage gate | CI `build-test` | run 48617782407 **green** (PR #76) |
