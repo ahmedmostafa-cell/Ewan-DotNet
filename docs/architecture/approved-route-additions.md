@@ -17,3 +17,6 @@ Routes .NET may serve that Laravel's `route:list` does not contain. Each needs a
 | PUT | `/api/dashboard/delivery_agents/{delivery_agent}` | F-01 | Update (`delivery_agents.update`, FE-39) |
 | PATCH | `/api/dashboard/delivery_agents/{delivery_agent}` | F-01 | Update (`delivery_agents.update`, FE-39) |
 | DELETE | `/api/dashboard/delivery_agents/{delivery_agent}` | F-01 | Delete one without history, else 422 (`delivery_agents.destroy`, FE-39) |
+| POST | `/api/dashboard/orders/assign_delivery_agent` | F-02 | Rev 4 §3 F-02: assign a batch of orders (`order_ids`) to an active delivery man; key `orders.assign_delivery` (R-01) (FE-40) |
+| POST | `/api/dashboard/orders/unassign_delivery_agent` | F-02 | Clear the delivery man of a batch of orders (`orders.assign_delivery`, FE-40) |
+| GET | `/api/dashboard/delivery_agents/{delivery_agent}/sheet` | F-02 | Print-sheet data of a delivery man's open orders with receipt codes (rev 4 §4 item 3: the admin page prints; `delivery_agents.show`, FE-40) |

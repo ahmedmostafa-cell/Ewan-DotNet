@@ -132,6 +132,7 @@ internal static class SeedData
         "store" => ("إضافة", "Add"),
         "update" => ("تعديل", "Edit"),
         "destroy" => ("حذف", "Delete"),
+        "assign_delivery" => ("تعيين مندوب لـ", "Assign a delivery man to"),
         _ => (action, action),
     };
 }

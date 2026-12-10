@@ -1,0 +1,18 @@
+# Red demo R5-sheet-lists-delivered: src/Ewan.Application/Features/Orders/DashboardOrderFeatures.cs
+# mutation: 'o.DeliveryAgentId == request.AgentId && Assignable.Contains(o.Status)' -> 'o.DeliveryAgentId == request.AgentId'
+@@ -140,7 +140,7 @@
+         var agent = await db.DeliveryAgents.AsNoTracking().Where(a => a.Id == request.AgentId)
+             .Select(a => new DeliveryAgentBrief(a.Id, a.Name, a.PhoneCode, a.Phone)).FirstOrDefaultAsync(cancellationToken).ConfigureAwait(false)
+             ?? throw new ModelNotFoundException();
+-        var orders = await db.Orders.AsNoTracking().Where(o => o.DeliveryAgentId == request.AgentId && Assignable.Contains(o.Status))
++        var orders = await db.Orders.AsNoTracking().Where(o => o.DeliveryAgentId == request.AgentId)
+             .OrderBy(o => o.AssignedAt).ThenBy(o => o.Id).ToListAsync(cancellationToken).ConfigureAwait(false);
+         return new DeliverySheetData(agent, await ViewsAsync(orders, request.ViewerId, cancellationToken).ConfigureAwait(false));
+     }
+## tests/Ewan.IntegrationTests (Category=F02)
+failed Ewan.IntegrationTests.Delivery.DeliveryAssignmentTests.The_sheet_lists_his_open_orders_with_codes_and_the_cash_to_collect (4s 473ms)
+  Expected orders.Select(o => o!["id"]!.GetValue<long>()) to be equal to {113L, 114L, 115L}, but {113L, 114L, 115L, 116L} contains 1 item(s) too many.
+  total: 5
+  failed: 1
+  succeeded: 4
+  skipped: 0

@@ -146,6 +146,7 @@
         "messages": {
             "user_wallet_less_than_requested_amount": "User balance is not enough",
             "you_cant_add_color_or_size_with_sub_category": "It is not possible to specify a color or size with a sub category",
+            "order_cannot_be_assigned": "This order cannot be assigned to a delivery man in its current status",
             "success_add": "added successfully",
             "success_send": "send successfully",
             "success_update": "update successfully",

@@ -5233,6 +5233,57 @@
         "test:DeliveryAgentEndpointTests.Changes_need_the_delivery_men_permission",
         "test:DeliveryAgentEndpointTests.Reads_are_open_to_the_accountant_and_closed_to_others"
       ]
+    },
+    {
+      "id": "branch:F-02:assign-orders-to-a-delivery-man",
+      "kind": "branch",
+      "owner": "F-02",
+      "source": "Rev 4 §3 F-02 (docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md); R-01 orders delivery fields (no Laravel route)",
+      "description": "F-02 decisions 1-3: assign a batch to an active delivery man (re-assign moves), unassign; data.count",
+      "evidence": [
+        "test:DeliveryAssignmentTests.Admin_assigns_a_batch_moves_it_and_unassigns_it"
+      ]
+    },
+    {
+      "id": "branch:F-02:assignment-refusals",
+      "kind": "branch",
+      "owner": "F-02",
+      "source": "Rev 4 §3 F-02 (docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md); R-01 orders delivery fields (no Laravel route)",
+      "description": "F-02 decision 2: pending, delivered, finished, cancelled or rejected orders, unknown or repeated ids, over 100, inactive or unknown delivery man: 422, nothing changes",
+      "evidence": [
+        "test:DeliveryAssignmentTests.A_batch_with_one_bad_order_changes_nothing"
+      ]
+    },
+    {
+      "id": "branch:F-02:orders-filtered-by-delivery-man",
+      "kind": "branch",
+      "owner": "F-02",
+      "source": "Rev 4 §3 F-02 (docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md); R-01 orders delivery fields (no Laravel route)",
+      "description": "F-02 decision 5: dashboard/orders delivery_agent_id (id or none); resource adds delivery_agent, assigned_at, receipt_code",
+      "evidence": [
+        "test:DeliveryAssignmentTests.The_orders_list_filters_by_delivery_man_or_none",
+        "test:DeliveryAssignmentTests.Admin_assigns_a_batch_moves_it_and_unassigns_it"
+      ]
+    },
+    {
+      "id": "branch:F-02:print-sheet",
+      "kind": "branch",
+      "owner": "F-02",
+      "source": "Rev 4 §3 F-02 (docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md); R-01 orders delivery fields (no Laravel route)",
+      "description": "F-02 decision 6: a delivery man's open orders, oldest assignment first, receipt code and QR value, cash to collect per order and in total",
+      "evidence": [
+        "test:DeliveryAssignmentTests.The_sheet_lists_his_open_orders_with_codes_and_the_cash_to_collect"
+      ]
+    },
+    {
+      "id": "branch:F-02:assignment-permission",
+      "kind": "branch",
+      "owner": "F-02",
+      "source": "Rev 4 §3 F-02 (docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md); R-01 orders delivery fields (no Laravel route)",
+      "description": "F-02 decision 4: orders.assign_delivery for assign/unassign (not the accountant); the sheet with delivery_agents.show",
+      "evidence": [
+        "test:DeliveryAssignmentTests.Assigning_needs_its_own_permission_and_the_accountant_reads_the_sheet"
+      ]
     }
   ]
 }

@@ -449,6 +449,13 @@
  },
  {
   "method": "GET",
+  "uri": "/api/dashboard/delivery_agents/{delivery_agent}/sheet",
+  "access": "permission",
+  "key": "delivery_agents.show",
+  "action": "F-02 DashboardOrderEndpoints@sheet"
+ },
+ {
+  "method": "GET",
   "uri": "/api/dashboard/delivery_agents_without_pagination",
   "access": "permission",
   "key": "delivery_agents.index",
@@ -698,6 +705,20 @@
   "access": "permission",
   "key": "orders.index",
   "action": "Order/OrderController@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/orders/assign_delivery_agent",
+  "access": "permission",
+  "key": "orders.assign_delivery",
+  "action": "F-02 DashboardOrderEndpoints@assign"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/orders/unassign_delivery_agent",
+  "access": "permission",
+  "key": "orders.assign_delivery",
+  "action": "F-02 DashboardOrderEndpoints@unassign"
  },
  {
   "method": "DELETE",

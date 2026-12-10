@@ -697,6 +697,7 @@
         "messages": {
             "user_wallet_less_than_requested_amount": "رصيد المستخدم لا يكفي",
             "you_cant_add_color_or_size_with_sub_category": "لا يمكن إضافة لون او حجم لهذا القسم",
+            "order_cannot_be_assigned": "لا يمكن تعيين مندوب لهذا الطلب في حالته الحالية",
             "success_add": "تمت الإضافة بنجاح",
             "success_send": "تم الارسال بنجاح",
             "success_update": "تم التعديل بنجاح",
