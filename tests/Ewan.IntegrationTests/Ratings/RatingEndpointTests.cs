@@ -144,6 +144,7 @@ public sealed class RatingEndpointTests(ClientAuthFixture api) : IClassFixture<C
     }
 
     [Fact]
+    [Trait("Category", "Q06")]
     public async Task A_client_rates_only_lines_of_its_own_orders_and_a_repeat_replaces_the_rating()
     {
         var s = await ShopAsync();
@@ -180,12 +181,12 @@ public sealed class RatingEndpointTests(ClientAuthFixture api) : IClassFixture<C
         body["data"]!["id"]!.GetValue<long>().Should().Be(first);
         body["data"]!["emoji"].Should().BeNull();
         body["data"]!["rate_title"].Should().BeNull();
-        body["data"]!["images"]!["1"]!["url"]!.GetValue<string>().Should().Contain("images/provider_product_rates/");
+        body["data"]!["images"]![0]!["url"]!.GetValue<string>().Should().Contain("images/provider_product_rates/", "Q-06 (QC F118): a list, not an object keyed from 1");
         (status, body) = await api.PostFormAsync(R,
             [("order_id", s.Order.ToString(CultureInfo.InvariantCulture)), ("provider_product_detail_id", s.V1.ToString(CultureInfo.InvariantCulture)), ("rate", "3")],
             "images[0]", s.Token);
         status.Should().Be(HttpStatusCode.OK, body.ToJsonString());
-        body["data"]!["images"]!.AsObject().Select(i => i.Key).Should().Equal("1");
+        body["data"]!["images"]!.AsArray().Should().ContainSingle();
         await using (var db = api.CreateContext())
         {
             (await db.Ratings.CountAsync(r => r.OrderId == s.Order && r.ProviderListingVariantId == s.V1, Ct)).Should().Be(1);

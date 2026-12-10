@@ -1,3 +1,4 @@
+using Ewan.Application.Features.Auth;
 using Ewan.Application.Features.Common;
 using Ewan.Application.Persistence;
 using Ewan.Application.Validation;
@@ -41,7 +42,7 @@ public sealed class FavouriteHandlers(IAppDb db) :
         var favourites = viewer.UserId is { } userId
             ? db.Favourites.Where(f => f.UserId == userId && f.GuestToken == null)
             : db.Favourites.Where(f => token != null && f.UserId == null && f.GuestToken == token);
-        var variants = db.ProviderListingVariants.AsNoTracking().Where(v => favourites.Any(f => f.ProviderListingVariantId == v.Id));
+        var variants = db.ProviderListingVariants.AsNoTracking().OnSale(db).Where(v => favourites.Any(f => f.ProviderListingVariantId == v.Id));
         if (request.VerifiedOnly)
         {
             variants = variants.Where(v => db.ProviderListings.Any(l => l.Id == v.ProviderListingId

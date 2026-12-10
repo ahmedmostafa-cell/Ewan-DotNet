@@ -3118,6 +3118,10 @@ namespace Ewan.Infrastructure.Data.Migrations
                         .HasColumnType("int")
                         .HasColumnName("quantity");
 
+                    b.Property<string>("RejectReason")
+                        .HasColumnType("text")
+                        .HasColumnName("reject_reason");
+
                     b.Property<long>("ReturnId")
                         .HasColumnType("bigint")
                         .HasColumnName("return_id");

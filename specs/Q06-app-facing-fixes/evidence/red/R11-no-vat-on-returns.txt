@@ -1,0 +1,28 @@
+# Red demo R11-no-vat-on-returns: src/Ewan.Application/Orders/OrderMath.cs
+# mutation: 'return vat == 0 ? paid : paid + vat;' -> 'return vat == 0 ? paid : paid;'
+@@ -54,6 +54,6 @@
+         var vat = Round(vatPercentage * returnedPrice / 100m);
+ 
+         // Added only when there is some: 0 + 0.00 would print "0.00" where the credit printed "0".
+-        return vat == 0 ? paid : paid + vat;
++        return vat == 0 ? paid : paid;
+     }
+ }
+## tests/Ewan.UnitTests (Category=Q06)
+failed Ewan.UnitTests.Orders.AppFacingFixesUnitTests.Q04_N2_a_return_gives_back_the_vat_charged_on_the_line (180ms)
+  Expected OrderMath.ReturnCredit(20m, 40m, 0m, 15m) to be 23M because 20 plus its 15% VAT, but found 20M (difference of -3).
+  total: 3
+  failed: 1
+  succeeded: 2
+  skipped: 0
+## tests/Ewan.IntegrationTests (Category=Q06)
+failed Ewan.IntegrationTests.Orders.ReturnEndpointTests.A_returned_line_gives_back_what_the_client_paid_for_it_after_the_coupon (4s 202ms)
+  Expected (BalanceAsync(s.Buyer) - before) to be 21M, but found 18.00M (difference of -3.00).
+failed Ewan.IntegrationTests.Orders.ReturnEndpointTests.Coupon_shares_and_captured_money_bound_the_credit_and_the_dashboard_lists_returns (3s 701ms)
+  Expected (BalanceAsync(s.Buyer) - paid) to be 42.17M, but found 36.17M (difference of -6.00).
+failed Ewan.IntegrationTests.Orders.ReturnEndpointTests.Decisions_restock_refund_captured_money_and_reverse_the_vendor_sale (1s 446ms)
+  Expected (refund.Amount, refund.ReturnId is not null, refund.OperationKey.StartsWith("return_item:" + a.ToString(CultureInfo.InvariantCulture) + ":", StringComparison.Ordinal)) to be equal to
+  total: 12
+  failed: 3
+  succeeded: 9
+  skipped: 0

@@ -115,7 +115,7 @@ public sealed class CartHandlers(IAppDb db, ISettings settings, IMediator mediat
 
         // CartRequest::rules(): the stock check runs before validation, on the line already in the cart plus the request.
         var line = await Mine(viewer).SelectMany(c => c.Items).FirstOrDefaultAsync(i => i.ProviderListingVariantId == variantId, cancellationToken).ConfigureAwait(false);
-        var stock = await db.ProviderListingVariants.Where(v => v.Id == variantId).Select(v => (int?)v.Quantity).FirstOrDefaultAsync(cancellationToken).ConfigureAwait(false);
+        var stock = await db.ProviderListingVariants.OnSale(db).Where(v => v.Id == variantId).Select(v => (int?)v.Quantity).FirstOrDefaultAsync(cancellationToken).ConfigureAwait(false);
         if (Short(stock, quantity, line?.Quantity ?? 0))
         {
             return new CartOutcome(null, CartRefusal.NeededQuantity);
@@ -124,7 +124,7 @@ public sealed class CartHandlers(IAppDb db, ISettings settings, IMediator mediat
         await LaravelValidator.ValidateAsync(WithUser(body, request.UserId),
             [new("provider_product_detail_id", "required|exists:provider_product_details,id"), new("quantity", "required|numeric|min:1"),
              new("user_id", "nullable"), new("guest_token", "nullable|required_if:user_id,null")],
-            request.Locale, cancellationToken, exists: (_, value, _, ct) => db.ProviderListingVariants.AnyAsync(v => v.Id == Id(value), ct)).ConfigureAwait(false);
+            request.Locale, cancellationToken, exists: (_, value, _, ct) => db.ProviderListingVariants.OnSale(db).AnyAsync(v => v.Id == Id(value), ct)).ConfigureAwait(false);
 
         // guestNewCart for a guest with a token, else useNewCart (the user's cart).
         var cart = await Mine(viewer).Include(c => c.Items).OrderBy(c => c.Id).FirstOrDefaultAsync(cancellationToken).ConfigureAwait(false);
@@ -159,9 +159,10 @@ public sealed class CartHandlers(IAppDb db, ISettings settings, IMediator mediat
         var line = await db.CartItems.Where(i => i.Id == lineId && db.Carts.Any(c => c.Id == i.CartId
                 && ((c.UserId == userId && c.GuestToken == null) || (c.UserId == null && c.GuestToken == token))))
             .FirstOrDefaultAsync(cancellationToken).ConfigureAwait(false) ?? throw new ModelNotFoundException();
-        // The variant's findOrFail cannot miss: a cart line keeps its variant (restrict FK; variant deletes drop their lines).
-        var stock = await db.ProviderListingVariants.Where(v => v.Id == line.ProviderListingVariantId).Select(v => (int?)v.Quantity)
-            .FirstAsync(cancellationToken).ConfigureAwait(false);
+        // The variant's findOrFail: a cart line keeps its variant (restrict FK; variant deletes drop their lines), but one no longer
+        // on sale (Q-06, Q02-N2) is not found.
+        var stock = await db.ProviderListingVariants.OnSale(db).Where(v => v.Id == line.ProviderListingVariantId).Select(v => (int?)v.Quantity)
+            .FirstOrDefaultAsync(cancellationToken).ConfigureAwait(false) ?? throw new ModelNotFoundException();
         var count = body.Value("count");
         if (Short(stock, count, 0))
         {
@@ -222,9 +223,16 @@ public sealed class CartHandlers(IAppDb db, ISettings settings, IMediator mediat
 
         var lines = order.Items.OrderBy(i => i.Id).ToList();
         var ids = lines.Select(i => i.ProviderListingVariantId).ToList();
-        var stock = await db.ProviderListingVariants.Where(v => ids.Contains(v.Id)).ToDictionaryAsync(v => v.Id, v => v.Quantity, cancellationToken).ConfigureAwait(false);
-        // Laravel's findOrFail cannot miss: order lines keep their variant (restrict FK). A short line refuses (422) and,
-        // as Laravel's uncommitted transaction, leaves the cart as it was.
+        var stock = await db.ProviderListingVariants.OnSale(db).Where(v => ids.Contains(v.Id)).ToDictionaryAsync(v => v.Id, v => v.Quantity, cancellationToken).ConfigureAwait(false);
+
+        // Laravel's findOrFail: order lines keep their variant (restrict FK), but one no longer on sale (Q-06, Q02-N2) is not
+        // found, the caught 500 as for the order.
+        if (lines.Any(item => !stock.ContainsKey(item.ProviderListingVariantId)))
+        {
+            return new CartOutcome(null, CartRefusal.Failed);
+        }
+
+        // A short line refuses (422) and, as Laravel's uncommitted transaction, leaves the cart as it was.
         if (lines.Any(item => stock[item.ProviderListingVariantId] < item.Quantity))
         {
             return new CartOutcome(null, CartRefusal.NeededQuantity);
@@ -267,10 +275,17 @@ public sealed class CartHandlers(IAppDb db, ISettings settings, IMediator mediat
             return CartAnswer.Empty;
         }
 
-        var items = cart.Items.OrderBy(i => i.Id).ToList();
-        var variantIds = items.Select(i => i.ProviderListingVariantId).ToList();
-        var listingOf = await db.ProviderListingVariants.Where(v => variantIds.Contains(v.Id))
+        var variantIds = cart.Items.Select(i => i.ProviderListingVariantId).ToList();
+        var listingOf = await db.ProviderListingVariants.OnSale(db).Where(v => variantIds.Contains(v.Id))
             .ToDictionaryAsync(v => v.Id, v => v.ProviderListingId, cancellationToken).ConfigureAwait(false);
+
+        // Q-06 (Q02-N2): lines of a store not in good standing are not shown (nor bought at checkout); they stay in the cart.
+        var items = cart.Items.Where(i => listingOf.ContainsKey(i.ProviderListingVariantId)).OrderBy(i => i.Id).ToList();
+        if (items.Count == 0)
+        {
+            return CartAnswer.Empty;
+        }
+
         var (listings, catalog) = await ClientCatalogLoader.ListingsAsync(db, listingOf.Values.Distinct().ToList(), viewer, false, cancellationToken).ConfigureAwait(false);
         var lines = items.Select(i =>
         {

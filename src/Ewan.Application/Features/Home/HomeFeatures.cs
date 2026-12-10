@@ -45,6 +45,9 @@ public static class LaravelPeriods
         return (Utc(start), Utc(start.AddMonths(1)));
     }
 
+    /// <summary>Q-06 (DEC-S053-2): today in Riyadh, <c>[start of day, start of tomorrow)</c>.</summary>
+    public static (DateTime From, DateTime To) Today(DateTime riyadhNow) => (Utc(riyadhNow.Date), Utc(riyadhNow.Date.AddDays(1)));
+
     public static DateTime Riyadh(DateTime utc) => TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(utc, DateTimeKind.Utc), CouponHandlers.Riyadh);
 
     private static DateTime Utc(DateTime riyadhLocal) => TimeZoneInfo.ConvertTimeToUtc(DateTime.SpecifyKind(riyadhLocal, DateTimeKind.Unspecified), CouponHandlers.Riyadh);
@@ -58,7 +61,9 @@ public sealed class HomeHandlers(IAppDb db, TimeProvider clock) :
 
     private static readonly (string Key, string Status)[] OrderRows =
     [
-        ("new_orders", "pending"), ("accepted_orders", "preparing"), ("in_the_way_orders", "in_the_way"), ("delivered_orders", "delivered"),
+        // Q-06 (QC F318): orders that left the store were counted nowhere.
+        ("new_orders", "pending"), ("accepted_orders", "preparing"), ("exit_from_the_store_orders", "exit_from_the_store"),
+        ("in_the_way_orders", "in_the_way"), ("delivered_orders", "delivered"),
         ("finished_orders", "finished"), ("client_cancel_orders", "client_cancel"), ("provider_cancel_orders", "provider_cancel"),
         ("provider_reject_orders", "provider_reject"),
     ];
@@ -88,7 +93,9 @@ public sealed class HomeHandlers(IAppDb db, TimeProvider clock) :
         var riyadhNow = LaravelPeriods.Riyadh(nowUtc);
         var week = LaravelPeriods.PreviousWeek(riyadhNow);
         var month = LaravelPeriods.PreviousMonth(riyadhNow);
-        rows.Add(new("daily", null, await EarningsAsync(second, second.AddSeconds(1), cancellationToken).ConfigureAwait(false)));
+        // Q-06 (DEC-S053-2): Laravel compared created_at with the current second, so the day's earnings were always empty.
+        var today = LaravelPeriods.Today(riyadhNow);
+        rows.Add(new("daily", null, await EarningsAsync(today.From, today.To, cancellationToken).ConfigureAwait(false)));
         rows.Add(new("weekly", null, await EarningsAsync(week.From, week.To, cancellationToken).ConfigureAwait(false)));
         rows.Add(new("monthly", null, await EarningsAsync(month.From, month.To, cancellationToken).ConfigureAwait(false)));
         rows.Add(new("yearly", null, await EarningsAsync(second.AddDays(-365), DateTime.MaxValue, cancellationToken).ConfigureAwait(false)));

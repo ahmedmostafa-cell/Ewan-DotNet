@@ -49,29 +49,8 @@ public static partial class LaravelPaginator
         PhpMap? additional = null)
     {
         ArgumentNullException.ThrowIfNull(items);
-        ArgumentNullException.ThrowIfNull(url);
-        var lastPage = Math.Max((int)Math.Ceiling(total / (double)perPage), 1);
-        var firstItem = ((long)(currentPage - 1) * perPage) + 1;
-        long? from = items.Count == 0 ? null : firstItem;
-        long? to = items.Count == 0 ? null : firstItem + items.Count - 1;
-        var labels = Labels.GetValueOrDefault(locale, Labels["en"]);
-
-        var result = Php.Obj(
-            ("data", Php.List(items)),
-            ("links", Php.Obj(
-                ("first", url.Page(1)),
-                ("last", url.Page(lastPage)),
-                ("prev", currentPage > 1 ? url.Page(currentPage - 1) : null),
-                ("next", currentPage < lastPage ? url.Page(currentPage + 1) : null))),
-            ("meta", Php.Obj(
-                ("current_page", currentPage),
-                ("from", from),
-                ("last_page", lastPage),
-                ("links", MetaLinks(url, currentPage, lastPage, labels)),
-                ("path", url.Path),
-                ("per_page", perPage),
-                ("to", to),
-                ("total", total))));
+        var (links, meta) = Pages(items.Count, total, perPage, currentPage, url, locale);
+        var result = Php.Obj(("data", Php.List(items)), ("links", links), ("meta", meta));
 
         foreach (var (key, value) in (additional ?? new PhpMap()).Entries)
         {
@@ -79,6 +58,32 @@ public static partial class LaravelPaginator
         }
 
         return result;
+    }
+
+    /// <summary>A paginated resource collection's <c>links</c> and <c>meta</c> for a page holding <paramref name="count"/> items.</summary>
+    public static (PhpMap Links, PhpMap Meta) Pages(int count, long total, int perPage, int currentPage, PageUrl url, string locale)
+    {
+        ArgumentNullException.ThrowIfNull(url);
+        var lastPage = Math.Max((int)Math.Ceiling(total / (double)perPage), 1);
+        var firstItem = ((long)(currentPage - 1) * perPage) + 1;
+        long? from = count == 0 ? null : firstItem;
+        long? to = count == 0 ? null : firstItem + count - 1;
+        var labels = Labels.GetValueOrDefault(locale, Labels["en"]);
+        var links = Php.Obj(
+            ("first", url.Page(1)),
+            ("last", url.Page(lastPage)),
+            ("prev", currentPage > 1 ? url.Page(currentPage - 1) : null),
+            ("next", currentPage < lastPage ? url.Page(currentPage + 1) : null));
+        var meta = Php.Obj(
+            ("current_page", currentPage),
+            ("from", from),
+            ("last_page", lastPage),
+            ("links", MetaLinks(url, currentPage, lastPage, labels)),
+            ("path", url.Path),
+            ("per_page", perPage),
+            ("to", to),
+            ("total", total));
+        return (links, meta);
     }
 
     private static PhpMap MetaLinks(PageUrl url, int current, int last, (string Previous, string Next) labels)

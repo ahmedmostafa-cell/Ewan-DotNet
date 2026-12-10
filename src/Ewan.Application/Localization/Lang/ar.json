@@ -313,6 +313,7 @@
             "products": "المنتجات",
             "new_orders": "الطلبات الجديدة",
             "accepted_orders": "الطلبات المقبولة",
+            "exit_from_the_store_orders": "طلبات خرجت من المتجر",
             "in_the_way_orders": "طلبات في الطريق الى العميل",
             "delivered_orders": "طلبات تم توصيلها",
             "finished_orders": "طلبات مكتملة",

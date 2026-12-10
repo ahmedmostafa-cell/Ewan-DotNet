@@ -35,7 +35,7 @@ confirmations, deferred and doc-only items). Rows already closed by a merged sto
 **Front-end findings.** A QC finding whose fix is front-end only is assigned to Z-01: the backend side is done, and
 Z-01 closes it as `wont-fix` with "front-end only, handoff FE-n delivered" once the consolidated handoff exists, or as
 `closed` when the front-end team confirms the fix. A finding marked "both" is assigned to the story that does the
-backend part. `fe-handoff` rows (FE-1, FE-23, FE-26, FE-32, FE-33, FE-34, FE-35, FE-36, FE-37) close when the front-end team confirms.
+backend part. `fe-handoff` rows (FE-1, FE-23, FE-26, FE-32, FE-33, FE-34, FE-35, FE-36, FE-37, FE-38) close when the front-end team confirms.
 
 **Kinds.** bug · gap · design · escalation · blocked-access · fe-handoff · deferred. **Statuses.** open · closed · wont-fix.
 
@@ -52,7 +52,7 @@ follow-up work, which is an open row in the story that will do it.
 | Q-03 | 0 | 13 | 0 | 13 |
 | Q-04 | 0 | 7 | 0 | 7 |
 | Q-05 | 0 | 12 | 0 | 12 |
-| Q-06 | 11 | 0 | 0 | 11 |
+| Q-06 | 0 | 12 | 0 | 12 |
 | F-01 | 0 | 0 | 0 | 0 |
 | F-02 | 0 | 1 | 0 | 1 |
 | F-03 | 2 | 0 | 0 | 2 |
@@ -61,9 +61,9 @@ follow-up work, which is an open row in the story that will do it.
 | F-06 | 1 | 0 | 0 | 1 |
 | F-07 | 1 | 0 | 0 | 1 |
 | F-08 | 0 | 1 | 0 | 1 |
-| Z-01 | 83 | 2 | 0 | 85 |
+| Z-01 | 84 | 2 | 0 | 86 |
 | Merged S-0NN / R-0N | 0 | 46 | 7 | 53 |
-| Total | 104 | 92 | 7 | 203 |
+| Total | 94 | 104 | 7 | 205 |
 
 ## Register
 
@@ -83,7 +83,7 @@ follow-up work, which is an open row in the story that will do it.
 | F104 | QC Medium (CA1) | Client phone change and contact form require 10–23 digits; 9-digit Saudi numbers refused | bug | Q-01 | closed | Q-01, PR #63: phone change takes `phone_number_by_country`, contact 8–23; `PhoneDigitRuleTests.Phone_change_accepts_a_nine_digit_saudi_phone`, `…Contact_accepts_a_nine_digit_saudi_phone_and_keeps_the_8_to_23_bound`; FE-33 |
 | F106 | QC Medium (CA2) | Client product list: colour/size/feature filters commented out | gap | Z-01 | open | |
 | F107 | QC Medium (CA2) | Page 2+ of a filtered product list drops the filters (`links.next` carries only `page`) | bug | Q-03 | closed | Q-03 PR #65, decision 1: `PageUrl` in `LaravelPaginator.cs` keeps the query on every paginated list; `SmallFixesTests.Page_two_of_a_filtered_product_list_keeps_the_filters`, `PageUrlTests` |
-| F108 | QC Medium (CA3) | My Orders and Notifications never load page 2 (orders send no next link; `linkss` typo) | bug | Q-06 | open | |
+| F108 | QC Medium (CA3) | My Orders and Notifications never load page 2 (orders send no next link; `linkss` typo) | bug | Q-06 | closed | Q-06 PR #TBD, decision 1: `client/orders` adds `links`, `meta` and a `linkss` copy; notifications add `linkss` (FE-38) |
 | F109 | QC Medium (CA3) | Return/Rate shown only for finished orders; FE-23 allows returns once delivered | bug | Z-01 | open | |
 | F111 | QC Medium (CA3) | No re-rating and half stars disabled (FE-24) | gap | Z-01 | open | |
 | F113 | QC Medium (CA3) | Withdrawal account number sent with display spaces, exceeds the server's 18 characters | bug | Z-01 | open | |
@@ -126,8 +126,8 @@ follow-up work, which is an open row in the story that will do it.
 | F115 | QC Low (CA2) | A failed or cancelled Tap payment still shows the Confirmation screen | bug | Z-01 | open | |
 | F116 | QC Low (CA2) | "Cancel the order" on the Bill screen only navigates back | design | Z-01 | open | |
 | F117 | QC Low (CA3) | Some app toasts are hard-coded in English | bug | Z-01 | open | |
-| F118 | QC Low (CA2) | Review `images` print as an object keyed "1","2"… (checked: `ClientCatalogEndpoints.RatingImages` still does), which broke the reviews screen | bug | Q-06 | open | |
-| F119 | QC Low (CA3) | Tapping a push always opens Notifications; the .NET push has no `notify_type`, so order screens do not refresh | design | Q-06 | open | |
+| F118 | QC Low (CA2) | Review `images` print as an object keyed "1","2"… (checked: `ClientCatalogEndpoints.RatingImages` still does), which broke the reviews screen | bug | Q-06 | closed | Q-06 PR #TBD, decision 2: review `images` print as a list |
+| F119 | QC Low (CA3) | Tapping a push always opens Notifications; the .NET push has no `notify_type`, so order screens do not refresh | design | Q-06 | closed | Q-06 PR #TBD, decision 3: every push carries `notify_type`, `notify_status`, `notify_id` in its FCM data |
 | F121 | QC Low (CA1) | Social login: UI commented out, route not in .NET | gap | S-026 | wont-fix | Out of scope by design: backend design §11 and review R1-12 ("social login dropped"); the app's UI is commented out |
 | F122 | QC Low (CA1) | `POST contributor/fcm_update` not in .NET (fails silently) | gap | Q-03 | closed | Q-03 PR #65, decision 4: approved addition `POST /api/contributor/fcm_update` (owner S-027); `SmallFixesTests.The_apps_push_token_refresh_is_recorded_for_the_signed_in_account` |
 | F123 | QC Low (CA1) | Login and OTP need a push token, so the emulator must have Google Play | design | S-026 | wont-fix | Laravel parity kept: `device_token` is required on login/verify (S-026 goldens, PR #30); a test-environment note, not a defect. Decision recorded under the owner's 2026-12-09 delegation |
@@ -135,7 +135,7 @@ follow-up work, which is an open row in the story that will do it.
 | F125 | QC Low (CA2) | Free-shipping threshold shown in the cart is not applied at checkout (E-43a) | bug | Q-04 | closed | Q-04 PR #66, decision 6: one rule `OrderMath.FreeShipping` via `CartHandlers.FreeShippingAsync` for cart and checkout; `CheckoutEndpointTests.Checkout_charges_the_shipping_the_cart_showed_free_from_the_threshold`, `MoneyCorrectnessTests` |
 | F126 | QC Low (CA3) | A 0-star review gets a late server error | bug | Z-01 | open | |
 | F127 | QC Low (CA2) | A 1-character checkout note gets a late server error | bug | Z-01 | open | |
-| F128 | QC Low (CA2) | `providers/{id}` answers `user_id` 0 / `store_name` null; the app crashes on a store category without sub-category | bug | Q-06 | open | |
+| F128 | QC Low (CA2) | `providers/{id}` answers `user_id` 0 / `store_name` null; the app crashes on a store category without sub-category | bug | Q-06 | closed | Q-06 PR #TBD, decision 4: store details print the store id and name; `get_categories?provider_id` omits mains without a linked sub-category |
 | F202 | QC Low (PP1) | Staff sign-in on the provider portal shows a generic "Sign-in failed" | bug | Z-01 | open | |
 | F204 | QC Low (PP1) | Provider sign-in errors (402/403) flash the error pages | design | Z-01 | open | |
 | F207 | QC Low (PP1) | No provider notification on withdrawal accept/reject | gap | F-05 | open | |
@@ -151,7 +151,7 @@ follow-up work, which is an open row in the story that will do it.
 | F224 | QC Low (PP2) | No provider ratings screen | gap | Z-01 | open | |
 | F225 | QC Low (PP2) | Provider reject/cancel dialogs are free text only | gap | Z-01 | open | |
 | F226 | QC Low (PP2) | Dead accept/reject buttons on the provider product page call a missing route | design | Z-01 | open | |
-| F227 | QC Low (PP2) | Provider orders list has no total: tabs show "15+", pager is previous/next only | design | Q-06 | open | |
+| F227 | QC Low (PP2) | Provider orders list has no total: tabs show "15+", pager is previous/next only | design | Q-06 | closed | Q-06 PR #TBD, decision 5: `provider/orders` adds `links` and `meta` (total, last page) |
 | F228 | QC Low (PP1) | A provider withdrawal request notifies no staff | design | F-05 | open | |
 | F229 | QC Low (PP2) | Every provider product save lands on "Pending review" | design | Z-01 | open | |
 | F306 | QC Low (AD2) | Stale help texts on the Roles page and the category delete confirmation | design | Z-01 | open | |
@@ -163,7 +163,7 @@ follow-up work, which is an open row in the story that will do it.
 | F315 | QC Low (RB) | = F410 sliders, seen in the role matrix | gap | S-021 | closed | Same fix as F410: S-021 PR #59, `SliderEndpointTests` |
 | F316 | QC Low (AD1) | "Selected users" in Send notification lists clients only | design | Z-01 | open | |
 | F317 | QC Low (AD2) | For superadmin `get_my_permissions` answers 422 and `admin_side_bar` answers `[]` | design | Q-05 | closed | Q-05 PR #67, decision 6: the superadmin holds every permission: `get_my_permissions`, `get_my_control_permissions` and `admin_side_bar` list them all (`StaffHandlers.PermissionsOfAsync`) |
-| F318 | QC Low (AD1) | Orders in `exit_from_the_store` are counted nowhere on Home | design | Q-06 | open | |
+| F318 | QC Low (AD1) | Orders in `exit_from_the_store` are counted nowhere on Home | design | Q-06 | closed | Q-06 PR #TBD, decision 6: Home statistics add an `exit_from_the_store_orders` row |
 | F400 | QC (AD3) | = F300, no role-aware UI (reference-data screens) | gap | Z-01 | open | |
 | F401 | QC Low (AD3) | Route permission keys differ from the API keys; cancel-reason add/edit keys swapped | design | Z-01 | open | |
 | F403 | QC Low (AD3) | English "something went wrong" text is Arabic (= F503) | bug | Q-03 | closed | Q-03 PR #65, decision 5: en `dashboard.messages` translated; `SmallFixesTests.English_answers_are_english_and_arabic_answers_stay_arabic` |
@@ -201,7 +201,7 @@ follow-up work, which is an open row in the story that will do it.
 | E7 | Design §4 (escalation) | Never-expiring tokens (JWT ttl null) | escalation | Q-05 | closed | Q-05 PR #67, decision 10: tokens carry `exp` = iat + `Laravel:JwtTtlMinutes` (default 43,200 = 30 days); Laravel-era tokens without `exp` expire one lifetime after `iat`; revocations expire with the token; runbook; FE-37 |
 | E8 | Design §4 (escalation); S-045 E-45b | Order-status history records only `pending`; provider steps never marked (= F222) | escalation | F-03 | open | |
 | E9 | Design §4 (escalation) | Cancelling an unpaid card order credited the wallet | escalation | S-044 | closed | S-044 decision 4 (PR #48), `OrderMoney` refunds captured money only; `ClientOrderListEndpointTests.Cancelling_returns_the_stock_and_refunds_only_what_was_captured` |
-| E-45a | S-045 verification record | Store name empty in the provider-status push body (as Laravel) | escalation | Q-06 | open | |
+| E-45a | S-045 verification record | Store name empty in the provider-status push body (as Laravel) | escalation | Q-06 | closed | Q-06 PR #TBD, decision 7: order and return push texts name the store |
 | DES10-A | Design §10 A | D25 storage mechanism | design | R-05 | closed | Decided 2026-12-04; superseded by rev 4 (no coexistence); R-05 D4 (PR #61): uploads on a volume served at `/storage/*` |
 | DES10-C | Design §10 C | Production schema export for D4 | design | R-01 | wont-fix | Superseded: rev 4 §2 replaced D4 with a new schema (R-01, PR #17) and no production data is used |
 | DES10-D | Design §10 D | Does a provider mobile app exist? (39 provider routes have no caller) | design | Z-01 | closed | Decided in design §10 D: the routes are ported anyway (route-story-manifest.md); no backend work depends on the answer |
@@ -224,24 +224,26 @@ follow-up work, which is an open row in the story that will do it.
 | FE-35 | `frontend-handoff/FE-35-small-fixes.md` | Admin portal: drop the `minWalletApiBug` warning; `Deleter.vue` shows `messages` on failure (category in use); optional clean-ups (category keyword label, `pay_type_trans` workaround) (Q-03) | fe-handoff | Z-01 | open | |
 | FE-36 | `frontend-handoff/FE-36-money-correctness.md` | Flutter: send Tap's `charge_id` (not `source_id`) before the owner sets the Tap key; call `charge/check` before the payment sheet; emit `FaildChargeState`; stop shipping Tap secret keys (Q-04) | fe-handoff | Z-01 | open | |
 | FE-37 | `frontend-handoff/FE-37-staff-auth-fixes.md` | Vue Admin: sign out on 401, add the six settings fields, permission names are keys; Flutter/Vue Provider: codes no longer in answers in Production, tokens expire after 30 days, a client token on store routes is 401 (Q-05) | fe-handoff | Z-01 | open | |
+| FE-38 | `frontend-handoff/FE-38-app-facing-fixes.md` | Flutter: page links, review images as a list, push routing by `notify_type`; Vue Provider: orders `meta.total`; Vue Admin: new statistics row, daily earnings, rating images; off-sale stores' products disappear (Q-06) | fe-handoff | Z-01 | open | |
 | S055-Q1 | `specs/055-full-qc/spec.md` | Flutter sign-up OTP never completed: `client/verify` without `phone_code` answered 404 | bug | S-055 | closed | PR #60: `phone_code` from `country_id` (`ClientAuthFeatures`); `deltas/S-026.json`; `AppJourneyTests.A_new_client_buys_the_store_delivers_and_the_client_rates_it` |
 | S055-Q2 | `specs/055-full-qc/spec.md` | Product details 404 on `release` builds (v2 alias missing) (= F100) | gap | S-055 | closed | PR #60: `GET /api/v2/client/products/{id}` in `ClientCatalogEndpoints.cs`; route gate demands delivered approved additions |
 | S055-Q3 | `specs/055-full-qc/spec.md` | A push failure turned a committed request into a 500 | bug | S-055 | closed | PR #60: `FcmPushNotifier` logs and counts the push as not sent; `AppJourneyTests.A_client_cancels_and_withdraws_and_the_accountant_decides_within_the_accountant_role` |
 | R05-IMG | `specs/R05-deployment/spec.md` | Uploaded images and `dashboardAssets` placeholders were not served (Laravel's nginx served them) | gap | R-05 | closed | PR #61: `StaticAssets.cs` serves `/storage/*` and `wwwroot`; `DeploymentCommandTests.Uploaded_files_and_dashboard_assets_are_served_like_nginx_did` |
 | S055-D2 | `specs/055-full-qc/spec.md` decision 4; verification record | Browser E2E of the Vue portals (`qc-playwright-runner`) deferred until a deployed environment exists | deferred | Z-01 | open | |
 | S025-I7 | `specs/025-rate-titles-reject-reasons/deep-review.md` Issue 7 | S-016…S-024 update handlers look the row up before validating (404 where Laravel answers 422) | bug | Q-05 | closed | Q-05 PR #67, decision 12: City, District, Color, Size and Feature updates validate before the row lookup (422 before 404, as Laravel's FormRequest); Country and Category keep the lookup first (Laravel's own order there) |
-| DEC-S047-6 | `specs/047-returns/verification-record.md` | Provider's return `reject_reason` is not stored (always `""`, as Laravel); FE-23 says owner decision pending | design | Q-06 | open | |
-| DEC-S053-2 | `specs/053-home-statistics/verification-record.md` | "Daily earnings" compare with the current second, so they are practically always empty | design | Q-06 | open | |
+| DEC-S047-6 | `specs/047-returns/verification-record.md` | Provider's return `reject_reason` is not stored (always `""`, as Laravel); FE-23 says owner decision pending | design | Q-06 | closed | Q-06 PR #TBD, decision 8: nullable `return_items.reject_reason` (migration ReturnRejectReason) stores and prints the reason |
+| DEC-S053-2 | `specs/053-home-statistics/verification-record.md` | "Daily earnings" compare with the current second, so they are practically always empty | design | Q-06 | closed | Q-06 PR #TBD, decision 9: daily earnings = today in Riyadh |
 | DEC-S021 | `specs/021-sliders/verification-record.md` | Deviations D2 (V2 without `product_ids` saves), D6 (only MySQL-refused writes become the masked 422) | design | S-021 | closed | Decided (owner delegation 2026-12-09); S-021 PR #59; FE-32 |
 | DEC-S026 | `specs/026-client-auth/spec.md` Clarifications | Decisions 1–2: login keeps the account's locale; a device token moves to the account that logged in (R-08 → E5) | design | S-026 | closed | Decided (owner delegation 2026-12-09); S-026 PR #30 |
 | Q02-N1 | `specs/Q02-provider-scoping/spec.md` (ground check) | Provider routes accept any account's token (only `auth:api`; design §4 class 1 user-type guard never built); Q-02 closed only login and step 2 | gap | Q-05 | closed | Q-05 PR #67, decision 11: `LaravelAuthFilter` refuses a non-store account on every authenticated `api/provider/*` and `api/v2/provider/*` route with 401 `provider_account_required` (ProviderMiddleware's answer); logout exempt |
-| Q02-N2 | `specs/Q02-provider-scoping/spec.md` decision 6 | Products of a store an admin deactivated or banned stay in client product lists, carts and checkout (Q-02 hides only the store lists) | gap | Q-06 | open | |
+| Q02-N2 | `specs/Q02-provider-scoping/spec.md` decision 6 | Products of a store an admin deactivated or banned stay in client product lists, carts and checkout (Q-02 hides only the store lists) | gap | Q-06 | closed | Q-06 PR #TBD, decision 10: one `OnSale` filter on every client product read, cart and checkout |
 | Q04-N1 | `specs/Q04-money-correctness/spec.md` decision 10 | The Flutter `release` app embeds Tap secret keys (live and sandbox) in `go_sell_service.dart`: the owner rotates them, the app stops shipping them (FE-36 item 3) | bug | Z-01 | open | |
-| Q04-N2 | `specs/Q04-money-correctness/spec.md` decision 7 | An accepted return refunds the line's paid price only; the VAT charged on that line (and any shipping) is never given back | design | Q-06 | open | |
+| Q04-N2 | `specs/Q04-money-correctness/spec.md` decision 7 | An accepted return refunds the line's paid price only; the VAT charged on that line (and any shipping) is never given back | design | Q-06 | closed | Q-06 PR #TBD, decision 11: an accepted return also credits the line's VAT (shipping is not given back) |
 | DEC-Q02 | `specs/Q02-provider-scoping/spec.md` Clarifications | Decisions 1–8: non-provider login refusal shape, `products/{id}` = product id, standing check on `auth:api` (optional-auth routes unchecked), own notifications, new stores inactive until approved via `is_active` | design | Q-02 | closed | Decided (owner delegation 2026-12-09); Q-02 PR #64 |
 | DEC-Q03 | `specs/Q03-small-fixes/spec.md` Clarifications | Decisions 1–9: query kept on every page link, `min_provider_wallet` ±1,000,000, category in-use 422 (`messages`), `fcm_update` approved addition, each language in its own words (English attribute names dropped; F213/F513 included), level-scoped category search, substring feature search | design | Q-03 | closed | Decided (owner delegation 2026-12-09); Q-03 PR #65 |
 | DEC-Q04 | `specs/Q04-money-correctness/spec.md` Clarifications | Decisions 1–10: Tap verification behind `Tap:SecretKey` (off = trusted + flagged), key only after the app sends `charge_id`, captured-but-refused money kept unallocated, checkout-or-own-total scope, `charge/check` + kept out-of-limit money, one free-shipping rule, return credit = paid share, deltas, route-story rows, exposed app keys | design | Q-04 | closed | Decided (owner delegation 2026-12-09); Q-04 PR #66 |
 | DEC-Q05 | `specs/Q05-staff-auth-fixes/spec.md` Clarifications | Decisions 1–13: split into Q-05/Q-06, logout for any token and 401 for non-staff, legacy permission names resolved to keys, delete unused roles, any valid profile e-mail, superadmin holds every permission, six settings keys, `provider_add_product` on own products, random hidden codes, 30-day tokens with a legacy cutoff, store routes need a store account, validate before lookup, deltas | design | Q-05 | closed | Decided (owner delegation 2026-12-09); Q-05 PR #67 |
+| DEC-Q06 | `specs/Q06-app-facing-fixes/spec.md` Clarifications | Decisions 1–12: order list pages and the `linkss` copy, review images as a list, push data keys, store id and name, store order totals, the left-the-store row, store name in pushes, stored return reject reason (text column), daily = today in Riyadh, the `OnSale` filter, VAT on return credits, deltas | design | Q-06 | closed | Decided (owner delegation 2026-12-09); Q-06 PR #TBD |
 | DEC-S027 | `specs/027-client-account/spec.md` Clarifications | Decisions 1–2: account delete is a soft delete with devices removed; orders' address FK SET NULL | design | S-027 | closed | Decided (owner delegation 2026-12-09); S-027 PR #31 |
 | DEC-S028 | `specs/028-provider-auth/spec.md` Clarifications | Decisions 1–4: registration step derived; one store per account; seeded step 2; category sync rules | design | S-028 | closed | Decided (owner delegation 2026-12-09); S-028 PR #32 |
 | DEC-S029 | `specs/029-provider-account/spec.md` Clarifications | Decisions 1–2: null in NOT NULL columns stored as `''`/`false`; type-agnostic routes reuse the client handlers | design | S-029 | closed | Decided (owner delegation 2026-12-09); S-029 PR #33 |

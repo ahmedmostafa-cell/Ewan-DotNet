@@ -18,7 +18,10 @@ public sealed record OrderFilter(string? FromDate, string? ToDate, string? Statu
 }
 
 /// <summary><c>GET client/orders</c>: the token user's orders, newest first, 15 a page.</summary>
-public sealed record ListClientOrders(long UserId, OrderFilter Filter) : IRequest<IReadOnlyList<ClientOrderSummary>>;
+public sealed record ListClientOrders(long UserId, OrderFilter Filter) : IRequest<OrderListPage<ClientOrderSummary>>;
+
+/// <summary>Q-06 (QC F108, F227): one page of an app's order list and the number of orders the filter matches.</summary>
+public sealed record OrderListPage<T>(IReadOnlyList<T> Items, long Total);
 
 /// <summary>A <c>SimpleOrderResource</c> row: the order and the first image of each line's product (decision 9).</summary>
 /// <summary>A listed order, the first image of each line's product, and whether it has a return request (S-047).</summary>
@@ -43,7 +46,7 @@ public sealed record DashboardOrderPage(IReadOnlyList<ClientOrderView> Orders, l
 
 /// <summary>origin/release <c>Api/Client/Order/OrderController@index|show|changeStatus</c> and <c>Dashboard/Client/ClientController@clientOrders</c> (S-044).</summary>
 public sealed class ClientOrderHandlers(IAppDb db, TimeProvider clock) :
-    IRequestHandler<ListClientOrders, IReadOnlyList<ClientOrderSummary>>,
+    IRequestHandler<ListClientOrders, OrderListPage<ClientOrderSummary>>,
     IRequestHandler<ShowClientOrder, ClientOrderView>,
     IRequestHandler<CancelClientOrder, CancelOutcome>,
     IRequestHandler<DashboardClientOrders, DashboardOrderPage>
@@ -54,7 +57,7 @@ public sealed class ClientOrderHandlers(IAppDb db, TimeProvider clock) :
     // The request's reason list misspells 'provider_cancel ' (trailing space): only these two require a reason.
     private static readonly string[] NeedReason = ["provider_reject", "client_cancel"];
 
-    public async ValueTask<IReadOnlyList<ClientOrderSummary>> Handle(ListClientOrders request, CancellationToken cancellationToken)
+    public async ValueTask<OrderListPage<ClientOrderSummary>> Handle(ListClientOrders request, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
         var f = request.Filter;
@@ -66,8 +69,10 @@ public sealed class ClientOrderHandlers(IAppDb db, TimeProvider clock) :
             "returned" => query.Where(o => db.Returns.Any(r => r.OrderId == o.Id)),
             _ => OrderQueries.Exact(query, f.Status!),
         };
-        var orders = await OrderQueries.Page(OrderQueries.Provider(query, f), f.Page).ToListAsync(cancellationToken).ConfigureAwait(false);
-        return await SummariesAsync(db, orders, cancellationToken).ConfigureAwait(false);
+        query = OrderQueries.Provider(query, f);
+        var total = await query.LongCountAsync(cancellationToken).ConfigureAwait(false);
+        var orders = await OrderQueries.Page(query, f.Page).ToListAsync(cancellationToken).ConfigureAwait(false);
+        return new OrderListPage<ClientOrderSummary>(await SummariesAsync(db, orders, cancellationToken).ConfigureAwait(false), total);
     }
 
     /// <summary><c>SimpleOrderResource</c>'s data for each order: the first image of each line's product and whether it has a return.</summary>

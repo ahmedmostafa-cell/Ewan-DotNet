@@ -39,7 +39,7 @@ public sealed class SideEffectParityTests(DotNetTarget target) : IClassFixture<D
 
         await using var scope = target.Services.CreateAsyncScope();
 
-        var sent = await scope.ServiceProvider.GetRequiredService<IPushNotifier>().PushAsync("Weekend offer", "Free delivery this weekend", ids.Select(id => (ulong)id).ToList(), ct);
+        var sent = await scope.ServiceProvider.GetRequiredService<IPushNotifier>().PushAsync("Weekend offer", "Free delivery this weekend", ids.Select(id => (ulong)id).ToList(), null, ct);
 
         sent.Should().Be(2);
         Canonical(await target.DrainSideEffectsAsync(ct)).Should().Be(Canonical(Recorded("S-052/dashboard-notifications/store-push-all", 1)));
@@ -63,7 +63,7 @@ public sealed class SideEffectParityTests(DotNetTarget target) : IClassFixture<D
     {
         await using var scope = target.Services.CreateAsyncScope();
 
-        (await scope.ServiceProvider.GetRequiredService<IPushNotifier>().PushAsync("t", "b", [], TestContext.Current.CancellationToken)).Should().BeNull();
+        (await scope.ServiceProvider.GetRequiredService<IPushNotifier>().PushAsync("t", "b", [], null, TestContext.Current.CancellationToken)).Should().BeNull();
     }
 
     private static IReadOnlyList<Golden.Model.SideEffect> Recorded(string golden, int step) =>

@@ -1,0 +1,18 @@
+# Red demo R3-ios-push-without-data: src/Ewan.Infrastructure/SideEffects/FcmPushNotifier.cs
+# mutation: 'if (data is { Count: > 0 })' -> 'if (data is { Count: > 100 })'
+@@ -56,7 +56,7 @@
+                     ["apns"] = new JsonObject { ["payload"] = new JsonObject { ["aps"] = new JsonObject { ["sound"] = "notification_sound.mp3", ["channel_id"] = "home_food" } } },
+                 },
+             };
+-            if (data is { Count: > 0 })
++            if (data is { Count: > 100 })
+             {
+                 message["message"]!["data"] = Data(data, new JsonObject());
+             }
+## tests/Ewan.IntegrationTests (Category=Q06)
+failed Ewan.IntegrationTests.SideEffects.SideEffectDatabaseTests.Q06_F119_a_push_carries_the_notification_keys_on_both_platforms (1s 595ms)
+  Expected sent.Select(m => m["data"]?.ToJsonString()) to be equal to {"{"click_action":"FLUTTER_NOTIFICATION_CLICK","notify_type":"provider","notify_status":"preparing","notify_id":"42"}", "{"notify_type":"provider","notify_status":"preparing","notify_id":"42"}"}, but {"{"click_action":"FLUTTER_NOTIFICATION_CLICK","notify_type":"provider","notify_status":"preparing","notify_id":"42"}", <null>} diff
+  total: 12
+  failed: 1
+  succeeded: 11
+  skipped: 0

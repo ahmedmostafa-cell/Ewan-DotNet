@@ -14,7 +14,7 @@ namespace Ewan.Application.Features.Orders;
 public sealed record ProviderOrderView(ClientOrderView Order, ClientView? Client);
 
 /// <summary><c>GET provider/orders</c>: the token provider's orders, newest first, 15 a page.</summary>
-public sealed record ListProviderOrders(long ProviderId, OrderFilter Filter) : IRequest<IReadOnlyList<ProviderOrderView>>;
+public sealed record ListProviderOrders(long ProviderId, OrderFilter Filter) : IRequest<OrderListPage<ProviderOrderView>>;
 
 /// <summary><c>GET provider/orders/{order}</c>.</summary>
 public sealed record ShowProviderOrder(string Id, long ProviderId) : IRequest<ProviderOrderView>;
@@ -23,6 +23,9 @@ public sealed record ShowProviderOrder(string Id, long ProviderId) : IRequest<Pr
 public sealed record ChangeProviderOrderStatus(string OrderId, IValidationData Body, long ProviderId, string Locale) : IRequest<ProviderStatusOutcome>;
 
 /// <summary>The changed order with its message key (null: a status without an action, Laravel's <c>fail</c>) and the client to notify.</summary>
+/// <summary>Q-06 (E-45a): the store's name for notification texts ("" when the account has no store).</summary>
+public sealed record StoreNameOf(long UserId) : IRequest<string>;
+
 public sealed record ProviderStatusOutcome(ProviderOrderView? View, string? Message = null, User? Client = null);
 
 /// <summary><c>GET dashboard/provider_orders/{id}</c>.</summary>
@@ -32,9 +35,10 @@ public sealed record ProviderOrderPage(IReadOnlyList<ProviderOrderView> Orders, 
 
 /// <summary>origin/release <c>Api/Provider/Order/OrderController</c> and <c>Dashboard/Provider/ProviderController@providerOrders</c> (S-045).</summary>
 public sealed class ProviderOrderHandlers(IAppDb db, TimeProvider clock) :
-    IRequestHandler<ListProviderOrders, IReadOnlyList<ProviderOrderView>>,
+    IRequestHandler<ListProviderOrders, OrderListPage<ProviderOrderView>>,
     IRequestHandler<ShowProviderOrder, ProviderOrderView>,
     IRequestHandler<ChangeProviderOrderStatus, ProviderStatusOutcome>,
+    IRequestHandler<StoreNameOf, string>,
     IRequestHandler<DashboardProviderOrders, ProviderOrderPage>
 {
     private const string Statuses = "preparing,exit_from_the_store,provider_reject,in_the_way,provider_cancel,client_cancel,delivered,finished";
@@ -55,7 +59,7 @@ public sealed class ProviderOrderHandlers(IAppDb db, TimeProvider clock) :
         ["provider_cancel"] = (["pending", "preparing", "exit_from_the_store", "in_the_way"], "dashboard.provider.order.provider_cancel"),
     };
 
-    public async ValueTask<IReadOnlyList<ProviderOrderView>> Handle(ListProviderOrders request, CancellationToken cancellationToken)
+    public async ValueTask<OrderListPage<ProviderOrderView>> Handle(ListProviderOrders request, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
         var f = request.Filter;
@@ -67,9 +71,13 @@ public sealed class ProviderOrderHandlers(IAppDb db, TimeProvider clock) :
             "returned" => query.Where(o => db.Returns.Any(r => r.OrderId == o.Id)),
             _ => OrderQueries.Exact(query, f.Status!),
         };
+        var total = await query.LongCountAsync(cancellationToken).ConfigureAwait(false);
         var orders = await OrderQueries.Page(query, f.Page).ToListAsync(cancellationToken).ConfigureAwait(false);
-        return await ViewsAsync(orders, providerId, cancellationToken).ConfigureAwait(false);
+        return new OrderListPage<ProviderOrderView>(await ViewsAsync(orders, providerId, cancellationToken).ConfigureAwait(false), total);
     }
+
+    public async ValueTask<string> Handle(StoreNameOf request, CancellationToken cancellationToken) =>
+        await db.Providers.AsNoTracking().Where(p => p.UserId == request.UserId).Select(p => p.StoreName).FirstOrDefaultAsync(cancellationToken).ConfigureAwait(false) ?? "";
 
     public async ValueTask<ProviderOrderView> Handle(ShowProviderOrder request, CancellationToken cancellationToken)
     {

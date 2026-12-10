@@ -5082,6 +5082,114 @@
       "evidence": [
         "test:StaffAuthFixesTests.S025_I7_an_update_is_validated_before_the_row_is_looked_up"
       ]
+    },
+    {
+      "id": "branch:Q-06:client-orders-and-notifications-page-links",
+      "kind": "branch",
+      "owner": "S-044",
+      "source": "Ewan-Laravel origin/release app/Http/Controllers/Api/Client/OrderController.php index (->get()->take(15), no paginator keys); Flutter client reads `linkss`",
+      "description": "Q-06 (QC F108): client/orders adds links, meta and a linkss copy after data/status/message/available_status; notifications add a linkss copy of links",
+      "evidence": [
+        "test:AppFacingFixesTests.F108_F227_order_lists_print_page_links_and_totals"
+      ]
+    },
+    {
+      "id": "branch:Q-06:provider-orders-total",
+      "kind": "branch",
+      "owner": "S-045",
+      "source": "Ewan-Laravel origin/release app/Http/Controllers/Api/Provider/OrderController.php index (no paginator keys)",
+      "description": "Q-06 (QC F227): provider/orders adds links and meta (total, last_page)",
+      "evidence": [
+        "test:AppFacingFixesTests.F108_F227_order_lists_print_page_links_and_totals"
+      ]
+    },
+    {
+      "id": "branch:Q-06:review-images-are-a-list",
+      "kind": "branch",
+      "owner": "S-048",
+      "source": "Ewan-Laravel origin/release app/Models/ProviderProductRate.php getImagesAttribute (array keyed from 1 = JSON object)",
+      "description": "Q-06 (QC F118): rating images print as a list",
+      "evidence": [
+        "test:RatingEndpointTests.A_client_rates_only_lines_of_its_own_orders_and_a_repeat_replaces_the_rating",
+        "test:ClientCatalogEndpointTests.Stores_and_store_details_list_categories_and_owned_products"
+      ]
+    },
+    {
+      "id": "branch:Q-06:push-carries-notification-keys",
+      "kind": "branch",
+      "owner": "S-012",
+      "source": "Ewan-Laravel origin/release app/Helpers/helpers.php pushFcmNotes (data = click_action only; toFcm keys dropped)",
+      "description": "Q-06 (QC F119): every push carries notify_type, notify_status, notify_id (strings) in its FCM data on both platforms",
+      "evidence": [
+        "test:SideEffectDatabaseTests.Q06_F119_a_push_carries_the_notification_keys_on_both_platforms",
+        "test:AppFacingFixesTests.F119_E45a_an_order_push_names_the_store_and_carries_the_notification_keys",
+        "test:AppFacingFixesUnitTests.F119_push_data_carries_the_keys_it_is_given_as_strings"
+      ]
+    },
+    {
+      "id": "branch:Q-06:store-details-id-name-and-categories",
+      "kind": "branch",
+      "owner": "S-039",
+      "source": "Ewan-Laravel origin/release app/Http/Resources/Api/Client/Provider/DetailedProviderResource.php (given a User: user_id 0, store_name null); CategoryController get_categories",
+      "description": "Q-06 (QC F128): store details print the store id and name; get_categories?provider_id omits a main category without a linked sub-category",
+      "evidence": [
+        "test:ClientCatalogEndpointTests.Stores_and_store_details_list_categories_and_owned_products",
+        "test:ClientCatalogEndpointTests.Categories_rate_titles_reject_reasons_and_the_filter"
+      ]
+    },
+    {
+      "id": "branch:Q-06:statistics-left-the-store-and-daily",
+      "kind": "branch",
+      "owner": "S-053",
+      "source": "Ewan-Laravel origin/release app/Http/Controllers/Dashboard/HomeController.php statistics (no exit_from_the_store row; daily = created_at at this second)",
+      "description": "Q-06 (QC F318, DEC-S053-2): an exit_from_the_store_orders row after accepted_orders; daily earnings are today in Riyadh",
+      "evidence": [
+        "test:HomeEndpointTests.Statistics_count_users_products_orders_and_finished_earnings_like_laravel",
+        "test:AppFacingFixesUnitTests.DEC_S053_2_today_is_the_riyadh_day_in_utc"
+      ]
+    },
+    {
+      "id": "branch:Q-06:push-texts-name-the-store",
+      "kind": "branch",
+      "owner": "S-045",
+      "source": "Ewan-Laravel origin/release app/Notifications/Order/Provider/ChangeOrderStatusNotification.php (provider_name read off the user: empty)",
+      "description": "Q-06 (E-45a): order and return push and notification texts name the store",
+      "evidence": [
+        "test:AppFacingFixesTests.F119_E45a_an_order_push_names_the_store_and_carries_the_notification_keys"
+      ]
+    },
+    {
+      "id": "branch:Q-06:return-reject-reason-stored",
+      "kind": "branch",
+      "owner": "S-047",
+      "source": "Ewan-Laravel origin/release app/Http/Controllers/Api/Provider/ReturnOrderController.php changeStatus (rejected_reason validated, never stored)",
+      "description": "Q-06 (DEC-S047-6): return_items.reject_reason (nullable text) stores the rejection reason; the return line prints it or \"\"",
+      "evidence": [
+        "test:ReturnEndpointTests.Decisions_restock_refund_captured_money_and_reverse_the_vendor_sale"
+      ]
+    },
+    {
+      "id": "branch:Q-06:refused-stores-are-off-sale",
+      "kind": "branch",
+      "owner": "S-039",
+      "source": "Ewan-Laravel origin/release Laravel had no store-standing filter on client product reads, cart or checkout",
+      "description": "Q-06 (Q02-N2): OnSale (the selling store in good standing) on every client product read, favourites, cart and checkout; a refused store's line is hidden, not deleted",
+      "evidence": [
+        "test:AppFacingFixesTests.Q02_N2_a_refused_stores_products_are_off_sale_until_it_is_back_in_good_standing",
+        "test:ClientCatalogEndpointTests.Product_page_prints_the_listing_and_related_listings"
+      ]
+    },
+    {
+      "id": "branch:Q-06:return-credit-gives-back-vat",
+      "kind": "branch",
+      "owner": "S-047",
+      "source": "Ewan-Laravel origin/release app/Traits/OrderOperation.php acceptReturn (no VAT given back)",
+      "description": "Q-06 (Q04-N2): an accepted return credits the line's paid price plus the order VAT % of its price, within captured money; shipping is not given back",
+      "evidence": [
+        "test:AppFacingFixesUnitTests.Q04_N2_a_return_gives_back_the_vat_charged_on_the_line",
+        "test:ReturnEndpointTests.A_returned_line_gives_back_what_the_client_paid_for_it_after_the_coupon",
+        "test:ReturnEndpointTests.Coupon_shares_and_captured_money_bound_the_credit_and_the_dashboard_lists_returns"
+      ]
     }
   ]
 }

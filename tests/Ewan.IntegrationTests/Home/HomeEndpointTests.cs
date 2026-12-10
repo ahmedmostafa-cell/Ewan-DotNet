@@ -20,7 +20,8 @@ public sealed class HomeEndpointTests(ClientAuthFixture api) : IClassFixture<Cli
 
     private static readonly string[] Keys =
     [
-        "clients", "active_clients", "providers", "active_providers", "products", "new_orders", "accepted_orders", "in_the_way_orders",
+        "clients", "active_clients", "providers", "active_providers", "products", "new_orders", "accepted_orders", "exit_from_the_store_orders",
+        "in_the_way_orders",
         "delivered_orders", "finished_orders", "client_cancel_orders", "provider_cancel_orders", "provider_reject_orders", "returned_orders",
         "daily", "weekly", "monthly", "yearly",
     ];
@@ -81,7 +82,8 @@ public sealed class HomeEndpointTests(ClientAuthFixture api) : IClassFixture<Cli
         body["message"]!.GetValue<string>().Should().BeEmpty();
         var rows = body["data"]!.AsArray();
         rows.Select(r => r!["title"]!.GetValue<string>()).Should().Equal(
-            "Clients", "Active Clients", "Providers", "Active Providers", "Products", "New Orders", "Accepted Orders", "Orders In The Way To Clients",
+            "Clients", "Active Clients", "Providers", "Active Providers", "Products", "New Orders", "Accepted Orders", "Orders That Left the Store",
+            "Orders In The Way To Clients",
             "Delivered Orders", "Finished Orders", "Orders Canceled By Clients", "Orders Canceled By Providers", "Rejected Orders", "Returned Orders",
             "Daily Earnings", "Weekly Earnings", "Monthly Earnings", "Yearly Earnings");
         rows.Should().AllSatisfy(r =>
@@ -90,8 +92,9 @@ public sealed class HomeEndpointTests(ClientAuthFixture api) : IClassFixture<Cli
             r["is_active"]!.GetValue<long>().Should().Be(1);
         });
         rows[0]!["route"]!.GetValue<string>().Should().Be("/users/show-all");
-        rows[13]!["route"]!.GetValue<string>().Should().Be("/orders/show-all?status=returned_orders");
-        rows[14]!["route"].Should().BeNull();
+        rows[7]!["route"]!.GetValue<string>().Should().Be("/orders/show-all?status=exit_from_the_store");
+        rows[14]!["route"]!.GetValue<string>().Should().Be("/orders/show-all?status=returned_orders");
+        rows[15]!["route"].Should().BeNull();
         return Keys.Zip(rows).ToDictionary(p => p.First, p => p.Second!["count"]);
     }
 
@@ -100,6 +103,7 @@ public sealed class HomeEndpointTests(ClientAuthFixture api) : IClassFixture<Cli
     private static decimal Money(Dictionary<string, JsonNode?> rows, string key) => rows[key]?.GetValue<decimal>() ?? 0m;
 
     [Fact]
+    [Trait("Category", "Q06")]
     public async Task Statistics_count_users_products_orders_and_finished_earnings_like_laravel()
     {
         var token = await AdminTokenAsync();
@@ -136,12 +140,13 @@ public sealed class HomeEndpointTests(ClientAuthFixture api) : IClassFixture<Cli
                 return order;
             }
 
-            foreach (var status in new[] { "pending", "preparing", "in_the_way", "delivered", "client_cancel", "provider_cancel", "provider_reject" })
+            foreach (var status in new[] { "pending", "preparing", "exit_from_the_store", "in_the_way", "delivered", "client_cancel", "provider_cancel", "provider_reject" })
             {
                 Place(status, now);
             }
 
             var returned = Place("delivered", now);
+            Place("finished", now, 7m); // Q-06 (DEC-S053-2): today's earnings
             Place("finished", week.From.AddHours(1), 10.25m);
             Place("finished", month.From.AddHours(2), 20m);
             Place("finished", now.AddDays(-300), 40.5m);
@@ -159,22 +164,22 @@ public sealed class HomeEndpointTests(ClientAuthFixture api) : IClassFixture<Cli
         Delta("providers").Should().Be(1);
         Delta("active_providers").Should().Be(0);
         Delta("products").Should().Be(1);
-        foreach (var key in new[] { "new_orders", "accepted_orders", "in_the_way_orders", "client_cancel_orders", "provider_cancel_orders", "provider_reject_orders", "returned_orders" })
+        foreach (var key in new[] { "new_orders", "accepted_orders", "exit_from_the_store_orders", "in_the_way_orders", "client_cancel_orders", "provider_cancel_orders", "provider_reject_orders", "returned_orders" })
         {
             Delta(key).Should().Be(1, key);
         }
 
         Delta("delivered_orders").Should().Be(3);
-        Delta("finished_orders").Should().Be(4);
+        Delta("finished_orders").Should().Be(5);
 
         decimal Expected((DateTime From, DateTime To) period) =>
-            new[] { (week.From.AddHours(1), 10.25m), (month.From.AddHours(2), 20m) }.Where(o => o.Item1 >= period.From && o.Item1 < period.To).Sum(o => o.Item2);
+            new[] { (now, 7m), (week.From.AddHours(1), 10.25m), (month.From.AddHours(2), 20m) }.Where(o => o.Item1 >= period.From && o.Item1 < period.To).Sum(o => o.Item2);
         (Money(after, "weekly") - Money(before, "weekly")).Should().Be(Expected(week));
         (Money(after, "monthly") - Money(before, "monthly")).Should().Be(Expected(month));
-        (Money(after, "yearly") - Money(before, "yearly")).Should().Be(70.75m);
+        (Money(after, "yearly") - Money(before, "yearly")).Should().Be(77.75m);
 
-        // Laravel's daily is "created at this very second": orders placed now are not finished, so it stays as it was.
-        Money(after, "daily").Should().Be(Money(before, "daily"));
+        // Q-06 (DEC-S053-2): daily is today in Riyadh (Laravel's was "created at this very second", always empty).
+        (Money(after, "daily") - Money(before, "daily")).Should().Be(Expected(LaravelPeriods.Today(riyadh)));
     }
 
     [Fact]

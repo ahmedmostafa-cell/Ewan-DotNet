@@ -1,0 +1,20 @@
+# Red demo R10-refused-stores-on-sale: src/Ewan.Application/Features/Auth/AccountStanding.cs
+# mutation: 'return listings.Where(l => owners.Any(u => u.Id == l.ProviderUserId));' -> 'return listings.Where(l => owners.Any(u => u.Id == l.ProviderUserId) || true);'
+@@ -58,7 +58,7 @@
+     {
+         ArgumentNullException.ThrowIfNull(db);
+         var owners = db.Users.Where(InGoodStanding);
+-        return listings.Where(l => owners.Any(u => u.Id == l.ProviderUserId));
++        return listings.Where(l => owners.Any(u => u.Id == l.ProviderUserId) || true);
+     }
+ 
+     /// <summary>Q-06 (Q02-N2): the variants of listings on sale.</summary>
+## tests/Ewan.IntegrationTests (Category=Q06)
+failed Ewan.IntegrationTests.Products.ClientCatalogEndpointTests.Product_page_prints_the_listing_and_related_listings (763ms)
+  Expected (api.SendAsync(HttpMethod.Get, $"/api/client/products/{goneListing.Id}")).Status to be HttpStatusCode.NotFound {value: 404}, but found HttpStatusCode.OK {value: 200}.
+failed Ewan.IntegrationTests.Orders.AppFacingFixesTests.Q02_N2_a_refused_stores_products_are_off_sale_until_it_is_back_in_good_standing (3s 254ms)
+  Expected (api.SendAsync(HttpMethod.Get, $"/api/client/products/{s.L1}")).Status to be HttpStatusCode.NotFound {value: 404}, but found HttpStatusCode.OK {value: 200}.
+  total: 12
+  failed: 2
+  succeeded: 10
+  skipped: 0

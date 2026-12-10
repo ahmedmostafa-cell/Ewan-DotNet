@@ -126,7 +126,7 @@ public sealed class ClientCatalogHandlers(IAppDb db) :
 
         var subCategories = catalog.All.Where(c => c.IsActive && c.ParentId is null && catalog.CountOfChildren(c) > 0)
             .OrderBy(c => c.Ordering).ThenBy(c => c.Id).Take(5).ToList();
-        var mostOrders = await db.ProviderListings.AsNoTracking().Where(l => db.Products.Any(p => p.Id == l.ProductId))
+        var mostOrders = await db.ProviderListings.AsNoTracking().OnSale(db).Where(l => db.Products.Any(p => p.Id == l.ProductId))
             .OrderBy(l => EF.Functions.Random()).Select(l => l.Id).Take(5).ToListAsync(cancellationToken).ConfigureAwait(false);
         var (listings, products) = await ClientCatalogLoader.ListingsAsync(db, mostOrders, request.Viewer, false, cancellationToken).ConfigureAwait(false);
         return new ClientHomeView(catalog, rest, second, third, subCategories, products, listings);
@@ -151,7 +151,7 @@ public sealed class ClientCatalogHandlers(IAppDb db) :
         ArgumentNullException.ThrowIfNull(request);
         var id = Number(request.Id);
         // Q-02 (E6): a store awaiting approval, deactivated or banned is not found.
-        var user = await db.Users.AsNoTracking().Where(AccountStanding.InGoodStanding).FirstOrDefaultAsync(u => u.Id == id, cancellationToken).ConfigureAwait(false)
+        var user = await db.Users.AsNoTracking().Include(u => u.Provider).Where(AccountStanding.InGoodStanding).FirstOrDefaultAsync(u => u.Id == id, cancellationToken).ConfigureAwait(false)
             ?? throw new ModelNotFoundException();
         var productIds = await db.Products.AsNoTracking().Where(p => p.OwnerProviderUserId == user.Id).OrderBy(p => p.Id).Select(p => p.Id)
             .ToListAsync(cancellationToken).ConfigureAwait(false);
@@ -183,8 +183,10 @@ public sealed class ClientCatalogHandlers(IAppDb db) :
         var id = Number(PhpInput.Text(request.ProviderId));
         var linked = (await db.ProviderCategories.AsNoTracking().Where(pc => pc.ProviderUserId == id && db.Users.Any(u => u.Id == pc.ProviderUserId))
             .Select(pc => pc.CategoryId).ToListAsync(cancellationToken).ConfigureAwait(false)).Select(catalog.Find).OfType<CategoryNode>().ToList();
-        return new ClientCategoryList(catalog, linked.Where(n => n.ParentId is null).OrderBy(n => n.Id).ToList(),
-            linked.Where(n => n.ParentId is not null).Select(n => n.Id).ToHashSet());
+        var subs = linked.Where(n => n.ParentId is not null).Select(n => n.Id).ToHashSet();
+
+        // Q-06 (QC F128): a main category the store has no sub-category in is left out (the app opened its first sub-category).
+        return new ClientCategoryList(catalog, linked.Where(n => n.ParentId is null && catalog.Children(n).Any(c => subs.Contains(c.Id))).OrderBy(n => n.Id).ToList(), subs);
     }
 
     public async ValueTask<IReadOnlyList<NamedRow>> Handle(ClientRateTitles request, CancellationToken cancellationToken)
@@ -215,7 +217,7 @@ public sealed class ClientCatalogHandlers(IAppDb db) :
         var catalog = await CategoryCatalog.LoadAsync(db, cancellationToken).ConfigureAwait(false);
         // The endpoint found the category (findOrFail) before asking.
         var ids = InCategory(catalog, catalog.Find(request.CategoryId)!);
-        var prices = db.ProviderListingVariants.AsNoTracking()
+        var prices = db.ProviderListingVariants.AsNoTracking().OnSale(db)
             .Where(v => db.ProviderListings.Any(l => l.Id == v.ProviderListingId
                 && db.Products.Any(p => p.Id == l.ProductId && db.ProductCategories.Any(pc => pc.ProductId == p.Id && ids.Contains(pc.CategoryId)))))
             .Select(v => (decimal?)v.Price);
@@ -275,7 +277,7 @@ public sealed class ClientCatalogHandlers(IAppDb db) :
             variants = variants.Where(v => productVariants.Any(pv => pv.Id == v.ProductVariantId));
         }
 
-        var listings = db.ProviderListings.AsNoTracking()
+        var listings = db.ProviderListings.AsNoTracking().OnSale(db)
             .Where(l => db.Products.Any(p => p.Id == l.ProductId && p.IsActive && p.VerificationStatus == "verified"
                 && db.ProductCategories.Any(pc => pc.ProductId == p.Id && ids.Contains(pc.CategoryId))))
             .Where(l => variants.Any(v => v.ProviderListingId == l.Id));
@@ -302,7 +304,7 @@ public sealed class ClientCatalogHandlers(IAppDb db) :
     {
         ArgumentNullException.ThrowIfNull(request);
         var id = Number(request.Id);
-        var listing = await db.ProviderListings.AsNoTracking().FirstOrDefaultAsync(l => l.Id == id, cancellationToken).ConfigureAwait(false)
+        var listing = await db.ProviderListings.AsNoTracking().OnSale(db).FirstOrDefaultAsync(l => l.Id == id, cancellationToken).ConfigureAwait(false)
             ?? throw new ModelNotFoundException();
         var (main, catalog) = await ClientCatalogLoader.ListingsAsync(db, [listing.Id], request.Viewer, true, cancellationToken).ConfigureAwait(false);
 
@@ -310,7 +312,7 @@ public sealed class ClientCatalogHandlers(IAppDb db) :
         var linked = await db.ProductCategories.AsNoTracking().Where(pc => pc.ProductId == listing.ProductId).Select(pc => pc.CategoryId)
             .ToListAsync(cancellationToken).ConfigureAwait(false);
         var category = linked.Order().Select(catalog.Data.Catalog.Find).OfType<CategoryNode>().Select(n => (long?)n.Id).FirstOrDefault() ?? -1;
-        var related = await db.ProviderListings.AsNoTracking()
+        var related = await db.ProviderListings.AsNoTracking().OnSale(db)
             .Where(l => db.Products.Any(p => p.Id == l.ProductId && db.ProductCategories.Any(pc => pc.ProductId == p.Id && pc.CategoryId == category)))
             .OrderByDescending(l => l.CreatedAt).ThenByDescending(l => l.Id).Select(l => l.Id).Take(6).ToListAsync(cancellationToken).ConfigureAwait(false);
         var (others, othersCatalog) = await ClientCatalogLoader.ListingsAsync(db, related, request.Viewer, false, cancellationToken).ConfigureAwait(false);
@@ -324,7 +326,7 @@ public sealed class ClientCatalogHandlers(IAppDb db) :
         var pattern = "%" + request.Name + "%";
 
         // Laravel's orWhereTranslationLike('desc') escapes the active/verified conditions; they cover both here (S-039 decision 6).
-        var listings = db.ProviderListings.AsNoTracking()
+        var listings = db.ProviderListings.AsNoTracking().OnSale(db)
             .Where(l => db.Products.Any(p => p.Id == l.ProductId && p.IsActive && p.VerificationStatus == "verified"
                 && p.Translations.Any(t => EF.Functions.Like(t.Name!, pattern) || EF.Functions.Like(t.Desc!, pattern))))
             .OrderByDescending(l => l.CreatedAt).ThenByDescending(l => l.Id);
@@ -397,7 +399,8 @@ public sealed class ClientCatalogHandlers(IAppDb db) :
     {
         ArgumentNullException.ThrowIfNull(request);
         var userId = Number(request.UserId);
-        var user = await db.Users.AsNoTracking().Where(u => u.Id == userId).Select(u => (long?)u.Id).FirstOrDefaultAsync(cancellationToken).ConfigureAwait(false)
+        // Q-06 (Q02-N2): a store not in good standing is not found, as on its details page.
+        var user = await db.Users.AsNoTracking().Where(AccountStanding.InGoodStanding).Where(u => u.Id == userId).Select(u => (long?)u.Id).FirstOrDefaultAsync(cancellationToken).ConfigureAwait(false)
             ?? throw new ModelNotFoundException();
         var data = await CatalogData.LoadAsync(db, cancellationToken).ConfigureAwait(false);
         var category = ProviderCatalogHandlers.Find(data.Catalog, request.CategoryId);

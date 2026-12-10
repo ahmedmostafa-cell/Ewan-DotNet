@@ -239,6 +239,7 @@ public sealed class ClientCatalogEndpointTests(ClientAuthFixture api) : IClassFi
     }
 
     [Fact]
+    [Trait("Category", "Q06")]
     public async Task Stores_and_store_details_list_categories_and_owned_products()
     {
         var s = await ShopAsync();
@@ -273,8 +274,16 @@ public sealed class ClientCatalogEndpointTests(ClientAuthFixture api) : IClassFi
         }
 
         var details = (await OkAsync($"/api/client/providers/{s.User}", s.Token))["data"]!;
-        (details["id"]!.GetValue<long>(), details["user_id"]!.GetValue<long>(), details["image"]!.GetValue<string>())
-            .Should().Be((s.User, 0, "http://ewan.test/storage/images/user/me.jpg"));
+        string? storeName;
+        await using (var db = api.CreateContext())
+        {
+            storeName = await db.Providers.Where(p => p.UserId == s.User).Select(p => p.StoreName).SingleAsync(Ct);
+        }
+
+        // Q-06 (QC F128): the store's own id and name (Laravel printed user_id 0 and store_name null).
+        (details["id"]!.GetValue<long>(), details["user_id"]!.GetValue<long>(), details["store_name"]?.GetValue<string>(), details["image"]!.GetValue<string>())
+            .Should().Be((s.User, s.User, storeName, "http://ewan.test/storage/images/user/me.jpg"));
+        storeName.Should().NotBeNullOrEmpty();
         var category = details["categories"]![0]!;
         (category["id"]!.GetValue<long>(), category["count_of_children"]!.GetValue<long>(), category["sub_categories"]![0]!["id"]!.GetValue<long>(),
             category["sub_categories"]![0]!["sub_categories"]!.AsArray().Count).Should().Be((s.Root, 1, s.Leaf, 1));
@@ -287,7 +296,7 @@ public sealed class ClientCatalogEndpointTests(ClientAuthFixture api) : IClassFi
         (featured["features"]![1]!["feature"], featured["features"]![1]!["value"]).Should().Be(((JsonNode?)null, (JsonNode?)null));
         var reviews = featured["reviews"]!.AsArray();
         var rated = reviews.Single(r => r!["user"] is not null)!;
-        (rated["rate_title"]!["title"], rated["images"]!["2"]!["url"]!.GetValue<string>()).Should()
+        (rated["rate_title"]!["title"], rated["images"]![1]!["url"]!.GetValue<string>()).Should()
             .Match<(JsonNode?, string)>(x => x.Item1 != null && x.Item2 == "http://ewan.test/storage/images/provider_product_rates/r2.jpg");
         reviews.Single(r => r!["user"] is null)!["images"]!.AsArray().Should().BeEmpty();
         products[1]!["product_details"]![0]!["features"]!.AsArray().Should().BeEmpty("decision 1: no features prints [] (Laravel 500)");
@@ -307,6 +316,7 @@ public sealed class ClientCatalogEndpointTests(ClientAuthFixture api) : IClassFi
     }
 
     [Fact]
+    [Trait("Category", "Q06")]
     public async Task Categories_rate_titles_reject_reasons_and_the_filter()
     {
         var s = await ShopAsync();
@@ -336,10 +346,22 @@ public sealed class ClientCatalogEndpointTests(ClientAuthFixture api) : IClassFi
             listed.IndexOf(mid.Id).Should().BeLessThan(listed.IndexOf(twin.Id), "equal ordering falls back to the id");
         }
 
+        // Q-06 (QC F128): a main category the store has no sub-category in (SizeRoot) is left out.
         var mine = (await OkAsync($"/api/client/get_categories?provider_id={s.User}"))["data"]!.AsArray();
-        (mine.Count, mine[0]!["id"]!.GetValue<long>(), mine[0]!["sub_categories"]![0]!["id"]!.GetValue<long>(), mine[1]!["id"]!.GetValue<long>())
-            .Should().Be((2, s.Root, s.Leaf, s.SizeRoot));
+        (mine.Count, mine[0]!["id"]!.GetValue<long>(), mine[0]!["sub_categories"]![0]!["id"]!.GetValue<long>())
+            .Should().Be((1, s.Root, s.Leaf));
         Ids(await OkAsync("/api/client/get_categories?provider_id=999999")).Should().BeEmpty("decision 3: Laravel failed with a 500");
+        await using (var db = api.CreateContext())
+        {
+            var sizeSub = NewCategory($"SizeSub{s.N}", s.SizeRoot, true, false);
+            db.Categories.Add(sizeSub);
+            await db.SaveChangesAsync(Ct);
+            db.ProviderCategories.Add(new ProviderCategory { ProviderUserId = s.User, CategoryId = sizeSub.Id });
+            await db.SaveChangesAsync(Ct);
+        }
+
+        Ids(await OkAsync($"/api/client/get_categories?provider_id={s.User}")).Should()
+            .Equal(new[] { s.Root, s.SizeRoot }.Order(), "once the store has a sub-category under it the main shows, mains by id");
 
         (await OkAsync("/api/client/rate_titles"))["data"]!.AsArray().Should().NotBeEmpty();
         await using (var db = api.CreateContext())
@@ -412,6 +434,7 @@ public sealed class ClientCatalogEndpointTests(ClientAuthFixture api) : IClassFi
     }
 
     [Fact]
+    [Trait("Category", "Q06")]
     public async Task Product_page_prints_the_listing_and_related_listings()
     {
         var s = await ShopAsync();
@@ -429,17 +452,20 @@ public sealed class ClientCatalogEndpointTests(ClientAuthFixture api) : IClassFi
             await db.SaveChangesAsync(Ct);
             lonely.Variants.Add(new ProductVariant { Quantity = 1, Price = 1, Features = "{\"x\":1}", CreatedAt = DateTime.UtcNow });
             await db.SaveChangesAsync(Ct);
-            var listing = new ProviderListing { ProviderUserId = goneUser, ProductId = lonely.Id, Variants = { new ProviderListingVariant { ProductVariantId = lonely.Variants[0].Id, Quantity = 1, Price = 1 } } };
-            db.ProviderListings.Add(listing);
+            var listing = new ProviderListing { ProviderUserId = s.User, ProductId = lonely.Id, Variants = { new ProviderListingVariant { ProductVariantId = lonely.Variants[0].Id, Quantity = 1, Price = 1 } } };
+            var goneListing = new ProviderListing { ProviderUserId = goneUser, ProductId = lonely.Id, Variants = { new ProviderListingVariant { ProductVariantId = lonely.Variants[0].Id, Quantity = 1, Price = 1 } } };
+            db.ProviderListings.AddRange(listing, goneListing);
             await db.SaveChangesAsync(Ct);
             var page = await OkAsync($"/api/client/products/{listing.Id}");
-            (page["data"]!["provider"], page["products"]!.AsArray().Count, page["data"]!["product_details"]![0]!["size"]).Should()
-                .Be(((JsonNode?)null, 0, (JsonNode?)null), "no category: no related listings (Laravel 500)");
+            (page["products"]!.AsArray().Count, page["data"]!["product_details"]![0]!["size"]).Should()
+                .Be((0, (JsonNode?)null), "no category: no related listings (Laravel 500)");
             page["data"]!["product_details"]![0]!["features"]!.AsArray().Should().BeEmpty();
+
+            // Q-06 (Q02-N2): a deleted store's listing is no longer on sale (Laravel showed it without a store).
+            (await api.SendAsync(HttpMethod.Get, $"/api/client/products/{goneListing.Id}")).Status.Should().Be(HttpStatusCode.NotFound);
             db.ProductCategories.Add(new ProductCategory { ProductId = lonely.Id, CategoryId = s.Leaf });
             await db.SaveChangesAsync(Ct);
-            var orphan = (await OkAsync($"/api/client/category/{s.Leaf}/products"))["data"]!.AsArray().Single(p => p!["id"]!.GetValue<long>() == listing.Id)!;
-            (orphan["user_id"]!.GetValue<long>(), orphan["provider"], orphan["store"]).Should().Be((0, (JsonNode?)null, (JsonNode?)null));
+            Ids(await OkAsync($"/api/client/category/{s.Leaf}/products")).Should().Contain(listing.Id).And.NotContain(goneListing.Id);
             lonely.DeletedAt = DateTime.UtcNow;
             await db.SaveChangesAsync(Ct);
             var gone = (await OkAsync($"/api/client/products/{listing.Id}"))["data"]!;

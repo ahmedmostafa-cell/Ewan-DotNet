@@ -66,7 +66,7 @@ public static class DashboardNotificationEndpoints
             await notifications.WriteAsync(@"App\Notifications\ManagementNotification", (ulong)userId, data, http.RequestAborted);
         }
 
-        await push.PushAsync(picked.Title, picked.Body, picked.UserIds.Select(id => (ulong)id).ToList(), http.RequestAborted);
+        await push.PushAsync(picked.Title, picked.Body, picked.UserIds.Select(id => (ulong)id).ToList(), PushData.Of("management"), http.RequestAborted);
         return new PhpJsonResult(Php.Obj(("status", "success"), ("data", null), ("messages", LaravelTranslator.Default.Get("dashboard.messages.send_successfully", locale.Value))));
     }
 

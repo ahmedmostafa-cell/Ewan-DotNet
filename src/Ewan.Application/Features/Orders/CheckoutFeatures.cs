@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Security.Cryptography;
 using System.Text.Json;
 using Ewan.Application.Errors;
+using Ewan.Application.Features.Auth;
 using Ewan.Application.Features.Carts;
 using Ewan.Application.Features.Common;
 using Ewan.Application.Features.Coupons;
@@ -59,6 +60,12 @@ public sealed class CheckoutHandlers(IAppDb db, ISettings settings, IMediator me
         }
 
         var lines = await LinesAsync(cart, userId, cancellationToken).ConfigureAwait(false);
+        if (lines.Count == 0)
+        {
+            // Q-06 (Q02-N2): every line is of a store no longer on sale, so the cart shows nothing to buy.
+            return new CheckoutOutcome(null, "api.carts.cart_is_empty");
+        }
+
         if (lines.Any(l => l.Item.Quantity > l.Variant.Quantity))
         {
             return new CheckoutOutcome(null, "api.carts.check_the_quantity_of_the_products");
@@ -264,13 +271,13 @@ public sealed class CheckoutHandlers(IAppDb db, ISettings settings, IMediator me
         CapturedAt = clock.GetUtcNow().UtcDateTime,
     };
 
-    /// <summary>The cart's lines with their listing variants, in cart order.</summary>
+    /// <summary>The cart's lines with their listing variants, in cart order: those the cart shows (Q-06, Q02-N2: on sale).</summary>
     private async Task<List<CheckoutLine>> LinesAsync(Cart cart, long userId, CancellationToken cancellationToken)
     {
-        var items = cart.Items.OrderBy(i => i.Id).ToList();
-        var variantIds = items.Select(i => i.ProviderListingVariantId).ToList();
-        var rows = await db.ProviderListingVariants.AsNoTracking().Where(v => variantIds.Contains(v.Id))
+        var variantIds = cart.Items.Select(i => i.ProviderListingVariantId).ToList();
+        var rows = await db.ProviderListingVariants.AsNoTracking().OnSale(db).Where(v => variantIds.Contains(v.Id))
             .ToDictionaryAsync(v => v.Id, v => (v.ProviderListingId, v.ProductVariantId), cancellationToken).ConfigureAwait(false);
+        var items = cart.Items.Where(i => rows.ContainsKey(i.ProviderListingVariantId)).OrderBy(i => i.Id).ToList();
         var (listings, _) = await ClientCatalogLoader.ListingsAsync(db, rows.Values.Select(r => r.ProviderListingId).Distinct().ToList(), new CatalogViewer(userId, null), false,
             cancellationToken).ConfigureAwait(false);
         return items.Select(i =>

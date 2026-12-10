@@ -21,7 +21,8 @@ namespace Ewan.Infrastructure.SideEffects;
 public sealed partial class FcmPushNotifier(AppDbContext db, IHttpClientFactory http, LaravelServicesOptions options, TimeProvider clock, ILogger<FcmPushNotifier> logger)
     : IPushNotifier
 {
-    public async Task<int?> PushAsync(string? title, string? body, IReadOnlyCollection<ulong> userIds, CancellationToken cancellationToken)
+    public async Task<int?> PushAsync(string? title, string? body, IReadOnlyCollection<ulong> userIds, IReadOnlyDictionary<string, string>? data,
+        CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(userIds);
         if (userIds.Count == 0)
@@ -39,14 +40,14 @@ public sealed partial class FcmPushNotifier(AppDbContext db, IHttpClientFactory 
                     ["token"] = token,
                     ["notification"] = new JsonObject { ["title"] = title ?? "", ["body"] = body ?? "" },
                     ["android"] = new JsonObject { ["notification"] = new JsonObject { ["sound"] = "res_audio.mp3", ["channel_id"] = "home_food" } },
-                    ["data"] = new JsonObject { ["click_action"] = "FLUTTER_NOTIFICATION_CLICK" },
+                    ["data"] = Data(data, new JsonObject { ["click_action"] = "FLUTTER_NOTIFICATION_CLICK" }),
                 },
             }, cancellationToken).ConfigureAwait(false);
         }
 
         foreach (var token in await TokensAsync(userIds, "ios", cancellationToken).ConfigureAwait(false))
         {
-            sent += await SendAsync(new JsonObject
+            var message = new JsonObject
             {
                 ["message"] = new JsonObject
                 {
@@ -54,10 +55,27 @@ public sealed partial class FcmPushNotifier(AppDbContext db, IHttpClientFactory 
                     ["notification"] = new JsonObject { ["title"] = title ?? "", ["body"] = body ?? "" },
                     ["apns"] = new JsonObject { ["payload"] = new JsonObject { ["aps"] = new JsonObject { ["sound"] = "notification_sound.mp3", ["channel_id"] = "home_food" } } },
                 },
-            }, cancellationToken).ConfigureAwait(false);
+            };
+            if (data is { Count: > 0 })
+            {
+                message["message"]!["data"] = Data(data, new JsonObject());
+            }
+
+            sent += await SendAsync(message, cancellationToken).ConfigureAwait(false);
         }
 
         return sent;
+    }
+
+    /// <summary>The message's <c>data</c>: <paramref name="seed"/> plus the notification's keys.</summary>
+    private static JsonObject Data(IReadOnlyDictionary<string, string>? data, JsonObject seed)
+    {
+        foreach (var (key, value) in data ?? new Dictionary<string, string>())
+        {
+            seed[key] = value;
+        }
+
+        return seed;
     }
 
     private async Task<List<string>> TokensAsync(IReadOnlyCollection<ulong> userIds, string type, CancellationToken cancellationToken)

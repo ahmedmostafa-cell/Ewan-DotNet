@@ -49,4 +49,23 @@ public static class AccountStanding
         var owners = db.Users.Where(InGoodStanding);
         return stores.Where(p => owners.Any(u => u.Id == p.UserId));
     }
+
+    /// <summary>
+    /// Q-06 (Q02-N2): the listings clients may see and buy: the selling store's owner is in good standing (Laravel had no
+    /// filter, so a banned or unapproved store's products stayed on sale).
+    /// </summary>
+    public static IQueryable<ProviderListing> OnSale(this IQueryable<ProviderListing> listings, IAppDb db)
+    {
+        ArgumentNullException.ThrowIfNull(db);
+        var owners = db.Users.Where(InGoodStanding);
+        return listings.Where(l => owners.Any(u => u.Id == l.ProviderUserId));
+    }
+
+    /// <summary>Q-06 (Q02-N2): the variants of listings on sale.</summary>
+    public static IQueryable<ProviderListingVariant> OnSale(this IQueryable<ProviderListingVariant> variants, IAppDb db)
+    {
+        ArgumentNullException.ThrowIfNull(db);
+        var listings = db.ProviderListings.OnSale(db);
+        return variants.Where(v => listings.Any(l => l.Id == v.ProviderListingId));
+    }
 }
