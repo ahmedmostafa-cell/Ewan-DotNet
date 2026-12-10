@@ -1,0 +1,23 @@
+# Red demo R1-non-staff-gets-403: src/Ewan.Application/Authorization/PermissionRules.cs
+# mutation: '        {\n            throw new UnauthenticatedException();\n        }\n\n        if (!PermissionRules.Allows' -> '        {\n            throw new HttpStatusException(403);\n        }\n\n        if (!PermissionRules.Allows'
+@@ -96,7 +96,7 @@
+         var caller = await staff.FindAsync(userId, cancellationToken);
+         if (!PermissionRules.IsActiveStaff(caller))
+         {
+-            throw new UnauthenticatedException();
++            throw new HttpStatusException(403);
+         }
+ 
+         if (!PermissionRules.Allows(caller, route))
+## tests/Ewan.UnitTests (Category=Q05)
+  total: 19
+  failed: 0
+  succeeded: 19
+  skipped: 0
+## tests/Ewan.IntegrationTests (Category=Q05)
+failed Ewan.IntegrationTests.Staff.StaffAuthFixesTests.F305_a_client_token_is_signed_out_of_the_dashboard_and_may_still_log_out (2s 575ms)
+  Expected (status, body["message"]!.GetValue<string>()) to be equal to
+  total: 14
+  failed: 1
+  succeeded: 13
+  skipped: 0

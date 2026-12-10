@@ -9,6 +9,9 @@ public enum DashboardAccess
     /// <summary>No token needed (login).</summary>
     Anonymous,
 
+    /// <summary>Any valid token, whatever the account or its standing (logout: Q-05, QC F305).</summary>
+    Authenticated,
+
     /// <summary>Any active staff member (session, profile, notifications, own permissions, side bar, statistics).</summary>
     Staff,
 
@@ -33,12 +36,16 @@ public sealed class DashboardPermissionCatalog
     private DashboardPermissionCatalog(IReadOnlyList<DashboardRoute> routes)
     {
         Routes = routes;
+        Keys = routes.Where(r => r.Key is not null).Select(r => r.Key!).ToHashSet(StringComparer.Ordinal);
         _byRoute = routes.ToDictionary(r => Lookup(r.Method, r.Uri), StringComparer.Ordinal);
     }
 
     public static DashboardPermissionCatalog Default { get; } = Load();
 
     public IReadOnlyList<DashboardRoute> Routes { get; }
+
+    /// <summary>Every permission key a route checks.</summary>
+    public IReadOnlySet<string> Keys { get; }
 
     /// <summary>The entry for a request method (HEAD is served by GET) and a route template; null when not a catalogued route.</summary>
     public DashboardRoute? Find(string method, string uri)

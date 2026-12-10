@@ -1,0 +1,17 @@
+# Red demo R11-lookup-before-validation: src/Ewan.Application/Features/Districts/DistrictFeatures.cs
+# mutation: '    public async ValueTask<DistrictView> Handle(SaveDistrict request, CancellationToken cancellationToken)\n    {\n        ArgumentNullException.ThrowIfNull(request);' -> '    public async ValueTask<DistrictView> Handle(SaveDistrict request, CancellationToken cancellationToken)\n    {\n        ArgumentNullException.ThrowIfNull(request);\n        if (request.Id is { } early && !await db.Districts.AnyAsync(d => d.Id == early, cancellationToken).ConfigureAwait(false)) throw new ModelNotFoundException();'
+@@ -110,6 +110,7 @@
+     public async ValueTask<DistrictView> Handle(SaveDistrict request, CancellationToken cancellationToken)
+     {
+         ArgumentNullException.ThrowIfNull(request);
++        if (request.Id is { } early && !await db.Districts.AnyAsync(d => d.Id == early, cancellationToken).ConfigureAwait(false)) throw new ModelNotFoundException();
+         var input = request.Input;
+         await LaravelValidator.ValidateAsync(input, Rules(request.Id is not null), request.Locale, cancellationToken,
+             exists: async (_, value, _, ct) => long.TryParse(PhpInput.Text(value).Trim(), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var cityId)
+## tests/Ewan.IntegrationTests (Category=Q05)
+failed Ewan.IntegrationTests.Staff.StaffAuthFixesTests.S025_I7_an_update_is_validated_before_the_row_is_looked_up (274ms)
+  Expected (invalid, ErrorKeys(body).Contains("city_id")) to be equal to
+  total: 14
+  failed: 1
+  succeeded: 13
+  skipped: 0

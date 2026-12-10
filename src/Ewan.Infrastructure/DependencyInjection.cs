@@ -36,7 +36,13 @@ public static class DependencyInjection
 
         // Identity (design D10): settings from env; Redis connects on first use, so hosts without Redis start.
         var laravel = configuration.GetSection(LaravelIdentityOptions.Section);
-        services.TryAddSingleton(new LaravelIdentityOptions { JwtSecret = laravel["JwtSecret"] ?? "", TrustedProxies = laravel["TrustedProxies"] });
+        services.TryAddSingleton(new LaravelIdentityOptions
+        {
+            JwtSecret = laravel["JwtSecret"] ?? "",
+            TrustedProxies = laravel["TrustedProxies"],
+            JwtTtlMinutes = int.TryParse(laravel["JwtTtlMinutes"], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var ttl) && ttl > 0
+                ? ttl : LaravelIdentityOptions.DefaultJwtTtlMinutes,
+        });
         services.TryAddSingleton(new RedisKeys
         {
             Database = int.TryParse(configuration[RedisKeys.Section + ":Database"], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var db) ? db : 0,

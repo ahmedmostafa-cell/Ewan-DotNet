@@ -72,7 +72,7 @@ public enum ProviderLoginResult
 public sealed record ProviderLoginOutcome(ProviderLoginResult Result, User? User = null, long? Code = null, int Step = 0, AccountRefusal? Refusal = null);
 
 /// <summary>origin/release <c>Api/Provider/Auth/AuthController</c> and its FormRequests (S-028).</summary>
-public sealed class ProviderAuthHandlers(IAppDb db, ISmsSender sms, ISettings settings, LaravelUploads uploads, TimeProvider clock) :
+public sealed class ProviderAuthHandlers(IAppDb db, ISmsSender sms, ISettings settings, LaravelUploads uploads, TimeProvider clock, OtpCodes otp) :
     IRequestHandler<RegisterProvider, long>,
     IRequestHandler<EditProviderNumber, string?>,
     IRequestHandler<VerifyProvider, User>,
@@ -108,7 +108,7 @@ public sealed class ProviderAuthHandlers(IAppDb db, ISmsSender sms, ISettings se
                 : !await db.Users.AnyAsync(u => u.Phone == phone && u.PhoneCode == phoneCode, ct).ConfigureAwait(false),
             exists: (_, value, _, ct) => CountryExistsAsync(value, ct)).ConfigureAwait(false);
 
-        var code = await NewCodeAsync(cancellationToken).ConfigureAwait(false);
+        var code = otp.Next();
         var user = new User
         {
             AccountType = AccountTypes.Provider,
@@ -163,11 +163,12 @@ public sealed class ProviderAuthHandlers(IAppDb db, ISmsSender sms, ISettings se
         var user = await db.Users.FirstOrDefaultAsync(u => u.PhoneCode == oldCountry.PhoneCode && u.Phone == oldPhone && u.PhoneVerifiedAt == null, cancellationToken)
             .ConfigureAwait(false) ?? throw new ModelNotFoundException();
 
-        // The new code is computed but never saved (nor sent): dev_message is the stored one.
+        // Q-05 (E5): the new number gets a new code, stored and sent (Laravel computed one and kept the old code unsent).
         var country = await FindCountryAsync(input.Value("country_id"), cancellationToken).ConfigureAwait(false);
         user.Phone = phone;
         user.PhoneCode = country.PhoneCode;
         user.CountryId = country.Id;
+        user.VerifiedCode = await SendCodeAsync(user.Phone, request.Locale, cancellationToken).ConfigureAwait(false);
         await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
         return user.VerifiedCode;
     }
@@ -213,10 +214,10 @@ public sealed class ProviderAuthHandlers(IAppDb db, ISmsSender sms, ISettings se
         var user = await db.Users.FirstOrDefaultAsync(u => u.Phone == phone && u.PhoneCode == phoneCode, cancellationToken).ConfigureAwait(false)
             ?? throw new ModelNotFoundException();
 
-        // No SMS on this route; the email verification type leaves the code untouched.
+        // The email verification type leaves the code untouched. Q-05 (E5): a new code, stored and sent (Laravel stored 1111, sent nothing).
         if (!Equals(await settings.GetAsync("verification_type", "", cancellationToken).ConfigureAwait(false), "email"))
         {
-            user.VerifiedCode = "1111";
+            user.VerifiedCode = await SendCodeAsync(user.Phone, request.Locale, cancellationToken).ConfigureAwait(false);
             await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
         }
 
@@ -228,12 +229,8 @@ public sealed class ProviderAuthHandlers(IAppDb db, ISmsSender sms, ISettings se
         ArgumentNullException.ThrowIfNull(request);
         var user = await db.Users.Include(u => u.Provider).FirstAsync(u => u.Id == request.UserId, cancellationToken).ConfigureAwait(false);
 
-        // Q-02 (QC F201): a client (or staff) token may not open a store; Laravel's auth:api let any account through.
-        if (user.AccountType != AccountTypes.Provider)
-        {
-            throw new HttpStatusException(403);
-        }
-
+        // Q-02 (QC F201): a client (or staff) token may not open a store; since Q-05 (Q02-N1) the store-route guard of
+        // LaravelAuthFilter refuses it (401) before this handler runs.
         var (input, phone, phoneCode) = await PhoneRequestAsync(request.Input, cancellationToken).ConfigureAwait(false);
         var limit = await PhoneLimitAsync(phoneCode, cancellationToken).ConfigureAwait(false);
         await LaravelValidator.ValidateAsync(input,
@@ -375,15 +372,8 @@ public sealed class ProviderAuthHandlers(IAppDb db, ISmsSender sms, ISettings se
 
         if (!user.IsActive && user.PhoneVerifiedAt is null)
         {
-            var code = 1111L;
-            if (await SmsEnabledAsync(cancellationToken).ConfigureAwait(false))
-            {
-                code = RandomNumberGenerator.GetInt32(1111, 10000);
-                var text = LaravelTranslator.Default.Get("api.auth.verified_code_is", request.Locale, new Dictionary<string, string> { ["code"] = code.ToString(CultureInfo.InvariantCulture) });
-                await sms.SendAsync(user.Phone, text, cancellationToken).ConfigureAwait(false);
-            }
-
-            user.VerifiedCode = code.ToString(CultureInfo.InvariantCulture);
+            user.VerifiedCode = await SendCodeAsync(user.Phone, request.Locale, cancellationToken).ConfigureAwait(false);
+            var code = long.Parse(user.VerifiedCode, CultureInfo.InvariantCulture);
             await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
             return new ProviderLoginOutcome(ProviderLoginResult.NotVerified, user, code);
         }
@@ -441,7 +431,8 @@ public sealed class ProviderAuthHandlers(IAppDb db, ISmsSender sms, ISettings se
         await ValidatePhoneRequestAsync(input, phone, request.Locale, cancellationToken).ConfigureAwait(false);
         var user = await db.Users.FirstOrDefaultAsync(u => u.Phone == phone && u.PhoneCode == phoneCode && u.AccountType == AccountTypes.Provider, cancellationToken)
             .ConfigureAwait(false) ?? throw new ModelNotFoundException();
-        user.ResetCode = "1111";
+        // Q-05 (E5): a new reset code, stored and sent (Laravel stored 1111 and sent nothing).
+        user.ResetCode = await SendCodeAsync(user.Phone, request.Locale, cancellationToken).ConfigureAwait(false);
         await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
         return user.ResetCode;
     }
@@ -646,9 +637,18 @@ public sealed class ProviderAuthHandlers(IAppDb db, ISmsSender sms, ISettings se
         return db.Countries.FirstAsync(c => c.Id == id, cancellationToken);
     }
 
-    /// <summary>1111, or <c>mt_rand(1111, 9999)</c> when <c>setting('use_sms_service') == 'enable'</c>.</summary>
-    private async Task<long> NewCodeAsync(CancellationToken cancellationToken) =>
-        await SmsEnabledAsync(cancellationToken).ConfigureAwait(false) ? RandomNumberGenerator.GetInt32(1111, 10000) : 1111;
+    /// <summary>A new code (<see cref="OtpCodes"/>), sent by SMS when the SMS service is enabled; returned for storing (Q-05, E5).</summary>
+    private async Task<string> SendCodeAsync(string phone, string locale, CancellationToken cancellationToken)
+    {
+        var code = otp.Next().ToString(CultureInfo.InvariantCulture);
+        if (await SmsEnabledAsync(cancellationToken).ConfigureAwait(false))
+        {
+            var text = LaravelTranslator.Default.Get("api.auth.verified_code_is", locale, new Dictionary<string, string> { ["code"] = code });
+            await sms.SendAsync(phone, text, cancellationToken).ConfigureAwait(false);
+        }
+
+        return code;
+    }
 
     private async Task<bool> SmsEnabledAsync(CancellationToken cancellationToken) =>
         Equals(await settings.GetAsync("use_sms_service", "", cancellationToken).ConfigureAwait(false), "enable");

@@ -1,0 +1,18 @@
+# Red demo R6-settings-vat-unvalidated: src/Ewan.Application/Features/Settings/SettingFeatures.cs
+# mutation: '"nullable|numeric|between:0,100"' -> '"nullable"'
+@@ -61,7 +61,7 @@
+         new("min_provider_wallet", MinProviderWalletRule),
+         new("return_policy_ar", "nullable|string|between:3,100000"),
+         new("return_policy_en", "nullable|string|between:3,100000"),
+-        new("vat_percentage", "nullable|numeric|between:0,100"),
++        new("vat_percentage", "nullable"),
+         new("shipping_on", "nullable|in:distance,city"),
+         new("shipping_price", "nullable|numeric|min:0"),
+         new("email", "nullable|email|max:250"),
+## tests/Ewan.IntegrationTests (Category=Q05)
+failed Ewan.IntegrationTests.Staff.StaffAuthFixesTests.F407_settings_validate_their_six_unchecked_keys (264ms)
+  Expected ErrorKeys(badBody) {"app_percentage", "allowed_days_for_return", "min_provider_wallet", "shipping_on", "shipping_price", "email", "ios_link", "android_link"} to contain {"vat_percentage", "shipping_on", "shipping_price", "email", "ios_link", "android_link"}, but could not find {"vat_percentage"}.
+  total: 14
+  failed: 1
+  succeeded: 13
+  skipped: 0

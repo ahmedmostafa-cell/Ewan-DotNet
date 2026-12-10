@@ -108,18 +108,6 @@ public sealed class FeatureHandlers(IAppDb db) :
     public async ValueTask<FeaturePage?> Handle(SaveFeature request, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
-        Feature feature;
-        if (request.Id is { } id)
-        {
-            feature = await db.Features.Include(f => f.Translations).Include(f => f.Values).ThenInclude(v => v.Translations)
-                .FirstOrDefaultAsync(f => f.Id == id, cancellationToken).ConfigureAwait(false) ?? throw new ModelNotFoundException();
-        }
-        else
-        {
-            feature = new Feature();
-            db.Features.Add(feature);
-        }
-
         var input = request.Input;
         var self = request.Id ?? 0;
         await LaravelValidator.ValidateAsync(input, Rules(request.Id is not null), request.Locale, cancellationToken,
@@ -133,6 +121,19 @@ public sealed class FeatureHandlers(IAppDb db) :
             exists: async (_, value, _, ct) => long.TryParse(PhpInput.Text(value).Trim(), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var category)
                                                && await db.Categories.AnyAsync(c => c.Id == category, ct).ConfigureAwait(false))
             .ConfigureAwait(false);
+
+        // Q-05 (S025-I7): validated before the row is looked up, as Laravel's FormRequest ran before the controller's find.
+        Feature feature;
+        if (request.Id is { } id)
+        {
+            feature = await db.Features.Include(f => f.Translations).Include(f => f.Values).ThenInclude(v => v.Translations)
+                .FirstOrDefaultAsync(f => f.Id == id, cancellationToken).ConfigureAwait(false) ?? throw new ModelNotFoundException();
+        }
+        else
+        {
+            feature = new Feature();
+            db.Features.Add(feature);
+        }
 
         // update: foreach ($request->values ...) on a missing list throws inside Laravel's try → rollback → fail body.
         if (input.Value("values") is not IDictionary values)

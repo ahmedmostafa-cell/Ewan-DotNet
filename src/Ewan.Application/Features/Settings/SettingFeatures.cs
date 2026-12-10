@@ -38,7 +38,8 @@ public sealed class SettingHandlers(IAppDb db) :
     /// <summary>
     /// SettingRequest::rules() (the doubled <c>||</c> is Laravel's own text; empty rules are ignored). Q-03 (QC F406):
     /// Laravel's <c>min_provider_wallet</c> rule was <c>max:0</c>, so no positive minimum could be saved; it is now
-    /// <see cref="MinProviderWalletRule"/>.
+    /// <see cref="MinProviderWalletRule"/>. Q-05 (QC F407): the settings the cart, checkout and contact page read but Laravel
+    /// offered no way to edit (VAT, shipping mode and price per km, contact e-mail, store links) are editable too.
     /// </summary>
     public static readonly IReadOnlyList<KeyValuePair<string, string>> Rules =
     [
@@ -60,6 +61,12 @@ public sealed class SettingHandlers(IAppDb db) :
         new("min_provider_wallet", MinProviderWalletRule),
         new("return_policy_ar", "nullable|string|between:3,100000"),
         new("return_policy_en", "nullable|string|between:3,100000"),
+        new("vat_percentage", "nullable|numeric|between:0,100"),
+        new("shipping_on", "nullable|in:distance,city"),
+        new("shipping_price", "nullable|numeric|min:0"),
+        new("email", "nullable|email|max:250"),
+        new("ios_link", "nullable|url"),
+        new("android_link", "nullable|url"),
     ];
 
     public async ValueTask<SettingPage> Handle(SettingPageQuery request, CancellationToken cancellationToken)

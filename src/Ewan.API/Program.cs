@@ -40,6 +40,16 @@ builder.Services
     .AddInfrastructure(builder.Configuration)
     .AddApi();
 
+// Q-05 (E5): codes shown in answers everywhere but Production unless configured; a fixed development code never in Production.
+var otp = builder.Configuration.GetSection(Ewan.Application.Identity.OtpOptions.Section);
+var production = builder.Environment.IsProduction();
+builder.Services.AddSingleton(new Ewan.Application.Identity.OtpOptions
+{
+    ExposeCodes = bool.TryParse(otp["ExposeCodes"], out var expose) ? expose : !production,
+    FixedCode = !production && long.TryParse(otp["FixedCode"], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var fixedCode)
+        ? fixedCode : null,
+});
+
 var app = builder.Build();
 
 // R-05: `dotnet Ewan.API.dll migrate|ready` runs a one-shot deployment command instead of the web host.

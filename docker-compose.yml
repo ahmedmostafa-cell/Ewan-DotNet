@@ -18,6 +18,8 @@ services:
       Laravel__SmsToken: ${SMS_TOKEN:-}
       Laravel__SmsSource: ${SMS_SOURCE:-Ewan-Q}
       Tap__SecretKey: ${TAP_SECRET_KEY:-}
+      Laravel__JwtTtlMinutes: ${JWT_TTL_MINUTES:-}
+      Otp__ExposeCodes: ${OTP_EXPOSE_CODES:-}
       EWAN_MIGRATE_ON_START: ${EWAN_MIGRATE_ON_START:-true}
     volumes:
       - storage:/data/storage

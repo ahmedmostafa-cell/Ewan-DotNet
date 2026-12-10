@@ -23,8 +23,20 @@ public sealed class NormaliserTests
         Normalise(Step(json), new NormalisationRule("data.token", "jwt")).Should().Contain("\"<jwt>\"");
     }
 
+    [Fact]
+    public void A_dotnet_jwt_with_exp_after_iat_is_masked()
+    {
+        // Q-05 (E7): .NET's tokens expire; Laravel's never did.
+        var claims = new Dictionary<string, object>(JwtFixture.Laravel()) { ["exp"] = 1733300000 + 2_592_000 };
+        Normalise(Step($$"""{"token":"{{JwtFixture.Token(claims)}}"}"""), new NormalisationRule("token", "jwt")).Should().Contain("\"<jwt>\"");
+    }
+
     [Theory]
     [InlineData("exp")]
+    [InlineData("exp-text")]
+    [InlineData("exp-object")]
+    [InlineData("iat-text")]
+    [InlineData("iat-object")]
     [InlineData("missing-prv")]
     [InlineData("wrong-prv")]
     [InlineData("numeric-sub")]
@@ -37,6 +49,10 @@ public sealed class NormaliserTests
         var token = defect switch
         {
             "exp" => JwtFixture.Token(new Dictionary<string, object>(claims) { ["exp"] = 1 }),
+            "exp-text" => JwtFixture.Token(new Dictionary<string, object>(claims) { ["exp"] = "later" }),
+            "exp-object" => JwtFixture.Token(new Dictionary<string, object>(claims) { ["exp"] = new Dictionary<string, object>() }),
+            "iat-text" => JwtFixture.Token(new Dictionary<string, object>(claims) { ["iat"] = "then", ["exp"] = 1_800_000_000 }),
+            "iat-object" => JwtFixture.Token(new Dictionary<string, object>(claims) { ["iat"] = new Dictionary<string, object>(), ["exp"] = 1_800_000_000 }),
             "missing-prv" => JwtFixture.Token(claims.Where(c => c.Key != "prv").ToDictionary()),
             "wrong-prv" => JwtFixture.Token(new Dictionary<string, object>(claims) { ["prv"] = "x" }),
             "numeric-sub" => JwtFixture.Token(new Dictionary<string, object>(claims) { ["sub"] = 7 }),

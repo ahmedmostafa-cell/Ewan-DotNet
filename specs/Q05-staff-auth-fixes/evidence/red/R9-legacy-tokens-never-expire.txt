@@ -1,0 +1,25 @@
+# Red demo R9-legacy-tokens-never-expire: src/Ewan.Application/Identity/LaravelJwt.cs
+# mutation: 'exp = (iat ?? 0) + ttl.TotalSeconds;' -> 'exp = iat is null ? null : iat + ttl.TotalSeconds * 1000;'
+@@ -106,7 +106,7 @@
+             if (exp is null && lifetime is { } ttl)
+             {
+                 // A token with neither exp nor iat cannot show its age: it counts as issued at the epoch (long expired).
+-                exp = (iat ?? 0) + ttl.TotalSeconds;
++                exp = iat is null ? null : iat + ttl.TotalSeconds * 1000;
+             }
+ 
+             if (exp is { } expiry && expiry < seconds)
+## tests/Ewan.UnitTests (Category=Q05)
+failed Ewan.UnitTests.Identity.StaffAuthFixesUnitTests.Laravel_era_tokens_without_exp_live_one_lifetime_from_iat (181ms)
+  Expected (within.Valid, within.ExpiresAt) to be equal to
+  total: 19
+  failed: 1
+  succeeded: 18
+  skipped: 0
+## tests/Ewan.IntegrationTests (Category=Q05)
+failed Ewan.IntegrationTests.Staff.StaffAuthFixesTests.E7_expired_and_legacy_tokens_are_refused_while_a_fresh_login_works (256ms)
+  Expected (api.SendAsync(HttpMethod.Get, "/api/client/profile", token: legacyOld)).Status to be HttpStatusCode.Unauthorized {value: 401} because a Laravel-era token past the lifetime, but found HttpStatusCode.OK {value: 200}.
+  total: 14
+  failed: 1
+  succeeded: 13
+  skipped: 0

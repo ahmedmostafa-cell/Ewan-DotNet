@@ -349,6 +349,6 @@ public sealed class RatingEndpointTests(ClientAuthFixture api) : IClassFixture<C
 
         // Staff only.
         (status, _) = await api.SendAsync(HttpMethod.Get, DR, token: s.Token);
-        status.Should().Be(HttpStatusCode.Forbidden);
+        status.Should().Be(HttpStatusCode.Unauthorized, "Q-05 (F305): an account the dashboard does not serve is told it is signed out");
     }
 }

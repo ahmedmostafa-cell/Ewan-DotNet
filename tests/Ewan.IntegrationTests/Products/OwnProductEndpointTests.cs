@@ -140,6 +140,23 @@ public sealed class OwnProductEndpointTests(ClientAuthFixture api) : IClassFixtu
         return (response.StatusCode, JsonNode.Parse(await response.Content.ReadAsStringAsync(Ct))!);
     }
 
+    [Fact]
+    [Trait("Category", "Q05")]
+    public async Task Q05_F415_a_category_closed_to_stores_takes_no_own_product()
+    {
+        var c = await CategoriesAsync();
+        await using (var db = api.CreateContext())
+        {
+            await db.Categories.Where(x => x.Id == c.Novels).ExecuteUpdateAsync(s => s.SetProperty(x => x.ProviderAddProduct, false), Ct);
+        }
+
+        var (_, token) = await ProviderAsync();
+        var (status, body) = await FormAsync("POST", V2, Fields(c.N, "Closed", c.Novels), ["images[]"], token);
+        status.Should().Be(HttpStatusCode.UnprocessableEntity, "Laravel took any category: " + body.ToJsonString());
+        body["errors"]!.AsObject().Select(e => e.Key).Should().Contain("category_ids.0");
+        await StoreAsync(c, "Open", token);
+    }
+
     private string ImageFile(long productId, string file) =>
         Path.Combine(api.StorageRoot, "public", "images", "products", productId.ToString(CultureInfo.InvariantCulture), file);
 

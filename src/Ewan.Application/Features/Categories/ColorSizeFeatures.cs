@@ -126,18 +126,6 @@ public sealed class ColorSizeHandlers(IAppDb db, IDbErrors errors, LaravelUpload
     public async ValueTask<ColorDetail> Handle(SaveColor request, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
-        Color color;
-        if (request.Id is { } id)
-        {
-            color = await db.Colors.Include(c => c.Translations).FirstOrDefaultAsync(c => c.Id == id, cancellationToken).ConfigureAwait(false)
-                ?? throw new ModelNotFoundException();
-        }
-        else
-        {
-            color = new Color();
-            db.Colors.Add(color);
-        }
-
         var input = request.Input;
         var self = request.Id ?? 0;
         await LaravelValidator.ValidateAsync(input, ColorRules(request.Id is not null), request.Locale, cancellationToken,
@@ -151,6 +139,19 @@ public sealed class ColorSizeHandlers(IAppDb db, IDbErrors errors, LaravelUpload
                     _ => !await db.Colors.AnyAsync(c => c.Id != self && c.Translations.Any(t => t.Name == text), ct).ConfigureAwait(false),
                 };
             }).ConfigureAwait(false);
+
+        // Q-05 (S025-I7): validated before the row is looked up, as Laravel's FormRequest ran before the controller's find.
+        Color color;
+        if (request.Id is { } id)
+        {
+            color = await db.Colors.Include(c => c.Translations).FirstOrDefaultAsync(c => c.Id == id, cancellationToken).ConfigureAwait(false)
+                ?? throw new ModelNotFoundException();
+        }
+        else
+        {
+            color = new Color();
+            db.Colors.Add(color);
+        }
 
         if (input.Has("hex"))
         {
@@ -247,6 +248,16 @@ public sealed class ColorSizeHandlers(IAppDb db, IDbErrors errors, LaravelUpload
     public async ValueTask<SizePage> Handle(SaveSize request, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
+        var input = request.Input;
+        var self = request.Id ?? 0;
+        await LaravelValidator.ValidateAsync(input, SizeRules(request.Id is not null), request.Locale, cancellationToken,
+            unique: async (_, value, _, ct) => Ordering(PhpInput.Text(value)) is var ordering
+                                               && (ordering == 0 || !await db.Sizes.AnyAsync(s => s.Ordering == ordering && s.Id != self, ct).ConfigureAwait(false)),
+            exists: async (_, value, _, ct) => long.TryParse(PhpInput.Text(value).Trim(), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var category)
+                                               && await db.Categories.AnyAsync(c => c.Id == category, ct).ConfigureAwait(false))
+            .ConfigureAwait(false);
+
+        // Q-05 (S025-I7): validated before the row is looked up, as Laravel's FormRequest ran before the controller's find.
         Size size;
         if (request.Id is { } id)
         {
@@ -258,15 +269,6 @@ public sealed class ColorSizeHandlers(IAppDb db, IDbErrors errors, LaravelUpload
             size = new Size();
             db.Sizes.Add(size);
         }
-
-        var input = request.Input;
-        var self = request.Id ?? 0;
-        await LaravelValidator.ValidateAsync(input, SizeRules(request.Id is not null), request.Locale, cancellationToken,
-            unique: async (_, value, _, ct) => Ordering(PhpInput.Text(value)) is var ordering
-                                               && (ordering == 0 || !await db.Sizes.AnyAsync(s => s.Ordering == ordering && s.Id != self, ct).ConfigureAwait(false)),
-            exists: async (_, value, _, ct) => long.TryParse(PhpInput.Text(value).Trim(), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var category)
-                                               && await db.Categories.AnyAsync(c => c.Id == category, ct).ConfigureAwait(false))
-            .ConfigureAwait(false);
 
         if (input.Value("ordering") is { } ordering)
         {

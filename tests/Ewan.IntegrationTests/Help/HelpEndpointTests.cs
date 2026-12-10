@@ -138,6 +138,6 @@ public sealed class HelpEndpointTests(CountriesApiFixture api) : IClassFixture<C
     {
         (await api.SendJsonAsync(new HttpMethod(method), "/api/dashboard/settings")).Status.Should().Be(HttpStatusCode.Unauthorized);
         (await api.SendJsonAsync(new HttpMethod(method), "/api/dashboard/settings", await api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status.Should().Be(HttpStatusCode.Forbidden);
-        (await api.SendJsonAsync(new HttpMethod(method), "/api/dashboard/settings", await api.TokenForAsync(u => u.AccountType == AccountTypes.Provider))).Status.Should().Be(HttpStatusCode.Forbidden);
+        (await api.SendJsonAsync(new HttpMethod(method), "/api/dashboard/settings", await api.TokenForAsync(u => u.AccountType == AccountTypes.Provider))).Status.Should().Be(HttpStatusCode.Unauthorized, "Q-05 (F305): an account the dashboard does not serve is told it is signed out");
     }
 }

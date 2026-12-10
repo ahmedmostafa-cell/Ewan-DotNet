@@ -6,7 +6,8 @@ namespace Ewan.Golden.Normalisation;
 
 /// <summary>
 /// Validates a token the way design D10 requires before it may be masked: HS256, Laravel/tymon claims
-/// (<c>iss, iat, nbf, sub, jti, prv</c>), no <c>exp</c>, <c>prv = sha1("App\Models\User")</c>, valid signature.
+/// (<c>iss, iat, nbf, sub, jti, prv</c>), <c>prv = sha1("App\Models\User")</c>, valid signature. Laravel's tokens have no
+/// <c>exp</c>; since Q-05 (escalation E7) .NET's do, and an <c>exp</c> must then be a number after <c>iat</c>.
 /// </summary>
 public static class JwtValidator
 {
@@ -40,9 +41,10 @@ public static class JwtValidator
             }
         }
 
-        if (payload.ContainsKey("exp"))
+        if (payload.TryGetPropertyValue("exp", out var exp)
+            && !(exp is JsonValue expiry && payload["iat"] is JsonValue issued && expiry.TryGetValue<long>(out var end) && issued.TryGetValue<long>(out var start) && end > start))
         {
-            throw new NormalisationException("jwt: unexpected 'exp' claim (Laravel tokens never expire, design D10)");
+            throw new NormalisationException("jwt: an 'exp' claim must be a number after 'iat' (Q-05, E7)");
         }
 
         if ((string?)payload["prv"] != UserProviderHash)

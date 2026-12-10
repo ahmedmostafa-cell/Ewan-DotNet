@@ -59,7 +59,7 @@ public enum LoginResult
 public sealed record LoginOutcome(LoginResult Result, User? User = null, long? Code = null, AccountRefusal? Refusal = null);
 
 /// <summary>origin/release <c>Api/Client/Auth/AuthController</c> and its FormRequests (S-026).</summary>
-public sealed class ClientAuthHandlers(IAppDb db, ISmsSender sms, ISettings settings, LaravelUploads uploads, TimeProvider clock) :
+public sealed class ClientAuthHandlers(IAppDb db, ISmsSender sms, ISettings settings, LaravelUploads uploads, TimeProvider clock, OtpCodes otp) :
     IRequestHandler<RegisterClient, long?>,
     IRequestHandler<EditClientNumber, (bool Ok, string? DevMessage)>,
     IRequestHandler<VerifyClient, User>,
@@ -105,7 +105,7 @@ public sealed class ClientAuthHandlers(IAppDb db, ISmsSender sms, ISettings sett
                 : !await db.Users.AnyAsync(u => u.Phone == phone && u.AccountType == AccountTypes.Client && u.PhoneCode == (phoneCode ?? ""), ct).ConfigureAwait(false),
             exists: (_, value, _, ct) => CountryExistsAsync(value, ct)).ConfigureAwait(false);
 
-        var code = await NewCodeAsync(cancellationToken).ConfigureAwait(false);
+        var code = otp.Next();
         var user = new User
         {
             AccountType = AccountTypes.Client,
@@ -177,9 +177,12 @@ public sealed class ClientAuthHandlers(IAppDb db, ISmsSender sms, ISettings sett
         await using var transaction = await db.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
         try
         {
-            var code = await NewCodeAsync(cancellationToken).ConfigureAwait(false);
+            var code = otp.Next();
             var country = await FindCountryAsync(input.Value("country_id"), cancellationToken).ConfigureAwait(false);
             user.Phone = phone;
+
+            // Q-05 (E5): the code sent is the code stored (Laravel sent a new code and kept the old one).
+            user.VerifiedCode = code.ToString(CultureInfo.InvariantCulture);
             user.PhoneCode = country.PhoneCode;
             await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
             await sms.SendAsync(phone, SmsText + code.ToString(CultureInfo.InvariantCulture), cancellationToken).ConfigureAwait(false);
@@ -264,10 +267,10 @@ public sealed class ClientAuthHandlers(IAppDb db, ISmsSender sms, ISettings sett
         {
             if (!Equals(await settings.GetAsync("verification_type", "", cancellationToken).ConfigureAwait(false), "email"))
             {
-                // The stored code is always 1111; the SMS carries a new code (random when SMS is enabled).
-                user.VerifiedCode = "1111";
+                // Q-05 (E5): the code sent is the code stored (Laravel stored 1111 and sent another code).
+                var code = otp.Next();
+                user.VerifiedCode = code.ToString(CultureInfo.InvariantCulture);
                 await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
-                var code = await NewCodeAsync(cancellationToken).ConfigureAwait(false);
                 await sms.SendAsync(user.Phone, SmsText + code.ToString(CultureInfo.InvariantCulture), cancellationToken).ConfigureAwait(false);
             }
         }
@@ -335,10 +338,9 @@ public sealed class ClientAuthHandlers(IAppDb db, ISmsSender sms, ISettings sett
 
         if (!user.IsActive && user.PhoneVerifiedAt is null)
         {
-            var code = 1111L;
+            var code = otp.Next();
             if (await SmsEnabledAsync(cancellationToken).ConfigureAwait(false))
             {
-                code = RandomNumberGenerator.GetInt32(1111, 10000);
                 await sms.SendAsync(user.Phone, SmsText + code.ToString(CultureInfo.InvariantCulture), cancellationToken).ConfigureAwait(false);
             }
 
@@ -383,7 +385,7 @@ public sealed class ClientAuthHandlers(IAppDb db, ISmsSender sms, ISettings sett
 
         var user = await db.Users.FirstOrDefaultAsync(u => u.Phone == phone && u.PhoneCode == phoneCode && u.AccountType == AccountTypes.Client, cancellationToken).ConfigureAwait(false)
             ?? throw new ModelNotFoundException();
-        var code = await NewCodeAsync(cancellationToken).ConfigureAwait(false);
+        var code = otp.Next();
         user.ResetCode = code.ToString(CultureInfo.InvariantCulture);
         await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
         try
@@ -619,10 +621,6 @@ public sealed class ClientAuthHandlers(IAppDb db, ISmsSender sms, ISettings sett
             .Join(db.ProviderListings, v => v.ProviderListingId, l => l.Id, (_, l) => (long?)l.ProviderUserId)
             .FirstOrDefaultAsync(cancellationToken).ConfigureAwait(false);
     }
-
-    /// <summary>1111, or <c>mt_rand(1111, 9999)</c> when <c>setting('use_sms_service') == 'enable'</c>.</summary>
-    private async Task<long> NewCodeAsync(CancellationToken cancellationToken) =>
-        await SmsEnabledAsync(cancellationToken).ConfigureAwait(false) ? RandomNumberGenerator.GetInt32(1111, 10000) : 1111;
 
     private async Task<bool> SmsEnabledAsync(CancellationToken cancellationToken) =>
         Equals(await settings.GetAsync("use_sms_service", "", cancellationToken).ConfigureAwait(false), "enable");

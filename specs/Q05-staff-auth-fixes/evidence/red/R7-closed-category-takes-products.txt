@@ -1,0 +1,18 @@
+# Red demo R7-closed-category-takes-products: src/Ewan.Application/Features/Products/OwnProductFeatures.cs
+# mutation: ' && c.ProviderAddProduct, ct)' -> '|| c.ProviderAddProduct, ct)'
+@@ -203,7 +203,7 @@
+         await LaravelValidator.ValidateAsync(input, Rules(update), request.Locale, cancellationToken,
+             unique: (_, value, _, ct) => Free(PhpInput.Text(value), related, ct),
+             // Q-05 (QC F415): only a category the admin opened to stores (provider_add_product) takes a store's own product.
+-            exists: (_, value, _, ct) => db.Categories.IgnoreQueryFilters().AnyAsync(c => c.Id == ClientAuthInput.CountryId(value) && c.ProviderAddProduct, ct)).ConfigureAwait(false);
++            exists: (_, value, _, ct) => db.Categories.IgnoreQueryFilters().AnyAsync(c => c.Id == ClientAuthInput.CountryId(value)|| c.ProviderAddProduct, ct)).ConfigureAwait(false);
+ 
+         if (product is null)
+         {
+## tests/Ewan.IntegrationTests (Category=Q05)
+failed Ewan.IntegrationTests.Products.OwnProductEndpointTests.Q05_F415_a_category_closed_to_stores_takes_no_own_product (2s 844ms)
+  Expected status to be HttpStatusCode.UnprocessableEntity {value: 422} because Laravel took any category: {"status":"success","data":{"id":34,"name_ar":"Closed601 ar","name_en":"Closed601","desc_ar":"Closed \u0648\u0635\u0641","desc_en":"Closed desc","code":"","media":[{"id":61,"image":"http://ewan.test/storage/images/products/34/uoJqCZcTyJ5EXbwiZ9dRrp3oHAJqk3eDxlBTeSPg.png"}],"categories":[{"id":1
+  total: 14
+  failed: 1
+  succeeded: 13
+  skipped: 0

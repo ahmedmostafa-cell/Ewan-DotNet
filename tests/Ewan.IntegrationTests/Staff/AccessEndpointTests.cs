@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Net;
 using System.Text.Json.Nodes;
+using Ewan.Domain.Model;
 using Ewan.Infrastructure.Seeding;
 using Ewan.IntegrationTests.Auth;
 using Ewan.IntegrationTests.Infrastructure;
@@ -41,7 +42,8 @@ public sealed class AccessEndpointTests(ClientAuthFixture api) : IClassFixture<C
     }
 
     [Fact]
-    public async Task Role_routes_hide_the_superadmin_role_link_permissions_once_and_never_delete()
+    [Trait("Category", "Q05")]
+    public async Task Role_routes_hide_the_superadmin_role_link_permissions_once_and_delete_only_unused_roles()
     {
         var token = await SuperAdminAsync();
         long superRole;
@@ -78,30 +80,57 @@ public sealed class AccessEndpointTests(ClientAuthFixture api) : IClassFixture<C
         (await api.SendAsync(HttpMethod.Get, $"/api/dashboard/role/{id}", token: token, locale: "ar")).Body["data"]!["permission"]!.AsArray()
             .Select(p => p!["id"]!.GetValue<long>()).Should().Equal(ids[1], ids[2]);
 
+        // Q-05 (QC F309): a role a manager holds keeps Laravel's refusal; once unused it is deleted (Laravel never deleted).
+        long holder;
+        await using (var db = api.CreateContext())
+        {
+            var manager = new User { AccountType = AccountTypes.Staff, FullName = "Holder " + name, Email = "holder" + Next() + "@ewan.test", PhoneCode = "966", Phone = "519" + Next(), Password = "x", RoleId = id };
+            db.Users.Add(manager);
+            await db.SaveChangesAsync(Ct);
+            holder = manager.Id;
+        }
+
         var (refused, body) = await api.SendAsync(HttpMethod.Delete, $"/api/dashboard/role/{id}", token: token);
-        (refused, body["status"]!.GetValue<string>()).Should().Be((HttpStatusCode.UnprocessableEntity, "success"));
+        (refused, body["status"]!.GetValue<string>(), body["message"]!.GetValue<string>())
+            .Should().Be((HttpStatusCode.UnprocessableEntity, "success", "This role is assigned to managers and cannot be deleted"));
         await using (var db = api.CreateContext())
         {
             (await db.Roles.AnyAsync(r => r.Id == id, Ct)).Should().BeTrue();
+            await db.Users.Where(u => u.Id == holder).ExecuteDeleteAsync(Ct);
         }
+
+        var (deleted, done) = await api.SendAsync(HttpMethod.Delete, $"/api/dashboard/role/{id}", token: token);
+        (deleted, done["status"]!.GetValue<string>(), done["message"]!.GetValue<string>()).Should().Be((HttpStatusCode.OK, "success", "Role deleted successfully"));
+        await using (var db = api.CreateContext())
+        {
+            (await db.Roles.AnyAsync(r => r.Id == id, Ct)).Should().BeFalse();
+            (await db.RolePermissions.AnyAsync(rp => rp.RoleId == id, Ct)).Should().BeFalse("its permission links go with it");
+        }
+
+        (await api.SendAsync(HttpMethod.Delete, $"/api/dashboard/role/{superRole}", token: token)).Status.Should().Be(HttpStatusCode.NotFound, "the superadmin role stays hidden");
     }
 
     [Fact]
+    [Trait("Category", "Q05")]
     public async Task Bulk_permission_store_saves_rows_one_by_one_and_needs_unique_back_routes()
     {
         var token = await SuperAdminAsync();
         long category;
+        string[] freed = ["about.index", "about.store", "about.show", "about.update", "about.destroy"];
         await using (var db = api.CreateContext())
         {
             category = await db.PermissionCategories.OrderBy(c => c.Id).Select(c => c.Id).FirstAsync(Ct);
+
+            // Q-05 (QC F307): names are the catalog's keys, and the seed holds every key; this class's database frees five.
+            await db.RolePermissions.Where(rp => freed.Contains(db.Permissions.First(p => p.Id == rp.PermissionId).BackRouteName)).ExecuteDeleteAsync(Ct);
+            await db.Permissions.Where(p => freed.Contains(p.BackRouteName)).ExecuteDeleteAsync(Ct);
         }
 
-        var n = Next();
         var (status, _) = await api.PostAsync("/api/dashboard/permission", new JsonObject
         {
             ["permission_category_id"] = category,
-            ["back_route_names"] = new JsonArray("bulk" + n + ".index", "bulk" + n + ".store"),
-            ["front_route_names"] = new JsonArray("bulk" + n, "bulk" + n + "/new"),
+            ["back_route_names"] = new JsonArray("about.index", "about/.POST"),
+            ["front_route_names"] = new JsonArray("about", "about/new"),
             ["titles"] = new JsonArray(new JsonObject { ["ar"] = new JsonObject { ["title"] = "عرض" }, ["en"] = "flat" }, "plain"),
             ["icons"] = new JsonArray(null, "fa-plus"),
             ["is_control_permissions"] = new JsonArray("1", "abc"),
@@ -110,7 +139,8 @@ public sealed class AccessEndpointTests(ClientAuthFixture api) : IClassFixture<C
         status.Should().Be(HttpStatusCode.OK);
         await using (var db = api.CreateContext())
         {
-            var rows = await db.Permissions.Include(p => p.Translations).Where(p => p.BackRouteName.StartsWith("bulk" + n + ".")).OrderBy(p => p.Id).ToListAsync(Ct);
+            var rows = await db.Permissions.Include(p => p.Translations).Where(p => p.BackRouteName == "about.index" || p.BackRouteName == "about.store").OrderBy(p => p.Id).ToListAsync(Ct);
+            rows.Select(p => p.BackRouteName).Should().Equal(["about.index", "about.store"], "the admin form's Laravel-era name about/.POST is saved as the key it meant");
             rows.Select(p => (p.Icon, p.IsControlPermission, p.ShowInSideBar, p.Translations.Count)).Should().Equal((null, true, true, 1), ("fa-plus", false, false, 0));
             rows[0].Translations.Single().Locale.Should().Be("ar", "a scalar locale entry adds no translation");
         }
@@ -118,12 +148,12 @@ public sealed class AccessEndpointTests(ClientAuthFixture api) : IClassFixture<C
         long untitled;
         await using (var db = api.CreateContext())
         {
-            untitled = await db.Permissions.Where(p => p.BackRouteName == "bulk" + n + ".store").Select(p => p.Id).SingleAsync(Ct);
+            untitled = await db.Permissions.Where(p => p.BackRouteName == "about.store").Select(p => p.Id).SingleAsync(Ct);
         }
 
         var titled = new JsonObject
         {
-            ["back_route_name"] = "bulk" + n + ".store",
+            ["back_route_name"] = "about.store",
             ["front_route_name"] = "f",
             ["icon"] = "fa-edit",
             ["show_in_side_bar"] = 1,
@@ -141,7 +171,7 @@ public sealed class AccessEndpointTests(ClientAuthFixture api) : IClassFixture<C
         var (partial, _) = await api.PostAsync("/api/dashboard/permission", new JsonObject
         {
             ["permission_category_id"] = category,
-            ["back_route_names"] = new JsonArray("part" + n + ".a", "part" + n + ".b"),
+            ["back_route_names"] = new JsonArray("about.show", "about/*/.PUT"),
             ["front_route_names"] = new JsonArray("a", "b"),
             ["titles"] = new JsonArray("t", "t"),
             ["icons"] = new JsonArray("i"),
@@ -151,13 +181,13 @@ public sealed class AccessEndpointTests(ClientAuthFixture api) : IClassFixture<C
         partial.Should().Be(HttpStatusCode.InternalServerError, "icons[1] is undefined");
         await using (var db = api.CreateContext())
         {
-            (await db.Permissions.CountAsync(p => p.BackRouteName.StartsWith("part" + n + "."), Ct)).Should().Be(1, "the first row was already saved");
+            (await db.Permissions.CountAsync(p => p.BackRouteName == "about.show" || p.BackRouteName == "about.update", Ct)).Should().Be(1, "the first row was already saved");
         }
 
         var (missingTitle, _) = await api.PostAsync("/api/dashboard/permission", new JsonObject
         {
             ["permission_category_id"] = category,
-            ["back_route_names"] = new JsonArray("miss" + n),
+            ["back_route_names"] = new JsonArray("about/*/.DELETE"),
             ["front_route_names"] = new JsonArray("m"),
             ["titles"] = new JsonArray(new JsonObject { ["en"] = new JsonObject { ["title"] = "x" } }),
             ["icons"] = new JsonArray("i"),
@@ -169,17 +199,18 @@ public sealed class AccessEndpointTests(ClientAuthFixture api) : IClassFixture<C
         var (taken, takenBody) = await api.PostAsync("/api/dashboard/permission", new JsonObject
         {
             ["permission_category_id"] = category,
-            ["back_route_names"] = new JsonArray("bulk" + n + ".index", "dup" + n, "dup" + n),
+            ["back_route_names"] = new JsonArray("about.index", "about/*/.PUT", "about.update"),
             ["front_route_names"] = new JsonArray("x"),
             ["titles"] = new JsonArray("t"),
             ["icons"] = new JsonArray("i"),
             ["show_in_side_bar"] = new JsonArray(0),
         }, token);
-        taken.Should().Be(HttpStatusCode.UnprocessableEntity, "decision 3");
+        taken.Should().Be(HttpStatusCode.UnprocessableEntity, "decision 3: about.index is taken; about/*/.PUT and about.update are the same key twice");
         takenBody["errors"]!.AsObject().Select(e => e.Key).Should().Equal("back_route_names.0", "back_route_names.1", "back_route_names.2");
     }
 
     [Fact]
+    [Trait("Category", "Q05")]
     public async Task Permission_update_keeps_an_unsent_icon_refuses_a_taken_route_and_delete_unlinks_roles()
     {
         var token = await SuperAdminAsync();
@@ -214,8 +245,23 @@ public sealed class AccessEndpointTests(ClientAuthFixture api) : IClassFixture<C
         body["errors"]!.AsObject().Select(e => e.Key).Should().Equal("back_route_name");
         (await api.SendAsync(HttpMethod.Put, "/api/dashboard/permission/999999", Body("x"), token)).Status.Should().Be(HttpStatusCode.NotFound, "binding comes before validation");
 
-        var route = "renamed" + Next() + ".index";
-        (await api.SendAsync(HttpMethod.Put, $"/api/dashboard/permission/{permission}", Body(route), token)).Status.Should().Be(HttpStatusCode.OK);
+        // Q-05 (QC F307): the admin form sends a Laravel-era name; the permission keeps the key it stands for (it used to be
+        // overwritten with the old name and grant nothing).
+        string route;
+        await using (var db = api.CreateContext())
+        {
+            route = await db.Permissions.Where(p => p.Id == permission).Select(p => p.BackRouteName).SingleAsync(Ct);
+        }
+
+        var legacy = route.Split('.') is [var resource, var action] ? resource + action switch
+        {
+            "index" => "/.GET",
+            "store" => "/.POST",
+            "show" => "/*/.GET",
+            "destroy" => "/*/.DELETE",
+            _ => "/*/.PUT",
+        } : route;
+        (await api.SendAsync(HttpMethod.Put, $"/api/dashboard/permission/{permission}", Body(legacy), token)).Status.Should().Be(HttpStatusCode.OK);
         await using (var db = api.CreateContext())
         {
             var stored = await db.Permissions.SingleAsync(p => p.Id == permission, Ct);

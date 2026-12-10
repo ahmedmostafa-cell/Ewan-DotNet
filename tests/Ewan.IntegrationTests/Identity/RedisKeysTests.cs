@@ -34,7 +34,7 @@ public sealed class RedisKeysTests : IAsyncLifetime
         var limiter = new RedisRateLimitStore(_client, keys, TimeProvider.System);
 
         (await revocations.IsRevokedAsync("jti-1", ct)).Should().BeFalse();
-        await revocations.RevokeAsync("jti-1", ct);
+        await revocations.RevokeAsync("jti-1", null, ct);
         (await revocations.IsRevokedAsync("jti-1", ct)).Should().BeTrue();
         (await limiter.HitAsync("k", 60, ct)).Should().Be(1);
         (await limiter.AttemptsAsync("k", ct)).Should().Be(1);

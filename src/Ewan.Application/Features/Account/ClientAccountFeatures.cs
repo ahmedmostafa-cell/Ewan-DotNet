@@ -2,7 +2,9 @@ using System.Globalization;
 using Ewan.Application.Features.Auth;
 using Ewan.Application.Features.Common;
 using Ewan.Application.Identity;
+using Ewan.Application.Localization;
 using Ewan.Application.Persistence;
+using Ewan.Application.SideEffects;
 using Ewan.Application.Storage;
 using Ewan.Application.Validation;
 using Ewan.Domain.Model;
@@ -46,7 +48,7 @@ public sealed record VerifyClientPhone(long UserId, IValidationData Input, strin
 public sealed record DeleteClientAccount(long UserId) : IRequest;
 
 /// <summary>origin/release <c>Api/Client/User/UserController</c> and its FormRequests (S-027).</summary>
-public sealed class ClientAccountHandlers(IAppDb db, LaravelUploads uploads, IPublicDisk disk, TimeProvider clock) :
+public sealed class ClientAccountHandlers(IAppDb db, LaravelUploads uploads, IPublicDisk disk, TimeProvider clock, OtpCodes otp, ISmsSender sms, ISettings settings) :
     IRequestHandler<UpdateClientLocale>,
     IRequestHandler<UpdateDeviceToken>,
     IRequestHandler<ToggleClientNotifications, bool>,
@@ -190,7 +192,8 @@ public sealed class ClientAccountHandlers(IAppDb db, LaravelUploads uploads, IPu
             return false;
         }
 
-        // UpdatePhone::updateOrCreate({phone, phone_code, added_by_id}, {..., code: 1111}) — no SMS is sent.
+        // UpdatePhone::updateOrCreate({phone, phone_code, added_by_id}, {..., code: 1111}). Q-05 (E5): a new code, stored and sent
+        // to the new number when the SMS service is enabled (Laravel stored 1111 and sent nothing).
         var pending = await db.PhoneChangeRequests.FirstOrDefaultAsync(r => r.Phone == phone && r.PhoneCode == phoneCode && r.UserId == request.UserId, cancellationToken)
             .ConfigureAwait(false);
         if (pending is null)
@@ -198,8 +201,14 @@ public sealed class ClientAccountHandlers(IAppDb db, LaravelUploads uploads, IPu
             db.PhoneChangeRequests.Add(pending = new PhoneChangeRequest { UserId = request.UserId, Phone = phone, PhoneCode = phoneCode });
         }
 
-        pending.Code = "1111";
+        pending.Code = otp.Next().ToString(CultureInfo.InvariantCulture);
         await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+        if (Equals(await settings.GetAsync("use_sms_service", "", cancellationToken).ConfigureAwait(false), "enable"))
+        {
+            var text = LaravelTranslator.Default.Get("api.auth.verified_code_is", request.Locale, new Dictionary<string, string> { ["code"] = pending.Code });
+            await sms.SendAsync(phone, text, cancellationToken).ConfigureAwait(false);
+        }
+
         return true;
     }
 

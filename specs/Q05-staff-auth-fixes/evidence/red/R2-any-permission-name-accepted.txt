@@ -1,0 +1,51 @@
+# Red demo R2-any-permission-name-accepted: src/Ewan.Application/Authorization/PermissionNames.cs
+# mutation: 'if (name is null || keys.Contains(name))' -> 'if (name is null || name.Length > 0)'
+@@ -20,7 +20,7 @@
+     {
+         ArgumentNullException.ThrowIfNull(catalog);
+         var keys = catalog.Keys;
+-        if (name is null || keys.Contains(name))
++        if (name is null || name.Length > 0)
+         {
+             return name;
+         }
+## tests/Ewan.UnitTests (Category=Q05)
+failed Ewan.UnitTests.Identity.StaffAuthFixesUnitTests.Legacy_names_resolve_to_the_key_they_meant_and_others_to_nothing(name: "countries/.POST", key: "countries.store") (164ms)
+  Expected PermissionNames.Resolve(name, DashboardPermissionCatalog.Default) to be the same string, but they differ at index 9:
+failed Ewan.UnitTests.Identity.StaffAuthFixesUnitTests.Legacy_names_resolve_to_the_key_they_meant_and_others_to_nothing(name: "bulk1.index", key: null) (10ms)
+  Expected PermissionNames.Resolve(name, DashboardPermissionCatalog.Default) to be <null>, but found "bulk1.index".
+failed Ewan.UnitTests.Identity.StaffAuthFixesUnitTests.Legacy_names_resolve_to_the_key_they_meant_and_others_to_nothing(name: "countries/*/.GET", key: "countries.show") (3ms)
+  Expected PermissionNames.Resolve(name, DashboardPermissionCatalog.Default) to be the same string, but they differ at index 9:
+failed Ewan.UnitTests.Identity.StaffAuthFixesUnitTests.Legacy_names_resolve_to_the_key_they_meant_and_others_to_nothing(name: "cashout-requests/*/accept/.POST", key: "withdrawals.update") (0ms)
+  Expected PermissionNames.Resolve(name, DashboardPermissionCatalog.Default) to be the same string, but they differ at index 0:
+failed Ewan.UnitTests.Identity.StaffAuthFixesUnitTests.Legacy_names_resolve_to_the_key_they_meant_and_others_to_nothing(name: "settings/*/.DELETE", key: null) (0ms)
+  Expected PermissionNames.Resolve(name, DashboardPermissionCatalog.Default) to be <null>, but found "settings/*/.DELETE".
+failed Ewan.UnitTests.Identity.StaffAuthFixesUnitTests.Legacy_names_resolve_to_the_key_they_meant_and_others_to_nothing(name: "nothing/.GET", key: null) (0ms)
+  Expected PermissionNames.Resolve(name, DashboardPermissionCatalog.Default) to be <null>, but found "nothing/.GET".
+failed Ewan.UnitTests.Identity.StaffAuthFixesUnitTests.Legacy_names_resolve_to_the_key_they_meant_and_others_to_nothing(name: "cashout_requests/.GET", key: "withdrawals.index") (0ms)
+  Expected PermissionNames.Resolve(name, DashboardPermissionCatalog.Default) to be the same string, but they differ at index 0:
+failed Ewan.UnitTests.Identity.StaffAuthFixesUnitTests.Legacy_names_resolve_to_the_key_they_meant_and_others_to_nothing(name: "settings/*/.PUT", key: "settings.store") (0ms)
+  Expected PermissionNames.Resolve(name, DashboardPermissionCatalog.Default) to be the same string, but they differ at index 8:
+failed Ewan.UnitTests.Identity.StaffAuthFixesUnitTests.Legacy_names_resolve_to_the_key_they_meant_and_others_to_nothing(name: "countries/*/.DELETE", key: "countries.destroy") (0ms)
+  Expected PermissionNames.Resolve(name, DashboardPermissionCatalog.Default) to be the same string, but they differ at index 9:
+failed Ewan.UnitTests.Identity.StaffAuthFixesUnitTests.Legacy_names_resolve_to_the_key_they_meant_and_others_to_nothing(name: "countries/*/.PATCH", key: "countries.update") (0ms)
+  Expected PermissionNames.Resolve(name, DashboardPermissionCatalog.Default) to be the same string, but they differ at index 9:
+failed Ewan.UnitTests.Identity.StaffAuthFixesUnitTests.Legacy_names_resolve_to_the_key_they_meant_and_others_to_nothing(name: "COUNTRIES/.GET", key: null) (0ms)
+  Expected PermissionNames.Resolve(name, DashboardPermissionCatalog.Default) to be <null>, but found "COUNTRIES/.GET".
+failed Ewan.UnitTests.Identity.StaffAuthFixesUnitTests.Legacy_names_resolve_to_the_key_they_meant_and_others_to_nothing(name: "countries/.GET", key: "countries.index") (0ms)
+  Expected PermissionNames.Resolve(name, DashboardPermissionCatalog.Default) to be the same string, but they differ at index 9:
+failed Ewan.UnitTests.Identity.StaffAuthFixesUnitTests.Legacy_names_resolve_to_the_key_they_meant_and_others_to_nothing(name: "countries/*/.PUT", key: "countries.update") (0ms)
+  Expected PermissionNames.Resolve(name, DashboardPermissionCatalog.Default) to be the same string, but they differ at index 9:
+  total: 19
+  failed: 13
+  succeeded: 6
+  skipped: 0
+## tests/Ewan.IntegrationTests (Category=Q05)
+failed Ewan.IntegrationTests.Staff.AccessEndpointTests.Bulk_permission_store_saves_rows_one_by_one_and_needs_unique_back_routes (363ms)
+  Expected rows.Select(p => p.BackRouteName) to be equal to {"about.index", "about.store"} because the admin form's Laravel-era name about/.POST is saved as the key it meant, but {"about.index"} contains 1 item(s) less.
+failed Ewan.IntegrationTests.Staff.AccessEndpointTests.Permission_update_keeps_an_unsent_icon_refuses_a_taken_route_and_delete_unlinks_roles (252ms)
+  Expected (stored.BackRouteName, stored.Icon, stored.ShowInSideBar, stored.IsControlPermission) to be equal to
+  total: 14
+  failed: 2
+  succeeded: 12
+  skipped: 0

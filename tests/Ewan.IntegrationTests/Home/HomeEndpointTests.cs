@@ -188,7 +188,7 @@ public sealed class HomeEndpointTests(ClientAuthFixture api) : IClassFixture<Cli
         }
 
         var (status, _) = await api.SendAsync(HttpMethod.Get, "/api/dashboard/statistics", token: await LoginAsync("client", phone));
-        status.Should().Be(HttpStatusCode.Forbidden);
+        status.Should().Be(HttpStatusCode.Unauthorized, "Q-05 (F305): an account the dashboard does not serve is told it is signed out");
     }
 
     [Fact]

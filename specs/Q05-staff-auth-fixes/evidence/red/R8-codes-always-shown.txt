@@ -1,0 +1,23 @@
+# Red demo R8-codes-always-shown: src/Ewan.Application/Identity/OtpCodes.cs
+# mutation: 'options.ExposeCodes ? code : null' -> 'options.ExposeCodes || true ? code : null'
+@@ -24,5 +24,5 @@
+     public long Next() => options.FixedCode ?? RandomNumberGenerator.GetInt32(1111, 10000);
+ 
+     /// <summary>What an answer prints for <paramref name="code"/>: the code when exposure is on, otherwise null.</summary>
+-    public object? Shown(object? code) => options.ExposeCodes ? code : null;
++    public object? Shown(object? code) => options.ExposeCodes || true ? code : null;
+ }
+## tests/Ewan.UnitTests (Category=Q05)
+failed Ewan.UnitTests.Identity.StaffAuthFixesUnitTests.Codes_are_random_in_laravels_range_unless_fixed_and_shown_only_when_exposed (190ms)
+  Expected random.Shown(4321L) to be <null>, but found 4321L.
+  total: 19
+  failed: 1
+  succeeded: 18
+  skipped: 0
+## tests/Ewan.IntegrationTests (Category=Q05)
+failed Ewan.IntegrationTests.Staff.StaffAuthFixesTests.E5_codes_are_random_and_never_shown_when_exposure_is_off (1s 889ms)
+  Expected body["dev_message"] to be <null> because Laravel answered every code in the response, but found 5064.
+  total: 14
+  failed: 1
+  succeeded: 13
+  skipped: 0

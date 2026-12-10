@@ -1,0 +1,18 @@
+# Red demo R3-roles-never-delete: src/Ewan.Application/Features/Staff/AccessFeatures.cs
+# mutation: 'if (await db.Users.IgnoreQueryFilters().AnyAsync(u => u.RoleId == roleId, cancellationToken).ConfigureAwait(false))' -> 'if (roleId > 0 || await db.Users.IgnoreQueryFilters().AnyAsync(u => u.RoleId == roleId, cancellationToken).ConfigureAwait(false))'
+@@ -151,7 +151,7 @@
+         ArgumentNullException.ThrowIfNull(request);
+         var role = await RoleAsync(request.Id, cancellationToken).ConfigureAwait(false);
+         var roleId = role.Id;
+-        if (await db.Users.IgnoreQueryFilters().AnyAsync(u => u.RoleId == roleId, cancellationToken).ConfigureAwait(false))
++        if (roleId > 0 || await db.Users.IgnoreQueryFilters().AnyAsync(u => u.RoleId == roleId, cancellationToken).ConfigureAwait(false))
+         {
+             return false;
+         }
+## tests/Ewan.IntegrationTests (Category=Q05)
+failed Ewan.IntegrationTests.Staff.AccessEndpointTests.Role_routes_hide_the_superadmin_role_link_permissions_once_and_delete_only_unused_roles (2s 304ms)
+  Expected (deleted, done["status"]!.GetValue<string>(), done["message"]!.GetValue<string>()) to be equal to
+  total: 14
+  failed: 1
+  succeeded: 13
+  skipped: 0

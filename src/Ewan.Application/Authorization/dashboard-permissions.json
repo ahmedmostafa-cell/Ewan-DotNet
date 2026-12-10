@@ -555,7 +555,7 @@
  {
   "method": "POST",
   "uri": "/api/dashboard/logout",
-  "access": "staff",
+  "access": "authenticated",
   "key": null,
   "action": "Auth/AuthController@logout"
  },

@@ -23,7 +23,7 @@ public static class StaffEndpoints
         routes.MapDashboard().MapPost("/api/dashboard/login", Login);
 
         var dashboard = routes.MapDashboard().RequireLaravelAuth();
-        dashboard.MapPost("/api/dashboard/logout", Logout);
+        dashboard.MapPost("/api/dashboard/logout", Logout).AllowRefusedAccount();
         dashboard.MapGet("/api/dashboard/profile", Profile);
         dashboard.MapPost("/api/dashboard/update_profile", UpdateProfile);
         dashboard.MapPost("/api/dashboard/change_password", ChangePassword);

@@ -67,10 +67,17 @@ public static class AccessEndpoints
         return Done(role is null ? "dashboard/admin.role.created" : "dashboard/admin.role.updated", locale);
     }
 
-    /// <summary>Always refused: 422 with <c>"status":"success"</c> (Laravel's always-truthy users check).</summary>
+    /// <summary>
+    /// Q-05 (QC F309): an unused role is deleted (200, the role messages); a role an account holds keeps Laravel's refusal, 422
+    /// with <c>"status":"success"</c>.
+    /// </summary>
     private static async Task<IResult> RoleDestroy(string role, HttpContext http, IMediator mediator, RequestLocale locale)
     {
-        await mediator.Send(new RefuseRoleDelete(role), http.RequestAborted);
+        if (await mediator.Send(new DeleteRole(role), http.RequestAborted))
+        {
+            return Done("dashboard/admin.role.deleted", locale);
+        }
+
         return new PhpJsonResult(Php.Obj(("status", "success"), ("data", null), ("message", T("dashboard/admin.role.has_users", locale))), StatusCodes.Status422UnprocessableEntity);
     }
 

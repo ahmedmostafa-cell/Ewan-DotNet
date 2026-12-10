@@ -686,8 +686,8 @@ public sealed class DashboardProductEndpointTests(ClientAuthFixture api) : IClas
         oldFiles.Should().HaveCount(2);
 
         // Laravel's V2 dashboard asked only for a token, so a provider could edit any product (decision 9: the V1 permissions).
-        (await api.SendAsync(HttpMethod.Put, $"{P2}/{original}", new JsonObject { ["provider_id"] = owner.Id }, providerToken)).Status.Should().Be(HttpStatusCode.Forbidden);
-        (await api.SendAsync(HttpMethod.Get, P2, token: providerToken)).Status.Should().Be(HttpStatusCode.Forbidden);
+        (await api.SendAsync(HttpMethod.Put, $"{P2}/{original}", new JsonObject { ["provider_id"] = owner.Id }, providerToken)).Status.Should().Be(HttpStatusCode.Unauthorized, "Q-05 (F305): an account the dashboard does not serve is told it is signed out");
+        (await api.SendAsync(HttpMethod.Get, P2, token: providerToken)).Status.Should().Be(HttpStatusCode.Unauthorized, "Q-05 (F305): an account the dashboard does not serve is told it is signed out");
         (await api.SendAsync(HttpMethod.Get, P2)).Status.Should().Be(HttpStatusCode.Unauthorized);
         (status, body) = await api.SendAsync(HttpMethod.Put, $"{P2}/{original}", new JsonObject { ["provider_id"] = owner.Id, ["ordering"] = 9 }, token);
         (status, body["messages"]!.GetValue<string>()).Should().Be((HttpStatusCode.UnprocessableEntity, "Cannot edit verified product that has children"));
@@ -867,7 +867,7 @@ public sealed class DashboardProductEndpointTests(ClientAuthFixture api) : IClas
         body["data"]!["product"]!["parent"]!["media"]!.AsArray().Should().HaveCount(2);
         (await api.SendAsync(HttpMethod.Get, $"{Verification}/products/999999999", token: token)).Status.Should().Be(HttpStatusCode.NotFound);
         (await api.SendAsync(HttpMethod.Get, $"{Verification}/products/{original}", token: await ProviderTokenAsync(owner))).Status
-            .Should().Be(HttpStatusCode.Forbidden, "decision 9 of S-037: products.show");
+            .Should().Be(HttpStatusCode.Unauthorized, "decision 9 of S-037: products.show");
     }
 
     [Fact]

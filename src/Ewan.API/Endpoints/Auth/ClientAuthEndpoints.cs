@@ -1,3 +1,5 @@
+using Microsoft.Extensions.DependencyInjection;
+using Ewan.Application.Identity;
 using Ewan.API.Compat.Auth;
 using Ewan.API.Compat.Input;
 using Ewan.API.Compat.Output;
@@ -36,7 +38,7 @@ public static class ClientAuthEndpoints
     {
         var code = await mediator.Send(new RegisterClient(Input(http), locale.Value), http.RequestAborted);
         return code is { } value
-            ? Json(("status", "success"), ("data", null), ("message", T("api.auth.success_sign_up", locale)), ("dev_message", value))
+            ? Json(("status", "success"), ("data", null), ("message", T("api.auth.success_sign_up", locale)), ("dev_message", Shown(http, value)))
             : Json(422, ("status", "fail"), ("data", null), ("message", T("api.auth.not_registered_try_again", locale)));
     }
 
@@ -44,7 +46,7 @@ public static class ClientAuthEndpoints
     {
         var (ok, devMessage) = await mediator.Send(new EditClientNumber(Input(http), locale.Value), http.RequestAborted);
         return ok
-            ? Json(("status", "success"), ("data", null), ("message", T("api.auth.change_number_successfully", locale)), ("dev_message", devMessage))
+            ? Json(("status", "success"), ("data", null), ("message", T("api.auth.change_number_successfully", locale)), ("dev_message", Shown(http, devMessage)))
             : Json(422, ("status", "fail"), ("data", null), ("message", T("api.auth.not_registered_try_again", locale)));
     }
 
@@ -59,7 +61,7 @@ public static class ClientAuthEndpoints
     {
         var (ok, devMessage) = await mediator.Send(new ResendClientCode(Input(http), locale.Value), http.RequestAborted);
         return ok
-            ? Json(("status", "success"), ("message", T("api.auth.sent_code_successfully", locale)), ("data", null), ("dev_message", devMessage))
+            ? Json(("status", "success"), ("message", T("api.auth.sent_code_successfully", locale)), ("data", null), ("dev_message", Shown(http, devMessage)))
             : Json(422, ("status", "fail"), ("message", T("api.messages.something_went_wrong_please_try_again", locale)), ("data", null));
     }
 
@@ -75,7 +77,7 @@ public static class ClientAuthEndpoints
                 return Json(403, ("status", "fail"), ("data", null), ("message", T("api.auth.failed", locale)), ("is_active", user!.IsActive), ("is_ban", user.IsBanned));
             case LoginResult.NotVerified:
                 return Json(403, ("status", "fail"), ("data", null), ("message", T("api.auth.account_is_not_activated", locale)), ("is_active", user!.IsActive),
-                    ("is_ban", user.IsBanned), ("is_verify", false), ("dev_message", outcome.Code));
+                    ("is_ban", user.IsBanned), ("is_verify", false), ("dev_message", Shown(http, outcome.Code)));
             case LoginResult.Refused:
                 return AccountStandingAnswer.For(outcome.Refusal!.Value, user!, locale.Value);
             default:
@@ -88,7 +90,7 @@ public static class ClientAuthEndpoints
     {
         var code = await mediator.Send(new ForgotClientPassword(Input(http), locale.Value), http.RequestAborted);
         return code is { } value
-            ? Json(("status", "success"), ("message", T("api.auth.sent_code_successfully", locale)), ("data", Php.Obj(("code", value))))
+            ? Json(("status", "success"), ("message", T("api.auth.sent_code_successfully", locale)), ("data", Php.Obj(("code", Shown(http, value)))))
             : Json(422, ("status", "fail"), ("message", T("api.messages.something_went_wrong_please_try_again", locale)), ("data", null));
     }
 
@@ -167,4 +169,7 @@ public static class ClientAuthEndpoints
     private static PhpJsonResult Json(params (string Key, object? Value)[] fields) => new(Php.Obj(fields));
 
     private static PhpJsonResult Json(int status, params (string Key, object? Value)[] fields) => new(Php.Obj(fields), status);
+
+    /// <summary>Q-05 (E5): a code is printed only when <c>Otp:ExposeCodes</c> is on (the key stays, null otherwise).</summary>
+    private static object? Shown(HttpContext http, object? code) => http.RequestServices.GetRequiredService<OtpCodes>().Shown(code);
 }

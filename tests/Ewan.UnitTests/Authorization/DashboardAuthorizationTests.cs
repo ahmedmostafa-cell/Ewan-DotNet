@@ -51,7 +51,7 @@ public sealed partial class DashboardAuthorizationTests
 
     [Theory]
     [InlineData("POST", "/api/dashboard/login", DashboardAccess.Anonymous)]
-    [InlineData("POST", "/api/dashboard/logout", DashboardAccess.Staff)]
+    [InlineData("POST", "/api/dashboard/logout", DashboardAccess.Authenticated)]
     [InlineData("GET", "/api/dashboard/profile", DashboardAccess.Staff)]
     [InlineData("GET", "/api/dashboard/get_my_permissions", DashboardAccess.Staff)]
     [InlineData("GET", "/api/dashboard/statistics", DashboardAccess.Staff)]
@@ -110,6 +110,11 @@ public sealed partial class DashboardAuthorizationTests
         PermissionRules.Allows(Staff("superadmin") with { IsBanned = true }, profile).Should().BeFalse();
         PermissionRules.Allows(null, profile).Should().BeFalse();
         PermissionRules.Allows(null, login).Should().BeTrue();
+
+        // Q-05 (QC F305): any valid token signs out, whatever the account.
+        var logout = Catalog.Find("POST", "/api/dashboard/logout")!;
+        PermissionRules.Allows(Staff("superadmin") with { AccountType = "client" }, logout).Should().BeTrue();
+        PermissionRules.Allows(Staff("admin") with { IsActive = false }, logout).Should().BeTrue();
     }
 
     [Fact]
@@ -121,16 +126,26 @@ public sealed partial class DashboardAuthorizationTests
         Func<CancellationToken, Task<ulong>> user(ulong id) => _ => { asked++; return Task.FromResult(id); };
         var ct = CancellationToken.None;
 
+        directory[9] = Staff("admin", "orders.index") with { AccountType = "client" };
+        directory[10] = Staff("admin", "orders.index") with { IsActive = false };
         await gate.CheckAsync("POST", "/api/dashboard/login", user(7), ct);
         asked.Should().Be(0, "login is anonymous");
         await gate.CheckAsync("GET", "/api/dashboard/orders", user(7), ct);
         await gate.CheckAsync("GET", "/api/dashboard/role", user(8), ct);
         await Refused(() => gate.CheckAsync("GET", "/api/dashboard/role", user(7), ct));
-        await Refused(() => gate.CheckAsync("GET", "/api/dashboard/orders", user(99), ct));
+
+        // Q-05 (QC F305): an account the dashboard does not serve is signed out (401); logout takes any token.
+        await SignedOut(() => gate.CheckAsync("GET", "/api/dashboard/orders", user(99), ct));
+        await SignedOut(() => gate.CheckAsync("GET", "/api/dashboard/orders", user(9), ct));
+        await SignedOut(() => gate.CheckAsync("GET", "/api/dashboard/profile", user(10), ct));
+        await gate.CheckAsync("POST", "/api/dashboard/logout", user(9), ct);
+        await gate.CheckAsync("POST", "/api/dashboard/logout", user(99), ct);
         await Refused(() => gate.CheckAsync("GET", "/api/dashboard/not_in_catalog", user(8), ct));
         await Refused(() => gate.CheckAsync("GET", null, user(8), ct));
         await FluentActions.Awaiting(() => gate.CheckAsync("GET", "/api/dashboard/orders", null!, ct)).Should().ThrowAsync<ArgumentNullException>();
     }
+
+    private static async Task SignedOut(Func<Task> act) => await act.Should().ThrowAsync<UnauthenticatedException>();
 
     private static async Task Refused(Func<Task> act) =>
         (await act.Should().ThrowAsync<HttpStatusException>()).Which.StatusCode.Should().Be(403);
