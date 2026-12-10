@@ -1,0 +1,12 @@
+{
+  "name": "ewan-e2e",
+  "private": true,
+  "description": "Browser end-to-end checks of the Vue Admin and Vue Provider portals against the .NET API",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1"
+  }
+}

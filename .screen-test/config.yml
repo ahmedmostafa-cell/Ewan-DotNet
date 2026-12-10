@@ -1,0 +1,32 @@
+# screen-test config — Ewan. The front ends live in their own repositories and stay untouched:
+# specs and reports are kept in this (.NET) repository.
+frontend:
+  apps:
+    - name: admin
+      dir: D:/Ewan-Vue-Admin/Ewan-Vue-Admin      # feature/ui-unified-shell
+      stack: vue
+      base_url_env: EWAN_ADMIN_URL               # default http://127.0.0.1:5173
+    - name: provider
+      dir: D:/Ewan-Vue-Provider/Ewan-Vue-Provider
+      stack: vue
+      base_url_env: EWAN_PROVIDER_URL            # default http://127.0.0.1:5174
+backend:
+  dir: .
+  stack: dotnet
+  base_url_env: EWAN_API_URL                     # default http://127.0.0.1:8000
+stories:
+  dir: specs
+  format: speckit
+e2e:
+  engine: playwright-test                        # @playwright/test runner in e2e/ (Playwright MCP not required)
+  dir: e2e
+auth:
+  password_env: EWAN_QC_PASSWORD                 # the seeded demo password; never written to disk
+  roles: [superadmin, accountant, provider1]
+rbac:
+  least_privilege_role: accountant
+output:
+  fe_dir: docs/qc/e2e
+  be_dir: docs/qc/e2e
+git:
+  branch_per_run: true
