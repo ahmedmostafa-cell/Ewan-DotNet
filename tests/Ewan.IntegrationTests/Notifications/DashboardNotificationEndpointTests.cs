@@ -252,7 +252,7 @@ public sealed class DashboardNotificationEndpointTests(ClientAuthFixture api) : 
 
         var (status, _) = await api.PostAsync("/api/dashboard/notifications", new JsonObject { ["type"] = "all", ["title"] = "Hello", ["body"] = "Hello all" }, client);
 
-        status.Should().Be(HttpStatusCode.Forbidden);
+        status.Should().Be(HttpStatusCode.Unauthorized, "Q-05 (F305): an account the dashboard does not serve is told it is signed out");
         (await CountNotificationsAsync()).Should().Be(before);
     }
 

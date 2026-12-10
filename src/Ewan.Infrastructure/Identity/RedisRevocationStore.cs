@@ -16,7 +16,7 @@ public sealed class RedisKeys
     public static string Throttle(string key) => "ewan:throttle:" + key;
 }
 
-/// <summary>A revocation is the key <c>ewan:jwt:revoked:{jti}</c> (value 1, no expiry — Ewan's tokens never expire).</summary>
+/// <summary>A revocation is the key <c>ewan:jwt:revoked:{jti}</c> (value 1), expiring when the token does (Q-05, E7).</summary>
 public sealed class RedisRevocationStore(IConnectionMultiplexer redis, RedisKeys keys) : IRevocationStore
 {
     public Task<bool> IsRevokedAsync(string jti, CancellationToken cancellationToken)
@@ -25,9 +25,16 @@ public sealed class RedisRevocationStore(IConnectionMultiplexer redis, RedisKeys
         return redis.GetDatabase(keys.Database).KeyExistsAsync(RedisKeys.Revoked(jti));
     }
 
-    public Task RevokeAsync(string jti, CancellationToken cancellationToken)
+    public Task RevokeAsync(string jti, DateTimeOffset? until, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(jti);
-        return redis.GetDatabase(keys.Database).StringSetAsync(RedisKeys.Revoked(jti), 1);
+        var database = redis.GetDatabase(keys.Database);
+        if (until is not { } end)
+        {
+            return database.StringSetAsync(RedisKeys.Revoked(jti), 1);
+        }
+
+        var left = end - DateTimeOffset.UtcNow;
+        return database.StringSetAsync(RedisKeys.Revoked(jti), 1, left > TimeSpan.Zero ? left : TimeSpan.FromSeconds(1));
     }
 }

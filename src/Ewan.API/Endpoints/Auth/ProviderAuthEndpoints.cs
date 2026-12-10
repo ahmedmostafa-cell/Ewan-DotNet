@@ -7,11 +7,13 @@ using Ewan.API.Endpoints.Countries;
 using Ewan.API.Endpoints.Products;
 using Ewan.Application.Features.Auth;
 using Ewan.Application.Features.Categories;
+using Ewan.Application.Identity;
 using Ewan.Application.Localization;
 using Ewan.Application.Storage;
 using Ewan.Application.Validation;
 using Ewan.Domain.Model;
 using Mediator;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Ewan.API.Endpoints.Auth;
 
@@ -38,13 +40,13 @@ public static class ProviderAuthEndpoints
     private static async Task<IResult> Register(HttpContext http, IMediator mediator, RequestLocale locale)
     {
         var code = await mediator.Send(new RegisterProvider(Input(http), locale.Value), http.RequestAborted);
-        return Json(("status", "success"), ("data", null), ("message", T("api.auth.success_sign_up", locale)), ("dev_message", code));
+        return Json(("status", "success"), ("data", null), ("message", T("api.auth.success_sign_up", locale)), ("dev_message", Shown(http, code)));
     }
 
     private static async Task<IResult> EditNumber(HttpContext http, IMediator mediator, RequestLocale locale)
     {
         var devMessage = await mediator.Send(new EditProviderNumber(Input(http), locale.Value), http.RequestAborted);
-        return Json(("status", "success"), ("data", null), ("message", T("api.auth.change_number_successfully", locale)), ("dev_message", devMessage));
+        return Json(("status", "success"), ("data", null), ("message", T("api.auth.change_number_successfully", locale)), ("dev_message", Shown(http, devMessage)));
     }
 
     private static async Task<IResult> Verify(HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk)
@@ -59,7 +61,7 @@ public static class ProviderAuthEndpoints
     private static async Task<IResult> ResendCode(HttpContext http, IMediator mediator, RequestLocale locale)
     {
         var devMessage = await mediator.Send(new ResendProviderCode(Input(http), locale.Value), http.RequestAborted);
-        return Json(("status", "success"), ("message", T("api.auth.sent_code_successfully", locale)), ("data", null), ("dev_message", devMessage));
+        return Json(("status", "success"), ("message", T("api.auth.sent_code_successfully", locale)), ("data", null), ("dev_message", Shown(http, devMessage)));
     }
 
     private static async Task<IResult> SecondStep(HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk)
@@ -80,7 +82,7 @@ public static class ProviderAuthEndpoints
                 return Json(402, ("status", "fail"), ("data", null), ("message", T("api.auth.failed", locale)));
             case ProviderLoginResult.NotVerified:
                 return Json(403, ("status", "fail"), ("data", null), ("message", T("api.auth.account_is_not_activated", locale)), ("is_active", user!.IsActive),
-                    ("is_ban", user.IsBanned), ("is_verify", false), ("dev_message", outcome.Code));
+                    ("is_ban", user.IsBanned), ("is_verify", false), ("dev_message", Shown(http, outcome.Code)));
             case ProviderLoginResult.Incomplete:
                 // The session stays logged in: the token is what the app sends to second_step_for_register.
                 return Json(403, ("status", "fail"), ("data", null), ("message", T("api.auth.complete_your_register", locale)), ("is_active", user!.IsActive),
@@ -101,7 +103,7 @@ public static class ProviderAuthEndpoints
     private static async Task<IResult> ForgotPassword(HttpContext http, IMediator mediator, RequestLocale locale)
     {
         var code = await mediator.Send(new ForgotProviderPassword(Input(http), locale.Value), http.RequestAborted);
-        return Json(("status", "success"), ("message", T("api.auth.sent_code_successfully", locale)), ("data", Php.Obj(("code", code))));
+        return Json(("status", "success"), ("message", T("api.auth.sent_code_successfully", locale)), ("data", Php.Obj(("code", Shown(http, code)))));
     }
 
     private static async Task<IResult> CheckCode(HttpContext http, IMediator mediator, RequestLocale locale)
@@ -201,4 +203,7 @@ public static class ProviderAuthEndpoints
     private static PhpJsonResult Json(params (string Key, object? Value)[] fields) => new(Php.Obj(fields));
 
     private static PhpJsonResult Json(int status, params (string Key, object? Value)[] fields) => new(Php.Obj(fields), status);
+
+    /// <summary>Q-05 (E5): a code is printed only when <c>Otp:ExposeCodes</c> is on (the key stays, null otherwise).</summary>
+    private static object? Shown(HttpContext http, object? code) => http.RequestServices.GetRequiredService<OtpCodes>().Shown(code);
 }

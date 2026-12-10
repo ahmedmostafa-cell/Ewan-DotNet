@@ -167,7 +167,7 @@ public sealed class ClientAuthFixture : IAsyncLifetime
 
         public Task<bool> IsRevokedAsync(string jti, CancellationToken cancellationToken) => Task.FromResult(_revoked.ContainsKey(jti));
 
-        public Task RevokeAsync(string jti, CancellationToken cancellationToken)
+        public Task RevokeAsync(string jti, DateTimeOffset? until, CancellationToken cancellationToken)
         {
             _revoked[jti] = true;
             return Task.CompletedTask;

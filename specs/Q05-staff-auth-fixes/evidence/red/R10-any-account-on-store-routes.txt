@@ -1,0 +1,20 @@
+# Red demo R10-any-account-on-store-routes: src/Ewan.API/Compat/Auth/LaravelAuth.cs
+# mutation: 'IsStoreRoute(endpoint))' -> 'IsStoreRoute(null))'
+@@ -122,7 +122,7 @@
+         var user = await auth.RequireUserAsync(context.HttpContext.RequestAborted).ConfigureAwait(false);
+         var endpoint = context.HttpContext.GetEndpoint();
+         var signsOut = endpoint?.Metadata.GetMetadata<AllowsRefusedAccountMetadata>() is not null;
+-        if (!signsOut && user.AccountType != AccountTypes.Provider && IsStoreRoute(endpoint))
++        if (!signsOut && user.AccountType != AccountTypes.Provider && IsStoreRoute(null))
+         {
+             return new PhpJsonResult(Php.Obj(("status", "fail"), ("message", LaravelTranslator.Default.Get("api.auth.provider_account_required", locale.Value)), ("data", null)),
+                 StatusCodes.Status401Unauthorized);
+## tests/Ewan.IntegrationTests (Category=Q05)
+failed Ewan.IntegrationTests.Auth.ProviderAccessTests.A_client_account_is_refused_by_the_provider_portal_and_cannot_open_a_store (3s 099ms)
+  Expected status to be HttpStatusCode.Unauthorized {value: 401} because {"status":"success","data":{"id":40,"full_name":"Q02 513000101","email":"q02-513000101@ewan.test","phone_code":"966","phone":"513000101","avatar":"http://ewan.test/dashboardAssets/images/backgrounds/avatar.jpg","country":{"id":1,"name":"Saudi Arabia","nationality":"Saudi","phone_code":"966","flag":"http://ewan.test/dashboardAss
+failed Ewan.IntegrationTests.Staff.StaffAuthFixesTests.Q02_N1_a_client_token_is_refused_by_every_store_route_but_may_log_out (268ms)
+  Expected (status, body["message"]!.GetValue<string>()) to be equal to
+  total: 14
+  failed: 2
+  succeeded: 12
+  skipped: 0

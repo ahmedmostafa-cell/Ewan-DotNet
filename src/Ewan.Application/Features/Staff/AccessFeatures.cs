@@ -26,8 +26,11 @@ public sealed record FindRole(string Id) : IRequest<StaffRoleView>;
 /// <summary>Store (<see cref="Id"/> null) or update (validated first, then findOrFail).</summary>
 public sealed record SaveRole(string? Id, IValidationData Input, string Locale) : IRequest<bool>;
 
-/// <summary><c>RoleController@destroy</c>: Laravel never deletes (<c>if ($role-&gt;users)</c> is always truthy).</summary>
-public sealed record RefuseRoleDelete(string Id) : IRequest<bool>;
+/// <summary>
+/// <c>RoleController@destroy</c>: Laravel never deleted (<c>if ($role-&gt;users)</c> is always truthy). Q-05 (QC F309): a role is
+/// refused only while an account holds it; otherwise it is deleted with its permission links and names. True when deleted.
+/// </summary>
+public sealed record DeleteRole(string Id) : IRequest<bool>;
 
 /// <summary>A permission category with its permissions (<c>PermissionsByCategoryResource</c>).</summary>
 public sealed record PermissionGroupView(long Id, string? Key, string? Icon, DateTime CreatedAt, IReadOnlyDictionary<string, string> Names,
@@ -65,7 +68,7 @@ public sealed class AccessHandlers(IAppDb db) :
     IRequestHandler<AllRoles, IReadOnlyList<StaffRoleView>>,
     IRequestHandler<FindRole, StaffRoleView>,
     IRequestHandler<SaveRole, bool>,
-    IRequestHandler<RefuseRoleDelete, bool>,
+    IRequestHandler<DeleteRole, bool>,
     IRequestHandler<PermissionGroupPageQuery, PermissionGroupPage>,
     IRequestHandler<AllPermissions, IReadOnlyList<StaffPermissionView>>,
     IRequestHandler<FindPermissionRow, StaffPermissionView>,
@@ -143,10 +146,18 @@ public sealed class AccessHandlers(IAppDb db) :
         return true;
     }
 
-    public async ValueTask<bool> Handle(RefuseRoleDelete request, CancellationToken cancellationToken)
+    public async ValueTask<bool> Handle(DeleteRole request, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
-        await RoleAsync(request.Id, cancellationToken).ConfigureAwait(false);
+        var role = await RoleAsync(request.Id, cancellationToken).ConfigureAwait(false);
+        var roleId = role.Id;
+        if (await db.Users.IgnoreQueryFilters().AnyAsync(u => u.RoleId == roleId, cancellationToken).ConfigureAwait(false))
+        {
+            return false;
+        }
+
+        db.Roles.Remove(role);
+        await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
         return true;
     }
 
@@ -184,21 +195,23 @@ public sealed class AccessHandlers(IAppDb db) :
         var input = request.Input;
 
         // S-031 decision 3: the gate maps each route to one permission, so a back route name is unique (Laravel had no rule).
-        var sent = input.Expand("back_route_names.*").Select(k => PhpInput.Text(input.Value(k))).ToList();
+        // Q-05 (QC F307): a name is saved as the catalog key it stands for (Laravel-era names translated); one that names no
+        // dashboard permission is refused (exists).
+        var sent = input.Expand("back_route_names.*").Select(k => GateKey(input.Value(k))).ToList();
         await LaravelValidator.ValidateAsync(input,
         [
             new("permission_category_id", "required|exists"),
             new("back_route_names", "required|array"),
-            new("back_route_names.*", "string|unique"),
+            new("back_route_names.*", "string|exists|unique"),
             new("front_route_names", "required|array"),
             new("front_route_names.*", "string"),
             new("titles", "required|array"),
             new("icons", "required|array"),
             new("show_in_side_bar", "required|array"),
         ], request.Locale, cancellationToken,
-            exists: (_, value, _, ct) => CategoryExistsAsync(value, ct),
-            unique: async (_, value, _, ct) => sent.Count(s => s == PhpInput.Text(value)) == 1
-                && !await db.Permissions.AnyAsync(p => p.BackRouteName == PhpInput.Text(value), ct).ConfigureAwait(false)).ConfigureAwait(false);
+            exists: (attribute, value, _, ct) => attribute == "permission_category_id" ? CategoryExistsAsync(value, ct) : Task.FromResult(GateKey(value) is not null),
+            unique: async (_, value, _, ct) => sent.Count(s => s == GateKey(value)) == 1
+                && !await db.Permissions.AnyAsync(p => p.BackRouteName == GateKey(value), ct).ConfigureAwait(false)).ConfigureAwait(false);
 
         var categoryId = PhpInput.IntVal(input.Value("permission_category_id"));
         var count = input.Expand("front_route_names.*").Count;
@@ -208,7 +221,7 @@ public sealed class AccessHandlers(IAppDb db) :
             var permission = new Permission
             {
                 FrontRouteName = PhpInput.Text(input.Value($"front_route_names.{i}")),
-                BackRouteName = PhpInput.Text(Required(input, $"back_route_names.{i}")),
+                BackRouteName = GateKey(Required(input, $"back_route_names.{i}"))!,
                 Icon = Required(input, $"icons.{i}") is { } icon ? PhpInput.Text(icon) : null,
                 IsControlPermission = Flag(Required(input, $"is_control_permissions.{i}")),
                 PermissionCategoryId = categoryId,
@@ -243,7 +256,7 @@ public sealed class AccessHandlers(IAppDb db) :
             ?? throw new ModelNotFoundException();
         await LaravelValidator.ValidateAsync(request.Input,
         [
-            new("back_route_name", "required|string|unique"),
+            new("back_route_name", "required|string|exists|unique"),
             new("front_route_name", "required|string"),
             new("icon", "nullable"),
             new("show_in_side_bar", "required|in:0,1"),
@@ -251,10 +264,11 @@ public sealed class AccessHandlers(IAppDb db) :
             new("ar.title", "required|string|between:3,250"),
             new("en.title", "required|string|between:3,250"),
         ], request.Locale, cancellationToken,
-            unique: async (_, value, _, ct) => !await db.Permissions.AnyAsync(p => p.BackRouteName == PhpInput.Text(value) && p.Id != permission.Id, ct).ConfigureAwait(false))
+            exists: (_, value, _, _) => Task.FromResult(GateKey(value) is not null),
+            unique: async (_, value, _, ct) => !await db.Permissions.AnyAsync(p => p.BackRouteName == GateKey(value) && p.Id != permission.Id, ct).ConfigureAwait(false))
             .ConfigureAwait(false);
 
-        permission.BackRouteName = PhpInput.Text(request.Input.Value("back_route_name"));
+        permission.BackRouteName = GateKey(request.Input.Value("back_route_name"))!;
         permission.FrontRouteName = PhpInput.Text(request.Input.Value("front_route_name"));
         if (request.Input.Has("icon"))
         {
@@ -296,6 +310,9 @@ public sealed class AccessHandlers(IAppDb db) :
     private IQueryable<Role> Roles() => db.Roles.Where(r => r.Slug == null || r.Slug != PermissionRules.SuperAdmin);
 
     private static IQueryable<Role> Latest(IQueryable<Role> roles) => roles.OrderByDescending(r => r.CreatedAt).ThenByDescending(r => r.Id);
+
+    /// <summary>The catalog key a sent back route name stands for (Q-05, F307); null when it names no dashboard permission.</summary>
+    private static string? GateKey(object? value) => PermissionNames.Resolve(PhpInput.Text(value), DashboardPermissionCatalog.Default);
 
     private async Task<Role> RoleAsync(string id, CancellationToken cancellationToken)
     {

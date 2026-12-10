@@ -1,0 +1,18 @@
+# Red demo R4-profile-email-unchecked: src/Ewan.Application/Features/Staff/StaffFeatures.cs
+# mutation: '// manager rule (email) applies instead.\n            new("email", "required|email|unique"),' -> '// manager rule (email) applies instead.\n            new("email", "required|unique"),'
+@@ -164,7 +164,7 @@
+             new("phone", $"required|numeric|phone_number_by_country:{ruleCode}|unique"),
+             // Q-05 (QC F310): Laravel's regex:/(.*)@[a-z]*\.com/i refused every address outside letters-only ".com" domains; the
+             // manager rule (email) applies instead.
+-            new("email", "required|email|unique"),
++            new("email", "required|unique"),
+             new("gender", "required|in:male,female"),
+         ], request.Locale, cancellationToken,
+             // unique:users,phone,NULL,id,phone_code,<auth id> (sic: the phone code column against the account id);
+## tests/Ewan.IntegrationTests (Category=Q05)
+failed Ewan.IntegrationTests.Staff.StaffAuthFixesTests.F310_the_profile_email_must_be_an_email (274ms)
+  Expected (bad, ErrorKeys(badBody).Contains("email")) to be equal to
+  total: 14
+  failed: 1
+  succeeded: 13
+  skipped: 0

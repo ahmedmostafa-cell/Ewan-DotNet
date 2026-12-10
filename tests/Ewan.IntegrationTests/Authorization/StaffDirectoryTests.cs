@@ -42,8 +42,9 @@ public sealed class StaffDirectoryTests(SeededDatabaseFixture db) : IClassFixtur
         await gate.CheckAsync("POST", "/api/dashboard/change_status/{Withdrawal_request_id}", User(accountant), Ct);
         await gate.CheckAsync("GET", "/api/dashboard/profile", User(accountant), Ct);
         await Refused(() => gate.CheckAsync("PUT", "/api/dashboard/countries/{country}", User(accountant), Ct));
-        await Refused(() => gate.CheckAsync("GET", "/api/dashboard/profile", User(client), Ct));
-        await Refused(() => gate.CheckAsync("GET", "/api/dashboard/orders", User(999_999), Ct));
+        // Q-05 (QC F305): accounts the dashboard does not serve are signed out (401), not shown the 403 page.
+        await FluentActions.Awaiting(() => gate.CheckAsync("GET", "/api/dashboard/profile", User(client), Ct)).Should().ThrowAsync<UnauthenticatedException>();
+        await FluentActions.Awaiting(() => gate.CheckAsync("GET", "/api/dashboard/orders", User(999_999), Ct)).Should().ThrowAsync<UnauthenticatedException>();
     }
 
     [Fact]

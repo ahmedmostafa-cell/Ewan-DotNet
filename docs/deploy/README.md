@@ -35,6 +35,9 @@ images. `/dashboardAssets/*` serves the placeholder and order-status images the 
 | `Laravel__SmsToken` / `Laravel__SmsSource` | `SMS_TOKEN` / `SMS_SOURCE` | no | OurSMS; empty token = SMS fails unless SMS is switched off in settings |
 | `Tap__SecretKey` | `TAP_SECRET_KEY` | no | Tap secret API key. Set = every card payment (`is_payment`) and wallet top-up (`charge`) is checked with Tap (`GET /v2/charges/{id}`: captured, same amount and currency, id unused) and refused otherwise; empty = trusted and flagged `needs_review` (QC F114 / E1, Q-04). See **Tap payment verification** below before setting it |
 | `Tap__Currency` / `Tap__BaseUrl` / `Tap__TimeoutSeconds` | — | no | Defaults `SAR` (the app's charge currency), `https://api.tap.company/v2/`, `10` |
+| `Laravel__JwtTtlMinutes` | `JWT_TTL_MINUTES` | no | Token lifetime in minutes, default `43200` (30 days). Tokens carry `exp`; tokens Laravel issued (no `exp`) expire this long after their `iat`, so the first deploy signs out sessions older than this (escalation E7, Q-05) |
+| `Otp__ExposeCodes` | `OTP_EXPOSE_CODES` | no | `true` = verification and reset codes appear in `dev_message` / `data.code`; default `true` everywhere but `Production`, where codes reach users **only by SMS** (escalation E5, Q-05). See **Codes and SMS** below |
+| `Otp__FixedCode` | — | no | Development only (`appsettings.Development.json`: `1111`): every code is this one. Ignored in `Production` |
 | `ASPNETCORE_ENVIRONMENT` | `ASPNETCORE_ENVIRONMENT` | — | `Staging` on the dev server (the seeder may run); `Production` makes the seeder refuse |
 | `EWAN_MIGRATE_ON_START` | same | — | `true` (default) |
 
@@ -81,6 +84,13 @@ The key is the owner's and is never committed. Until it is set, card payments an
 Money Tap took but the API refused (another amount or currency, a top-up outside the limits, a capture for an order that
 was already paid) is kept as a `payments` row with `scope = 'unallocated'`, `needs_review = 1`, for the accountant to refund.
 
+## Codes and SMS (Q-05, escalation E5)
+
+Every verification and reset code is random (1111–9999) and the code stored is the code sent. In `Production` the
+answers no longer carry it (`dev_message` / `data.code` are `null`), so **SMS must be working before go-live**: set
+`Laravel__SmsToken` and keep the dashboard setting `use_sms_service` on. On the dev server (`Staging`) codes are still
+shown, so testers can sign up without a phone; set `Otp__ExposeCodes=false` there to rehearse production.
+
 ## Rollback
 - **Code:** redeploy the previous successful Railway deployment (Deployments → Redeploy).
 - **Migrations:** they are forward-only. A rollback to an image older than the newest migration still starts, but `ready` keeps passing only if the older model matches. For a schema rollback, restore the MySQL plugin's backup taken before the deploy. **Take a backup before every deploy that adds a migration** (`git diff --stat origin/main -- src/Ewan.Infrastructure/Data/Migrations`).
@@ -88,5 +98,6 @@ was already paid) is kept as a `payments` row with `scope = 'unallocated'`, `nee
 ## Waiting on the owner
 - Railway access to create the services and run the first deploy (rev 4 open item 4).
 - Firebase service-account credentials (push) and the OurSMS token (SMS).
+- SMS (OurSMS token) before production: from Q-05 codes reach users only by SMS in `Production` (**Codes and SMS**).
 - Tap secret key for payment verification: the slot `Tap__SecretKey` exists (Q-04); set it as in **Tap payment verification** once FE-36 has shipped.
 - Tabby/Tamara keys (F-06/F-07).

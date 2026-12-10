@@ -105,13 +105,24 @@ public sealed class StaffEndpointTests(ClientAuthFixture api) : IClassFixture<Cl
     }
 
     [Fact]
-    public async Task The_superadmin_has_no_role_while_a_manager_sees_its_role_menu()
+    [Trait("Category", "Q05")]
+    public async Task The_superadmin_has_no_role_but_every_permission_while_a_manager_sees_its_role_menu()
     {
         var super = await SuperAdminAsync();
         var (_, profile) = await api.SendAsync(HttpMethod.Get, "/api/dashboard/profile", token: super);
         (profile["data"]!["user_type"]!.GetValue<string>(), profile["data"]!["role"]).Should().Be(("superadmin", (JsonNode?)null));
-        (await api.SendAsync(HttpMethod.Get, "/api/dashboard/get_my_permissions", token: super)).Status.Should().Be(HttpStatusCode.UnprocessableEntity);
-        (await api.SendAsync(HttpMethod.Get, "/api/dashboard/admin_side_bar", token: super)).Body.AsArray().Should().BeEmpty();
+
+        // Q-05 (QC F317): the superadmin holds every permission and sees the whole side bar (Laravel: 422 and []).
+        int all, allControl;
+        await using (var db = api.CreateContext())
+        {
+            (all, allControl) = (await db.Permissions.CountAsync(Ct), await db.Permissions.CountAsync(p => p.IsControlPermission, Ct));
+        }
+
+        var (mine, mineBody) = await api.SendAsync(HttpMethod.Get, "/api/dashboard/get_my_permissions", token: super);
+        (mine, mineBody["data"]!.AsArray().Count).Should().Be((HttpStatusCode.OK, all));
+        (await api.SendAsync(HttpMethod.Get, "/api/dashboard/get_my_control_permissions", token: super)).Body["data"]!.AsArray().Should().HaveCount(allControl);
+        (await api.SendAsync(HttpMethod.Get, "/api/dashboard/admin_side_bar", token: super)).Body.AsArray().Should().NotBeEmpty();
 
         var (manager, token) = await StaffAsync(arrange: u => u.AvatarFile = "staff-face.png");
         int granted, control, menu;
@@ -138,6 +149,8 @@ public sealed class StaffEndpointTests(ClientAuthFixture api) : IClassFixture<Cl
         var (roleless, roleToken) = await StaffAsync(roleSlug: null);
         roleless.RoleId.Should().BeNull();
         (await api.SendAsync(HttpMethod.Get, "/api/dashboard/profile", token: roleToken)).Body["data"]!["role"].Should().BeNull();
+        (await api.SendAsync(HttpMethod.Get, "/api/dashboard/get_my_permissions", token: roleToken)).Status.Should().Be(HttpStatusCode.UnprocessableEntity, "a manager without a role holds nothing");
+        (await api.SendAsync(HttpMethod.Get, "/api/dashboard/admin_side_bar", token: roleToken)).Body.AsArray().Should().BeEmpty();
     }
 
     [Fact]

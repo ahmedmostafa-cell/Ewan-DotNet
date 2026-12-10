@@ -135,6 +135,15 @@ public sealed class CityHandlers(IAppDb db, IDbErrors errors, ISettings settings
     public async ValueTask<CityDetail> Handle(SaveCity request, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
+        var input = request.Input;
+        var shippingPriceRequired = await settings.GetAsync("shipping_on", "", cancellationToken).ConfigureAwait(false) is "city"
+                                    && PhpInput.Truthy(input.Value("is_shipping"));
+        await LaravelValidator.ValidateAsync(input, Rules(request.Id is not null, shippingPriceRequired), request.Locale, cancellationToken,
+            exists: async (_, value, _, ct) => long.TryParse(PhpInput.Text(value).Trim(), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var countryId)
+                                               && await db.Countries.AnyAsync(c => c.Id == countryId, ct).ConfigureAwait(false))
+            .ConfigureAwait(false);
+
+        // Q-05 (S025-I7): validated before the row is looked up, as Laravel's FormRequest ran before the controller's find.
         City city;
         if (request.Id is { } id)
         {
@@ -146,14 +155,6 @@ public sealed class CityHandlers(IAppDb db, IDbErrors errors, ISettings settings
             city = new City { IsShipping = true }; // cities.is_shipping defaults to 1
             db.Cities.Add(city);
         }
-
-        var input = request.Input;
-        var shippingPriceRequired = await settings.GetAsync("shipping_on", "", cancellationToken).ConfigureAwait(false) is "city"
-                                    && PhpInput.Truthy(input.Value("is_shipping"));
-        await LaravelValidator.ValidateAsync(input, Rules(request.Id is not null, shippingPriceRequired), request.Locale, cancellationToken,
-            exists: async (_, value, _, ct) => long.TryParse(PhpInput.Text(value).Trim(), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var countryId)
-                                               && await db.Countries.AnyAsync(c => c.Id == countryId, ct).ConfigureAwait(false))
-            .ConfigureAwait(false);
 
         Apply(city, input);
         await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);

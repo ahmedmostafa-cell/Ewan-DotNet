@@ -162,7 +162,9 @@ public sealed class StaffHandlers(IAppDb db, LaravelUploads uploads, IPublicDisk
             new("password", "nullable|min:6|confirmed"),
             new("phone_code", "nullable|string"),
             new("phone", $"required|numeric|phone_number_by_country:{ruleCode}|unique"),
-            new("email", @"required|regex:/(.*)@[a-z]*\.com/i|unique"),
+            // Q-05 (QC F310): Laravel's regex:/(.*)@[a-z]*\.com/i refused every address outside letters-only ".com" domains; the
+            // manager rule (email) applies instead.
+            new("email", "required|email|unique"),
             new("gender", "required|in:male,female"),
         ], request.Locale, cancellationToken,
             // unique:users,phone,NULL,id,phone_code,<auth id> (sic: the phone code column against the account id);
@@ -397,19 +399,34 @@ public sealed class StaffHandlers(IAppDb db, LaravelUploads uploads, IPublicDisk
     {
         ArgumentNullException.ThrowIfNull(request);
         var staff = await Handle(new FindStaff(request.UserId), cancellationToken).ConfigureAwait(false);
-        return staff.Role?.Permissions.Where(p => !request.ControlOnly || p.IsControl).ToList();
+        return (await PermissionsOfAsync(staff, cancellationToken).ConfigureAwait(false))?.Where(p => !request.ControlOnly || p.IsControl).ToList();
+    }
+
+    /// <summary>
+    /// The permissions a staff member holds: its role's, or Q-05 (QC F317) every permission for the superadmin, whose role is
+    /// not printed (Laravel answered 422 and an empty side bar for it). Null for staff without a role.
+    /// </summary>
+    private async Task<IReadOnlyList<StaffPermissionView>?> PermissionsOfAsync(StaffView staff, CancellationToken cancellationToken)
+    {
+        if (!staff.IsSuperAdmin)
+        {
+            return staff.Role?.Permissions;
+        }
+
+        var ids = await db.Permissions.Select(p => p.Id).ToListAsync(cancellationToken).ConfigureAwait(false);
+        return await AccessViews.PermissionsAsync(db, ids, cancellationToken).ConfigureAwait(false);
     }
 
     public async ValueTask<IReadOnlyList<SideBarLabel>> Handle(SideBar request, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
         var staff = await Handle(new FindStaff(request.UserId), cancellationToken).ConfigureAwait(false);
-        if (staff.Role is not { } role)
+        if (await PermissionsOfAsync(staff, cancellationToken).ConfigureAwait(false) is not { } held)
         {
             return [];
         }
 
-        var categoryIds = role.Permissions.Select(p => p.CategoryId).Distinct().ToList();
+        var categoryIds = held.Select(p => p.CategoryId).Distinct().ToList();
         var categories = await db.PermissionCategories.AsNoTracking().Include(c => c.Translations).Where(c => categoryIds.Contains(c.Id)).OrderBy(c => c.Id)
             .ToListAsync(cancellationToken).ConfigureAwait(false);
         var labelIds = categories.Select(c => c.PermissionLabelId).Distinct().ToList();
@@ -417,7 +434,7 @@ public sealed class StaffHandlers(IAppDb db, LaravelUploads uploads, IPublicDisk
             .ToListAsync(cancellationToken).ConfigureAwait(false);
         return labels.Select(l => new SideBarLabel(Names(l.Translations.Select(t => (t.Locale, t.Name))), l.Icon,
             categories.Where(c => c.PermissionLabelId == l.Id).Select(c => new SideBarCategory(c.Id, Names(c.Translations.Select(t => (t.Locale, t.Name))), c.Key, c.Icon,
-                role.Permissions.Where(p => p.CategoryId == c.Id && p.ShowInSideBar).ToList())).ToList())).ToList();
+                held.Where(p => p.CategoryId == c.Id && p.ShowInSideBar).ToList())).ToList())).ToList();
     }
 
     public async ValueTask<IReadOnlyList<ClientView>> Handle(DashboardUsers request, CancellationToken cancellationToken)

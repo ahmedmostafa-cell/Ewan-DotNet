@@ -165,7 +165,7 @@ public sealed class RateLimiterTests
     {
         public Task<bool> IsRevokedAsync(string jti, CancellationToken cancellationToken) => Task.FromResult(false);
 
-        public Task RevokeAsync(string jti, CancellationToken cancellationToken) => Task.CompletedTask;
+        public Task RevokeAsync(string jti, DateTimeOffset? until, CancellationToken cancellationToken) => Task.CompletedTask;
     }
 
     private sealed class OneUser : IUserDirectory

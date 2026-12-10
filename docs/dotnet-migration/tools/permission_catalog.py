@@ -2,6 +2,7 @@
 
 Each dashboard route becomes {method, uri, access, key}:
   anonymous  - login
+  authenticated - any valid token, whatever the account (logout: a retired or wrong account can always sign out, Q-05 F305)
   staff      - any active staff member (session, profile, notifications, own permissions, side bar, home statistics)
   permission - key "{resource}.{action}": Laravel resource actions use the first URI segment; other controller
                actions use their controller's resource and GET->index, DELETE->destroy, POST/PUT/PATCH->update.
@@ -33,7 +34,8 @@ ACTION_KEY = {
     "V2/Product/ProductVerificationController@verify": "products.update",
     "V2/Product/ProductVerificationController@reject": "products.update",
 }
-STAFF_ACTIONS = {"Auth/AuthController@logout", "Manager/ManagerController@sideBar",
+AUTHENTICATED = {"Auth/AuthController@logout"}
+STAFF_ACTIONS = {"Manager/ManagerController@sideBar",
                  "Manager/ManagerController@getMyPermissions", "Manager/ManagerController@getMyControlPermissions"}
 
 
@@ -66,6 +68,8 @@ def main():
             entry = {"access": "permission", "key": ACTION_KEY[action]}
         elif action in ANONYMOUS:
             entry = {"access": "anonymous", "key": None}
+        elif action in AUTHENTICATED:
+            entry = {"access": "authenticated", "key": None}
         elif action in STAFF_ACTIONS or controller.startswith(STAFF_CONTROLLERS):
             entry = {"access": "staff", "key": None}
         else:

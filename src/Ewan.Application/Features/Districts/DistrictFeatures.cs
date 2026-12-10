@@ -110,6 +110,13 @@ public sealed class DistrictHandlers(IAppDb db, IDbErrors errors) :
     public async ValueTask<DistrictView> Handle(SaveDistrict request, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
+        var input = request.Input;
+        await LaravelValidator.ValidateAsync(input, Rules(request.Id is not null), request.Locale, cancellationToken,
+            exists: async (_, value, _, ct) => long.TryParse(PhpInput.Text(value).Trim(), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var cityId)
+                                               && await db.Cities.AnyAsync(c => c.Id == cityId, ct).ConfigureAwait(false))
+            .ConfigureAwait(false);
+
+        // Q-05 (S025-I7): validated before the row is looked up, as Laravel's FormRequest ran before the controller's find.
         District district;
         if (request.Id is { } id)
         {
@@ -121,12 +128,6 @@ public sealed class DistrictHandlers(IAppDb db, IDbErrors errors) :
             district = new District();
             db.Districts.Add(district);
         }
-
-        var input = request.Input;
-        await LaravelValidator.ValidateAsync(input, Rules(request.Id is not null), request.Locale, cancellationToken,
-            exists: async (_, value, _, ct) => long.TryParse(PhpInput.Text(value).Trim(), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var cityId)
-                                               && await db.Cities.AnyAsync(c => c.Id == cityId, ct).ConfigureAwait(false))
-            .ConfigureAwait(false);
 
         Apply(district, input);
         await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);

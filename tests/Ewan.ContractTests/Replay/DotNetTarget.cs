@@ -49,6 +49,10 @@ public sealed class DotNetTarget : IScenarioTarget, IAsyncLifetime
             builder.UseSetting("ConnectionStrings:Redis", _redis.GetConnectionString());
             builder.UseSetting("Laravel:AppUrl", RecordingEnvironment.AppUrl);
             builder.UseSetting("Laravel:JwtSecret", RecordingEnvironment.JwtSecret);
+
+            // The {{jwt:N}} fixture tokens are Laravel-era tokens (no exp) issued on the recording date; Q-05 (E7) expires such
+            // tokens one lifetime after iat. Their age is not under replay (StaffAuthFixesTests covers it): ten years.
+            builder.UseSetting("Laravel:JwtTtlMinutes", "5256000");
             builder.UseSetting("Laravel:SmsApiUrl", RecordingEnvironment.SmsApiUrl);
             builder.UseSetting("Laravel:SmsToken", RecordingEnvironment.SmsToken);
             builder.UseSetting("Laravel:FirebaseCredentials", SideEffectCapture.FakeFirebaseCredentials());

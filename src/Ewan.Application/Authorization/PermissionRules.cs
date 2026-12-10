@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Ewan.Application.Errors;
 
 namespace Ewan.Application.Authorization;
@@ -14,7 +15,8 @@ public interface IStaffDirectory
 /// <summary>
 /// R-03 FR-002 — Laravel's permission rules (web <c>AdminMiddleware</c> + <c>User::hasPermissions</c>), applied to the API:
 /// keys are <c>{resource}.{action}</c>; superadmin bypasses; <c>index</c> is also allowed by <c>update</c> or
-/// <c>destroy</c>, and <c>show</c> by <c>index</c>. Only active, unbanned staff reach the dashboard.
+/// <c>destroy</c>, and <c>show</c> by <c>index</c>. Only active, unbanned staff reach the dashboard; logout takes any valid
+/// token (Q-05, QC F305).
 /// </summary>
 public static class PermissionRules
 {
@@ -24,18 +26,21 @@ public static class PermissionRules
     public static bool Allows(StaffFacts? caller, DashboardRoute route)
     {
         ArgumentNullException.ThrowIfNull(route);
-        if (route.Access == DashboardAccess.Anonymous)
+        if (route.Access is DashboardAccess.Anonymous or DashboardAccess.Authenticated)
         {
             return true;
         }
 
-        if (caller is not { AccountType: StaffAccount, IsActive: true, IsBanned: false })
+        if (!IsActiveStaff(caller))
         {
             return false;
         }
 
         return route.Access == DashboardAccess.Staff || caller.RoleSlug == SuperAdmin || Grants(caller.Keys, route.Key!);
     }
+
+    /// <summary>An active, unbanned staff account: the only callers the dashboard serves beyond logout.</summary>
+    public static bool IsActiveStaff([NotNullWhen(true)] StaffFacts? caller) => caller is { AccountType: StaffAccount, IsActive: true, IsBanned: false };
 
     public static bool Grants(IReadOnlySet<string> keys, string required)
     {
@@ -80,7 +85,20 @@ public sealed class DashboardGate(DashboardPermissionCatalog catalog, IStaffDire
             return;
         }
 
-        var caller = await staff.FindAsync(await requireUserId(cancellationToken), cancellationToken);
+        var userId = await requireUserId(cancellationToken);
+        if (route.Access == DashboardAccess.Authenticated)
+        {
+            return;
+        }
+
+        // Q-05 (QC F305): an account the dashboard does not serve (client, provider, deactivated or banned staff) is told it is
+        // signed out (401), which every app turns into a sign-out; staff without the permission keep the 403 page.
+        var caller = await staff.FindAsync(userId, cancellationToken);
+        if (!PermissionRules.IsActiveStaff(caller))
+        {
+            throw new UnauthenticatedException();
+        }
+
         if (!PermissionRules.Allows(caller, route))
         {
             throw new HttpStatusException(403);

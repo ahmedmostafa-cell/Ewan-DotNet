@@ -83,12 +83,15 @@ public sealed class LaravelAuthTests
 
         decoded.Valid.Should().BeTrue();
         decoded.Subject.Should().Be("3");
-        payload.Should().StartWith("{\"iss\":\"http://ewan.test/api/client/login\",\"iat\":1764851400,\"nbf\":1764851400,\"jti\":\"");
+        // Q-05 (E7): exp = iat + 30 days (the default lifetime) in tymon's place.
+        payload.Should().StartWith("{\"iss\":\"http://ewan.test/api/client/login\",\"iat\":1764851400,\"exp\":1767443400,\"nbf\":1764851400,\"jti\":\"");
+        decoded.ExpiresAt.Should().Be(DateTimeOffset.FromUnixTimeSeconds(1767443400));
         (await auth.UserAsync(CancellationToken.None)).Should().BeSameAs(user);
 
         await auth.LogoutAsync(CancellationToken.None);
 
         _revocations.Revoked.Should().Equal(decoded.Jti);
+        _revocations.Until.Should().Equal([DateTimeOffset.FromUnixTimeSeconds(1767443400)], "Q-05 (E7): the revocation lasts as long as the token");
         (await auth.UserAsync(CancellationToken.None)).Should().BeNull();
         await FluentActions.Awaiting(() => auth.LogoutAsync(CancellationToken.None)).Should().ThrowAsync<InvalidOperationException>();
     }
@@ -248,6 +251,8 @@ public sealed class LaravelAuthTests
     {
         public List<string> Revoked { get; } = [];
 
+        public List<DateTimeOffset?> Until { get; } = [];
+
         public List<string> Checked { get; } = [];
 
         public Task<bool> IsRevokedAsync(string jti, CancellationToken cancellationToken)
@@ -256,9 +261,10 @@ public sealed class LaravelAuthTests
             return Task.FromResult(Revoked.Contains(jti));
         }
 
-        public Task RevokeAsync(string jti, CancellationToken cancellationToken)
+        public Task RevokeAsync(string jti, DateTimeOffset? until, CancellationToken cancellationToken)
         {
             Revoked.Add(jti);
+            Until.Add(until);
             return Task.CompletedTask;
         }
     }

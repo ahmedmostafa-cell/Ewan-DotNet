@@ -823,7 +823,7 @@
       "kind": "route",
       "evidence": [
         "golden:S-031/access/roles",
-        "test:AccessEndpointTests.Role_routes_hide_the_superadmin_role_link_permissions_once_and_never_delete"
+        "test:AccessEndpointTests.Role_routes_hide_the_superadmin_role_link_permissions_once_and_delete_only_unused_roles"
       ],
       "owner": "S-031",
       "source": "Api/Dashboard/Role/RoleController@destroy",
@@ -1515,7 +1515,7 @@
       "evidence": [
         "golden:S-030/staff/auth-profile",
         "golden:S-030/staff/superadmin-menu",
-        "test:StaffEndpointTests.The_superadmin_has_no_role_while_a_manager_sees_its_role_menu"
+        "test:StaffEndpointTests.The_superadmin_has_no_role_but_every_permission_while_a_manager_sees_its_role_menu"
       ],
       "owner": "S-030",
       "source": "Api/Dashboard/Manager/ManagerController@sideBar",
@@ -1897,7 +1897,7 @@
       "evidence": [
         "golden:S-030/staff/auth-profile",
         "golden:S-030/staff/superadmin-menu",
-        "test:StaffEndpointTests.The_superadmin_has_no_role_while_a_manager_sees_its_role_menu"
+        "test:StaffEndpointTests.The_superadmin_has_no_role_but_every_permission_while_a_manager_sees_its_role_menu"
       ],
       "owner": "S-030",
       "source": "Api/Dashboard/Manager/ManagerController@getMyControlPermissions",
@@ -1909,7 +1909,7 @@
       "evidence": [
         "golden:S-030/staff/auth-profile",
         "golden:S-030/staff/superadmin-menu",
-        "test:StaffEndpointTests.The_superadmin_has_no_role_while_a_manager_sees_its_role_menu"
+        "test:StaffEndpointTests.The_superadmin_has_no_role_but_every_permission_while_a_manager_sees_its_role_menu"
       ],
       "owner": "S-030",
       "source": "Api/Dashboard/Manager/ManagerController@getMyPermissions",
@@ -2165,7 +2165,7 @@
       "evidence": [
         "golden:S-030/staff/auth-profile",
         "golden:S-030/staff/superadmin-profile",
-        "test:StaffEndpointTests.The_superadmin_has_no_role_while_a_manager_sees_its_role_menu"
+        "test:StaffEndpointTests.The_superadmin_has_no_role_but_every_permission_while_a_manager_sees_its_role_menu"
       ],
       "owner": "S-030",
       "source": "Api/Dashboard/Profile/ProfileController@show",
@@ -2329,7 +2329,7 @@
       "kind": "route",
       "evidence": [
         "golden:S-031/access/roles",
-        "test:AccessEndpointTests.Role_routes_hide_the_superadmin_role_link_permissions_once_and_never_delete"
+        "test:AccessEndpointTests.Role_routes_hide_the_superadmin_role_link_permissions_once_and_delete_only_unused_roles"
       ],
       "owner": "S-031",
       "source": "Api/Dashboard/Role/RoleController@index",
@@ -2340,7 +2340,7 @@
       "kind": "route",
       "evidence": [
         "golden:S-031/access/roles",
-        "test:AccessEndpointTests.Role_routes_hide_the_superadmin_role_link_permissions_once_and_never_delete"
+        "test:AccessEndpointTests.Role_routes_hide_the_superadmin_role_link_permissions_once_and_delete_only_unused_roles"
       ],
       "owner": "S-031",
       "source": "Api/Dashboard/Role/RoleController@show",
@@ -2351,7 +2351,7 @@
       "kind": "route",
       "evidence": [
         "golden:S-031/access/roles",
-        "test:AccessEndpointTests.Role_routes_hide_the_superadmin_role_link_permissions_once_and_never_delete"
+        "test:AccessEndpointTests.Role_routes_hide_the_superadmin_role_link_permissions_once_and_delete_only_unused_roles"
       ],
       "owner": "S-031",
       "source": "Api/Dashboard/Role/RoleController@indexNotPaginated",
@@ -2674,7 +2674,7 @@
       "evidence": [
         "golden:S-053/home-statistics/home-statistics",
         "test:HomeEndpointTests.The_provider_home_shows_the_store_one_image_per_product_the_listing_count_and_the_balance",
-        "test:HomeEndpointTests.The_variant_image_is_stored_under_the_variant_and_a_client_token_fails_as_laravel"
+        "test:HomeEndpointTests.The_variant_image_is_stored_under_the_variant_and_a_client_token_is_refused"
       ],
       "owner": "S-053",
       "source": "Api/Provider/Home/HomeController@index",
@@ -3759,7 +3759,7 @@
       "kind": "route",
       "evidence": [
         "golden:S-031/access/roles",
-        "test:AccessEndpointTests.Role_routes_hide_the_superadmin_role_link_permissions_once_and_never_delete"
+        "test:AccessEndpointTests.Role_routes_hide_the_superadmin_role_link_permissions_once_and_delete_only_unused_roles"
       ],
       "owner": "S-031",
       "source": "Api/Dashboard/Role/RoleController@store",
@@ -4511,7 +4511,7 @@
       "kind": "route",
       "evidence": [
         "golden:S-031/access/roles",
-        "test:AccessEndpointTests.Role_routes_hide_the_superadmin_role_link_permissions_once_and_never_delete"
+        "test:AccessEndpointTests.Role_routes_hide_the_superadmin_role_link_permissions_once_and_delete_only_unused_roles"
       ],
       "owner": "S-031",
       "source": "Api/Dashboard/Role/RoleController@update",
@@ -4960,6 +4960,127 @@
         "test:ReturnEndpointTests.Coupon_shares_and_captured_money_bound_the_credit_and_the_dashboard_lists_returns",
         "test:MoneyCorrectnessTests.A_percentage_coupon_gives_back_the_price_less_the_lines_share_of_the_discount",
         "test:MoneyCorrectnessTests.A_value_coupon_is_shared_by_the_lines_in_proportion_to_their_price"
+      ]
+    },
+    {
+      "id": "branch:Q-05:dashboard-refuses-non-staff-with-401",
+      "kind": "branch",
+      "owner": "S-030",
+      "source": "Ewan-Laravel origin/release app/Http/Middleware/CheckPermission.php (abort(403) for any account without the route, logout included)",
+      "description": "Q-05 (QC F305): a token whose account is not active, unbanned staff gets 401 on every dashboard route (signed out); staff without the permission keep 403; logout is catalogued authenticated and takes any valid token",
+      "evidence": [
+        "test:StaffAuthFixesTests.F305_a_client_token_is_signed_out_of_the_dashboard_and_may_still_log_out",
+        "test:DashboardAuthorizationTests.The_gate_refuses_unmapped_routes_and_unpermitted_users_and_authenticates_only_when_needed",
+        "test:StaffDirectoryTests.Roles_get_what_they_need_and_nothing_more"
+      ]
+    },
+    {
+      "id": "branch:Q-05:permission-names-are-catalog-keys",
+      "kind": "branch",
+      "owner": "S-031",
+      "source": "Ewan-Laravel origin/release app/Http/Requests/Dashboard/Permission/PermissionRequest.php (back_route_names any unique string; the form offers route names the middleware never checks)",
+      "description": "Q-05 (QC F307): back_route_name(s) must resolve to a catalog key; Laravel-era names (resource/.GET, resource/*/.PUT, cashout-requests/*/accept/.POST) are saved as the key they meant; anything else is 422 exists",
+      "evidence": [
+        "test:AccessEndpointTests.Bulk_permission_store_saves_rows_one_by_one_and_needs_unique_back_routes",
+        "test:AccessEndpointTests.Permission_update_keeps_an_unsent_icon_refuses_a_taken_route_and_delete_unlinks_roles",
+        "test:StaffAuthFixesUnitTests.Legacy_names_resolve_to_the_key_they_meant_and_others_to_nothing"
+      ]
+    },
+    {
+      "id": "branch:Q-05:unused-roles-delete",
+      "kind": "branch",
+      "owner": "S-031",
+      "source": "Ewan-Laravel origin/release app/Http/Controllers/Dashboard/Role/RoleController.php destroy (always-true users check: never deletes)",
+      "description": "Q-05 (QC F309): a role no manager holds is deleted with its permission links; a held role keeps the 422 has_users answer",
+      "evidence": [
+        "test:AccessEndpointTests.Role_routes_hide_the_superadmin_role_link_permissions_once_and_delete_only_unused_roles"
+      ]
+    },
+    {
+      "id": "branch:Q-05:profile-email-any-valid-address",
+      "kind": "branch",
+      "owner": "S-030",
+      "source": "Ewan-Laravel origin/release app/Http/Requests/Dashboard/Profile/ProfileRequest.php (email regex ending @letters.com)",
+      "description": "Q-05 (QC F310): profile email is required|email|unique",
+      "evidence": [
+        "test:StaffAuthFixesTests.F310_the_profile_email_must_be_an_email"
+      ]
+    },
+    {
+      "id": "branch:Q-05:superadmin-holds-every-permission",
+      "kind": "branch",
+      "owner": "S-030",
+      "source": "Ewan-Laravel origin/release app/Http/Controllers/Dashboard/Profile/ProfileController.php getMyPermissions / AdminSideBarController (422 and [] for the role-less superadmin)",
+      "description": "Q-05 (QC F317): the superadmin's permissions, control permissions and side bar list every permission",
+      "evidence": [
+        "test:StaffEndpointTests.The_superadmin_has_no_role_but_every_permission_while_a_manager_sees_its_role_menu"
+      ]
+    },
+    {
+      "id": "branch:Q-05:settings-six-keys-validated",
+      "kind": "branch",
+      "owner": "S-020",
+      "source": "Ewan-Laravel origin/release app/Http/Requests/Dashboard/Setting/SettingRequest.php (vat, shipping, email, store links unvalidated)",
+      "description": "Q-05 (QC F407): settings validates vat_percentage 0-100, shipping_on distance|city, shipping_price >= 0, email, ios_link and android_link URLs",
+      "evidence": [
+        "test:StaffAuthFixesTests.F407_settings_validate_their_six_unchecked_keys"
+      ]
+    },
+    {
+      "id": "branch:Q-05:own-products-need-an-open-category",
+      "kind": "branch",
+      "owner": "S-035",
+      "source": "Ewan-Laravel origin/release app/Http/Requests/Api/Provider/Product/ProductRequest.php (category_ids.* exists only; provider_add_product never read)",
+      "description": "Q-05 (QC F415): an own product's categories must have provider_add_product; provider/categories unchanged",
+      "evidence": [
+        "test:OwnProductEndpointTests.Q05_F415_a_category_closed_to_stores_takes_no_own_product"
+      ]
+    },
+    {
+      "id": "branch:Q-05:codes-random-and-hidden-in-production",
+      "kind": "branch",
+      "owner": "S-026",
+      "source": "Ewan-Laravel origin/release app/Http/Controllers/Api/Client/Auth/AuthController.php (verified_code 1111 unless SMS on; dev_message returns the code)",
+      "description": "Q-05 (E5): every code comes from OtpCodes (random 1111-9999, a fixed code only outside Production); the stored code is the sent code; dev_message / data.code are null unless Otp:ExposeCodes (default off in Production)",
+      "evidence": [
+        "test:StaffAuthFixesTests.E5_codes_are_random_and_never_shown_when_exposure_is_off",
+        "test:StaffAuthFixesTests.E5_a_new_phone_gets_its_stored_code_by_sms_when_the_service_is_on",
+        "test:StaffAuthFixesUnitTests.Codes_are_random_in_laravels_range_unless_fixed_and_shown_only_when_exposed",
+        "test:ProviderAuthEndpointTests.Edit_number_rejects_unknown_input_moves_unverified_accounts_and_404s_verified_ones"
+      ]
+    },
+    {
+      "id": "branch:Q-05:tokens-expire",
+      "kind": "branch",
+      "owner": "S-009",
+      "source": "Ewan-Laravel origin/release config/jwt.php (ttl null: tokens never expire)",
+      "description": "Q-05 (E7): tokens carry exp = iat + Laravel:JwtTtlMinutes (30 days); Laravel-era tokens without exp expire one lifetime after iat; revocations expire with the token",
+      "evidence": [
+        "test:StaffAuthFixesTests.E7_expired_and_legacy_tokens_are_refused_while_a_fresh_login_works",
+        "test:StaffAuthFixesUnitTests.Tokens_carry_exp_and_expire_with_their_lifetime",
+        "test:StaffAuthFixesUnitTests.Laravel_era_tokens_without_exp_live_one_lifetime_from_iat",
+        "test:LaravelAuthTests.Login_mints_a_laravel_token_for_the_request_url_and_logout_revokes_it"
+      ]
+    },
+    {
+      "id": "branch:Q-05:store-routes-need-a-store-account",
+      "kind": "branch",
+      "owner": "S-027",
+      "source": "Ewan-Laravel origin/release routes/provider.php (auth:api only; ProviderMiddleware's 401 for non-providers never attached)",
+      "description": "Q-05 (Q02-N1): every authenticated provider and v2/provider route refuses a non-store account with 401 provider_account_required; logout exempt",
+      "evidence": [
+        "test:StaffAuthFixesTests.Q02_N1_a_client_token_is_refused_by_every_store_route_but_may_log_out",
+        "test:ProviderAccessTests.A_client_account_is_refused_by_the_provider_portal_and_cannot_open_a_store"
+      ]
+    },
+    {
+      "id": "branch:Q-05:updates-validate-before-lookup",
+      "kind": "branch",
+      "owner": "S-018",
+      "source": "Ewan-Laravel origin/release app/Http/Requests/Dashboard/District/DistrictRequest.php (FormRequest validation runs before the controller finds the row)",
+      "description": "Q-05 (S025-I7): city, district, color, size and feature updates validate before the row lookup (422 before 404)",
+      "evidence": [
+        "test:StaffAuthFixesTests.S025_I7_an_update_is_validated_before_the_row_is_looked_up"
       ]
     }
   ]

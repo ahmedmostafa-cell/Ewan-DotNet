@@ -1,0 +1,17 @@
+# Red demo R5-superadmin-has-no-permissions: src/Ewan.Application/Features/Staff/StaffFeatures.cs
+# mutation: '        if (!staff.IsSuperAdmin)\n        {\n            return staff.Role?.Permissions;' -> '        if (staff.Role is not null || staff.IsSuperAdmin)\n        {\n            return staff.Role?.Permissions;'
+@@ -408,7 +408,7 @@
+     /// </summary>
+     private async Task<IReadOnlyList<StaffPermissionView>?> PermissionsOfAsync(StaffView staff, CancellationToken cancellationToken)
+     {
+-        if (!staff.IsSuperAdmin)
++        if (staff.Role is not null || staff.IsSuperAdmin)
+         {
+             return staff.Role?.Permissions;
+         }
+## tests/Ewan.IntegrationTests (Category=Q05)
+failed Ewan.IntegrationTests.Staff.StaffEndpointTests.The_superadmin_has_no_role_but_every_permission_while_a_manager_sees_its_role_menu (3s 826ms)
+  total: 14
+  failed: 1
+  succeeded: 13
+  skipped: 0

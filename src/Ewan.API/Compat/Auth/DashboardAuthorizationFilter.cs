@@ -6,7 +6,8 @@ namespace Ewan.API.Compat.Auth;
 
 /// <summary>
 /// R-03: every dashboard endpoint is checked against the permission catalog by its route template (Laravel's URI);
-/// guests get Laravel's 401, everyone else not allowed gets Ewan's 403 failure body (the Vue admin shows /403).
+/// guests and accounts the dashboard does not serve get Laravel's 401 (Q-05, F305); staff without the permission get Ewan's 403
+/// failure body (the Vue admin shows /403).
 /// </summary>
 public sealed class DashboardAuthorizationFilter(DashboardGate gate, LaravelAuth auth) : IEndpointFilter
 {

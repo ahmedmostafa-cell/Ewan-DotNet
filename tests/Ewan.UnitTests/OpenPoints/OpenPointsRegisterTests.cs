@@ -22,7 +22,7 @@ public sealed partial class OpenPointsRegisterTests
 
     /// <summary>The stories still to come; each names itself in "Delivered stories" when it ships.</summary>
     private static readonly string[] PlannedStories =
-        ["Q-01", "Q-02", "Q-03", "Q-04", "Q-05", "F-01", "F-02", "F-03", "F-04", "F-05", "F-06", "F-07", "F-08", FinalStory];
+        ["Q-01", "Q-02", "Q-03", "Q-04", "Q-05", "Q-06", "F-01", "F-02", "F-03", "F-04", "F-05", "F-06", "F-07", "F-08", FinalStory];
 
     [Fact]
     public void The_register_has_no_violation()

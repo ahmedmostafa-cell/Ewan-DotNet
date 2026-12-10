@@ -202,7 +202,8 @@ public sealed class OwnProductHandlers(IAppDb db, LaravelUploads uploads, IPubli
         var related = product is null ? [] : await RelatedIdsAsync(product, cancellationToken).ConfigureAwait(false);
         await LaravelValidator.ValidateAsync(input, Rules(update), request.Locale, cancellationToken,
             unique: (_, value, _, ct) => Free(PhpInput.Text(value), related, ct),
-            exists: (_, value, _, ct) => db.Categories.IgnoreQueryFilters().AnyAsync(c => c.Id == ClientAuthInput.CountryId(value), ct)).ConfigureAwait(false);
+            // Q-05 (QC F415): only a category the admin opened to stores (provider_add_product) takes a store's own product.
+            exists: (_, value, _, ct) => db.Categories.IgnoreQueryFilters().AnyAsync(c => c.Id == ClientAuthInput.CountryId(value) && c.ProviderAddProduct, ct)).ConfigureAwait(false);
 
         if (product is null)
         {

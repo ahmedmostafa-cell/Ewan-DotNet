@@ -1,6 +1,7 @@
 using FluentValidation;
 using Mediator;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace Ewan.Application;
 
@@ -21,6 +22,8 @@ public static class DependencyInjection
         services.AddScoped<RateLimiting.LaravelRateLimiter>();
         services.AddScoped<Storage.LaravelUploads>();
         services.AddScoped<Payments.TapVerifier>();
+        services.TryAddSingleton(new Identity.OtpOptions());
+        services.AddSingleton<Identity.OtpCodes>();
         services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly, includeInternalTypes: true);
         return services;
     }

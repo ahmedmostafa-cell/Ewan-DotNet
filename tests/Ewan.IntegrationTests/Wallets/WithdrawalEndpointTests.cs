@@ -190,7 +190,7 @@ public sealed class WithdrawalEndpointTests(ClientAuthFixture api) : IClassFixtu
         (await api.SendAsync(HttpMethod.Get, "/api/dashboard/withdrawals/99999999", token: admin)).Status.Should().Be(HttpStatusCode.NotFound);
 
         // Staff only; the resource routes Laravel never implemented answer 500 (decision 2).
-        (await api.SendAsync(HttpMethod.Get, "/api/dashboard/withdrawals", token: clientToken)).Status.Should().Be(HttpStatusCode.Forbidden);
+        (await api.SendAsync(HttpMethod.Get, "/api/dashboard/withdrawals", token: clientToken)).Status.Should().Be(HttpStatusCode.Unauthorized, "Q-05 (F305): an account the dashboard does not serve is told it is signed out");
         (await api.PostAsync("/api/dashboard/withdrawals", new JsonObject(), admin)).Status.Should().Be(HttpStatusCode.InternalServerError);
         (await api.SendAsync(HttpMethod.Put, "/api/dashboard/withdrawals/" + fromClient, token: admin)).Status.Should().Be(HttpStatusCode.InternalServerError);
         (await api.SendAsync(HttpMethod.Patch, "/api/dashboard/withdrawals/" + fromClient, token: admin)).Status.Should().Be(HttpStatusCode.InternalServerError);
@@ -270,6 +270,6 @@ public sealed class WithdrawalEndpointTests(ClientAuthFixture api) : IClassFixtu
         }
 
         // Staff only.
-        (await api.PostAsync("/api/dashboard/change_status/" + shortOf, Decision("accepted"), storeToken)).Status.Should().Be(HttpStatusCode.Forbidden);
+        (await api.PostAsync("/api/dashboard/change_status/" + shortOf, Decision("accepted"), storeToken)).Status.Should().Be(HttpStatusCode.Unauthorized, "Q-05 (F305): an account the dashboard does not serve is told it is signed out");
     }
 }

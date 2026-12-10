@@ -197,6 +197,7 @@ public sealed class ProviderAuthEndpointTests(ClientAuthFixture api) : IClassFix
     }
 
     [Fact]
+    [Trait("Category", "Q05")]
     public async Task Edit_number_rejects_unknown_input_moves_unverified_accounts_and_404s_verified_ones()
     {
         var saudi = await CountryAsync("966");
@@ -208,7 +209,11 @@ public sealed class ProviderAuthEndpointTests(ClientAuthFixture api) : IClassFix
         var moved = NextPhone();
         var (ok, answer) = await api.PostAsync("/api/provider/edit_number", new JsonObject { ["old_country_id"] = saudi.Id, ["country_id"] = saudi.Id, ["old_phone"] = pending.Phone, ["phone"] = moved });
         ok.Should().Be(HttpStatusCode.OK);
-        answer["dev_message"]!.GetValue<string>().Should().Be("1234", "the new code is never saved");
+        answer["dev_message"]!.GetValue<string>().Should().Be("1111", "Q-05 (E5): the new number gets a new code, stored (development code 1111); Laravel kept the old one");
+        await using (var db = api.CreateContext())
+        {
+            (await db.Users.Where(u => u.Id == pending.Id).Select(u => u.VerifiedCode).SingleAsync(Ct)).Should().Be("1111");
+        }
 
         var verified = await AccountAsync(NextPhone());
         (await api.PostAsync("/api/provider/edit_number", new JsonObject { ["old_country_id"] = saudi.Id, ["country_id"] = saudi.Id, ["old_phone"] = verified.Phone, ["phone"] = NextPhone() }))

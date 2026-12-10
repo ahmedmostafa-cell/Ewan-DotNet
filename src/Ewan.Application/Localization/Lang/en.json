@@ -17,6 +17,7 @@
             "code_true": "The entered code is correct",
             "code_not_true": "The code is incorrect",
             "account_is_not_activated": "The account is not activated",
+            "provider_account_required": "These sign-in details are not for a store account",
             "account_banned_by_admin": "The account is banned by admin :ban_reason",
             "Trying_to_sign_up_for_admin_account": "Trying to sign up for admin account",
             "not_provider_account": "This account is not a store account",
@@ -485,7 +486,8 @@
         "role": {
             "created": "Role added successfully",
             "updated": "Role updated successfully",
-            "has_users": "This role is assigned to managers and cannot be deleted"
+            "has_users": "This role is assigned to managers and cannot be deleted",
+            "deleted": "Role deleted successfully"
         }
     },
     "dashboard/api": {

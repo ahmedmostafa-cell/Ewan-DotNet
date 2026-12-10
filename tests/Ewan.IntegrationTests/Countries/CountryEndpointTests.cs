@@ -142,7 +142,7 @@ public sealed class CountriesApiFixture : IAsyncLifetime
     {
         public Task<bool> IsRevokedAsync(string jti, CancellationToken cancellationToken) => Task.FromResult(false);
 
-        public Task RevokeAsync(string jti, CancellationToken cancellationToken) => Task.CompletedTask;
+        public Task RevokeAsync(string jti, DateTimeOffset? until, CancellationToken cancellationToken) => Task.CompletedTask;
     }
 }
 
@@ -419,7 +419,7 @@ public sealed class CountryEndpointTests(CountriesApiFixture api) : IClassFixtur
     {
         (await SendAsync(new HttpMethod(method), path)).Status.Should().Be(HttpStatusCode.Unauthorized);
         (await SendAsync(new HttpMethod(method), path, await api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status.Should().Be(HttpStatusCode.Forbidden);
-        (await SendAsync(new HttpMethod(method), path, await api.TokenForAsync(u => u.AccountType == AccountTypes.Client))).Status.Should().Be(HttpStatusCode.Forbidden);
+        (await SendAsync(new HttpMethod(method), path, await api.TokenForAsync(u => u.AccountType == AccountTypes.Client))).Status.Should().Be(HttpStatusCode.Unauthorized, "Q-05 (F305): an account the dashboard does not serve is told it is signed out");
     }
 
     private Task<string> Admin() => api.TokenForAsync(u => u.Email == "superadmin@ewan.test");

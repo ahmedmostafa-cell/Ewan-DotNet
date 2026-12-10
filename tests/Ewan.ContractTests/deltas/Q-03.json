@@ -1232,26 +1232,6 @@
   {
     "story": "S-031",
     "scenario": "permissions",
-    "step": 2,
-    "path": "body:message",
-    "laravel": "\"dashboard/admin.Permission.created\"",
-    "dotNet": "\"Permission added successfully\"",
-    "reason": "QC F404: the key had no line in this language, so Laravel printed the raw key; Q-03 added the line.",
-    "designRef": "rev 4 §2 (fix bugs); Q-03 decision 5; FE-35"
-  },
-  {
-    "story": "S-031",
-    "scenario": "permissions",
-    "step": 6,
-    "path": "body:message",
-    "laravel": "\"dashboard/admin.Permission.updated\"",
-    "dotNet": "\"Permission updated successfully\"",
-    "reason": "QC F404: the key had no line in this language, so Laravel printed the raw key; Q-03 added the line.",
-    "designRef": "rev 4 §2 (fix bugs); Q-03 decision 5; FE-35"
-  },
-  {
-    "story": "S-031",
-    "scenario": "permissions",
     "step": 10,
     "path": "body:message",
     "laravel": "\"dashboard/admin.Permission.delete\"",
@@ -1296,16 +1276,6 @@
     "path": "body:message",
     "laravel": "\"dashboard/admin.role.updated\"",
     "dotNet": "\"Role updated successfully\"",
-    "reason": "QC F404: the key had no line in this language, so Laravel printed the raw key; Q-03 added the line.",
-    "designRef": "rev 4 §2 (fix bugs); Q-03 decision 5; FE-35"
-  },
-  {
-    "story": "S-031",
-    "scenario": "roles",
-    "step": 9,
-    "path": "body:message",
-    "laravel": "\"dashboard/admin.role.has_users\"",
-    "dotNet": "\"This role is assigned to managers and cannot be deleted\"",
     "reason": "QC F404: the key had no line in this language, so Laravel printed the raw key; Q-03 added the line.",
     "designRef": "rev 4 §2 (fix bugs); Q-03 decision 5; FE-35"
   },
@@ -2602,16 +2572,6 @@
   {
     "story": "S-045",
     "scenario": "provider-orders",
-    "step": 44,
-    "path": "body:message",
-    "laravel": "\"لم يتم العثور علي بيانات\"",
-    "dotNet": "\"No data found\"",
-    "reason": "QC F503: Laravel's Handler.php answered a model-not-found with the Arabic literal in every language; Q-03 answers api.errors.model_not_found in the request language (English 'No data found'; the Arabic text unchanged).",
-    "designRef": "rev 4 §2 (fix bugs); Q-03 decision 5; FE-35"
-  },
-  {
-    "story": "S-045",
-    "scenario": "provider-orders",
     "step": 48,
     "path": "body:message",
     "laravel": "\"قم بتسجيل الدخول أولا\"",
@@ -2953,16 +2913,6 @@
     "story": "S-047",
     "scenario": "returns",
     "step": 52,
-    "path": "body:message",
-    "laravel": "\"لم يتم العثور علي بيانات\"",
-    "dotNet": "\"No data found\"",
-    "reason": "QC F503: Laravel's Handler.php answered a model-not-found with the Arabic literal in every language; Q-03 answers api.errors.model_not_found in the request language (English 'No data found'; the Arabic text unchanged).",
-    "designRef": "rev 4 §2 (fix bugs); Q-03 decision 5; FE-35"
-  },
-  {
-    "story": "S-047",
-    "scenario": "returns",
-    "step": 53,
     "path": "body:message",
     "laravel": "\"لم يتم العثور علي بيانات\"",
     "dotNet": "\"No data found\"",

@@ -107,6 +107,7 @@ public sealed class ProviderAccessTests(ClientAuthFixture api) : IClassFixture<C
     }
 
     [Fact]
+    [Trait("Category", "Q05")]
     public async Task A_client_account_is_refused_by_the_provider_portal_and_cannot_open_a_store()
     {
         // F201: Laravel answered a client "complete your register" with a usable token; the portal then opened the store form.
@@ -127,11 +128,12 @@ public sealed class ProviderAccessTests(ClientAuthFixture api) : IClassFixture<C
         // The wrong password is still the 402 it was.
         (await api.PostAsync("/api/provider/login", LoginBody(client, "Wrong123!"))).Status.Should().Be((HttpStatusCode)402);
 
-        // Step 2 refuses a client token from the client app; nothing is created.
+        // Step 2 refuses a client token from the client app; nothing is created. Q-05 (Q02-N1): every authenticated store
+        // route refuses a non-store account with ProviderMiddleware's 401 (Q-02 answered 403 on this route alone).
         var clientToken = await TokenAsync("client", client);
         (status, body) = await api.PostAsync("/api/provider/second_step_for_register", await StoreBodyAsync(), clientToken);
-        status.Should().Be(HttpStatusCode.Forbidden, body.ToJsonString());
-        (body["status"]!.GetValue<string>(), body["data"]).Should().Be(("fail", (JsonNode?)null));
+        status.Should().Be(HttpStatusCode.Unauthorized, body.ToJsonString());
+        (body["status"]!.GetValue<string>(), body["data"], body["message"]!.GetValue<string>()).Should().Be(("fail", (JsonNode?)null, "These sign-in details are not for a store account"));
         await using (var db = api.CreateContext())
         {
             (await db.Providers.AnyAsync(p => p.UserId == client.Id, Ct)).Should().BeFalse();

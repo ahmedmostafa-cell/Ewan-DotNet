@@ -1,4 +1,5 @@
 using Ewan.API.Compat.Input;
+using Ewan.API.Compat.Output;
 using Ewan.Application.Errors;
 using Ewan.Application.Features.Auth;
 using Ewan.Application.Identity;
@@ -43,7 +44,7 @@ public sealed class LaravelAuth(
             return null;
         }
 
-        var decoded = LaravelJwt.Decode(raw, identity.JwtSecret, clock.GetUtcNow());
+        var decoded = LaravelJwt.Decode(raw, identity.JwtSecret, clock.GetUtcNow(), identity.JwtLifetime);
         if (!decoded.Valid || (decoded.Jti is not null && await revocations.IsRevokedAsync(decoded.Jti, cancellationToken).ConfigureAwait(false)))
         {
             return null;
@@ -68,7 +69,10 @@ public sealed class LaravelAuth(
         var (token, jti) = Encode(user);
         _resolved = true;
         _user = user;
-        _token = new JwtDecodeResult(true, user.Id.ToString(System.Globalization.CultureInfo.InvariantCulture), jti, true, null);
+        _token = new JwtDecodeResult(true, user.Id.ToString(System.Globalization.CultureInfo.InvariantCulture), jti, true, null)
+        {
+            ExpiresAt = clock.GetUtcNow() + identity.JwtLifetime,
+        };
         return token;
     }
 
@@ -79,7 +83,7 @@ public sealed class LaravelAuth(
     {
         ArgumentNullException.ThrowIfNull(user);
         var jti = LaravelJwt.NewJti();
-        return (LaravelJwt.Encode(LaravelJwt.UserClaims(RequestUrl(Context().Request), checked((ulong)user.Id), clock.GetUtcNow(), jti), identity.JwtSecret), jti);
+        return (LaravelJwt.Encode(LaravelJwt.UserClaims(RequestUrl(Context().Request), checked((ulong)user.Id), clock.GetUtcNow(), jti, identity.JwtLifetime), identity.JwtSecret), jti);
     }
 
     /// <summary><c>auth('api')-&gt;logout()</c>: revokes the current token (a token without jti cannot be revoked, as in Laravel).</summary>
@@ -89,7 +93,7 @@ public sealed class LaravelAuth(
         var token = _token ?? throw new InvalidOperationException("Token could not be parsed from the request.");
         if (token.Jti is not null)
         {
-            await revocations.RevokeAsync(token.Jti, cancellationToken).ConfigureAwait(false);
+            await revocations.RevokeAsync(token.Jti, token.ExpiresAt, cancellationToken).ConfigureAwait(false);
         }
 
         _user = null;
@@ -106,6 +110,8 @@ public sealed class LaravelAuth(
 /// <summary>
 /// Laravel's <c>auth:api</c> route middleware as an endpoint filter. Q-02 (QC F203): an inactive or banned client or
 /// provider gets login's 403 on every request (Laravel checked only at login), except on the routes that sign out.
+/// Q-05 (Q02-N1): an authenticated store route (<c>/api/provider/…</c>, <c>/api/v2/provider/…</c>) serves only store accounts;
+/// any other account gets the 401 of Laravel's <c>ProviderMiddleware</c> (written, never registered), except on sign-out.
 /// </summary>
 public sealed class LaravelAuthFilter(LaravelAuth auth, RequestLocale locale) : IEndpointFilter
 {
@@ -114,13 +120,27 @@ public sealed class LaravelAuthFilter(LaravelAuth auth, RequestLocale locale) : 
         ArgumentNullException.ThrowIfNull(context);
         ArgumentNullException.ThrowIfNull(next);
         var user = await auth.RequireUserAsync(context.HttpContext.RequestAborted).ConfigureAwait(false);
-        if (AccountStanding.Of(user) is { } refusal && context.HttpContext.GetEndpoint()?.Metadata.GetMetadata<AllowsRefusedAccountMetadata>() is null)
+        var endpoint = context.HttpContext.GetEndpoint();
+        var signsOut = endpoint?.Metadata.GetMetadata<AllowsRefusedAccountMetadata>() is not null;
+        if (!signsOut && user.AccountType != AccountTypes.Provider && IsStoreRoute(endpoint))
+        {
+            return new PhpJsonResult(Php.Obj(("status", "fail"), ("message", LaravelTranslator.Default.Get("api.auth.provider_account_required", locale.Value)), ("data", null)),
+                StatusCodes.Status401Unauthorized);
+        }
+
+        if (AccountStanding.Of(user) is { } refusal && !signsOut)
         {
             return AccountStandingAnswer.For(refusal, user, locale.Value);
         }
 
         return await next(context).ConfigureAwait(false);
     }
+
+    /// <summary>Q-05 (Q02-N1): a store route (<c>api/provider/*</c>, <c>api/v2/provider/*</c>), which only a store account may use.</summary>
+    internal static bool IsStoreRoute(Endpoint? endpoint) =>
+        (endpoint as RouteEndpoint)?.RoutePattern.RawText is { } pattern
+        && ("/" + pattern.TrimStart('/')) is var path
+        && (path.StartsWith("/api/provider/", StringComparison.Ordinal) || path.StartsWith("/api/v2/provider/", StringComparison.Ordinal));
 }
 
 public static class LaravelAuthEndpointExtensions

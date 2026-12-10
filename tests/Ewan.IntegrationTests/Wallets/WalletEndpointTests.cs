@@ -321,7 +321,7 @@ public sealed class WalletEndpointTests(ClientAuthFixture api) : IClassFixture<C
         }
 
         // Staff only.
-        (await api.SendAsync(HttpMethod.Get, "/api/dashboard/transactions/" + user, token: noneToken)).Status.Should().Be(HttpStatusCode.Forbidden);
+        (await api.SendAsync(HttpMethod.Get, "/api/dashboard/transactions/" + user, token: noneToken)).Status.Should().Be(HttpStatusCode.Unauthorized, "Q-05 (F305): an account the dashboard does not serve is told it is signed out");
     }
 
     /// <summary>The payments recorded for a gateway id (Q-04).</summary>

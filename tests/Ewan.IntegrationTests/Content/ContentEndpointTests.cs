@@ -147,7 +147,7 @@ public sealed class ContentEndpointTests(CountriesApiFixture api) : IClassFixtur
             var url = "/api/dashboard/" + path;
             (await api.SendJsonAsync(new HttpMethod(method), url)).Status.Should().Be(HttpStatusCode.Unauthorized);
             (await api.SendJsonAsync(new HttpMethod(method), url, await api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status.Should().Be(HttpStatusCode.Forbidden);
-            (await api.SendJsonAsync(new HttpMethod(method), url, await api.TokenForAsync(u => u.AccountType == AccountTypes.Client))).Status.Should().Be(HttpStatusCode.Forbidden);
+            (await api.SendJsonAsync(new HttpMethod(method), url, await api.TokenForAsync(u => u.AccountType == AccountTypes.Client))).Status.Should().Be(HttpStatusCode.Unauthorized, "Q-05 (F305): an account the dashboard does not serve is told it is signed out");
         }
     }
 

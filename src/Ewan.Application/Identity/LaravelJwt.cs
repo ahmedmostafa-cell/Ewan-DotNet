@@ -8,6 +8,9 @@ namespace Ewan.Application.Identity;
 /// <summary>Outcome of decoding a bearer token the way tymon/jwt-auth (dev-develop, lcobucci 4.0.4) does.</summary>
 public sealed record JwtDecodeResult(bool Valid, string? Subject, string? Jti, bool SubjectModelMatches, string? Failure)
 {
+    /// <summary>When the token stops being valid (its <c>exp</c>, or for a token without one its <c>iat</c> + the lifetime); null = never.</summary>
+    public DateTimeOffset? ExpiresAt { get; init; }
+
     public static JwtDecodeResult Fail(string reason) => new(false, null, null, false, reason);
 }
 
@@ -25,17 +28,23 @@ public static class LaravelJwt
 
     private const string Header = """{"typ":"JWT","alg":"HS256"}""";
 
-    /// <summary>Claims of <c>JWTAuth::fromUser($user)</c>: iss = request URL, iat = nbf = now, random jti, sub, prv.</summary>
-    public static IReadOnlyList<KeyValuePair<string, object>> UserClaims(string issuer, ulong userId, DateTimeOffset now, string jti)
+    /// <summary>
+    /// Claims of <c>JWTAuth::fromUser($user)</c>: iss = request URL, iat = nbf = now, random jti, sub, prv. Q-05 (escalation E7):
+    /// with a <paramref name="lifetime"/>, <c>exp</c> = iat + lifetime in tymon's place (after iat); Laravel's ttl was null.
+    /// </summary>
+    public static IReadOnlyList<KeyValuePair<string, object>> UserClaims(string issuer, ulong userId, DateTimeOffset now, string jti, TimeSpan? lifetime = null)
     {
         ArgumentNullException.ThrowIfNull(issuer);
         ArgumentNullException.ThrowIfNull(jti);
         var timestamp = now.ToUnixTimeSeconds();
-        return
-        [
-            new("iss", issuer), new("iat", timestamp), new("nbf", timestamp), new("jti", jti),
-            new("sub", userId.ToString(CultureInfo.InvariantCulture)), new("prv", UserSubjectHash),
-        ];
+        var claims = new List<KeyValuePair<string, object>> { new("iss", issuer), new("iat", timestamp) };
+        if (lifetime is { } ttl)
+        {
+            claims.Add(new("exp", timestamp + (long)ttl.TotalSeconds));
+        }
+
+        claims.AddRange([new("nbf", timestamp), new("jti", jti), new("sub", userId.ToString(CultureInfo.InvariantCulture)), new("prv", UserSubjectHash)]);
+        return claims;
     }
 
     /// <summary>tymon <c>Str::random(16)</c>-shaped jti (alphanumeric).</summary>
@@ -61,7 +70,11 @@ public static class LaravelJwt
         return unsigned + "." + Base64Url(HMACSHA256.HashData(Encoding.UTF8.GetBytes(secret), Encoding.UTF8.GetBytes(unsigned)));
     }
 
-    public static JwtDecodeResult Decode(string token, string secret, DateTimeOffset now)
+    /// <param name="lifetime">
+    /// Q-05 (E7): a token without <c>exp</c> (every token Laravel issued) is refused once its <c>iat</c> is older than this, or at
+    /// once when it has no <c>iat</c>; null keeps tymon's rule (no <c>exp</c> = never expires).
+    /// </param>
+    public static JwtDecodeResult Decode(string token, string secret, DateTimeOffset now, TimeSpan? lifetime = null)
     {
         ArgumentNullException.ThrowIfNull(token);
         ArgumentException.ThrowIfNullOrEmpty(secret);
@@ -90,6 +103,12 @@ public static class LaravelJwt
                 return JwtDecodeResult.Fail("date-claim");
             }
 
+            if (exp is null && lifetime is { } ttl)
+            {
+                // A token with neither exp nor iat cannot show its age: it counts as issued at the epoch (long expired).
+                exp = (iat ?? 0) + ttl.TotalSeconds;
+            }
+
             if (exp is { } expiry && expiry < seconds)
             {
                 return JwtDecodeResult.Fail("expired");
@@ -107,7 +126,7 @@ public static class LaravelJwt
 
             var jti = claims.TryGetProperty("jti", out var id) ? Scalar(id) : null;
             var prvMatches = !claims.TryGetProperty("prv", out var prv) || Scalar(prv) == UserSubjectHash;
-            return new JwtDecodeResult(true, Scalar(sub), jti, prvMatches, null);
+            return new JwtDecodeResult(true, Scalar(sub), jti, prvMatches, null) { ExpiresAt = exp is { } end ? DateTimeOffset.FromUnixTimeMilliseconds((long)(end * 1000)) : null };
         }
     }
 

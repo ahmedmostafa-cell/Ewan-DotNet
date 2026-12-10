@@ -262,7 +262,7 @@ public sealed class AppJourneyTests(ClientAuthFixture api) : IClassFixture<Clien
         (await api.PostAsync("/api/dashboard/charge/" + buyer, new JsonObject { ["amount"] = 10, ["type"] = "charge" }, accountant)).Status
             .Should().Be(HttpStatusCode.Forbidden, "wallet adjustments are outside the accountant's read-only money role");
         (await api.SendAsync(HttpMethod.Delete, "/api/dashboard/orders/" + order, token: accountant)).Status.Should().Be(HttpStatusCode.Forbidden);
-        (await GetAsync("/api/dashboard/withdrawals", token)).Status.Should().Be(HttpStatusCode.Forbidden, "a client token never reaches the dashboard");
+        (await GetAsync("/api/dashboard/withdrawals", token)).Status.Should().Be(HttpStatusCode.Unauthorized, "a client token never reaches the dashboard");
         (await GetAsync("/api/dashboard/withdrawals", null)).Status.Should().Be(HttpStatusCode.Unauthorized);
     }
 }

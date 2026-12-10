@@ -164,7 +164,7 @@ public sealed class CityEndpointTests(CountriesApiFixture api) : IClassFixture<C
     {
         (await api.SendJsonAsync(new HttpMethod(method), path)).Status.Should().Be(HttpStatusCode.Unauthorized);
         (await api.SendJsonAsync(new HttpMethod(method), path, await api.TokenForAsync(u => u.Email == "accountant@ewan.test"))).Status.Should().Be(HttpStatusCode.Forbidden);
-        (await api.SendJsonAsync(new HttpMethod(method), path, await api.TokenForAsync(u => u.AccountType == AccountTypes.Provider))).Status.Should().Be(HttpStatusCode.Forbidden);
+        (await api.SendJsonAsync(new HttpMethod(method), path, await api.TokenForAsync(u => u.AccountType == AccountTypes.Provider))).Status.Should().Be(HttpStatusCode.Unauthorized, "Q-05 (F305): an account the dashboard does not serve is told it is signed out");
     }
 
     private Task<string> Admin() => api.TokenForAsync(u => u.Email == "superadmin@ewan.test");
