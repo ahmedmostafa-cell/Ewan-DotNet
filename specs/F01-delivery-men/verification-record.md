@@ -11,4 +11,4 @@
 | Red demos | `evidence/red/R1..R4` | all red (R1 after strengthening the test, see deep review #4); sources restored, rebuilt clean |
 | Goldens | none (no Laravel route to record) | — |
 | Format | `dotnet format Ewan.sln --verify-no-changes` | clean before push |
-| Full suite + coverage gate | CI `build-test` | see the PR |
+| Full suite + coverage gate | CI `build-test` | run 48475637600 failed (S-030 superadmin-menu deltas stale: the permission list grew); fixed in d0023d4 after a local full contract replay 115/115; run 48488304239 **green** |
