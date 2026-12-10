@@ -24,9 +24,6 @@ public sealed record LedgerLine(VendorLedgerEntry Entry, VendorPayout? Payout);
 
 public sealed record VendorStatement(VendorRow Row, IReadOnlyList<LedgerLine> Entries, long EntriesTotal, int PerPage, int Page);
 
-/// <summary>The period of decisions 1–2: <c>from</c>/<c>to</c> Riyadh dates, both optional.</summary>
-public sealed record StatementPeriod(string? From, string? To);
-
 public sealed record VendorPageQuery(IValidationData Input, string? Keyword, bool HasBalance, int Page, string Locale) : IRequest<VendorPage>
 {
     public const int PerPage = 15;

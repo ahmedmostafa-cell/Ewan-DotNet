@@ -14,5 +14,6 @@ Scope read: `VendorStatementFeatures.cs`, `VendorStatementEndpoints.cs`, `Progra
 | 6 | LOW | Dates: an unreadable `from`/`to` would silently match nothing. | `nullable|date` validation → 422 `errors.from`/`errors.to`. |
 | 7 | INFO | The balance is all-time while the other figures follow the period. | By design (what is owed now); FE-42 says so. |
 | 8 | LOW | Six cases in the S-016/S-017/S-018/S-022 permission theories pinned the lookups behind their admin keys, which decision 5 replaces. | Removed from those theories (a note points to `VendorStatementTests`, which asserts the staff rule); suites 53/53. |
+| 9 | LOW | CI coverage gate: a leftover `StatementPeriod` record was never used (0% lines). | Removed. |
 
 Red demos (`evidence/red/`): see the verification record.
