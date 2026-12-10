@@ -1,0 +1,18 @@
+# Red demo R4-timeline-client-only: src/Ewan.Application/Features/Orders/ClientOrderView.cs
+# mutation: 'Where(h => h.OrderId == orderId)' -> 'Where(h => h.OrderId == orderId && h.ChangedByUserId == order.UserId)'
+@@ -63,7 +63,7 @@
+ 
+         // F-03 decision 6 (F222, E8): the timeline marks done every step the order's history holds, whoever made it.
+         var orderId = order.Id;
+-        var history = (await db.OrderStatusHistory.AsNoTracking().Where(h => h.OrderId == orderId).Select(h => h.Status).ToListAsync(cancellationToken).ConfigureAwait(false))
++        var history = (await db.OrderStatusHistory.AsNoTracking().Where(h => h.OrderId == orderId && h.ChangedByUserId == order.UserId).Select(h => h.Status).ToListAsync(cancellationToken).ConfigureAwait(false))
+             .ToHashSet(StringComparer.Ordinal);
+         // An address deleted since (orders.address_id is set null) prints null.
+         var addressId = order.AddressId;
+## tests/Ewan.IntegrationTests (Category=F03)
+failed Ewan.IntegrationTests.Delivery.ReceiptConfirmationTests.The_timeline_marks_every_step_the_order_went_through_whoever_made_it (394ms)
+  Expected (steps["pending"], steps["preparing"], steps["exit_from_the_store"], steps["in_the_way"], steps["delivered"]) to be equal to
+  total: 4
+  failed: 1
+  succeeded: 3
+  skipped: 0

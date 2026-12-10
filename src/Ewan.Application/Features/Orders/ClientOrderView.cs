@@ -14,7 +14,7 @@ namespace Ewan.Application.Features.Orders;
 /// </summary>
 public sealed record ClientOrderView(
     Order Order, AddressView? Address, IReadOnlyList<ClientOrderLine> Lines, ClientCatalog Catalog, IReadOnlySet<string> History, ClientOrderPrices Prices,
-    ClientOrderReturn? Return = null);
+    ClientOrderReturn? Return = null, DeliveryAgentBrief? Agent = null);
 
 /// <summary>An order's return request: its lines (in id order) with the order line each returns, and its images.</summary>
 public sealed record ClientOrderReturn(OrderReturn Return, IReadOnlyList<ClientReturnLine> Lines, IReadOnlyList<ReturnImage> Images)
@@ -61,9 +61,9 @@ internal static class ClientOrderLoader
             return new ClientOrderLine(i, listing.Variants.Single(v => v.Id == i.ProviderListingVariantId), listing, rate);
         }).ToList();
 
-        // The timeline marks done what Laravel's order_status_times holds: the client's own steps (S-045 decision 6).
-        var (orderId, clientId) = (order.Id, order.UserId);
-        var history = (await db.OrderStatusHistory.AsNoTracking().Where(h => h.OrderId == orderId && h.ChangedByUserId == clientId).Select(h => h.Status).ToListAsync(cancellationToken).ConfigureAwait(false))
+        // F-03 decision 6 (F222, E8): the timeline marks done every step the order's history holds, whoever made it.
+        var orderId = order.Id;
+        var history = (await db.OrderStatusHistory.AsNoTracking().Where(h => h.OrderId == orderId).Select(h => h.Status).ToListAsync(cancellationToken).ConfigureAwait(false))
             .ToHashSet(StringComparer.Ordinal);
         // An address deleted since (orders.address_id is set null) prints null.
         var addressId = order.AddressId;
@@ -77,7 +77,11 @@ internal static class ClientOrderLoader
         var prices = new ClientOrderPrices(order.Id, orders.Sum(o => o.Discount), order.VatPercentage, orders.Sum(o => o.VatPrice), orders.Sum(o => o.ItemsTotal),
             order.AppPercentage, orders.Sum(o => o.AppPrice), orders.Sum(o => o.ShippingPrice), total,
             accepted is { Count: > 0 } ? total - accepted.Sum(l => l.Item.AcceptedPrice!.Value) : null);
-        return new ClientOrderView(order, view, lines, catalog, history, prices, orderReturn);
+        // F-03 decision 5: the courier the order is with.
+        var agentId = order.DeliveryAgentId;
+        var agent = agentId is null ? null : await db.DeliveryAgents.AsNoTracking().Where(a => a.Id == agentId)
+            .Select(a => new DeliveryAgentBrief(a.Id, a.Name, a.PhoneCode, a.Phone)).FirstAsync(cancellationToken).ConfigureAwait(false);
+        return new ClientOrderView(order, view, lines, catalog, history, prices, orderReturn, agent);
     }
 
     private static async Task<ClientOrderReturn?> ReturnAsync(IAppDb db, long orderId, IReadOnlyList<ClientOrderLine> lines, CancellationToken cancellationToken)

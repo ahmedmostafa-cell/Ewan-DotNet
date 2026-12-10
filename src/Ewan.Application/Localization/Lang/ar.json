@@ -239,6 +239,7 @@
                         "client_cancel": "تم إلغاء طلبك رقم :order_id من قبل العميل",
                         "delivered": "تم إستلام طلبك رقم :order_id",
                         "reject_return": "تم رفض طلب الإسترجاع لديك :order_id",
+                        "receipt_confirmed": "أكد العميل :client_name استلام الطلب :order_id",
                         "return_order": "هناك طلب إسترجاع على الطلب :order_id",
                         "accept_return": "تم قبول طلب الإسترجاع لديك :order_id"
                     },
@@ -253,6 +254,7 @@
                         "client_cancel": "تم إلغاء طلبك رقم :order_id من قبل العميل :client_name",
                         "pending": "لديك طلب جديد :order_id من قبل العميل :client_name",
                         "reject_return": "تم رفض طلب الإسترجاع لديك :order_id",
+                        "receipt_confirmed": "أكد العميل :client_name استلام الطلب :order_id",
                         "return_order": "هناك طلب إسترجاع على الطلب :order_id",
                         "accept_return": "تم قبول طلب الإسترجاع لديك :order_id"
                     }
@@ -698,6 +700,10 @@
             "user_wallet_less_than_requested_amount": "رصيد المستخدم لا يكفي",
             "you_cant_add_color_or_size_with_sub_category": "لا يمكن إضافة لون او حجم لهذا القسم",
             "order_cannot_be_assigned": "لا يمكن تعيين مندوب لهذا الطلب في حالته الحالية",
+            "receipt_confirmed": "تم تأكيد الاستلام",
+            "receipt_code_incorrect": "رمز الاستلام غير صحيح",
+            "order_cannot_be_confirmed": "لا يمكن تأكيد استلام هذا الطلب الآن",
+            "order_marked_delivered": "تم تعيين الطلب كمستلم",
             "success_add": "تمت الإضافة بنجاح",
             "success_send": "تم الارسال بنجاح",
             "success_update": "تم التعديل بنجاح",

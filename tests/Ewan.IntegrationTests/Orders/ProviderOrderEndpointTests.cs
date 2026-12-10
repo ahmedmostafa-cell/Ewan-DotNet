@@ -19,7 +19,8 @@ public sealed class ProviderOrderEndpointTests(ClientAuthFixture api) : IClassFi
     private const string O = "/api/client/orders";
     private const string PO = "/api/provider/orders";
     private static int _sequence = 900;
-    private static readonly string[] Timeline = ["done", "waiting", "waiting", "waiting", "in_progress", "waiting", "waiting", "waiting", "waiting"];
+    /// <summary>F-03 decision 6 (E8/F222): every step the order went through is done, the store's included.</summary>
+    private static readonly string[] Timeline = ["done", "done", "done", "done", "in_progress", "waiting", "waiting", "waiting", "waiting"];
 
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
@@ -235,7 +236,7 @@ public sealed class ProviderOrderEndpointTests(ClientAuthFixture api) : IClassFi
         var (_, delivered) = await ChangeAsync(s.Seller, order.Id, "delivered");
         (delivered["data"]!["is_payment"]!.GetValue<string>(), delivered["message"]!.GetValue<string>()).Should().Be(("paid", "order delivered"));
         delivered["data"]!["order_status"]!.AsArray().Select(x => x!["status"]!.GetValue<string>()).Should()
-            .Equal(Timeline, "decision 6: Laravel's timeline");
+            .Equal(Timeline, "F-03 decision 6: the store's steps are done too");
         (await ChangeAsync(s.Seller, order.Id, "delivered")).Status.Should().Be(HttpStatusCode.NotFound, "once");
         var (_, finished) = await ChangeAsync(s.Seller, order.Id, "finished");
         finished["message"]!.GetValue<string>().Should().Be("order finished");

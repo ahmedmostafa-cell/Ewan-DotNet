@@ -33,6 +33,7 @@ public static class DashboardOrderEndpoints
         dashboard.MapPost("/api/dashboard/orders/assign_delivery_agent", (HttpContext http, IMediator mediator, RequestLocale locale) => Assign(false, http, mediator, locale));
         dashboard.MapPost("/api/dashboard/orders/unassign_delivery_agent", (HttpContext http, IMediator mediator, RequestLocale locale) => Assign(true, http, mediator, locale));
         dashboard.MapGet("/api/dashboard/delivery_agents/{delivery_agent}/sheet", Sheet);
+        dashboard.MapPost("/api/dashboard/orders/{order}/mark_delivered", MarkDelivered);
         return routes;
     }
 
@@ -70,6 +71,14 @@ public static class DashboardOrderEndpoints
         var count = await mediator.Send(new AssignOrders(new LaravelValidationData(http.LaravelInput()), unassign, locale.Value), http.RequestAborted);
         return new PhpJsonResult(Php.Obj(("data", Php.Obj(("count", count))), ("status", "success"),
             ("message", LaravelTranslator.Default.Get("dashboard.messages.success_update", locale.Value))));
+    }
+
+    /// <summary>F-03 decision 4: staff deliver an order with a courier without the client's code.</summary>
+    private static async Task<IResult> MarkDelivered(string order, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth)
+    {
+        var staff = await auth.RequireUserAsync(http.RequestAborted);
+        await mediator.Send(new MarkOrderDelivered(order, staff.Id, locale.Value), http.RequestAborted);
+        return new PhpJsonResult(Php.Obj(("data", null), ("status", "success"), ("message", LaravelTranslator.Default.Get("dashboard.messages.order_marked_delivered", locale.Value))));
     }
 
     /// <summary>F-02 decision 6: the print sheet of a delivery man's open orders (the admin page prints it).</summary>

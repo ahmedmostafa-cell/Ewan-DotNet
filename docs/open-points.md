@@ -21,7 +21,7 @@ not merge while any row is open.** The fence `tests/Ewan.UnitTests/OpenPoints/Op
 **When a story ships:** set its rows to `closed` (or `wont-fix` with the reason) with Evidence, add the story to
 **Delivered stories**, and update the counts.
 
-Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01, F-02
+Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01, F-02, F-03
 
 **Closing stories.** Q-01 phone digit rules · Q-02 provider access and scoping · Q-03 small backend fixes · Q-04 money
 correctness · **Q-05 further backend fixes** — added because Q-03 would have become too large: the backend bugs, gaps
@@ -35,7 +35,7 @@ confirmations, deferred and doc-only items). Rows already closed by a merged sto
 **Front-end findings.** A QC finding whose fix is front-end only is assigned to Z-01: the backend side is done, and
 Z-01 closes it as `wont-fix` with "front-end only, handoff FE-n delivered" once the consolidated handoff exists, or as
 `closed` when the front-end team confirms the fix. A finding marked "both" is assigned to the story that does the
-backend part. `fe-handoff` rows (FE-1, FE-23, FE-26, FE-32, FE-33, FE-34, FE-35, FE-36, FE-37, FE-38, FE-39, FE-40) close when the front-end team confirms.
+backend part. `fe-handoff` rows (FE-1, FE-23, FE-26, FE-32, FE-33, FE-34, FE-35, FE-36, FE-37, FE-38, FE-39, FE-40, FE-41) close when the front-end team confirms.
 
 **Kinds.** bug · gap · design · escalation · blocked-access · fe-handoff · deferred. **Statuses.** open · closed · wont-fix.
 
@@ -55,15 +55,15 @@ follow-up work, which is an open row in the story that will do it.
 | Q-06 | 0 | 12 | 0 | 12 |
 | F-01 | 0 | 1 | 0 | 1 |
 | F-02 | 0 | 2 | 0 | 2 |
-| F-03 | 2 | 0 | 0 | 2 |
+| F-03 | 0 | 3 | 0 | 3 |
 | F-04 | 3 | 0 | 0 | 3 |
 | F-05 | 3 | 0 | 0 | 3 |
 | F-06 | 1 | 0 | 0 | 1 |
 | F-07 | 1 | 0 | 0 | 1 |
 | F-08 | 0 | 1 | 0 | 1 |
-| Z-01 | 86 | 2 | 0 | 88 |
+| Z-01 | 87 | 2 | 0 | 89 |
 | Merged S-0NN / R-0N | 0 | 46 | 7 | 53 |
-| Total | 96 | 106 | 7 | 209 |
+| Total | 95 | 109 | 7 | 211 |
 
 ## Register
 
@@ -147,7 +147,7 @@ follow-up work, which is an open row in the story that will do it.
 | F217 | QC Low (PP2) | Provider product lists have no "view details" action and no export | gap | Z-01 | open | |
 | F220 | QC Low (PP2) | A stale second Accept says "saved, but the server reported an error" instead of not found | bug | Z-01 | open | |
 | F221 | QC Low (PP2) | Provider orders Payment filter has no Wallet option | bug | Z-01 | open | |
-| F222 | QC Low (PP2) | Order timeline marks only "pending" as done (= E8, E-45b) | design | F-03 | open | |
+| F222 | QC Low (PP2) | Order timeline marks only "pending" as done (= E8, E-45b) | design | F-03 | closed | F-03 PR #TBD: the timeline marks done every step the order's history holds, whoever made it (decision 6); `ReceiptConfirmationTests.The_timeline_marks_every_step_the_order_went_through_whoever_made_it` |
 | F224 | QC Low (PP2) | No provider ratings screen | gap | Z-01 | open | |
 | F225 | QC Low (PP2) | Provider reject/cancel dialogs are free text only | gap | Z-01 | open | |
 | F226 | QC Low (PP2) | Dead accept/reject buttons on the provider product page call a missing route | design | Z-01 | open | |
@@ -199,7 +199,7 @@ follow-up work, which is an open row in the story that will do it.
 | E5 | Design §4 (escalation) | Fixed OTP `1111` and codes returned in responses (`dev_message`, `data.code`) when SMS is off (R-08, S-026) | escalation | Q-05 | closed | Q-05 PR #67, decision 9: `OtpCodes` makes every code (random 1111–9999, or `Otp:FixedCode` outside Production); the stored code is the sent code; `dev_message`/`data.code` keys stay but are null unless `Otp:ExposeCodes` (default: everywhere but Production); runbook; FE-37 |
 | E6 | Design §4 (escalation) | Self-registered providers go live without admin approval | escalation | Q-02 | closed | Q-02 decision 6, PR #64: step 2's first completion leaves the account inactive until the admin sets `is_active` (existing provider form); client store lists, search and page skip inactive/banned stores; no migration; `ProviderAccessTests.A_self_registered_store_stays_hidden_and_signed_out_until_an_admin_activates_it`; FE-34 |
 | E7 | Design §4 (escalation) | Never-expiring tokens (JWT ttl null) | escalation | Q-05 | closed | Q-05 PR #67, decision 10: tokens carry `exp` = iat + `Laravel:JwtTtlMinutes` (default 43,200 = 30 days); Laravel-era tokens without `exp` expire one lifetime after `iat`; revocations expire with the token; runbook; FE-37 |
-| E8 | Design §4 (escalation); S-045 E-45b | Order-status history records only `pending`; provider steps never marked (= F222) | escalation | F-03 | open | |
+| E8 | Design §4 (escalation); S-045 E-45b | Order-status history records only `pending`; provider steps never marked (= F222) | escalation | F-03 | closed | F-03 PR #TBD: the timeline marks done every step the order's history holds, whoever made it (decision 6); `ReceiptConfirmationTests.The_timeline_marks_every_step_the_order_went_through_whoever_made_it` |
 | E9 | Design §4 (escalation) | Cancelling an unpaid card order credited the wallet | escalation | S-044 | closed | S-044 decision 4 (PR #48), `OrderMoney` refunds captured money only; `ClientOrderListEndpointTests.Cancelling_returns_the_stock_and_refunds_only_what_was_captured` |
 | E-45a | S-045 verification record | Store name empty in the provider-status push body (as Laravel) | escalation | Q-06 | closed | Q-06 PR #68, decision 7: order and return push texts name the store |
 | DES10-A | Design §10 A | D25 storage mechanism | design | R-05 | closed | Decided 2026-12-04; superseded by rev 4 (no coexistence); R-05 D4 (PR #61): uploads on a volume served at `/storage/*` |
@@ -227,6 +227,7 @@ follow-up work, which is an open row in the story that will do it.
 | FE-38 | `frontend-handoff/FE-38-app-facing-fixes.md` | Flutter: page links, review images as a list, push routing by `notify_type`; Vue Provider: orders `meta.total`; Vue Admin: new statistics row, daily earnings, rating images; off-sale stores' products disappear (Q-06) | fe-handoff | Z-01 | open | |
 | FE-39 | `frontend-handoff/FE-39-delivery-men.md` | Vue Admin: new Delivery men screen (list with keyword/active filters, add, edit, deactivate, delete refused with history) on `/api/dashboard/delivery_agents`; permission keys `delivery_agents.*` | fe-handoff | Z-01 | open | |
 | FE-40 | `frontend-handoff/FE-40-assign-print.md` | Vue Admin: assign/unassign orders to a delivery man (batch), filter orders by delivery man, print a delivery man's sheet with a QR per order | fe-handoff | Z-01 | open | |
+| FE-41 | `frontend-handoff/FE-41-receipt-confirmation.md` | Client app: confirm receipt by typing or scanning the courier's code (`can_confirm_receipt`, `delivery_agent`, `receipt_confirmed_at`); Vue Admin: mark an order with a courier delivered; timeline now marks the store's steps | fe-handoff | Z-01 | open | |
 | S055-Q1 | `specs/055-full-qc/spec.md` | Flutter sign-up OTP never completed: `client/verify` without `phone_code` answered 404 | bug | S-055 | closed | PR #60: `phone_code` from `country_id` (`ClientAuthFeatures`); `deltas/S-026.json`; `AppJourneyTests.A_new_client_buys_the_store_delivers_and_the_client_rates_it` |
 | S055-Q2 | `specs/055-full-qc/spec.md` | Product details 404 on `release` builds (v2 alias missing) (= F100) | gap | S-055 | closed | PR #60: `GET /api/v2/client/products/{id}` in `ClientCatalogEndpoints.cs`; route gate demands delivered approved additions |
 | S055-Q3 | `specs/055-full-qc/spec.md` | A push failure turned a committed request into a 500 | bug | S-055 | closed | PR #60: `FcmPushNotifier` logs and counts the push as not sent; `AppJourneyTests.A_client_cancels_and_withdraws_and_the_accountant_decides_within_the_accountant_role` |
@@ -278,3 +279,4 @@ follow-up work, which is an open row in the story that will do it.
 | DEC-R05 | `specs/R05-deployment/verification-record.md` | D1–D7: migrate on start, settings refused, readiness without a route, public storage, placeholders, `Staging` on the dev server, Railway untouched | design | R-05 | closed | Decided (owner delegation 2026-12-09); R-05 PR #61; `docs/deploy/README.md` |
 | DEC-F01 | `specs/F01-delivery-men/spec.md` Clarifications | Decisions 1–6: dashboard resource routes + active picker, fields and country digit rule, filters, no delete with history, `delivery_agents.*` keys (accountant reads), deactivation kept for F-02 | design | F-01 | closed | F-01 PR #69: `DeliveryAgentEndpointTests` (Category F01), FE-39 |
 | DEC-F02 | `specs/F02-assign-print/spec.md` Clarifications | Decisions 1–7: batch assign to an active delivery man (validated all or nothing), assignable statuses preparing/exit_from_the_store/in_the_way, unassign, key `orders.assign_delivery`, orders filter + resource keys, print-sheet data with cash to collect, receipt code as QR value | design | F-02 | closed | F-02 PR #70: `DeliveryAssignmentTests` (Category F02), `deltas/F-02.json`, FE-40 |
+| DEC-F03 | `specs/F03-receipt-confirmation/spec.md` Clarifications | Decisions 1–6: client confirm route (code typed or scanned, trimmed, case-insensitive), only while the courier holds the order, repeat answers 200 unchanged, one transaction with history + vendor earnings + store push, staff override `mark_delivered` (`orders.assign_delivery`), resource keys without the code, timeline of every actor | design | F-03 | closed | F-03 PR #TBD: `ReceiptConfirmationTests` |

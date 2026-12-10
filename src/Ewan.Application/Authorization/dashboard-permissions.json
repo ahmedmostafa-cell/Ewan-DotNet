@@ -735,6 +735,13 @@
   "action": "Order/OrderController@show"
  },
  {
+  "method": "POST",
+  "uri": "/api/dashboard/orders/{order}/mark_delivered",
+  "access": "permission",
+  "key": "orders.assign_delivery",
+  "action": "F-03 DashboardOrderEndpoints@markDelivered"
+ },
+ {
   "method": "GET",
   "uri": "/api/dashboard/permission",
   "access": "permission",

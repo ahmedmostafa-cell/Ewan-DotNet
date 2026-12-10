@@ -1,0 +1,18 @@
+# Red demo R2-repeat-not-idempotent: src/Ewan.Application/Features/Orders/ReceiptFeatures.cs
+# mutation: 'if (order.ReceiptConfirmedAt is not null)' -> 'if (order.ReceiptConfirmedAt is not null && order.ReceiptConfirmedAt is null)'
+@@ -32,7 +32,7 @@
+         var client = await db.Users.AsNoTracking().FirstAsync(u => u.Id == userId, cancellationToken).ConfigureAwait(false);
+         var providerLocale = await db.Users.IgnoreQueryFilters().Where(u => u.Id == order.ProviderUserId).Select(u => u.Locale).FirstAsync(cancellationToken)
+             .ConfigureAwait(false) ?? "ar";
+-        if (order.ReceiptConfirmedAt is not null)
++        if (order.ReceiptConfirmedAt is not null && order.ReceiptConfirmedAt is null)
+         {
+             return new ReceiptOutcome(await ClientOrderLoader.LoadAsync(db, [order], userId, cancellationToken).ConfigureAwait(false), false, client, providerLocale);
+         }
+## tests/Ewan.IntegrationTests (Category=F03)
+failed Ewan.IntegrationTests.Delivery.ReceiptConfirmationTests.The_client_confirms_with_the_code_and_the_order_is_delivered_once (5s 468ms)
+  Expected again.Status to be HttpStatusCode.OK {value: 200} because a repeated confirmation succeeds and changes nothing, but found HttpStatusCode.UnprocessableEntity {value: 422}.
+  total: 4
+  failed: 1
+  succeeded: 3
+  skipped: 0
