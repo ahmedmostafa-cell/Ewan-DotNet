@@ -52,6 +52,21 @@ public sealed class CityEndpointTests(CountriesApiFixture api) : IClassFixture<C
     }
 
     [Fact]
+    [Trait("Category", "Z01")]
+    public async Task Dashboard_list_names_each_citys_country_and_filters_by_country()
+    {
+        var token = await api.TokenForAsync(u => u.Email == "superadmin@ewan.test");
+        async Task<List<long>> CountriesAsync(string query) =>
+            [.. (await api.SendJsonAsync(HttpMethod.Get, "/api/dashboard/cities" + query, token)).Body["data"]!.AsArray().Select(c => c!["country_id"]!.GetValue<long>())];
+
+        (await CountriesAsync("")).Should().NotBeEmpty();
+        (await CountriesAsync("?country_id=1")).Should().NotBeEmpty().And.OnlyContain(id => id == 1);
+        (await CountriesAsync("?country_id=")).Should().NotBeEmpty("an empty filter is no filter");
+        (await CountriesAsync("?country_id=999999")).Should().BeEmpty();
+        (await CountriesAsync("?country_id=abc")).Should().BeEmpty("an unreadable id matches nothing");
+    }
+
+    [Fact]
     public async Task Store_and_update_apply_validated_fields()
     {
         var token = await Admin();

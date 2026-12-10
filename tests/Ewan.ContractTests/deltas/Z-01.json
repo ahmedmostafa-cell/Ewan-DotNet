@@ -1,0 +1,22 @@
+[
+  {
+    "story": "S-017",
+    "scenario": "dashboard-city-reads",
+    "step": 0,
+    "path": "body:data[*].country_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Z-01 decision 2 (QC F422): each city of the dashboard list names its country (additive; FE-47).",
+    "designRef": "specs/Z01-closing/spec.md Decision 2"
+  },
+  {
+    "story": "S-017",
+    "scenario": "dashboard-city-reads",
+    "step": 1,
+    "path": "body:data[*].country_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "Z-01 decision 2 (QC F422): each city of the dashboard list names its country (additive; FE-47).",
+    "designRef": "specs/Z01-closing/spec.md Decision 2"
+  }
+]

@@ -45,9 +45,12 @@ public static class CityEndpoints
     private static async Task<IResult> Index(HttpContext http, IMediator mediator, RequestLocale locale)
     {
         var input = http.LaravelInput();
-        var page = await mediator.Send(new CityPageQuery(input.GetString("keyword"), LaravelPaginator.CurrentPage(input.Get("page"))), http.RequestAborted);
+        var country = input.GetString("country_id") is { Length: > 0 } text ? Id(text) : (long?)null;
+        var page = await mediator.Send(new CityPageQuery(input.GetString("keyword"), LaravelPaginator.CurrentPage(input.Get("page")), country), http.RequestAborted);
+
+        // Z-01 (QC F422): each city also names its country (additive; FE-47).
         return new PhpJsonResult(LaravelPaginator.ResourceCollection(
-            page.Items.Select(c => (object?)CountryResources.SimpleCity(c, locale.Value)).ToList(),
+            page.Items.Select(c => (object?)WithCountry(CountryResources.SimpleCity(c, locale.Value), c.CountryId)).ToList(),
             page.Total, page.PerPage, page.Page, PageUrl.Of(http), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
     }
 
@@ -108,6 +111,12 @@ public static class CityEndpoints
     /// <summary><c>Api/Client|Provider/Help/CityResource</c>: <c>{id, name}</c> with <c>(string)</c> name.</summary>
     private static PhpJsonResult AppList(IReadOnlyList<CityView> cities, string locale) =>
         Collection(cities.Select(c => Php.Obj(("id", c.Id), ("name", c.Texts.GetValueOrDefault(locale).Name ?? ""))));
+
+    private static PhpMap WithCountry(PhpMap city, long countryId)
+    {
+        city.Set("country_id", countryId);
+        return city;
+    }
 
     private static long Id(string value) =>
         long.TryParse(value, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var id) ? id : -1;

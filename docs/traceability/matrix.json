@@ -5484,6 +5484,16 @@
       "evidence": [
         "test:TargetedCouponTests.A_coupon_for_segments_follows_its_members_and_tells_members_of_segments_as_they_are_added"
       ]
+    },
+    {
+      "id": "branch:Z-01:city-country",
+      "kind": "branch",
+      "owner": "Z-01",
+      "source": "QC F422 (docs/qc/functional/admin-reference-data.md); docs/open-points.md",
+      "description": "Z-01 decision 2: the dashboard city list names each city's country and filters by country_id (empty = no filter, unreadable = nothing)",
+      "evidence": [
+        "test:CityEndpointTests.Dashboard_list_names_each_citys_country_and_filters_by_country"
+      ]
     }
   ]
 }
