@@ -29,7 +29,7 @@ public sealed partial class DashboardAuthorizationTests
 
         Catalog.Routes.Select(r => $"{r.Method} {r.Uri}").Should().BeEquivalentTo(manifest.Concat(additions));
         manifest.Should().HaveCount(216, "194 V1 rows (five PUT|PATCH) and 16 V2 rows (one PUT|PATCH)");
-        additions.Should().HaveCount(14, "F-01 delivery men: five resource routes (PUT and PATCH) and the active list; F-02 assign, unassign, sheet; F-03 mark delivered; F-04 vendors, statement, payout");
+        additions.Should().HaveCount(18, "F-01 delivery men: five resource routes (PUT and PATCH) and the active list; F-02 assign, unassign, sheet; F-03 mark delivered; F-04 vendors, statement, payout; F-05 cash pending, list, record, correct");
     }
 
     [Theory]

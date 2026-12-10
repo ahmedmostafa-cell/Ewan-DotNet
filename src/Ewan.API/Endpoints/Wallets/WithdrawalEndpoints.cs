@@ -9,6 +9,7 @@ using Ewan.API.Endpoints.Products;
 using Ewan.Application.Features.Common;
 using Ewan.Application.Features.Wallets;
 using Ewan.Application.Localization;
+using Ewan.Application.SideEffects;
 using Ewan.Application.Storage;
 using Mediator;
 
@@ -56,7 +57,8 @@ public static class WithdrawalEndpoints
         return new PhpJsonResult(Php.Obj(("data", Resource(view, locale.Value, ProviderProductEndpoints.Root(http), disk)), ("status", "success"), ("message", "")));
     }
 
-    private static async Task<IResult> Decide(string Withdrawal_request_id, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth)
+    private static async Task<IResult> Decide(string Withdrawal_request_id, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth,
+        INotificationWriter notifications, IPushNotifier push)
     {
         var staff = await auth.RequireUserAsync(http.RequestAborted);
         var decision = await mediator.Send(new DecideWithdrawal(Withdrawal_request_id, new LaravelValidationData(http.LaravelInput()), staff.Id, locale.Value), http.RequestAborted);
@@ -73,7 +75,20 @@ public static class WithdrawalEndpoints
                 StatusCodes.Status422UnprocessableEntity);
         }
 
+        await NotifyRequesterAsync(decision, notifications, push, http.RequestAborted);
         return new PhpJsonResult(Php.Obj(("data", null), ("status", "success"), ("message", T("dashboard.wallet." + decision.Status, locale))));
+    }
+
+    /// <summary>F-05 decision 7 (F207): the requester is told of the decision (database notification + push in its locale).</summary>
+    private static async Task NotifyRequesterAsync(WithdrawalDecision decision, INotificationWriter notifications, IPushNotifier push, CancellationToken cancellationToken)
+    {
+        var w = decision.Decided!;
+        string Title(string locale) => LaravelTranslator.Default.Get(decision.Status == "accepted" ? "dashboard.wallet.accepted" : "dashboard.wallet.rejected", locale);
+        string Body(string locale) => w.Note is { } reason ? Title(locale) + ": " + reason : Title(locale);
+        var data = Php.Obj(("title", Php.Obj(("ar", Title("ar")), ("en", Title("en")))), ("body", Php.Obj(("ar", Body("ar")), ("en", Body("en")))),
+            ("notify_type", "withdrawal"), ("notify_status", decision.Status), ("notify_id", w.Id));
+        await notifications.WriteAsync(@"App\Notifications\WithdrawalStatusNotification", (ulong)w.UserId, PhpJson.Serialize(data), cancellationToken);
+        await push.PushAsync(Title(decision.RequesterLocale), Body(decision.RequesterLocale), [(ulong)w.UserId], PushData.Of("withdrawal", decision.Status, w.Id), cancellationToken);
     }
 
     /// <summary>Dashboard <c>WithdrawalResource</c>.</summary>

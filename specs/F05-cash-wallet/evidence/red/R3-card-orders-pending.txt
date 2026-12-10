@@ -1,0 +1,18 @@
+# Red demo R3-card-orders-pending: src/Ewan.Application/Features/Accounting/CashCollectionFeatures.cs
+# mutation: '.Where(o => o.PayType == "cash" && Collectable.Contains(o.Status)' -> '.Where(o => Collectable.Contains(o.Status)'
+@@ -142,7 +142,7 @@
+ 
+     /// <summary>Decision 1: delivered or finished cash orders without a live collection.</summary>
+     private IQueryable<Order> Uncollected() => db.Orders.AsNoTracking()
+-        .Where(o => o.PayType == "cash" && Collectable.Contains(o.Status) && !Live().Any(c => c.OrderId == o.Id));
++        .Where(o => Collectable.Contains(o.Status) && !Live().Any(c => c.OrderId == o.Id));
+ 
+     private static IQueryable<Order> Courier(IQueryable<Order> query, string? courier)
+     {
+## tests/Ewan.IntegrationTests (Category=F05)
+failed Ewan.IntegrationTests.Accounting.CashCollectionTests.Pending_lists_delivered_cash_orders_whose_cash_is_not_recorded (369ms)
+  Expected all {25L, 1L, 24L, 57L, 99L, 44L, 94L, 21L, 72L, 41L, 46L, 71L, 69L, 38L, 102L, 109L, 52L, 105L, 63L, 86L, 100L, 97L, 77L, 111L, 49L, 80L, 85L, 10L, 11L, 95L, 74L, 66L, …10 more…} to not contain {115L, 116L}, but found {115L}.
+  total: 5
+  failed: 1
+  succeeded: 4
+  skipped: 0

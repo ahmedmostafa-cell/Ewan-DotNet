@@ -5364,6 +5364,56 @@
       "evidence": [
         "test:VendorStatementTests.Staff_without_the_accounting_keys_are_refused_and_every_staff_member_reads_the_lookups"
       ]
+    },
+    {
+      "id": "branch:F-05:pending-cash",
+      "kind": "branch",
+      "owner": "F-05",
+      "source": "Rev 4 §3 F-05 (docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md); R-01 §7.8; QC F206/F207/F228",
+      "description": "F-05 decision 1: delivered/finished cash orders without a live collection, courier filter (id, none), totals",
+      "evidence": [
+        "test:CashCollectionTests.Pending_lists_delivered_cash_orders_whose_cash_is_not_recorded"
+      ]
+    },
+    {
+      "id": "branch:F-05:record-cash",
+      "kind": "branch",
+      "owner": "F-05",
+      "source": "Rev 4 §3 F-05 (docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md); R-01 §7.8; QC F206/F207/F228",
+      "description": "F-05 decision 2: record once per order (expected, courier, recorder), note for a difference, refusals, two at once record one row",
+      "evidence": [
+        "test:CashCollectionTests.The_accountant_records_each_orders_cash_once_with_a_note_for_a_difference"
+      ]
+    },
+    {
+      "id": "branch:F-05:correct-cash",
+      "kind": "branch",
+      "owner": "F-05",
+      "source": "Rev 4 §3 F-05 (docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md); R-01 §7.8; QC F206/F207/F228",
+      "description": "F-05 decisions 3-4: corrections are new rows replacing the live row; list of live rows with totals and filters",
+      "evidence": [
+        "test:CashCollectionTests.A_correction_replaces_the_live_row_and_the_list_totals_follow_the_live_rows"
+      ]
+    },
+    {
+      "id": "branch:F-05:cash-keys",
+      "kind": "branch",
+      "owner": "F-05",
+      "source": "Rev 4 §3 F-05 (docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md); R-01 §7.8; QC F206/F207/F228",
+      "description": "F-05 decision 5: staff without cash_collections keys get 403",
+      "evidence": [
+        "test:CashCollectionTests.Staff_without_the_cash_keys_are_refused"
+      ]
+    },
+    {
+      "id": "branch:F-05:withdrawal-requester",
+      "kind": "branch",
+      "owner": "F-05",
+      "source": "Rev 4 §3 F-05 (docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md); R-01 §7.8; QC F206/F207/F228",
+      "description": "F-05 decisions 6-8: own withdrawals list per side, decision notices (rejected with reason, accepted, none on failure), provider request notifies staff",
+      "evidence": [
+        "test:CashCollectionTests.A_requester_sees_its_own_withdrawals_and_is_told_of_each_decision"
+      ]
     }
   ]
 }

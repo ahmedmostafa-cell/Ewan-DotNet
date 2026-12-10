@@ -254,9 +254,8 @@ public sealed class WalletHandlers(IAppDb db, ISettings settings, TimeProvider c
         };
         db.Withdrawals.Add(withdrawal);
         await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
-        var staff = request.AsProvider
-            ? []
-            : await db.Users.AsNoTracking().Where(u => u.AccountType == AccountTypes.Staff).OrderBy(u => u.Id).Select(u => u.Id).ToListAsync(cancellationToken).ConfigureAwait(false);
+        // F-05 decision 8 (F228): a provider's request tells the staff as a client's does.
+        var staff = await db.Users.AsNoTracking().Where(u => u.AccountType == AccountTypes.Staff).OrderBy(u => u.Id).Select(u => u.Id).ToListAsync(cancellationToken).ConfigureAwait(false);
         return new WithdrawalOutcome(withdrawal, null, staff);
     }
 

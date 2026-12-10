@@ -109,6 +109,7 @@ app.MapWallets();
 app.MapWithdrawals();
 app.MapDeliveryAgents();
 app.MapVendorStatements();
+app.MapCashCollections();
 app.MapNotifications();
 app.MapDashboardNotifications();
 app.MapHome();

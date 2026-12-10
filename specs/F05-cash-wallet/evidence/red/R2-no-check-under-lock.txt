@@ -1,0 +1,18 @@
+# Red demo R2-no-check-under-lock: src/Ewan.Application/Features/Accounting/CashCollectionFeatures.cs
+# mutation: 'Refuse(await Live().AnyAsync(c => c.OrderId == orderId, cancellationToken).ConfigureAwait(false), "order_id"' -> 'Refuse(false && await Live().AnyAsync(c => c.OrderId == orderId, cancellationToken).ConfigureAwait(false), "order_id"'
+@@ -99,7 +99,7 @@
+         // Decision 2: lock the order first, so a second submission waits and then finds the first one's row.
+         await using var transaction = await db.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
+         await db.Orders.Where(o => o.Id == orderId).ExecuteUpdateAsync(s => s.SetProperty(o => o.UpdatedAt, o => o.UpdatedAt), cancellationToken).ConfigureAwait(false);
+-        Refuse(await Live().AnyAsync(c => c.OrderId == orderId, cancellationToken).ConfigureAwait(false), "order_id", "dashboard.messages.cash_not_collectable", request.Locale);
++        Refuse(false && await Live().AnyAsync(c => c.OrderId == orderId, cancellationToken).ConfigureAwait(false), "order_id", "dashboard.messages.cash_not_collectable", request.Locale);
+         var row = new CashCollection
+         {
+             OrderId = orderId, ExpectedAmount = order.Total, CollectedAmount = amount, DeliveryAgentId = order.DeliveryAgentId,
+## tests/Ewan.IntegrationTests (Category=F05)
+failed Ewan.IntegrationTests.Accounting.CashCollectionTests.The_accountant_records_each_orders_cash_once_with_a_note_for_a_difference (493ms)
+  Expected both.Select(r => r.Status)[1] to equal HttpStatusCode.UnprocessableEntity {value: 422} by value, but found HttpStatusCode.OK {value: 200}.
+  total: 5
+  failed: 1
+  succeeded: 4
+  skipped: 0
