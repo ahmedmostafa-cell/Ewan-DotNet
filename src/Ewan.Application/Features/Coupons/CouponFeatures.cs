@@ -24,15 +24,16 @@ public sealed record SaveCoupon(long? Id, IValidationData Input, string Locale) 
 
 /// <summary>
 /// The saved coupon. <see cref="PrintsInactive"/>: a store without <c>is_active</c> prints <c>false</c> — Laravel answers with
-/// the in-memory model, which lacks the attribute — while the row keeps the default (active).
+/// the in-memory model, which lacks the attribute — while the row keeps the default (active). <see cref="Notify"/>: the
+/// users told of the coupon by this save (F-08 decision 5).
 /// </summary>
-public sealed record SavedCoupon(Coupon Coupon, bool PrintsInactive);
+public sealed record SavedCoupon(Coupon Coupon, bool PrintsInactive, IReadOnlyList<CouponRecipient> Notify);
 
 /// <summary>Dashboard <c>DELETE coupon/{id}</c>; false when the coupon was redeemed (decision 6).</summary>
 public sealed record DestroyCoupon(long Id) : IRequest<bool>;
 
-/// <summary>Client <c>GET coupons</c>: the usable coupons of today, 6 a page.</summary>
-public sealed record ClientCoupons(int Page) : IRequest<CouponPage>;
+/// <summary>Client <c>GET coupons</c>: the usable coupons of today the caller may use (F-08; a guest: everyone's), 6 a page.</summary>
+public sealed record ClientCoupons(int Page, long? UserId) : IRequest<CouponPage>;
 
 /// <summary>
 /// <c>CheckCouponIsValide</c>: the failing check's message key (the last failing check wins), else null.
@@ -40,13 +41,14 @@ public sealed record ClientCoupons(int Page) : IRequest<CouponPage>;
 public sealed record CouponRefusal(Coupon Coupon, long? UserId) : IRequest<string?>;
 
 /// <summary>origin/release <c>Api/Dashboard/Coupon/CouponController</c>, <c>Api/Client/Coupon/CouponController</c> and <c>CouponRequest</c> (S-042).</summary>
-public sealed class CouponHandlers(IAppDb db, LaravelUploads uploads, IPublicDisk disk, TimeProvider clock) :
+public sealed partial class CouponHandlers(IAppDb db, LaravelUploads uploads, IPublicDisk disk, TimeProvider clock) :
     IRequestHandler<DashboardCoupons, CouponPage>,
     IRequestHandler<FindCoupon, Coupon>,
     IRequestHandler<SaveCoupon, SavedCoupon?>,
     IRequestHandler<DestroyCoupon, bool>,
     IRequestHandler<ClientCoupons, CouponPage>,
-    IRequestHandler<CouponRefusal, string?>
+    IRequestHandler<CouponRefusal, string?>,
+    IRequestHandler<FindCouponAudience, CouponAudienceView>
 {
     public const string ImageFolder = "coupons";
 
@@ -111,9 +113,15 @@ public sealed class CouponHandlers(IAppDb db, LaravelUploads uploads, IPublicDis
                 new("apply_coupon_on", $"{status}|in:all,special_products,special_categories"),
                 new("apply_ids", "array"),
                 new("addtion_options", "nullable|in:free_shipping"),
+                new("audience", "nullable|in:" + string.Join(',', CouponAudiences.All)),
+                new("user_ids", "nullable|array|required_if:audience," + CouponAudiences.Users),
+                new("user_ids.*", "required|integer|exists:users,id"),
+                new("segments", "nullable|array|required_if:audience," + CouponAudiences.Segments),
+                new("segments.*", "required|distinct|in:" + string.Join(',', CouponAudiences.SegmentKeys)),
             ],
             request.Locale, cancellationToken,
-            unique: (_, value, _, ct) => db.Coupons.AllAsync(c => c.Code != PhpInput.Text(value) || c.Id == id, ct)).ConfigureAwait(false);
+            unique: (_, value, _, ct) => db.Coupons.AllAsync(c => c.Code != PhpInput.Text(value) || c.Id == id, ct),
+            exists: (_, value, _, ct) => db.Users.AnyAsync(u => u.Id == PhpInput.IntVal(value) && u.AccountType != AccountTypes.Staff, ct)).ConfigureAwait(false);
 
         Coupon coupon;
         if (id is null)
@@ -130,6 +138,7 @@ public sealed class CouponHandlers(IAppDb db, LaravelUploads uploads, IPublicDis
             }
         }
 
+        var wasNotifiable = id is not null && Notifiable(coupon);
         Apply(coupon, input);
         var oldImage = coupon.ImageFile;
         if (input.Value("image") is UploadedFileContent { IsValid: true } image)
@@ -143,7 +152,8 @@ public sealed class CouponHandlers(IAppDb db, LaravelUploads uploads, IPublicDis
             disk.Delete($"images/{ImageFolder}/{oldImage}");
         }
 
-        return new SavedCoupon(coupon, id is null && !input.Has("is_active"));
+        var notify = await TargetAsync(coupon, input, wasNotifiable, cancellationToken).ConfigureAwait(false);
+        return new SavedCoupon(coupon, id is null && !input.Has("is_active"), notify);
     }
 
     public async ValueTask<bool> Handle(DestroyCoupon request, CancellationToken cancellationToken)
@@ -174,7 +184,7 @@ public sealed class CouponHandlers(IAppDb db, LaravelUploads uploads, IPublicDis
 
         // whereDate(start_at) <= today and whereDate(end_at) >= today, in Riyadh days; uses left (decision 4).
         var (today, tomorrow) = Day(TimeZoneInfo.ConvertTimeFromUtc(clock.GetUtcNow().UtcDateTime, Riyadh).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
-        var coupons = db.Coupons.AsNoTracking()
+        var coupons = (await VisibleAsync(db.Coupons.AsNoTracking(), request.UserId, cancellationToken).ConfigureAwait(false))
             .Where(c => c.IsActive && c.MaxUsedNum != null && c.MaxUsedNum > c.NumOfUsed && c.StartAt < tomorrow && c.EndAt >= today)
             .OrderBy(c => c.Id);
         return await PageAsync(coupons, request.Page, 6, cancellationToken).ConfigureAwait(false);
@@ -210,6 +220,13 @@ public sealed class CouponHandlers(IAppDb db, LaravelUploads uploads, IPublicDis
         if (!(coupon.StartAt.GetValueOrDefault(DateTime.MaxValue) < now && coupon.EndAt.GetValueOrDefault() > now))
         {
             message = "api.coupons.expired_date";
+        }
+
+        // F-08 decision 3: a targeted coupon outside its audience is refused whatever else is true (the last check wins).
+        if (coupon.Audience != CouponAudiences.Everyone
+            && !await (await VisibleAsync(db.Coupons.Where(c => c.Id == coupon.Id), userId, cancellationToken).ConfigureAwait(false)).AnyAsync(cancellationToken).ConfigureAwait(false))
+        {
+            message = "api.coupons.not_eligible";
         }
 
         return message;

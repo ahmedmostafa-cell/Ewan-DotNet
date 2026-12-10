@@ -1,0 +1,18 @@
+# Red demo R5-ended-coupon-announced: src/Ewan.Application/Features/Coupons/CouponAudienceFeatures.cs
+# mutation: 'coupon.IsActive && coupon.EndAt.GetValueOrDefault() > clock.GetUtcNow().UtcDateTime' -> 'coupon.IsActive && coupon.EndAt.GetValueOrDefault() > clock.GetUtcNow().UtcDateTime.AddYears(-100)'
+@@ -68,7 +68,7 @@
+     }
+ 
+     /// <summary>A coupon worth telling users about: active and not yet ended.</summary>
+-    private bool Notifiable(Coupon coupon) => coupon.IsActive && coupon.EndAt.GetValueOrDefault() > clock.GetUtcNow().UtcDateTime;
++    private bool Notifiable(Coupon coupon) => coupon.IsActive && coupon.EndAt.GetValueOrDefault() > clock.GetUtcNow().UtcDateTime.AddYears(-100);
+ 
+     /// <summary>
+     /// Stores the audience when <c>audience</c> is sent (decision 4), then picks whom to tell (decision 5): chosen users not yet
+## tests/Ewan.IntegrationTests (Category=F08)
+failed Ewan.IntegrationTests.Coupons.TargetedCouponTests.A_coupon_for_chosen_users_is_shown_to_and_redeemed_by_them_only_and_each_is_told_once (4s 559ms)
+  Expected (NoticesAsync(other, id)) to be 0 because an ended coupon is not announced, but found 1 (difference of 1).
+  total: 2
+  failed: 1
+  succeeded: 1
+  skipped: 0

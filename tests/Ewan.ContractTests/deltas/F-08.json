@@ -1,0 +1,872 @@
+[
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 10,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 10,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 10,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 14,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 14,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 14,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 15,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 15,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 15,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 17,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 17,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 17,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 18,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 18,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 18,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 19,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 19,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 19,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 29,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 29,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 29,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 35,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 35,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 35,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 7,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 7,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 7,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 8,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 8,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 8,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 9,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 9,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 9,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 7,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 7,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 7,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 8,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 8,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 8,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 9,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 9,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 9,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 7,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 7,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 7,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 8,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 8,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 8,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 9,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 9,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 9,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 7,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 7,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 7,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 8,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 8,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 8,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 9,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 9,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 9,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 7,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 7,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 7,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 8,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 8,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 8,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 9,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 9,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 9,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 7,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 7,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 7,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 8,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 8,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 8,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 9,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 9,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 9,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 7,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 7,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 7,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 8,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 8,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 8,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 9,
+    "path": "body:data.audience",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 9,
+    "path": "body:data.user_ids",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 9,
+    "path": "body:data.segments",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-08 decision 6: the dashboard single coupon (show, store, update) adds audience, user_ids and segments after its fields (additive, FE-46).",
+    "designRef": "specs/F08-targeted-coupons/spec.md Decision 6"
+  }
+]

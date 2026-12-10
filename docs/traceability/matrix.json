@@ -5464,6 +5464,26 @@
       "evidence": [
         "test:CheckoutEndpointTests.Tamara_notifications_need_a_valid_signed_token_and_refunds_go_back_to_Tamara"
       ]
+    },
+    {
+      "id": "branch:F-08:users",
+      "kind": "branch",
+      "owner": "F-08",
+      "source": "Rev 4 §3 F-08 (docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md); REV4-2; consent Feature 3",
+      "description": "F-08 decisions 1,3-6: a coupon for chosen users — validation, told once (later additions told), listed and redeemable by them only (others and guests refused), an ended coupon announces nothing, back to everyone clears the list",
+      "evidence": [
+        "test:TargetedCouponTests.A_coupon_for_chosen_users_is_shown_to_and_redeemed_by_them_only_and_each_is_told_once"
+      ]
+    },
+    {
+      "id": "branch:F-08:segments",
+      "kind": "branch",
+      "owner": "F-08",
+      "source": "Rev 4 §3 F-08 (docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md); REV4-2; consent Feature 3",
+      "description": "F-08 decisions 2-5: a coupon for segments — members of added segments told, a reactivated coupon tells all its segments, new customer vs returning client vs provider, notice text in both languages",
+      "evidence": [
+        "test:TargetedCouponTests.A_coupon_for_segments_follows_its_members_and_tells_members_of_segments_as_they_are_added"
+      ]
     }
   ]
 }

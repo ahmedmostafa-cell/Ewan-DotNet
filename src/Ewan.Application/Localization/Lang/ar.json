@@ -119,7 +119,10 @@
             "not_found": "بطاقة الخصم غير موجودة ",
             "coupon_is_expired": "بطاقة الخصم منتهية الصلاحية",
             "You_have_exceeded_number_of_times_you_used_coupon": "لقد تجاوزت عدد مرات استخدامك للبطاقة",
-            "expired_date": "تأكد من تاريخ إنتهاء صلاحية البطاقة"
+            "expired_date": "تأكد من تاريخ إنتهاء صلاحية البطاقة",
+            "not_eligible": "هذا الكوبون غير متاح لك",
+            "targeted_title": "كوبون خاص بك",
+            "targeted_body": "استخدم الكود :code للحصول على خصم على طلبك القادم"
         },
         "sort": {
             "top_rate": "الأعلى تقييماً",

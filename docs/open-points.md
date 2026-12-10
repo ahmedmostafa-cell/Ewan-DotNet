@@ -21,7 +21,7 @@ not merge while any row is open.** The fence `tests/Ewan.UnitTests/OpenPoints/Op
 **When a story ships:** set its rows to `closed` (or `wont-fix` with the reason) with Evidence, add the story to
 **Delivered stories**, and update the counts.
 
-Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01, F-02, F-03, F-04, F-05, F-06, F-07
+Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01, F-02, F-03, F-04, F-05, F-06, F-07, F-08
 
 **Closing stories.** Q-01 phone digit rules · Q-02 provider access and scoping · Q-03 small backend fixes · Q-04 money
 correctness · **Q-05 further backend fixes** — added because Q-03 would have become too large: the backend bugs, gaps
@@ -35,7 +35,7 @@ confirmations, deferred and doc-only items). Rows already closed by a merged sto
 **Front-end findings.** A QC finding whose fix is front-end only is assigned to Z-01: the backend side is done, and
 Z-01 closes it as `wont-fix` with "front-end only, handoff FE-n delivered" once the consolidated handoff exists, or as
 `closed` when the front-end team confirms the fix. A finding marked "both" is assigned to the story that does the
-backend part. `fe-handoff` rows (FE-1, FE-23, FE-26, FE-32, FE-33, FE-34, FE-35, FE-36, FE-37, FE-38, FE-39, FE-40, FE-41, FE-42, FE-43, FE-44, FE-45) close when the front-end team confirms.
+backend part. `fe-handoff` rows (FE-1, FE-23, FE-26, FE-32, FE-33, FE-34, FE-35, FE-36, FE-37, FE-38, FE-39, FE-40, FE-41, FE-42, FE-43, FE-44, FE-45, FE-46) close when the front-end team confirms.
 
 **Kinds.** bug · gap · design · escalation · blocked-access · fe-handoff · deferred. **Statuses.** open · closed · wont-fix.
 
@@ -60,10 +60,10 @@ follow-up work, which is an open row in the story that will do it.
 | F-05 | 0 | 4 | 0 | 4 |
 | F-06 | 0 | 2 | 0 | 2 |
 | F-07 | 0 | 2 | 0 | 2 |
-| F-08 | 0 | 1 | 0 | 1 |
-| Z-01 | 91 | 2 | 0 | 93 |
+| F-08 | 0 | 2 | 0 | 2 |
+| Z-01 | 92 | 2 | 0 | 94 |
 | Merged S-0NN / R-0N | 0 | 46 | 7 | 53 |
-| Total | 91 | 121 | 7 | 219 |
+| Total | 92 | 122 | 7 | 221 |
 
 ## Register
 
@@ -92,7 +92,7 @@ follow-up work, which is an open row in the story that will do it.
 | F130 | QC Medium (CA3) | Provider portal has no screen to accept or reject returns (= F223) | gap | Z-01 | open | |
 | F203 | QC Medium (PP1) | A provider banned or deactivated while signed in keeps working until logout | design | Q-02 | closed | Q-02, PR #64: `auth:api` refuses inactive/banned clients and providers with login's 403 body (logout exempt); staff already refused per request (R-03 gate); `ProviderAccessTests.A_provider_or_client_banned_or_deactivated_while_signed_in_is_refused_on_the_next_request`, `LaravelAuthTests.Auth_api_filter_refuses_inactive_and_banned_app_accounts_except_on_sign_out`; FE-34 |
 | F205 | QC Medium (PP1) | Provider notifications for new orders, cancellations and returns show as "Management" with no link | bug | Z-01 | open | |
-| F206 | QC Medium (PP1) | Provider cannot see their withdrawal requests, statuses or reject reasons | gap | F-05 | closed | F-05 PR #TBD (decision 6): `GET provider/withdrawals` (and `client/withdrawals`) lists the account's own requests with status and reject reason; `CashCollectionTests.A_requester_sees_its_own_withdrawals_and_is_told_of_each_decision` |
+| F206 | QC Medium (PP1) | Provider cannot see their withdrawal requests, statuses or reject reasons | gap | F-05 | closed | F-05 PR #73 (decision 6): `GET provider/withdrawals` (and `client/withdrawals`) lists the account's own requests with status and reject reason; `CashCollectionTests.A_requester_sees_its_own_withdrawals_and_is_told_of_each_decision` |
 | F212 | QC Medium (PP1) | Provider sign-up wants a 9-digit store phone, Profile › Store wants 10–23 digits | bug | Q-01 | closed | Q-01, PR #63: store phone takes the country digit count, as sign-up step 2; `PhoneDigitRuleTests.Store_phone_takes_the_digit_count_of_the_phone_code_in_effect`; Vue form check in FE-33 |
 | F215 | QC Medium (PP2) | Removing a saved image on provider Edit product is not saved (the image delete route of S-034 is never called) | bug | Z-01 | open | |
 | F216 | QC Medium (PP2) | Provider product form has no colour/size/feature variants | gap | Z-01 | open | |
@@ -138,7 +138,7 @@ follow-up work, which is an open row in the story that will do it.
 | F128 | QC Low (CA2) | `providers/{id}` answers `user_id` 0 / `store_name` null; the app crashes on a store category without sub-category | bug | Q-06 | closed | Q-06 PR #68, decision 4: store details print the store id and name; `get_categories?provider_id` omits mains without a linked sub-category |
 | F202 | QC Low (PP1) | Staff sign-in on the provider portal shows a generic "Sign-in failed" | bug | Z-01 | open | |
 | F204 | QC Low (PP1) | Provider sign-in errors (402/403) flash the error pages | design | Z-01 | open | |
-| F207 | QC Low (PP1) | No provider notification on withdrawal accept/reject | gap | F-05 | closed | F-05 PR #TBD (decision 7): accepting or rejecting writes a `WithdrawalStatusNotification` and pushes it in the requester's locale (reason included); a failed acceptance tells no one; same test |
+| F207 | QC Low (PP1) | No provider notification on withdrawal accept/reject | gap | F-05 | closed | F-05 PR #73 (decision 7): accepting or rejecting writes a `WithdrawalStatusNotification` and pushes it in the requester's locale (reason included); a failed acceptance tells no one; same test |
 | F208 | QC Low (PP1) | Provider language switch saves the language being left | bug | Z-01 | open | |
 | F209 | QC Low (PP1) | Provider login takes a phone only, though the API accepts e-mail | design | Z-01 | open | |
 | F210 | QC Low (PP1) | No provider screens for delete account, notification toggle, extra phone, counters, help pages | gap | Z-01 | open | |
@@ -152,7 +152,7 @@ follow-up work, which is an open row in the story that will do it.
 | F225 | QC Low (PP2) | Provider reject/cancel dialogs are free text only | gap | Z-01 | open | |
 | F226 | QC Low (PP2) | Dead accept/reject buttons on the provider product page call a missing route | design | Z-01 | open | |
 | F227 | QC Low (PP2) | Provider orders list has no total: tabs show "15+", pager is previous/next only | design | Q-06 | closed | Q-06 PR #68, decision 5: `provider/orders` adds `links` and `meta` (total, last page) |
-| F228 | QC Low (PP1) | A provider withdrawal request notifies no staff | design | F-05 | closed | F-05 PR #TBD (decision 8): a provider's request notifies every staff account like a client's; same test |
+| F228 | QC Low (PP1) | A provider withdrawal request notifies no staff | design | F-05 | closed | F-05 PR #73 (decision 8): a provider's request notifies every staff account like a client's; same test |
 | F229 | QC Low (PP2) | Every provider product save lands on "Pending review" | design | Z-01 | open | |
 | F306 | QC Low (AD2) | Stale help texts on the Roles page and the category delete confirmation | design | Z-01 | open | |
 | F308 | QC Low (AD2) | Raw translation keys or Arabic text in the English UI (≈ F403) | design | Q-03 | closed | Q-03 PR #65, decision 5 (instances listed in `specs/Q03-small-fixes/spec.md`); `LocalizationCoverageTests`, `SmallFixesTests.English_answers_are_english_and_arabic_answers_stay_arabic` |
@@ -212,7 +212,7 @@ follow-up work, which is an open row in the story that will do it.
 | BA-02 | `docs/deploy/README.md` "Waiting on the owner" | Firebase service-account credentials (push) | blocked-access | R-05 | closed | Built behind config: `Laravel__FirebaseCredentials` (settings table; `HostCommands` warns when empty; push failures never fail a request, S-055 Q3) — R-05 PR #61 |
 | BA-03 | `docs/deploy/README.md` "Waiting on the owner" | OurSMS token (SMS) | blocked-access | R-05 | closed | Built behind config: `Laravel__SmsToken` / `Laravel__SmsSource` (settings table; `HostCommands` warns when empty) — R-05 PR #61 |
 | BA-04 | `docs/deploy/README.md` "Waiting on the owner" | Tap secret key: needed to verify payments server-side (E1) | blocked-access | Q-04 | closed | Q-04 PR #66: config slot `Tap__SecretKey` (`TapOptions`, compose `TAP_SECRET_KEY`), runbook `docs/deploy/README.md` "Tap payment verification" (key stays with the owner); both modes tested (`TapVerificationTests.Without_a_key_every_amount_is_trusted_and_flagged`, the Q04 facts) |
-| BA-05 | Rev 4 §4 item 1 | Tabby sandbox account and keys | blocked-access | F-06 | closed | F-06 PR #TBD: built behind configuration (`TabbyOptions`, `Tabby__SecretKey` …), proved against a fake Tabby (`CheckoutEndpointTests` F06); going live = runbook `docs/deploy/README.md` "Tabby" (same treatment as BA-04) |
+| BA-05 | Rev 4 §4 item 1 | Tabby sandbox account and keys | blocked-access | F-06 | closed | F-06 PR #74: built behind configuration (`TabbyOptions`, `Tabby__SecretKey` …), proved against a fake Tabby (`CheckoutEndpointTests` F06); going live = runbook `docs/deploy/README.md` "Tabby" (same treatment as BA-04) |
 | BA-06 | Rev 4 §4 item 1 | Tamara sandbox account and keys | blocked-access | F-07 | closed | F-07 PR #75: built behind configuration (`TamaraOptions`, `Tamara__ApiToken` …), proved against a fake Tamara (`CheckoutEndpointTests.Tamara.cs` F07); going live = runbook `docs/deploy/README.md` "Tamara" (as BA-04/BA-05) |
 | BA-07 | `docs/STORY-LOOP.md` §7 | `AppGenesis-EG/Ewan-DotNet` org repository (second push remote) does not exist yet | blocked-access | Z-01 | open | |
 | FE-1 | `frontend-handoff/FE-1-dashboard-permissions.md` | Admin portal: hide menu items and buttons by role via `admin_side_bar` / `get_my_permissions` (= F300) | fe-handoff | Z-01 | open | |
@@ -232,6 +232,7 @@ follow-up work, which is an open row in the story that will do it.
 | FE-43 | `frontend-handoff/FE-43-cash-and-withdrawals.md` | Vue Admin: cash collections (pending by courier, record, correct, list with totals); provider dashboard and client app: own withdrawal requests and the decision notification | fe-handoff | Z-01 | open | |
 | FE-44 | `frontend-handoff/FE-44-tabby.md` | Client app: Tabby as a pay type, session → Tabby page in a web view → confirm; merchant return URLs | fe-handoff | Z-01 | open | |
 | FE-45 | `frontend-handoff/FE-45-tamara.md` | Client app: Tamara as a pay type (same three steps as Tabby, FE-44) | fe-handoff | Z-01 | open | |
+| FE-46 | `frontend-handoff/FE-46-targeted-coupons.md` | Dashboard coupon form: audience picker, user search, segment checkboxes; client app: `coupon` notification | fe-handoff | Z-01 | open | |
 | S055-Q1 | `specs/055-full-qc/spec.md` | Flutter sign-up OTP never completed: `client/verify` without `phone_code` answered 404 | bug | S-055 | closed | PR #60: `phone_code` from `country_id` (`ClientAuthFeatures`); `deltas/S-026.json`; `AppJourneyTests.A_new_client_buys_the_store_delivers_and_the_client_rates_it` |
 | S055-Q2 | `specs/055-full-qc/spec.md` | Product details 404 on `release` builds (v2 alias missing) (= F100) | gap | S-055 | closed | PR #60: `GET /api/v2/client/products/{id}` in `ClientCatalogEndpoints.cs`; route gate demands delivered approved additions |
 | S055-Q3 | `specs/055-full-qc/spec.md` | A push failure turned a committed request into a 500 | bug | S-055 | closed | PR #60: `FcmPushNotifier` logs and counts the push as not sent; `AppJourneyTests.A_client_cancels_and_withdraws_and_the_accountant_decides_within_the_accountant_role` |
@@ -285,6 +286,7 @@ follow-up work, which is an open row in the story that will do it.
 | DEC-F02 | `specs/F02-assign-print/spec.md` Clarifications | Decisions 1–7: batch assign to an active delivery man (validated all or nothing), assignable statuses preparing/exit_from_the_store/in_the_way, unassign, key `orders.assign_delivery`, orders filter + resource keys, print-sheet data with cash to collect, receipt code as QR value | design | F-02 | closed | F-02 PR #70: `DeliveryAssignmentTests` (Category F02), `deltas/F-02.json`, FE-40 |
 | DEC-F03 | `specs/F03-receipt-confirmation/spec.md` Clarifications | Decisions 1–6: client confirm route (code typed or scanned, trimmed, case-insensitive), only while the courier holds the order, repeat answers 200 unchanged, one transaction with history + vendor earnings + store push, staff override `mark_delivered` (`orders.assign_delivery`), resource keys without the code, timeline of every actor | design | F-03 | closed | F-03 PR #71: `ReceiptConfirmationTests` |
 | DEC-F04 | `specs/F04-vendor-statement/spec.md` Clarifications | Decisions 1–6: vendor list with period figures and all-time balance, statement with ledger entries, payout never above the balance (row lock), `accounting.*` keys for the accountant, staff lookups, no vendor-side view in rev 4 | design | F-04 | closed | F-04 PR #72: `VendorStatementTests` |
-| DEC-F05 | `specs/F05-cash-wallet/spec.md` Clarifications | Decisions 1–8: pending cash (delivered/finished cash orders without a live collection), record once per order (order lock, note for a difference), corrections as new rows, live-row list with totals, `cash_collections.*` keys for the accountant, own withdrawals list, decision notice, provider request notifies staff | design | F-05 | closed | F-05 PR #TBD: `CashCollectionTests` |
-| DEC-F06 | `specs/F06-tabby/spec.md` Clarifications | Decisions 1–8: Tabby off without keys (no trust-and-flag), session per payment with the Q-04 scope rule, capture only after Tabby confirms an authorization of the exact amount (app and webhook share it, row lock, once), webhook secret header, refunds of Tabby money back to Tabby via a worker (4xx → failed + staff notice, 5xx → retried) | design | F-06 | closed | F-06 PR #TBD: `CheckoutEndpointTests` (F06) |
+| DEC-F05 | `specs/F05-cash-wallet/spec.md` Clarifications | Decisions 1–8: pending cash (delivered/finished cash orders without a live collection), record once per order (order lock, note for a difference), corrections as new rows, live-row list with totals, `cash_collections.*` keys for the accountant, own withdrawals list, decision notice, provider request notifies staff | design | F-05 | closed | F-05 PR #73: `CashCollectionTests` |
+| DEC-F06 | `specs/F06-tabby/spec.md` Clarifications | Decisions 1–8: Tabby off without keys (no trust-and-flag), session per payment with the Q-04 scope rule, capture only after Tabby confirms an authorization of the exact amount (app and webhook share it, row lock, once), webhook secret header, refunds of Tabby money back to Tabby via a worker (4xx → failed + staff notice, 5xx → retried) | design | F-06 | closed | F-06 PR #74: `CheckoutEndpointTests` (F06) |
 | DEC-F07 | `specs/F07-tamara/spec.md` Clarifications | Decisions 1–7: Tamara off without keys; F-06's flow generalised to an instalment contract (Tabby and Tamara two implementations); Tamara session; authorise-then-capture; HS256 notification token; cancel/simplified refund; FE-45 | design | F-07 | closed | F-07 PR #75: `CheckoutEndpointTests.Tamara.cs` (F07) + F-06 tests unchanged |
+| DEC-F08 | `specs/F08-targeted-coupons/spec.md` Clarifications | Decisions 1–7: one audience per coupon (everyone / users / segments); live segments new_customers, clients, providers; eligibility inside the one coupon check (cart + checkout); dashboard input; notices once per user / per added segment; additive dashboard output; FE-46 | design | F-08 | closed | F-08 PR #76: `TargetedCouponTests` (F08) |

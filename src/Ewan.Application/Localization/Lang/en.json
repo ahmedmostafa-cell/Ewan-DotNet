@@ -119,7 +119,10 @@
             "not_found": "The coupon is not found",
             "coupon_is_expired": "coupon has expired",
             "You_have_exceeded_number_of_times_you_used_coupon": "You have exceeded the number of times you used",
-            "expired_date": "Ensure coupon start or end date"
+            "expired_date": "Ensure coupon start or end date",
+            "not_eligible": "This coupon is not available to you",
+            "targeted_title": "A coupon for you",
+            "targeted_body": "Use the code :code for a discount on your next order"
         },
         "sort": {
             "top_rate": "Top Rate ",

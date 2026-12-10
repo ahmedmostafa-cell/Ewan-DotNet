@@ -1,0 +1,20 @@
+# Red demo R2-list-not-filtered: src/Ewan.Application/Features/Coupons/CouponFeatures.cs
+# mutation: 'var coupons = (await VisibleAsync(db.Coupons.AsNoTracking(), request.UserId, cancellationToken).ConfigureAwait(false))' -> 'var coupons = db.Coupons.AsNoTracking()'
+@@ -184,7 +184,7 @@
+ 
+         // whereDate(start_at) <= today and whereDate(end_at) >= today, in Riyadh days; uses left (decision 4).
+         var (today, tomorrow) = Day(TimeZoneInfo.ConvertTimeFromUtc(clock.GetUtcNow().UtcDateTime, Riyadh).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
+-        var coupons = (await VisibleAsync(db.Coupons.AsNoTracking(), request.UserId, cancellationToken).ConfigureAwait(false))
++        var coupons = db.Coupons.AsNoTracking()
+             .Where(c => c.IsActive && c.MaxUsedNum != null && c.MaxUsedNum > c.NumOfUsed && c.StartAt < tomorrow && c.EndAt >= today)
+             .OrderBy(c => c.Id);
+         return await PageAsync(coupons, request.Page, 6, cancellationToken).ConfigureAwait(false);
+## tests/Ewan.IntegrationTests (Category=F08)
+failed Ewan.IntegrationTests.Coupons.TargetedCouponTests.A_coupon_for_chosen_users_is_shown_to_and_redeemed_by_them_only_and_each_is_told_once (4s 092ms)
+  Expected (ListedAsync(otherToken)) {"WELCOME10", "VIP50", "F08U40"} to not contain "F08U40".
+failed Ewan.IntegrationTests.Coupons.TargetedCouponTests.A_coupon_for_segments_follows_its_members_and_tells_members_of_segments_as_they_are_added (1s 055ms)
+  Expected (ListedAsync(returningToken)) {"WELCOME10", "VIP50", "F08U40", "F08S43"} to not contain "F08S43".
+  total: 2
+  failed: 2
+  succeeded: 0
+  skipped: 0
