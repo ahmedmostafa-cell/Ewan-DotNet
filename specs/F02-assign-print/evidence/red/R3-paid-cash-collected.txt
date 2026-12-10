@@ -1,0 +1,18 @@
+# Red demo R3-paid-cash-collected: src/Ewan.API/Endpoints/Orders/DashboardOrderEndpoints.cs
+# mutation: 'payType == "cash" && isPayment != "paid"' -> 'payType == "cash"'
+@@ -113,7 +113,7 @@
+ 
+     /// <summary>F-02 decision 6: cash the courier collects — the total of a cash order not yet paid, else nothing.</summary>
+     internal static decimal AmountToCollect(string payType, string isPayment, decimal total) =>
+-        payType == "cash" && isPayment != "paid" ? total : 0m;
++        payType == "cash" ? total : 0m;
+ 
+     /// <summary>F-02: <c>Y-m-d H:i</c> in Riyadh.</summary>
+     internal static string RiyadhTime(DateTime utc) =>
+## tests/Ewan.IntegrationTests (Category=F02)
+failed Ewan.IntegrationTests.Delivery.DeliveryAssignmentTests.The_sheet_lists_his_open_orders_with_codes_and_the_cash_to_collect (4s 423ms)
+  Expected data["amount_to_collect"]!.GetValue<double>() to be 1754.84, but found 3509.68 (difference of 1754.84).
+  total: 5
+  failed: 1
+  succeeded: 4
+  skipped: 0

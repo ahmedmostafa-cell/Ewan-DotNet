@@ -1,0 +1,18 @@
+# Red demo R4-accountant-may-assign: src/Ewan.Application/Authorization/dashboard-permissions.json
+# mutation: '"uri": "/api/dashboard/orders/assign_delivery_agent",\n  "access": "permission",\n  "key": "orders.assign_delivery"' -> '"uri": "/api/dashboard/orders/assign_delivery_agent",\n  "access": "permission",\n  "key": "orders.index"'
+@@ -710,7 +710,7 @@
+   "method": "POST",
+   "uri": "/api/dashboard/orders/assign_delivery_agent",
+   "access": "permission",
+-  "key": "orders.assign_delivery",
++  "key": "orders.index",
+   "action": "F-02 DashboardOrderEndpoints@assign"
+  },
+  {
+## tests/Ewan.IntegrationTests (Category=F02)
+failed Ewan.IntegrationTests.Delivery.DeliveryAssignmentTests.Assigning_needs_its_own_permission_and_the_accountant_reads_the_sheet (179ms)
+  Expected (api.SendJsonAsync(HttpMethod.Post, path, accountant, new JsonObject())).Status to be HttpStatusCode.Forbidden {value: 403}, but found HttpStatusCode.UnprocessableEntity {value: 422}.
+  total: 5
+  failed: 1
+  succeeded: 4
+  skipped: 0

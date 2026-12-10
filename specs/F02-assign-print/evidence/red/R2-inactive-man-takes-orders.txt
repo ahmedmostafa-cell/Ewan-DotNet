@@ -1,0 +1,17 @@
+# Red demo R2-inactive-man-takes-orders: src/Ewan.Application/Features/Delivery/DeliveryAssignmentFeatures.cs
+# mutation: 'a.Id == id && a.IsActive' -> 'a.Id == id'
+@@ -40,7 +40,7 @@
+             {
+                 var id = long.TryParse(PhpInput.Text(value), out var parsed) ? parsed : -1;
+                 return attribute == "delivery_agent_id"
+-                    ? await db.DeliveryAgents.AnyAsync(a => a.Id == id && a.IsActive, ct).ConfigureAwait(false)
++                    ? await db.DeliveryAgents.AnyAsync(a => a.Id == id, ct).ConfigureAwait(false)
+                     : statuses.ContainsKey(id);
+             },
+             custom: (_, value, _) => Task.FromResult(
+## tests/Ewan.IntegrationTests (Category=F02)
+failed Ewan.IntegrationTests.Delivery.DeliveryAssignmentTests.A_batch_with_one_bad_order_changes_nothing (509ms)
+  total: 5
+  failed: 1
+  succeeded: 4
+  skipped: 0

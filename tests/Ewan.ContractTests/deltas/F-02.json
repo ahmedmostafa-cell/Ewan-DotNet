@@ -1,0 +1,392 @@
+[
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 29,
+    "path": "body:data[*].delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 29,
+    "path": "body:data[*].assigned_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 29,
+    "path": "body:data[*].receipt_code",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 30,
+    "path": "body:data[*].delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 30,
+    "path": "body:data[*].assigned_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 30,
+    "path": "body:data[*].receipt_code",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 31,
+    "path": "body:data[*].delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 31,
+    "path": "body:data[*].assigned_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 31,
+    "path": "body:data[*].receipt_code",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 32,
+    "path": "body:data[*].delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 32,
+    "path": "body:data[*].assigned_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 32,
+    "path": "body:data[*].receipt_code",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 33,
+    "path": "body:data[*].delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 33,
+    "path": "body:data[*].assigned_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 33,
+    "path": "body:data[*].receipt_code",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 34,
+    "path": "body:data[*].delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 34,
+    "path": "body:data[*].assigned_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 34,
+    "path": "body:data[*].receipt_code",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 35,
+    "path": "body:data[*].delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 35,
+    "path": "body:data[*].assigned_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 35,
+    "path": "body:data[*].receipt_code",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 36,
+    "path": "body:data[*].delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 36,
+    "path": "body:data[*].assigned_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 36,
+    "path": "body:data[*].receipt_code",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 38,
+    "path": "body:data[*].delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 38,
+    "path": "body:data[*].assigned_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 38,
+    "path": "body:data[*].receipt_code",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 40,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 40,
+    "path": "body:data.assigned_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 40,
+    "path": "body:data.receipt_code",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 41,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 41,
+    "path": "body:data.assigned_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 41,
+    "path": "body:data.receipt_code",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 42,
+    "path": "body:data.delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 42,
+    "path": "body:data.assigned_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 42,
+    "path": "body:data.receipt_code",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 43,
+    "path": "body:data[*].delivery_agent",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 43,
+    "path": "body:data[*].assigned_at",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 43,
+    "path": "body:data[*].receipt_code",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "F-02 decision 5: the dashboard order resource adds delivery_agent, assigned_at and receipt_code after its existing keys (rev 4 §3 delivery men; Laravel had none).",
+    "designRef": "F-02 decision 5 (rev 4 §3)"
+  }
+]

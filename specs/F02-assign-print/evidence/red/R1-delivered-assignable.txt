@@ -1,0 +1,18 @@
+# Red demo R1-delivered-assignable: src/Ewan.Application/Features/Delivery/DeliveryAssignmentFeatures.cs
+# mutation: '&& !DashboardOrderHandlers.Assignable.Contains(status)' -> '&& status == "pending"'
+@@ -44,7 +44,7 @@
+                     : statuses.ContainsKey(id);
+             },
+             custom: (_, value, _) => Task.FromResult(
+-                statuses.TryGetValue(long.TryParse(PhpInput.Text(value), out var id) ? id : -1, out var status) && !DashboardOrderHandlers.Assignable.Contains(status)
++                statuses.TryGetValue(long.TryParse(PhpInput.Text(value), out var id) ? id : -1, out var status) && status == "pending"
+                     ? LaravelTranslator.Default.Get("dashboard.messages.order_cannot_be_assigned", request.Locale)
+                     : null)).ConfigureAwait(false);
+ 
+## tests/Ewan.IntegrationTests (Category=F02)
+failed Ewan.IntegrationTests.Delivery.DeliveryAssignmentTests.A_batch_with_one_bad_order_changes_nothing (295ms)
+  Expected refused.Status to be HttpStatusCode.UnprocessableEntity {value: 422} because delivered, but found HttpStatusCode.OK {value: 200}.
+  total: 5
+  failed: 1
+  succeeded: 4
+  skipped: 0

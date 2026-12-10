@@ -47,6 +47,9 @@ ADDITIONS = [
     ("PUT", "/api/dashboard/delivery_agents/{delivery_agent}", "delivery_agents.update", "F-01 DeliveryAgentEndpoints@update"),
     ("PATCH", "/api/dashboard/delivery_agents/{delivery_agent}", "delivery_agents.update", "F-01 DeliveryAgentEndpoints@update"),
     ("DELETE", "/api/dashboard/delivery_agents/{delivery_agent}", "delivery_agents.destroy", "F-01 DeliveryAgentEndpoints@destroy"),
+    ("GET", "/api/dashboard/delivery_agents/{delivery_agent}/sheet", "delivery_agents.show", "F-02 DashboardOrderEndpoints@sheet"),
+    ("POST", "/api/dashboard/orders/assign_delivery_agent", "orders.assign_delivery", "F-02 DashboardOrderEndpoints@assign"),
+    ("POST", "/api/dashboard/orders/unassign_delivery_agent", "orders.assign_delivery", "F-02 DashboardOrderEndpoints@unassign"),
 ]
 
 
