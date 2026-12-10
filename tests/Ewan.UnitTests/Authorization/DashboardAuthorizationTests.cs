@@ -29,13 +29,12 @@ public sealed partial class DashboardAuthorizationTests
 
         Catalog.Routes.Select(r => $"{r.Method} {r.Uri}").Should().BeEquivalentTo(manifest.Concat(additions));
         manifest.Should().HaveCount(216, "194 V1 rows (five PUT|PATCH) and 16 V2 rows (one PUT|PATCH)");
-        additions.Should().HaveCount(11, "F-01 delivery men: five resource routes (PUT and PATCH) and the active list; F-02 assign, unassign, sheet; F-03 mark delivered");
+        additions.Should().HaveCount(14, "F-01 delivery men: five resource routes (PUT and PATCH) and the active list; F-02 assign, unassign, sheet; F-03 mark delivered; F-04 vendors, statement, payout");
     }
 
     [Theory]
     [InlineData("GET", "/api/dashboard/countries", "countries.index")]
     [InlineData("HEAD", "/api/dashboard/countries/{country}", "countries.show")]
-    [InlineData("GET", "/api/dashboard/countries_without_pagination", "countries.index")]
     [InlineData("PATCH", "/api/dashboard/countries/{country}", "countries.update")]
     [InlineData("POST", "/api/dashboard/feature/{feature}/values", "feature.update")]
     [InlineData("DELETE", "/api/dashboard/feature/{feature}/values/{value}", "feature.destroy")]
@@ -63,6 +62,8 @@ public sealed partial class DashboardAuthorizationTests
     [InlineData("GET", "/api/dashboard/get_my_permissions", DashboardAccess.Staff)]
     [InlineData("GET", "/api/dashboard/statistics", DashboardAccess.Staff)]
     [InlineData("GET", "/api/dashboard/notifications", DashboardAccess.Staff)]
+    [InlineData("GET", "/api/dashboard/countries_without_pagination", DashboardAccess.Staff)]
+    [InlineData("GET", "/api/dashboard/category_tree", DashboardAccess.Staff)]
     public void Session_and_self_service_routes_need_no_permission(string method, string uri, DashboardAccess access)
     {
         var route = Catalog.Find(method, uri)!;

@@ -22,3 +22,6 @@ Routes .NET may serve that Laravel's `route:list` does not contain. Each needs a
 | GET | `/api/dashboard/delivery_agents/{delivery_agent}/sheet` | F-02 | Print-sheet data of a delivery man's open orders with receipt codes (rev 4 §4 item 3: the admin page prints; `delivery_agents.show`, FE-40) |
 | POST | `/api/client/orders/{order}/confirm_receipt` | F-03 | Rev 4 §3 F-03 / R-01 §7.9: the ordering client confirms receipt with the courier's code (typed or the scanned QR value); orders with a delivery man reach `delivered` only this way or by staff (FE-41) |
 | POST | `/api/dashboard/orders/{order}/mark_delivered` | F-03 | R-01 §7.9 admin override: staff deliver an order with a courier without the code (`orders.assign_delivery`, FE-41) |
+| GET | `/api/dashboard/accounting/vendors` | F-04 | Rev 4 §3 F-04 / R-01 §8.6: the accountant's vendor list with the period's taken, delivered, commission, returns, cash collected, paid and the balance owed (`accounting.index`, FE-42) |
+| GET | `/api/dashboard/accounting/vendors/{provider}` | F-04 | Rev 4 §3 F-04: one vendor's statement — figures and the period's ledger entries (`accounting.show`, FE-42) |
+| POST | `/api/dashboard/accounting/vendors/{provider}/payouts` | F-04 | R-01 §8.6: the accountant records a payout to the vendor, never above the balance (`accounting.payout`, FE-42) |

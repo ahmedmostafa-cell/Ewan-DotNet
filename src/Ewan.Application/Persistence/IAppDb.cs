@@ -72,6 +72,8 @@ public interface IAppDb
 
     DbSet<VendorLedgerEntry> VendorLedgerEntries { get; }
 
+    DbSet<VendorPayout> VendorPayouts { get; }
+
     DbSet<CashCollection> CashCollections { get; }
 
     DbSet<DeliveryAgent> DeliveryAgents { get; }

@@ -1,0 +1,18 @@
+# Red demo R1-payout-above-balance: src/Ewan.Application/Features/Accounting/VendorStatementFeatures.cs
+# mutation: 'if (amount > balance)' -> 'if (amount > balance + 1000)'
+@@ -109,7 +109,7 @@
+         await db.Users.IgnoreQueryFilters().Where(u => u.Id == id).ExecuteUpdateAsync(s => s.SetProperty(u => u.UpdatedAt, u => u.UpdatedAt), cancellationToken)
+             .ConfigureAwait(false);
+         var balance = await db.VendorLedgerEntries.Where(e => e.ProviderUserId == id).SumAsync(e => e.Amount, cancellationToken).ConfigureAwait(false);
+-        if (amount > balance)
++        if (amount > balance + 1000)
+         {
+             throw new LaravelValidationException([new("amount", [LaravelTranslator.Default.Get("dashboard.messages.payout_over_balance", request.Locale)])]);
+         }
+## tests/Ewan.IntegrationTests (Category=F04)
+failed Ewan.IntegrationTests.Accounting.VendorStatementTests.A_payout_is_validated_against_the_balance_and_posts_one_ledger_entry (458ms)
+  Expected refused.Status to be HttpStatusCode.UnprocessableEntity {value: 422} because {"amount":"92.01","method":"cash"}, but found HttpStatusCode.OK {value: 200}.
+  total: 4
+  failed: 1
+  succeeded: 3
+  skipped: 0

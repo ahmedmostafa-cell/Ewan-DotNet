@@ -406,15 +406,14 @@ public sealed class CountryEndpointTests(CountriesApiFixture api) : IClassFixtur
         (await SendAsync(HttpMethod.Delete, "/api/dashboard/countries/999", token)).Status.Should().Be(HttpStatusCode.NotFound);
     }
 
+    // F-04 decision 5: the read-only lookup lists (pickers, filters) are staff routes, tested in VendorStatementTests.
     [Theory]
     [InlineData("GET", "/api/dashboard/countries")]
     [InlineData("POST", "/api/dashboard/countries")]
-    [InlineData("GET", "/api/dashboard/countries_without_pagination")]
     [InlineData("GET", "/api/dashboard/countries/1")]
     [InlineData("PUT", "/api/dashboard/countries/1")]
     [InlineData("PATCH", "/api/dashboard/countries/1")]
     [InlineData("DELETE", "/api/dashboard/countries/1")]
-    [InlineData("GET", "/api/dashboard/country/1/cities")]
     public async Task Dashboard_routes_need_staff_with_the_countries_permission(string method, string path)
     {
         (await SendAsync(new HttpMethod(method), path)).Status.Should().Be(HttpStatusCode.Unauthorized);

@@ -295,7 +295,7 @@ public sealed class SimulationSeeder
                         FrontRouteName = key,
                         Icon = action == "index" ? "fa-list" : "fa-pen",
                         ShowInSideBar = action == "index",
-                        IsControlPermission = action is "store" or "update" or "destroy" or "assign_delivery",
+                        IsControlPermission = action is "store" or "update" or "destroy" or "assign_delivery" or "payout",
                     };
                     permission.Translations.Add(new PermissionTranslation { Locale = "ar", Title = $"{verb.Ar} {title.Ar}" });
                     permission.Translations.Add(new PermissionTranslation { Locale = "en", Title = $"{verb.En} {title.En}" });

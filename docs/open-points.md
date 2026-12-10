@@ -21,7 +21,7 @@ not merge while any row is open.** The fence `tests/Ewan.UnitTests/OpenPoints/Op
 **When a story ships:** set its rows to `closed` (or `wont-fix` with the reason) with Evidence, add the story to
 **Delivered stories**, and update the counts.
 
-Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01, F-02, F-03
+Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01, F-02, F-03, F-04
 
 **Closing stories.** Q-01 phone digit rules · Q-02 provider access and scoping · Q-03 small backend fixes · Q-04 money
 correctness · **Q-05 further backend fixes** — added because Q-03 would have become too large: the backend bugs, gaps
@@ -35,7 +35,7 @@ confirmations, deferred and doc-only items). Rows already closed by a merged sto
 **Front-end findings.** A QC finding whose fix is front-end only is assigned to Z-01: the backend side is done, and
 Z-01 closes it as `wont-fix` with "front-end only, handoff FE-n delivered" once the consolidated handoff exists, or as
 `closed` when the front-end team confirms the fix. A finding marked "both" is assigned to the story that does the
-backend part. `fe-handoff` rows (FE-1, FE-23, FE-26, FE-32, FE-33, FE-34, FE-35, FE-36, FE-37, FE-38, FE-39, FE-40, FE-41) close when the front-end team confirms.
+backend part. `fe-handoff` rows (FE-1, FE-23, FE-26, FE-32, FE-33, FE-34, FE-35, FE-36, FE-37, FE-38, FE-39, FE-40, FE-41, FE-42) close when the front-end team confirms.
 
 **Kinds.** bug · gap · design · escalation · blocked-access · fe-handoff · deferred. **Statuses.** open · closed · wont-fix.
 
@@ -56,14 +56,14 @@ follow-up work, which is an open row in the story that will do it.
 | F-01 | 0 | 1 | 0 | 1 |
 | F-02 | 0 | 2 | 0 | 2 |
 | F-03 | 0 | 3 | 0 | 3 |
-| F-04 | 3 | 0 | 0 | 3 |
+| F-04 | 0 | 4 | 0 | 4 |
 | F-05 | 3 | 0 | 0 | 3 |
 | F-06 | 1 | 0 | 0 | 1 |
 | F-07 | 1 | 0 | 0 | 1 |
 | F-08 | 0 | 1 | 0 | 1 |
-| Z-01 | 87 | 2 | 0 | 89 |
+| Z-01 | 88 | 2 | 0 | 90 |
 | Merged S-0NN / R-0N | 0 | 46 | 7 | 53 |
-| Total | 95 | 109 | 7 | 211 |
+| Total | 93 | 113 | 7 | 213 |
 
 ## Register
 
@@ -76,9 +76,9 @@ follow-up work, which is an open row in the story that will do it.
 | F214 | QC High (PP2) | Provider `products/{id}` looks the id up as an unscoped store listing: wrong product or another store's listing | bug | Q-02 | closed | Q-02, PR #64: `{id}` is the product id, answered with the store's own listing (404 otherwise); `ProviderAccessTests.Provider_product_details_take_the_product_id_and_show_only_the_stores_own_listing`; FE-34 |
 | F300 | QC High (AD2, RB) | Admin portal has no role-aware UI; FE permission keys differ from the API keys (= F400, F501; FE-1 optional improvement) | gap | Z-01 | open | |
 | F301 | QC High (AD1, RB) | Home calls products/orders/withdrawals for every role, so the accountant and custom roles bounce to access denied | bug | Z-01 | open | |
-| F303 | QC High (AD6) | Accountant cannot open the Clients/Providers lists: their country/city filters need `countries.index` / `cities.index` (backend: lookups for staff) | bug | F-04 | open | |
+| F303 | QC High (AD6) | Accountant cannot open the Clients/Providers lists: their country/city filters need `countries.index` / `cities.index` (backend: lookups for staff) | bug | F-04 | closed | F-04 PR #72 (decision 5): the lookups behind the Clients/Providers filters (`countries_without_pagination`, `country/{id}/cities`, `cities_without_pagination`, `city/{id}/districts`, `districts_without_pagination`, `category_tree`) are staff routes; `VendorStatementTests.Staff_without_the_accounting_keys_are_refused_and_every_staff_member_reads_the_lookups` |
 | F410 | QC High (AD3) | Admin Sliders screen failed: S-021 not ported (= F315) | gap | S-021 | closed | S-021 PR #59: `SliderEndpoints.cs` (v1 CRUD, V2 store/update); `SliderEndpointTests`; FE-32 |
-| F500 | QC High (AD5, AD6, AD7) | Background calls the accountant may not make (filters, Home alerts, search) answer 403 and push it to access denied | bug | F-04 | open | |
+| F500 | QC High (AD5, AD6, AD7) | Background calls the accountant may not make (filters, Home alerts, search) answer 403 and push it to access denied | bug | F-04 | closed | F-04 PR #72 (decision 5): backend part = staff lookups; calls to routes the role has no key for (Home verification alert, product search) stay 403 — FE-42 lists the calls the front end must skip without the key |
 | F101 | QC Medium (CA1) | Client e-mail login sends neither e-mail nor phone, so it always fails | bug | Z-01 | open | |
 | F104 | QC Medium (CA1) | Client phone change and contact form require 10–23 digits; 9-digit Saudi numbers refused | bug | Q-01 | closed | Q-01, PR #63: phone change takes `phone_number_by_country`, contact 8–23; `PhoneDigitRuleTests.Phone_change_accepts_a_nine_digit_saudi_phone`, `…Contact_accepts_a_nine_digit_saudi_phone_and_keeps_the_8_to_23_bound`; FE-33 |
 | F106 | QC Medium (CA2) | Client product list: colour/size/feature filters commented out | gap | Z-01 | open | |
@@ -100,7 +100,7 @@ follow-up work, which is an open row in the story that will do it.
 | F219 | QC Medium (PP2) | Orders in `exit_from_the_store` show no action buttons although the API allows the next steps | bug | Z-01 | open | |
 | F223 | QC Medium (PP2) | Provider portal has no returns list or return decision | gap | Z-01 | open | |
 | F302 | QC Medium (AD1) | Admin global search queries every group; a 403 on one group navigates to access denied | bug | Z-01 | open | |
-| F304 | QC Medium (AD1) | Accountant cannot open their own Profile: the phone-code picker needs `countries.index` (backend: lookups for staff) | bug | F-04 | open | |
+| F304 | QC Medium (AD1) | Accountant cannot open their own Profile: the phone-code picker needs `countries.index` (backend: lookups for staff) | bug | F-04 | closed | F-04 PR #72 (decision 5): `countries_without_pagination` is a staff route for the profile phone-code picker (the paginated `countries` list stays the Countries screen, `countries.index`); the picker switch is in FE-42 |
 | F305 | QC Medium (AD1) | A deactivated staff member or an app token gets 403 everywhere, logout included, and is stuck | bug | Q-05 | closed | Q-05 PR #67, decision 2: logout is catalogued `authenticated` (any valid token signs out); an account that is not active, unbanned staff gets 401 from `DashboardGate` (the dashboard signs out); staff without the permission keep the 403 page; FE-37 |
 | F307 | QC Medium (AD2) | Permissions form offers Laravel-era route names: UI-created permissions grant nothing, editing a seeded one breaks it | bug | Q-05 | closed | Q-05 PR #67, decision 3: `PermissionNames.Resolve` turns the form's Laravel-era names (`slider/.GET`, `client/*/.PUT`, `cashout-requests/*/accept/.POST`) into the catalog key they meant; store and update save the key; any other name is 422 `exists`; FE-37 |
 | F310 | QC Medium (AD1) | Admin profile save requires an e-mail ending in `@letters.com`; seeded `@ewan.test` staff cannot save | design | Q-05 | closed | Q-05 PR #67, decision 5: profile e-mail rule required, email, unique (any valid address, `@ewan.test` included) |
@@ -228,6 +228,7 @@ follow-up work, which is an open row in the story that will do it.
 | FE-39 | `frontend-handoff/FE-39-delivery-men.md` | Vue Admin: new Delivery men screen (list with keyword/active filters, add, edit, deactivate, delete refused with history) on `/api/dashboard/delivery_agents`; permission keys `delivery_agents.*` | fe-handoff | Z-01 | open | |
 | FE-40 | `frontend-handoff/FE-40-assign-print.md` | Vue Admin: assign/unassign orders to a delivery man (batch), filter orders by delivery man, print a delivery man's sheet with a QR per order | fe-handoff | Z-01 | open | |
 | FE-41 | `frontend-handoff/FE-41-receipt-confirmation.md` | Client app: confirm receipt by typing or scanning the courier's code (`can_confirm_receipt`, `delivery_agent`, `receipt_confirmed_at`); Vue Admin: mark an order with a courier delivered; timeline now marks the store's steps | fe-handoff | Z-01 | open | |
+| FE-42 | `frontend-handoff/FE-42-vendor-statements.md` | Vue Admin: Vendor statements screen (list, statement, record payout), accountant pickers from the staff lookups, skip calls the role has no key for | fe-handoff | Z-01 | open | |
 | S055-Q1 | `specs/055-full-qc/spec.md` | Flutter sign-up OTP never completed: `client/verify` without `phone_code` answered 404 | bug | S-055 | closed | PR #60: `phone_code` from `country_id` (`ClientAuthFeatures`); `deltas/S-026.json`; `AppJourneyTests.A_new_client_buys_the_store_delivers_and_the_client_rates_it` |
 | S055-Q2 | `specs/055-full-qc/spec.md` | Product details 404 on `release` builds (v2 alias missing) (= F100) | gap | S-055 | closed | PR #60: `GET /api/v2/client/products/{id}` in `ClientCatalogEndpoints.cs`; route gate demands delivered approved additions |
 | S055-Q3 | `specs/055-full-qc/spec.md` | A push failure turned a committed request into a 500 | bug | S-055 | closed | PR #60: `FcmPushNotifier` logs and counts the push as not sent; `AppJourneyTests.A_client_cancels_and_withdraws_and_the_accountant_decides_within_the_accountant_role` |
@@ -280,3 +281,4 @@ follow-up work, which is an open row in the story that will do it.
 | DEC-F01 | `specs/F01-delivery-men/spec.md` Clarifications | Decisions 1–6: dashboard resource routes + active picker, fields and country digit rule, filters, no delete with history, `delivery_agents.*` keys (accountant reads), deactivation kept for F-02 | design | F-01 | closed | F-01 PR #69: `DeliveryAgentEndpointTests` (Category F01), FE-39 |
 | DEC-F02 | `specs/F02-assign-print/spec.md` Clarifications | Decisions 1–7: batch assign to an active delivery man (validated all or nothing), assignable statuses preparing/exit_from_the_store/in_the_way, unassign, key `orders.assign_delivery`, orders filter + resource keys, print-sheet data with cash to collect, receipt code as QR value | design | F-02 | closed | F-02 PR #70: `DeliveryAssignmentTests` (Category F02), `deltas/F-02.json`, FE-40 |
 | DEC-F03 | `specs/F03-receipt-confirmation/spec.md` Clarifications | Decisions 1–6: client confirm route (code typed or scanned, trimmed, case-insensitive), only while the courier holds the order, repeat answers 200 unchanged, one transaction with history + vendor earnings + store push, staff override `mark_delivered` (`orders.assign_delivery`), resource keys without the code, timeline of every actor | design | F-03 | closed | F-03 PR #71: `ReceiptConfirmationTests` |
+| DEC-F04 | `specs/F04-vendor-statement/spec.md` Clarifications | Decisions 1–6: vendor list with period figures and all-time balance, statement with ledger entries, payout never above the balance (row lock), `accounting.*` keys for the accountant, staff lookups, no vendor-side view in rev 4 | design | F-04 | closed | F-04 PR #72: `VendorStatementTests` |

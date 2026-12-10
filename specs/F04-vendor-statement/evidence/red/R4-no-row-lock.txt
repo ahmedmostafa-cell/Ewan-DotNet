@@ -1,0 +1,18 @@
+# Red demo R4-no-row-lock: src/Ewan.Application/Features/Accounting/VendorStatementFeatures.cs
+# mutation: 'await db.Users.IgnoreQueryFilters().Where(u => u.Id == id).ExecuteUpdateAsync(s => s.SetProperty(u => u.UpdatedAt, u => u.UpdatedAt), cancellationToken)' -> 'await db.Users.IgnoreQueryFilters().Where(u => u.Id == -id).ExecuteUpdateAsync(s => s.SetProperty(u => u.UpdatedAt, u => u.UpdatedAt), cancellationToken)'
+@@ -106,7 +106,7 @@
+ 
+         // Decision 3: lock the vendor's row first, so a second payout waits and then sees the first one's ledger entry.
+         await using var transaction = await db.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
+-        await db.Users.IgnoreQueryFilters().Where(u => u.Id == id).ExecuteUpdateAsync(s => s.SetProperty(u => u.UpdatedAt, u => u.UpdatedAt), cancellationToken)
++        await db.Users.IgnoreQueryFilters().Where(u => u.Id == -id).ExecuteUpdateAsync(s => s.SetProperty(u => u.UpdatedAt, u => u.UpdatedAt), cancellationToken)
+             .ConfigureAwait(false);
+         var balance = await db.VendorLedgerEntries.Where(e => e.ProviderUserId == id).SumAsync(e => e.Amount, cancellationToken).ConfigureAwait(false);
+         if (amount > balance)
+## tests/Ewan.IntegrationTests (Category=F04)
+failed Ewan.IntegrationTests.Accounting.VendorStatementTests.A_payout_is_validated_against_the_balance_and_posts_one_ledger_entry (564ms)
+  Expected both.Select(r => r.Status)[1] to equal HttpStatusCode.UnprocessableEntity {value: 422} by value, but found HttpStatusCode.OK {value: 200}.
+  total: 4
+  failed: 1
+  succeeded: 3
+  skipped: 0

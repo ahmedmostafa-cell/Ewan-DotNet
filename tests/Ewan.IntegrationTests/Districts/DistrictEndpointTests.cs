@@ -133,10 +133,10 @@ public sealed class DistrictEndpointTests(CountriesApiFixture api) : IClassFixtu
         (await api.SendJsonAsync(HttpMethod.Delete, "/api/dashboard/districts/999999", token)).Status.Should().Be(HttpStatusCode.NotFound);
     }
 
+    // F-04 decision 5: the read-only lookup lists (pickers, filters) are staff routes, tested in VendorStatementTests.
     [Theory]
     [InlineData("GET", "/api/dashboard/districts")]
     [InlineData("POST", "/api/dashboard/districts")]
-    [InlineData("GET", "/api/dashboard/districts_without_pagination")]
     [InlineData("GET", "/api/dashboard/districts/1")]
     [InlineData("PUT", "/api/dashboard/districts/1")]
     [InlineData("PATCH", "/api/dashboard/districts/1")]
