@@ -9,4 +9,4 @@
 | Red demos | `evidence/red/R1..R5` | all red; sources restored, rebuilt clean |
 | Goldens | `deltas/F-03.json` (137: resource keys on S-043/044/045/046/047/048/051, timeline on S-045), collected with a temporary uncommitted dump loop | scoped order-story replay 7/7; full contract replay **115/115** |
 | Format | `dotnet format Ewan.sln --verify-no-changes` | clean before push |
-| Full suite + coverage gate | CI `build-test` | see the PR |
+| Full suite + coverage gate | CI `build-test` | PR #71 run 48504974498 **green** (merged e167a79) |

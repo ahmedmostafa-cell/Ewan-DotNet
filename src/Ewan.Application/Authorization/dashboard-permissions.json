@@ -43,6 +43,27 @@
  },
  {
   "method": "GET",
+  "uri": "/api/dashboard/accounting/vendors",
+  "access": "permission",
+  "key": "accounting.index",
+  "action": "F-04 VendorStatementEndpoints@index"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/accounting/vendors/{provider}",
+  "access": "permission",
+  "key": "accounting.show",
+  "action": "F-04 VendorStatementEndpoints@show"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/accounting/vendors/{provider}/payouts",
+  "access": "permission",
+  "key": "accounting.payout",
+  "action": "F-04 VendorStatementEndpoints@payout"
+ },
+ {
+  "method": "GET",
   "uri": "/api/dashboard/admin_side_bar",
   "access": "staff",
   "key": null,
@@ -114,8 +135,8 @@
  {
   "method": "GET",
   "uri": "/api/dashboard/category_tree",
-  "access": "permission",
-  "key": "category.index",
+  "access": "staff",
+  "key": null,
   "action": "Category/CategoryController@categoryTree"
  },
  {
@@ -184,15 +205,15 @@
  {
   "method": "GET",
   "uri": "/api/dashboard/cities_without_pagination",
-  "access": "permission",
-  "key": "cities.index",
+  "access": "staff",
+  "key": null,
   "action": "City/CityController@getCitiesWithoutPagination"
  },
  {
   "method": "GET",
   "uri": "/api/dashboard/city/{city}/districts",
-  "access": "permission",
-  "key": "cities.index",
+  "access": "staff",
+  "key": null,
   "action": "City/CityController@getDistricts"
  },
  {
@@ -345,15 +366,15 @@
  {
   "method": "GET",
   "uri": "/api/dashboard/countries_without_pagination",
-  "access": "permission",
-  "key": "countries.index",
+  "access": "staff",
+  "key": null,
   "action": "Country/CountryController@getCountriesWithoutPagination"
  },
  {
   "method": "GET",
   "uri": "/api/dashboard/country/{country}/cities",
-  "access": "permission",
-  "key": "countries.index",
+  "access": "staff",
+  "key": null,
   "action": "Country/CountryController@getCities"
  },
  {
@@ -506,8 +527,8 @@
  {
   "method": "GET",
   "uri": "/api/dashboard/districts_without_pagination",
-  "access": "permission",
-  "key": "districts.index",
+  "access": "staff",
+  "key": null,
   "action": "District/DistrictController@getDistrictsWithoutPagination"
  },
  {

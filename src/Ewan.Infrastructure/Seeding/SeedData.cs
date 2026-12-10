@@ -76,7 +76,7 @@ internal static class SeedData
         ("catalogue", "fa-box", "الكتالوج", "Catalogue", ["category", "color", "size", "feature", "products"]),
         ("users", "fa-users", "المستخدمون", "Users", ["client", "provider", "users", "managers"]),
         ("orders", "fa-shopping-cart", "الطلبات", "Orders", ["orders", "delivery_agents", "return_orders", "rates", "coupon", "notifications"]),
-        ("finance", "fa-wallet", "المالية", "Finance", ["wallet", "withdrawals"]),
+        ("finance", "fa-wallet", "المالية", "Finance", ["wallet", "withdrawals", "accounting"]),
         ("access", "fa-lock", "الصلاحيات", "Access", ["role", "permission", "permission_category", "permission_label"]),
     ];
 
@@ -84,7 +84,7 @@ internal static class SeedData
     public static readonly HashSet<string> AccountantKeys = new(StringComparer.Ordinal)
     {
         "orders.index", "orders.show", "delivery_agents.index", "delivery_agents.show", "return_orders.index", "return_orders.show", "rates.index", "client.index", "client.show",
-        "provider.index", "provider.show", "wallet.index", "withdrawals.index", "withdrawals.show", "withdrawals.update",
+        "provider.index", "provider.show", "wallet.index", "withdrawals.index", "withdrawals.show", "withdrawals.update", "accounting.index", "accounting.show", "accounting.payout",
     };
 
     private static readonly Dictionary<string, (string Ar, string En)> Resources = new(StringComparer.Ordinal)
@@ -110,6 +110,7 @@ internal static class SeedData
         ["managers"] = ("المشرفون", "Managers"),
         ["orders"] = ("الطلبات", "Orders"),
         ["delivery_agents"] = ("المندوبون", "Delivery men"),
+        ["accounting"] = ("كشوف حسابات المتاجر", "Vendor statements"),
         ["return_orders"] = ("المرتجعات", "Returns"),
         ["rates"] = ("التقييمات", "Ratings"),
         ["coupon"] = ("الكوبونات", "Coupons"),
@@ -133,6 +134,7 @@ internal static class SeedData
         "update" => ("تعديل", "Edit"),
         "destroy" => ("حذف", "Delete"),
         "assign_delivery" => ("تعيين مندوب لـ", "Assign a delivery man to"),
+        "payout" => ("تسجيل دفعة في", "Record a payout in"),
         _ => (action, action),
     };
 }

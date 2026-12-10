@@ -243,6 +243,7 @@ public sealed class CategoryEndpointTests(CountriesApiFixture api) : IClassFixtu
         File.Exists(oldFile).Should().Be(newFile == oldFile, "the replaced image is deleted");
     }
 
+    // F-04 decision 5: the read-only lookup lists (pickers, filters) are staff routes, tested in VendorStatementTests.
     [Theory]
     [InlineData("GET", "/api/dashboard/category")]
     [InlineData("POST", "/api/dashboard/category")]
@@ -251,7 +252,6 @@ public sealed class CategoryEndpointTests(CountriesApiFixture api) : IClassFixtu
     [InlineData("DELETE", "/api/dashboard/category/1")]
     [InlineData("GET", "/api/dashboard/get_all_main_category")]
     [InlineData("GET", "/api/dashboard/get_all_category")]
-    [InlineData("GET", "/api/dashboard/category_tree")]
     [InlineData("GET", "/api/dashboard/get_categories_features")]
     [InlineData("GET", "/api/dashboard/category/1/get_root")]
     public async Task Dashboard_routes_need_staff_with_the_category_permission(string method, string path)

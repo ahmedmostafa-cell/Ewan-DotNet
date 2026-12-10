@@ -151,15 +151,14 @@ public sealed class CityEndpointTests(CountriesApiFixture api) : IClassFixture<C
         (await db.Cities.AnyAsync(c => c.Id == 1, Ct)).Should().BeTrue();
     }
 
+    // F-04 decision 5: the read-only lookup lists (pickers, filters) are staff routes, tested in VendorStatementTests.
     [Theory]
     [InlineData("GET", "/api/dashboard/cities")]
     [InlineData("POST", "/api/dashboard/cities")]
-    [InlineData("GET", "/api/dashboard/cities_without_pagination")]
     [InlineData("GET", "/api/dashboard/cities/1")]
     [InlineData("PUT", "/api/dashboard/cities/1")]
     [InlineData("PATCH", "/api/dashboard/cities/1")]
     [InlineData("DELETE", "/api/dashboard/cities/1")]
-    [InlineData("GET", "/api/dashboard/city/1/districts")]
     public async Task Dashboard_routes_need_staff_with_the_cities_permission(string method, string path)
     {
         (await api.SendJsonAsync(new HttpMethod(method), path)).Status.Should().Be(HttpStatusCode.Unauthorized);

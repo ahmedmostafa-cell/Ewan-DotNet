@@ -5324,6 +5324,46 @@
       "evidence": [
         "test:ReceiptConfirmationTests.The_timeline_marks_every_step_the_order_went_through_whoever_made_it"
       ]
+    },
+    {
+      "id": "branch:F-04:vendor-figures",
+      "kind": "branch",
+      "owner": "F-04",
+      "source": "Rev 4 §3 F-04 (docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md); R-01 §7.8, §8.6 (no Laravel route)",
+      "description": "F-04 decision 1: per-vendor period figures (taken, delivered, sales, commission, returns, cash collected with corrections, paid) and all-time balance; from/to/to-only; keyword, has_balance; invalid date 422",
+      "evidence": [
+        "test:VendorStatementTests.The_list_gives_each_vendor_the_period_figures_and_the_all_time_balance"
+      ]
+    },
+    {
+      "id": "branch:F-04:vendor-statement",
+      "kind": "branch",
+      "owner": "F-04",
+      "source": "Rev 4 §3 F-04 (docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md); R-01 §7.8, §8.6 (no Laravel route)",
+      "description": "F-04 decision 2: statement figures and the period's ledger entries newest first with payout details; 404 non-vendor/unknown; non-staff 401",
+      "evidence": [
+        "test:VendorStatementTests.The_statement_lists_the_period_ledger_newest_first_with_payout_details"
+      ]
+    },
+    {
+      "id": "branch:F-04:vendor-payout",
+      "kind": "branch",
+      "owner": "F-04",
+      "source": "Rev 4 §3 F-04 (docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md); R-01 §7.8, §8.6 (no Laravel route)",
+      "description": "F-04 decision 3: payout validation (amount > 0, 2 decimals, method), never above the balance even for two at once; payout row + ledger entry",
+      "evidence": [
+        "test:VendorStatementTests.A_payout_is_validated_against_the_balance_and_posts_one_ledger_entry"
+      ]
+    },
+    {
+      "id": "branch:F-04:staff-lookups",
+      "kind": "branch",
+      "owner": "F-04",
+      "source": "Rev 4 §3 F-04 (docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md); R-01 §7.8, §8.6 (no Laravel route)",
+      "description": "F-04 decisions 4-5: accounting keys required (403 without); every staff member reads the lookups; countries list keeps its key",
+      "evidence": [
+        "test:VendorStatementTests.Staff_without_the_accounting_keys_are_refused_and_every_staff_member_reads_the_lookups"
+      ]
     }
   ]
 }

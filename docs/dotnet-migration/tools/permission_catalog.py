@@ -37,7 +37,13 @@ ACTION_KEY = {
 }
 AUTHENTICATED = {"Auth/AuthController@logout"}
 STAFF_ACTIONS = {"Manager/ManagerController@sideBar",
-                 "Manager/ManagerController@getMyPermissions", "Manager/ManagerController@getMyControlPermissions"}
+                 "Manager/ManagerController@getMyPermissions", "Manager/ManagerController@getMyControlPermissions",
+                 # F-04 decision 5 (F303, F304, F500): read-only reference lists every staff screen needs (pickers, filters).
+                 # The paginated countries list stays countries.index: it is the Countries screen (side bar entry).
+                 "Country/CountryController@getCountriesWithoutPagination",
+                 "Country/CountryController@getCities", "City/CityController@getCitiesWithoutPagination",
+                 "City/CityController@getDistricts", "District/DistrictController@getDistrictsWithoutPagination",
+                 "Category/CategoryController@categoryTree"}
 # Approved dashboard additions (no Laravel route): (method, uri, key, action).
 ADDITIONS = [
     ("GET", "/api/dashboard/delivery_agents", "delivery_agents.index", "F-01 DeliveryAgentEndpoints@index"),
@@ -51,6 +57,9 @@ ADDITIONS = [
     ("POST", "/api/dashboard/orders/assign_delivery_agent", "orders.assign_delivery", "F-02 DashboardOrderEndpoints@assign"),
     ("POST", "/api/dashboard/orders/unassign_delivery_agent", "orders.assign_delivery", "F-02 DashboardOrderEndpoints@unassign"),
     ("POST", "/api/dashboard/orders/{order}/mark_delivered", "orders.assign_delivery", "F-03 DashboardOrderEndpoints@markDelivered"),
+    ("GET", "/api/dashboard/accounting/vendors", "accounting.index", "F-04 VendorStatementEndpoints@index"),
+    ("GET", "/api/dashboard/accounting/vendors/{provider}", "accounting.show", "F-04 VendorStatementEndpoints@show"),
+    ("POST", "/api/dashboard/accounting/vendors/{provider}/payouts", "accounting.payout", "F-04 VendorStatementEndpoints@payout"),
 ]
 
 

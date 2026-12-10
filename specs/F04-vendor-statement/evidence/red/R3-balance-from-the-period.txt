@@ -1,0 +1,20 @@
+# Red demo R3-balance-from-the-period: src/Ewan.Application/Features/Accounting/VendorStatementFeatures.cs
+# mutation: 'var balances = await db.VendorLedgerEntries.AsNoTracking().Where(e => ids.Contains(e.ProviderUserId))' -> 'var balances = await db.VendorLedgerEntries.AsNoTracking().Where(e => ids.Contains(e.ProviderUserId) && e.CreatedAt >= start && e.CreatedAt < end)'
+@@ -166,7 +166,7 @@
+             .Where(e => ids.Contains(e.ProviderUserId) && e.CreatedAt >= start && e.CreatedAt < end)
+             .GroupBy(e => new { e.ProviderUserId, e.Type }).Select(g => new { g.Key.ProviderUserId, g.Key.Type, Count = g.Count(), Sum = g.Sum(e => e.Amount) })
+             .ToListAsync(cancellationToken).ConfigureAwait(false);
+-        var balances = await db.VendorLedgerEntries.AsNoTracking().Where(e => ids.Contains(e.ProviderUserId))
++        var balances = await db.VendorLedgerEntries.AsNoTracking().Where(e => ids.Contains(e.ProviderUserId) && e.CreatedAt >= start && e.CreatedAt < end)
+             .GroupBy(e => e.ProviderUserId).Select(g => new { g.Key, Sum = g.Sum(e => e.Amount) })
+             .ToDictionaryAsync(g => g.Key, g => g.Sum, cancellationToken).ConfigureAwait(false);
+ 
+## tests/Ewan.IntegrationTests (Category=F04)
+failed Ewan.IntegrationTests.Accounting.VendorStatementTests.The_list_gives_each_vendor_the_period_figures_and_the_all_time_balance (3s 758ms)
+  Expected Figures(march) to be equal to {1.0, 200.0, 1.0, 100.0, -8.0, -20.0, 90.0, 30.0, 92.0}, but {1.0, 200.0, 1.0, 100.0, -8.0, -20.0, 90.0, 30.0, 42.0} differs at index 8.
+failed Ewan.IntegrationTests.Accounting.VendorStatementTests.The_statement_lists_the_period_ledger_newest_first_with_payout_details (125ms)
+  Expected Figures(shown.Body["data"]!) to be equal to {1.0, 200.0, 1.0, 100.0, -8.0, -20.0, 90.0, 30.0, 92.0}, but {1.0, 200.0, 1.0, 100.0, -8.0, -20.0, 90.0, 30.0, 42.0} differs at index 8.
+  total: 4
+  failed: 2
+  succeeded: 2
+  skipped: 0

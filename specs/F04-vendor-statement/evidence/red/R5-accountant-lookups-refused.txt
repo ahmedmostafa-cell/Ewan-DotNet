@@ -1,0 +1,20 @@
+# Red demo R5-accountant-lookups-refused: src/Ewan.Application/Authorization/dashboard-permissions.json
+# mutation: '"uri": "/api/dashboard/countries_without_pagination",\n  "access": "staff",\n  "key": null' -> '"uri": "/api/dashboard/countries_without_pagination",\n  "access": "permission",\n  "key": "countries.index"'
+@@ -366,8 +366,8 @@
+  {
+   "method": "GET",
+   "uri": "/api/dashboard/countries_without_pagination",
+-  "access": "staff",
+-  "key": null,
++  "access": "permission",
++  "key": "countries.index",
+   "action": "Country/CountryController@getCountriesWithoutPagination"
+  },
+  {
+## tests/Ewan.IntegrationTests (Category=F04)
+failed Ewan.IntegrationTests.Accounting.VendorStatementTests.Staff_without_the_accounting_keys_are_refused_and_every_staff_member_reads_the_lookups (263ms)
+  Expected (api.SendJsonAsync(HttpMethod.Get, path, accountant)).Status to be HttpStatusCode.OK {value: 200} because /api/dashboard/countries_without_pagination, but found HttpStatusCode.Forbidden {value: 403}.
+  total: 4
+  failed: 1
+  succeeded: 3
+  skipped: 0
