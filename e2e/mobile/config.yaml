@@ -1,0 +1,5 @@
+# Maestro workspace: run every flow in flows/ in name order.
+flows:
+  - "flows/*"
+executionOrder:
+  continueOnFailure: true

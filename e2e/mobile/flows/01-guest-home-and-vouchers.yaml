@@ -1,0 +1,26 @@
+# CA-M-01 — A visitor opens the app: the home lists the seeded categories from the .NET API; the vouchers list shows
+# coupons for everyone but not a coupon targeted at chosen clients (F-08: VIP50 is targeted in the seed).
+appId: com.ewanapp.ewan
+name: CA-M-01 guest home and vouchers
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "WOMEN'S CLOTHING"
+    timeout: 30000
+- assertVisible: "Dresses"
+- assertVisible: "MEN'S CLOTHING"
+- assertVisible: "(?s)Category.*"
+- tapOn: "(?s)Profile.*"
+- waitForAnimationToEnd
+- tapOn:
+    point: "92%,42%"         # the Gift & Voucher row's chevron (the label's centre is not on the guest row's tap area)
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: ".*WELCOME10.*"
+    timeout: 15000
+- repeat:                    # the whole list, screen by screen
+    times: 4
+    commands:
+      - assertNotVisible: ".*VIP50.*"
+      - scroll

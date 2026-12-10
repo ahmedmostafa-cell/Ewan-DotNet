@@ -1,0 +1,22 @@
+# CA-M-04 — My Orders lists client1's orders newest first with status and total (API: client/orders), and an order opens.
+appId: com.ewanapp.ewan
+name: CA-M-04 my orders
+---
+- runFlow:
+    file: ../subflows/sign-in.yaml
+    env:
+      PHONE: "510100000"
+- tapOn: "(?s)My Orders.*"
+- extendedWaitUntil:
+    visible: "order #95"
+    timeout: 15000
+- assertVisible: "order #52"
+- assertVisible: "finished order"
+- tapOn:
+    text: "Details"
+    index: 0
+- extendedWaitUntil:
+    visible: "Order Details"
+    timeout: 15000
+- assertVisible: "order #95"
+- assertVisible: "Address Details"
