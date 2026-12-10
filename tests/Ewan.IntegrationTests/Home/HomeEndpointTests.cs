@@ -292,7 +292,8 @@ public sealed class HomeEndpointTests(ClientAuthFixture api) : IClassFixture<Cli
     }
 
     [Fact]
-    public async Task The_variant_image_is_stored_under_the_variant_and_a_client_token_fails_as_laravel()
+    [Trait("Category", "Q05")]
+    public async Task The_variant_image_is_stored_under_the_variant_and_a_client_token_is_refused()
     {
         var (phone, clientPhone) = (Next(), Next());
         long product, variant;
@@ -317,9 +318,10 @@ public sealed class HomeEndpointTests(ClientAuthFixture api) : IClassFixture<Cli
         var (_, body) = await api.SendAsync(HttpMethod.Get, "/api/provider/home", token: await LoginAsync("provider", phone));
         body["data"]![1]!["data"]![0]!["image"]!.GetValue<string>().Should().EndWith($"/images/products/{product}/{variant}/v.jpg");
 
+        // Q-05: a client's token is refused on provider routes (Laravel read the client's missing store: 500).
         var (status, error) = await api.SendAsync(HttpMethod.Get, "/api/provider/home", token: await LoginAsync("client", clientPhone));
-        status.Should().Be(HttpStatusCode.InternalServerError);
-        error["message"]!.GetValue<string>().Should().Be("Server Error");
+        status.Should().Be(HttpStatusCode.Unauthorized);
+        error["message"]!.GetValue<string>().Should().Be("These sign-in details are not for a store account");
     }
 
     [Fact]

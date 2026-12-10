@@ -2674,7 +2674,7 @@
       "evidence": [
         "golden:S-053/home-statistics/home-statistics",
         "test:HomeEndpointTests.The_provider_home_shows_the_store_one_image_per_product_the_listing_count_and_the_balance",
-        "test:HomeEndpointTests.The_variant_image_is_stored_under_the_variant_and_a_client_token_fails_as_laravel"
+        "test:HomeEndpointTests.The_variant_image_is_stored_under_the_variant_and_a_client_token_is_refused"
       ],
       "owner": "S-053",
       "source": "Api/Provider/Home/HomeController@index",
