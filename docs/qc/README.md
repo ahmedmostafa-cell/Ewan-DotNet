@@ -17,6 +17,7 @@ Only **live** screens are tested: screens that are routed and reachable on the b
 | Build / commit under test | Tester | Date | Smoke | Functional | Verdict |
 |---|---|---|---|---|---|
 | API `p39-full-qc` @ `______` · Admin `feature/ui-unified-shell` @ `______` · Provider @ `______` · Flutter `release` @ `______` | | | ☐ pass ☐ fail | __ / 1452 run | ☐ accept ☐ reject |
+| **Refresh 2026-12-10:** API `main` @ `22de37b` (all stories merged, Z-01) · Admin @ `55cb22a` · Provider @ `cb2093a` · Flutter @ `15ae214` | | | ☐ pass ☐ fail | __ / 1543 run | ☐ accept ☐ reject |
 
 ---
 
@@ -37,6 +38,9 @@ Only **live** screens are tested: screens that are routed and reachable on the b
 | [functional/admin-products.md](functional/admin-products.md) | **AD5** Admin: product lists (accepted/pending/rejected, legacy list), product details, verification and review queue, create/edit, deletes | 83 |
 | [functional/admin-people.md](functional/admin-people.md) | **AD6** Admin: clients, client wallet transfer, providers, provider page tabs, join requests | 72 |
 | [functional/admin-orders-finance.md](functional/admin-orders-finance.md) | **AD7** Admin: orders (filters, details, print, delete), returned orders, ratings, withdrawals, coupons, ops alerts | 81 |
+| [functional/admin-delivery-finance.md](functional/admin-delivery-finance.md) | **AD8** Admin (F-01…F-05, F-08, Z-01): delivery men, assign and delivery sheet, mark delivered, vendor statements and payouts, cash collections, withdrawal notices, coupon audience, cities country filter — mostly `[gap]` until FE-39…43/46 ship | 57 |
+| [functional/client-app-payments-delivery.md](functional/client-app-payments-delivery.md) | **CA4** Client app (F-03, F-05…F-08): confirm receipt, Tabby, Tamara, my withdrawals, targeted coupons | 27 |
+| [functional/provider-portal-finance-delivery.md](functional/provider-portal-finance-delivery.md) | **PP3** Provider portal (F-03, F-05): courier orders, own withdrawals, decision notices | 7 |
 | [functional/admin-role-matrix.md](functional/admin-role-matrix.md) | **RB** Admin: cross-screen role matrix (superadmin / admin / accountant / custom role) for every sidebar entry and primary action | 92 |
 | [coverage-matrix.md](coverage-matrix.md) | Story → cases, FE handoff → cases, endpoint → cases, endpoints with no case, live calls to missing routes, excluded screens | — |
 
@@ -155,6 +159,13 @@ All seeded accounts share one test-only demo password: the constant `SimulationS
 ---
 
 ## Coverage summary
+
+> **Refresh 2026-12-10 (after Z-01).** Three files were added for F-01 … F-08 and Z-01 (91 cases; see the coverage
+> matrix §G). Most findings below are now **closed** (fixed in the backend by Q-01 … Q-06, F- and Z-stories — retest,
+> the case should pass) or **wont-fix** (front-end work listed in `frontend-handoff/FE-47-consolidated.md`, or a
+> recorded Laravel-parity decision — the failure is expected). The status of every finding is in the coverage matrix
+> §H; the "gaps at a glance" list below is the first run's picture (e.g. product details and sliders are now ported).
+
 
 The details are in [coverage-matrix.md](coverage-matrix.md).
 

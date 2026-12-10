@@ -76,6 +76,20 @@ Set up first: [README.md](README.md#setup). Use the seeded accounts and the demo
 | SMK-AD-015 | Access | As superadmin: Roles › Add a role with one permission; Admins › Add a manager with role Accountant | Both saved; the new manager can sign in |
 | SMK-AD-016 | Bell & profile | Open the bell, click an unread item; open Profile | The badge count drops and the target opens; the profile form loads |
 
+## 5. Features added after the first suite (F-01 … F-08, Z-01)
+
+Smoke only what has a live screen today; the rest is checked once at API level so the build is known to serve it (the
+screens are listed in `frontend-handoff/FE-47-consolidated.md`).
+
+| ID | Screen | Flow | Expected |
+|---|---|---|---|
+| SMK-NEW-001 | Client app › Coupons | Staff target a coupon at client1 only; open Coupons as client1, then as client2 | client1 sees it; client2 does not |
+| SMK-NEW-002 | Client app › Cart | client2 applies client1's targeted code | "This coupon is not available to you" |
+| SMK-NEW-003 | Admin › Roles (edit) | Open the permission tree | Delivery men, Assign a delivery man, Vendor statements, Cash collections appear |
+| SMK-NEW-004 | Provider portal › Wallet | Request a withdrawal; open the admin bell | Staff get a withdrawal notification |
+| SMK-NEW-005 | API (no screen yet) | As accountant: `GET /api/dashboard/delivery_agents`, `/accounting/vendors`, `/cash_collections/pending` | 200 with paginated data each |
+| SMK-NEW-006 | API (no screen yet) | As superadmin: add a delivery man, assign one Preparing order to him, `GET …/delivery_agents/{id}/sheet` | The order is on his sheet with a receipt code and QR value |
+
 ## Notes and limitations (not test rows)
 
 - **Expected failures on this build:** SMK-CA-004 (F100) and SMK-AD-005 (F410). They are backend routes not yet ported, not regressions. The accountant's Home bounce (SMK-AUTH-003, F301) is a front-end defect; continue by typing the target URL.

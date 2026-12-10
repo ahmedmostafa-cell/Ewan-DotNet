@@ -1,0 +1,33 @@
+# qc-test-plan config — Ewan (.NET backend + three front ends in separate repositories)
+frontend:
+  # three apps, each read from its own local clone (read-only)
+  apps:
+    - name: admin
+      dir: D:/Ewan-Vue-Admin/Ewan-Vue-Admin        # branch feature/ui-unified-shell
+      stack: vue
+      routes_file: src/router/index.ts
+      menu: src/layouts/default/Sidebar.vue
+    - name: provider
+      dir: D:/Ewan-Vue-Provider/Ewan-Vue-Provider  # branch feature/ui-unified-shell
+      stack: vue
+      routes_file: src/router/index.ts
+    - name: client
+      dir: D:/Ewan-Flutter/Ewan-Flutter            # branch release
+      stack: flutter
+      routes_file: lib/config/routes.dart
+backend:
+  dir: src
+  stack: dotnet
+  areas_glob: "Ewan.API/Endpoints/*"
+  api_prefix: /api
+stories:
+  dir: specs
+  format: speckit
+auth:
+  admin_role: superadmin
+  nonadmin_roles: [admin, accountant, custom role]
+output:
+  dir: docs/qc
+handoffs:
+  dir: frontend-handoff
+  prefix: FE-
