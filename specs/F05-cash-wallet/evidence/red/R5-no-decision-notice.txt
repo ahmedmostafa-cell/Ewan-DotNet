@@ -1,0 +1,21 @@
+# Red demo R5-no-decision-notice: src/Ewan.API/Endpoints/Wallets/WithdrawalEndpoints.cs
+# mutation: '        var w = decision.Decided!;\n' -> '        var w = decision.Decided!;\n        if (w.Id > 0)\n        {\n            return;\n        }\n\n'
+@@ -83,6 +83,11 @@
+     private static async Task NotifyRequesterAsync(WithdrawalDecision decision, INotificationWriter notifications, IPushNotifier push, CancellationToken cancellationToken)
+     {
+         var w = decision.Decided!;
++        if (w.Id > 0)
++        {
++            return;
++        }
++
+         string Title(string locale) => LaravelTranslator.Default.Get(decision.Status == "accepted" ? "dashboard.wallet.accepted" : "dashboard.wallet.rejected", locale);
+         string Body(string locale) => w.Note is { } reason ? Title(locale) + ": " + reason : Title(locale);
+         var data = Php.Obj(("title", Php.Obj(("ar", Title("ar")), ("en", Title("en")))), ("body", Php.Obj(("ar", Body("ar")), ("en", Body("en")))),
+## tests/Ewan.IntegrationTests (Category=F05)
+failed Ewan.IntegrationTests.Accounting.CashCollectionTests.A_requester_sees_its_own_withdrawals_and_is_told_of_each_decision (4s 011ms)
+  Expected notices to contain 2 item(s) because one per decision; the failed acceptance told no one, but found 0: {empty}.
+  total: 5
+  failed: 1
+  succeeded: 4
+  skipped: 0

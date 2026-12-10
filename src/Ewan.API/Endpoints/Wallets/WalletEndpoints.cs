@@ -36,6 +36,7 @@ public static class WalletEndpoints
                 CheckChargeAsync(provider, http, mediator, locale, auth));
             api.MapPost($"/api/{side}/withdrawals", (HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk,
                 INotificationWriter notifications) => WithdrawAsync(provider, http, mediator, locale, auth, disk, notifications));
+            api.MapGet($"/api/{side}/withdrawals", MyWithdrawalsAsync);
         }
 
         var dashboard = routes.MapDashboard().RequireLaravelAuth();
@@ -88,7 +89,7 @@ public static class WalletEndpoints
             return new PhpJsonResult(Php.Obj(("status", "fail"), ("message", T(outcome.Refusal!, locale)), ("data", null)), StatusCodes.Status422UnprocessableEntity);
         }
 
-        // The client's request tells every staff account (ManagementNotification); the provider's tells no one, as Laravel.
+        // Every request tells every staff account (ManagementNotification); F-05 decision 8 adds the provider's (F228).
         var root = ProviderProductEndpoints.Root(http);
         var sender = ClientOrderEndpoints.StaffSender(user, root, disk);
         PhpMap Text() => Php.Obj(("ar", Pending(created.Id, "ar")), ("en", Pending(created.Id, "en")));
@@ -100,6 +101,29 @@ public static class WalletEndpoints
 
         return new PhpJsonResult(Php.Obj(("status", "success"), ("message", T("api.messages.wait_withdrawal", locale)), ("data", null)));
     }
+
+    /// <summary>F-05 decision 6 (F206): the signed-in account's own withdrawal requests.</summary>
+    private static async Task<IResult> MyWithdrawalsAsync(HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth)
+    {
+        var user = await auth.RequireUserAsync(http.RequestAborted);
+        var page = await mediator.Send(new MyWithdrawals(user.Id, LaravelPaginator.CurrentPage(http.LaravelInput().Get("page"))), http.RequestAborted);
+        return new PhpJsonResult(LaravelPaginator.ResourceCollection(
+            page.Items.Select(v => (object?)Php.Obj(
+                ("id", v.Withdrawal.Id),
+                ("amount", (double)v.Withdrawal.Amount),
+                ("status", v.Withdrawal.Status),
+                ("status_trans", T(WithdrawalStatusKey(v.Withdrawal.Status), locale)),
+                ("rejected_reason", v.Withdrawal.Note),
+                ("created_at", CountryResources.Date(v.Withdrawal.CreatedAt)))).ToList(),
+            page.Total, WithdrawalHandlers.PerPage, page.Page, PageUrl.Of(http), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
+    }
+
+    private static string WithdrawalStatusKey(string status) => status switch
+    {
+        "accepted" => "dashboard.messages.withdrawal_accepted",
+        "rejected" => "dashboard.messages.withdrawal_rejected",
+        _ => "dashboard.messages.withdrawal_pending",
+    };
 
     private static async Task<IResult> UserWallet(string user_id, HttpContext http, IMediator mediator, LaravelAuth auth)
     {

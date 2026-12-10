@@ -1,0 +1,18 @@
+# Red demo R1-corrected-rows-live: src/Ewan.Application/Features/Accounting/CashCollectionFeatures.cs
+# mutation: 'Where(c => !db.CashCollections.Any(n => n.CorrectsCollectionId == c.Id))' -> 'Where(c => c.Id > 0)'
+@@ -138,7 +138,7 @@
+     }
+ 
+     /// <summary>R-01 §7.8: a row no later row corrects.</summary>
+-    private IQueryable<CashCollection> Live() => db.CashCollections.AsNoTracking().Where(c => !db.CashCollections.Any(n => n.CorrectsCollectionId == c.Id));
++    private IQueryable<CashCollection> Live() => db.CashCollections.AsNoTracking().Where(c => c.Id > 0);
+ 
+     /// <summary>Decision 1: delivered or finished cash orders without a live collection.</summary>
+     private IQueryable<Order> Uncollected() => db.Orders.AsNoTracking()
+## tests/Ewan.IntegrationTests (Category=F05)
+failed Ewan.IntegrationTests.Accounting.CashCollectionTests.A_correction_replaces_the_live_row_and_the_list_totals_follow_the_live_rows (506ms)
+  Expected list.Body["data"]!.AsArray().Select(r => r!["corrects_id"]?.GetValue<long>()) to be equal to {12L}, but {12L, <null>} contains 1 item(s) too many.
+  total: 5
+  failed: 1
+  succeeded: 4
+  skipped: 0

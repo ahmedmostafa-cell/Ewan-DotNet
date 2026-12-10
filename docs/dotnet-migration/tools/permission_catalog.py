@@ -60,6 +60,10 @@ ADDITIONS = [
     ("GET", "/api/dashboard/accounting/vendors", "accounting.index", "F-04 VendorStatementEndpoints@index"),
     ("GET", "/api/dashboard/accounting/vendors/{provider}", "accounting.show", "F-04 VendorStatementEndpoints@show"),
     ("POST", "/api/dashboard/accounting/vendors/{provider}/payouts", "accounting.payout", "F-04 VendorStatementEndpoints@payout"),
+    ("GET", "/api/dashboard/cash_collections/pending", "cash_collections.index", "F-05 CashCollectionEndpoints@pending"),
+    ("GET", "/api/dashboard/cash_collections", "cash_collections.index", "F-05 CashCollectionEndpoints@index"),
+    ("POST", "/api/dashboard/cash_collections", "cash_collections.store", "F-05 CashCollectionEndpoints@store"),
+    ("POST", "/api/dashboard/cash_collections/{collection}/correct", "cash_collections.update", "F-05 CashCollectionEndpoints@correct"),
 ]
 
 

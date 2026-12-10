@@ -25,3 +25,9 @@ Routes .NET may serve that Laravel's `route:list` does not contain. Each needs a
 | GET | `/api/dashboard/accounting/vendors` | F-04 | Rev 4 §3 F-04 / R-01 §8.6: the accountant's vendor list with the period's taken, delivered, commission, returns, cash collected, paid and the balance owed (`accounting.index`, FE-42) |
 | GET | `/api/dashboard/accounting/vendors/{provider}` | F-04 | Rev 4 §3 F-04: one vendor's statement — figures and the period's ledger entries (`accounting.show`, FE-42) |
 | POST | `/api/dashboard/accounting/vendors/{provider}/payouts` | F-04 | R-01 §8.6: the accountant records a payout to the vendor, never above the balance (`accounting.payout`, FE-42) |
+| GET | `/api/dashboard/cash_collections/pending` | F-05 | R-01 §7.8: delivered cash orders whose cash is not recorded yet, by courier (`cash_collections.index`, FE-43) |
+| GET | `/api/dashboard/cash_collections` | F-05 | R-01 §7.8: recorded cash collections (live rows) with totals (`cash_collections.index`, FE-43) |
+| POST | `/api/dashboard/cash_collections` | F-05 | R-01 §7.8: the accountant records the cash a courier handed in for one order (`cash_collections.store`, FE-43) |
+| POST | `/api/dashboard/cash_collections/{collection}/correct` | F-05 | R-01 §7.8: a correction row replaces a collection (`cash_collections.update`, FE-43) |
+| GET | `/api/client/withdrawals` | F-05 | QC F206: the client's own withdrawal requests and their status (FE-43) |
+| GET | `/api/provider/withdrawals` | F-05 | QC F206: the provider's own withdrawal requests, statuses and reject reasons (FE-43) |

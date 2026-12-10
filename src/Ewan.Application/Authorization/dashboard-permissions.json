@@ -78,6 +78,34 @@
  },
  {
   "method": "GET",
+  "uri": "/api/dashboard/cash_collections",
+  "access": "permission",
+  "key": "cash_collections.index",
+  "action": "F-05 CashCollectionEndpoints@index"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/cash_collections",
+  "access": "permission",
+  "key": "cash_collections.store",
+  "action": "F-05 CashCollectionEndpoints@store"
+ },
+ {
+  "method": "GET",
+  "uri": "/api/dashboard/cash_collections/pending",
+  "access": "permission",
+  "key": "cash_collections.index",
+  "action": "F-05 CashCollectionEndpoints@pending"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/cash_collections/{collection}/correct",
+  "access": "permission",
+  "key": "cash_collections.update",
+  "action": "F-05 CashCollectionEndpoints@correct"
+ },
+ {
+  "method": "GET",
   "uri": "/api/dashboard/category",
   "access": "permission",
   "key": "category.index",

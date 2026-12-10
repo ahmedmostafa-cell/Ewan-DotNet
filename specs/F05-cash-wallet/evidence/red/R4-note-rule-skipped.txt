@@ -1,0 +1,17 @@
+# Red demo R4-note-rule-skipped: src/Ewan.Application/Features/Accounting/CashCollectionFeatures.cs
+# mutation: 'Refuse(amount != order!.Total && input.Value("note") is null' -> 'Refuse(amount < order!.Total - 1000000 && input.Value("note") is null'
+@@ -94,7 +94,7 @@
+                     ? null
+                     : Text("dashboard.messages.cash_not_collectable", request.Locale)).ConfigureAwait(false);
+         var amount = Money(input);
+-        Refuse(amount != order!.Total && input.Value("note") is null, "note", "dashboard.messages.cash_note_required", request.Locale);
++        Refuse(amount < order!.Total - 1000000 && input.Value("note") is null, "note", "dashboard.messages.cash_note_required", request.Locale);
+ 
+         // Decision 2: lock the order first, so a second submission waits and then finds the first one's row.
+         await using var transaction = await db.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
+## tests/Ewan.IntegrationTests (Category=F05)
+failed Ewan.IntegrationTests.Accounting.CashCollectionTests.The_accountant_records_each_orders_cash_once_with_a_note_for_a_difference (209ms)
+  total: 5
+  failed: 1
+  succeeded: 4
+  skipped: 0

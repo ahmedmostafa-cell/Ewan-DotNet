@@ -32,13 +32,18 @@ public sealed record WithdrawalBank(string? BankName, string? Branch, string? Ac
 public sealed record DecideWithdrawal(string Id, IValidationData Body, long StaffId, string Locale) : IRequest<WithdrawalDecision>;
 
 /// <summary>The status decided, or Laravel's failure: <see cref="InsufficientBalance"/> or <see cref="Failed"/> (no wallet / requester gone).</summary>
-public sealed record WithdrawalDecision(string Status, bool InsufficientBalance, bool Failed);
+/// <param name="Decided">F-05 decision 7: the decided request and the requester's locale, for the notice (null when the decision failed).</param>
+public sealed record WithdrawalDecision(string Status, bool InsufficientBalance, bool Failed, Withdrawal? Decided = null, string RequesterLocale = "en");
+
+/// <summary>F-05 decision 6 (F206): the signed-in account's own requests, newest first.</summary>
+public sealed record MyWithdrawals(long UserId, int Page) : IRequest<WithdrawalPage>;
 
 /// <summary>S-050 dashboard withdrawals (R-01 §8.6: a withdrawal debits the deposit wallet only).</summary>
 public sealed class WithdrawalHandlers(IAppDb db) :
     IRequestHandler<ListWithdrawals, WithdrawalPage>,
     IRequestHandler<ShowWithdrawal, WithdrawalView>,
-    IRequestHandler<DecideWithdrawal, WithdrawalDecision>
+    IRequestHandler<DecideWithdrawal, WithdrawalDecision>,
+    IRequestHandler<MyWithdrawals, WithdrawalPage>
 {
     public const int PerPage = 10;
 
@@ -56,6 +61,17 @@ public sealed class WithdrawalHandlers(IAppDb db) :
         var rows = await query.OrderByDescending(w => w.CreatedAt).ThenByDescending(w => w.Id).Skip((request.Page - 1) * PerPage).Take(PerPage)
             .ToListAsync(cancellationToken).ConfigureAwait(false);
         return new WithdrawalPage(await ViewsAsync(rows, cancellationToken).ConfigureAwait(false), total, request.Page);
+    }
+
+    public async ValueTask<WithdrawalPage> Handle(MyWithdrawals request, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        var userId = request.UserId;
+        var query = db.Withdrawals.AsNoTracking().Where(w => w.UserId == userId);
+        var total = await query.CountAsync(cancellationToken).ConfigureAwait(false);
+        var rows = await query.OrderByDescending(w => w.CreatedAt).ThenByDescending(w => w.Id).Skip((request.Page - 1) * PerPage).Take(PerPage)
+            .ToListAsync(cancellationToken).ConfigureAwait(false);
+        return new WithdrawalPage([.. rows.Select(w => new WithdrawalView(w, Bank(w.BankData), null))], total, request.Page);
     }
 
     public async ValueTask<WithdrawalView> Handle(ShowWithdrawal request, CancellationToken cancellationToken)
@@ -94,7 +110,7 @@ public sealed class WithdrawalHandlers(IAppDb db) :
         if (reason is not null)
         {
             await transaction.CommitAsync(cancellationToken).ConfigureAwait(false);
-            return new WithdrawalDecision(status, InsufficientBalance: false, Failed: false);
+            return await DecidedAsync(key, status, cancellationToken).ConfigureAwait(false);
         }
 
         var withdrawal = await db.Withdrawals.AsNoTracking().FirstAsync(w => w.Id == key, cancellationToken).ConfigureAwait(false);
@@ -139,7 +155,16 @@ public sealed class WithdrawalHandlers(IAppDb db) :
         });
         await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
         await transaction.CommitAsync(cancellationToken).ConfigureAwait(false);
-        return new WithdrawalDecision(status, InsufficientBalance: false, Failed: false);
+        return await DecidedAsync(key, status, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>F-05 decision 7: the decided request and its requester's locale.</summary>
+    private async Task<WithdrawalDecision> DecidedAsync(long key, string status, CancellationToken cancellationToken)
+    {
+        var decided = await db.Withdrawals.AsNoTracking().FirstAsync(w => w.Id == key, cancellationToken).ConfigureAwait(false);
+        var userId = decided.UserId;
+        var locale = await db.Users.IgnoreQueryFilters().Where(u => u.Id == userId).Select(u => u.Locale).FirstAsync(cancellationToken).ConfigureAwait(false);
+        return new WithdrawalDecision(status, InsufficientBalance: false, Failed: false, decided, locale);
     }
 
     /// <summary>The bank details stored by the request (S-049; Laravel's empty-string middleware already turned "" into null).</summary>

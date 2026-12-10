@@ -76,7 +76,7 @@ internal static class SeedData
         ("catalogue", "fa-box", "الكتالوج", "Catalogue", ["category", "color", "size", "feature", "products"]),
         ("users", "fa-users", "المستخدمون", "Users", ["client", "provider", "users", "managers"]),
         ("orders", "fa-shopping-cart", "الطلبات", "Orders", ["orders", "delivery_agents", "return_orders", "rates", "coupon", "notifications"]),
-        ("finance", "fa-wallet", "المالية", "Finance", ["wallet", "withdrawals", "accounting"]),
+        ("finance", "fa-wallet", "المالية", "Finance", ["wallet", "withdrawals", "accounting", "cash_collections"]),
         ("access", "fa-lock", "الصلاحيات", "Access", ["role", "permission", "permission_category", "permission_label"]),
     ];
 
@@ -84,7 +84,7 @@ internal static class SeedData
     public static readonly HashSet<string> AccountantKeys = new(StringComparer.Ordinal)
     {
         "orders.index", "orders.show", "delivery_agents.index", "delivery_agents.show", "return_orders.index", "return_orders.show", "rates.index", "client.index", "client.show",
-        "provider.index", "provider.show", "wallet.index", "withdrawals.index", "withdrawals.show", "withdrawals.update", "accounting.index", "accounting.show", "accounting.payout",
+        "provider.index", "provider.show", "wallet.index", "withdrawals.index", "withdrawals.show", "withdrawals.update", "accounting.index", "accounting.show", "accounting.payout", "cash_collections.index", "cash_collections.store", "cash_collections.update",
     };
 
     private static readonly Dictionary<string, (string Ar, string En)> Resources = new(StringComparer.Ordinal)
@@ -111,6 +111,7 @@ internal static class SeedData
         ["orders"] = ("الطلبات", "Orders"),
         ["delivery_agents"] = ("المندوبون", "Delivery men"),
         ["accounting"] = ("كشوف حسابات المتاجر", "Vendor statements"),
+        ["cash_collections"] = ("التحصيل النقدي", "Cash collections"),
         ["return_orders"] = ("المرتجعات", "Returns"),
         ["rates"] = ("التقييمات", "Ratings"),
         ["coupon"] = ("الكوبونات", "Coupons"),

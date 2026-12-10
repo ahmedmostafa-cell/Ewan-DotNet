@@ -230,7 +230,7 @@ public sealed class WalletEndpointTests(ClientAuthFixture api) : IClassFixture<C
         status.Should().Be(HttpStatusCode.UnprocessableEntity);
         body["message"]!.GetValue<string>().Trim().Should().StartWith("لديك طلب سحب آخر");
 
-        // A provider's rules are looser and nobody is notified.
+        // A provider's rules are looser; F-05 decision 8 (F228): its request notifies every staff account too.
         var (store, storeToken) = await AccountAsync(true, 200);
         int before;
         await using (var db = api.CreateContext())
@@ -243,7 +243,8 @@ public sealed class WalletEndpointTests(ClientAuthFixture api) : IClassFixture<C
         await using (var db = api.CreateContext())
         {
             (await db.Withdrawals.CountAsync(w => w.UserId == store, Ct)).Should().Be(1);
-            (await db.Notifications.CountAsync(n => n.Data.Contains("\"notify_type\":\"withdrawal\""), Ct)).Should().Be(before);
+            var staff = await db.Users.CountAsync(u => u.AccountType == AccountTypes.Staff, Ct);
+            (await db.Notifications.CountAsync(n => n.Data.Contains("\"notify_type\":\"withdrawal\""), Ct)).Should().Be(before + staff);
         }
     }
 
