@@ -11,7 +11,7 @@
 | Automated backend tests | ✅ Passing in CI | Unit, integration, contract replay, plus a 100 % coverage gate |
 | Manual QC test suite | ✅ Written | 1,452 functional cases and 45 smoke cases |
 | End-to-end tests through the real front ends | ✅ Run | Playwright (web) 42/42 as expected · Maestro (mobile) 6/6 |
-| Backend follow-ups from E2E | 🟡 In progress | E2E-01, E2E-02, E2E-03 (section 4) |
+| Backend follow-ups from E2E | ✅ Fixed | E2E-01, E2E-02, E2E-03 fixed by story E-01 (section 4) |
 | Front-end work | 🔴 Pending | One list: [`frontend-handoff/FE-47-consolidated.md`](../../frontend-handoff/FE-47-consolidated.md) |
 | Owner actions (keys, hosting) | 🔴 Pending | Section 4.2 |
 
@@ -123,9 +123,9 @@
 
 | ID | Problem | Severity | Status |
 |---|---|---|---|
-| E2E-01 | The 60 requests/minute limit is reached by normal dashboard use; screens then show "access denied" or empty lists | Medium | 🟡 In progress: the limit for signed-in users becomes a setting (default raised); anonymous traffic stays 60/min |
-| E2E-02 | Uploading a damaged image returns 500 instead of a validation error | Low | 🟡 In progress: will answer 422 with the field's "must be an image" message |
-| E2E-03 | Requests cancelled by the browser are logged as server errors (log noise only) | Low | 🟡 In progress: ends quietly, logged at debug level |
+| E2E-01 | The 60 requests/minute limit is reached by normal dashboard use; screens then show "access denied" or empty lists | Medium | ✅ Fixed (E-01): signed-in users get `Laravel__AuthenticatedRateLimit` per minute (default 240); anonymous traffic stays 60/min; still 403 over the limit |
+| E2E-02 | Uploading a damaged image returns 500 instead of a validation error | Low | ✅ Fixed (E-01): 422 on the upload's field with the "must be an image" message |
+| E2E-03 | Requests cancelled by the browser are logged as server errors (log noise only) | Low | ✅ Fixed (E-01): ends with 499, logged at debug level |
 | E2E-04 | Admin Orders showed an empty table once on a cold load; not reproduced | Low · front end | Watch; probably caused by E2E-01 |
 
 ### 4.2 Owner actions (access and keys; code is ready behind configuration)
