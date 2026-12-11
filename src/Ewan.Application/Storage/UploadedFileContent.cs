@@ -21,6 +21,9 @@ public sealed class UploadedFileContent(string clientOriginalName, string client
 
     public int Error { get; } = error;
 
+    /// <summary>E-01: the multipart field as a Laravel dotted path (<c>image</c>, <c>images.0</c>); null when not from a request.</summary>
+    public string? FieldName { get; init; }
+
     /// <summary>Symfony <c>getSize()</c>: the bytes received (0 when PHP discarded an oversized file).</summary>
     public long Length => Content.Length;
 

@@ -1,6 +1,7 @@
 using Ewan.API.Compat.Input;
 using Ewan.API.Compat.Output;
 using Ewan.Application.Localization;
+using Ewan.Application.Validation;
 
 namespace Ewan.API.Compat.Errors;
 
@@ -50,6 +51,17 @@ public static class LaravelErrors
         }
 
         return new PhpJsonResult(Php.Obj(("message", ValidationMessage), ("errors", bag)), StatusCodes.Status422UnprocessableEntity);
+    }
+
+    /// <summary>
+    /// E-01 (E2E-02): an upload the image pipeline cannot read — a 422 on its field (default <c>image</c>) with Laravel's
+    /// localized <c>validation.image</c> text.
+    /// </summary>
+    public static PhpJsonResult UnreadableImage(string? field, string locale)
+    {
+        var attribute = field ?? "image";
+        var messages = new LaravelValidationMessages(new ValidationScope(locale, _ => null, new Dictionary<string, string>()));
+        return Validation([new(attribute, [messages.Format(attribute, "Image", [])])]);
     }
 
     /// <summary>Unhandled exception with <c>APP_DEBUG=false</c>.</summary>

@@ -28,12 +28,12 @@ public sealed class RateLimiterTests
         LaravelRateLimiter.Key(null).Should().Be(LaravelRateLimiter.Key(""));
         for (var i = 0; i < 60; i++)
         {
-            (await limiter.AttemptAsync("3", CancellationToken.None)).Should().BeTrue();
+            (await limiter.AttemptAsync("3", 60, CancellationToken.None)).Should().BeTrue();
         }
 
-        (await limiter.AttemptAsync("3", CancellationToken.None)).Should().BeFalse();
-        (await limiter.RemainingAsync("3", CancellationToken.None)).Should().Be(0);
-        (await limiter.RemainingAsync("4", CancellationToken.None)).Should().Be(60);
+        (await limiter.AttemptAsync("3", 60, CancellationToken.None)).Should().BeFalse();
+        (await limiter.RemainingAsync("3", 60, CancellationToken.None)).Should().Be(0);
+        (await limiter.RemainingAsync("4", 60, CancellationToken.None)).Should().Be(60);
     }
 
     [Fact]
@@ -54,9 +54,13 @@ public sealed class RateLimiterTests
     public async Task Auth_routes_count_per_user_and_unauthenticated_requests_are_not_counted()
     {
         var user = Context(auth: true, token: true);
-        await Filter(user).Filter.InvokeAsync(new DefaultEndpointFilterInvocationContext(user), _ => ValueTask.FromResult<object?>("ok"));
+        var (filter, headers) = Filter(user);
+        await filter.InvokeAsync(new DefaultEndpointFilterInvocationContext(user), _ => ValueTask.FromResult<object?>("ok"));
+        await headers.FireAsync();
 
         _store.Hits.Should().Equal(LaravelRateLimiter.Key("3"));
+        user.Response.Headers["X-RateLimit-Limit"].ToString().Should().Be("240", "E-01: signed-in users get Laravel:AuthenticatedRateLimit (default 240)");
+        user.Response.Headers["X-RateLimit-Remaining"].ToString().Should().Be("239");
 
         var guest = Context(auth: true, token: false);
         await FluentActions.Awaiting(() => Filter(guest).Filter.InvokeAsync(new DefaultEndpointFilterInvocationContext(guest), _ => ValueTask.FromResult<object?>("ok")).AsTask())
@@ -65,11 +69,33 @@ public sealed class RateLimiterTests
     }
 
     [Fact]
+    [Trait("Category", "E01")]
+    public async Task Signed_in_users_are_refused_only_past_their_own_limit_while_ips_keep_60()
+    {
+        RateLimitOptions.DefaultAuthenticatedPerMinute.Should().Be(240);
+        new RateLimitOptions().AuthenticatedPerMinute.Should().Be(240);
+        for (var i = 0; i < 60; i++)
+        {
+            await new LaravelRateLimiter(_store).AttemptAsync("3", 60, CancellationToken.None);
+        }
+
+        var user = Context(auth: true, token: true);
+        var limits = new RateLimitOptions { AuthenticatedPerMinute = 61 };
+        var options = new LaravelIdentityOptions { JwtSecret = Secret, TrustedProxies = "*" };
+        var auth = new LaravelAuth(new HttpContextAccessor { HttpContext = user }, options, new NoRevocations(), new OneUser(), TimeProvider.System);
+        var filter = new LaravelThrottleFilter(auth, new LaravelRateLimiter(_store), options, limits);
+
+        (await filter.InvokeAsync(new DefaultEndpointFilterInvocationContext(user), _ => ValueTask.FromResult<object?>("ok"))).Should().Be("ok", "the 61st request is within a limit of 61");
+        await FluentActions.Awaiting(() => filter.InvokeAsync(new DefaultEndpointFilterInvocationContext(user), _ => ValueTask.FromResult<object?>("ok")).AsTask())
+            .Should().ThrowAsync<HttpStatusException>().Where(e => e.StatusCode == 429);
+    }
+
+    [Fact]
     public async Task Over_the_limit_is_laravels_429_which_ewan_renders_as_403()
     {
         for (var i = 0; i < 60; i++)
         {
-            await new LaravelRateLimiter(_store).AttemptAsync("203.0.113.7", CancellationToken.None);
+            await new LaravelRateLimiter(_store).AttemptAsync("203.0.113.7", LaravelRateLimiter.MaxAttempts, CancellationToken.None);
         }
 
         var context = Context(auth: false, token: false);
@@ -106,7 +132,7 @@ public sealed class RateLimiterTests
     {
         var options = new LaravelIdentityOptions { JwtSecret = Secret, TrustedProxies = "*" };
         var auth = new LaravelAuth(new HttpContextAccessor { HttpContext = context }, options, new NoRevocations(), new OneUser(), TimeProvider.System);
-        return (new LaravelThrottleFilter(auth, new LaravelRateLimiter(_store), options), (CapturingResponse)context.Features.Get<IHttpResponseFeature>()!);
+        return (new LaravelThrottleFilter(auth, new LaravelRateLimiter(_store), options, new RateLimitOptions()), (CapturingResponse)context.Features.Get<IHttpResponseFeature>()!);
     }
 
     private static DefaultHttpContext Context(bool auth, bool token)

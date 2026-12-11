@@ -30,6 +30,7 @@ images. `/dashboardAssets/*` serves the placeholder and order-status images the 
 | `Laravel__FilesystemDriver` | image default `public` | yes | `public` = uploads under `/storage/*` with `APP_URL` links |
 | `Laravel__AppUrl` | `APP_URL` | yes (public driver) | Public base URL of the API, no trailing slash, e.g. `https://api.example.com` |
 | `Laravel__AssetUrl` | `ASSET_URL` | no | Only for the `local` driver |
+| `Laravel__AuthenticatedRateLimit` | `AUTHENTICATED_RATE_LIMIT` | no | Requests per minute per signed-in user (default `240`; E-01, finding E2E-01). Requests counted per client IP (public routes, sign-in) stay at 60. Over the limit the API answers 403 as before |
 | `Laravel__TrustedProxies` | `TRUSTED_PROXIES` | no | `*` behind Railway's proxy, so the client IP and HTTPS scheme are read from forwarded headers |
 | `Laravel__FirebaseCredentials` | `FIREBASE_CREDENTIALS` | no | Base64 of the Firebase service-account JSON; empty = no push |
 | `Laravel__SmsToken` / `Laravel__SmsSource` | `SMS_TOKEN` / `SMS_SOURCE` | no | OurSMS; empty token = SMS fails unless SMS is switched off in settings |

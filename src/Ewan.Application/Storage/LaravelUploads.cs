@@ -1,3 +1,5 @@
+using Ewan.Application.Errors;
+
 namespace Ewan.Application.Storage;
 
 /// <summary>The default filesystem disk as Ewan's storage helpers use it (design D13/D25: the shared volume).</summary>
@@ -45,7 +47,17 @@ public sealed class LaravelUploads(IPublicDisk disk, IImageReencoder images, Tim
             return gifName;
         }
 
-        var encoded = images.Reencode(file.Content, mime);
+        byte[] encoded;
+        try
+        {
+            encoded = images.Reencode(file.Content, mime);
+        }
+        catch (Exception exception) when (exception is InvalidOperationException or NotSupportedException)
+        {
+            // E-01 (E2E-02): unreadable content or a type the pipeline cannot write is the client's error, not a 500.
+            throw new UnreadableImageException(file.FieldName, exception);
+        }
+
         var name = LaravelFileTypes.HashName(file.Content);
         disk.Put($"images/{folder}/{name}", encoded);
         return name;

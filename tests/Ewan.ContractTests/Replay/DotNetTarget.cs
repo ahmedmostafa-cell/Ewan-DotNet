@@ -53,6 +53,9 @@ public sealed class DotNetTarget : IScenarioTarget, IAsyncLifetime
             // The {{jwt:N}} fixture tokens are Laravel-era tokens (no exp) issued on the recording date; Q-05 (E7) expires such
             // tokens one lifetime after iat. Their age is not under replay (StaffAuthFixesTests covers it): ten years.
             builder.UseSetting("Laravel:JwtTtlMinutes", "5256000");
+
+            // E-01: the recordings carry Laravel's X-RateLimit-Limit 60 on every step, also for signed-in users.
+            builder.UseSetting("Laravel:AuthenticatedRateLimit", "60");
             builder.UseSetting("Laravel:SmsApiUrl", RecordingEnvironment.SmsApiUrl);
             builder.UseSetting("Laravel:SmsToken", RecordingEnvironment.SmsToken);
             builder.UseSetting("Laravel:FirebaseCredentials", SideEffectCapture.FakeFirebaseCredentials());
