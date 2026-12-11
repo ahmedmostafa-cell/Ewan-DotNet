@@ -53,6 +53,8 @@ closing story is delivered. E2E findings therefore live here until the owner sch
 | E2E-03 | Low · BE · bug | **Client-aborted requests are logged as unhandled 500s.** When the browser drops a request (navigation, a filter change cancelling the old call), `OperationCanceledException` reaches `LaravelExceptionMiddleware` and is logged at `fail` with status 500. No user sees it, but it pollutes error monitoring. | 44 `OperationCanceledException` "Unhandled exception" entries in one run, on `dashboard/orders`, `coupon`, `unread-notification-count`, `providers_without_pagination`. | When `HttpContext.RequestAborted` is cancelled, end quietly (499, debug log) instead of 500. |
 | E2E-04 | Low · FE · bug (not reproduced) | Admin Orders once showed the empty state ("no orders yet") under a pager reading "1–15 of 112" on the first, cold load. | 1 of 4 early runs (before pacing — may be E2E-01); not seen in 3 repeats or later full runs. | Watch for it; if it recurs, check the `lastRequest` guard in `views/company/orders/index.vue` against the status-card calls. |
 
+**Status 2026-12-11:** E2E-01, E2E-02 and E2E-03 are fixed by story **E-01** (`specs/E01-e2e-fixes/`): signed-in users get `Laravel:AuthenticatedRateLimit` requests per minute (default 240; per-IP traffic stays 60, still 403 over the limit), an unreadable image answers 422 on its field, and requests the client aborts end with 499 and a Debug log. E2E-04 stays on watch.
+
 **Confirmed known gaps (FE-47, not new):** F300 (no role-aware menu), F422 (cities country column/filter), FE-43
 (provider's own withdrawal list). **Dev-only note:** the admin's Vite HMR client tries `ws://127.0.0.1:3032` when served on
 another port (console error only).

@@ -127,12 +127,44 @@ public static class RequestInputReader
             using var buffer = new MemoryStream();
             await section.Body.CopyToAsync(buffer, ct).ConfigureAwait(false);
             var mime = string.IsNullOrEmpty(section.ContentType) ? "application/octet-stream" : section.ContentType;
+            var field = FieldPath(name, files.Count(f => f.Key == name));
             files.Add(new(name, buffer.Length > limits.MaxFileBytes
-                ? new UploadedFileContent(fileName, "application/octet-stream", [], UploadedFileContent.ErrorIniSize)
-                : new UploadedFileContent(fileName, mime, buffer.ToArray())));
+                ? new UploadedFileContent(fileName, "application/octet-stream", [], UploadedFileContent.ErrorIniSize) { FieldName = field }
+                : new UploadedFileContent(fileName, mime, buffer.ToArray()) { FieldName = field }));
         }
 
         return (fields, files);
+    }
+
+    /// <summary>
+    /// E-01: a multipart field name as Laravel's dotted error key: <c>a[b][0]</c> → <c>a.b.0</c>; an empty <c>[]</c>
+    /// takes <paramref name="sameNameIndex"/> (the part's position among parts with the same name, as PHP appends).
+    /// Names PHP would not parse as an array (<c>a[b</c>, <c>[a]</c>) are returned as sent.
+    /// </summary>
+    internal static string FieldPath(string name, int sameNameIndex)
+    {
+        var open = name.IndexOf('[', StringComparison.Ordinal);
+        if (open <= 0)
+        {
+            return name;
+        }
+
+        var parts = new List<string> { name[..open] };
+        var rest = name.AsSpan(open);
+        while (rest.Length > 0)
+        {
+            var close = rest.IndexOf(']');
+            if (rest[0] != '[' || close < 0)
+            {
+                return name;
+            }
+
+            var segment = rest[1..close];
+            parts.Add(segment.IsEmpty ? sameNameIndex.ToString(CultureInfo.InvariantCulture) : segment.ToString());
+            rest = rest[(close + 1)..];
+        }
+
+        return string.Join('.', parts);
     }
 
     /// <summary>PHP keeps the client file name after the last <c>/</c> or <c>\</c>.</summary>

@@ -13,6 +13,17 @@ public sealed class HttpStatusException(int statusCode) : Exception($"HTTP {stat
 }
 
 /// <summary>
+/// E-01 (E2E-02): an uploaded image the image pipeline cannot decode or re-encode (Laravel's <c>Image::make</c> threw and
+/// answered 500). Rendered as a 422 validation failure on <see cref="Field"/> with the <c>validation.image</c> message.
+/// </summary>
+public sealed class UnreadableImageException(string? field, Exception innerException)
+    : Exception("Image source not readable.", innerException)
+{
+    /// <summary>The upload's form field as a Laravel dotted path (<c>image</c>, <c>images.0</c>); null when unknown.</summary>
+    public string? Field { get; } = field;
+}
+
+/// <summary>
 /// A FormRequest / <c>$request-&gt;validate()</c> failure — rendered 422
 /// <c>{"message":"The given data was invalid.","errors":{...}}</c>; <see cref="Errors"/> keeps Laravel's order.
 /// </summary>

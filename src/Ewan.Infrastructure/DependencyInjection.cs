@@ -54,6 +54,11 @@ public static class DependencyInjection
         services.TryAddScoped<Application.Authorization.IStaffDirectory, Authorization.StaffDirectory>();
         services.TryAddSingleton(TimeProvider.System);
         services.TryAddSingleton<Application.RateLimiting.IRateLimitStore, RateLimiting.RedisRateLimitStore>();
+        services.TryAddSingleton(new Application.RateLimiting.RateLimitOptions
+        {
+            AuthenticatedPerMinute = int.TryParse(laravel["AuthenticatedRateLimit"], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var perMinute) && perMinute > 0
+                ? perMinute : Application.RateLimiting.RateLimitOptions.DefaultAuthenticatedPerMinute,
+        });
         services.TryAddSingleton(new Storage.LaravelStorageOptions
         {
             Root = laravel["StorageRoot"] ?? "",
