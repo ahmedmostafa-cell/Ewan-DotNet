@@ -1,0 +1,33 @@
+# Red demo R1-star-rounds-half-up: src/Ewan.Application/Features/Ratings/RatingFeatures.cs
+# mutation: 'Star = r => (long)Math.Floor(r.Rate);' -> 'Star = r => (long)Math.Round(r.Rate);'
+@@ -68,7 +68,7 @@
+     public const int PerPage = 15;
+ 
+     /// <summary>G-02 decision 2: a rating's star is its whole part (<c>FLOOR(rate)</c>: n ≤ rate &lt; n + 1), for the filter and the counts.</summary>
+-    private static readonly Expression<Func<Rating, long>> Star = r => (long)Math.Floor(r.Rate);
++    private static readonly Expression<Func<Rating, long>> Star = r => (long)Math.Round(r.Rate);
+ 
+     public async ValueTask<VariantRatings> Handle(ListVariantRatings request, CancellationToken cancellationToken)
+     {
+## tests/Ewan.IntegrationTests (Category=G02)
+failed Ewan.IntegrationTests.Ratings.RatingAdditionsTests.B4_the_summary_is_the_windows_whatever_the_star_and_the_page (2s 532ms)
+  Expected all["summary"]!.ToJsonString() to be the same string because (5 + 4.5 + 4 + 1) / 4 = 3.625 rounds away from zero, but they differ at index 58:
+failed Ewan.IntegrationTests.Ratings.RatingAdditionsTests.B4_the_dashboard_filters_by_whole_star_one_or_many_and_ignores_invalid_stars (2s 020ms)
+  Expected Ids(DashboardAsync(admin, day, "&rate=5")) to be equal to {27L}, but {27L, 28L} contains 1 item(s) too many.
+  total: 5
+  failed: 2
+  succeeded: 3
+  skipped: 0
+## failure messages
+  Expected all["summary"]!.ToJsonString() to be the same string because (5 + 4.5 + 4 + 1) / 4 = 3.625 rounds away from zero, but they differ at index 58:
+                ↓ (actual)
+    "…"3":0,"4":1,"5":2}}"
+  Expected Ids(DashboardAsync(admin, day, "&rate=5")) to be equal to {27L}, but {27L, 28L} contains 1 item(s) too many.
+    at AwesomeAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at AwesomeAssertions.Execution.GivenSelector`1.FailWith(String message, Func`2[] args)
+  total: 5
+  failed: 2
+  succeeded: 3
+  skipped: 0
+## build (mutated):     0 Warning(s)     0 Error(s) 
+## restored, touched; rebuilt green after the three demos

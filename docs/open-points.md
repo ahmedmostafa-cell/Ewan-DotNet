@@ -21,7 +21,7 @@ not merge while any row is open.** The fence `tests/Ewan.UnitTests/OpenPoints/Op
 **When a story ships:** set its rows to `closed` (or `wont-fix` with the reason) with Evidence, add the story to
 **Delivered stories**, and update the counts.
 
-Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01, F-02, F-03, F-04, F-05, F-06, F-07, F-08, Z-01
+Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01, F-02, F-03, F-04, F-05, F-06, F-07, F-08, G-02, Z-01
 
 **Closing stories.** Q-01 phone digit rules · Q-02 provider access and scoping · Q-03 small backend fixes · Q-04 money
 correctness · **Q-05 further backend fixes** — added because Q-03 would have become too large: the backend bugs, gaps
@@ -30,7 +30,9 @@ authentication and dashboard rows, **Q-06** the app-facing rows (lists, pushes, 
 `docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md` §3 (F-01 delivery men CRUD, F-02 assign/print, F-03
 receipt confirmation, F-04 accountant statement, F-05 wallet/cash ledger, F-06 Tabby, F-07 Tamara, F-08 targeted
 coupons) · Z-01 final closing story (front-end-only findings closed through a consolidated handoff, front-end
-confirmations, deferred and doc-only items). Rows already closed by a merged story name that story (S-0NN, R-0N).
+confirmations, deferred and doc-only items) · G-01 … G-05 the front-end reply of 2026-12-13
+(`docs/handoff/fe-reply-2026-12-13-triage.md`: G-01 product images, G-02 ratings, G-03 product responses, G-04 seed and
+wording, G-05 lists and sorting); they follow Z-01, so their rows are added closed. Rows already closed by a merged story name that story (S-0NN, R-0N).
 
 **Front-end findings.** A QC finding whose fix is front-end only is assigned to Z-01: the backend side is done, and
 Z-01 closes it as `wont-fix` with "front-end only, handoff FE-n delivered" once the consolidated handoff exists, or as
@@ -61,9 +63,14 @@ follow-up work, which is an open row in the story that will do it.
 | F-06 | 0 | 2 | 0 | 2 |
 | F-07 | 0 | 2 | 0 | 2 |
 | F-08 | 0 | 2 | 0 | 2 |
+| G-01 | 0 | 0 | 0 | 0 |
+| G-02 | 0 | 4 | 0 | 4 |
+| G-03 | 0 | 0 | 0 | 0 |
+| G-04 | 0 | 0 | 0 | 0 |
+| G-05 | 0 | 0 | 0 | 0 |
 | Z-01 | 0 | 7 | 89 | 96 |
 | Merged S-0NN / R-0N | 0 | 46 | 7 | 53 |
-| Total | 0 | 127 | 96 | 223 |
+| Total | 0 | 131 | 96 | 227 |
 
 ## Register
 
@@ -292,3 +299,7 @@ follow-up work, which is an open row in the story that will do it.
 | DEC-F07 | `specs/F07-tamara/spec.md` Clarifications | Decisions 1–7: Tamara off without keys; F-06's flow generalised to an instalment contract (Tabby and Tamara two implementations); Tamara session; authorise-then-capture; HS256 notification token; cancel/simplified refund; FE-45 | design | F-07 | closed | F-07 PR #75: `CheckoutEndpointTests.Tamara.cs` (F07) + F-06 tests unchanged |
 | DEC-F08 | `specs/F08-targeted-coupons/spec.md` Clarifications | Decisions 1–7: one audience per coupon (everyone / users / segments); live segments new_customers, clients, providers; eligibility inside the one coupon check (cart + checkout); dashboard input; notices once per user / per added segment; additive dashboard output; FE-46 | design | F-08 | closed | F-08 PR #76: `TargetedCouponTests` (F08) |
 | DEC-Z01 | `specs/Z01-closing/spec.md` Clarifications | Decisions 1–6: front-end rows closed by a code check (fixed → closed, else wont-fix with FE-47); F422 backend filter; F216 Laravel parity; Q04-N1 app + owner key rotation; BA-07 owner step; S055-D2 to the E2E phase | design | Z-01 | closed | Z-01 PR #77: `CityEndpointTests` (Z01) + FE-47 |
+| B3 | FE reply 2026-12-13 (ticket B3) | Store ratings list (`GET provider/my_rates`) has no photos, rater or order, so the ratings screen cannot show them | gap | G-02 | closed | G-02 decision 1: items add `images`, `user {id, full_name, avatar}` (null for a deleted rater), `order {id}`; `client/my_rates` unchanged (`RatingEndpoints.MyRate`); `RatingAdditionsTests.B3_the_stores_list_adds_the_photos_the_rater_and_the_order_and_the_clients_list_is_unchanged`; `deltas/G-02.json`; FE-48 |
+| B4 | FE reply 2026-12-13 (ticket B4) | Dashboard ratings (`GET dashboard/rates`) have no star filter and no period figures, so the admin screen loads every page and filters in the browser | gap | G-02 | closed | G-02 decisions 2–3: `rate` / `rate[]` whole-star filter (n ≤ rate < n + 1, invalid ignored) and a top-level `summary {total, average, counts}` of the date window before the filter; `RatingAdditionsTests.B4_the_dashboard_filters_by_whole_star_one_or_many_and_ignores_invalid_stars`, `…B4_the_summary_is_the_windows_whatever_the_star_and_the_page`; red demos R1, R2; `deltas/G-02.json`; FE-48 |
+| B5 | FE reply 2026-12-13 (ticket B5) | A new rating (`POST client/rates`) does not tell the store | gap | G-02 | closed | G-02 decisions 4–5: database `Rate\NewRateNotification` + push (`notify_type` `new_rate`, `notify_id` = rating) to the store in its locale, on creation only; `RatingAdditionsTests.B5_a_new_rating_notifies_the_store_once_and_a_replacement_does_not`, `…B5_the_push_is_in_the_stores_locale`; red demo R3; FE-48 |
+| DEC-G02 | `specs/G02-ratings/spec.md` Clarifications | Decisions 1–8: store list fields; whole-star filter (FLOOR); window summary before the filter; notify on create only; `new_rate` notification data and texts; deltas not goldens; empty `rate` is no filter; summary placement | design | G-02 | closed | Decided (owner delegation 2026-12-09); G-02 `specs/G02-ratings/verification-record.md` |

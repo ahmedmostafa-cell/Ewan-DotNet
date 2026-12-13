@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Globalization;
+using System.Linq.Expressions;
 using Ewan.Application.Errors;
 using Ewan.Application.Features.Common;
 using Ewan.Application.Features.Orders;
@@ -26,7 +27,10 @@ public sealed record ListVariantRatings(string VariantId) : IRequest<VariantRati
 public sealed record VariantRatings(IReadOnlyList<RatingView> Ratings, IReadOnlyList<decimal> Rates);
 
 /// <summary><c>POST client/rates</c>: rate a line of the token user's order (a repeat replaces the earlier rating, decision 2).</summary>
-public sealed record StoreRating(IValidationData Body, long UserId, string Locale) : IRequest<RatingView>;
+public sealed record StoreRating(IValidationData Body, long UserId, string Locale) : IRequest<RatingStored>;
+
+/// <summary>The stored rating and whether it is new (G-02 decision 4: only a new rating notifies the store).</summary>
+public sealed record RatingStored(RatingView View, bool Created);
 
 /// <summary><c>GET client/rates/show/{rate_id}</c>: one of the token user's ratings.</summary>
 public sealed record ShowRating(string Id, long UserId) : IRequest<RatingView>;
@@ -34,10 +38,16 @@ public sealed record ShowRating(string Id, long UserId) : IRequest<RatingView>;
 /// <summary><c>GET client/my_rates</c> (the user's ratings) and <c>GET provider/my_rates</c> (ratings of the store's orders).</summary>
 public sealed record ListOwnRatings(long UserId, bool AsProvider) : IRequest<IReadOnlyList<RatingView>>;
 
-/// <summary><c>GET dashboard/rates</c>: newest first, 15 a page; <c>from_date</c> alone filters up to today.</summary>
-public sealed record ListDashboardRatings(string? FromDate, string? ToDate, int Page) : IRequest<DashboardRatingsPage>;
+/// <summary>
+/// <c>GET dashboard/rates</c>: newest first, 15 a page; <c>from_date</c> alone filters up to today. G-02 decision 2:
+/// <paramref name="Stars"/> (null when <c>rate</c> is not sent) keeps the ratings whose whole star is one of them.
+/// </summary>
+public sealed record ListDashboardRatings(string? FromDate, string? ToDate, int Page, IReadOnlyList<int>? Stars) : IRequest<DashboardRatingsPage>;
 
-public sealed record DashboardRatingsPage(IReadOnlyList<RatingView> Ratings, long Total, int Page);
+/// <summary>G-02 decision 3: the date window's ratings before the star filter; <c>Counts[n - 1]</c> is star <c>n</c>.</summary>
+public sealed record RatingSummary(long Total, decimal Average, IReadOnlyList<long> Counts);
+
+public sealed record DashboardRatingsPage(IReadOnlyList<RatingView> Ratings, long Total, int Page, RatingSummary Summary);
 
 /// <summary><c>GET dashboard/rates/{rate}</c>.</summary>
 public sealed record ShowDashboardRating(string Id) : IRequest<RatingView>;
@@ -48,7 +58,7 @@ public sealed record DeleteDashboardRating(string Id) : IRequest;
 /// <summary>S-048 ratings (<c>provider_product_rates</c>).</summary>
 public sealed class RatingHandlers(IAppDb db, LaravelUploads uploads, TimeProvider clock) :
     IRequestHandler<ListVariantRatings, VariantRatings>,
-    IRequestHandler<StoreRating, RatingView>,
+    IRequestHandler<StoreRating, RatingStored>,
     IRequestHandler<ShowRating, RatingView>,
     IRequestHandler<ListOwnRatings, IReadOnlyList<RatingView>>,
     IRequestHandler<ListDashboardRatings, DashboardRatingsPage>,
@@ -56,6 +66,9 @@ public sealed class RatingHandlers(IAppDb db, LaravelUploads uploads, TimeProvid
     IRequestHandler<DeleteDashboardRating>
 {
     public const int PerPage = 15;
+
+    /// <summary>G-02 decision 2: a rating's star is its whole part (<c>FLOOR(rate)</c>: n ≤ rate &lt; n + 1), for the filter and the counts.</summary>
+    private static readonly Expression<Func<Rating, long>> Star = r => (long)Math.Floor(r.Rate);
 
     public async ValueTask<VariantRatings> Handle(ListVariantRatings request, CancellationToken cancellationToken)
     {
@@ -66,7 +79,7 @@ public sealed class RatingHandlers(IAppDb db, LaravelUploads uploads, TimeProvid
         return new VariantRatings(await ViewsAsync(ratings, false, cancellationToken).ConfigureAwait(false), ratings.Select(r => r.Rate).ToList());
     }
 
-    public async ValueTask<RatingView> Handle(StoreRating request, CancellationToken cancellationToken)
+    public async ValueTask<RatingStored> Handle(StoreRating request, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
         var body = request.Body;
@@ -95,6 +108,7 @@ public sealed class RatingHandlers(IAppDb db, LaravelUploads uploads, TimeProvid
         // Decision 2: one rating per order line and user — a repeat replaces it (Laravel added rows that skewed the average).
         var rating = await db.Ratings.Include(r => r.Images.OrderBy(i => i.Id))
             .FirstOrDefaultAsync(r => r.OrderId == orderId && r.ProviderListingVariantId == variantId && r.UserId == userId, cancellationToken).ConfigureAwait(false);
+        var created = rating is null;
         if (rating is null)
         {
             rating = new Rating { OrderId = orderId, ProviderListingVariantId = variantId, UserId = userId };
@@ -119,7 +133,7 @@ public sealed class RatingHandlers(IAppDb db, LaravelUploads uploads, TimeProvid
 
         await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
         await AverageAsync(variantId, cancellationToken).ConfigureAwait(false);
-        return (await ViewsAsync([rating], false, cancellationToken).ConfigureAwait(false))[0];
+        return new RatingStored((await ViewsAsync([rating], false, cancellationToken).ConfigureAwait(false))[0], created);
     }
 
     public async ValueTask<RatingView> Handle(ShowRating request, CancellationToken cancellationToken)
@@ -151,9 +165,16 @@ public sealed class RatingHandlers(IAppDb db, LaravelUploads uploads, TimeProvid
             query = window is { } w ? query.Where(x => x.CreatedAt >= w.Start && x.CreatedAt < w.End) : query.Where(x => false);
         }
 
+        // Decision 3: the summary is the window's, before the star filter, so every tab keeps its figure.
+        var summary = await SummaryAsync(query, cancellationToken).ConfigureAwait(false);
+        if (request.Stars is { } stars)
+        {
+            query = query.Where(StarIn(stars.Select(n => (long)n).ToList()));
+        }
+
         var total = await query.LongCountAsync(cancellationToken).ConfigureAwait(false);
         var ratings = await Newest(query.Include(r => r.Images.OrderBy(i => i.Id))).Skip((request.Page - 1) * PerPage).Take(PerPage).ToListAsync(cancellationToken).ConfigureAwait(false);
-        return new DashboardRatingsPage(await ViewsAsync(ratings, true, cancellationToken).ConfigureAwait(false), total, request.Page);
+        return new DashboardRatingsPage(await ViewsAsync(ratings, true, cancellationToken).ConfigureAwait(false), total, request.Page, summary);
     }
 
     public async ValueTask<RatingView> Handle(ShowDashboardRating request, CancellationToken cancellationToken)
@@ -183,6 +204,20 @@ public sealed class RatingHandlers(IAppDb db, LaravelUploads uploads, TimeProvid
         var average = await db.Ratings.Where(r => r.ProviderListingVariantId == variantId).Select(r => (decimal?)r.Rate).AverageAsync(cancellationToken).ConfigureAwait(false) ?? 0;
         var stored = Math.Round(average, 2, MidpointRounding.AwayFromZero);
         await db.ProviderListingVariants.Where(v => v.Id == variantId).ExecuteUpdateAsync(s => s.SetProperty(v => v.RateAvg, stored), cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary><c>FLOOR(rate) IN (stars)</c>; an empty list matches nothing.</summary>
+    private static Expression<Func<Rating, bool>> StarIn(List<long> stars) => Expression.Lambda<Func<Rating, bool>>(
+        Expression.Call(typeof(Enumerable), nameof(Enumerable.Contains), [typeof(long)], Expression.Constant(stars), Star.Body), Star.Parameters);
+
+    /// <summary>Decision 3: the window's total, average (two decimals, away from zero; 0 when it has none) and count per star.</summary>
+    private static async Task<RatingSummary> SummaryAsync(IQueryable<Rating> query, CancellationToken cancellationToken)
+    {
+        var stars = await query.GroupBy(Star).Select(g => new { Star = g.Key, Count = g.LongCount(), Sum = g.Sum(r => r.Rate) })
+            .ToListAsync(cancellationToken).ConfigureAwait(false);
+        var total = stars.Sum(s => s.Count);
+        var average = total == 0 ? 0 : Math.Round(stars.Sum(s => s.Sum) / total, 2, MidpointRounding.AwayFromZero);
+        return new RatingSummary(total, average, Enumerable.Range(1, 5).Select(n => stars.Where(s => s.Star == n).Sum(s => s.Count)).ToList());
     }
 
     /// <summary><c>latest()</c>: newest first; same-second rows by id.</summary>
