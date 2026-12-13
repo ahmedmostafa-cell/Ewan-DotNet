@@ -22,7 +22,7 @@ the register after Z-01: its last story, **G-05**, is now the final story (G-01 
 **When a story ships:** set its rows to `closed` (or `wont-fix` with the reason) with Evidence, add the story to
 **Delivered stories**, and update the counts.
 
-Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01, F-02, F-03, F-04, F-05, F-06, F-07, F-08, Z-01, G-01, G-02, G-05
+Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01, F-02, F-03, F-04, F-05, F-06, F-07, F-08, Z-01, G-01, G-02, G-05, G-03
 
 **Closing stories.** Q-01 phone digit rules · Q-02 provider access and scoping · Q-03 small backend fixes · Q-04 money
 correctness · **Q-05 further backend fixes** — added because Q-03 would have become too large: the backend bugs, gaps
@@ -67,11 +67,11 @@ follow-up work, which is an open row in the story that will do it.
 | Z-01 | 0 | 7 | 89 | 96 |
 | G-01 | 0 | 3 | 0 | 3 |
 | G-02 | 0 | 4 | 0 | 4 |
-| G-03 | 0 | 0 | 0 | 0 |
+| G-03 | 0 | 3 | 0 | 3 |
 | G-04 | 0 | 0 | 0 | 0 |
 | G-05 | 0 | 3 | 3 | 6 |
 | Merged S-0NN / R-0N | 0 | 46 | 7 | 53 |
-| Total | 0 | 137 | 99 | 236 |
+| Total | 0 | 140 | 99 | 239 |
 
 ## Register
 
@@ -313,3 +313,6 @@ follow-up work, which is an open row in the story that will do it.
 | D15 | FE reply 2026-12-13 (ticket D15) | Provider `change_status` refuses a status the store cannot set with 200 `fail` and an empty `message` | gap | G-05 | closed | G-05 decision 2: `message` = `api.orders.status_not_allowed_for_store` (ar/en), still 200 `fail`; `ProviderOrderEndpointTests.G05_D15_a_status_the_store_cannot_set_is_refused_with_its_reason`; FE-51 |
 | D16 | FE reply 2026-12-13 (ticket D16) | No oldest-first order on provider `orders` and `own_products` (the portal reverses every page; Laravel ignored `old_to_new` on own products) | gap | G-05 | closed | G-05 decision 3: `sorted=old_to_new` (created_at, then id, ascending) on `provider/orders` and own products V1/V2; `ProviderOrderEndpointTests.G05_D16_old_to_new_lists_the_stores_orders_oldest_first`, `OwnProductEndpointTests.G05_D16_old_to_new_lists_own_products_oldest_first_in_both_versions`; FE-51 |
 | G05-D15-422 | `specs/G05-lists-sorting/spec.md` decision 2 | Answer the refused `change_status` with 422 instead of 200 `fail` once the Flutter app confirms it handles 422 on `change_status` | fe-handoff | G-05 | wont-fix | 200 `fail` kept (G-05 decision 2) until the Flutter side confirms 422 handling; question asked in FE-51. Not `open`: G-05 is the final story, so the register allows no open row once it ships (fence `OpenPointsRegisterTests`); reopen as a new story when the confirmation arrives |
+| B6 | FE reply 2026-12-13 (ticket B6) | Dashboard `product_details` entries have no `price` / `offer_price`, and the variant price update is undocumented | gap | G-03 | closed | G-03 decision 1: `price`, `offer_price` (null without offer) after `limit_num` (`DashboardProductEndpoints.Details`); update by `product_details[i][product_detail_id]`; `ProductResponseAdditionsTests.Dashboard_variants_print_their_price_and_offer_price_and_an_update_by_id_shows_in_them`; `deltas/G-03.json`; FE-49 |
+| B7 | FE reply 2026-12-13 (ticket B7) | Dashboard product `size_guide` is a URL only, so the guide cannot be deleted through the image route | gap | G-03 | closed | G-03 decision 2: `size_guide_id` after `size_guide` in `Product` and `SimpleProduct` (one lookup, `SizeGuideImage`); `ProductResponseAdditionsTests.Size_guide_id_names_the_guide_image_and_the_dashboard_image_route_removes_it`; `deltas/G-03.json`; FE-49 |
+| B8 | FE reply 2026-12-13 (ticket B8) | V2 own-product save answer has no `verification_status`, so the portal needs a second request to redirect | gap | G-03 | closed | G-03 decision 3: `data.verification_status` on V2 store/update (the revision's `pending` when one is created; V1 unchanged); `ProductResponseAdditionsTests.V2_own_product_saves_print_the_verification_status_of_the_product_they_describe`; FE-49 |

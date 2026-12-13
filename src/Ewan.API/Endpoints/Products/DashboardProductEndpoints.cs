@@ -159,6 +159,7 @@ public static class DashboardProductEndpoints
             ("id", view.Id),
             ("code", CountryResources.Nullable(view.Code)),
             ("size_guide", SizeGuide(view, root, disk)),
+            ("size_guide_id", SizeGuideImage(view)?.Id),
             ("rate_avg", product.RateAvg),
             ("number_of_orders", (long)product.NumberOfOrders),
             ("is_active", product.IsActive),
@@ -192,6 +193,7 @@ public static class DashboardProductEndpoints
             ("code", CountryResources.Nullable(view.Code)),
             ("provider", ProviderRow(data, product, locale, root, disk)),
             ("size_guide", SizeGuide(view, root, disk)),
+            ("size_guide_id", SizeGuideImage(view)?.Id),
             ("is_active", product.IsActive),
             ("ordering", (long)product.Ordering),
             ("media", ProviderProductEndpoints.Media(view.Images.Where(i => i.Option == "product"), root, disk)),
@@ -233,9 +235,12 @@ public static class DashboardProductEndpoints
     private static PhpMap Parent(ParentProductView parent, string locale) =>
         Php.Obj(("id", parent.Id), ("name", parent.Text(locale).Name), ("code", parent.Code), ("verification_status", parent.Status));
 
+    /// <summary>The product's size guide image row (<c>option = size_guide</c>), else null.</summary>
+    private static ProductImageView? SizeGuideImage(ProductView view) => view.Images.FirstOrDefault(i => i.Option == "size_guide");
+
     /// <summary><c>getSizeGuideAttribute</c>: the size guide image's URL, else null.</summary>
     private static string? SizeGuide(ProductView view, string root, IPublicDisk disk) =>
-        view.Images.FirstOrDefault(i => i.Option == "size_guide") is { } guide
+        SizeGuideImage(view) is { } guide
             ? disk.Url(ProviderListingHandlers.ImagePath(guide.ProductId, null, guide.File), root)
             : null;
 
@@ -247,7 +252,10 @@ public static class DashboardProductEndpoints
         Php.List(view.CategoryIds.Select(id => data.Catalog.Catalog.Find(id)).OfType<CategoryNode>()
             .Select(node => (object?)CategoryEndpoints.Simple(data.Catalog.Catalog, node, locale, root, disk)));
 
-    /// <summary><c>Dashboard/Product/ProductDetailResource</c> of each live variant (<c>provider</c> is always null: details have no provider).</summary>
+    /// <summary>
+    /// <c>Dashboard/Product/ProductDetailResource</c> of each live variant (<c>provider</c> is always null: details have no provider);
+    /// G-03 (B6) adds the catalogue variant's <c>price</c> and <c>offer_price</c>.
+    /// </summary>
     private static PhpMap Details(DashboardProductData data, DashboardProduct product, string locale, string root, IPublicDisk disk) =>
         Php.List(product.View.Variants.Select(v => (object?)Php.Obj(
             ("id", v.Id),
@@ -257,6 +265,8 @@ public static class DashboardProductEndpoints
             ("provider", null),
             ("quantity", (long)v.Quantity),
             ("limit_num", (long)(v.LimitNum ?? 0)),
+            ("price", (double)v.Price),
+            ("offer_price", v.OfferPrice is { } offer ? (double)offer : null),
             ("rate_avg", 0.0),
             ("media", ProviderProductEndpoints.Media(v.Images, root, disk)))));
 

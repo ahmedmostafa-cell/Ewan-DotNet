@@ -71,6 +71,12 @@ public static class OwnProductEndpoints
         }
 
         var data = Product(saved.Page!, code, http, disk);
+        if (v2)
+        {
+            // G-03 (B8): the status of the product the answer describes (the new revision when one was created).
+            data.Set("verification_status", saved.Page!.Items[0].Review.Status);
+        }
+
         if (id is null)
         {
             return new PhpJsonResult(Php.Obj(("status", "success"), ("data", data), ("message", LaravelTranslator.Default.Get("dashboard.messages.success_add", code))));

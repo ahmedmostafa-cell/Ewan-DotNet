@@ -1,0 +1,1422 @@
+[
+  {
+    "story": "S-021",
+    "scenario": "dashboard-sliders",
+    "step": 8,
+    "path": "body:data.products[*].product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-021",
+    "scenario": "dashboard-sliders",
+    "step": 8,
+    "path": "body:data.products[*].product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-021",
+    "scenario": "dashboard-sliders",
+    "step": 8,
+    "path": "body:data.products[*].size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-036",
+    "scenario": "dashboard-products",
+    "step": 0,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-036",
+    "scenario": "dashboard-products",
+    "step": 0,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-036",
+    "scenario": "dashboard-products",
+    "step": 0,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-036",
+    "scenario": "dashboard-products",
+    "step": 1,
+    "path": "body:data[*].product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-036",
+    "scenario": "dashboard-products",
+    "step": 1,
+    "path": "body:data[*].product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-036",
+    "scenario": "dashboard-products",
+    "step": 1,
+    "path": "body:data[*].size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-036",
+    "scenario": "dashboard-products",
+    "step": 2,
+    "path": "body:data[*].product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-036",
+    "scenario": "dashboard-products",
+    "step": 2,
+    "path": "body:data[*].product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-036",
+    "scenario": "dashboard-products",
+    "step": 2,
+    "path": "body:data[*].size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-036",
+    "scenario": "dashboard-products",
+    "step": 9,
+    "path": "body:data[*].product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-036",
+    "scenario": "dashboard-products",
+    "step": 9,
+    "path": "body:data[*].product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-036",
+    "scenario": "dashboard-products",
+    "step": 9,
+    "path": "body:data[*].size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-036",
+    "scenario": "dashboard-products",
+    "step": 14,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-036",
+    "scenario": "dashboard-products",
+    "step": 14,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-036",
+    "scenario": "dashboard-products",
+    "step": 14,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-036",
+    "scenario": "dashboard-products",
+    "step": 15,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-036",
+    "scenario": "dashboard-products",
+    "step": 15,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-036",
+    "scenario": "dashboard-products",
+    "step": 15,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-036",
+    "scenario": "dashboard-products",
+    "step": 20,
+    "path": "body:data[*].product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-036",
+    "scenario": "dashboard-products",
+    "step": 20,
+    "path": "body:data[*].product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-036",
+    "scenario": "dashboard-products",
+    "step": 20,
+    "path": "body:data[*].size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-036",
+    "scenario": "dashboard-products",
+    "step": 35,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-036",
+    "scenario": "dashboard-products",
+    "step": 37,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-036",
+    "scenario": "dashboard-products",
+    "step": 38,
+    "path": "body:data[*].size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-036",
+    "scenario": "dashboard-products",
+    "step": 41,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 4,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 4,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 4,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 5,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 5,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 5,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 6,
+    "path": "body:data[*].product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 6,
+    "path": "body:data[*].product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 6,
+    "path": "body:data[*].size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 7,
+    "path": "body:data[*].product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 7,
+    "path": "body:data[*].product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 7,
+    "path": "body:data[*].size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 8,
+    "path": "body:data[*].product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 8,
+    "path": "body:data[*].product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 8,
+    "path": "body:data[*].size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 10,
+    "path": "body:data[*].product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 10,
+    "path": "body:data[*].product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 10,
+    "path": "body:data[*].size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 11,
+    "path": "body:data[*].product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 11,
+    "path": "body:data[*].product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 11,
+    "path": "body:data[*].size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 12,
+    "path": "body:data[*].product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 12,
+    "path": "body:data[*].product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 12,
+    "path": "body:data[*].size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 19,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 19,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 19,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 20,
+    "path": "body:data.verification_status",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 3 (FE ticket B8): the V2 own-product save answer prints the verification status of the product it describes (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 3"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 21,
+    "path": "body:data[*].product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 21,
+    "path": "body:data[*].product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 21,
+    "path": "body:data[*].size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 24,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 24,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 24,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 25,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 25,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 25,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 27,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 27,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-037",
+    "scenario": "dashboard-products-v2",
+    "step": 27,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-038",
+    "scenario": "product-verification",
+    "step": 4,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-038",
+    "scenario": "product-verification",
+    "step": 4,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-038",
+    "scenario": "product-verification",
+    "step": 4,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-038",
+    "scenario": "product-verification",
+    "step": 5,
+    "path": "body:data.verification_status",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 3 (FE ticket B8): the V2 own-product save answer prints the verification status of the product it describes (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 3"
+  },
+  {
+    "story": "S-038",
+    "scenario": "product-verification",
+    "step": 18,
+    "path": "body:data.verification_status",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 3 (FE ticket B8): the V2 own-product save answer prints the verification status of the product it describes (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 3"
+  },
+  {
+    "story": "S-039",
+    "scenario": "client-catalogue",
+    "step": 4,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-039",
+    "scenario": "client-catalogue",
+    "step": 4,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-039",
+    "scenario": "client-catalogue",
+    "step": 4,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-040",
+    "scenario": "favourites",
+    "step": 4,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-040",
+    "scenario": "favourites",
+    "step": 4,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-040",
+    "scenario": "favourites",
+    "step": 4,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-040",
+    "scenario": "favourites",
+    "step": 5,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-040",
+    "scenario": "favourites",
+    "step": 5,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-040",
+    "scenario": "favourites",
+    "step": 5,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-041",
+    "scenario": "carts",
+    "step": 4,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-041",
+    "scenario": "carts",
+    "step": 4,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-041",
+    "scenario": "carts",
+    "step": 4,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-041",
+    "scenario": "carts",
+    "step": 5,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-041",
+    "scenario": "carts",
+    "step": 5,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-041",
+    "scenario": "carts",
+    "step": 5,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 4,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 4,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 4,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 5,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 5,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-042",
+    "scenario": "coupons",
+    "step": 5,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 4,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 4,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 4,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 5,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 5,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-043",
+    "scenario": "checkout",
+    "step": 5,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 4,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 4,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 4,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 5,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 5,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-044",
+    "scenario": "client-orders",
+    "step": 5,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 4,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 4,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 4,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 5,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 5,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 5,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 4,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 4,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 4,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 5,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 5,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-046",
+    "scenario": "dashboard-orders",
+    "step": 5,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 4,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 4,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 4,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 5,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 5,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-047",
+    "scenario": "returns",
+    "step": 5,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 4,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 4,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 4,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 5,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 5,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 5,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 4,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 4,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 4,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 5,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 5,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-051",
+    "scenario": "notifications",
+    "step": 5,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-053",
+    "scenario": "home-statistics",
+    "step": 6,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-053",
+    "scenario": "home-statistics",
+    "step": 6,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-053",
+    "scenario": "home-statistics",
+    "step": 6,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  },
+  {
+    "story": "S-053",
+    "scenario": "home-statistics",
+    "step": 7,
+    "path": "body:data.product_details[*].offer_price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's offer_price, null without an offer (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-053",
+    "scenario": "home-statistics",
+    "step": 7,
+    "path": "body:data.product_details[*].price",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 1 (FE ticket B6): each dashboard product_details entry prints the catalogue variant's price (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 1"
+  },
+  {
+    "story": "S-053",
+    "scenario": "home-statistics",
+    "step": 7,
+    "path": "body:data.size_guide_id",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-03 decision 2 (FE ticket B7): the dashboard product resources print the size guide image id next to size_guide, for DELETE products/images/{id} (additive; FE-49).",
+    "designRef": "specs/G03-product-responses/spec.md Decision 2"
+  }
+]
