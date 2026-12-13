@@ -124,6 +124,14 @@
             "targeted_title": "A coupon for you",
             "targeted_body": "Use the code :code for a discount on your next order"
         },
+        "rates": {
+            "notifications": {
+                "new": {
+                    "title": "New rating",
+                    "body": "A customer rated :product :rate out of 5."
+                }
+            }
+        },
         "sort": {
             "top_rate": "Top Rate ",
             "price_low_to_high": "Price Low to High",

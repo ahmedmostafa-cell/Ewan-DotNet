@@ -1,0 +1,122 @@
+[
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 46,
+    "path": "body:data[*].images",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-02 (front-end ticket B3) decision 1: provider/my_rates items add the rating's images, the rater {id, full_name, avatar} and the order {id}; client/my_rates is unchanged.",
+    "designRef": "G-02 decision 1 (B3)"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 46,
+    "path": "body:data[*].user",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-02 (front-end ticket B3) decision 1: provider/my_rates items add the rating's images, the rater {id, full_name, avatar} and the order {id}; client/my_rates is unchanged.",
+    "designRef": "G-02 decision 1 (B3)"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 46,
+    "path": "body:data[*].order",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-02 (front-end ticket B3) decision 1: provider/my_rates items add the rating's images, the rater {id, full_name, avatar} and the order {id}; client/my_rates is unchanged.",
+    "designRef": "G-02 decision 1 (B3)"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 47,
+    "path": "body:data[*].images",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-02 (front-end ticket B3) decision 1: provider/my_rates items add the rating's images, the rater {id, full_name, avatar} and the order {id}; client/my_rates is unchanged.",
+    "designRef": "G-02 decision 1 (B3)"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 47,
+    "path": "body:data[*].user",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-02 (front-end ticket B3) decision 1: provider/my_rates items add the rating's images, the rater {id, full_name, avatar} and the order {id}; client/my_rates is unchanged.",
+    "designRef": "G-02 decision 1 (B3)"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 47,
+    "path": "body:data[*].order",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-02 (front-end ticket B3) decision 1: provider/my_rates items add the rating's images, the rater {id, full_name, avatar} and the order {id}; client/my_rates is unchanged.",
+    "designRef": "G-02 decision 1 (B3)"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 60,
+    "path": "body:data[*].images",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-02 (front-end ticket B3) decision 1: provider/my_rates items add the rating's images, the rater {id, full_name, avatar} and the order {id}; client/my_rates is unchanged.",
+    "designRef": "G-02 decision 1 (B3)"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 60,
+    "path": "body:data[*].user",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-02 (front-end ticket B3) decision 1: provider/my_rates items add the rating's images, the rater {id, full_name, avatar} and the order {id}; client/my_rates is unchanged.",
+    "designRef": "G-02 decision 1 (B3)"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 60,
+    "path": "body:data[*].order",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-02 (front-end ticket B3) decision 1: provider/my_rates items add the rating's images, the rater {id, full_name, avatar} and the order {id}; client/my_rates is unchanged.",
+    "designRef": "G-02 decision 1 (B3)"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 52,
+    "path": "body:summary",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-02 (front-end ticket B4) decision 3: dashboard/rates adds a top-level summary {total, average, counts} of the date window before the star filter; existing keys unchanged.",
+    "designRef": "G-02 decision 3 (B4)"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 53,
+    "path": "body:summary",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-02 (front-end ticket B4) decision 3: dashboard/rates adds a top-level summary {total, average, counts} of the date window before the star filter; existing keys unchanged.",
+    "designRef": "G-02 decision 3 (B4)"
+  },
+  {
+    "story": "S-048",
+    "scenario": "ratings",
+    "step": 54,
+    "path": "body:summary",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-02 (front-end ticket B4) decision 3: dashboard/rates adds a top-level summary {total, average, counts} of the date window before the star filter; existing keys unchanged.",
+    "designRef": "G-02 decision 3 (B4)"
+  }
+]

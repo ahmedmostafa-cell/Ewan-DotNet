@@ -1,0 +1,28 @@
+# Red demo R3-notify-on-every-store: src/Ewan.API/Endpoints/Ratings/RatingEndpoints.cs
+# mutation: 'if (stored.Created && stored.View.Provider is { } store)' -> 'if (stored.View.Provider is { } store)'
+@@ -84,7 +84,7 @@
+         var root = ProviderProductEndpoints.Root(http);
+ 
+         // G-02 decision 4: a new rating tells the store once; replacing it (S-048 decision 2) does not.
+-        if (stored.Created && stored.View.Provider is { } store)
++        if (stored.View.Provider is { } store)
+         {
+             await NotifyStoreAsync(stored.View, user, store, root, disk, notifications, push, http.RequestAborted);
+         }
+## tests/Ewan.IntegrationTests (Category=G02)
+failed Ewan.IntegrationTests.Ratings.RatingAdditionsTests.B5_a_new_rating_notifies_the_store_once_and_a_replacement_does_not (5s 888ms)
+  Expected pushes.Sent to contain a single item, but found
+  total: 5
+  failed: 1
+  succeeded: 4
+  skipped: 0
+## failure messages
+  Expected pushes.Sent to contain a single item, but found
+  {
+      {
+  total: 5
+  failed: 1
+  succeeded: 4
+  skipped: 0
+## build (mutated):     0 Warning(s)     0 Error(s) 
+## restored, touched; rebuilt green after the three demos

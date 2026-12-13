@@ -1,0 +1,43 @@
+# Red demo R2-summary-after-filter: src/Ewan.Application/Features/Ratings/RatingFeatures.cs
+# mutation: '        var summary = await SummaryAsync(query, cancellationToken).ConfigureAwait(false);
+        if (request.Stars is { } stars)
+        {
+            query = query.Where(StarIn(stars.Select(n => (long)n).ToList()));
+        }' -> '        if (request.Stars is { } stars)
+        {
+            query = query.Where(StarIn(stars.Select(n => (long)n).ToList()));
+        }
+
+        var summary = await SummaryAsync(query, cancellationToken).ConfigureAwait(false);'
+@@ -166,12 +166,13 @@
+         }
+ 
+         // Decision 3: the summary is the window's, before the star filter, so every tab keeps its figure.
+-        var summary = await SummaryAsync(query, cancellationToken).ConfigureAwait(false);
+         if (request.Stars is { } stars)
+         {
+             query = query.Where(StarIn(stars.Select(n => (long)n).ToList()));
+         }
+ 
++        var summary = await SummaryAsync(query, cancellationToken).ConfigureAwait(false);
++
+         var total = await query.LongCountAsync(cancellationToken).ConfigureAwait(false);
+         var ratings = await Newest(query.Include(r => r.Images.OrderBy(i => i.Id))).Skip((request.Page - 1) * PerPage).Take(PerPage).ToListAsync(cancellationToken).ConfigureAwait(false);
+         return new DashboardRatingsPage(await ViewsAsync(ratings, true, cancellationToken).ConfigureAwait(false), total, request.Page, summary);
+## tests/Ewan.IntegrationTests (Category=G02)
+failed Ewan.IntegrationTests.Ratings.RatingAdditionsTests.B4_the_summary_is_the_windows_whatever_the_star_and_the_page (2s 957ms)
+  Expected (DashboardAsync(admin, day, "&rate=5"))["summary"]!.ToJsonString() to be the same string, but they differ at index 9:
+  total: 5
+  failed: 1
+  succeeded: 4
+  skipped: 0
+## failure messages
+  Expected (DashboardAsync(admin, day, "&rate=5"))["summary"]!.ToJsonString() to be the same string, but they differ at index 9:
+              ↓ (actual)
+    "{"total":1,"average":5,"counts":{"1":0,"2":0,"3":0…"
+  total: 5
+  failed: 1
+  succeeded: 4
+  skipped: 0
+## build (mutated):     0 Warning(s)     0 Error(s) 
+## restored, touched; rebuilt green after the three demos

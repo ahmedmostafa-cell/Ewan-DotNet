@@ -124,6 +124,14 @@
             "targeted_title": "كوبون خاص بك",
             "targeted_body": "استخدم الكود :code للحصول على خصم على طلبك القادم"
         },
+        "rates": {
+            "notifications": {
+                "new": {
+                    "title": "تقييم جديد",
+                    "body": "قيّم عميل :product بـ :rate من 5"
+                }
+            }
+        },
         "sort": {
             "top_rate": "الأعلى تقييماً",
             "price_low_to_high": "من الأقل للأعلى سعر",

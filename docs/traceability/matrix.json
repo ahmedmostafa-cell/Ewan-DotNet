@@ -5494,6 +5494,47 @@
       "evidence": [
         "test:CityEndpointTests.Dashboard_list_names_each_citys_country_and_filters_by_country"
       ]
+    },
+    {
+      "id": "branch:G-02:provider-my-rates-fields",
+      "kind": "branch",
+      "owner": "S-048",
+      "source": "docs/handoff/fe-reply-2026-12-13-triage.md B3; Ewan-Laravel origin/release MyRateResource (no images, rater or order)",
+      "description": "G-02 decision 1: provider/my_rates items add images, user {id, full_name, avatar} (null for a deleted rater) and order {id}; client/my_rates unchanged",
+      "evidence": [
+        "test:RatingAdditionsTests.B3_the_stores_list_adds_the_photos_the_rater_and_the_order_and_the_clients_list_is_unchanged"
+      ]
+    },
+    {
+      "id": "branch:G-02:dashboard-rates-star-filter",
+      "kind": "branch",
+      "owner": "S-048",
+      "source": "docs/handoff/fe-reply-2026-12-13-triage.md B4; Ewan-Laravel origin/release dashboard RateController index (from_date, to_date only)",
+      "description": "G-02 decision 2: rate / rate[] keeps whole stars FLOOR(rate) in the sent set; invalid values ignored, all invalid = empty, empty rate = no filter",
+      "evidence": [
+        "test:RatingAdditionsTests.B4_the_dashboard_filters_by_whole_star_one_or_many_and_ignores_invalid_stars"
+      ]
+    },
+    {
+      "id": "branch:G-02:dashboard-rates-summary",
+      "kind": "branch",
+      "owner": "S-048",
+      "source": "docs/handoff/fe-reply-2026-12-13-triage.md B4",
+      "description": "G-02 decision 3: summary {total, average, counts 1..5} of the date window before the star filter, independent of page",
+      "evidence": [
+        "test:RatingAdditionsTests.B4_the_summary_is_the_windows_whatever_the_star_and_the_page"
+      ]
+    },
+    {
+      "id": "branch:G-02:new-rate-notification",
+      "kind": "branch",
+      "owner": "S-048",
+      "source": "docs/handoff/fe-reply-2026-12-13-triage.md B5; Ewan-Laravel origin/release client RateController store (no notification)",
+      "description": "G-02 decisions 4-5: a created rating writes the store's Rate\\NewRateNotification and pushes new_rate in the store's locale; a replacement does not",
+      "evidence": [
+        "test:RatingAdditionsTests.B5_a_new_rating_notifies_the_store_once_and_a_replacement_does_not",
+        "test:RatingAdditionsTests.B5_the_push_is_in_the_stores_locale"
+      ]
     }
   ]
 }
