@@ -713,11 +713,11 @@ public sealed class DashboardProductEndpointTests(ClientAuthFixture api) : IClas
             (listed.ProductVariantId, listed.Price, listed.PriceAfter).Should().Be((originalVariant, 150m, (decimal?)120m), "the original's listing still sells its own variant");
             (await db.ProductCategories.Where(pc => pc.ProductId == original).Select(pc => pc.CategoryId).ToListAsync(Ct)).Should().Equal(c.Gadgets);
 
-            // Each option the revision has replaces the original's; the files are copied into the original's folder.
+            // G-01 (A1): the original keeps its two photos and gains the revision's new one; the files sit in the original's folder.
             var products = merged.Images.Where(i => i.Option == "product").ToList();
-            oldFiles.Should().NotContain(products.Should().ContainSingle("the revision's single new image replaces both").Which.File);
+            products.Should().HaveCount(3, "G-01 (A1): the revision's new image joins the original's two, it no longer replaces them");
+            products.Select(i => i.File).Should().Contain(oldFiles);
             products.Should().OnlyContain(i => File.Exists(Public($"images/products/{original}/{i.File}")));
-            oldFiles.Should().OnlyContain(f => !File.Exists(Public($"images/products/{original}/{f}")));
             merged.Images.Single(i => i.Option == "size_guide").File.Should().Match(f => File.Exists(Public($"images/products/{original}/{f}")));
             var variantImages = merged.Images.Where(i => i.ProductVariantId == originalVariant).ToList();
             variantImages.Should().ContainSingle().Which.File.Should().Match(f => File.Exists(Public($"images/products/{original}/{originalVariant}/{f}")));
@@ -787,7 +787,7 @@ public sealed class DashboardProductEndpointTests(ClientAuthFixture api) : IClas
             (await db.ProductImages.Where(i => i.ProductId == bare).Select(i => i.File).ToListAsync(Ct)).Should().Equal(["missing.png"], (x, y) => x == y,
                 "a missing file is skipped, its row still copied");
             (await db.ProductImages.Where(i => i.ProductId == plain).OrderBy(i => i.Id).Select(i => i.File).ToListAsync(Ct))
-                .Should().Equal(["kept.png", "guide.png"], (x, y) => x == y, "only the options the revision has are replaced");
+                .Should().Equal(["kept.png", "guide.png"], (x, y) => x == y, "G-01: a revision without photos (made before G-01) leaves the original's photos");
             (await db.Set<ProductTranslation>().Where(t => t.ProductId == bare && t.Locale == "ar").Select(t => t.Name).SingleAsync(Ct))
                 .Should().Be("مراجعة", "a locale the original lacked is added");
             (await db.ProviderListingVariants.SingleAsync(v => db.ProviderListings.Any(l => l.Id == v.ProviderListingId && l.ProductId == listed), Ct)).Price

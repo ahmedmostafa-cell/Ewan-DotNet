@@ -6,7 +6,8 @@ story's verification record, the front-end handoffs that need front-end code, th
 deferred work. Every later story closes rows here.
 
 **Closure rule.** By the last story of the programme (**Z-01**) every row is `closed` or `wont-fix`. **The last story may
-not merge while any row is open.** The fence `tests/Ewan.UnitTests/OpenPoints/OpenPointsRegisterTests.cs`
+not merge while any row is open.** The **G phase** (G-01 … G-05, `docs/handoff/fe-reply-2026-12-13-triage.md`) reopened
+the register after Z-01: its last story, **G-05**, is now the final story (G-01 decision 9). The fence `tests/Ewan.UnitTests/OpenPoints/OpenPointsRegisterTests.cs`
 (Trait `OPEN`, runs in CI) enforces it:
 
 - every row has the seven columns, a known Kind, Status and Closing story, and a unique ID;
@@ -14,14 +15,14 @@ not merge while any row is open.** The fence `tests/Ewan.UnitTests/OpenPoints/Op
   "Laravel parity kept, …" or "front-end only, handoff FE-n delivered");
 - no row is `open` whose Closing story is delivered: an `S-0NN`/`R-0N` story (all merged), a story in
   `tests/Ewan.ContractTests/active-stories.txt`, or a Q/F/Z story named in **Delivered stories** below;
-- once **Z-01** is delivered, no row at all may be open;
+- once the final story (**G-05**) is delivered, no row at all may be open;
 - the status counts below match the rows (every planned story, the merged stories as one line, the total; a stale
   table makes the fence print the expected one).
 
 **When a story ships:** set its rows to `closed` (or `wont-fix` with the reason) with Evidence, add the story to
 **Delivered stories**, and update the counts.
 
-Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01, F-02, F-03, F-04, F-05, F-06, F-07, F-08, G-02, Z-01
+Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01, F-02, F-03, F-04, F-05, F-06, F-07, F-08, Z-01, G-01, G-02
 
 **Closing stories.** Q-01 phone digit rules · Q-02 provider access and scoping · Q-03 small backend fixes · Q-04 money
 correctness · **Q-05 further backend fixes** — added because Q-03 would have become too large: the backend bugs, gaps
@@ -30,9 +31,9 @@ authentication and dashboard rows, **Q-06** the app-facing rows (lists, pushes, 
 `docs/superpowers/specs/2026-12-04-ewan-rev4-direction-change.md` §3 (F-01 delivery men CRUD, F-02 assign/print, F-03
 receipt confirmation, F-04 accountant statement, F-05 wallet/cash ledger, F-06 Tabby, F-07 Tamara, F-08 targeted
 coupons) · Z-01 final closing story (front-end-only findings closed through a consolidated handoff, front-end
-confirmations, deferred and doc-only items) · G-01 … G-05 the front-end reply of 2026-12-13
-(`docs/handoff/fe-reply-2026-12-13-triage.md`: G-01 product images, G-02 ratings, G-03 product responses, G-04 seed and
-wording, G-05 lists and sorting); they follow Z-01, so their rows are added closed. Rows already closed by a merged story name that story (S-0NN, R-0N).
+confirmations, deferred and doc-only items) · G-01 … G-05 the front-end reply of 2026-12-13 (G-01 product images,
+G-02 ratings, G-03 product responses, G-04 seed/wording/e2e/search, G-05 lists, sorting, refusal message; G-05 also closes
+the G phase's leftover rows). Rows already closed by a merged story name that story (S-0NN, R-0N).
 
 **Front-end findings.** A QC finding whose fix is front-end only is assigned to Z-01: the backend side is done, and
 Z-01 closes it as `wont-fix` with "front-end only, handoff FE-n delivered" once the consolidated handoff exists, or as
@@ -63,14 +64,14 @@ follow-up work, which is an open row in the story that will do it.
 | F-06 | 0 | 2 | 0 | 2 |
 | F-07 | 0 | 2 | 0 | 2 |
 | F-08 | 0 | 2 | 0 | 2 |
-| G-01 | 0 | 0 | 0 | 0 |
+| Z-01 | 0 | 7 | 89 | 96 |
+| G-01 | 0 | 3 | 0 | 3 |
 | G-02 | 0 | 4 | 0 | 4 |
 | G-03 | 0 | 0 | 0 | 0 |
 | G-04 | 0 | 0 | 0 | 0 |
-| G-05 | 0 | 0 | 0 | 0 |
-| Z-01 | 0 | 7 | 89 | 96 |
+| G-05 | 2 | 0 | 0 | 2 |
 | Merged S-0NN / R-0N | 0 | 46 | 7 | 53 |
-| Total | 0 | 131 | 96 | 227 |
+| Total | 2 | 134 | 96 | 232 |
 
 ## Register
 
@@ -303,3 +304,8 @@ follow-up work, which is an open row in the story that will do it.
 | B4 | FE reply 2026-12-13 (ticket B4) | Dashboard ratings (`GET dashboard/rates`) have no star filter and no period figures, so the admin screen loads every page and filters in the browser | gap | G-02 | closed | G-02 decisions 2–3: `rate` / `rate[]` whole-star filter (n ≤ rate < n + 1, invalid ignored) and a top-level `summary {total, average, counts}` of the date window before the filter; `RatingAdditionsTests.B4_the_dashboard_filters_by_whole_star_one_or_many_and_ignores_invalid_stars`, `…B4_the_summary_is_the_windows_whatever_the_star_and_the_page`; red demos R1, R2; `deltas/G-02.json`; FE-48 |
 | B5 | FE reply 2026-12-13 (ticket B5) | A new rating (`POST client/rates`) does not tell the store | gap | G-02 | closed | G-02 decisions 4–5: database `Rate\NewRateNotification` + push (`notify_type` `new_rate`, `notify_id` = rating) to the store in its locale, on creation only; `RatingAdditionsTests.B5_a_new_rating_notifies_the_store_once_and_a_replacement_does_not`, `…B5_the_push_is_in_the_stores_locale`; red demo R3; FE-48 |
 | DEC-G02 | `specs/G02-ratings/spec.md` Clarifications | Decisions 1–8: store list fields; whole-star filter (FLOOR); window summary before the filter; notify on create only; `new_rate` notification data and texts; deltas not goldens; empty `rate` is no filter; summary placement | design | G-02 | closed | Decided (owner delegation 2026-12-09); G-02 `specs/G02-ratings/verification-record.md` |
+| G01-A1 | `docs/handoff/fe-reply-2026-12-13-triage.md` A1 (critical) | Approving a pending revision made with new photos deleted the original's photos (3 + 1 new → 1): the revision copied the originals only when no images were sent, and the merge replaced every option the revision had | bug | G-01 | closed | G-01, decisions 1–3, 6–7: revisions always copy the original's photos and size guide; approval syncs by option and file (unchanged rows kept); `ProductImageReviewTests` (Category G01), red demos R1, R2 |
+| G01-A2 | `docs/handoff/fe-reply-2026-12-13-triage.md` A2 (high) | The provider could delete every photo of a product (verified and listed with no picture); a photo deleted from the original came back when its pending revision was approved | bug | G-01 | closed | G-01, decisions 4–5: 422 `cannot_delete_last_product_image` on the last `product` image; the pending revision's copy goes too; `ProductImageReviewTests` (Category G01), red demos R3, R4 |
+| DEC-G01 | `specs/G01-product-images/spec.md` Clarifications | Decisions 1–9: copy then add on revision, sync by option and file on approval, variant images unchanged, last-photo refusal (provider route only), revision copy deleted with the original's photo, legacy revisions, matching key, no deltas, the G phase in this register | design | G-01 | closed | Decided (owner delegation 2026-12-09); G-01 `specs/G01-product-images/verification-record.md` |
+| G01-GL | `specs/G01-product-images/spec.md` decision 6 | Go-live check: a revision left pending from before G-01 holds only its new photos; approving it still replaces the original's photos (pre-G-01 behaviour). Before go-live, count pending revisions (`products.revision_of_product_id` set, `verification_status = pending`) created before G-01 and have the provider re-submit or the admin re-check them | deferred | G-05 | open | |
+| G01-P1 | `specs/G01-product-images/analysis.md` P1 | Upload names `<unix seconds>___file_<client name>` collide for two files with the same client name uploaded in the same second (phones often send `image.jpg`): the second overwrites the first on disk and both rows show one picture (as Laravel) | bug | G-05 | open | |

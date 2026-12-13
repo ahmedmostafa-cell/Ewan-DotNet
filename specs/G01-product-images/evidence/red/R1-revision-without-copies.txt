@@ -1,0 +1,21 @@
+# Red demo R1-revision-without-copies: src/Ewan.Application/Features/Products/OwnProductFeatures.cs
+# mutation: 'foreach (var image in product.Images.Where(i => i.ProductVariantId is null && !(sizeGuide' -> 'foreach (var image in product.Images.Where(i => input.Value("images") is not IDictionary { Count: > 0 } && i.ProductVariantId is null && !(sizeGuide'
+--- 
++++ 
+@@ -549,5 +549,5 @@
+         // original's (G-01, ticket A1): the revision describes the whole product the admin approves.
+         var sizeGuide = input.Value("size_guide") is UploadedFileContent;
+-        foreach (var image in product.Images.Where(i => i.ProductVariantId is null && !(sizeGuide && i.Option == "size_guide")).OrderBy(i => i.Id))
++        foreach (var image in product.Images.Where(i => input.Value("images") is not IDictionary { Count: > 0 } && i.ProductVariantId is null && !(sizeGuide && i.Option == "size_guide")).OrderBy(i => i.Id))
+         {
+             if (disk.Read(ProviderListingHandlers.ImagePath(product.Id, null, image.File)) is { } bytes)
+
+# build: ok
+## tests/Ewan.IntegrationTests (Category=G01)
+failed Ewan.IntegrationTests.Products.ProductImageReviewTests.A1_a_revision_with_a_new_photo_keeps_the_originals_and_approval_adds_it (1s 496ms)
+  Expected (copies.Count(i => i.Option == "product"), copies.Count(i => i.Option == "size_guide")) to be equal to
+failed Ewan.IntegrationTests.Products.ProductImageReviewTests.A1_the_V2_admin_edit_of_a_revision_merges_the_same_way (5s 143ms)
+  Expected after.Count(i => i.Option == "product") to be 4, but found 1.
+  total: 7
+  failed: 2
+  succeeded: 5

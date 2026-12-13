@@ -1,0 +1,25 @@
+# Red demo R2-merge-deletes-then-copies: src/Ewan.Application/Features/Products/RevisionMerge.cs
+# mutation: 'i.ProductVariantId is null && !wanted.Contains((i.Option, i.File)) && (photos || i.Option != "product")' -> 'i.ProductVariantId is null && (photos || i.Option != "product")'
+--- 
++++ 
+@@ -109,5 +109,5 @@
+         var wanted = productImages.Select(i => (i.Option, i.File)).ToHashSet();
+         var photos = productImages.Exists(i => i.Option == "product");
+-        Remove(db, disk, original, original.Images.Where(i => i.ProductVariantId is null && !wanted.Contains((i.Option, i.File)) && (photos || i.Option != "product")).ToList());
++        Remove(db, disk, original, original.Images.Where(i => i.ProductVariantId is null && (photos || i.Option != "product")).ToList());
+         var held = original.Images.Where(i => i.ProductVariantId is null).Select(i => (i.Option, i.File)).ToHashSet();
+         Copy(disk, original, productImages.Where(i => !held.Contains((i.Option, i.File))), revision.Id, null, null);
+
+# build: ok
+## tests/Ewan.IntegrationTests (Category=G01)
+failed Ewan.IntegrationTests.Products.ProductImageReviewTests.A1_a_photo_and_size_guide_removed_from_the_revision_go_on_approval (1s 497ms)
+  Expected after to be equal to
+failed Ewan.IntegrationTests.Products.ProductImageReviewTests.A1_a_revision_with_a_new_photo_keeps_the_originals_and_approval_adds_it (1s 117ms)
+  Expected after.Take(before.Length) to be equal to
+failed Ewan.IntegrationTests.Products.ProductImageReviewTests.A1_a_price_only_revision_leaves_the_images_as_they_were (916ms)
+  Expected (ImagesAsync(product)) to be equal to
+failed Ewan.IntegrationTests.Products.ProductImageReviewTests.A1_the_V2_admin_edit_of_a_revision_merges_the_same_way (1s 319ms)
+  Expected after.Take(before.Length) to be equal to
+  total: 7
+  failed: 4
+  succeeded: 3

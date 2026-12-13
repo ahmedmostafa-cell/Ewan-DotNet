@@ -30,8 +30,11 @@ public sealed record DeleteListing(string Id, long UserId, object? CategoryId, i
 /// <summary><c>product_detail/{id}</c> delete; null when the variant cannot be deleted (Laravel's caught 422).</summary>
 public sealed record DeleteListingVariant(string Id, long UserId, object? CategoryId, int Page) : IRequest<ListingPage?>;
 
-/// <summary><c>products/images/{image}</c>: an image of one of the provider's own products.</summary>
-public sealed record DeleteProductImage(string Id, long UserId) : IRequest<Unit>;
+/// <summary>
+/// <c>products/images/{image}</c>: an image of one of the provider's own products; false when it is the product's last
+/// <c>product</c> image, which is kept (G-01, ticket A2).
+/// </summary>
+public sealed record DeleteProductImage(string Id, long UserId) : IRequest<bool>;
 
 /// <summary>
 /// origin/release <c>Api/Provider/Product/ProductController</c> (S-034): the provider's listings of catalogue products —
@@ -43,7 +46,7 @@ public sealed class ProviderListingHandlers(IAppDb db, IPublicDisk disk) :
     IRequestHandler<SaveListing, ListingView?>,
     IRequestHandler<DeleteListing, ListingPage?>,
     IRequestHandler<DeleteListingVariant, ListingPage?>,
-    IRequestHandler<DeleteProductImage, Unit>
+    IRequestHandler<DeleteProductImage, bool>
 {
     public const int PerPage = 20;
 
@@ -182,7 +185,7 @@ public sealed class ProviderListingHandlers(IAppDb db, IPublicDisk disk) :
             .ConfigureAwait(false);
     }
 
-    public async ValueTask<Unit> Handle(DeleteProductImage request, CancellationToken cancellationToken)
+    public async ValueTask<bool> Handle(DeleteProductImage request, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
         var id = RouteId(request.Id);
@@ -190,11 +193,38 @@ public sealed class ProviderListingHandlers(IAppDb db, IPublicDisk disk) :
         // Laravel deletes any image of any product; only the images of the provider's own products here (S-034 decision 4).
         var image = await db.ProductImages.SingleOrDefaultAsync(i => i.Id == id && db.Products.Any(p => p.Id == i.ProductId && p.OwnerProviderUserId == request.UserId), cancellationToken)
             .ConfigureAwait(false) ?? throw new ModelNotFoundException();
-        db.ProductImages.Remove(image);
+
+        // G-01 (A2): a product keeps at least one photo; size guides and the other photos go without review.
+        if (await LastPhotoAsync(image, cancellationToken).ConfigureAwait(false))
+        {
+            return false;
+        }
+
+        var removed = new List<ProductImage> { image };
+
+        // G-01 (A1): the pending revision's copy goes too, else approving the revision would bring the photo back.
+        var copy = await db.ProductImages.Where(i => i.Option == image.Option && i.File == image.File
+                && db.Products.Any(p => p.Id == i.ProductId && p.RevisionOfProductId == image.ProductId && p.VerificationStatus == "pending"))
+            .OrderBy(i => i.Id).FirstOrDefaultAsync(cancellationToken).ConfigureAwait(false);
+        if (copy is not null && !await LastPhotoAsync(copy, cancellationToken).ConfigureAwait(false))
+        {
+            removed.Add(copy);
+        }
+
+        db.ProductImages.RemoveRange(removed);
         await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
-        disk.Delete(ImagePath(image.ProductId, image.Option == "product" ? null : image.ProductVariantId, image.File));
-        return Unit.Value;
+        foreach (var gone in removed)
+        {
+            disk.Delete(ImagePath(gone.ProductId, gone.Option == "product" ? null : gone.ProductVariantId, gone.File));
+        }
+
+        return true;
     }
+
+    /// <summary>Whether <paramref name="image"/> is its product's only <c>product</c> image.</summary>
+    private async Task<bool> LastPhotoAsync(ProductImage image, CancellationToken cancellationToken) =>
+        image.Option == "product"
+        && !await db.ProductImages.AnyAsync(i => i.ProductId == image.ProductId && i.Option == "product" && i.Id != image.Id, cancellationToken).ConfigureAwait(false);
 
     /// <summary><c>product_media</c> storage path: product images under the product, variant images under the variant.</summary>
     public static string ImagePath(long productId, long? variantId, string file) =>

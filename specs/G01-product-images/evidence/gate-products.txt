@@ -1,0 +1,11 @@
+# gate-products — result lines (full log trimmed: EF debug noise)
+D:\Ewan-DotNet\wt-g01\tests\Ewan.ContractTests\bin\Debug\net10.0\Ewan.ContractTests.dll (net10.0|x64) passed (5s 639ms)
+D:\Ewan-DotNet\wt-g01\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) passed (14s 366ms)
+D:\Ewan-DotNet\wt-g01\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) passed (9m 39s 627ms)
+  D:\Ewan-DotNet\wt-g01\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) passed (9m 39s 627ms)
+  D:\Ewan-DotNet\wt-g01\tests\Ewan.ContractTests\bin\Debug\net10.0\Ewan.ContractTests.dll (net10.0|x64) passed (5s 639ms)
+  D:\Ewan-DotNet\wt-g01\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) passed (14s 366ms)
+  total: 29
+  failed: 0
+  succeeded: 29
+  skipped: 0

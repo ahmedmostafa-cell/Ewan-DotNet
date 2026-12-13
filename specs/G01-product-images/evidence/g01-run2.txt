@@ -1,0 +1,11 @@
+# g01-run2 — result lines (full log trimmed: EF debug noise)
+D:\Ewan-DotNet\wt-g01\tests\Ewan.ContractTests\bin\Debug\net10.0\Ewan.ContractTests.dll (net10.0|x64) passed (1s 423ms)
+D:\Ewan-DotNet\wt-g01\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) passed (1s 770ms)
+D:\Ewan-DotNet\wt-g01\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) passed (3m 14s 266ms)
+  D:\Ewan-DotNet\wt-g01\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) passed (1s 770ms)
+  D:\Ewan-DotNet\wt-g01\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) passed (3m 14s 266ms)
+  D:\Ewan-DotNet\wt-g01\tests\Ewan.ContractTests\bin\Debug\net10.0\Ewan.ContractTests.dll (net10.0|x64) passed (1s 423ms)
+  total: 7
+  failed: 0
+  succeeded: 7
+  skipped: 0

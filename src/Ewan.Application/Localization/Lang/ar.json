@@ -59,7 +59,8 @@
             "please_try_new_password": "من فضلك قم بإضافة كلمة مرور جديدة",
             "min_charge_value": "أقل قيمة للشحن هي 1",
             "max_charge_value": "أقصى قيمة للشحن هي :max",
-            "product_not_available": "المنتج غير متاح"
+            "product_not_available": "المنتج غير متاح",
+            "cannot_delete_last_product_image": "لا يمكن حذف آخر صورة للمنتج"
         },
         "carts": {
             "check_the_quantity_of_the_products": "تأكد من توافر كميات المنتجات",

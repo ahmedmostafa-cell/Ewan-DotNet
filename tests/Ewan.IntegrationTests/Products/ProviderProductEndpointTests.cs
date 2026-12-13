@@ -419,8 +419,9 @@ public sealed class ProviderProductEndpointTests(ClientAuthFixture api) : IClass
         long cover;
         await using (var db = api.CreateContext())
         {
+            // G-01 (A2): a second photo, since the product's last photo cannot be deleted.
             var image = new ProductImage { ProductId = c.PC, Option = "product", File = $"cover{c.N}.jpg" };
-            db.ProductImages.Add(image);
+            db.ProductImages.AddRange(image, new ProductImage { ProductId = c.PC, Option = "product", File = $"spare{c.N}.jpg" });
             await db.SaveChangesAsync(Ct);
             cover = image.Id;
         }

@@ -468,7 +468,8 @@ public sealed class OwnProductEndpointTests(ClientAuthFixture api) : IClassFixtu
         await using (var db = api.CreateContext())
         {
             var copy = await db.Products.Include(p => p.Variants).Include(p => p.Images).SingleAsync(p => p.Id == third, Ct);
-            (copy.Code, copy.Images.Count).Should().Be(($"REV-{c.N}", 1), "a null code keeps the original's; sent images are not joined by copies");
+            (copy.Code, copy.Images.Count(i => i.Option == "product"), copy.Images.Count(i => i.Option == "size_guide")).Should().Be(($"REV-{c.N}", 2, 1),
+                "a null code keeps the original's; G-01 (A1): the sent image joins the copies of the original's image and size guide");
             var listed = await db.ProviderListingVariants.SingleAsync(v => v.ProductVariantId == copy.Variants[0].Id, Ct);
             (listed.IsOffer, listed.PriceAfter, listed.Percentage).Should().Be((true, (decimal?)50m, (decimal?)50m), "an unsent offer is copied");
         }
