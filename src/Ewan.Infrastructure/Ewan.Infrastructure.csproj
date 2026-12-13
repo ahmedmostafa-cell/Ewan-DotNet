@@ -21,4 +21,9 @@
     <InternalsVisibleTo Include="Ewan.IntegrationTests" />
     <InternalsVisibleTo Include="Ewan.ContractTests" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- The building catalogue the seeder reads -->
+    <EmbeddedResource Include="Seeding/Catalogs/*.json" />
+  </ItemGroup>
+
 </Project>

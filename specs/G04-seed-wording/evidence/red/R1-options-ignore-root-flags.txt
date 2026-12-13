@@ -1,0 +1,19 @@
+# Red demo R1-options-ignore-root-flags: src/Ewan.Application/Features/Categories/CategoryExtras.cs
+# mutation: the root-flag checks 'root is { HaveColor: false }' / 'root is { HaveSize: false }' -> 'root is { Id: < 0 }' (never true: options ignore the root flags)
+@@ -40,3 +40,3 @@ public sealed class CategoryExtraHandlers(IAppDb db) :
+         var root = first is null ? null : catalog.Root(first);
+-        if (root is { HaveColor: false })
++        if (root is { Id: < 0 })
+         {
+@@ -52,3 +52,3 @@ public sealed class CategoryExtraHandlers(IAppDb db) :
+         var sizeLinks = await db.CategorySizes.AsNoTracking().ToListAsync(cancellationToken).ConfigureAwait(false);
+-        List<long> sizeIds = root is { HaveSize: false } ? [] : chain.SelectMany(c => sizeLinks.Where(l => l.CategoryId == c).Select(l => l.SizeId)).Distinct().ToList();
++        List<long> sizeIds = root is { Id: < 0 } ? [] : chain.SelectMany(c => sizeLinks.Where(l => l.CategoryId == c).Select(l => l.SizeId)).Distinct().ToList();
+         var sizes = await db.Sizes.AsNoTracking().Include(s => s.Translations).Where(s => sizeIds.Contains(s.Id)).ToListAsync(cancellationToken).ConfigureAwait(false);
+## tests/Ewan.IntegrationTests (Category=G04)
+failed Ewan.IntegrationTests.Api.SeedWordingTests.C9_get_categories_features_offers_colours_and_sizes_only_under_a_flagged_root (765ms)
+  Expected perfume["colors"]!.AsArray() to be empty because the save refuses a colour under an unflagged root, so the form must not offer one, but found at least one item {{[id, 1], [name, Black], [hex, #000000], [image, ], [ordering, 1]}}.
+  total: 7
+  failed: 1
+  succeeded: 6
+  skipped: 0

@@ -12,7 +12,9 @@ public sealed record FeatureView(long Id, IReadOnlyDictionary<string, string?> N
 
 /// <summary>
 /// Dashboard <c>get_categories_features</c>: every color; the sizes and features of the <b>first</b> requested category and
-/// its ancestors (Laravel discards its own <c>merge()</c> result for the others), de-duplicated.
+/// its ancestors (Laravel discards its own <c>merge()</c> result for the others), de-duplicated. G-04 (C9): colours only
+/// when that category's root has <c>have_color</c>, sizes only when it has <c>have_size</c> — the options the product
+/// save accepts; with no valid category, every colour as before.
 /// </summary>
 public sealed record CategoriesFeatures(IReadOnlyList<long> CategoryIds) : IRequest<CategoryFeatureBundle>;
 
@@ -35,6 +37,12 @@ public sealed class CategoryExtraHandlers(IAppDb db) :
             .Select(c => new ColorDetail(c.Id, c.Hex, c.ImageFile, c.Ordering, c.Translations.ToDictionary(t => t.Locale, t => t.Name, StringComparer.Ordinal))).ToList();
 
         var first = request.CategoryIds.Select(catalog.Find).OfType<CategoryNode>().OrderBy(n => n.Id).FirstOrDefault();
+        var root = first is null ? null : catalog.Root(first);
+        if (root is { HaveColor: false })
+        {
+            colors = [];
+        }
+
         var chain = new List<long>();
         for (var node = first; node is not null; node = catalog.Parent(node))
         {
@@ -42,7 +50,7 @@ public sealed class CategoryExtraHandlers(IAppDb db) :
         }
 
         var sizeLinks = await db.CategorySizes.AsNoTracking().ToListAsync(cancellationToken).ConfigureAwait(false);
-        var sizeIds = chain.SelectMany(c => sizeLinks.Where(l => l.CategoryId == c).Select(l => l.SizeId)).Distinct().ToList();
+        List<long> sizeIds = root is { HaveSize: false } ? [] : chain.SelectMany(c => sizeLinks.Where(l => l.CategoryId == c).Select(l => l.SizeId)).Distinct().ToList();
         var sizes = await db.Sizes.AsNoTracking().Include(s => s.Translations).Where(s => sizeIds.Contains(s.Id)).ToListAsync(cancellationToken).ConfigureAwait(false);
 
         var featureLinks = await db.CategoryFeatures.AsNoTracking().ToListAsync(cancellationToken).ConfigureAwait(false);

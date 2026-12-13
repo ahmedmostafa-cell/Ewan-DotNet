@@ -13,8 +13,11 @@ public sealed record RateTitleDetail(long Id, DateTime CreatedAt, IReadOnlyDicti
 
 public sealed record RateTitlePage(IReadOnlyList<RateTitleDetail> Items, long Total, int PerPage, int Page);
 
-/// <summary>Index: <c>RateTitle::latest()-&gt;paginate()</c> (no filters).</summary>
-public sealed record RateTitleList(int Page) : IRequest<RateTitlePage>
+/// <summary>
+/// Index: <c>RateTitle::latest()-&gt;paginate()</c>; G-04 (C13): an optional <c>keyword</c> matches the title in any locale
+/// (as the color list).
+/// </summary>
+public sealed record RateTitleList(string? Keyword, int Page) : IRequest<RateTitlePage>
 {
     public const int PerPage = 15;
 }
@@ -40,7 +43,14 @@ public sealed class RateTitleHandlers(IAppDb db) :
     public async ValueTask<RateTitlePage> Handle(RateTitleList request, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
-        var query = db.RateTitles.AsNoTracking().OrderByDescending(r => r.CreatedAt).ThenByDescending(r => r.Id);
+        var query = db.RateTitles.AsNoTracking();
+        if (!string.IsNullOrEmpty(request.Keyword))
+        {
+            var keyword = request.Keyword;
+            query = query.Where(r => r.Translations.Any(t => t.Name!.Contains(keyword)));
+        }
+
+        query = query.OrderByDescending(r => r.CreatedAt).ThenByDescending(r => r.Id);
         var total = await query.LongCountAsync(cancellationToken).ConfigureAwait(false);
         var items = await query.Skip((request.Page - 1) * RateTitleList.PerPage).Take(RateTitleList.PerPage).Include(r => r.Translations)
             .ToListAsync(cancellationToken).ConfigureAwait(false);

@@ -18,7 +18,8 @@ public static class RateTitleEndpoints
         var dashboard = routes.MapDashboard().RequireLaravelAuth();
         dashboard.MapGet("/api/dashboard/rate_titles", async (HttpContext http, IMediator mediator, RequestLocale locale) =>
         {
-            var page = await mediator.Send(new RateTitleList(LaravelPaginator.CurrentPage(http.LaravelInput().Get("page"))), http.RequestAborted);
+            var input = http.LaravelInput();
+            var page = await mediator.Send(new RateTitleList(input.GetString("keyword"), LaravelPaginator.CurrentPage(input.Get("page"))), http.RequestAborted);
             var items = page.Items.Select(t => (object?)RateTitle(t)).ToList();
             return new PhpJsonResult(LaravelPaginator.ResourceCollection(items, page.Total, page.PerPage, page.Page, PageUrl.Of(http), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
         });

@@ -152,16 +152,6 @@
   {
     "story": "S-019",
     "scenario": "dashboard-content-validation",
-    "step": 2,
-    "path": "body",
-    "laravel": "{\n  \"message\": \"The given data was invalid.\",\n  \"errors\": {\n    \"ordering\": [\n      \"The حقل الترتيب must be a number.\"\n    ],\n    \"ar.title\": [\n      \"The field dashboard.ar.title must be a string.\"\n    ],\n    \"en.desc\": [\n      \"The en.desc must be a string.\"\n    ]\n  }\n}",
-    "dotNet": "{\n  \"message\": \"The given data was invalid.\",\n  \"errors\": {\n    \"ordering\": [\n      \"The ordering must be a number.\"\n    ],\n    \"ar.title\": [\n      \"The field dashboard.ar.title must be a string.\"\n    ],\n    \"en.desc\": [\n      \"The en.desc must be a string.\"\n    ]\n  }\n}",
-    "reason": "QC F308: Laravel's en validation.attributes held Arabic field names (copied from the Arabic file), so English validation messages named fields in Arabic. Q-03 dropped those 146 English entries, so the message names the field the way Laravel does for any field it has no name for (snake_case as words); Arabic requests unchanged.",
-    "designRef": "rev 4 §2 (fix bugs); Q-03 decision 5; FE-35"
-  },
-  {
-    "story": "S-019",
-    "scenario": "dashboard-content-validation",
     "step": 3,
     "path": "body",
     "laravel": "{\n  \"message\": \"The given data was invalid.\",\n  \"errors\": {\n    \"ordering\": [\n      \"The حقل الترتيب has already been taken.\"\n    ]\n  }\n}",

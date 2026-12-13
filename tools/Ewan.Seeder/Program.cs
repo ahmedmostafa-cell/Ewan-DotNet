@@ -1,7 +1,7 @@
 using System.Globalization;
 using Ewan.Infrastructure.Seeding;
 
-// Usage: dotnet run --project tools/Ewan.Seeder -- reset --yes [--scale small|medium|large] [--seed 42]
+// Usage: dotnet run --project tools/Ewan.Seeder -- reset --yes [--scale small|medium|large] [--seed 42] [--catalog demo|building]
 //        dotnet run --project tools/Ewan.Seeder -- seed [--scale ...] [--seed ...]
 // Connection: environment variable ConnectionStrings__Ewan. Refuses Production (R-02 FR-002).
 var command = args.FirstOrDefault() ?? "";
@@ -24,14 +24,21 @@ if (string.IsNullOrWhiteSpace(connection))
     return 2;
 }
 
-var options = SeedOptions.For(scale, seed);
+var catalog = Option("--catalog") ?? SeedOptions.DemoCatalogName;
+if (catalog is not (SeedOptions.DemoCatalogName or SeedOptions.BuildingCatalogName))
+{
+    Console.Error.WriteLine($"Unknown catalog '{catalog}'. Use '{SeedOptions.DemoCatalogName}' or '{SeedOptions.BuildingCatalogName}'.");
+    return 2;
+}
+
+var options = SeedOptions.For(scale, seed) with { Catalog = catalog };
 try
 {
     var report = command == SeedGuard.Reset
         ? await SimulationSeeder.ResetAndSeedAsync(connection, options, CancellationToken.None)
         : await SimulationSeeder.SeedEmptyAsync(connection, options, CancellationToken.None);
 
-    Console.WriteLine($"Seeded (scale {scale}, seed {seed}) in {report.Elapsed.TotalSeconds:0.0}s:");
+    Console.WriteLine($"Seeded (catalog {catalog}, scale {scale}, seed {seed}) in {report.Elapsed.TotalSeconds:0.0}s:");
     foreach (var (table, count) in report.Counts)
     {
         Console.WriteLine($"  {table,-28} {count}");

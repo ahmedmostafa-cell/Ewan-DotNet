@@ -13,7 +13,7 @@ namespace Ewan.Infrastructure.Seeding;
 /// comes from one <see cref="Random"/> seeded by <see cref="SeedOptions.Seed"/>, and every time from
 /// <see cref="SeedOptions.Origin"/>, so the same options always produce the same rows.
 /// </summary>
-public sealed class SimulationSeeder
+public sealed partial class SimulationSeeder
 {
     /// <summary>Test-only password of every seeded account (documented; never a real credential).</summary>
     public const string DemoPassword = "Ewan-Demo-2026!";
@@ -56,11 +56,17 @@ public sealed class SimulationSeeder
     private readonly List<Size> _sizes = [];
     private readonly List<(DateTime At, long WalletId, string Type, decimal Amount, long? OrderId, Payment? Payment, string? Reference)> _walletEvents = [];
     private Coupon _welcome = null!;
+    // Alternative catalogue (null = the original simulation data).
+    private readonly BuildingCatalog? _catalog;
+    private readonly SeedTexts _texts;
+    private readonly Dictionary<string, long> _categoryBySlug = [];
 
     private SimulationSeeder(AppDbContext db, SeedOptions options)
     {
         _db = db;
         _options = options;
+        _catalog = options.Catalog == SeedOptions.BuildingCatalogName ? BuildingCatalog.Load() : null;
+        _texts = _catalog?.Texts.ToSeedTexts() ?? new SeedTexts();
         _random = new Random(options.Seed);
         _passwordHash = BCrypt.Net.BCrypt.HashPassword(DemoPassword, Salt(new Random(options.Seed ^ 0x5EED)));
     }
@@ -146,7 +152,7 @@ public sealed class SimulationSeeder
             new Setting { Key = "currency", Value = "SAR", Type = "string" },
             new Setting { Key = "min_provider_wallet", Value = "0", Type = "number" });
 
-        foreach (var (name, phoneCode, shortName, digits, cities) in SeedData.Countries)
+        foreach (var (name, phoneCode, shortName, digits, cities) in CountryRows())
         {
             // Laravel stores the bare dialling code (validation: numeric, 1-3 digits); show_phonecode carries the "+".
             var (nationality, continent) = SeedData.CountryFacts[shortName];
@@ -168,7 +174,7 @@ public sealed class SimulationSeeder
         await _db.SaveChangesAsync(ct);
         foreach (var city in _cities)
         {
-            foreach (var (ar, en) in SeedData.Districts)
+            foreach (var (ar, en) in DistrictsOf(city))
             {
                 var district = new District { CityId = city.Id, ShortName = string.Concat(en.Split(' ').Select(w => w[0])) };
                 district.Translations.Add(new DistrictTranslation { Locale = "ar", Name = ar, Slug = Slug(en) });
@@ -185,9 +191,9 @@ public sealed class SimulationSeeder
             _db.Roles.Add(role);
         }
 
-        AddReasons("client", SeedData.ClientRejectReasons, _clientReasons);
-        AddReasons("provider", SeedData.ProviderRejectReasons, _providerReasons);
-        foreach (var (ar, en) in SeedData.RateTitles)
+        AddReasons("client", _catalog is null ? SeedData.ClientRejectReasons : Pairs(_catalog.Texts.ClientRejectReasons), _clientReasons);
+        AddReasons("provider", _catalog is null ? SeedData.ProviderRejectReasons : Pairs(_catalog.Texts.ProviderRejectReasons), _providerReasons);
+        foreach (var (ar, en) in _catalog is null ? SeedData.RateTitles : Pairs(_catalog.Texts.RateTitles))
         {
             var title = new RateTitle();
             title.Translations.Add(new RateTitleTranslation { Locale = "ar", Name = ar });
@@ -196,7 +202,7 @@ public sealed class SimulationSeeder
             _db.RateTitles.Add(title);
         }
 
-        foreach (var (ar, en, hex) in SeedData.Colors)
+        foreach (var (ar, en, hex) in _catalog?.Colors.Select(c => (c.NameAr, c.NameEn, c.Hex)).ToArray() ?? SeedData.Colors)
         {
             var color = new Color { Hex = hex, Ordering = _colors.Count + 1 };
             color.Translations.Add(new ColorTranslation { Locale = "ar", Name = ar });
@@ -205,19 +211,19 @@ public sealed class SimulationSeeder
             _db.Colors.Add(color);
         }
 
-        foreach (var name in SeedData.Sizes)
+        foreach (var (ar, en) in _catalog?.Sizes.Select(s => (s.NameAr, s.NameEn)).ToArray() ?? SeedData.Sizes.Select(s => (s, s)).ToArray())
         {
             var size = new Size { Ordering = _sizes.Count + 1 };
-            size.Translations.Add(new SizeTranslation { Locale = "ar", Name = name, Tag = name });
-            size.Translations.Add(new SizeTranslation { Locale = "en", Name = name, Tag = name });
+            size.Translations.Add(new SizeTranslation { Locale = "ar", Name = ar, Tag = ar });
+            size.Translations.Add(new SizeTranslation { Locale = "en", Name = en, Tag = en });
             _sizes.Add(size);
             _db.Sizes.Add(size);
         }
 
         var material = new Feature { Ordering = 1 };
-        material.Translations.Add(new FeatureTranslation { Locale = "ar", Name = "الخامة" });
-        material.Translations.Add(new FeatureTranslation { Locale = "en", Name = "Material" });
-        foreach (var (ar, en) in new[] { ("قطن", "Cotton"), ("حرير", "Silk"), ("صوف", "Wool") })
+        material.Translations.Add(new FeatureTranslation { Locale = "ar", Name = _catalog?.MaterialFeature.NameAr ?? "الخامة" });
+        material.Translations.Add(new FeatureTranslation { Locale = "en", Name = _catalog?.MaterialFeature.NameEn ?? "Material" });
+        foreach (var (ar, en) in _catalog is null ? [("قطن", "Cotton"), ("حرير", "Silk"), ("صوف", "Wool")] : Pairs(_catalog.MaterialFeature.Values.Values))
         {
             var value = new FeatureValue();
             value.Translations.Add(new FeatureValueTranslation { Locale = "ar", Name = ar });
@@ -233,8 +239,9 @@ public sealed class SimulationSeeder
             for (var i = 1; i <= 2; i++)
             {
                 var block = new ContentBlock { Type = type, Ordering = ++ordering };
-                block.Translations.Add(new ContentBlockTranslation { Locale = "ar", Title = $"{type} {i}", Desc = "نص تجريبي للمحاكاة.", ImageFile = $"seed/content/{type}-{i}-ar.jpg" });
-                block.Translations.Add(new ContentBlockTranslation { Locale = "en", Title = $"{type} {i}", Desc = "Simulation text.", ImageFile = $"seed/content/{type}-{i}-en.jpg" });
+                var text = _catalog?.Texts.Content[type][i - 1];
+                block.Translations.Add(new ContentBlockTranslation { Locale = "ar", Title = text?.TitleAr ?? $"{type} {i}", Desc = text?.DescAr ?? "نص تجريبي للمحاكاة.", ImageFile = $"seed/content/{type}-{i}-ar.jpg" });
+                block.Translations.Add(new ContentBlockTranslation { Locale = "en", Title = text?.TitleEn ?? $"{type} {i}", Desc = text?.DescEn ?? "Simulation text.", ImageFile = $"seed/content/{type}-{i}-en.jpg" });
                 _db.ContentBlocks.Add(block);
             }
         }
@@ -243,7 +250,7 @@ public sealed class SimulationSeeder
         {
             var agent = new DeliveryAgent
             {
-                Name = SeedData.AgentNames[i % SeedData.AgentNames.Length] + (i >= SeedData.AgentNames.Length ? " " + (i + 1).ToString(CultureInfo.InvariantCulture) : ""),
+                Name = _texts.AgentNames[i % _texts.AgentNames.Count] + (i >= _texts.AgentNames.Count ? " " + (i + 1).ToString(CultureInfo.InvariantCulture) : ""),
                 PhoneCode = SaudiCode,
                 Phone = "58" + (1_000_000 + i).ToString("D7", CultureInfo.InvariantCulture),
                 IsActive = i != _options.DeliveryAgents - 1 || _options.DeliveryAgents < 3,
@@ -361,14 +368,17 @@ public sealed class SimulationSeeder
             _db.Users.Add(user);
         }
 
-        for (var i = 0; i < _options.Providers; i++)
+        // The building catalogue has fixed stores: one per main category, owning its products, whatever the scale.
+        var providerCount = _catalog?.Stores.Count ?? _options.Providers;
+        var stores = _catalog?.Stores.Select(s => (Ar: s.NameAr, En: s.NameEn)).ToArray() ?? SeedData.Stores;
+        for (var i = 0; i < providerCount; i++)
         {
-            var store = SeedData.Stores[i % SeedData.Stores.Length];
+            var store = stores[i % stores.Length];
             var user = NewUser(AccountTypes.Provider, Pick(SeedData.FirstNames), Pick(SeedData.LastNames), $"provider{i + 1}@ewan.test", 1000 + i, -_random.Next(60, 300));
             var city = _cities[_random.Next(4)];
             user.Provider = new Provider
             {
-                StoreName = store.En + (i >= SeedData.Stores.Length ? " " + (i + 1).ToString(CultureInfo.InvariantCulture) : ""),
+                StoreName = (_catalog is null ? store.En : store.Ar) + (i >= stores.Length ? " " + (i + 1).ToString(CultureInfo.InvariantCulture) : ""),
                 Email = user.Email,
                 PhoneCode = SaudiCode,
                 Phone = user.Phone,
@@ -376,13 +386,19 @@ public sealed class SimulationSeeder
                 CountryId = city.CountryId,
                 Lat = 24.6m + (_random.Next(0, 2000) / 10_000m),
                 Lng = 46.6m + (_random.Next(0, 2000) / 10_000m),
-                LocationDescription = "Simulation store",
+                LocationDescription = _texts.StoreLocation,
                 IsOpen = i % 7 != 6,
                 RegisterCompleteStep = 2, // Laravel's completed step (S-028 decision 3)
-                ImageFile = $"seed/providers/{i + 1}.jpg",
+                ImageFile = _catalog?.Stores[i % _catalog.Stores.Count].Image ?? $"seed/providers/{i + 1}.jpg",
                 HealthCertificateFile = $"seed/providers/{i + 1}-certificate.pdf",
                 CreatedAt = user.CreatedAt,
             };
+            if (_catalog is not null)
+            {
+                // Both dashboards show the user's name for a store, so it is set to the store name.
+                user.FullName = user.Provider.StoreName;
+            }
+
             _providers.Add(user);
             _db.Users.Add(user);
         }
@@ -391,7 +407,7 @@ public sealed class SimulationSeeder
         {
             var user = NewUser(AccountTypes.Client, Pick(SeedData.FirstNames), Pick(SeedData.LastNames), $"client{i + 1}@ewan.test", 100_000 + i, -_random.Next(1, 400));
             user.IsBanned = i == _options.Clients - 1;
-            user.BanReason = user.IsBanned ? "Simulation: repeated fake orders" : null;
+            user.BanReason = user.IsBanned ? _texts.BanReason : null;
             _clients.Add(user);
             _db.Users.Add(user);
         }
@@ -405,14 +421,14 @@ public sealed class SimulationSeeder
             {
                 UserId = client.Id,
                 FullName = client.FullName,
-                Name = "Home",
+                Name = _texts.HomeAddressName,
                 PhoneCode = client.PhoneCode,
                 Phone = client.Phone,
                 CountryId = city.CountryId,
                 CityId = city.Id,
                 Lat = 24.5m + (_random.Next(0, 5000) / 10_000m),
                 Lng = 46.5m + (_random.Next(0, 5000) / 10_000m),
-                LocationDescription = "Building " + _random.Next(1, 90).ToString(CultureInfo.InvariantCulture),
+                LocationDescription = _texts.BuildingPrefix + _random.Next(1, 90).ToString(CultureInfo.InvariantCulture),
                 IsDefault = true,
                 CreatedAt = client.CreatedAt,
             };
@@ -457,17 +473,25 @@ public sealed class SimulationSeeder
 
     private async Task CatalogueAsync(CancellationToken ct)
     {
+        if (_catalog is not null)
+        {
+            await BuildingCatalogueAsync(_catalog, ct);
+            return;
+        }
+
         var ordering = 0;
         var leafNames = new List<KeyValuePair<Category, (string Ar, string En, bool Clothing)>>();
         foreach (var (parentName, children) in SeedData.Categories)
         {
-            var parent = NewCategory(parentName, ++ordering, clothing: false);
+            // The save rule and the dashboard read colour/size from the root (G-04 C9): the main category carries the
+            // flags when any child is a clothing one; leaves carry none, their sizes and features stay linked to them.
+            var parent = NewCategory(parentName, ++ordering, haveColorAndSize: children.Any(child => IsClothing(parentName, child)));
             _db.Categories.Add(parent);
             await _db.SaveChangesAsync(ct);
             foreach (var child in children)
             {
-                var clothing = !parentName.En.StartsWith("Perfumes", StringComparison.Ordinal) && child.En != "Toys";
-                var leaf = NewCategory(child, ++ordering, clothing);
+                var clothing = IsClothing(parentName, child);
+                var leaf = NewCategory(child, ++ordering, haveColorAndSize: false);
                 leaf.ParentId = parent.Id;
                 leafNames.Add(new(leaf, (child.Ar, child.En, clothing)));
                 _db.Categories.Add(leaf);
@@ -516,8 +540,13 @@ public sealed class SimulationSeeder
         await _db.SaveChangesAsync(ct);
         catalogue.ForEach(c => _db.ProductCategories.Add(new ProductCategory { ProductId = c.Product.Id, CategoryId = c.CategoryId }));
 
+        await AddRevisionsAsync(catalogue.Where(c => c.Product.OwnerProviderUserId != null).Select(c => c.Product).ToList(), ct);
+        await DemoListingsAsync(catalogue, providerCategories, ct);
+    }
+
+    private async Task AddRevisionsAsync(List<Product> owned, CancellationToken ct)
+    {
         // Pending edits are revision rows (R-01 §7.1): two pending, one rejected.
-        var owned = catalogue.Where(c => c.Product.OwnerProviderUserId != null).Select(c => c.Product).ToList();
         for (var i = 0; i < Math.Min(3, owned.Count); i++)
         {
             var original = owned[i];
@@ -526,7 +555,7 @@ public sealed class SimulationSeeder
                 OwnerProviderUserId = original.OwnerProviderUserId,
                 RevisionOfProductId = original.Id,
                 VerificationStatus = i < 2 ? "pending" : "rejected",
-                RejectedReason = i < 2 ? null : "Images do not match the description.",
+                RejectedReason = i < 2 ? null : _texts.ProductRejectReason,
                 ReviewedByUserId = i < 2 ? null : _staff["admin"].Id,
                 ReviewedAt = i < 2 ? null : SeedOptions.Origin.AddDays(20),
                 Code = original.Code + "-R",
@@ -546,7 +575,10 @@ public sealed class SimulationSeeder
         }
 
         await _db.SaveChangesAsync(ct);
+    }
 
+    private async Task DemoListingsAsync(List<(Product Product, long CategoryId)> catalogue, Dictionary<long, List<long>> providerCategories, CancellationToken ct)
+    {
         // Provider listings: what clients buy.
         var byCategory = catalogue.GroupBy(c => c.CategoryId).ToDictionary(g => g.Key, g => g.Select(c => c.Product).ToList());
         foreach (var provider in _providers)
@@ -588,9 +620,13 @@ public sealed class SimulationSeeder
         }
     }
 
-    private static Category NewCategory((string Ar, string En) name, int ordering, bool clothing)
+    /// <summary>The demo seed's clothing rule: everything but perfumes and toys is sold by colour and size.</summary>
+    private static bool IsClothing((string Ar, string En) parent, (string Ar, string En) child) =>
+        !parent.En.StartsWith("Perfumes", StringComparison.Ordinal) && child.En != "Toys";
+
+    private static Category NewCategory((string Ar, string En) name, int ordering, bool haveColorAndSize)
     {
-        var category = new Category { ImageFile = $"seed/categories/{Slug(name.En)}.jpg", ProviderAddProduct = true, HaveColor = clothing, HaveSize = clothing, Ordering = ordering, CreatedAt = SeedOptions.Origin.AddDays(-300) };
+        var category = new Category { ImageFile = $"seed/categories/{Slug(name.En)}.jpg", ProviderAddProduct = true, HaveColor = haveColorAndSize, HaveSize = haveColorAndSize, Ordering = ordering, CreatedAt = SeedOptions.Origin.AddDays(-300) };
         category.Translations.Add(new CategoryTranslation { Locale = "ar", Name = name.Ar, Slug = Slug(name.En) });
         category.Translations.Add(new CategoryTranslation { Locale = "en", Name = name.En, Slug = Slug(name.En) });
         return category;
@@ -643,7 +679,7 @@ public sealed class SimulationSeeder
         _welcome = new Coupon { Code = "WELCOME10", DiscountType = "percentage", DiscountAmount = 10m, MaxDiscount = 50m, MaxUsedNum = 1000, MaxUsedForUser = 1, StartAt = SeedOptions.Origin, EndAt = SeedOptions.Origin.AddDays(60), Audience = "everyone", AddedByUserId = admin, CreatedAt = SeedOptions.Origin };
         var vip = new Coupon { Code = "VIP50", DiscountType = "value", DiscountAmount = 50m, MaxUsedNum = 50, MaxUsedForUser = 1, StartAt = SeedOptions.Origin, EndAt = SeedOptions.Origin.AddDays(60), Audience = "users", AddedByUserId = admin, CreatedAt = SeedOptions.Origin };
         var newCustomers = new Coupon { Code = "NEW15", DiscountType = "percentage", DiscountAmount = 15m, MaxDiscount = 75m, MaxUsedNum = 500, MaxUsedForUser = 1, AdditionOptions = "free_shipping", Audience = "segments", AddedByUserId = admin, CreatedAt = SeedOptions.Origin };
-        var categories = new Coupon { Code = "STYLE20", DiscountType = "percentage", DiscountAmount = 20m, MaxDiscount = 100m, MaxUsedNum = 200, MaxUsedForUser = 2, ApplyCouponOn = "special_categories", Audience = "everyone", AddedByUserId = admin, CreatedAt = SeedOptions.Origin };
+        var categories = new Coupon { Code = _texts.CategoryCoupon, DiscountType = "percentage", DiscountAmount = 20m, MaxDiscount = 100m, MaxUsedNum = 200, MaxUsedForUser = 2, ApplyCouponOn = "special_categories", Audience = "everyone", AddedByUserId = admin, CreatedAt = SeedOptions.Origin };
         var expired = new Coupon { Code = "OLD5", DiscountType = "value", DiscountAmount = 5m, MaxUsedNum = 10, MaxUsedForUser = 1, EndAt = SeedOptions.Origin.AddDays(-1), IsActive = false, Audience = "everyone", AddedByUserId = admin, CreatedAt = SeedOptions.Origin.AddDays(-60) };
         _db.Coupons.AddRange(_welcome, vip, newCustomers, categories, expired);
         await _db.SaveChangesAsync(ct);
@@ -931,10 +967,10 @@ public sealed class SimulationSeeder
             {
                 UserId = provider.Id,
                 Amount = amount,
-                BankData = JsonSerializer.Serialize(new { bank = "Simulation Bank", iban = "SA00SEED" + provider.Id.ToString("D16", CultureInfo.InvariantCulture) }),
+                BankData = JsonSerializer.Serialize(new { bank = _texts.BankName, iban = "SA00SEED" + provider.Id.ToString("D16", CultureInfo.InvariantCulture) }),
                 Status = status,
                 ReviewedByUserId = status == "pending" ? null : _staff["accountant"].Id,
-                Note = status == "rejected" ? "IBAN does not match the store owner." : null,
+                Note = status == "rejected" ? _texts.WithdrawalRejectNote : null,
                 CreatedAt = SeedOptions.Origin.AddDays(10),
             });
             if (status == "accepted")
@@ -995,7 +1031,7 @@ public sealed class SimulationSeeder
             var order = finished[i];
             var item = order.Items[0];
             var status = i switch { 0 => "pending", 1 => "accepted", _ => "rejected" };
-            var returned = new OrderReturn { OrderId = order.Id, UserId = order.UserId, Reason = "Size does not fit.", Status = status, CreatedAt = order.DeliveredAt!.Value.AddDays(1) };
+            var returned = new OrderReturn { OrderId = order.Id, UserId = order.UserId, Reason = _texts.ReturnReasons[i % _texts.ReturnReasons.Count], Status = status, CreatedAt = order.DeliveredAt!.Value.AddDays(1) };
             returned.Items.Add(new ReturnItem { OrderItemId = item.Id, Quantity = 1, ReturnedPrice = item.Price, Status = status, CreatedAt = returned.CreatedAt });
             returned.Images.Add(new ReturnImage { File = $"seed/returns/{order.Id}-1.jpg", Sort = 1, CreatedAt = returned.CreatedAt });
             _db.Returns.Add(returned);
@@ -1023,7 +1059,7 @@ public sealed class SimulationSeeder
         var balances = await _db.VendorLedgerEntries.GroupBy(e => e.ProviderUserId).Select(g => new { g.Key, Balance = g.Sum(e => e.Amount) }).OrderBy(x => x.Key).ToListAsync(ct);
         foreach (var balance in balances.Where(b => b.Balance > 0m))
         {
-            var payout = new VendorPayout { ProviderUserId = balance.Key, Amount = OrderMath.Round(balance.Balance * 0.6m), Method = "bank_transfer", Reference = $"seed-payout-{balance.Key}", RecordedByUserId = _staff["accountant"].Id, Note = "Monthly settlement (simulation).", CreatedAt = SeedOptions.Origin.AddDays(29) };
+            var payout = new VendorPayout { ProviderUserId = balance.Key, Amount = OrderMath.Round(balance.Balance * 0.6m), Method = "bank_transfer", Reference = $"seed-payout-{balance.Key}", RecordedByUserId = _staff["accountant"].Id, Note = _texts.PayoutNote, CreatedAt = SeedOptions.Origin.AddDays(29) };
             _db.VendorPayouts.Add(payout);
             await _db.SaveChangesAsync(ct);
             _db.VendorLedgerEntries.Add(new VendorLedgerEntry { ProviderUserId = balance.Key, Type = "payout", Amount = -payout.Amount, VendorPayoutId = payout.Id, SourceKey = $"payout:{payout.Id}", CreatedAt = payout.CreatedAt });
@@ -1062,7 +1098,7 @@ public sealed class SimulationSeeder
         var orders = await _db.Orders.Include(o => o.Items).OrderBy(o => o.Id).ToListAsync(ct);
         foreach (var order in orders.Where(o => o.Status == "finished").Where((_, i) => i % 2 == 0))
         {
-            var rating = new Rating { OrderId = order.Id, UserId = order.UserId, ProviderUserId = order.ProviderUserId, ProviderListingVariantId = order.Items[0].ProviderListingVariantId, RateTitleId = _rateTitles[_random.Next(_rateTitles.Count)].Id, Rate = _random.Next(3, 6), Emoji = _random.Next(1, 6), Review = "Good quality (simulation).", CreatedAt = order.DeliveredAt!.Value.AddDays(1) };
+            var rating = new Rating { OrderId = order.Id, UserId = order.UserId, ProviderUserId = order.ProviderUserId, ProviderListingVariantId = order.Items[0].ProviderListingVariantId, RateTitleId = _rateTitles[_random.Next(_rateTitles.Count)].Id, Rate = _random.Next(3, 6), Emoji = _random.Next(1, 6), Review = _texts.RatingReviews[(int)(order.Id % _texts.RatingReviews.Count)], CreatedAt = order.DeliveredAt!.Value.AddDays(1) };
             if (order.Id % 4 == 0)
             {
                 rating.Images.Add(new RatingImage { File = $"seed/ratings/{order.Id}.jpg", CreatedAt = rating.CreatedAt });
@@ -1087,7 +1123,12 @@ public sealed class SimulationSeeder
         }
 
         var category = _leafCategories[0];
-        for (var i = 0; i < 3; i++)
+        if (_catalog is not null)
+        {
+            AddCatalogSliders(_catalog);
+        }
+
+        for (var i = 0; i < (_catalog is null ? 3 : 0); i++)
         {
             var slider = new Slider { Type = i == 2 ? "provider" : "category", CategoryId = i == 2 ? null : _leafCategories[i], ProviderUserId = i == 2 ? _providers[0].Id : null, Ordering = i + 1, CreatedAt = SeedOptions.Origin };
             slider.Translations.Add(new SliderTranslation { Locale = "ar", Title = "عروض الموسم", ImageFile = $"seed/sliders/{i + 1}-ar.jpg" });
@@ -1098,8 +1139,8 @@ public sealed class SimulationSeeder
         for (var i = 0; i < 5; i++)
         {
             var client = _clients[i % _clients.Count];
-            _db.Contacts.Add(new Contact { UserId = client.Id, FullName = client.FullName, Email = client.Email, Phone = client.Phone, Title = "Question", Message = "When will my order arrive? (simulation)", ReadAt = i % 2 == 0 ? SeedOptions.Origin.AddDays(i + 1) : null, CreatedAt = SeedOptions.Origin.AddDays(i) });
-            _db.Searches.Add(new Search { UserId = client.Id, Name = SeedData.Categories[i % SeedData.Categories.Length].Children[0].En, CreatedAt = SeedOptions.Origin.AddDays(i) });
+            _db.Contacts.Add(new Contact { UserId = client.Id, FullName = client.FullName, Email = client.Email, Phone = client.Phone, Title = _texts.Contact.Title, Message = _texts.Contact.Message, ReadAt = i % 2 == 0 ? SeedOptions.Origin.AddDays(i + 1) : null, CreatedAt = SeedOptions.Origin.AddDays(i) });
+            _db.Searches.Add(new Search { UserId = client.Id, Name = _catalog?.Categories[i % _catalog.Categories.Count].Children[0].NameAr ?? SeedData.Categories[i % SeedData.Categories.Length].Children[0].En, CreatedAt = SeedOptions.Origin.AddDays(i) });
         }
 
         _db.AuditLogs.Add(new AuditLog { UserId = _staff["superadmin"].Id, Action = "seed", Subject = "database", Details = $"Simulation seeded (scale {_options.Scale}, seed {_options.Seed}, category {category}).", CreatedAt = SeedNow });
@@ -1107,6 +1148,37 @@ public sealed class SimulationSeeder
     }
 
     // ---------------------------------------------------------------- helpers
+
+    private void AddCatalogSliders(BuildingCatalog catalog)
+    {
+        for (var i = 0; i < catalog.Sliders.Count; i++)
+        {
+            var data = catalog.Sliders[i];
+            var toCategory = data.Type == "category";
+            var store = catalog.Stores.Select(s => s.MainCategory).ToList().IndexOf(data.Target);
+            var slider = new Slider { Type = data.Type, CategoryId = toCategory ? _categoryBySlug[data.Target] : null, ProviderUserId = toCategory ? null : _providers[store].Id, Ordering = i + 1, CreatedAt = SeedOptions.Origin };
+            slider.Translations.Add(new SliderTranslation { Locale = "ar", Title = data.TitleAr, ImageFile = data.ImageAr });
+            slider.Translations.Add(new SliderTranslation { Locale = "en", Title = data.TitleEn, ImageFile = data.ImageEn });
+            _db.Sliders.Add(slider);
+        }
+    }
+
+    private ((string Ar, string En) Name, string PhoneCode, string ShortName, int PhoneDigits, (string Ar, string En, decimal Shipping)[] Cities)[] CountryRows()
+    {
+        if (_catalog is null)
+        {
+            return SeedData.Countries;
+        }
+
+        var c = _catalog.Country;
+        return [((c.NameAr, c.NameEn), c.PhoneCode, c.ShortName, c.PhoneDigits, c.Cities.Select(x => (x.NameAr, x.NameEn, x.ShippingPrice)).ToArray())];
+    }
+
+    // Cities are saved in the same order as in the catalogue.
+    private (string Ar, string En)[] DistrictsOf(City city) =>
+        _catalog is null ? SeedData.Districts : Pairs(_catalog.Country.Cities[_cities.IndexOf(city)].Districts);
+
+    private static (string Ar, string En)[] Pairs(IEnumerable<CatalogName> names) => names.Select(n => (n.NameAr, n.NameEn)).ToArray();
 
     private List<T> Distinct<T>(List<T> source, int count)
     {
