@@ -1,0 +1,14 @@
+# Red demo R2-rate-title-keyword-ignored: src/Ewan.Application/Features/Ratings/RateTitleFeatures.cs
+# mutation: 'if (!string.IsNullOrEmpty(request.Keyword))' -> '... && request.Page < 0' (keyword never applied)
+@@ -47,3 +47,3 @@ public sealed class RateTitleHandlers(IAppDb db) :
+         var query = db.RateTitles.AsNoTracking();
+-        if (!string.IsNullOrEmpty(request.Keyword))
++        if (!string.IsNullOrEmpty(request.Keyword) && request.Page < 0)
+         {
+## tests/Ewan.IntegrationTests (Category=G04)
+failed Ewan.IntegrationTests.Api.SeedWordingTests.C13_the_rate_title_list_searches_arabic_and_english_titles (9s 484ms)
+  Expected (TitlesAsync("?keyword=Speedy")) to be equal to {"G04 Speedy"}, but {"G04 Packing", "G04 Speedy", "Poor", "Good", "Excellent"} contains 4 item(s) too many.
+  total: 7
+  failed: 1
+  succeeded: 6
+  skipped: 0

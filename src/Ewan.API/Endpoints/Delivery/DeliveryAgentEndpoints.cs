@@ -61,7 +61,7 @@ public static class DeliveryAgentEndpoints
     private static async Task<IResult> Destroy(string delivery_agent, HttpContext http, IMediator mediator, RequestLocale locale) =>
         await mediator.Send(new DestroyDeliveryAgent(Id(delivery_agent)), http.RequestAborted)
             ? new PhpJsonResult(Php.Obj(("status", "success"), ("data", null), ("messages", LaravelTranslator.Default.Get("dashboard.messages.deleted_successfully", locale.Value))))
-            : new PhpJsonResult(Php.Obj(("status", "fail"), ("data", null), ("messages", LaravelTranslator.Default.Get("dashboard.messages.something_went_wrong_please_try_again", locale.Value))), StatusCodes.Status422UnprocessableEntity);
+            : new PhpJsonResult(Php.Obj(("status", "fail"), ("data", null), ("messages", LaravelTranslator.Default.Get("dashboard.messages.delivery_agent_has_orders", locale.Value))), StatusCodes.Status422UnprocessableEntity);
 
     /// <summary>F-01 decision 2: <c>id, name, phone_code, phone, is_active, orders_count, created_at</c>.</summary>
     internal static PhpMap Resource(DeliveryAgentView agent)

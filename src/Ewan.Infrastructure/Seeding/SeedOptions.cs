@@ -10,6 +10,14 @@ public enum SeedScale
 /// <summary>How much to generate (R-02 FR-001, FR-003). Counts grow with the scale; the seed fixes every random choice.</summary>
 public sealed record SeedOptions(SeedScale Scale, int Seed, int Providers, int Clients, int ProductsPerCategory, int Checkouts, int DeliveryAgents)
 {
+    /// <summary>The <see cref="Catalog"/> value for the building-materials and finishings catalogue.</summary>
+    public const string BuildingCatalogName = "building";
+
+    /// <summary>The <see cref="Catalog"/> value for the original simulation data (the default).</summary>
+    public const string DemoCatalogName = "demo";
+
+    public string Catalog { get; init; } = DemoCatalogName;
+
     /// <summary>All seeded history lies in the 30 days after this instant (UTC).</summary>
     public static readonly DateTime Origin = new(2026, 11, 1, 6, 0, 0, DateTimeKind.Utc);
 

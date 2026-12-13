@@ -1,0 +1,162 @@
+[
+  {
+    "story": "S-019",
+    "scenario": "dashboard-content-validation",
+    "step": 0,
+    "path": "body",
+    "laravel": "{\n  \"message\": \"The given data was invalid.\",\n  \"errors\": {\n    \"ar.title\": [\n      \"The field dashboard.ar.title field is required.\"\n    ],\n    \"ar.desc\": [\n      \"The ar.desc field is required.\"\n    ],\n    \"en.title\": [\n      \"The field dashboard.en.title field is required.\"\n    ],\n    \"en.desc\": [\n      \"The en.desc field is required.\"\n    ]\n  }\n}",
+    "dotNet": "{\n  \"message\": \"The given data was invalid.\",\n  \"errors\": {\n    \"ar.title\": [\n      \"The Arabic title field is required.\"\n    ],\n    \"ar.desc\": [\n      \"The ar.desc field is required.\"\n    ],\n    \"en.title\": [\n      \"The English title field is required.\"\n    ],\n    \"en.desc\": [\n      \"The en.desc field is required.\"\n    ]\n  }\n}",
+    "reason": "G-04 decision 4 (FE reply C11): the validation attributes ar.title / en.title name the field 'Arabic title' / 'English title' (ar «العنوان باللغة العربية» / «العنوان باللغة الإنجليزية»); Laravel's en.json printed the raw key 'field dashboard.ar.title' and ar.json said «عنوان الفاعلية» (event title). Text only; FE-50.",
+    "designRef": "specs/G04-seed-wording/spec.md Decision 4"
+  },
+  {
+    "story": "S-019",
+    "scenario": "dashboard-content-validation",
+    "step": 1,
+    "path": "body",
+    "laravel": "{\n  \"message\": \"The given data was invalid.\",\n  \"errors\": {\n    \"ar.title\": [\n      \"The field dashboard.ar.title field is required.\"\n    ],\n    \"en.title\": [\n      \"The field dashboard.en.title field is required.\"\n    ]\n  }\n}",
+    "dotNet": "{\n  \"message\": \"The given data was invalid.\",\n  \"errors\": {\n    \"ar.title\": [\n      \"The Arabic title field is required.\"\n    ],\n    \"en.title\": [\n      \"The English title field is required.\"\n    ]\n  }\n}",
+    "reason": "G-04 decision 4 (FE reply C11): the validation attributes ar.title / en.title name the field 'Arabic title' / 'English title' (ar «العنوان باللغة العربية» / «العنوان باللغة الإنجليزية»); Laravel's en.json printed the raw key 'field dashboard.ar.title' and ar.json said «عنوان الفاعلية» (event title). Text only; FE-50.",
+    "designRef": "specs/G04-seed-wording/spec.md Decision 4"
+  },
+  {
+    "story": "S-019",
+    "scenario": "dashboard-content-validation",
+    "step": 2,
+    "path": "body",
+    "laravel": "{\n  \"message\": \"The given data was invalid.\",\n  \"errors\": {\n    \"ordering\": [\n      \"The حقل الترتيب must be a number.\"\n    ],\n    \"ar.title\": [\n      \"The field dashboard.ar.title must be a string.\"\n    ],\n    \"en.desc\": [\n      \"The en.desc must be a string.\"\n    ]\n  }\n}",
+    "dotNet": "{\n  \"message\": \"The given data was invalid.\",\n  \"errors\": {\n    \"ordering\": [\n      \"The ordering must be a number.\"\n    ],\n    \"ar.title\": [\n      \"The Arabic title must be a string.\"\n    ],\n    \"en.desc\": [\n      \"The en.desc must be a string.\"\n    ]\n  }\n}",
+    "reason": "G-04 decision 4 (FE reply C11): the validation attributes ar.title / en.title name the field 'Arabic title' / 'English title' (ar «العنوان باللغة العربية» / «العنوان باللغة الإنجليزية»); Laravel's en.json printed the raw key 'field dashboard.ar.title' and ar.json said «عنوان الفاعلية» (event title). Text only; FE-50. This step also carries Q-03's F308 fix ('ordering' named in English; its former delta in Q-03.json), which this delta supersedes.",
+    "designRef": "specs/G04-seed-wording/spec.md Decision 4"
+  },
+  {
+    "story": "S-025",
+    "scenario": "rate-titles-writes",
+    "step": 3,
+    "path": "body:errors",
+    "laravel": "{\n  \"ar.title\": [\n    \"The field dashboard.ar.title field is required.\"\n  ],\n  \"en.title\": [\n    \"The field dashboard.en.title field is required.\"\n  ]\n}",
+    "dotNet": "{\n  \"ar.title\": [\n    \"The Arabic title field is required.\"\n  ],\n  \"en.title\": [\n    \"The English title field is required.\"\n  ]\n}",
+    "reason": "G-04 decision 4 (FE reply C11): the validation attributes ar.title / en.title name the field 'Arabic title' / 'English title' (ar «العنوان باللغة العربية» / «العنوان باللغة الإنجليزية»); Laravel's en.json printed the raw key 'field dashboard.ar.title' and ar.json said «عنوان الفاعلية» (event title). Text only; FE-50.",
+    "designRef": "specs/G04-seed-wording/spec.md Decision 4"
+  },
+  {
+    "story": "S-025",
+    "scenario": "rate-titles-writes",
+    "step": 4,
+    "path": "body:errors",
+    "laravel": "{\n  \"ar.title\": [\n    \"The field dashboard.ar.title field is required.\"\n  ],\n  \"en.title\": [\n    \"The field dashboard.en.title field is required.\"\n  ]\n}",
+    "dotNet": "{\n  \"ar.title\": [\n    \"The Arabic title field is required.\"\n  ],\n  \"en.title\": [\n    \"The English title field is required.\"\n  ]\n}",
+    "reason": "G-04 decision 4 (FE reply C11): the validation attributes ar.title / en.title name the field 'Arabic title' / 'English title' (ar «العنوان باللغة العربية» / «العنوان باللغة الإنجليزية»); Laravel's en.json printed the raw key 'field dashboard.ar.title' and ar.json said «عنوان الفاعلية» (event title). Text only; FE-50.",
+    "designRef": "specs/G04-seed-wording/spec.md Decision 4"
+  },
+  {
+    "story": "S-025",
+    "scenario": "rate-titles-writes",
+    "step": 5,
+    "path": "body:errors",
+    "laravel": "{\n  \"ar.title\": [\n    \"The field dashboard.ar.title must be between 2 and 45 characters.\"\n  ],\n  \"en.title\": [\n    \"The field dashboard.en.title must be a string.\",\n    \"The field dashboard.en.title must be between 2 and 45 characters.\"\n  ]\n}",
+    "dotNet": "{\n  \"ar.title\": [\n    \"The Arabic title must be between 2 and 45 characters.\"\n  ],\n  \"en.title\": [\n    \"The English title must be a string.\",\n    \"The English title must be between 2 and 45 characters.\"\n  ]\n}",
+    "reason": "G-04 decision 4 (FE reply C11): the validation attributes ar.title / en.title name the field 'Arabic title' / 'English title' (ar «العنوان باللغة العربية» / «العنوان باللغة الإنجليزية»); Laravel's en.json printed the raw key 'field dashboard.ar.title' and ar.json said «عنوان الفاعلية» (event title). Text only; FE-50.",
+    "designRef": "specs/G04-seed-wording/spec.md Decision 4"
+  },
+  {
+    "story": "S-025",
+    "scenario": "rate-titles-writes",
+    "step": 6,
+    "path": "body:errors",
+    "laravel": "{\n  \"ar.title\": [\n    \"The field dashboard.ar.title must be between 2 and 45 characters.\"\n  ],\n  \"en.title\": [\n    \"The field dashboard.en.title field is required.\"\n  ]\n}",
+    "dotNet": "{\n  \"ar.title\": [\n    \"The Arabic title must be between 2 and 45 characters.\"\n  ],\n  \"en.title\": [\n    \"The English title field is required.\"\n  ]\n}",
+    "reason": "G-04 decision 4 (FE reply C11): the validation attributes ar.title / en.title name the field 'Arabic title' / 'English title' (ar «العنوان باللغة العربية» / «العنوان باللغة الإنجليزية»); Laravel's en.json printed the raw key 'field dashboard.ar.title' and ar.json said «عنوان الفاعلية» (event title). Text only; FE-50.",
+    "designRef": "specs/G04-seed-wording/spec.md Decision 4"
+  },
+  {
+    "story": "S-031",
+    "scenario": "permissions",
+    "step": 5,
+    "path": "body:errors",
+    "laravel": "{\n  \"back_route_name\": [\n    \"The back route name field is required.\"\n  ],\n  \"front_route_name\": [\n    \"The front route name field is required.\"\n  ],\n  \"show_in_side_bar\": [\n    \"The show in side bar field is required.\"\n  ],\n  \"is_control_permission\": [\n    \"The is control permission field is required.\"\n  ],\n  \"ar.title\": [\n    \"The field dashboard.ar.title field is required.\"\n  ],\n  \"en.title\": [\n    \"The field dashboard.en.title field is required.\"\n  ]\n}",
+    "dotNet": "{\n  \"back_route_name\": [\n    \"The back route name field is required.\"\n  ],\n  \"front_route_name\": [\n    \"The front route name field is required.\"\n  ],\n  \"show_in_side_bar\": [\n    \"The show in side bar field is required.\"\n  ],\n  \"is_control_permission\": [\n    \"The is control permission field is required.\"\n  ],\n  \"ar.title\": [\n    \"The Arabic title field is required.\"\n  ],\n  \"en.title\": [\n    \"The English title field is required.\"\n  ]\n}",
+    "reason": "G-04 decision 4 (FE reply C11): the validation attributes ar.title / en.title name the field 'Arabic title' / 'English title' (ar «العنوان باللغة العربية» / «العنوان باللغة الإنجليزية»); Laravel's en.json printed the raw key 'field dashboard.ar.title' and ar.json said «عنوان الفاعلية» (event title). Text only; FE-50.",
+    "designRef": "specs/G04-seed-wording/spec.md Decision 4"
+  },
+  {
+    "story": "S-035",
+    "scenario": "own-products",
+    "step": 23,
+    "path": "body:data",
+    "laravel": "present",
+    "dotNet": "<absent>",
+    "reason": "G-04 decision 1 (FE reply C9): the .NET replay seeds with SimulationSeeder, whose clothing main categories now carry have_color/have_size (the save reads the root). Category 2 (Dresses) is under such a root, so this step's size is no longer refused with 'You cannot add size in this category' and the request reaches the field validation (still 422: message 'The given data was invalid.' with errors). The refusal is unchanged under an unflagged root (SeedWordingTests.C9_the_demo_seed_flags_the_main_category_and_a_clothing_product_saves_with_colour_and_size).",
+    "designRef": "specs/G04-seed-wording/spec.md Decision 1"
+  },
+  {
+    "story": "S-035",
+    "scenario": "own-products",
+    "step": 23,
+    "path": "body:errors",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-04 decision 1 (FE reply C9): the .NET replay seeds with SimulationSeeder, whose clothing main categories now carry have_color/have_size (the save reads the root). Category 2 (Dresses) is under such a root, so this step's size is no longer refused with 'You cannot add size in this category' and the request reaches the field validation (still 422: message 'The given data was invalid.' with errors). The refusal is unchanged under an unflagged root (SeedWordingTests.C9_the_demo_seed_flags_the_main_category_and_a_clothing_product_saves_with_colour_and_size).",
+    "designRef": "specs/G04-seed-wording/spec.md Decision 1"
+  },
+  {
+    "story": "S-035",
+    "scenario": "own-products",
+    "step": 23,
+    "path": "body:message",
+    "laravel": "\"You cannot add size in this category\"",
+    "dotNet": "\"The given data was invalid.\"",
+    "reason": "G-04 decision 1 (FE reply C9): the .NET replay seeds with SimulationSeeder, whose clothing main categories now carry have_color/have_size (the save reads the root). Category 2 (Dresses) is under such a root, so this step's size is no longer refused with 'You cannot add size in this category' and the request reaches the field validation (still 422: message 'The given data was invalid.' with errors). The refusal is unchanged under an unflagged root (SeedWordingTests.C9_the_demo_seed_flags_the_main_category_and_a_clothing_product_saves_with_colour_and_size).",
+    "designRef": "specs/G04-seed-wording/spec.md Decision 1"
+  },
+  {
+    "story": "S-035",
+    "scenario": "own-products",
+    "step": 23,
+    "path": "body:status",
+    "laravel": "present",
+    "dotNet": "<absent>",
+    "reason": "G-04 decision 1 (FE reply C9): the .NET replay seeds with SimulationSeeder, whose clothing main categories now carry have_color/have_size (the save reads the root). Category 2 (Dresses) is under such a root, so this step's size is no longer refused with 'You cannot add size in this category' and the request reaches the field validation (still 422: message 'The given data was invalid.' with errors). The refusal is unchanged under an unflagged root (SeedWordingTests.C9_the_demo_seed_flags_the_main_category_and_a_clothing_product_saves_with_colour_and_size).",
+    "designRef": "specs/G04-seed-wording/spec.md Decision 1"
+  },
+  {
+    "story": "S-035",
+    "scenario": "own-products-v2",
+    "step": 27,
+    "path": "body:data",
+    "laravel": "present",
+    "dotNet": "<absent>",
+    "reason": "G-04 decision 1 (FE reply C9): the .NET replay seeds with SimulationSeeder, whose clothing main categories now carry have_color/have_size (the save reads the root). Category 2 (Dresses) is under such a root, so this step's size is no longer refused with 'You cannot add size in this category' and the request reaches the field validation (still 422: message 'The given data was invalid.' with errors). The refusal is unchanged under an unflagged root (SeedWordingTests.C9_the_demo_seed_flags_the_main_category_and_a_clothing_product_saves_with_colour_and_size).",
+    "designRef": "specs/G04-seed-wording/spec.md Decision 1"
+  },
+  {
+    "story": "S-035",
+    "scenario": "own-products-v2",
+    "step": 27,
+    "path": "body:errors",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-04 decision 1 (FE reply C9): the .NET replay seeds with SimulationSeeder, whose clothing main categories now carry have_color/have_size (the save reads the root). Category 2 (Dresses) is under such a root, so this step's size is no longer refused with 'You cannot add size in this category' and the request reaches the field validation (still 422: message 'The given data was invalid.' with errors). The refusal is unchanged under an unflagged root (SeedWordingTests.C9_the_demo_seed_flags_the_main_category_and_a_clothing_product_saves_with_colour_and_size).",
+    "designRef": "specs/G04-seed-wording/spec.md Decision 1"
+  },
+  {
+    "story": "S-035",
+    "scenario": "own-products-v2",
+    "step": 27,
+    "path": "body:message",
+    "laravel": "\"You cannot add size in this category\"",
+    "dotNet": "\"The given data was invalid.\"",
+    "reason": "G-04 decision 1 (FE reply C9): the .NET replay seeds with SimulationSeeder, whose clothing main categories now carry have_color/have_size (the save reads the root). Category 2 (Dresses) is under such a root, so this step's size is no longer refused with 'You cannot add size in this category' and the request reaches the field validation (still 422: message 'The given data was invalid.' with errors). The refusal is unchanged under an unflagged root (SeedWordingTests.C9_the_demo_seed_flags_the_main_category_and_a_clothing_product_saves_with_colour_and_size).",
+    "designRef": "specs/G04-seed-wording/spec.md Decision 1"
+  },
+  {
+    "story": "S-035",
+    "scenario": "own-products-v2",
+    "step": 27,
+    "path": "body:status",
+    "laravel": "present",
+    "dotNet": "<absent>",
+    "reason": "G-04 decision 1 (FE reply C9): the .NET replay seeds with SimulationSeeder, whose clothing main categories now carry have_color/have_size (the save reads the root). Category 2 (Dresses) is under such a root, so this step's size is no longer refused with 'You cannot add size in this category' and the request reaches the field validation (still 422: message 'The given data was invalid.' with errors). The refusal is unchanged under an unflagged root (SeedWordingTests.C9_the_demo_seed_flags_the_main_category_and_a_clothing_product_saves_with_colour_and_size).",
+    "designRef": "specs/G04-seed-wording/spec.md Decision 1"
+  }
+]

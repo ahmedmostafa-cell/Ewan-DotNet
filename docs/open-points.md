@@ -22,7 +22,7 @@ the register after Z-01: its last story, **G-05**, is now the final story (G-01 
 **When a story ships:** set its rows to `closed` (or `wont-fix` with the reason) with Evidence, add the story to
 **Delivered stories**, and update the counts.
 
-Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01, F-02, F-03, F-04, F-05, F-06, F-07, F-08, Z-01, G-01, G-02, G-05, G-03
+Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01, F-02, F-03, F-04, F-05, F-06, F-07, F-08, Z-01, G-01, G-02, G-05, G-03, G-04
 
 **Closing stories.** Q-01 phone digit rules · Q-02 provider access and scoping · Q-03 small backend fixes · Q-04 money
 correctness · **Q-05 further backend fixes** — added because Q-03 would have become too large: the backend bugs, gaps
@@ -68,10 +68,10 @@ follow-up work, which is an open row in the story that will do it.
 | G-01 | 0 | 3 | 0 | 3 |
 | G-02 | 0 | 4 | 0 | 4 |
 | G-03 | 0 | 3 | 0 | 3 |
-| G-04 | 0 | 0 | 0 | 0 |
+| G-04 | 0 | 5 | 1 | 6 |
 | G-05 | 0 | 3 | 3 | 6 |
 | Merged S-0NN / R-0N | 0 | 46 | 7 | 53 |
-| Total | 0 | 140 | 99 | 239 |
+| Total | 0 | 145 | 100 | 245 |
 
 ## Register
 
@@ -316,3 +316,9 @@ follow-up work, which is an open row in the story that will do it.
 | B6 | FE reply 2026-12-13 (ticket B6) | Dashboard `product_details` entries have no `price` / `offer_price`, and the variant price update is undocumented | gap | G-03 | closed | G-03 decision 1: `price`, `offer_price` (null without offer) after `limit_num` (`DashboardProductEndpoints.Details`); update by `product_details[i][product_detail_id]`; `ProductResponseAdditionsTests.Dashboard_variants_print_their_price_and_offer_price_and_an_update_by_id_shows_in_them`; `deltas/G-03.json`; FE-49 |
 | B7 | FE reply 2026-12-13 (ticket B7) | Dashboard product `size_guide` is a URL only, so the guide cannot be deleted through the image route | gap | G-03 | closed | G-03 decision 2: `size_guide_id` after `size_guide` in `Product` and `SimpleProduct` (one lookup, `SizeGuideImage`); `ProductResponseAdditionsTests.Size_guide_id_names_the_guide_image_and_the_dashboard_image_route_removes_it`; `deltas/G-03.json`; FE-49 |
 | B8 | FE reply 2026-12-13 (ticket B8) | V2 own-product save answer has no `verification_status`, so the portal needs a second request to redirect | gap | G-03 | closed | G-03 decision 3: `data.verification_status` on V2 store/update (the revision's `pending` when one is created; V1 unchanged); `ProductResponseAdditionsTests.V2_own_product_saves_print_the_verification_status_of_the_product_they_describe`; FE-49 |
+| C9 | FE reply 2026-12-13, ticket C9 | Demo seed put colour/size flags on sub-categories while the save reads the root, so seeded clothing products could not get a colour or size; `get_categories_features` offered colours/sizes the save refused; the building catalogue repeated it on "Interior & Exterior Paints" | bug | G-04 | closed | G-04 decisions 1–3: `SeedWordingTests.C9_the_demo_seed_flags_the_main_category_and_a_clothing_product_saves_with_colour_and_size`, `…C9_get_categories_features_offers_colours_and_sizes_only_under_a_flagged_root`, `BuildingCatalogTests.Paint_colour_and_size_are_flags_of_the_paints_root_and_no_sub_category_has_any`; FE-50 |
+| C10 | FE reply 2026-12-13, ticket C10 | e2e AD-FN-11 should expect `/403` and AD-FN-12 drop `test.fail` (`e2e/tests/admin/functional.spec.ts`) | deferred | G-04 | wont-fix | deferred, not done in G-04: depends on Ewan-Vue-Admin PR #38, still open on 2026-12-13; the change is written in FE-50 §C10 for when #38 merges (G-04 decision 8) |
+| C11 | FE reply 2026-12-13, ticket C11 | Validation attributes `ar.title` / `en.title` read «عنوان الفاعلية …» (ar) and the raw key (en) | bug | G-04 | closed | G-04 decision 4: `SeedWordingTests.C11_a_missing_title_names_the_arabic_and_english_title`; FE-50 |
+| C12 | FE reply 2026-12-13, ticket C12 | Refused delivery-agent delete answered the generic "data was not saved" message | gap | G-04 | closed | G-04 decision 5: key `dashboard.messages.delivery_agent_has_orders`; `SeedWordingTests.C12_a_refused_delivery_agent_delete_says_he_has_orders`; FE-50 |
+| C13 | FE reply 2026-12-13, ticket C13 | `GET dashboard/rate_titles` had no keyword search | gap | G-04 | closed | G-04 decision 6: `SeedWordingTests.C13_the_rate_title_list_searches_arabic_and_english_titles`; FE-50 |
+| DEC-G04 | `specs/G04-seed-wording/spec.md` Clarifications | Decisions 1–9: flags on main categories in both seeds, options follow the root flags, building catalogue merged as `--catalog building` (flags on roots in its JSON), title wording, agent-delete message, rate-title keyword, deltas not goldens, C10 deferred | design | G-04 | closed | Decided (owner delegation 2026-12-09); `SeedWordingTests` (G04); FE-50 |

@@ -1,0 +1,3076 @@
+{
+  "country": {
+    "nameAr": "السعودية",
+    "nameEn": "Saudi Arabia",
+    "phoneCode": "966",
+    "shortName": "SA",
+    "phoneDigits": 9,
+    "cities": [
+      {
+        "nameAr": "الرياض",
+        "nameEn": "Riyadh",
+        "shippingPrice": 25,
+        "districts": [
+          {
+            "nameAr": "حي العليا",
+            "nameEn": "Al Olaya"
+          },
+          {
+            "nameAr": "حي النخيل",
+            "nameEn": "Al Nakheel"
+          },
+          {
+            "nameAr": "حي الملقا",
+            "nameEn": "Al Malqa"
+          }
+        ]
+      },
+      {
+        "nameAr": "جدة",
+        "nameEn": "Jeddah",
+        "shippingPrice": 30,
+        "districts": [
+          {
+            "nameAr": "حي الروضة",
+            "nameEn": "Al Rawdah"
+          },
+          {
+            "nameAr": "حي الحمراء",
+            "nameEn": "Al Hamra"
+          },
+          {
+            "nameAr": "حي الصفا",
+            "nameEn": "Al Safa"
+          }
+        ]
+      },
+      {
+        "nameAr": "الدمام",
+        "nameEn": "Dammam",
+        "shippingPrice": 30,
+        "districts": [
+          {
+            "nameAr": "حي الفيصلية",
+            "nameEn": "Al Faisaliyah"
+          },
+          {
+            "nameAr": "حي الشاطئ",
+            "nameEn": "Ash Shati"
+          },
+          {
+            "nameAr": "حي المزروعية",
+            "nameEn": "Al Mazruiyah"
+          }
+        ]
+      },
+      {
+        "nameAr": "مكة المكرمة",
+        "nameEn": "Makkah",
+        "shippingPrice": 35,
+        "districts": [
+          {
+            "nameAr": "حي العزيزية",
+            "nameEn": "Al Aziziyah"
+          },
+          {
+            "nameAr": "حي الشوقية",
+            "nameEn": "Ash Shawqiyah"
+          },
+          {
+            "nameAr": "حي النسيم",
+            "nameEn": "An Naseem"
+          }
+        ]
+      }
+    ]
+  },
+  "colors": [
+    {
+      "key": "white",
+      "nameAr": "أبيض",
+      "nameEn": "White",
+      "hex": "#FFFFFF"
+    },
+    {
+      "key": "beige",
+      "nameAr": "بيج",
+      "nameEn": "Beige",
+      "hex": "#D5C4A1"
+    },
+    {
+      "key": "grey",
+      "nameAr": "رمادي",
+      "nameEn": "Grey",
+      "hex": "#8A8D8F"
+    },
+    {
+      "key": "black",
+      "nameAr": "أسود",
+      "nameEn": "Black",
+      "hex": "#000000"
+    },
+    {
+      "key": "chrome",
+      "nameAr": "كروم",
+      "nameEn": "Chrome",
+      "hex": "#C0C5C9"
+    },
+    {
+      "key": "gold",
+      "nameAr": "ذهبي",
+      "nameEn": "Gold",
+      "hex": "#C9A227"
+    }
+  ],
+  "sizes": [
+    {
+      "key": "4L",
+      "nameAr": "4 لتر",
+      "nameEn": "4 L"
+    },
+    {
+      "key": "18L",
+      "nameAr": "18 لتر",
+      "nameEn": "18 L"
+    },
+    {
+      "key": "1/2in",
+      "nameAr": "1/2 بوصة",
+      "nameEn": "1/2 in"
+    },
+    {
+      "key": "3/4in",
+      "nameAr": "3/4 بوصة",
+      "nameEn": "3/4 in"
+    },
+    {
+      "key": "1in",
+      "nameAr": "1 بوصة",
+      "nameEn": "1 in"
+    },
+    {
+      "key": "60x60",
+      "nameAr": "60×60 سم",
+      "nameEn": "60x60 cm"
+    }
+  ],
+  "materialFeature": {
+    "nameAr": "الخامة",
+    "nameEn": "Material",
+    "values": {
+      "copper": {
+        "nameAr": "نحاس",
+        "nameEn": "Copper"
+      },
+      "aluminum": {
+        "nameAr": "ألومنيوم",
+        "nameEn": "Aluminum"
+      },
+      "pvc": {
+        "nameAr": "PVC",
+        "nameEn": "PVC"
+      },
+      "ppr": {
+        "nameAr": "PPR",
+        "nameEn": "PPR"
+      },
+      "iron": {
+        "nameAr": "حديد",
+        "nameEn": "Iron"
+      },
+      "brass": {
+        "nameAr": "نحاس أصفر",
+        "nameEn": "Brass"
+      },
+      "stainless": {
+        "nameAr": "ستانلس ستيل",
+        "nameEn": "Stainless Steel"
+      },
+      "plastic": {
+        "nameAr": "بلاستيك",
+        "nameEn": "Plastic"
+      },
+      "crystal": {
+        "nameAr": "كريستال",
+        "nameEn": "Crystal"
+      },
+      "water": {
+        "nameAr": "أساس مائي",
+        "nameEn": "Water-based"
+      },
+      "oil": {
+        "nameAr": "أساس زيتي",
+        "nameEn": "Oil-based"
+      },
+      "porcelain": {
+        "nameAr": "بورسلان",
+        "nameEn": "Porcelain"
+      },
+      "ceramic": {
+        "nameAr": "سيراميك",
+        "nameEn": "Ceramic"
+      },
+      "cement": {
+        "nameAr": "أسمنتي",
+        "nameEn": "Cement-based"
+      },
+      "epoxy": {
+        "nameAr": "إيبوكسي",
+        "nameEn": "Epoxy"
+      },
+      "gypsum": {
+        "nameAr": "جبس",
+        "nameEn": "Gypsum"
+      },
+      "bitumen": {
+        "nameAr": "بيتومين",
+        "nameEn": "Bitumen"
+      },
+      "foam": {
+        "nameAr": "فوم",
+        "nameEn": "Foam"
+      },
+      "wood": {
+        "nameAr": "خشب",
+        "nameEn": "Wood"
+      },
+      "steel": {
+        "nameAr": "فولاذ",
+        "nameEn": "Steel"
+      },
+      "vitreous": {
+        "nameAr": "خزف صحي",
+        "nameEn": "Vitreous China"
+      },
+      "glass": {
+        "nameAr": "زجاج",
+        "nameEn": "Glass"
+      }
+    }
+  },
+  "categories": [
+    {
+      "nameAr": "الكهرباء",
+      "nameEn": "Electrical",
+      "slug": "electrical",
+      "haveColor": false,
+      "haveSize": false,
+      "source": "client-file",
+      "children": [
+        {
+          "nameAr": "أسلاك وكابلات",
+          "nameEn": "Wires & Cables",
+          "slug": "wires-and-cables",
+          "products": [
+            {
+              "code": "EW-0001",
+              "slug": "copper-wire-1-5mm",
+              "nameAr": "سلك نحاس 1.5 مم",
+              "nameEn": "Copper Wire 1.5mm",
+              "descAr": "سلك نحاس عالي الجودة للاستخدام المنزلي",
+              "descEn": "High quality copper wire for home use",
+              "price": 50,
+              "quantity": 200,
+              "material": "copper",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0001-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0002",
+              "slug": "electrical-cable-3x2-5mm",
+              "nameAr": "كابل كهرباء 3x2.5 مم",
+              "nameEn": "Electrical Cable 3x2.5mm",
+              "descAr": "كابل معزول للاستخدام الداخلي",
+              "descEn": "Insulated cable for indoor use",
+              "price": 120,
+              "quantity": 150,
+              "material": "copper",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0002-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0003",
+              "slug": "aluminum-wire-2mm",
+              "nameAr": "سلك ألومنيوم 2 مم",
+              "nameEn": "Aluminum Wire 2mm",
+              "descAr": "سلك ألومنيوم خفيف الوزن",
+              "descEn": "Lightweight aluminum wire",
+              "price": 40,
+              "quantity": 300,
+              "material": "aluminum",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0003-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0004",
+              "slug": "ground-cable-6mm",
+              "nameAr": "كابل أرضي 6 مم",
+              "nameEn": "Ground Cable 6mm",
+              "descAr": "كابل تأريض قوي وآمن",
+              "descEn": "Strong and safe grounding cable",
+              "price": 200,
+              "quantity": 80,
+              "material": "copper",
+              "source": "client-file",
+              "offerPrice": 180,
+              "images": [
+                "seed/products/EW-0004-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0005",
+              "slug": "flexible-cable-1mm",
+              "nameAr": "كابل مرن 1 مم",
+              "nameEn": "Flexible Cable 1mm",
+              "descAr": "كابل مرن للاستخدامات المتعددة",
+              "descEn": "Flexible cable for multiple uses",
+              "price": 30,
+              "quantity": 500,
+              "material": "copper",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0005-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0006",
+              "slug": "twisted-telephone-wire",
+              "nameAr": "سلك تلفون مجدول",
+              "nameEn": "Twisted Telephone Wire",
+              "descAr": "سلك اتصالات عالي الجودة",
+              "descEn": "High quality telephone wire",
+              "price": 60,
+              "quantity": 100,
+              "material": "copper",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0006-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0007",
+              "slug": "cat6-network-cable",
+              "nameAr": "كابل نت CAT6",
+              "nameEn": "CAT6 Network Cable",
+              "descAr": "كابل إنترنت عالي السرعة",
+              "descEn": "High speed internet cable",
+              "price": 300,
+              "quantity": 60,
+              "material": "copper",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0007-1.jpg"
+              ]
+            }
+          ],
+          "image": "seed/categories/wires-and-cables.jpg"
+        },
+        {
+          "nameAr": "مفاتيح وقواطع",
+          "nameEn": "Switches & Breakers",
+          "slug": "switches-and-breakers",
+          "products": [
+            {
+              "code": "EW-0008",
+              "slug": "single-light-switch",
+              "nameAr": "مفتاح لمبة مفرد",
+              "nameEn": "Single Light Switch",
+              "descAr": "مفتاح إنارة جداري مفرد",
+              "descEn": "Single wall light switch",
+              "price": 20,
+              "quantity": 300,
+              "material": "plastic",
+              "source": "client-file",
+              "offerPrice": 15,
+              "images": [
+                "seed/products/EW-0008-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0009",
+              "slug": "double-light-switch",
+              "nameAr": "مفتاح لمبة مزدوج",
+              "nameEn": "Double Light Switch",
+              "descAr": "مفتاح مزدوج للتحكم في لمبتين",
+              "descEn": "Double switch for two lights",
+              "price": 35,
+              "quantity": 250,
+              "material": "plastic",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0009-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0010",
+              "slug": "circuit-breaker-10a",
+              "nameAr": "قاطع 10 أمبير",
+              "nameEn": "Circuit Breaker 10A",
+              "descAr": "قاطع كهرباء منزلي 10 أمبير",
+              "descEn": "10A household circuit breaker",
+              "price": 60,
+              "quantity": 180,
+              "material": "plastic",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0010-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0011",
+              "slug": "circuit-breaker-16a",
+              "nameAr": "قاطع 16 أمبير",
+              "nameEn": "Circuit Breaker 16A",
+              "descAr": "قاطع كهرباء قوي 16 أمبير",
+              "descEn": "16A strong circuit breaker",
+              "price": 70,
+              "quantity": 160,
+              "material": "plastic",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0011-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0012",
+              "slug": "circuit-breaker-25a",
+              "nameAr": "قاطع 25 أمبير",
+              "nameEn": "Circuit Breaker 25A",
+              "descAr": "قاطع أمان كهربائي 25 أمبير",
+              "descEn": "25A electrical safety breaker",
+              "price": 90,
+              "quantity": 140,
+              "material": "plastic",
+              "source": "client-file",
+              "offerPrice": 75,
+              "images": [
+                "seed/products/EW-0012-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0013",
+              "slug": "main-breaker-100a",
+              "nameAr": "قاطع رئيسي 100 أمبير",
+              "nameEn": "Main Breaker 100A",
+              "descAr": "قاطع رئيسي للوحة الكهرباء",
+              "descEn": "Main breaker for electric panel",
+              "price": 300,
+              "quantity": 50,
+              "material": "plastic",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0013-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0014",
+              "slug": "switch-6a",
+              "nameAr": "مفتاح عادي 6 أمبير",
+              "nameEn": "Switch 6A",
+              "descAr": "مفتاح كهرباء صغير",
+              "descEn": "Small electrical switch",
+              "price": 25,
+              "quantity": 220,
+              "material": "plastic",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0014-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0015",
+              "slug": "ac-switch-32a",
+              "nameAr": "مفتاح تكييف 32 أمبير",
+              "nameEn": "AC Switch 32A",
+              "descAr": "مفتاح مخصص لأجهزة التكييف",
+              "descEn": "Switch for AC units",
+              "price": 150,
+              "quantity": 80,
+              "material": "plastic",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0015-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0016",
+              "slug": "fan-controller-switch",
+              "nameAr": "مفتاح تحكم مراوح",
+              "nameEn": "Fan Controller Switch",
+              "descAr": "مفتاح للتحكم في سرعة المروحة",
+              "descEn": "Switch for controlling fan speed",
+              "price": 75,
+              "quantity": 90,
+              "material": "plastic",
+              "source": "client-file",
+              "offerPrice": 65,
+              "images": [
+                "seed/products/EW-0016-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0017",
+              "slug": "smart-wi-fi-switch",
+              "nameAr": "مفتاح ذكي Wi-Fi",
+              "nameEn": "Smart Wi-Fi Switch",
+              "descAr": "مفتاح ذكي متصل بالإنترنت",
+              "descEn": "Smart switch with Wi-Fi connectivity",
+              "price": 180,
+              "quantity": 70,
+              "material": "plastic",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0017-1.jpg"
+              ]
+            }
+          ],
+          "image": "seed/categories/switches-and-breakers.jpg"
+        },
+        {
+          "nameAr": "إضاءات",
+          "nameEn": "Lighting",
+          "slug": "lighting",
+          "products": [
+            {
+              "code": "EW-0018",
+              "slug": "led-bulb-12w",
+              "nameAr": "لمبة LED 12 وات",
+              "nameEn": "LED Bulb 12W",
+              "descAr": "لمبة موفرة للطاقة بسطوع عالي",
+              "descEn": "Energy saving bulb with high brightness",
+              "price": 15,
+              "quantity": 500,
+              "material": "plastic",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0018-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0019",
+              "slug": "led-bulb-18w",
+              "nameAr": "لمبة LED 18 وات",
+              "nameEn": "LED Bulb 18W",
+              "descAr": "لمبة بيضاء باردة",
+              "descEn": "Cool white LED bulb",
+              "price": 20,
+              "quantity": 400,
+              "material": "plastic",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0019-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0020",
+              "slug": "emergency-light",
+              "nameAr": "كشاف طوارئ",
+              "nameEn": "Emergency Light",
+              "descAr": "كشاف إنارة احتياطي للطوارئ",
+              "descEn": "Backup emergency light",
+              "price": 120,
+              "quantity": 60,
+              "material": "plastic",
+              "source": "client-file",
+              "offerPrice": 100,
+              "images": [
+                "seed/products/EW-0020-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0021",
+              "slug": "outdoor-floodlight-50w",
+              "nameAr": "كشاف خارجي 50 وات",
+              "nameEn": "Outdoor Floodlight 50W",
+              "descAr": "كشاف مقاوم للعوامل الجوية",
+              "descEn": "Weather-resistant floodlight",
+              "price": 220,
+              "quantity": 70,
+              "material": "plastic",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0021-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0022",
+              "slug": "led-spotlight",
+              "nameAr": "سبوت لايت LED",
+              "nameEn": "LED Spotlight",
+              "descAr": "سبوت لايت للإضاءة الديكورية",
+              "descEn": "LED spotlight for decoration",
+              "price": 35,
+              "quantity": 300,
+              "material": "plastic",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0022-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0023",
+              "slug": "crystal-chandelier",
+              "nameAr": "نجفة كريستال",
+              "nameEn": "Crystal Chandelier",
+              "descAr": "نجفة فاخرة للصالات",
+              "descEn": "Luxury crystal chandelier",
+              "price": 1200,
+              "quantity": 20,
+              "material": "crystal",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0023-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0024",
+              "slug": "led-strip-light",
+              "nameAr": "إضاءة مخفية شريط LED",
+              "nameEn": "LED Strip Light",
+              "descAr": "شريط إضاءة ملون للديكور",
+              "descEn": "Colorful LED strip for decoration",
+              "price": 60,
+              "quantity": 150,
+              "material": "plastic",
+              "source": "client-file",
+              "offerPrice": 50,
+              "images": [
+                "seed/products/EW-0024-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0025",
+              "slug": "solar-garden-light",
+              "nameAr": "كشاف حديقة شمسي",
+              "nameEn": "Solar Garden Light",
+              "descAr": "كشاف يعمل بالطاقة الشمسية",
+              "descEn": "Solar powered garden light",
+              "price": 90,
+              "quantity": 100,
+              "material": "plastic",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0025-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0026",
+              "slug": "rechargeable-flashlight",
+              "nameAr": "كشاف يدوي قابل للشحن",
+              "nameEn": "Rechargeable Flashlight",
+              "descAr": "كشاف يدوي قوي ببطارية قابلة للشحن",
+              "descEn": "Strong rechargeable flashlight",
+              "price": 70,
+              "quantity": 120,
+              "material": "plastic",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0026-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0027",
+              "slug": "headlamp",
+              "nameAr": "كشاف رأس",
+              "nameEn": "Headlamp",
+              "descAr": "كشاف رأس عملي للرحلات",
+              "descEn": "Practical headlamp for camping",
+              "price": 80,
+              "quantity": 90,
+              "material": "plastic",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0027-1.jpg"
+              ]
+            }
+          ],
+          "image": "seed/categories/lighting.jpg"
+        }
+      ],
+      "image": "seed/categories/electrical.jpg"
+    },
+    {
+      "nameAr": "السباكة",
+      "nameEn": "Plumbing",
+      "slug": "plumbing",
+      "haveColor": false,
+      "haveSize": false,
+      "source": "client-file",
+      "children": [
+        {
+          "nameAr": "صمامات وتوصيلات",
+          "nameEn": "Valves & Fittings",
+          "slug": "valves-and-fittings",
+          "products": [
+            {
+              "code": "EW-0028",
+              "slug": "water-valve-1-inch",
+              "nameAr": "محبس مياه 1 بوصة",
+              "nameEn": "Water Valve 1 Inch",
+              "descAr": "محبس مياه نحاس عالي الجودة",
+              "descEn": "High quality brass water valve",
+              "price": 50,
+              "quantity": 200,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": 40,
+              "images": [
+                "seed/products/EW-0028-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0029",
+              "slug": "gas-valve",
+              "nameAr": "محبس غاز",
+              "nameEn": "Gas Valve",
+              "descAr": "محبس غاز آمن ومتين",
+              "descEn": "Safe and durable gas valve",
+              "price": 70,
+              "quantity": 150,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0029-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0030",
+              "slug": "angle-valve",
+              "nameAr": "محبس زاوية",
+              "nameEn": "Angle Valve",
+              "descAr": "محبس صغير للحمامات والمطابخ",
+              "descEn": "Small valve for bathrooms and kitchens",
+              "price": 30,
+              "quantity": 300,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0030-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0031",
+              "slug": "plastic-connector-1-2-inch",
+              "nameAr": "وصلة بلاستيك 1/2 بوصة",
+              "nameEn": "Plastic Connector 1/2 Inch",
+              "descAr": "وصلة سباكة بلاستيكية",
+              "descEn": "Plastic plumbing connector",
+              "price": 15,
+              "quantity": 400,
+              "material": "plastic",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0031-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0032",
+              "slug": "brass-connector-3-4-inch",
+              "nameAr": "وصلة نحاس 3/4 بوصة",
+              "nameEn": "Brass Connector 3/4 Inch",
+              "descAr": "وصلة سباكة نحاس",
+              "descEn": "Brass plumbing connector",
+              "price": 25,
+              "quantity": 350,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": 20,
+              "images": [
+                "seed/products/EW-0032-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0033",
+              "slug": "main-valve",
+              "nameAr": "محبس رئيسي",
+              "nameEn": "Main Valve",
+              "descAr": "محبس مياه رئيسي قوي",
+              "descEn": "Strong main water valve",
+              "price": 120,
+              "quantity": 80,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0033-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0034",
+              "slug": "pvc-elbow",
+              "nameAr": "كوع PVC",
+              "nameEn": "PVC Elbow",
+              "descAr": "كوع بلاستيك لتغيير اتجاه المواسير",
+              "descEn": "PVC elbow for changing pipe direction",
+              "price": 10,
+              "quantity": 600,
+              "material": "pvc",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0034-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0035",
+              "slug": "ball-valve",
+              "nameAr": "محبس كرة",
+              "nameEn": "Ball Valve",
+              "descAr": "محبس كرة معدني متين",
+              "descEn": "Durable metal ball valve",
+              "price": 60,
+              "quantity": 140,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0035-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0036",
+              "slug": "iron-connector",
+              "nameAr": "وصلة حديد",
+              "nameEn": "Iron Connector",
+              "descAr": "وصلة سباكة حديدية",
+              "descEn": "Iron plumbing connector",
+              "price": 20,
+              "quantity": 300,
+              "material": "iron",
+              "source": "client-file",
+              "offerPrice": 15,
+              "images": [
+                "seed/products/EW-0036-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0037",
+              "slug": "automatic-control-valve",
+              "nameAr": "محبس تحكم أوتوماتيكي",
+              "nameEn": "Automatic Control Valve",
+              "descAr": "محبس تحكم أوتوماتيكي ذكي",
+              "descEn": "Smart automatic control valve",
+              "price": 250,
+              "quantity": 40,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0037-1.jpg"
+              ]
+            }
+          ],
+          "image": "seed/categories/valves-and-fittings.jpg"
+        },
+        {
+          "nameAr": "مواسير",
+          "nameEn": "Pipes",
+          "slug": "pipes",
+          "products": [
+            {
+              "code": "EW-0038",
+              "slug": "pvc-pipe-1-inch",
+              "nameAr": "ماسورة PVC 1 بوصة",
+              "nameEn": "PVC Pipe 1 Inch",
+              "descAr": "ماسورة بلاستيكية قوية",
+              "descEn": "Strong PVC pipe",
+              "price": 20,
+              "quantity": 500,
+              "material": "pvc",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0038-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0039",
+              "slug": "pvc-pipe-2-inch",
+              "nameAr": "ماسورة PVC 2 بوصة",
+              "nameEn": "PVC Pipe 2 Inch",
+              "descAr": "ماسورة بلاستيكية متوسطة الحجم",
+              "descEn": "Medium size PVC pipe",
+              "price": 30,
+              "quantity": 400,
+              "material": "pvc",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0039-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0040",
+              "slug": "iron-pipe-1-inch",
+              "nameAr": "ماسورة حديد 1 بوصة",
+              "nameEn": "Iron Pipe 1 Inch",
+              "descAr": "ماسورة حديدية قوية",
+              "descEn": "Strong iron pipe",
+              "price": 70,
+              "quantity": 200,
+              "material": "iron",
+              "source": "client-file",
+              "offerPrice": 60,
+              "images": [
+                "seed/products/EW-0040-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0041",
+              "slug": "iron-pipe-2-inch",
+              "nameAr": "ماسورة حديد 2 بوصة",
+              "nameEn": "Iron Pipe 2 Inch",
+              "descAr": "ماسورة حديدية كبيرة",
+              "descEn": "Large iron pipe",
+              "price": 120,
+              "quantity": 150,
+              "material": "iron",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0041-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0042",
+              "slug": "copper-pipe-1-2-inch",
+              "nameAr": "ماسورة نحاس 1/2 بوصة",
+              "nameEn": "Copper Pipe 1/2 Inch",
+              "descAr": "ماسورة نحاس مقاومة للتآكل",
+              "descEn": "Corrosion-resistant copper pipe",
+              "price": 90,
+              "quantity": 180,
+              "material": "copper",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0042-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0043",
+              "slug": "copper-pipe-1-inch",
+              "nameAr": "ماسورة نحاس 1 بوصة",
+              "nameEn": "Copper Pipe 1 Inch",
+              "descAr": "ماسورة نحاس عالية الجودة",
+              "descEn": "High quality copper pipe",
+              "price": 150,
+              "quantity": 120,
+              "material": "copper",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0043-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0044",
+              "slug": "drain-pipe-4-inch",
+              "nameAr": "ماسورة صرف 4 بوصة",
+              "nameEn": "Drain Pipe 4 Inch",
+              "descAr": "ماسورة بلاستيكية لصرف المياه",
+              "descEn": "Plastic drain pipe",
+              "price": 100,
+              "quantity": 100,
+              "material": "pvc",
+              "source": "client-file",
+              "offerPrice": 90,
+              "images": [
+                "seed/products/EW-0044-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0045",
+              "slug": "drain-pipe-6-inch",
+              "nameAr": "ماسورة صرف 6 بوصة",
+              "nameEn": "Drain Pipe 6 Inch",
+              "descAr": "ماسورة صرف كبيرة",
+              "descEn": "Large drain pipe",
+              "price": 180,
+              "quantity": 70,
+              "material": "pvc",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0045-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0046",
+              "slug": "ppr-pipe-25mm",
+              "nameAr": "ماسورة PPR 25 مم",
+              "nameEn": "PPR Pipe 25mm",
+              "descAr": "ماسورة بلاستيك للمياه الساخنة والباردة",
+              "descEn": "PPR pipe for hot and cold water",
+              "price": 60,
+              "quantity": 300,
+              "material": "ppr",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0046-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0047",
+              "slug": "ppr-pipe-32mm",
+              "nameAr": "ماسورة PPR 32 مم",
+              "nameEn": "PPR Pipe 32mm",
+              "descAr": "ماسورة بلاستيك عالية التحمل",
+              "descEn": "Durable PPR pipe",
+              "price": 90,
+              "quantity": 250,
+              "material": "ppr",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0047-1.jpg"
+              ]
+            }
+          ],
+          "image": "seed/categories/pipes.jpg"
+        }
+      ],
+      "image": "seed/categories/plumbing.jpg"
+    },
+    {
+      "nameAr": "الخلاطات",
+      "nameEn": "Mixers",
+      "slug": "mixers",
+      "haveColor": false,
+      "haveSize": false,
+      "source": "client-file",
+      "children": [
+        {
+          "nameAr": "خلاطات مغاسل",
+          "nameEn": "Basin Mixers",
+          "slug": "basin-mixers",
+          "products": [
+            {
+              "code": "EW-0048",
+              "slug": "chrome-basin-mixer",
+              "nameAr": "خلاط مغسلة كروم",
+              "nameEn": "Chrome Basin Mixer",
+              "descAr": "خلاط مغسلة أنيق مطلي بالكروم",
+              "descEn": "Elegant chrome plated basin mixer",
+              "price": 220,
+              "quantity": 100,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": 200,
+              "images": [
+                "seed/products/EW-0048-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0049",
+              "slug": "stainless-steel-basin-mixer",
+              "nameAr": "خلاط مغسلة ستانلس",
+              "nameEn": "Stainless Steel Basin Mixer",
+              "descAr": "خلاط مغسلة متين من الستانلس",
+              "descEn": "Durable stainless steel basin mixer",
+              "price": 250,
+              "quantity": 90,
+              "material": "stainless",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0049-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0050",
+              "slug": "gold-basin-mixer",
+              "nameAr": "خلاط مغسلة ذهبي",
+              "nameEn": "Gold Basin Mixer",
+              "descAr": "خلاط مغسلة فاخر مطلي بالذهب",
+              "descEn": "Luxury gold plated basin mixer",
+              "price": 500,
+              "quantity": 40,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0050-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0051",
+              "slug": "black-basin-mixer",
+              "nameAr": "خلاط مغسلة أسود",
+              "nameEn": "Black Basin Mixer",
+              "descAr": "خلاط مغسلة عصري باللون الأسود",
+              "descEn": "Modern black basin mixer",
+              "price": 300,
+              "quantity": 70,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0051-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0052",
+              "slug": "wall-mounted-basin-mixer",
+              "nameAr": "خلاط مغسلة جداري",
+              "nameEn": "Wall Mounted Basin Mixer",
+              "descAr": "خلاط جداري للمغاسل",
+              "descEn": "Wall mounted basin mixer",
+              "price": 280,
+              "quantity": 60,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": 250,
+              "images": [
+                "seed/products/EW-0052-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0053",
+              "slug": "sensor-basin-mixer",
+              "nameAr": "خلاط مغسلة بمستشعر",
+              "nameEn": "Sensor Basin Mixer",
+              "descAr": "خلاط مغسلة أوتوماتيكي بمستشعر",
+              "descEn": "Automatic sensor basin mixer",
+              "price": 600,
+              "quantity": 30,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0053-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0054",
+              "slug": "economy-basin-mixer",
+              "nameAr": "خلاط مغسلة اقتصادي",
+              "nameEn": "Economy Basin Mixer",
+              "descAr": "خلاط مغسلة عملي واقتصادي",
+              "descEn": "Practical and economic basin mixer",
+              "price": 150,
+              "quantity": 150,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0054-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0055",
+              "slug": "antique-basin-mixer",
+              "nameAr": "خلاط مغسلة عتيق",
+              "nameEn": "Antique Basin Mixer",
+              "descAr": "خلاط مغسلة بطابع كلاسيكي",
+              "descEn": "Classic antique style basin mixer",
+              "price": 400,
+              "quantity": 50,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0055-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0056",
+              "slug": "square-basin-mixer",
+              "nameAr": "خلاط مغسلة مربع",
+              "nameEn": "Square Basin Mixer",
+              "descAr": "خلاط مغسلة بتصميم مربع",
+              "descEn": "Square design basin mixer",
+              "price": 270,
+              "quantity": 80,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": 240,
+              "images": [
+                "seed/products/EW-0056-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0057",
+              "slug": "brass-basin-mixer",
+              "nameAr": "خلاط مغسلة نحاس",
+              "nameEn": "Brass Basin Mixer",
+              "descAr": "خلاط مغسلة نحاس متين",
+              "descEn": "Durable brass basin mixer",
+              "price": 320,
+              "quantity": 60,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0057-1.jpg"
+              ]
+            }
+          ],
+          "image": "seed/categories/basin-mixers.jpg"
+        },
+        {
+          "nameAr": "خلاطات دش",
+          "nameEn": "Shower Mixers",
+          "slug": "shower-mixers",
+          "products": [
+            {
+              "code": "EW-0058",
+              "slug": "chrome-shower-mixer",
+              "nameAr": "خلاط دش كروم",
+              "nameEn": "Chrome Shower Mixer",
+              "descAr": "خلاط دش مطلي بالكروم",
+              "descEn": "Chrome plated shower mixer",
+              "price": 350,
+              "quantity": 90,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0058-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0059",
+              "slug": "stainless-steel-shower-mixer",
+              "nameAr": "خلاط دش ستانلس",
+              "nameEn": "Stainless Steel Shower Mixer",
+              "descAr": "خلاط دش من الستانلس",
+              "descEn": "Stainless steel shower mixer",
+              "price": 400,
+              "quantity": 80,
+              "material": "stainless",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0059-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0060",
+              "slug": "gold-shower-mixer",
+              "nameAr": "خلاط دش ذهبي",
+              "nameEn": "Gold Shower Mixer",
+              "descAr": "خلاط دش فاخر مطلي بالذهب",
+              "descEn": "Luxury gold plated shower mixer",
+              "price": 700,
+              "quantity": 30,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": 650,
+              "images": [
+                "seed/products/EW-0060-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0061",
+              "slug": "black-shower-mixer",
+              "nameAr": "خلاط دش أسود",
+              "nameEn": "Black Shower Mixer",
+              "descAr": "خلاط دش عصري باللون الأسود",
+              "descEn": "Modern black shower mixer",
+              "price": 450,
+              "quantity": 50,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0061-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0062",
+              "slug": "wall-mounted-shower-mixer",
+              "nameAr": "خلاط دش جداري",
+              "nameEn": "Wall Mounted Shower Mixer",
+              "descAr": "خلاط دش جداري",
+              "descEn": "Wall mounted shower mixer",
+              "price": 380,
+              "quantity": 70,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0062-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0063",
+              "slug": "sensor-shower-mixer",
+              "nameAr": "خلاط دش بمستشعر",
+              "nameEn": "Sensor Shower Mixer",
+              "descAr": "خلاط دش أوتوماتيكي بمستشعر",
+              "descEn": "Automatic sensor shower mixer",
+              "price": 800,
+              "quantity": 20,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0063-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0064",
+              "slug": "economy-shower-mixer",
+              "nameAr": "خلاط دش اقتصادي",
+              "nameEn": "Economy Shower Mixer",
+              "descAr": "خلاط دش عملي واقتصادي",
+              "descEn": "Practical and economic shower mixer",
+              "price": 280,
+              "quantity": 100,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": 250,
+              "images": [
+                "seed/products/EW-0064-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0065",
+              "slug": "antique-shower-mixer",
+              "nameAr": "خلاط دش عتيق",
+              "nameEn": "Antique Shower Mixer",
+              "descAr": "خلاط دش بطابع كلاسيكي",
+              "descEn": "Classic antique shower mixer",
+              "price": 600,
+              "quantity": 40,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0065-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0066",
+              "slug": "square-shower-mixer",
+              "nameAr": "خلاط دش مربع",
+              "nameEn": "Square Shower Mixer",
+              "descAr": "خلاط دش بتصميم مربع",
+              "descEn": "Square design shower mixer",
+              "price": 500,
+              "quantity": 35,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0066-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0067",
+              "slug": "brass-shower-mixer",
+              "nameAr": "خلاط دش نحاس",
+              "nameEn": "Brass Shower Mixer",
+              "descAr": "خلاط دش نحاس متين",
+              "descEn": "Durable brass shower mixer",
+              "price": 550,
+              "quantity": 30,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0067-1.jpg"
+              ]
+            }
+          ],
+          "image": "seed/categories/shower-mixers.jpg"
+        },
+        {
+          "nameAr": "خلاطات بانيو",
+          "nameEn": "Bathtub Mixers",
+          "slug": "bathtub-mixers",
+          "products": [
+            {
+              "code": "EW-0068",
+              "slug": "chrome-bathtub-mixer",
+              "nameAr": "خلاط بانيو كروم",
+              "nameEn": "Chrome Bathtub Mixer",
+              "descAr": "خلاط بانيو أنيق مطلي بالكروم",
+              "descEn": "Elegant chrome plated bathtub mixer",
+              "price": 400,
+              "quantity": 80,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": 370,
+              "images": [
+                "seed/products/EW-0068-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0069",
+              "slug": "stainless-steel-bathtub-mixer",
+              "nameAr": "خلاط بانيو ستانلس",
+              "nameEn": "Stainless Steel Bathtub Mixer",
+              "descAr": "خلاط بانيو متين من الستانلس",
+              "descEn": "Durable stainless steel bathtub mixer",
+              "price": 450,
+              "quantity": 70,
+              "material": "stainless",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0069-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0070",
+              "slug": "gold-bathtub-mixer",
+              "nameAr": "خلاط بانيو ذهبي",
+              "nameEn": "Gold Bathtub Mixer",
+              "descAr": "خلاط بانيو فاخر مطلي بالذهب",
+              "descEn": "Luxury gold plated bathtub mixer",
+              "price": 800,
+              "quantity": 25,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0070-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0071",
+              "slug": "black-bathtub-mixer",
+              "nameAr": "خلاط بانيو أسود",
+              "nameEn": "Black Bathtub Mixer",
+              "descAr": "خلاط بانيو عصري باللون الأسود",
+              "descEn": "Modern black bathtub mixer",
+              "price": 500,
+              "quantity": 40,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0071-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0072",
+              "slug": "wall-mounted-bathtub-mixer",
+              "nameAr": "خلاط بانيو جداري",
+              "nameEn": "Wall Mounted Bathtub Mixer",
+              "descAr": "خلاط بانيو جداري",
+              "descEn": "Wall mounted bathtub mixer",
+              "price": 420,
+              "quantity": 60,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": 390,
+              "images": [
+                "seed/products/EW-0072-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0073",
+              "slug": "sensor-bathtub-mixer",
+              "nameAr": "خلاط بانيو بمستشعر",
+              "nameEn": "Sensor Bathtub Mixer",
+              "descAr": "خلاط بانيو أوتوماتيكي بمستشعر",
+              "descEn": "Automatic sensor bathtub mixer",
+              "price": 900,
+              "quantity": 20,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0073-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0074",
+              "slug": "economy-bathtub-mixer",
+              "nameAr": "خلاط بانيو اقتصادي",
+              "nameEn": "Economy Bathtub Mixer",
+              "descAr": "خلاط بانيو عملي واقتصادي",
+              "descEn": "Practical and economic bathtub mixer",
+              "price": 300,
+              "quantity": 90,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0074-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0075",
+              "slug": "antique-bathtub-mixer",
+              "nameAr": "خلاط بانيو عتيق",
+              "nameEn": "Antique Bathtub Mixer",
+              "descAr": "خلاط بانيو بطابع كلاسيكي",
+              "descEn": "Classic antique style bathtub mixer",
+              "price": 700,
+              "quantity": 30,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0075-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0076",
+              "slug": "square-bathtub-mixer",
+              "nameAr": "خلاط بانيو مربع",
+              "nameEn": "Square Bathtub Mixer",
+              "descAr": "خلاط بانيو بتصميم مربع",
+              "descEn": "Square design bathtub mixer",
+              "price": 600,
+              "quantity": 35,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": 560,
+              "images": [
+                "seed/products/EW-0076-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0077",
+              "slug": "brass-bathtub-mixer",
+              "nameAr": "خلاط بانيو نحاس",
+              "nameEn": "Brass Bathtub Mixer",
+              "descAr": "خلاط بانيو نحاس متين",
+              "descEn": "Durable brass bathtub mixer",
+              "price": 650,
+              "quantity": 30,
+              "material": "brass",
+              "source": "client-file",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0077-1.jpg"
+              ]
+            }
+          ],
+          "image": "seed/categories/bathtub-mixers.jpg"
+        }
+      ],
+      "image": "seed/categories/mixers.jpg"
+    },
+    {
+      "nameAr": "الدهانات",
+      "nameEn": "Paints",
+      "slug": "paints",
+      "haveColor": true,
+      "haveSize": true,
+      "source": "proposed",
+      "children": [
+        {
+          "nameAr": "دهانات داخلية وخارجية",
+          "nameEn": "Interior & Exterior Paints",
+          "slug": "interior-and-exterior-paints",
+          "products": [
+            {
+              "code": "EW-0078",
+              "slug": "matte-interior-paint",
+              "nameAr": "دهان داخلي مطفي",
+              "nameEn": "Matte Interior Paint",
+              "descAr": "دهان مائي مطفي للجدران الداخلية",
+              "descEn": "Water-based matte paint for interior walls",
+              "price": 65,
+              "quantity": 120,
+              "material": "water",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0078-1.jpg"
+              ],
+              "variants": [
+                {
+                  "size": "4L",
+                  "color": "white",
+                  "price": 65,
+                  "offerPrice": null,
+                  "quantity": 120
+                },
+                {
+                  "size": "18L",
+                  "color": "white",
+                  "price": 260,
+                  "offerPrice": null,
+                  "quantity": 60
+                }
+              ]
+            },
+            {
+              "code": "EW-0079",
+              "slug": "semi-gloss-interior-paint",
+              "nameAr": "دهان داخلي نصف لامع",
+              "nameEn": "Semi-Gloss Interior Paint",
+              "descAr": "دهان نصف لامع سهل التنظيف",
+              "descEn": "Easy-to-clean semi-gloss paint",
+              "price": 80,
+              "quantity": 100,
+              "material": "water",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0079-1.jpg"
+              ],
+              "variants": [
+                {
+                  "size": "4L",
+                  "color": "white",
+                  "price": 80,
+                  "offerPrice": null,
+                  "quantity": 100
+                },
+                {
+                  "size": "18L",
+                  "color": "white",
+                  "price": 320,
+                  "offerPrice": null,
+                  "quantity": 50
+                }
+              ]
+            },
+            {
+              "code": "EW-0080",
+              "slug": "kitchen-and-bathroom-paint",
+              "nameAr": "دهان مطابخ وحمامات",
+              "nameEn": "Kitchen & Bathroom Paint",
+              "descAr": "دهان مقاوم للرطوبة والعفن",
+              "descEn": "Moisture and mould resistant paint",
+              "price": 95,
+              "quantity": 80,
+              "material": "water",
+              "source": "proposed",
+              "offerPrice": 86,
+              "images": [
+                "seed/products/EW-0080-1.jpg"
+              ],
+              "variants": [
+                {
+                  "size": "4L",
+                  "color": "white",
+                  "price": 95,
+                  "offerPrice": 86,
+                  "quantity": 80
+                },
+                {
+                  "size": "18L",
+                  "color": "white",
+                  "price": 380,
+                  "offerPrice": 344,
+                  "quantity": 40
+                }
+              ]
+            },
+            {
+              "code": "EW-0081",
+              "slug": "weatherproof-exterior-paint",
+              "nameAr": "دهان خارجي مقاوم للعوامل الجوية",
+              "nameEn": "Weatherproof Exterior Paint",
+              "descAr": "دهان للواجهات يتحمل الشمس والأمطار",
+              "descEn": "Facade paint resistant to sun and rain",
+              "price": 110,
+              "quantity": 90,
+              "material": "water",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0081-1.jpg"
+              ],
+              "variants": [
+                {
+                  "size": "4L",
+                  "color": "white",
+                  "price": 110,
+                  "offerPrice": null,
+                  "quantity": 90
+                },
+                {
+                  "size": "18L",
+                  "color": "white",
+                  "price": 440,
+                  "offerPrice": null,
+                  "quantity": 45
+                }
+              ]
+            },
+            {
+              "code": "EW-0082",
+              "slug": "oil-paint-for-wood-and-metal",
+              "nameAr": "دهان زيتي للأخشاب والمعادن",
+              "nameEn": "Oil Paint for Wood & Metal",
+              "descAr": "دهان زيتي لامع للأبواب والحديد",
+              "descEn": "Glossy oil paint for doors and iron",
+              "price": 75,
+              "quantity": 110,
+              "material": "oil",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0082-1.jpg"
+              ],
+              "variants": [
+                {
+                  "size": "4L",
+                  "color": "white",
+                  "price": 75,
+                  "offerPrice": null,
+                  "quantity": 110
+                },
+                {
+                  "size": "18L",
+                  "color": "white",
+                  "price": 300,
+                  "offerPrice": null,
+                  "quantity": 55
+                }
+              ]
+            },
+            {
+              "code": "EW-0083",
+              "slug": "velvet-effect-decorative-paint",
+              "nameAr": "دهان ديكوري بتأثير مخملي",
+              "nameEn": "Velvet Effect Decorative Paint",
+              "descAr": "دهان ديكوري بملمس مخملي للمجالس",
+              "descEn": "Decorative velvet finish for living rooms",
+              "price": 140,
+              "quantity": 50,
+              "material": "water",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0083-1.jpg"
+              ],
+              "variants": [
+                {
+                  "size": "4L",
+                  "color": "white",
+                  "price": 140,
+                  "offerPrice": null,
+                  "quantity": 50
+                },
+                {
+                  "size": "18L",
+                  "color": "white",
+                  "price": 560,
+                  "offerPrice": null,
+                  "quantity": 25
+                }
+              ]
+            }
+          ],
+          "image": "seed/categories/interior-and-exterior-paints.jpg"
+        },
+        {
+          "nameAr": "معاجين وأساسات",
+          "nameEn": "Putty & Primers",
+          "slug": "putty-and-primers",
+          "products": [
+            {
+              "code": "EW-0084",
+              "slug": "interior-wall-putty-20kg",
+              "nameAr": "معجون جدران داخلي 20 كجم",
+              "nameEn": "Interior Wall Putty 20kg",
+              "descAr": "معجون لتسوية الجدران قبل الدهان",
+              "descEn": "Putty for levelling walls before painting",
+              "price": 45,
+              "quantity": 200,
+              "material": "water",
+              "source": "proposed",
+              "offerPrice": 40,
+              "images": [
+                "seed/products/EW-0084-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0085",
+              "slug": "exterior-wall-putty-20kg",
+              "nameAr": "معجون خارجي 20 كجم",
+              "nameEn": "Exterior Wall Putty 20kg",
+              "descAr": "معجون مقاوم للرطوبة للواجهات",
+              "descEn": "Moisture resistant putty for facades",
+              "price": 55,
+              "quantity": 150,
+              "material": "cement",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0085-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0086",
+              "slug": "water-based-wall-primer-18l",
+              "nameAr": "أساس مائي للجدران 18 لتر",
+              "nameEn": "Water-Based Wall Primer 18L",
+              "descAr": "أساس يحسن التصاق الدهان",
+              "descEn": "Primer that improves paint adhesion",
+              "price": 120,
+              "quantity": 80,
+              "material": "water",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0086-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0087",
+              "slug": "anti-rust-primer-4l",
+              "nameAr": "أساس مانع للصدأ 4 لتر",
+              "nameEn": "Anti-Rust Primer 4L",
+              "descAr": "أساس يحمي الحديد من الصدأ",
+              "descEn": "Primer protecting iron from rust",
+              "price": 70,
+              "quantity": 90,
+              "material": "oil",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0087-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0088",
+              "slug": "paint-roller-set",
+              "nameAr": "طقم رولة دهان",
+              "nameEn": "Paint Roller Set",
+              "descAr": "رولة مع صينية ومقبض",
+              "descEn": "Roller with tray and handle",
+              "price": 30,
+              "quantity": 250,
+              "material": "plastic",
+              "source": "proposed",
+              "offerPrice": 27,
+              "images": [
+                "seed/products/EW-0088-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0089",
+              "slug": "paint-brush-set-5-pcs",
+              "nameAr": "طقم فرش دهان 5 قطع",
+              "nameEn": "Paint Brush Set 5 pcs",
+              "descAr": "فرش بمقاسات متعددة",
+              "descEn": "Brushes in assorted sizes",
+              "price": 25,
+              "quantity": 300,
+              "material": "wood",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0089-1.jpg"
+              ]
+            }
+          ],
+          "image": "seed/categories/putty-and-primers.jpg"
+        }
+      ],
+      "image": "seed/categories/paints.jpg"
+    },
+    {
+      "nameAr": "السيراميك والبورسلان",
+      "nameEn": "Ceramic & Porcelain",
+      "slug": "tiles",
+      "haveColor": false,
+      "haveSize": false,
+      "source": "proposed",
+      "children": [
+        {
+          "nameAr": "أرضيات",
+          "nameEn": "Floor Tiles",
+          "slug": "floor-tiles",
+          "products": [
+            {
+              "code": "EW-0090",
+              "slug": "marble-look-porcelain-60x60",
+              "nameAr": "بورسلان أرضيات رخامي 60×60",
+              "nameEn": "Marble Look Porcelain 60x60",
+              "descAr": "السعر للمتر المربع، مظهر رخامي لامع",
+              "descEn": "Price per square metre, glossy marble look",
+              "price": 75,
+              "quantity": 600,
+              "material": "porcelain",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0090-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0091",
+              "slug": "matte-grey-porcelain-60x60",
+              "nameAr": "بورسلان أرضيات رمادي مطفي 60×60",
+              "nameEn": "Matte Grey Porcelain 60x60",
+              "descAr": "السعر للمتر المربع، سطح مطفي",
+              "descEn": "Price per square metre, matte surface",
+              "price": 68,
+              "quantity": 500,
+              "material": "porcelain",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0091-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0092",
+              "slug": "wood-look-porcelain-20x120",
+              "nameAr": "بورسلان خشبي 20×120",
+              "nameEn": "Wood Look Porcelain 20x120",
+              "descAr": "السعر للمتر المربع، مظهر خشبي طبيعي",
+              "descEn": "Price per square metre, natural wood look",
+              "price": 90,
+              "quantity": 350,
+              "material": "porcelain",
+              "source": "proposed",
+              "offerPrice": 81,
+              "images": [
+                "seed/products/EW-0092-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0093",
+              "slug": "large-porcelain-120x60",
+              "nameAr": "بورسلان كبير 120×60",
+              "nameEn": "Large Porcelain 120x60",
+              "descAr": "السعر للمتر المربع، للمساحات الواسعة",
+              "descEn": "Price per square metre, for large spaces",
+              "price": 115,
+              "quantity": 300,
+              "material": "porcelain",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0093-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0094",
+              "slug": "ceramic-floor-tile-40x40",
+              "nameAr": "سيراميك أرضيات 40×40",
+              "nameEn": "Ceramic Floor Tile 40x40",
+              "descAr": "السعر للمتر المربع، اقتصادي ومتين",
+              "descEn": "Price per square metre, economic and durable",
+              "price": 35,
+              "quantity": 700,
+              "material": "ceramic",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0094-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0095",
+              "slug": "anti-slip-outdoor-porcelain",
+              "nameAr": "بورسلان خارجي مانع للانزلاق",
+              "nameEn": "Anti-Slip Outdoor Porcelain",
+              "descAr": "السعر للمتر المربع، للأحواش والمداخل",
+              "descEn": "Price per square metre, for yards and entrances",
+              "price": 85,
+              "quantity": 400,
+              "material": "porcelain",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0095-1.jpg"
+              ]
+            }
+          ],
+          "image": "seed/categories/floor-tiles.jpg"
+        },
+        {
+          "nameAr": "جدران",
+          "nameEn": "Wall Tiles",
+          "slug": "wall-tiles",
+          "products": [
+            {
+              "code": "EW-0096",
+              "slug": "white-wall-tile-30x60",
+              "nameAr": "سيراميك جدران أبيض 30×60",
+              "nameEn": "White Wall Tile 30x60",
+              "descAr": "السعر للمتر المربع، أبيض لامع",
+              "descEn": "Price per square metre, glossy white",
+              "price": 40,
+              "quantity": 600,
+              "material": "ceramic",
+              "source": "proposed",
+              "offerPrice": 36,
+              "images": [
+                "seed/products/EW-0096-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0097",
+              "slug": "beige-wall-tile-30x60",
+              "nameAr": "سيراميك جدران بيج 30×60",
+              "nameEn": "Beige Wall Tile 30x60",
+              "descAr": "السعر للمتر المربع، لون بيج هادئ",
+              "descEn": "Price per square metre, soft beige",
+              "price": 42,
+              "quantity": 500,
+              "material": "ceramic",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0097-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0098",
+              "slug": "patterned-kitchen-tile",
+              "nameAr": "سيراميك مطابخ مزخرف",
+              "nameEn": "Patterned Kitchen Tile",
+              "descAr": "السعر للمتر المربع، نقشة للمطابخ",
+              "descEn": "Price per square metre, kitchen pattern",
+              "price": 55,
+              "quantity": 300,
+              "material": "ceramic",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0098-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0099",
+              "slug": "subway-tile-10x20",
+              "nameAr": "سيراميك مترو 10×20",
+              "nameEn": "Subway Tile 10x20",
+              "descAr": "السعر للمتر المربع، طابع عصري",
+              "descEn": "Price per square metre, modern style",
+              "price": 60,
+              "quantity": 250,
+              "material": "ceramic",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0099-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0100",
+              "slug": "glass-bathroom-mosaic",
+              "nameAr": "فسيفساء زجاجية للحمامات",
+              "nameEn": "Glass Bathroom Mosaic",
+              "descAr": "السعر للمتر المربع، للديكور",
+              "descEn": "Price per square metre, decorative",
+              "price": 130,
+              "quantity": 120,
+              "material": "glass",
+              "source": "proposed",
+              "offerPrice": 117,
+              "images": [
+                "seed/products/EW-0100-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0101",
+              "slug": "stone-cladding-tile",
+              "nameAr": "بديل حجر للواجهات",
+              "nameEn": "Stone Cladding Tile",
+              "descAr": "السعر للمتر المربع، مظهر حجر طبيعي",
+              "descEn": "Price per square metre, natural stone look",
+              "price": 80,
+              "quantity": 200,
+              "material": "ceramic",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0101-1.jpg"
+              ]
+            }
+          ],
+          "image": "seed/categories/wall-tiles.jpg"
+        },
+        {
+          "nameAr": "لاصق وترويبة",
+          "nameEn": "Adhesives & Grout",
+          "slug": "adhesives-and-grout",
+          "products": [
+            {
+              "code": "EW-0102",
+              "slug": "ceramic-tile-adhesive-20kg",
+              "nameAr": "لاصق سيراميك 20 كجم",
+              "nameEn": "Ceramic Tile Adhesive 20kg",
+              "descAr": "لاصق أسمنتي للسيراميك",
+              "descEn": "Cement adhesive for ceramic tiles",
+              "price": 22,
+              "quantity": 500,
+              "material": "cement",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0102-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0103",
+              "slug": "flexible-porcelain-adhesive-20kg",
+              "nameAr": "لاصق بورسلان مرن 20 كجم",
+              "nameEn": "Flexible Porcelain Adhesive 20kg",
+              "descAr": "لاصق عالي الالتصاق للبورسلان",
+              "descEn": "High bond adhesive for porcelain",
+              "price": 38,
+              "quantity": 350,
+              "material": "cement",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0103-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0104",
+              "slug": "white-cement-grout-5kg",
+              "nameAr": "ترويبة أسمنتية بيضاء 5 كجم",
+              "nameEn": "White Cement Grout 5kg",
+              "descAr": "ترويبة لفواصل البلاط",
+              "descEn": "Grout for tile joints",
+              "price": 18,
+              "quantity": 400,
+              "material": "cement",
+              "source": "proposed",
+              "offerPrice": 16,
+              "images": [
+                "seed/products/EW-0104-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0105",
+              "slug": "epoxy-grout-5kg",
+              "nameAr": "ترويبة إيبوكسي 5 كجم",
+              "nameEn": "Epoxy Grout 5kg",
+              "descAr": "ترويبة مقاومة للماء والبقع",
+              "descEn": "Water and stain resistant grout",
+              "price": 95,
+              "quantity": 100,
+              "material": "epoxy",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0105-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0106",
+              "slug": "tile-spacers-2mm",
+              "nameAr": "فواصل بلاط 2 مم",
+              "nameEn": "Tile Spacers 2mm",
+              "descAr": "عبوة فواصل لضبط المسافات",
+              "descEn": "Pack of spacers for even joints",
+              "price": 8,
+              "quantity": 600,
+              "material": "plastic",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0106-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0107",
+              "slug": "aluminum-tile-trim",
+              "nameAr": "زوايا ألومنيوم للسيراميك",
+              "nameEn": "Aluminum Tile Trim",
+              "descAr": "زاوية حماية وتشطيب بطول 2.5 متر",
+              "descEn": "Protective finishing trim, 2.5 m",
+              "price": 20,
+              "quantity": 300,
+              "material": "aluminum",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0107-1.jpg"
+              ]
+            }
+          ],
+          "image": "seed/categories/adhesives-and-grout.jpg"
+        }
+      ],
+      "image": "seed/categories/tiles.jpg"
+    },
+    {
+      "nameAr": "الأدوات الصحية",
+      "nameEn": "Sanitary Ware",
+      "slug": "sanitary",
+      "haveColor": false,
+      "haveSize": false,
+      "source": "proposed",
+      "children": [
+        {
+          "nameAr": "مغاسل ومراحيض",
+          "nameEn": "Basins & Toilets",
+          "slug": "basins-and-toilets",
+          "products": [
+            {
+              "code": "EW-0108",
+              "slug": "white-wall-hung-basin",
+              "nameAr": "مغسلة معلقة بيضاء",
+              "nameEn": "White Wall-Hung Basin",
+              "descAr": "مغسلة خزف تثبت على الجدار",
+              "descEn": "Wall mounted ceramic basin",
+              "price": 180,
+              "quantity": 60,
+              "material": "vitreous",
+              "source": "proposed",
+              "offerPrice": 162,
+              "images": [
+                "seed/products/EW-0108-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0109",
+              "slug": "countertop-basin",
+              "nameAr": "مغسلة فوق الرخام",
+              "nameEn": "Countertop Basin",
+              "descAr": "مغسلة دائرية عصرية",
+              "descEn": "Modern round countertop basin",
+              "price": 250,
+              "quantity": 50,
+              "material": "vitreous",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0109-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0110",
+              "slug": "pedestal-basin",
+              "nameAr": "مغسلة بعمود",
+              "nameEn": "Pedestal Basin",
+              "descAr": "مغسلة كلاسيكية بقاعدة",
+              "descEn": "Classic basin with pedestal",
+              "price": 220,
+              "quantity": 40,
+              "material": "vitreous",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0110-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0111",
+              "slug": "floor-standing-toilet",
+              "nameAr": "مرحاض أرضي بصندوق",
+              "nameEn": "Floor Standing Toilet",
+              "descAr": "مرحاض بصندوق طرد مزدوج",
+              "descEn": "Toilet with dual flush cistern",
+              "price": 450,
+              "quantity": 45,
+              "material": "vitreous",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0111-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0112",
+              "slug": "wall-hung-toilet",
+              "nameAr": "مرحاض معلق",
+              "nameEn": "Wall-Hung Toilet",
+              "descAr": "مرحاض معلق بتصميم موفر للمساحة",
+              "descEn": "Space saving wall mounted toilet",
+              "price": 700,
+              "quantity": 25,
+              "material": "vitreous",
+              "source": "proposed",
+              "offerPrice": 630,
+              "images": [
+                "seed/products/EW-0112-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0113",
+              "slug": "acrylic-bathtub-170cm",
+              "nameAr": "حوض استحمام أكريليك 170 سم",
+              "nameEn": "Acrylic Bathtub 170cm",
+              "descAr": "بانيو أكريليك متين",
+              "descEn": "Durable acrylic bathtub",
+              "price": 900,
+              "quantity": 15,
+              "material": "plastic",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0113-1.jpg"
+              ]
+            }
+          ],
+          "image": "seed/categories/basins-and-toilets.jpg"
+        },
+        {
+          "nameAr": "إكسسوارات الحمام",
+          "nameEn": "Bathroom Accessories",
+          "slug": "bathroom-accessories",
+          "products": [
+            {
+              "code": "EW-0114",
+              "slug": "led-bathroom-mirror",
+              "nameAr": "مرآة حمام بإضاءة LED",
+              "nameEn": "LED Bathroom Mirror",
+              "descAr": "مرآة بإضاءة مدمجة ومفتاح لمس",
+              "descEn": "Mirror with built-in light and touch switch",
+              "price": 260,
+              "quantity": 40,
+              "material": "glass",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0114-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0115",
+              "slug": "stainless-towel-rail",
+              "nameAr": "علاقة مناشف ستانلس",
+              "nameEn": "Stainless Towel Rail",
+              "descAr": "علاقة مناشف مقاومة للصدأ",
+              "descEn": "Rust resistant towel rail",
+              "price": 60,
+              "quantity": 150,
+              "material": "stainless",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0115-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0116",
+              "slug": "toilet-paper-holder",
+              "nameAr": "حامل ورق حمام",
+              "nameEn": "Toilet Paper Holder",
+              "descAr": "حامل معدني بغطاء",
+              "descEn": "Metal holder with cover",
+              "price": 35,
+              "quantity": 200,
+              "material": "stainless",
+              "source": "proposed",
+              "offerPrice": 32,
+              "images": [
+                "seed/products/EW-0116-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0117",
+              "slug": "glass-bathroom-shelf",
+              "nameAr": "رف زجاجي للحمام",
+              "nameEn": "Glass Bathroom Shelf",
+              "descAr": "رف زجاج مقوى",
+              "descEn": "Tempered glass shelf",
+              "price": 55,
+              "quantity": 120,
+              "material": "glass",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0117-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0118",
+              "slug": "bidet-spray-with-hose",
+              "nameAr": "شطاف يدوي مع خرطوم",
+              "nameEn": "Bidet Spray with Hose",
+              "descAr": "شطاف بضغط قوي",
+              "descEn": "Strong pressure bidet spray",
+              "price": 45,
+              "quantity": 250,
+              "material": "brass",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0118-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0119",
+              "slug": "stainless-floor-drain",
+              "nameAr": "صفاية أرضية ستانلس",
+              "nameEn": "Stainless Floor Drain",
+              "descAr": "صفاية مانعة للروائح",
+              "descEn": "Anti-odour floor drain",
+              "price": 30,
+              "quantity": 300,
+              "material": "stainless",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0119-1.jpg"
+              ]
+            }
+          ],
+          "image": "seed/categories/bathroom-accessories.jpg"
+        }
+      ],
+      "image": "seed/categories/sanitary.jpg"
+    },
+    {
+      "nameAr": "مواد البناء",
+      "nameEn": "Building Materials",
+      "slug": "building",
+      "haveColor": false,
+      "haveSize": false,
+      "source": "proposed",
+      "children": [
+        {
+          "nameAr": "أسمنت وعزل",
+          "nameEn": "Cement & Insulation",
+          "slug": "cement-and-insulation",
+          "products": [
+            {
+              "code": "EW-0120",
+              "slug": "portland-cement-50kg",
+              "nameAr": "أسمنت بورتلاندي 50 كجم",
+              "nameEn": "Portland Cement 50kg",
+              "descAr": "أسمنت للأعمال الإنشائية العامة",
+              "descEn": "General purpose structural cement",
+              "price": 18,
+              "quantity": 1000,
+              "material": "cement",
+              "source": "proposed",
+              "offerPrice": 16,
+              "images": [
+                "seed/products/EW-0120-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0121",
+              "slug": "white-cement-40kg",
+              "nameAr": "أسمنت أبيض 40 كجم",
+              "nameEn": "White Cement 40kg",
+              "descAr": "أسمنت أبيض لأعمال التشطيب",
+              "descEn": "White cement for finishing work",
+              "price": 32,
+              "quantity": 300,
+              "material": "cement",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0121-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0122",
+              "slug": "ready-mix-plaster-25kg",
+              "nameAr": "مونة لياسة جاهزة 25 كجم",
+              "nameEn": "Ready-Mix Plaster 25kg",
+              "descAr": "خلطة جاهزة للياسة الجدران",
+              "descEn": "Ready mix for wall plastering",
+              "price": 16,
+              "quantity": 600,
+              "material": "cement",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0122-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0123",
+              "slug": "cement-waterproofing-20kg",
+              "nameAr": "عازل مائي أسمنتي 20 كجم",
+              "nameEn": "Cement Waterproofing 20kg",
+              "descAr": "عزل مائي للحمامات والخزانات",
+              "descEn": "Waterproofing for bathrooms and tanks",
+              "price": 110,
+              "quantity": 150,
+              "material": "cement",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0123-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0124",
+              "slug": "bitumen-membrane-roll",
+              "nameAr": "لفائف عزل بيتومين",
+              "nameEn": "Bitumen Membrane Roll",
+              "descAr": "لفة عزل للأسطح بطول 10 أمتار",
+              "descEn": "10 m roofing membrane roll",
+              "price": 130,
+              "quantity": 120,
+              "material": "bitumen",
+              "source": "proposed",
+              "offerPrice": 117,
+              "images": [
+                "seed/products/EW-0124-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0125",
+              "slug": "thermal-insulation-board",
+              "nameAr": "ألواح عزل حراري",
+              "nameEn": "Thermal Insulation Board",
+              "descAr": "لوح فوم للعزل الحراري",
+              "descEn": "Foam board for thermal insulation",
+              "price": 25,
+              "quantity": 500,
+              "material": "foam",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0125-1.jpg"
+              ]
+            }
+          ],
+          "image": "seed/categories/cement-and-insulation.jpg"
+        },
+        {
+          "nameAr": "جبس وأسقف",
+          "nameEn": "Gypsum & Ceilings",
+          "slug": "gypsum-and-ceilings",
+          "products": [
+            {
+              "code": "EW-0126",
+              "slug": "gypsum-board-12mm",
+              "nameAr": "لوح جبس عادي 12 مم",
+              "nameEn": "Gypsum Board 12mm",
+              "descAr": "لوح جبس للأسقف والقواطع",
+              "descEn": "Board for ceilings and partitions",
+              "price": 22,
+              "quantity": 500,
+              "material": "gypsum",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0126-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0127",
+              "slug": "moisture-resistant-gypsum-board",
+              "nameAr": "لوح جبس مقاوم للرطوبة",
+              "nameEn": "Moisture Resistant Gypsum Board",
+              "descAr": "لوح أخضر للأماكن الرطبة",
+              "descEn": "Green board for humid areas",
+              "price": 32,
+              "quantity": 300,
+              "material": "gypsum",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0127-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0128",
+              "slug": "gypsum-powder-25kg",
+              "nameAr": "كيس جبس 25 كجم",
+              "nameEn": "Gypsum Powder 25kg",
+              "descAr": "جبس ناعم للتشطيبات",
+              "descEn": "Fine gypsum for finishing",
+              "price": 15,
+              "quantity": 600,
+              "material": "gypsum",
+              "source": "proposed",
+              "offerPrice": 14,
+              "images": [
+                "seed/products/EW-0128-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0129",
+              "slug": "foam-ceiling-cornice",
+              "nameAr": "كرانيش فوم للأسقف",
+              "nameEn": "Foam Ceiling Cornice",
+              "descAr": "كرنيش خفيف بطول 2 متر",
+              "descEn": "Lightweight cornice, 2 m",
+              "price": 20,
+              "quantity": 400,
+              "material": "foam",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0129-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0130",
+              "slug": "suspended-ceiling-profile",
+              "nameAr": "قطاعات معدنية للأسقف المستعارة",
+              "nameEn": "Suspended Ceiling Profile",
+              "descAr": "قطاع مجلفن بطول 3 أمتار",
+              "descEn": "Galvanised profile, 3 m",
+              "price": 14,
+              "quantity": 700,
+              "material": "steel",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0130-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0131",
+              "slug": "ceiling-tile-60x60",
+              "nameAr": "بلاطة سقف مستعار 60×60",
+              "nameEn": "Ceiling Tile 60x60",
+              "descAr": "بلاطة سقف سهلة الفك",
+              "descEn": "Removable ceiling tile",
+              "price": 12,
+              "quantity": 900,
+              "material": "gypsum",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0131-1.jpg"
+              ]
+            }
+          ],
+          "image": "seed/categories/gypsum-and-ceilings.jpg"
+        }
+      ],
+      "image": "seed/categories/building.jpg"
+    },
+    {
+      "nameAr": "الأبواب",
+      "nameEn": "Doors",
+      "slug": "doors",
+      "haveColor": false,
+      "haveSize": false,
+      "source": "proposed",
+      "children": [
+        {
+          "nameAr": "أبواب",
+          "nameEn": "Door Units",
+          "slug": "door-units",
+          "products": [
+            {
+              "code": "EW-0132",
+              "slug": "interior-wooden-door-90cm",
+              "nameAr": "باب خشبي داخلي 90 سم",
+              "nameEn": "Interior Wooden Door 90cm",
+              "descAr": "باب خشب مع الإطار",
+              "descEn": "Wooden door with frame",
+              "price": 650,
+              "quantity": 40,
+              "material": "wood",
+              "source": "proposed",
+              "offerPrice": 585,
+              "images": [
+                "seed/products/EW-0132-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0133",
+              "slug": "modern-white-wooden-door",
+              "nameAr": "باب خشبي أبيض مودرن",
+              "nameEn": "Modern White Wooden Door",
+              "descAr": "باب أبيض بتصميم عصري",
+              "descEn": "White door with modern design",
+              "price": 720,
+              "quantity": 35,
+              "material": "wood",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0133-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0134",
+              "slug": "pvc-bathroom-door",
+              "nameAr": "باب حمام PVC",
+              "nameEn": "PVC Bathroom Door",
+              "descAr": "باب مقاوم للماء",
+              "descEn": "Water resistant door",
+              "price": 380,
+              "quantity": 50,
+              "material": "pvc",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0134-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0135",
+              "slug": "armored-steel-entrance-door",
+              "nameAr": "باب مدخل حديد مصفح",
+              "nameEn": "Armored Steel Entrance Door",
+              "descAr": "باب أمان للمداخل",
+              "descEn": "Security door for entrances",
+              "price": 2200,
+              "quantity": 12,
+              "material": "steel",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0135-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0136",
+              "slug": "aluminum-glass-sliding-door",
+              "nameAr": "باب سحاب ألومنيوم وزجاج",
+              "nameEn": "Aluminum Glass Sliding Door",
+              "descAr": "باب سحاب للبلكونات",
+              "descEn": "Sliding door for balconies",
+              "price": 1500,
+              "quantity": 15,
+              "material": "aluminum",
+              "source": "proposed",
+              "offerPrice": 1350,
+              "images": [
+                "seed/products/EW-0136-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0137",
+              "slug": "steel-utility-door",
+              "nameAr": "باب مخزن حديد",
+              "nameEn": "Steel Utility Door",
+              "descAr": "باب متين للمخازن والأسطح",
+              "descEn": "Sturdy door for storage and roofs",
+              "price": 550,
+              "quantity": 25,
+              "material": "steel",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0137-1.jpg"
+              ]
+            }
+          ],
+          "image": "seed/categories/door-units.jpg"
+        },
+        {
+          "nameAr": "أقفال ومقابض",
+          "nameEn": "Locks & Handles",
+          "slug": "locks-and-handles",
+          "products": [
+            {
+              "code": "EW-0138",
+              "slug": "stainless-door-handle",
+              "nameAr": "مقبض باب ستانلس",
+              "nameEn": "Stainless Door Handle",
+              "descAr": "طقم مقبض داخلي",
+              "descEn": "Interior handle set",
+              "price": 75,
+              "quantity": 200,
+              "material": "stainless",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0138-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0139",
+              "slug": "matte-black-door-handle",
+              "nameAr": "مقبض باب أسود مطفي",
+              "nameEn": "Matte Black Door Handle",
+              "descAr": "مقبض بتصميم عصري",
+              "descEn": "Modern design handle",
+              "price": 95,
+              "quantity": 150,
+              "material": "aluminum",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0139-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0140",
+              "slug": "cylinder-door-lock",
+              "nameAr": "قفل باب أسطواني",
+              "nameEn": "Cylinder Door Lock",
+              "descAr": "قفل مع 3 مفاتيح",
+              "descEn": "Lock with 3 keys",
+              "price": 60,
+              "quantity": 220,
+              "material": "brass",
+              "source": "proposed",
+              "offerPrice": 54,
+              "images": [
+                "seed/products/EW-0140-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0141",
+              "slug": "fingerprint-smart-lock",
+              "nameAr": "قفل ذكي ببصمة",
+              "nameEn": "Fingerprint Smart Lock",
+              "descAr": "قفل ببصمة ورقم سري",
+              "descEn": "Lock with fingerprint and PIN",
+              "price": 850,
+              "quantity": 30,
+              "material": "steel",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0141-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0142",
+              "slug": "stainless-door-hinges",
+              "nameAr": "مفصلات باب ستانلس",
+              "nameEn": "Stainless Door Hinges",
+              "descAr": "طقم 3 مفصلات",
+              "descEn": "Set of 3 hinges",
+              "price": 28,
+              "quantity": 350,
+              "material": "stainless",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0142-1.jpg"
+              ]
+            },
+            {
+              "code": "EW-0143",
+              "slug": "magnetic-door-stopper",
+              "nameAr": "مصد باب مغناطيسي",
+              "nameEn": "Magnetic Door Stopper",
+              "descAr": "مصد يحمي الباب والجدار",
+              "descEn": "Protects the door and wall",
+              "price": 18,
+              "quantity": 400,
+              "material": "stainless",
+              "source": "proposed",
+              "offerPrice": null,
+              "images": [
+                "seed/products/EW-0143-1.jpg"
+              ]
+            }
+          ],
+          "image": "seed/categories/locks-and-handles.jpg"
+        }
+      ],
+      "image": "seed/categories/doors.jpg"
+    }
+  ],
+  "stores": [
+    {
+      "nameAr": "مؤسسة النور للكهرباء",
+      "nameEn": "Al Noor Electrical",
+      "mainCategory": "electrical",
+      "image": "seed/providers/1.jpg"
+    },
+    {
+      "nameAr": "بيت السباكة",
+      "nameEn": "Plumbing House",
+      "mainCategory": "plumbing",
+      "image": "seed/providers/2.jpg"
+    },
+    {
+      "nameAr": "معرض الخلاطات الحديثة",
+      "nameEn": "Modern Mixers Gallery",
+      "mainCategory": "mixers",
+      "image": "seed/providers/3.jpg"
+    },
+    {
+      "nameAr": "ألوان المدينة للدهانات",
+      "nameEn": "City Colors Paints",
+      "mainCategory": "paints",
+      "image": "seed/providers/4.jpg"
+    },
+    {
+      "nameAr": "دار السيراميك",
+      "nameEn": "Ceramic House",
+      "mainCategory": "tiles",
+      "image": "seed/providers/5.jpg"
+    },
+    {
+      "nameAr": "صرح الأدوات الصحية",
+      "nameEn": "Sarh Sanitary Ware",
+      "mainCategory": "sanitary",
+      "image": "seed/providers/6.jpg"
+    },
+    {
+      "nameAr": "ركيزة لمواد البناء",
+      "nameEn": "Rakeeza Building Supplies",
+      "mainCategory": "building",
+      "image": "seed/providers/7.jpg"
+    },
+    {
+      "nameAr": "بوابة الأبواب والأقفال",
+      "nameEn": "Gate Doors & Locks",
+      "mainCategory": "doors",
+      "image": "seed/providers/8.jpg"
+    }
+  ],
+  "sliders": [
+    {
+      "titleAr": "جدد إضاءة منزلك",
+      "titleEn": "Light up your home",
+      "type": "category",
+      "target": "lighting",
+      "imageAr": "seed/sliders/1-ar.jpg",
+      "imageEn": "seed/sliders/1-en.jpg"
+    },
+    {
+      "titleAr": "خلاطات بتصاميم عصرية",
+      "titleEn": "Modern mixer designs",
+      "type": "category",
+      "target": "basin-mixers",
+      "imageAr": "seed/sliders/2-ar.jpg",
+      "imageEn": "seed/sliders/2-en.jpg"
+    },
+    {
+      "titleAr": "كل ما يحتاجه بناؤك",
+      "titleEn": "Everything your build needs",
+      "type": "provider",
+      "target": "building",
+      "imageAr": "seed/sliders/3-ar.jpg",
+      "imageEn": "seed/sliders/3-en.jpg"
+    }
+  ],
+  "texts": {
+    "storeLocation": "معرض على الشارع الرئيسي",
+    "clientRejectReasons": [
+      {
+        "nameAr": "غيرت رأيي",
+        "nameEn": "Changed my mind"
+      },
+      {
+        "nameAr": "طلبت بالخطأ",
+        "nameEn": "Ordered by mistake"
+      },
+      {
+        "nameAr": "التوصيل متأخر",
+        "nameEn": "Delivery too late"
+      }
+    ],
+    "providerRejectReasons": [
+      {
+        "nameAr": "المنتج غير متوفر",
+        "nameEn": "Out of stock"
+      },
+      {
+        "nameAr": "خارج منطقة التغطية",
+        "nameEn": "Outside coverage"
+      },
+      {
+        "nameAr": "الكمية المطلوبة غير متاحة",
+        "nameEn": "Requested quantity unavailable"
+      }
+    ],
+    "rateTitles": [
+      {
+        "nameAr": "ممتاز",
+        "nameEn": "Excellent"
+      },
+      {
+        "nameAr": "جيد",
+        "nameEn": "Good"
+      },
+      {
+        "nameAr": "سيئ",
+        "nameEn": "Poor"
+      }
+    ],
+    "returnReasons": [
+      "المقاس لا يناسب التمديدات",
+      "وصلت القطعة مكسورة",
+      "المنتج لا يطابق المواصفات"
+    ],
+    "ratingReviews": [
+      "جودة ممتازة والتغليف محكم",
+      "المنتج مطابق للوصف",
+      "التوصيل سريع والخامة جيدة",
+      "مناسب للسعر"
+    ],
+    "productRejectReason": "الصور لا تطابق وصف المنتج",
+    "banReason": "طلبات وهمية متكررة",
+    "payoutNote": "تسوية شهرية",
+    "withdrawalRejectNote": "رقم الآيبان لا يطابق اسم مالك المتجر",
+    "contact": {
+      "title": "استفسار",
+      "message": "متى يصل طلبي؟"
+    },
+    "welcomeCoupon": "WELCOME10",
+    "categoryCoupon": "BUILD20",
+    "agentNames": [
+      "سعيد",
+      "ماجد",
+      "حمد",
+      "تركي",
+      "ناصر",
+      "بندر",
+      "راكان",
+      "زايد"
+    ],
+    "homeAddressName": "المنزل",
+    "buildingPrefix": "مبنى ",
+    "bankName": "مصرف تجريبي",
+    "content": {
+      "about": [
+        {
+          "titleAr": "من نحن",
+          "titleEn": "About Us",
+          "descAr": "إيوان سوق إلكتروني يجمع متاجر مواد البناء والتشطيبات في مكان واحد.",
+          "descEn": "Ewan is a marketplace bringing building and finishing material stores together."
+        },
+        {
+          "titleAr": "ماذا نقدم",
+          "titleEn": "What We Offer",
+          "descAr": "منتجات الكهرباء والسباكة والتشطيبات مع التوصيل إلى موقعك.",
+          "descEn": "Electrical, plumbing and finishing products delivered to your site."
+        }
+      ],
+      "terms": [
+        {
+          "titleAr": "الطلبات والتوصيل",
+          "titleEn": "Orders and Delivery",
+          "descAr": "يخضع التوصيل لتغطية المتجر ومدينة العميل. (نص تجريبي)",
+          "descEn": "Delivery depends on store coverage and the customer city. (Sample text)"
+        },
+        {
+          "titleAr": "الإرجاع",
+          "titleEn": "Returns",
+          "descAr": "يمكن طلب الإرجاع للمنتجات غير المستعملة. (نص تجريبي)",
+          "descEn": "Unused products can be returned on request. (Sample text)"
+        }
+      ],
+      "privacy": [
+        {
+          "titleAr": "بياناتك",
+          "titleEn": "Your Data",
+          "descAr": "نستخدم بياناتك لتنفيذ الطلبات فقط. (نص تجريبي)",
+          "descEn": "Your data is used to fulfil orders only. (Sample text)"
+        },
+        {
+          "titleAr": "المشاركة",
+          "titleEn": "Sharing",
+          "descAr": "تُشارك بيانات التوصيل مع المتجر المنفذ للطلب. (نص تجريبي)",
+          "descEn": "Delivery details are shared with the fulfilling store. (Sample text)"
+        }
+      ]
+    }
+  }
+}
