@@ -280,7 +280,8 @@ public sealed class ProviderOrderEndpointTests(ClientAuthFixture api) : IClassFi
         await MoveAsync(s, direct.Id, "preparing", "delivered");
 
         var (fail, failBody) = await ChangeAsync(s.Seller, direct.Id, "client_cancel", new JsonObject { ["rejected_reason"] = "by client" });
-        (fail, failBody.ToJsonString()).Should().Be((HttpStatusCode.OK, """{"status":"fail","data":null,"message":""}"""), "decision 9");
+        (fail, failBody.ToJsonString()).Should().Be((HttpStatusCode.OK, """{"status":"fail","data":null,"message":"The store cannot move the order to this status."}"""),
+            "decision 9; G-05 decision 2 (D15) fills the message");
     }
 
     [Fact]
@@ -388,5 +389,50 @@ public sealed class ProviderOrderEndpointTests(ClientAuthFixture api) : IClassFi
         db.RejectReasons.Add(reason);
         await db.SaveChangesAsync(Ct);
         return reason.Id;
+    }
+
+    /// <summary>G-05 decision 2 (D15): a valid status the store cannot set is still 200 <c>fail</c>, now with the reason.</summary>
+    [Fact]
+    [Trait("Category", "G05")]
+    public async Task G05_D15_a_status_the_store_cannot_set_is_refused_with_its_reason()
+    {
+        var s = await ShopAsync();
+        var order = (await PlaceAsync(s, "cash", (s.V2, 1)))[0];
+        var reason = new JsonObject { ["rejected_reason"] = "by client" };
+
+        var (status, body) = await ChangeAsync(s.Seller, order.Id, "client_cancel", reason);
+        (status, body.ToJsonString()).Should().Be((HttpStatusCode.OK, """{"status":"fail","data":null,"message":"The store cannot move the order to this status."}"""));
+        (status, body) = await ChangeAsync(s.Seller, order.Id, "client_cancel", new JsonObject { ["rejected_reason"] = "by client" }, "ar");
+        (status, body["status"]!.GetValue<string>(), body["message"]!.GetValue<string>()).Should().Be((HttpStatusCode.OK, "fail", "لا يمكن للمتجر تغيير الطلب إلى هذه الحالة"));
+        await using var db = api.CreateContext();
+        (await db.Orders.Where(o => o.Id == order.Id).Select(o => o.Status).SingleAsync(Ct)).Should().Be("pending", "nothing changes");
+    }
+
+    /// <summary>
+    /// G-05 decision 3 (D16): <c>sorted=old_to_new</c> lists the store's orders oldest first (ties by id ascending), with the
+    /// filters and paging; without it, and on the client's and the dashboard's lists, newest first as before.
+    /// </summary>
+    [Fact]
+    [Trait("Category", "G05")]
+    public async Task G05_D16_old_to_new_lists_the_stores_orders_oldest_first()
+    {
+        var s = await ShopAsync();
+        var a = (await PlaceAsync(s, "cash", (s.V1, 1)))[0];
+        var b = (await PlaceAsync(s, "card", (s.V2, 1)))[0];
+        var oldest = (await PlaceAsync(s, "cash", (s.V2, 1)))[0];
+        await api.SqlAsync($"UPDATE orders SET created_at = '2026-01-02 10:00:00' WHERE id IN ({a.Id}, {b.Id})");
+        await api.SqlAsync($"UPDATE orders SET created_at = '2026-01-01 10:00:00' WHERE id = {oldest.Id}");
+
+        Ids(await GetAsync(PO + "?sorted=old_to_new", s.Seller)).Should().Equal(oldest.Id, a.Id, b.Id);
+        Ids(await GetAsync(PO, s.Seller)).Should().Equal(b.Id, a.Id, oldest.Id);
+        Ids(await GetAsync(PO + "?sorted=new_to_old", s.Seller)).Should().Equal(b.Id, a.Id, oldest.Id);
+        Ids(await GetAsync(PO + "?sorted=old_to_new&pay_type=cash", s.Seller)).Should().Equal(oldest.Id, a.Id);
+        var past = await GetAsync(PO + "?sorted=old_to_new&page=2", s.Seller);
+        (Ids(past).Count, past["meta"]!["total"]!.GetValue<long>()).Should().Be((0, 3L));
+        past["links"]!["first"]!.GetValue<string>().Should().Contain("sorted=old_to_new", "page links keep the sort");
+
+        Ids(await GetAsync(O + "?sorted=old_to_new", s.Token)).Should().Equal([b.Id, a.Id, oldest.Id], "the client's list ignores it");
+        Ids(await GetAsync("/api/dashboard/provider_orders/" + s.S1 + "?sorted=old_to_new", await AdminAsync())).Should()
+            .Equal([b.Id, a.Id, oldest.Id], "the dashboard's list ignores it");
     }
 }

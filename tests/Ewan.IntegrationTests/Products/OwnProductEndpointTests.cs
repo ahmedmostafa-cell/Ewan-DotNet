@@ -530,4 +530,26 @@ public sealed class OwnProductEndpointTests(ClientAuthFixture api) : IClassFixtu
         File.Exists(ImageFile(lamp, image)).Should().BeFalse();
         (await ListAsync(V1, token)).Should().BeEmpty();
     }
+
+    /// <summary>G-05 decision 3 (D16): <c>sorted=old_to_new</c> lists the oldest first, ties by id ascending (Laravel ignored it).</summary>
+    [Fact]
+    [Trait("Category", "G05")]
+    public async Task G05_D16_old_to_new_lists_own_products_oldest_first_in_both_versions()
+    {
+        var c = await CategoriesAsync();
+        var (_, token) = await ProviderAsync();
+        var (a, b, oldest) = (await StoreAsync(c, "Older", token), await StoreAsync(c, "Twin", token), await StoreAsync(c, "Oldest", token));
+        await api.SqlAsync($"UPDATE products SET created_at = '2026-01-02 10:00:00' WHERE id IN ({a}, {b})");
+        await api.SqlAsync($"UPDATE products SET created_at = '2026-01-01 10:00:00' WHERE id = {oldest}");
+
+        foreach (var list in new[] { V1, V2 })
+        {
+            (await ListAsync($"{list}?sorted=old_to_new", token)).Should().Equal([oldest, a, b], list + ": oldest first, the same date by id ascending");
+            (await ListAsync(list, token)).Should().Equal([b, a, oldest], list + ": newest first without a sort");
+            (await ListAsync($"{list}?sorted=new_arrival", token)).Should().Equal([b, a, oldest], list + ": other values keep the newest first");
+            (await ListAsync($"{list}?sorted=most_popular", token)).Should().BeEmpty(list + ": the popular sorts are unchanged (never ordered)");
+            (await ListAsync($"{list}?sorted=least_popular", token)).Should().BeEmpty(list + ": the popular sorts are unchanged (never ordered)");
+            (await ListAsync($"{list}?sorted=old_to_new&page=2", token)).Should().BeEmpty(list + ": paging still applies");
+        }
+    }
 }

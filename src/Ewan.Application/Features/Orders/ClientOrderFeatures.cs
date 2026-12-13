@@ -12,7 +12,8 @@ using Microsoft.EntityFrameworkCore;
 namespace Ewan.Application.Features.Orders;
 
 /// <summary>The order list filters of the client and dashboard routes (query strings, null when absent).</summary>
-public sealed record OrderFilter(string? FromDate, string? ToDate, string? Status, string? ProviderId, string? PayType, string? UserId, int Page)
+/// <param name="OldestFirst">G-05 decision 3 (D16): <c>sorted=old_to_new</c>, read by the provider's order list only.</param>
+public sealed record OrderFilter(string? FromDate, string? ToDate, string? Status, string? ProviderId, string? PayType, string? UserId, int Page, bool OldestFirst = false)
 {
     public const int PerPage = 15;
 }

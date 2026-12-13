@@ -450,4 +450,74 @@ public sealed class WalletEndpointTests(ClientAuthFixture api) : IClassFixture<C
             await api.SettingAsync("max_charge", null);
         }
     }
+
+    /// <summary>
+    /// G-05 decision 1 (D14): the provider's wallet lists page when <c>page</c> is sent (15 a page, Laravel's <c>links</c> and
+    /// <c>meta</c>, <c>balance</c> and <c>currency</c> kept); without it, and on the client routes, they answer as before.
+    /// </summary>
+    [Fact]
+    [Trait("Category", "G05")]
+    public async Task G05_D14_provider_wallet_lists_page_when_asked_and_the_client_routes_never_do()
+    {
+        var (user, token) = await AccountAsync(true, 170);
+        List<long> newest;
+        await using (var db = api.CreateContext())
+        {
+            var wallet = await db.Wallets.SingleAsync(w => w.UserId == user, Ct);
+            for (var i = 1; i <= 17; i++)
+            {
+                db.WalletTransactions.Add(new WalletTransaction
+                {
+                    UserId = user,
+                    WalletId = wallet.Id,
+                    Type = "charge",
+                    Amount = 10,
+                    BalanceBefore = (i - 1) * 10,
+                    BalanceAfter = i * 10,
+                    CreatedAt = DateTime.UtcNow,
+                });
+            }
+
+            await db.SaveChangesAsync(Ct);
+            newest = await db.WalletTransactions.Where(t => t.UserId == user).OrderByDescending(t => t.Id).Select(t => t.Id).ToListAsync(Ct);
+        }
+
+        async Task<JsonNode> Get(string path)
+        {
+            var (status, body) = await api.SendAsync(HttpMethod.Get, path, token: token);
+            status.Should().Be(HttpStatusCode.OK, body.ToJsonString());
+            return body;
+        }
+
+        static string[] Keys(JsonNode body) => body.AsObject().Select(p => p.Key).ToArray();
+        static long[] Ids(JsonNode body) => body["data"]!.AsArray().Select(t => t!["id"]!.GetValue<long>()).ToArray();
+
+        // Without page: unchanged (the latest four with the balance; every movement).
+        var latest = await Get("/api/provider/wallet_transations");
+        Keys(latest).Should().Equal("status", "message", "data", "balance", "currency");
+        Ids(latest).Should().Equal(newest.Take(4));
+        Ids(await Get("/api/provider/all_transations")).Should().Equal(newest);
+
+        // With page: 15 a page of every movement, newest first.
+        var first = await Get("/api/provider/wallet_transations?page=1");
+        Keys(first).Should().Equal("data", "links", "meta", "status", "message", "balance", "currency");
+        Ids(first).Should().Equal(newest.Take(15));
+        (first["meta"]!["total"]!.GetValue<long>(), first["meta"]!["last_page"]!.GetValue<long>(), first["meta"]!["per_page"]!.GetValue<long>(),
+            first["balance"]!.GetValue<double>(), first["currency"]!.GetValue<string>(), first["status"]!.GetValue<string>())
+            .Should().Be((17L, 2L, 15L, 170d, latest["currency"]!.GetValue<string>(), "success"));
+        first["links"]!["next"]!.GetValue<string>().Should().EndWith("/api/provider/wallet_transations?page=2");
+        var second = await Get("/api/provider/all_transations?page=2");
+        Keys(second).Should().Equal("data", "links", "meta", "status", "message");
+        Ids(second).Should().Equal(newest.Skip(15));
+        second["meta"]!["current_page"]!.GetValue<long>().Should().Be(2);
+        Ids(await Get("/api/provider/all_transations?page=x")).Should().Equal(newest.Take(15), "an unreadable page is page 1, as Laravel's paginator");
+
+        // The client routes (the mobile app) never page.
+        var client = await Get("/api/client/wallet_transations?page=1");
+        Keys(client).Should().Equal(Keys(latest));
+        Ids(client).Should().Equal(newest.Take(4));
+        var clientAll = await Get("/api/client/all_transations?page=2");
+        Keys(clientAll).Should().Equal("status", "message", "data");
+        Ids(clientAll).Should().Equal(newest);
+    }
 }

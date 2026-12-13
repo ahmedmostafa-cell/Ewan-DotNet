@@ -135,6 +135,14 @@ shown, so testers can sign up without a phone; set `Otp__ExposeCodes=false` ther
 - **Code:** redeploy the previous successful Railway deployment (Deployments → Redeploy).
 - **Migrations:** they are forward-only. A rollback to an image older than the newest migration still starts, but `ready` keeps passing only if the older model matches. For a schema rollback, restore the MySQL plugin's backup taken before the deploy. **Take a backup before every deploy that adds a migration** (`git diff --stat origin/main -- src/Ewan.Infrastructure/Data/Migrations`).
 
+## Before go-live
+- **Pending revisions from before G-01** (`docs/open-points.md` G01-GL): a provider edit made before G-01 that is still
+  pending holds only its new photos, and approving it replaces the product's photos. Before switching traffic, list them
+  (`SELECT id, revision_of_product_id, created_at FROM products WHERE revision_of_product_id IS NOT NULL AND verification_status = 'pending' AND deleted_at IS NULL`)
+  and have the admin reject them with a "please submit again" reason, or check their photos before approving.
+- **Recommended follow-up** (G01-P1): upload names are `<unix seconds>___file_<client name>` as in Laravel, so two files
+  with the same client name uploaded in the same second overwrite each other. A unique suffix in `LaravelUploads` fixes it.
+
 ## Waiting on the owner
 - Railway access to create the services and run the first deploy (rev 4 open item 4).
 - Firebase service-account credentials (push) and the OurSMS token (SMS).

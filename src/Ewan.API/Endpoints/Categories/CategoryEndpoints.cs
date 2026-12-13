@@ -143,7 +143,8 @@ public static class CategoryEndpoints
 
     /// <summary>
     /// Provider <c>categories/{category_id?}</c>: with a token, the user's main categories with its sub-categories
-    /// (ProviderCategoryResource); as a guest, active roots with children or the children of <c>category_id</c>.
+    /// (ProviderCategoryResource); as a guest, active roots with children or the children of <c>category_id</c>. G-05
+    /// decision 1 (D14): with a token, a sent <c>page</c> opts in to Laravel's paginated shape (15 main categories a page).
     /// </summary>
     private static async Task<IResult> Browse(string? category_id, HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk, LaravelAuth auth)
     {
@@ -151,7 +152,18 @@ public static class CategoryEndpoints
         if (await auth.UserAsync(http.RequestAborted) is { } user)
         {
             var links = await mediator.Send(new ProviderLinks(user.Id), http.RequestAborted);
-            return Collection(links.Mains.Select(m => App(links.Catalog, m, locale.Value, root, disk, links.Subs)), null);
+            PhpMap Item(CategoryNode main) => App(links.Catalog, main, locale.Value, root, disk, links.Subs);
+            var input = http.LaravelInput();
+            if (!input.Has("page"))
+            {
+                return Collection(links.Mains.Select(Item), null);
+            }
+
+            const int perPage = DashboardCategoryPage.PerPage;
+            var page = LaravelPaginator.CurrentPage(input.Get("page"));
+            return new PhpJsonResult(LaravelPaginator.ResourceCollection(
+                links.Mains.Skip((page - 1) * perPage).Take(perPage).Select(m => (object?)Item(m)).ToList(), links.Mains.Count, perPage, page,
+                PageUrl.Of(http), locale.Value, Php.Obj(("status", "success"), ("message", null))));
         }
 
         var selection = await mediator.Send(new BrowseCategories(category_id), http.RequestAborted);

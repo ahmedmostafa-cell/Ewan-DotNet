@@ -151,14 +151,15 @@ public sealed class OwnProductHandlers(IAppDb db, LaravelUploads uploads, IPubli
         Expression<Func<Product, int>> lines = p => db.OrderItems.Count(i => db.ProviderListingVariants.Any(v => v.Id == i.ProviderListingVariantId
             && db.ProviderListings.Any(l => l.Id == v.ProviderListingId && l.ProductId == p.Id)));
 
-        // Inner joins in Laravel: products never ordered drop out of the two popular sorts (S-035 decision 7).
+        // Inner joins in Laravel: products never ordered drop out of the two popular sorts (S-035 decision 7). G-05 decision 3
+        // (D16): old_to_new is oldest first, its tie-break ascending too (Laravel accepted the value and still listed newest first).
         var sorted = request.Sorted switch
         {
-            "most_popular" => query.Where(ordered).OrderByDescending(lines).ThenByDescending(p => p.CreatedAt),
-            "least_popular" => query.Where(ordered).OrderBy(lines).ThenByDescending(p => p.CreatedAt),
-            _ => query.OrderByDescending(p => p.CreatedAt),
+            "most_popular" => query.Where(ordered).OrderByDescending(lines).ThenByDescending(p => p.CreatedAt).ThenByDescending(p => p.Id),
+            "least_popular" => query.Where(ordered).OrderBy(lines).ThenByDescending(p => p.CreatedAt).ThenByDescending(p => p.Id),
+            "old_to_new" => query.OrderBy(p => p.CreatedAt).ThenBy(p => p.Id),
+            _ => query.OrderByDescending(p => p.CreatedAt).ThenByDescending(p => p.Id),
         };
-        sorted = sorted.ThenByDescending(p => p.Id);
         var total = await sorted.LongCountAsync(cancellationToken).ConfigureAwait(false);
         var ids = await sorted.Select(p => p.Id).Skip((request.Page - 1) * PerPage).Take(PerPage).ToListAsync(cancellationToken).ConfigureAwait(false);
         var products = await ProductLoader.ProductsAsync(db, ids, cancellationToken).ConfigureAwait(false);

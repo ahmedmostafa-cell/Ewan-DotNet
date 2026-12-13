@@ -178,6 +178,8 @@ internal static class OrderQueries
 
     private static DateTime Utc(DateOnly day) => TimeZoneInfo.ConvertTimeToUtc(day.ToDateTime(TimeOnly.MinValue), CouponHandlers.Riyadh);
 
-    internal static IQueryable<Order> Page(IQueryable<Order> query, int page) =>
-        query.OrderByDescending(o => o.CreatedAt).ThenByDescending(o => o.Id).Skip((page - 1) * OrderFilter.PerPage).Take(OrderFilter.PerPage);
+    /// <summary>One page of an order list: newest first by <c>created_at</c> then id, or oldest first (G-05 decision 3, D16).</summary>
+    internal static IQueryable<Order> Page(IQueryable<Order> query, int page, bool oldestFirst = false) =>
+        (oldestFirst ? query.OrderBy(o => o.CreatedAt).ThenBy(o => o.Id) : query.OrderByDescending(o => o.CreatedAt).ThenByDescending(o => o.Id))
+            .Skip((page - 1) * OrderFilter.PerPage).Take(OrderFilter.PerPage);
 }

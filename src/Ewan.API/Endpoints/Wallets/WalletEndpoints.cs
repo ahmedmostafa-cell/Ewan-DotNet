@@ -27,9 +27,9 @@ public static class WalletEndpoints
         {
             var provider = side == "provider";
             api.MapGet($"/api/{side}/wallet_transations", (HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk) =>
-                HistoryAsync(true, http, mediator, locale, auth, disk));
+                HistoryAsync(true, provider, http, mediator, locale, auth, disk));
             api.MapGet($"/api/{side}/all_transations", (HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk) =>
-                HistoryAsync(false, http, mediator, locale, auth, disk));
+                HistoryAsync(false, provider, http, mediator, locale, auth, disk));
             api.MapPost($"/api/{side}/charge", (HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk) =>
                 Charge(provider, http, mediator, locale, auth, disk));
             api.MapPost($"/api/{side}/charge/check", (HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth) =>
@@ -45,15 +45,35 @@ public static class WalletEndpoints
         return routes;
     }
 
-    private static async Task<IResult> HistoryAsync(bool latest, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk)
+    /// <summary>
+    /// <c>wallet_transations</c> / <c>all_transations</c>. G-05 decision 1 (D14): on the provider routes a sent <c>page</c> opts in
+    /// to Laravel's paginated shape (<c>links</c>, <c>meta</c>) with the same other keys; the client routes (the mobile app) and
+    /// requests without <c>page</c> are unchanged.
+    /// </summary>
+    private static async Task<IResult> HistoryAsync(bool latest, bool provider, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth,
+        IPublicDisk disk)
     {
         var user = await auth.RequireUserAsync(http.RequestAborted);
-        var history = await mediator.Send(new ListWalletTransactions(user.Id, latest), http.RequestAborted);
+        var input = http.LaravelInput();
+        int? page = provider && input.Has("page") ? LaravelPaginator.CurrentPage(input.Get("page")) : null;
+        var history = await mediator.Send(new ListWalletTransactions(user.Id, latest, page), http.RequestAborted);
         var root = ProviderProductEndpoints.Root(http);
-        var data = Php.List(history.Transactions.Select(t => (object?)Movement(t, user, root, locale.Value, disk)));
-        return new PhpJsonResult(latest
-            ? Php.Obj(("status", "success"), ("message", ""), ("data", data), ("balance", (double)history.Balance), ("currency", T("api.messages.EGP", locale)))
-            : Php.Obj(("status", "success"), ("message", ""), ("data", data)));
+        var items = history.Transactions.Select(t => (object?)Movement(t, user, root, locale.Value, disk)).ToList();
+        PhpMap WithBalance(PhpMap body)
+        {
+            if (latest)
+            {
+                body.Set("balance", (double)history.Balance);
+                body.Set("currency", T("api.messages.EGP", locale));
+            }
+
+            return body;
+        }
+
+        return new PhpJsonResult(page is { } current
+            ? LaravelPaginator.ResourceCollection(items, history.Total, WalletHandlers.PerPage, current, PageUrl.Of(http), locale.Value,
+                WithBalance(Php.Obj(("status", "success"), ("message", ""))))
+            : WithBalance(Php.Obj(("status", "success"), ("message", ""), ("data", Php.List(items)))));
     }
 
     private static async Task<IResult> Charge(bool provider, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk)

@@ -41,7 +41,8 @@ public static class ProviderOrderEndpoints
     private static async Task<IResult> Index(HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth, IPublicDisk disk)
     {
         var user = await auth.RequireUserAsync(http.RequestAborted);
-        var filter = ClientOrderEndpoints.Filter(http);
+        // G-05 decision 3 (D16): the store portal asks for the oldest first (Laravel ordered by latest() only).
+        var filter = ClientOrderEndpoints.Filter(http) with { OldestFirst = http.LaravelInput().GetString("sorted") == "old_to_new" };
         var page = await mediator.Send(new ListProviderOrders(user.Id, filter), http.RequestAborted);
         var root = ProviderProductEndpoints.Root(http);
         var body = Php.Obj(
@@ -69,7 +70,8 @@ public static class ProviderOrderEndpoints
         var outcome = await mediator.Send(new ChangeProviderOrderStatus(order_id, new LaravelValidationData(http.LaravelInput()), user.Id, locale.Value), http.RequestAborted);
         if (outcome.View is not { } view)
         {
-            return new PhpJsonResult(Php.Obj(("status", "fail"), ("data", null), ("message", "")));
+            // G-05 decision 2 (D15): still 200 `fail` (the shipped app may read it), now with the reason.
+            return new PhpJsonResult(Php.Obj(("status", "fail"), ("data", null), ("message", LaravelTranslator.Default.Get(outcome.Message!, locale.Value))));
         }
 
         var root = ProviderProductEndpoints.Root(http);

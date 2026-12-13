@@ -110,6 +110,7 @@
             },
             "payment_method_unavailable": "This payment method is not available",
             "payment_not_completed": "The payment is not completed yet",
+            "status_not_allowed_for_store": "The store cannot move the order to this status.",
             "installments_rejected": {
                 "tabby": "Tabby could not approve this purchase, please choose another payment method",
                 "tamara": "Tamara could not approve this purchase, please choose another payment method"
