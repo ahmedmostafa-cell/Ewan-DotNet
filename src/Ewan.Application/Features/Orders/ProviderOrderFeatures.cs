@@ -13,7 +13,10 @@ namespace Ewan.Application.Features.Orders;
 /// <summary>A provider <c>OrderResource</c>: the order and its client (<c>SimpleClientResource</c>).</summary>
 public sealed record ProviderOrderView(ClientOrderView Order, ClientView? Client);
 
-/// <summary><c>GET provider/orders</c>: the token provider's orders, newest first, 15 a page.</summary>
+/// <summary>
+/// <c>GET provider/orders</c>: the token provider's orders, newest first, 15 a page; oldest first with
+/// <see cref="OrderFilter.OldestFirst"/> (G-05 decision 3, D16).
+/// </summary>
 public sealed record ListProviderOrders(long ProviderId, OrderFilter Filter) : IRequest<OrderListPage<ProviderOrderView>>;
 
 /// <summary><c>GET provider/orders/{order}</c>.</summary>
@@ -22,10 +25,13 @@ public sealed record ShowProviderOrder(string Id, long ProviderId) : IRequest<Pr
 /// <summary><c>POST provider/change_status/{order_id}</c> (ChangeStatusRequest).</summary>
 public sealed record ChangeProviderOrderStatus(string OrderId, IValidationData Body, long ProviderId, string Locale) : IRequest<ProviderStatusOutcome>;
 
-/// <summary>The changed order with its message key (null: a status without an action, Laravel's <c>fail</c>) and the client to notify.</summary>
 /// <summary>Q-06 (E-45a): the store's name for notification texts ("" when the account has no store).</summary>
 public sealed record StoreNameOf(long UserId) : IRequest<string>;
 
+/// <summary>
+/// The changed order with its message key and the client to notify; without a view, a status without an action (Laravel's
+/// <c>fail</c>) whose message key G-05 decision 2 (D15) fills.
+/// </summary>
 public sealed record ProviderStatusOutcome(ProviderOrderView? View, string? Message = null, User? Client = null);
 
 /// <summary><c>GET dashboard/provider_orders/{id}</c>.</summary>
@@ -46,6 +52,9 @@ public sealed class ProviderOrderHandlers(IAppDb db, TimeProvider clock) :
     // Decision 5: provider_cancel validates its reason too (Laravel's list had "provider_cancel " with a trailing space).
     private static readonly string[] NeedReason = ["provider_reject", "client_cancel", "provider_cancel"];
     private static readonly string[] Releasing = ["provider_reject", "provider_cancel"];
+
+    /// <summary>G-05 decision 2 (D15): the refusal's reason (Laravel printed an empty message).</summary>
+    internal const string NotAllowed = "api.orders.status_not_allowed_for_store";
 
     /// <summary>Decision 1: each action's allowed source statuses and Laravel's success message.</summary>
     private static readonly Dictionary<string, (string[] From, string Message)> Transitions = new(StringComparer.Ordinal)
@@ -72,7 +81,7 @@ public sealed class ProviderOrderHandlers(IAppDb db, TimeProvider clock) :
             _ => OrderQueries.Exact(query, f.Status!),
         };
         var total = await query.LongCountAsync(cancellationToken).ConfigureAwait(false);
-        var orders = await OrderQueries.Page(query, f.Page).ToListAsync(cancellationToken).ConfigureAwait(false);
+        var orders = await OrderQueries.Page(query, f.Page, f.OldestFirst).ToListAsync(cancellationToken).ConfigureAwait(false);
         return new OrderListPage<ProviderOrderView>(await ViewsAsync(orders, providerId, cancellationToken).ConfigureAwait(false), total);
     }
 
@@ -104,7 +113,7 @@ public sealed class ProviderOrderHandlers(IAppDb db, TimeProvider clock) :
             exists: (_, value, _, ct) => db.RejectReasons.AnyAsync(r => r.Id == PhpInput.IntVal(value), ct)).ConfigureAwait(false);
         if (!Transitions.TryGetValue(status!, out var transition))
         {
-            return new ProviderStatusOutcome(null);
+            return new ProviderStatusOutcome(null, NotAllowed);
         }
 
         var (orderId, providerId, target, from) = (OrderQueries.Key(request.OrderId), request.ProviderId, status!, transition.From);

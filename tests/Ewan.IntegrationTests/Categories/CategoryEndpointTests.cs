@@ -243,6 +243,54 @@ public sealed class CategoryEndpointTests(CountriesApiFixture api) : IClassFixtu
         File.Exists(oldFile).Should().Be(newFile == oldFile, "the replaced image is deleted");
     }
 
+    /// <summary>
+    /// G-05 decision 1 (D14): a store's <c>categories</c> page when <c>page</c> is sent (15 main categories a page, Laravel's
+    /// <c>links</c> and <c>meta</c>); without it, and for a guest, the answer is unchanged.
+    /// </summary>
+    [Fact]
+    [Trait("Category", "G05")]
+    public async Task G05_D14_a_store_gets_its_main_categories_fifteen_a_page_when_it_asks()
+    {
+        long provider;
+        List<long> mains;
+        await using (var db = api.CreateContext())
+        {
+            var user = new User { AccountType = AccountTypes.Provider, FullName = "Paged Categories", PhoneCode = "966", Phone = "596000016" };
+            db.Users.Add(user);
+            var roots = Enumerable.Range(1, 16).Select(i => new Category
+            {
+                CreatedAt = DateTime.UtcNow,
+                Translations = { new CategoryTranslation { Locale = "en", Name = "Paged " + i }, new CategoryTranslation { Locale = "ar", Name = "صفحة " + i } },
+            }).ToList();
+            db.Categories.AddRange(roots);
+            await db.SaveChangesAsync(Ct);
+            db.ProviderCategories.AddRange(roots.Select(c => new ProviderCategory { ProviderUserId = user.Id, CategoryId = c.Id }));
+            await db.SaveChangesAsync(Ct);
+            (provider, mains) = (user.Id, roots.Select(c => c.Id).ToList());
+        }
+
+        var token = await api.TokenForAsync(u => u.Id == provider);
+        static string[] Keys(JsonNode body) => body.AsObject().Select(p => p.Key).ToArray();
+        static long[] Ids(JsonNode body) => body["data"]!.AsArray().Select(c => c!["id"]!.GetValue<long>()).ToArray();
+
+        var all = (await api.SendJsonAsync(HttpMethod.Get, "/api/provider/categories", token)).Body;
+        Keys(all).Should().Equal("data", "status", "message");
+        Ids(all).Should().Equal(mains, "without page every main category, as before");
+
+        var first = (await api.SendJsonAsync(HttpMethod.Get, "/api/provider/categories?page=1", token)).Body;
+        Keys(first).Should().Equal("data", "links", "meta", "status", "message");
+        Ids(first).Should().Equal(mains.Take(15));
+        (first["meta"]!["total"]!.GetValue<long>(), first["meta"]!["last_page"]!.GetValue<long>(), first["meta"]!["per_page"]!.GetValue<long>(), first["message"])
+            .Should().Be((16L, 2L, 15L, (JsonNode?)null));
+        first["data"]![0]!.AsObject().Select(p => p.Key).Should().Equal(all["data"]![0]!.AsObject().Select(p => p.Key), "the same item resource");
+        var second = (await api.SendJsonAsync(HttpMethod.Get, "/api/provider/categories?page=2", token)).Body;
+        Ids(second).Should().Equal(mains.Skip(15));
+        (second["meta"]!["current_page"]!.GetValue<long>(), second["links"]!["next"]).Should().Be((2L, (JsonNode?)null));
+
+        var guest = (await api.SendJsonAsync(HttpMethod.Get, "/api/provider/categories?page=1")).Body;
+        Keys(guest).Should().Equal("data", "status", "message");
+    }
+
     // F-04 decision 5: the read-only lookup lists (pickers, filters) are staff routes, tested in VendorStatementTests.
     [Theory]
     [InlineData("GET", "/api/dashboard/category")]

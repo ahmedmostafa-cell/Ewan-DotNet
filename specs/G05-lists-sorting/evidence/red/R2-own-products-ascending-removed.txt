@@ -1,0 +1,22 @@
+# R2-own-products-ascending-removed
+# mutation in src/Ewan.Application/Features/Products/OwnProductFeatures.cs:
+#   - "old_to_new" => query.OrderBy(p => p.CreatedAt).ThenBy(p => p.Id),
+#   + "old_to_new" => query.OrderBy(p => p.CreatedAt).ThenByDescending(p => p.Id),
+
+    0 Warning(s)
+    0 Error(s)
+D:\Ewan-DotNet\wt-g05\tests\Ewan.ContractTests\bin\Debug\net10.0\Ewan.ContractTests.dll (net10.0|x64) passed (2s 761ms)
+D:\Ewan-DotNet\wt-g05\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) passed (3s 041ms)
+failed Ewan.IntegrationTests.Products.OwnProductEndpointTests.G05_D16_old_to_new_lists_own_products_oldest_first_in_both_versions (5s 692ms)
+  Expected (ListAsync($"{list}?sorted=old_to_new", token)) to be equal to {36L, 34L, 35L} because /api/provider/own_products: oldest first, the same date by id ascending, but {36L, 35L, 34L} differs at index 1.
+    at AwesomeAssertions.Execution.GivenSelectorExtensions.AssertCollectionsHaveSameItems[TActual,TExpected](GivenSelector`1 givenSelector, ICollection`1 expected, Func`3 findIndex)
+    at AwesomeAssertions.Collections.GenericCollectionAssertions`3.AssertSubjectEquality[TExpectation](IEnumerable`1 expectation, Func`3 equalityComparison, String because, Object[] becauseArgs)
+    at AwesomeAssertions.Collections.GenericCollectionAssertions`3.Equal(IEnumerable`1 expected, String because, Object[] becauseArgs)
+D:\Ewan-DotNet\wt-g05\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) failed with 1 error(s) (7m 36s 867ms)
+Test run summary: Failed!
+  D:\Ewan-DotNet\wt-g05\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) failed with 1 error(s) (7m 36s 867ms)
+  D:\Ewan-DotNet\wt-g05\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) passed (3s 041ms)
+  D:\Ewan-DotNet\wt-g05\tests\Ewan.ContractTests\bin\Debug\net10.0\Ewan.ContractTests.dll (net10.0|x64) passed (2s 761ms)
+  total: 5
+  failed: 1
+  succeeded: 4

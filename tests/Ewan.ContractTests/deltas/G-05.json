@@ -1,0 +1,12 @@
+[
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 57,
+    "path": "body:message",
+    "laravel": "\"\"",
+    "dotNet": "\"The store cannot move the order to this status.\"",
+    "reason": "G-05 decision 2 (front-end ticket D15): provider change_status with a valid status the store cannot set (client_cancel) keeps 200 and status fail, and now says why in message (key api.orders.status_not_allowed_for_store); Laravel printed an empty message. FE-51.",
+    "designRef": "specs/G05-lists-sorting/spec.md Decision 2"
+  }
+]

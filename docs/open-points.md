@@ -22,7 +22,7 @@ the register after Z-01: its last story, **G-05**, is now the final story (G-01 
 **When a story ships:** set its rows to `closed` (or `wont-fix` with the reason) with Evidence, add the story to
 **Delivered stories**, and update the counts.
 
-Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01, F-02, F-03, F-04, F-05, F-06, F-07, F-08, Z-01, G-01, G-02
+Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01, F-02, F-03, F-04, F-05, F-06, F-07, F-08, Z-01, G-01, G-02, G-05
 
 **Closing stories.** Q-01 phone digit rules · Q-02 provider access and scoping · Q-03 small backend fixes · Q-04 money
 correctness · **Q-05 further backend fixes** — added because Q-03 would have become too large: the backend bugs, gaps
@@ -69,9 +69,9 @@ follow-up work, which is an open row in the story that will do it.
 | G-02 | 0 | 4 | 0 | 4 |
 | G-03 | 0 | 0 | 0 | 0 |
 | G-04 | 0 | 0 | 0 | 0 |
-| G-05 | 2 | 0 | 0 | 2 |
+| G-05 | 0 | 3 | 3 | 6 |
 | Merged S-0NN / R-0N | 0 | 46 | 7 | 53 |
-| Total | 2 | 134 | 96 | 232 |
+| Total | 0 | 137 | 99 | 236 |
 
 ## Register
 
@@ -307,5 +307,9 @@ follow-up work, which is an open row in the story that will do it.
 | G01-A1 | `docs/handoff/fe-reply-2026-12-13-triage.md` A1 (critical) | Approving a pending revision made with new photos deleted the original's photos (3 + 1 new → 1): the revision copied the originals only when no images were sent, and the merge replaced every option the revision had | bug | G-01 | closed | G-01, decisions 1–3, 6–7: revisions always copy the original's photos and size guide; approval syncs by option and file (unchanged rows kept); `ProductImageReviewTests` (Category G01), red demos R1, R2 |
 | G01-A2 | `docs/handoff/fe-reply-2026-12-13-triage.md` A2 (high) | The provider could delete every photo of a product (verified and listed with no picture); a photo deleted from the original came back when its pending revision was approved | bug | G-01 | closed | G-01, decisions 4–5: 422 `cannot_delete_last_product_image` on the last `product` image; the pending revision's copy goes too; `ProductImageReviewTests` (Category G01), red demos R3, R4 |
 | DEC-G01 | `specs/G01-product-images/spec.md` Clarifications | Decisions 1–9: copy then add on revision, sync by option and file on approval, variant images unchanged, last-photo refusal (provider route only), revision copy deleted with the original's photo, legacy revisions, matching key, no deltas, the G phase in this register | design | G-01 | closed | Decided (owner delegation 2026-12-09); G-01 `specs/G01-product-images/verification-record.md` |
-| G01-GL | `specs/G01-product-images/spec.md` decision 6 | Go-live check: a revision left pending from before G-01 holds only its new photos; approving it still replaces the original's photos (pre-G-01 behaviour). Before go-live, count pending revisions (`products.revision_of_product_id` set, `verification_status = pending`) created before G-01 and have the provider re-submit or the admin re-check them | deferred | G-05 | open | |
-| G01-P1 | `specs/G01-product-images/analysis.md` P1 | Upload names `<unix seconds>___file_<client name>` collide for two files with the same client name uploaded in the same second (phones often send `image.jpg`): the second overwrites the first on disk and both rows show one picture (as Laravel) | bug | G-05 | open | |
+| G01-GL | `specs/G01-product-images/spec.md` decision 6 | Go-live check: a revision left pending from before G-01 holds only its new photos; approving it still replaces the original's photos (pre-G-01 behaviour). Before go-live, count pending revisions (`products.revision_of_product_id` set, `verification_status = pending`) created before G-01 and have the provider re-submit or the admin re-check them | deferred | G-05 | wont-fix | Not code: moved to the go-live checklist in `docs/deploy/README.md` (**Before go-live**), closed by G-05 because the register allows no open row once the final story ships |
+| G01-P1 | `specs/G01-product-images/analysis.md` P1 | Upload names `<unix seconds>___file_<client name>` collide for two files with the same client name uploaded in the same second (phones often send `image.jpg`): the second overwrites the first on disk and both rows show one picture (as Laravel) | bug | G-05 | wont-fix | Kept as Laravel (rev 4 §2 reproduces stored file naming); a unique suffix changes every new file name, so it is a recommended follow-up after go-live, listed in `docs/deploy/README.md` (**Before go-live**) |
+| D14 | FE reply 2026-12-13 (ticket D14) | Provider `categories`, `wallet_transations`, `all_transations` list everything with no `meta`, so the portal cannot page them | gap | G-05 | closed | G-05 decision 1: opt-in pages when `page` is sent on the provider routes (15 a page, `links`/`meta`, other keys kept; client wallet routes unchanged); `CategoryEndpointTests.G05_D14_a_store_gets_its_main_categories_fifteen_a_page_when_it_asks`, `WalletEndpointTests.G05_D14_provider_wallet_lists_page_when_asked_and_the_client_routes_never_do`; FE-51 |
+| D15 | FE reply 2026-12-13 (ticket D15) | Provider `change_status` refuses a status the store cannot set with 200 `fail` and an empty `message` | gap | G-05 | closed | G-05 decision 2: `message` = `api.orders.status_not_allowed_for_store` (ar/en), still 200 `fail`; `ProviderOrderEndpointTests.G05_D15_a_status_the_store_cannot_set_is_refused_with_its_reason`; FE-51 |
+| D16 | FE reply 2026-12-13 (ticket D16) | No oldest-first order on provider `orders` and `own_products` (the portal reverses every page; Laravel ignored `old_to_new` on own products) | gap | G-05 | closed | G-05 decision 3: `sorted=old_to_new` (created_at, then id, ascending) on `provider/orders` and own products V1/V2; `ProviderOrderEndpointTests.G05_D16_old_to_new_lists_the_stores_orders_oldest_first`, `OwnProductEndpointTests.G05_D16_old_to_new_lists_own_products_oldest_first_in_both_versions`; FE-51 |
+| G05-D15-422 | `specs/G05-lists-sorting/spec.md` decision 2 | Answer the refused `change_status` with 422 instead of 200 `fail` once the Flutter app confirms it handles 422 on `change_status` | fe-handoff | G-05 | wont-fix | 200 `fail` kept (G-05 decision 2) until the Flutter side confirms 422 handling; question asked in FE-51. Not `open`: G-05 is the final story, so the register allows no open row once it ships (fence `OpenPointsRegisterTests`); reopen as a new story when the confirmation arrives |

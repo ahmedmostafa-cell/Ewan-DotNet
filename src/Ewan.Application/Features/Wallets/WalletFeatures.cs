@@ -14,11 +14,15 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Ewan.Application.Features.Wallets;
 
-/// <summary><c>wallet_transations</c> (the latest four and the balance) and <c>all_transations</c> (all), newest first by id.</summary>
-public sealed record ListWalletTransactions(long UserId, bool Latest) : IRequest<WalletHistory>;
+/// <summary>
+/// <c>wallet_transations</c> (the latest four and the balance) and <c>all_transations</c> (all), newest first by id. With a
+/// <see cref="Page"/> (G-05 decision 1, D14: the provider routes when <c>page</c> is sent), both list that page of every
+/// movement, <see cref="WalletHandlers.PerPage"/> a page, and count them.
+/// </summary>
+public sealed record ListWalletTransactions(long UserId, bool Latest, int? Page = null) : IRequest<WalletHistory>;
 
-/// <summary>The movements and the balance (0 without a wallet).</summary>
-public sealed record WalletHistory(IReadOnlyList<WalletTransaction> Transactions, decimal Balance);
+/// <summary>The movements and the balance (0 without a wallet); <see cref="Total"/> counts every movement of a paged list.</summary>
+public sealed record WalletHistory(IReadOnlyList<WalletTransaction> Transactions, decimal Balance, long Total = 0);
 
 /// <summary><c>POST client|provider/charge</c>: a card top-up of the token user's wallet (decision 1).</summary>
 public sealed record ChargeWallet(IValidationData Body, long UserId, bool AsProvider, string Locale) : IRequest<WalletTransaction?>;
@@ -63,6 +67,13 @@ public sealed class WalletHandlers(IAppDb db, ISettings settings, TimeProvider c
         ArgumentNullException.ThrowIfNull(request);
         var userId = request.UserId;
         var query = db.WalletTransactions.AsNoTracking().Where(t => t.UserId == userId).OrderByDescending(t => t.Id);
+        if (request.Page is { } page)
+        {
+            var total = await query.LongCountAsync(cancellationToken).ConfigureAwait(false);
+            var items = await query.Skip((page - 1) * PerPage).Take(PerPage).ToListAsync(cancellationToken).ConfigureAwait(false);
+            return new WalletHistory(items, await BalanceAsync(userId, cancellationToken).ConfigureAwait(false), total);
+        }
+
         var transactions = await (request.Latest ? query.Take(4) : query).ToListAsync(cancellationToken).ConfigureAwait(false);
         return new WalletHistory(transactions, await BalanceAsync(userId, cancellationToken).ConfigureAwait(false));
     }

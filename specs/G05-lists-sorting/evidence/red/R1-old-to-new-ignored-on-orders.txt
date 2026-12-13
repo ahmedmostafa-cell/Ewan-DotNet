@@ -1,0 +1,21 @@
+# R1-old-to-new-ignored-on-orders
+# mutation in src/Ewan.Application/Features/Orders/OrderMoney.cs:
+#   - (oldestFirst ? query.OrderBy
+#   + (false ? query.OrderBy
+
+    0 Warning(s)
+    0 Error(s)
+D:\Ewan-DotNet\wt-g05\tests\Ewan.ContractTests\bin\Debug\net10.0\Ewan.ContractTests.dll (net10.0|x64) passed (3s 289ms)
+D:\Ewan-DotNet\wt-g05\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) passed (3s 649ms)
+failed Ewan.IntegrationTests.Orders.ProviderOrderEndpointTests.G05_D16_old_to_new_lists_the_stores_orders_oldest_first (9s 184ms)
+  Expected Ids(GetAsync(PO + "?sorted=old_to_new", s.Seller)) to be equal to {115L, 113L, 114L}, but {114L, 113L, 115L} differs at index 0.
+    at AwesomeAssertions.Execution.GivenSelectorExtensions.AssertCollectionsHaveSameItems[TActual,TExpected](GivenSelector`1 givenSelector, ICollection`1 expected, Func`3 findIndex)
+    at AwesomeAssertions.Collections.GenericCollectionAssertions`3.AssertSubjectEquality[TExpectation](IEnumerable`1 expectation, Func`3 equalityComparison, String because, Object[] becauseArgs)
+D:\Ewan-DotNet\wt-g05\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) failed with 1 error(s) (11m 51s 080ms)
+Test run summary: Failed!
+  D:\Ewan-DotNet\wt-g05\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) passed (3s 649ms)
+  D:\Ewan-DotNet\wt-g05\tests\Ewan.ContractTests\bin\Debug\net10.0\Ewan.ContractTests.dll (net10.0|x64) passed (3s 289ms)
+  D:\Ewan-DotNet\wt-g05\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) failed with 1 error(s) (11m 51s 080ms)
+  total: 5
+  failed: 1
+  succeeded: 4

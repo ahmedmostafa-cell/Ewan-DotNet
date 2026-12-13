@@ -1,0 +1,21 @@
+# R3-page-ignored-on-wallet
+# mutation in src/Ewan.API/Endpoints/Wallets/WalletEndpoints.cs:
+#   - int? page = provider && input.Has("page")
+#   + int? page = false && input.Has("page")
+
+    0 Warning(s)
+    0 Error(s)
+D:\Ewan-DotNet\wt-g05\tests\Ewan.ContractTests\bin\Debug\net10.0\Ewan.ContractTests.dll (net10.0|x64) passed (2s 519ms)
+D:\Ewan-DotNet\wt-g05\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) passed (2s 941ms)
+failed Ewan.IntegrationTests.Wallets.WalletEndpointTests.G05_D14_provider_wallet_lists_page_when_asked_and_the_client_routes_never_do (5s 484ms)
+  Expected Keys(first) to be equal to {"data", "links", "meta", "status", "message", "balance", "currency"}, but {"status", "message", "data", "balance", "currency"} contains 2 item(s) less.
+    at AwesomeAssertions.Collections.GenericCollectionAssertions`3.AssertSubjectEquality[TExpectation](IEnumerable`1 expectation, Func`3 equalityComparison, String because, Object[] becauseArgs)
+    at AwesomeAssertions.Collections.GenericCollectionAssertions`3.Equal(IEnumerable`1 expected, String because, Object[] becauseArgs)
+D:\Ewan-DotNet\wt-g05\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) failed with 1 error(s) (7m 32s 544ms)
+Test run summary: Failed!
+  D:\Ewan-DotNet\wt-g05\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) passed (2s 941ms)
+  D:\Ewan-DotNet\wt-g05\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) failed with 1 error(s) (7m 32s 544ms)
+  D:\Ewan-DotNet\wt-g05\tests\Ewan.ContractTests\bin\Debug\net10.0\Ewan.ContractTests.dll (net10.0|x64) passed (2s 519ms)
+  total: 5
+  failed: 1
+  succeeded: 4
