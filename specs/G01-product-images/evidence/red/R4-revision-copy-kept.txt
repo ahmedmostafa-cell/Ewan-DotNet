@@ -1,0 +1,19 @@
+# Red demo R4-revision-copy-kept: src/Ewan.Application/Features/Products/ProviderListingFeatures.cs
+# mutation: 'removed.Add(copy);' -> '_ = copy;'
+--- 
++++ 
+@@ -209,5 +209,5 @@
+         if (copy is not null && !await LastPhotoAsync(copy, cancellationToken).ConfigureAwait(false))
+         {
+-            removed.Add(copy);
++            _ = copy;
+         }
+ 
+
+# build: ok
+## tests/Ewan.IntegrationTests (Category=G01)
+failed Ewan.IntegrationTests.Products.ProductImageReviewTests.A2_a_photo_deleted_from_the_original_leaves_the_pending_revision_too (971ms)
+  Expected (ImagesAsync(revision)).Select(i => i.File) to be equal to {"ZtqDVzLqMEiByLVFK00wbV7e09Q7PVjrZ7S7S3ll.png", "CocbLSiJu5FwqGvYIoylrQo9M0fEmThbkg7ZSXem.png"}, but {"BU5z6lOocwyHTooGAUUjHApemXY6LFfMvftoYtr8.png", "YIpR9BmjocI7eJ1b6qedrRx3GBAl1LWdqPigFyYg.png", "ZtqDVzLqMEiByLVFK00wbV7e09Q7PVjrZ7S7S3ll.png", "CocbLSiJu5FwqGvYIoylrQo9M0fEmThbkg7ZSXem.png"} contains 2 item(s) too many.
+  total: 7
+  failed: 1
+  succeeded: 6

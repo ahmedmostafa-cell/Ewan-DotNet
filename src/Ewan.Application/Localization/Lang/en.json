@@ -59,7 +59,8 @@
             "please_try_new_password": "please try new password",
             "min_charge_value": "Minimum charge value is 1",
             "max_charge_value": "Maximun charge value is :max",
-            "product_not_available": "Product not available"
+            "product_not_available": "Product not available",
+            "cannot_delete_last_product_image": "A product must keep at least one image."
         },
         "carts": {
             "check_the_quantity_of_the_products": "check the quantity of the products",

@@ -97,29 +97,30 @@ public static class RevisionMerge
     }
 
     /// <summary>
-    /// For each option the revision has, the original's images of that option are replaced by copies of the revision's
-    /// (S-037 decision 8: Laravel re-pointed rows at files left in the revision's folder, and kept only the last per option).
-    /// The revision's first-variant images replace the original's first-variant images.
+    /// G-01 (ticket A1): the original's product images and size guide become the revision's, matched by option and file —
+    /// a match is kept untouched (same row and file, so the ids the front ends hold stay valid), an image the revision no
+    /// longer has is deleted with its file, and a revision image the original lacks is copied in. A revision holding no
+    /// product image (made before G-01) leaves the original's photos: an approval never leaves a product without one.
+    /// The revision's first-variant images replace the original's first-variant images, as before (S-037 decision 8).
     /// </summary>
     private static void CopyImages(IAppDb db, IPublicDisk disk, Product revision, Product original, ProductVariant? revisionVariant, ProductVariant? originalVariant)
     {
         var productImages = revision.Images.Where(i => i.ProductVariantId is null).ToList();
-        foreach (var option in productImages.Select(i => i.Option).Distinct().ToList())
-        {
-            Replace(db, disk, original, original.Images.Where(i => i.ProductVariantId is null && i.Option == option).ToList(),
-                productImages.Where(i => i.Option == option), revision.Id, null, null);
-        }
+        var wanted = productImages.Select(i => (i.Option, i.File)).ToHashSet();
+        var photos = productImages.Exists(i => i.Option == "product");
+        Remove(db, disk, original, original.Images.Where(i => i.ProductVariantId is null && !wanted.Contains((i.Option, i.File)) && (photos || i.Option != "product")).ToList());
+        var held = original.Images.Where(i => i.ProductVariantId is null).Select(i => (i.Option, i.File)).ToHashSet();
+        Copy(disk, original, productImages.Where(i => !held.Contains((i.Option, i.File))), revision.Id, null, null);
 
         var variantImages = revision.Images.Where(i => revisionVariant is not null && i.ProductVariantId == revisionVariant.Id).ToList();
         if (variantImages.Count > 0 && originalVariant is not null)
         {
-            Replace(db, disk, original, original.Images.Where(i => i.ProductVariantId == originalVariant.Id).ToList(), variantImages, revision.Id,
-                revisionVariant!.Id, originalVariant.Id);
+            Remove(db, disk, original, original.Images.Where(i => i.ProductVariantId == originalVariant.Id).ToList());
+            Copy(disk, original, variantImages, revision.Id, revisionVariant!.Id, originalVariant.Id);
         }
     }
 
-    private static void Replace(IAppDb db, IPublicDisk disk, Product original, List<ProductImage> old, IEnumerable<ProductImage> copies, long revisionId, long? fromVariant,
-        long? toVariant)
+    private static void Remove(IAppDb db, IPublicDisk disk, Product original, List<ProductImage> old)
     {
         foreach (var image in old)
         {
@@ -127,7 +128,10 @@ public static class RevisionMerge
             original.Images.Remove(image);
             db.ProductImages.Remove(image);
         }
+    }
 
+    private static void Copy(IPublicDisk disk, Product original, IEnumerable<ProductImage> copies, long revisionId, long? fromVariant, long? toVariant)
+    {
         foreach (var image in copies.OrderBy(i => i.Id))
         {
             if (disk.Read(ProviderListingHandlers.ImagePath(revisionId, fromVariant, image.File)) is { } bytes)

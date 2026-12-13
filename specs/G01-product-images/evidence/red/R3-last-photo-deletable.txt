@@ -1,0 +1,19 @@
+# Red demo R3-last-photo-deletable: src/Ewan.Application/Features/Products/ProviderListingFeatures.cs
+# mutation: 'if (await LastPhotoAsync(image, cancellationToken).ConfigureAwait(false))' -> 'if (image.Id < 0 && await LastPhotoAsync(image, cancellationToken).ConfigureAwait(false))'
+--- 
++++ 
+@@ -196,5 +196,5 @@
+ 
+         // G-01 (A2): a product keeps at least one photo; size guides and the other photos go without review.
+-        if (await LastPhotoAsync(image, cancellationToken).ConfigureAwait(false))
++        if (image.Id < 0 && await LastPhotoAsync(image, cancellationToken).ConfigureAwait(false))
+         {
+             return false;
+
+# build: ok
+## tests/Ewan.IntegrationTests (Category=G01)
+failed Ewan.IntegrationTests.Products.ProductImageReviewTests.A2_the_last_photo_cannot_be_deleted_but_a_size_guide_can (11s 687ms)
+  Expected (status, body.ToJsonString()) to be equal to
+  total: 7
+  failed: 1
+  succeeded: 6

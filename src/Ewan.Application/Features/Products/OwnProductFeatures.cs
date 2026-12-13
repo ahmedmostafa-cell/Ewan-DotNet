@@ -440,7 +440,7 @@ public sealed class OwnProductHandlers(IAppDb db, LaravelUploads uploads, IPubli
 
     /// <summary>
     /// <c>createChildProduct</c>: a pending copy of the product with the sent changes — texts, the first variant, the first
-    /// listing and its first variant, categories, and the images (copied unless new ones are sent).
+    /// listing and its first variant, categories, and the images (the original's copied, then the sent ones added — G-01).
     /// </summary>
     private async Task<OwnProductSaved> ReviseAsync(Product product, IValidationData input, CancellationToken cancellationToken)
     {
@@ -544,20 +544,18 @@ public sealed class OwnProductHandlers(IAppDb db, LaravelUploads uploads, IPubli
             : (await db.ProductCategories.Where(pc => pc.ProductId == product.Id).Select(pc => pc.CategoryId).ToListAsync(cancellationToken).ConfigureAwait(false)).Cast<object?>().ToList();
         await SyncCategoriesAsync(revision.Id, categories, cancellationToken).ConfigureAwait(false);
 
-        // The sent images (Laravel uploaded them twice: the observer ran on create and on the translation save), else
-        // copies of the original's product images and size guide (a sent size guide replaces the copied one).
-        if (input.Value("images") is not IDictionary { Count: > 0 })
+        // Copies of the original's product images and size guide (a sent size guide replaces the copied one), then the sent
+        // images. Laravel copied only when no images were sent, so approving a revision with new photos dropped the
+        // original's (G-01, ticket A1): the revision describes the whole product the admin approves.
+        var sizeGuide = input.Value("size_guide") is UploadedFileContent;
+        foreach (var image in product.Images.Where(i => i.ProductVariantId is null && !(sizeGuide && i.Option == "size_guide")).OrderBy(i => i.Id))
         {
-            var sizeGuide = input.Value("size_guide") is UploadedFileContent;
-            foreach (var image in product.Images.Where(i => i.ProductVariantId is null && !(sizeGuide && i.Option == "size_guide")).OrderBy(i => i.Id))
+            if (disk.Read(ProviderListingHandlers.ImagePath(product.Id, null, image.File)) is { } bytes)
             {
-                if (disk.Read(ProviderListingHandlers.ImagePath(product.Id, null, image.File)) is { } bytes)
-                {
-                    disk.Put(ProviderListingHandlers.ImagePath(revision.Id, null, image.File), bytes);
-                }
-
-                revision.Images.Add(new ProductImage { Option = image.Option, File = image.File });
+                disk.Put(ProviderListingHandlers.ImagePath(revision.Id, null, image.File), bytes);
             }
+
+            revision.Images.Add(new ProductImage { Option = image.Option, File = image.File });
         }
 
         Upload(revision, input, revision.Id);

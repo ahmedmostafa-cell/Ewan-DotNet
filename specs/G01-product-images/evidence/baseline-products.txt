@@ -1,0 +1,11 @@
+# baseline-products — result lines (full log trimmed: EF debug noise)
+D:\Ewan-DotNet\wt-g01\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) passed (9s 156ms)
+D:\Ewan-DotNet\wt-g01\tests\Ewan.ContractTests\bin\Debug\net10.0\Ewan.ContractTests.dll (net10.0|x64) passed (10s 352ms)
+D:\Ewan-DotNet\wt-g01\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) passed (9m 50s 969ms)
+  D:\Ewan-DotNet\wt-g01\tests\Ewan.ContractTests\bin\Debug\net10.0\Ewan.ContractTests.dll (net10.0|x64) passed (10s 352ms)
+  D:\Ewan-DotNet\wt-g01\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) passed (9s 156ms)
+  D:\Ewan-DotNet\wt-g01\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) passed (9m 50s 969ms)
+  total: 22
+  failed: 0
+  succeeded: 22
+  skipped: 0

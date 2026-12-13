@@ -1,0 +1,16 @@
+# g01-run1 — first G01 run: 6/7 failed on test data (limit_num required on store); fixed in the test
+failed Ewan.IntegrationTests.Products.ProductImageReviewTests.A2_the_last_photo_cannot_be_deleted_but_a_size_guide_can (7s 895ms)
+  Expected status to be HttpStatusCode.OK {value: 200} because {"message":"The given data was invalid.","errors":{"limit_num":["The limit num field is required."]}}, but found HttpStatusCode.UnprocessableEntity {value: 422}.
+failed Ewan.IntegrationTests.Products.ProductImageReviewTests.A1_a_photo_and_size_guide_removed_from_the_revision_go_on_approval (392ms)
+  Expected status to be HttpStatusCode.OK {value: 200} because {"message":"The given data was invalid.","errors":{"limit_num":["The limit num field is required."]}}, but found HttpStatusCode.UnprocessableEntity {value: 422}.
+failed Ewan.IntegrationTests.Products.ProductImageReviewTests.A1_a_revision_with_a_new_photo_keeps_the_originals_and_approval_adds_it (396ms)
+  Expected status to be HttpStatusCode.OK {value: 200} because {"message":"The given data was invalid.","errors":{"limit_num":["The limit num field is required."]}}, but found HttpStatusCode.UnprocessableEntity {value: 422}.
+failed Ewan.IntegrationTests.Products.ProductImageReviewTests.A1_a_price_only_revision_leaves_the_images_as_they_were (356ms)
+  Expected status to be HttpStatusCode.OK {value: 200} because {"message":"The given data was invalid.","errors":{"limit_num":["The limit num field is required."]}}, but found HttpStatusCode.UnprocessableEntity {value: 422}.
+failed Ewan.IntegrationTests.Products.ProductImageReviewTests.A1_the_V2_admin_edit_of_a_revision_merges_the_same_way (354ms)
+  Expected status to be HttpStatusCode.OK {value: 200} because {"message":"The given data was invalid.","errors":{"limit_num":["The limit num field is required."]}}, but found HttpStatusCode.UnprocessableEntity {value: 422}.
+failed Ewan.IntegrationTests.Products.ProductImageReviewTests.A2_a_photo_deleted_from_the_original_leaves_the_pending_revision_too (431ms)
+  Expected status to be HttpStatusCode.OK {value: 200} because {"message":"The given data was invalid.","errors":{"limit_num":["The limit num field is required."]}}, but found HttpStatusCode.UnprocessableEntity {value: 422}.
+  total: 7
+  failed: 6
+  succeeded: 1

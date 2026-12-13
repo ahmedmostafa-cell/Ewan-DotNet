@@ -1,0 +1,6 @@
+# gate-unit — result lines (full log trimmed: EF debug noise)
+D:\Ewan-DotNet\wt-g01\tests\Ewan.UnitTests\bin\Debug\net10.0\Ewan.UnitTests.dll (net10.0|x64) passed (16s 996ms)
+  total: 1638
+  failed: 0
+  succeeded: 1638
+  skipped: 0

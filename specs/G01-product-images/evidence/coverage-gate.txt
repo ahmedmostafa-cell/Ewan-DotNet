@@ -1,0 +1,7 @@
+# tools/coverage-gate.ps1 -ResultsDirectory TestResults (scoped: G01+S034..S038 integration + whole unit project)
+# The script FAILs on the scoped run because suites outside it are not run; G-01's touched classes:
+<class name="Ewan.Application.Features.Products.OwnProductHandlers" line-rate="0.9963369963369964" branch-rate="1"
+<class name="Ewan.Application.Features.Products.ProviderListingHandlers" line-rate="1" branch-rate="1"
+<class name="Ewan.Application.Features.Products.RevisionMerge" line-rate="1" branch-rate="1"
+  Ewan.Application.Features.Products.OwnProductHandlers  line=100% branch=100%  at: 178; 179
+# OwnProductHandlers 178-179 = unchanged FindOwnProduct success return (not G-01 code). RevisionMerge and ProviderListingHandlers are absent from the FAIL list (100%/100%).

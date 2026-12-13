@@ -49,7 +49,7 @@ Changes requested before merging:
 
 | Story | Scope | Priority |
 |---|---|---|
-| G-01 | A1 + A2 product images | Critical, first |
+| G-01 | A1 + A2 product images — `specs/G01-product-images/` (register rows G01-A1, G01-A2 closed) | Critical, first |
 | G-02 | B3 + B4 + B5 ratings | Medium |
 | G-03 | B6 + B7 + B8 product responses | Medium |
 | G-04 | C9 – C13 seed, wording, e2e, search + merge the seeder patch | Low |

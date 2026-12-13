@@ -161,7 +161,11 @@ public static class ProviderProductEndpoints
     private static async Task<IResult> DeleteImage(string image, HttpContext http, IMediator mediator, RequestLocale locale, LaravelAuth auth)
     {
         var user = await auth.RequireUserAsync(http.RequestAborted);
-        await mediator.Send(new DeleteProductImage(image, user.Id), http.RequestAborted);
+        if (!await mediator.Send(new DeleteProductImage(image, user.Id), http.RequestAborted))
+        {
+            return Failed(locale.Value, "api.messages.cannot_delete_last_product_image");
+        }
+
         return new PhpJsonResult(Php.Obj(("status", "success"), ("data", null), ("messages", LaravelTranslator.Default.Get("api.messages.deleted_successfully", locale.Value))));
     }
 
@@ -310,8 +314,8 @@ public static class ProviderProductEndpoints
     private static PhpJsonResult Collection(IEnumerable<object?> items, string message) =>
         new(Php.Obj(("data", Php.List(items)), ("status", "success"), ("message", message)));
 
-    private static PhpJsonResult Failed(string locale) => new(
-        Php.Obj(("status", "fail"), ("data", null), ("message", LaravelTranslator.Default.Get("api.messages.something_went_wrong_please_try_again", locale))),
+    private static PhpJsonResult Failed(string locale, string key = "api.messages.something_went_wrong_please_try_again") => new(
+        Php.Obj(("status", "fail"), ("data", null), ("message", LaravelTranslator.Default.Get(key, locale))),
         StatusCodes.Status422UnprocessableEntity);
 
     private static long Id(string? value) =>
