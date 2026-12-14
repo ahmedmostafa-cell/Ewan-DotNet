@@ -20,7 +20,8 @@ public sealed record CategoriesFeatures(IReadOnlyList<long> CategoryIds) : IRequ
 
 public sealed record CategoryFeatureBundle(CategoryCatalog Catalog, IReadOnlyList<ColorDetail> Colors, IReadOnlyList<SizeDetail> Sizes, IReadOnlyList<FeatureView> Features);
 
-public sealed record ClientView(long Id, string FullName, string? Email, string PhoneCode, string Phone, string? AvatarFile, int NumberOfOrders, string AccountType, bool IsActive, CountryView? Country);
+public sealed record ClientView(long Id, string FullName, string? Email, string PhoneCode, string Phone, string? AvatarFile, int NumberOfOrders, string AccountType, bool IsActive, CountryView? Country,
+    bool IsBanned = false, string? BanReason = null);
 
 /// <summary>Provider <c>provider_clients</c>: the clients who ordered from the provider (none for a guest).</summary>
 public sealed record ProviderClients(long? ProviderUserId) : IRequest<IReadOnlyList<ClientView>>;

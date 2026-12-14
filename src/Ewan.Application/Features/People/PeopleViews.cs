@@ -24,6 +24,6 @@ public static class PeopleViews
             .ConfigureAwait(false)).ToDictionary(c => c.Id, CountryView.From);
         return users.Select(u => new ClientView(u.Id, u.FullName, u.Email, u.PhoneCode, u.Phone, u.AvatarFile,
             (u.AccountType == AccountTypes.Client ? asClient : asProvider).GetValueOrDefault(u.Id), u.AccountType, u.IsActive,
-            countries.GetValueOrDefault(u.CountryId ?? 0))).ToList();
+            countries.GetValueOrDefault(u.CountryId ?? 0), u.IsBanned, u.BanReason)).ToList();
     }
 }

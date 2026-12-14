@@ -64,6 +64,8 @@ ADDITIONS = [
     ("GET", "/api/dashboard/cash_collections", "cash_collections.index", "F-05 CashCollectionEndpoints@index"),
     ("POST", "/api/dashboard/cash_collections", "cash_collections.store", "F-05 CashCollectionEndpoints@store"),
     ("POST", "/api/dashboard/cash_collections/{collection}/correct", "cash_collections.update", "F-05 CashCollectionEndpoints@correct"),
+    ("POST", "/api/dashboard/client/{client}/ban", "client.ban", "G-06 DashboardPeopleEndpoints@ban"),
+    ("POST", "/api/dashboard/client/{client}/unban", "client.ban", "G-06 DashboardPeopleEndpoints@unban"),
 ]
 
 

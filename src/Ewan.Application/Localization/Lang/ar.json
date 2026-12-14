@@ -742,6 +742,8 @@
             "success_add": "تمت الإضافة بنجاح",
             "success_send": "تم الارسال بنجاح",
             "success_update": "تم التعديل بنجاح",
+            "client_banned": "تم حظر العميل",
+            "client_unbanned": "تم رفع الحظر عن العميل",
             "deleted_successfully": "تم الحذف بنجاح",
             "send_successfully": "تم الارسال بنجاح",
             "fail": "حدث خطأ ما حاول مرة اخري",

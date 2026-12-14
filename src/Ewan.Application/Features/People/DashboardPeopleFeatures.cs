@@ -38,6 +38,12 @@ public sealed record SaveClient(string? Id, IValidationData Input, string Locale
 
 public sealed record DeleteClient(string Id) : IRequest<Unit>;
 
+/// <summary>G-06 (B9): ban a client with a reason (<c>ban_reason</c>, required); banning a banned client replaces the reason.</summary>
+public sealed record BanClient(string Id, IValidationData Input, string Locale) : IRequest<ClientDetail>;
+
+/// <summary>G-06 (B9): lift a client's ban and clear its reason; a client who is not banned is answered as is.</summary>
+public sealed record UnbanClient(string Id) : IRequest<ClientDetail>;
+
 public sealed record ProviderPageQuery(PeopleFilter Filter) : IRequest<PeoplePage>;
 
 public sealed record AllProviders : IRequest<IReadOnlyList<ClientView>>;
@@ -57,6 +63,8 @@ public sealed class DashboardPeopleHandlers(IAppDb db, LaravelUploads uploads, I
     IRequestHandler<FindClient, ClientDetail>,
     IRequestHandler<SaveClient, ClientDetail?>,
     IRequestHandler<DeleteClient, Unit>,
+    IRequestHandler<BanClient, ClientDetail>,
+    IRequestHandler<UnbanClient, ClientDetail>,
     IRequestHandler<ProviderPageQuery, PeoplePage>,
     IRequestHandler<AllProviders, IReadOnlyList<ClientView>>,
     IRequestHandler<DeleteProvider, Unit>,
@@ -239,6 +247,21 @@ public sealed class DashboardPeopleHandlers(IAppDb db, LaravelUploads uploads, I
         return Unit.Value;
     }
 
+    public async ValueTask<ClientDetail> Handle(BanClient request, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        var user = await ClientAsync(request.Id, cancellationToken).ConfigureAwait(false);
+        await LaravelValidator.ValidateAsync(request.Input, [new("ban_reason", "required|string|between:3,250")], request.Locale, cancellationToken).ConfigureAwait(false);
+        return await StandingAsync(user, banned: true, PhpInput.Text(request.Input.Value("ban_reason")), cancellationToken).ConfigureAwait(false);
+    }
+
+    public async ValueTask<ClientDetail> Handle(UnbanClient request, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        var user = await ClientAsync(request.Id, cancellationToken).ConfigureAwait(false);
+        return await StandingAsync(user, banned: false, null, cancellationToken).ConfigureAwait(false);
+    }
+
     public async ValueTask<PeoplePage> Handle(ProviderPageQuery request, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
@@ -349,6 +372,18 @@ public sealed class DashboardPeopleHandlers(IAppDb db, LaravelUploads uploads, I
     {
         var key = PhpInput.IntVal(id);
         return await Clients().FirstOrDefaultAsync(u => u.Id == key, cancellationToken).ConfigureAwait(false) ?? throw new ModelNotFoundException();
+    }
+
+    /// <summary>
+    /// G-06: the ban flag and its reason change together. The ban takes effect on the client's next request
+    /// (<see cref="AccountStanding"/>, Q-02), so no token is revoked here.
+    /// </summary>
+    private async Task<ClientDetail> StandingAsync(User user, bool banned, string? reason, CancellationToken cancellationToken)
+    {
+        user.IsBanned = banned;
+        user.BanReason = reason;
+        await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+        return await DetailAsync(user, cancellationToken).ConfigureAwait(false);
     }
 
     /// <summary>SoftDeletes: the account becomes a guest (FE-2).</summary>
