@@ -23,7 +23,7 @@ story (G-01 decision 9, G-06 decision 6). The fence `tests/Ewan.UnitTests/OpenPo
 **When a story ships:** set its rows to `closed` (or `wont-fix` with the reason) with Evidence, add the story to
 **Delivered stories**, and update the counts.
 
-Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01, F-02, F-03, F-04, F-05, F-06, F-07, F-08, Z-01, G-01, G-02, G-05, G-03, G-04, G-06
+Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01, F-02, F-03, F-04, F-05, F-06, F-07, F-08, Z-01, G-01, G-02, G-05, G-03, G-04, G-06, G-07
 
 **Closing stories.** Q-01 phone digit rules · Q-02 provider access and scoping · Q-03 small backend fixes · Q-04 money
 correctness · **Q-05 further backend fixes** — added because Q-03 would have become too large: the backend bugs, gaps
@@ -73,9 +73,9 @@ follow-up work, which is an open row in the story that will do it.
 | G-04 | 0 | 5 | 1 | 6 |
 | G-05 | 0 | 3 | 3 | 6 |
 | G-06 | 0 | 1 | 0 | 1 |
-| G-07 | 1 | 0 | 0 | 1 |
+| G-07 | 0 | 1 | 0 | 1 |
 | Merged S-0NN / R-0N | 0 | 46 | 7 | 53 |
-| Total | 1 | 146 | 100 | 247 |
+| Total | 0 | 147 | 100 | 247 |
 
 ## Register
 
@@ -327,4 +327,4 @@ follow-up work, which is an open row in the story that will do it.
 | C13 | FE reply 2026-12-13, ticket C13 | `GET dashboard/rate_titles` had no keyword search | gap | G-04 | closed | G-04 decision 6: `SeedWordingTests.C13_the_rate_title_list_searches_arabic_and_english_titles`; FE-50 |
 | DEC-G04 | `specs/G04-seed-wording/spec.md` Clarifications | Decisions 1–9: flags on main categories in both seeds, options follow the root flags, building catalogue merged as `--catalog building` (flags on roots in its JSON), title wording, agent-delete message, rate-title keyword, deltas not goldens, C10 deferred | design | G-04 | closed | Decided (owner delegation 2026-12-09); `SeedWordingTests` (G04); FE-50 |
 | B9 | FE reply 2026-12-14 (ticket B9) | The dashboard cannot see, ban or unban a client: the client resources have no `is_ban` / `ban_reason` and there is no ban route (only `is_active` changes) | gap | G-06 | closed | G-06: `is_ban`, `ban_reason` on the client list, `clients_without_pagination` and details; `POST dashboard/client/{client}/ban` (`ban_reason` required) and `/unban`, key `client.ban`; `ClientBanEndpointTests.A_ban_shows_on_the_lists_and_details_refuses_the_app_and_lifts_cleanly`, `ClientBanEndpointTests.A_ban_needs_a_reason_a_client_and_the_ban_permission`; FE-52 |
-| C17 | FE reply 2026-12-14 (ticket C17) | Seed data: every catalogue `product_variants.limit_num` is NULL (the provider form cannot save a seeded product), and rating titles are picked apart from the stars (four-star ratings titled "Poor") | bug | G-07 | open | |
+| C17 | FE reply 2026-12-14 (ticket C17) | Seed data: every catalogue `product_variants.limit_num` is NULL (the provider form cannot save a seeded product), and rating titles are picked apart from the stars (four-star ratings titled "Poor") | bug | G-07 | closed | G-07 decisions 1–3: `LimitNum = 5` (`SimulationSeeder.OrderLimit`, shared with the listing variants) on every catalogue variant of both catalogues and the pending revisions; the title follows the stars (5 Excellent, 4 Good, 3 Poor), the old random draw kept so every other seeded value is unchanged; `SeederTests.G07_every_variant_has_an_order_limit_and_every_rating_title_follows_its_stars`, `BuildingCatalogTests.G07_every_variant_has_an_order_limit_and_every_rating_title_follows_its_stars`; FE-53 |

@@ -52,6 +52,12 @@ public sealed partial class SimulationSeeder
     private readonly List<RejectReason> _clientReasons = [];
     private readonly List<RejectReason> _providerReasons = [];
     private readonly List<RateTitle> _rateTitles = [];
+
+    /// <summary>
+    /// G-07 (C17): the order limit of every seeded catalogue variant and store listing variant. The provider product form
+    /// requires it, so a NULL on the catalogue variant blocked saving any seeded product.
+    /// </summary>
+    internal const int OrderLimit = 5;
     private readonly List<Color> _colors = [];
     private readonly List<Size> _sizes = [];
     private readonly List<(DateTime At, long WalletId, string Type, decimal Amount, long? OrderId, Payment? Payment, string? Reference)> _walletEvents = [];
@@ -568,7 +574,7 @@ public sealed partial class SimulationSeeder
 
             foreach (var v in original.Variants)
             {
-                revision.Variants.Add(new ProductVariant { ColorId = v.ColorId, SizeId = v.SizeId, Features = v.Features, Quantity = v.Quantity, Price = v.Price + 10m, Code = v.Code + "-R", CreatedAt = revision.CreatedAt });
+                revision.Variants.Add(new ProductVariant { ColorId = v.ColorId, SizeId = v.SizeId, Features = v.Features, Quantity = v.Quantity, Price = v.Price + 10m, LimitNum = OrderLimit, Code = v.Code + "-R", CreatedAt = revision.CreatedAt });
             }
 
             _db.Products.Add(revision);
@@ -602,7 +608,7 @@ public sealed partial class SimulationSeeder
                         IsOffer = offer,
                         PriceAfter = offer ? OrderMath.Round(price * 0.85m) : null,
                         Percentage = offer ? 15m : null,
-                        LimitNum = 5,
+                        LimitNum = OrderLimit,
                         Code = variant.Code + "-P" + provider.Id.ToString(CultureInfo.InvariantCulture),
                         CreatedAt = listing.CreatedAt,
                     };
@@ -632,6 +638,9 @@ public sealed partial class SimulationSeeder
         return category;
     }
 
+    /// <summary>G-07 (C17): titles are seeded best first (Excellent, Good, Poor): 5 stars → the first, each star less → the next.</summary>
+    private RateTitle TitleFor(int stars) => _rateTitles[Math.Clamp(5 - stars, 0, _rateTitles.Count - 1)];
+
     private Product NewProduct((string Ar, string En, bool Clothing) category, int number, long? ownerProviderId, List<long> featureValues)
     {
         var adjective = Pick(SeedData.ProductAdjectives);
@@ -658,6 +667,7 @@ public sealed partial class SimulationSeeder
                 Quantity = _random.Next(10, 200),
                 Price = basePrice + (v * 10),
                 OfferPrice = _random.Next(100) < 15 ? OrderMath.Round((basePrice + (v * 10)) * 0.9m) : null,
+                LimitNum = OrderLimit,
                 Code = $"{code}-{v + 1}",
                 CreatedAt = product.CreatedAt,
             });
@@ -1098,7 +1108,11 @@ public sealed partial class SimulationSeeder
         var orders = await _db.Orders.Include(o => o.Items).OrderBy(o => o.Id).ToListAsync(ct);
         foreach (var order in orders.Where(o => o.Status == "finished").Where((_, i) => i % 2 == 0))
         {
-            var rating = new Rating { OrderId = order.Id, UserId = order.UserId, ProviderUserId = order.ProviderUserId, ProviderListingVariantId = order.Items[0].ProviderListingVariantId, RateTitleId = _rateTitles[_random.Next(_rateTitles.Count)].Id, Rate = _random.Next(3, 6), Emoji = _random.Next(1, 6), Review = _texts.RatingReviews[(int)(order.Id % _texts.RatingReviews.Count)], CreatedAt = order.DeliveredAt!.Value.AddDays(1) };
+            // G-07 (C17): the title follows the stars. The draw that used to pick the title is still made, so every other
+            // seeded value, id and image path stays as before.
+            _ = _random.Next(_rateTitles.Count);
+            var stars = _random.Next(3, 6);
+            var rating = new Rating { OrderId = order.Id, UserId = order.UserId, ProviderUserId = order.ProviderUserId, ProviderListingVariantId = order.Items[0].ProviderListingVariantId, RateTitleId = TitleFor(stars).Id, Rate = stars, Emoji = _random.Next(1, 6), Review = _texts.RatingReviews[(int)(order.Id % _texts.RatingReviews.Count)], CreatedAt = order.DeliveredAt!.Value.AddDays(1) };
             if (order.Id % 4 == 0)
             {
                 rating.Images.Add(new RatingImage { File = $"seed/ratings/{order.Id}.jpg", CreatedAt = rating.CreatedAt });

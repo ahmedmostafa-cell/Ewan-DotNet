@@ -42,6 +42,15 @@ public sealed class SeederTests(SeededDatabaseFixture db) : IClassFixture<Seeded
     private static readonly string[] Delivered = ["delivered", "finished"];
 
     [Fact]
+    [Trait("Category", "G07")]
+    public async Task G07_every_variant_has_an_order_limit_and_every_rating_title_follows_its_stars()
+    {
+        await using var context = db.CreateContext();
+        await SeedLimitsAndTitles.EveryVariantHasTheOrderLimitAsync(context, Ct);
+        await SeedLimitsAndTitles.EveryRatingTitleFollowsItsStarsAsync(context, Ct);
+    }
+
+    [Fact]
     public async Task Every_role_status_pay_type_and_coupon_audience_is_present()
     {
         await using var context = db.CreateContext();

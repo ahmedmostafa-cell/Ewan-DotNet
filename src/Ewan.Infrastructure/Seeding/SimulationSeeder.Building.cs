@@ -105,7 +105,7 @@ public sealed partial class SimulationSeeder
                         IsOffer = offer != null,
                         PriceAfter = offer,
                         Percentage = offer is { } after ? Math.Round((variant.Price - after) * 100m / variant.Price, 2) : null,
-                        LimitNum = 5,
+                        LimitNum = OrderLimit,
                         Code = variant.Code + "-P" + provider.Id.ToString(CultureInfo.InvariantCulture),
                         CreatedAt = listing.CreatedAt,
                     };
@@ -157,6 +157,7 @@ public sealed partial class SimulationSeeder
                 Quantity = rows[v].Quantity,
                 Price = rows[v].Price,
                 OfferPrice = rows[v].OfferPrice,
+                LimitNum = OrderLimit,
                 Code = $"{data.Code}-{v + 1}",
                 CreatedAt = product.CreatedAt,
             });

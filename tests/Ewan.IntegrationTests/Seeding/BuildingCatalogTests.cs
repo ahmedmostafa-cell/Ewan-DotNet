@@ -34,6 +34,15 @@ public sealed class BuildingCatalogTests(BuildingCatalogFixture db) : IClassFixt
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
     [Fact]
+    [Trait("Category", "G07")]
+    public async Task G07_every_variant_has_an_order_limit_and_every_rating_title_follows_its_stars()
+    {
+        await using var context = db.CreateContext();
+        await SeedLimitsAndTitles.EveryVariantHasTheOrderLimitAsync(context, Ct);
+        await SeedLimitsAndTitles.EveryRatingTitleFollowsItsStarsAsync(context, Ct);
+    }
+
+    [Fact]
     public async Task The_country_is_saudi_arabia_only()
     {
         await using var context = db.CreateContext();
