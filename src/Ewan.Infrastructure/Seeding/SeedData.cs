@@ -136,6 +136,7 @@ internal static class SeedData
         "destroy" => ("حذف", "Delete"),
         "assign_delivery" => ("تعيين مندوب لـ", "Assign a delivery man to"),
         "payout" => ("تسجيل دفعة في", "Record a payout in"),
+        "ban" => ("حظر وفك حظر", "Ban or unban"),
         _ => (action, action),
     };
 }

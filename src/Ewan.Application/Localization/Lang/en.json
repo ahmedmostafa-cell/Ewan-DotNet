@@ -189,6 +189,8 @@
             "success_add": "added successfully",
             "success_send": "send successfully",
             "success_update": "update successfully",
+            "client_banned": "The client was banned",
+            "client_unbanned": "The client's ban was lifted",
             "fail": "failed try again",
             "deleted_successfully": "deleted successfully",
             "you_cant_do_that": "verify the data",

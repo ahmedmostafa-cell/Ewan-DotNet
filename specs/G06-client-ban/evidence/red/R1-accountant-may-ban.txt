@@ -1,0 +1,12 @@
+R1 mutation: SeedData.AccountantKeys gains client.ban
+-        "provider.index", "provider.show", "wallet.index", "withdrawals.index", "withdrawals.show", "withdrawals.update", "accounting.index", "accounting.show", "accounting.payout", "cash_collections.index", "cash_collections.store", "cash_collections.update",
++        "client.ban", "provider.index", "provider.show", "wallet.index", "withdrawals.index", "withdrawals.show", "withdrawals.update", "accounting.index", "accounting.show", "accounting.payout", "cash_collections.index", "cash_collections.store", "cash_collections.update",
++        "ban" => ("حظر وفك حظر", "Ban or unban"),
+    0 Warning(s)
+    0 Error(s)
+failed Ewan.IntegrationTests.People.ClientBanEndpointTests.A_ban_needs_a_reason_a_client_and_the_ban_permission (3s 840ms)
+  Expected (api.SendJsonAsync(HttpMethod.Post, $"/api/dashboard/client/{id}/ban", accountant, new JsonObject { ["ban_reason"] = "Not allowed"})).Status to be HttpStatusCode.Forbidden {value: 403} because the accountant reads clients but has no client.ban, but found HttpStatusCode.OK {value: 200}.
+D:\Ewan-DotNet\Ewan-DotNet\tests\Ewan.IntegrationTests\bin\Debug\net10.0\Ewan.IntegrationTests.dll (net10.0|x64) failed with 1 error(s) (1m 04s 236ms)
+  total: 2
+  failed: 1
+  succeeded: 1

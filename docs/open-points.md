@@ -6,8 +6,9 @@ story's verification record, the front-end handoffs that need front-end code, th
 deferred work. Every later story closes rows here.
 
 **Closure rule.** By the last story of the programme (**Z-01**) every row is `closed` or `wont-fix`. **The last story may
-not merge while any row is open.** The **G phase** (G-01 … G-05, `docs/handoff/fe-reply-2026-12-13-triage.md`) reopened
-the register after Z-01: its last story, **G-05**, is now the final story (G-01 decision 9). The fence `tests/Ewan.UnitTests/OpenPoints/OpenPointsRegisterTests.cs`
+not merge while any row is open.** The **G phase** (G-01 … G-05, `docs/handoff/fe-reply-2026-12-13-triage.md`; G-06, G-07 from the second reply,
+`docs/handoff/fe-reply-2026-12-14-triage.md`) reopened the register after Z-01: its last story, **G-07**, is now the final
+story (G-01 decision 9, G-06 decision 6). The fence `tests/Ewan.UnitTests/OpenPoints/OpenPointsRegisterTests.cs`
 (Trait `OPEN`, runs in CI) enforces it:
 
 - every row has the seven columns, a known Kind, Status and Closing story, and a unique ID;
@@ -15,14 +16,14 @@ the register after Z-01: its last story, **G-05**, is now the final story (G-01 
   "Laravel parity kept, …" or "front-end only, handoff FE-n delivered");
 - no row is `open` whose Closing story is delivered: an `S-0NN`/`R-0N` story (all merged), a story in
   `tests/Ewan.ContractTests/active-stories.txt`, or a Q/F/Z story named in **Delivered stories** below;
-- once the final story (**G-05**) is delivered, no row at all may be open;
+- once the final story (**G-07**) is delivered, no row at all may be open;
 - the status counts below match the rows (every planned story, the merged stories as one line, the total; a stale
   table makes the fence print the expected one).
 
 **When a story ships:** set its rows to `closed` (or `wont-fix` with the reason) with Evidence, add the story to
 **Delivered stories**, and update the counts.
 
-Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01, F-02, F-03, F-04, F-05, F-06, F-07, F-08, Z-01, G-01, G-02, G-05, G-03, G-04
+Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01, F-02, F-03, F-04, F-05, F-06, F-07, F-08, Z-01, G-01, G-02, G-05, G-03, G-04, G-06
 
 **Closing stories.** Q-01 phone digit rules · Q-02 provider access and scoping · Q-03 small backend fixes · Q-04 money
 correctness · **Q-05 further backend fixes** — added because Q-03 would have become too large: the backend bugs, gaps
@@ -32,8 +33,9 @@ authentication and dashboard rows, **Q-06** the app-facing rows (lists, pushes, 
 receipt confirmation, F-04 accountant statement, F-05 wallet/cash ledger, F-06 Tabby, F-07 Tamara, F-08 targeted
 coupons) · Z-01 final closing story (front-end-only findings closed through a consolidated handoff, front-end
 confirmations, deferred and doc-only items) · G-01 … G-05 the front-end reply of 2026-12-13 (G-01 product images,
-G-02 ratings, G-03 product responses, G-04 seed/wording/e2e/search, G-05 lists, sorting, refusal message; G-05 also closes
-the G phase's leftover rows). Rows already closed by a merged story name that story (S-0NN, R-0N).
+G-02 ratings, G-03 product responses, G-04 seed/wording/e2e/search, G-05 lists, sorting, refusal message; G-05 also closed
+the first reply's leftover rows) · G-06, G-07 the front-end reply of 2026-12-14 (G-06 client ban from the dashboard, G-07
+seed order limits and rating titles; G-07 closes the G phase). Rows already closed by a merged story name that story (S-0NN, R-0N).
 
 **Front-end findings.** A QC finding whose fix is front-end only is assigned to Z-01: the backend side is done, and
 Z-01 closes it as `wont-fix` with "front-end only, handoff FE-n delivered" once the consolidated handoff exists, or as
@@ -70,8 +72,10 @@ follow-up work, which is an open row in the story that will do it.
 | G-03 | 0 | 3 | 0 | 3 |
 | G-04 | 0 | 5 | 1 | 6 |
 | G-05 | 0 | 3 | 3 | 6 |
+| G-06 | 0 | 1 | 0 | 1 |
+| G-07 | 1 | 0 | 0 | 1 |
 | Merged S-0NN / R-0N | 0 | 46 | 7 | 53 |
-| Total | 0 | 145 | 100 | 245 |
+| Total | 1 | 146 | 100 | 247 |
 
 ## Register
 
@@ -322,3 +326,5 @@ follow-up work, which is an open row in the story that will do it.
 | C12 | FE reply 2026-12-13, ticket C12 | Refused delivery-agent delete answered the generic "data was not saved" message | gap | G-04 | closed | G-04 decision 5: key `dashboard.messages.delivery_agent_has_orders`; `SeedWordingTests.C12_a_refused_delivery_agent_delete_says_he_has_orders`; FE-50 |
 | C13 | FE reply 2026-12-13, ticket C13 | `GET dashboard/rate_titles` had no keyword search | gap | G-04 | closed | G-04 decision 6: `SeedWordingTests.C13_the_rate_title_list_searches_arabic_and_english_titles`; FE-50 |
 | DEC-G04 | `specs/G04-seed-wording/spec.md` Clarifications | Decisions 1–9: flags on main categories in both seeds, options follow the root flags, building catalogue merged as `--catalog building` (flags on roots in its JSON), title wording, agent-delete message, rate-title keyword, deltas not goldens, C10 deferred | design | G-04 | closed | Decided (owner delegation 2026-12-09); `SeedWordingTests` (G04); FE-50 |
+| B9 | FE reply 2026-12-14 (ticket B9) | The dashboard cannot see, ban or unban a client: the client resources have no `is_ban` / `ban_reason` and there is no ban route (only `is_active` changes) | gap | G-06 | closed | G-06: `is_ban`, `ban_reason` on the client list, `clients_without_pagination` and details; `POST dashboard/client/{client}/ban` (`ban_reason` required) and `/unban`, key `client.ban`; `ClientBanEndpointTests.A_ban_shows_on_the_lists_and_details_refuses_the_app_and_lifts_cleanly`, `ClientBanEndpointTests.A_ban_needs_a_reason_a_client_and_the_ban_permission`; FE-52 |
+| C17 | FE reply 2026-12-14 (ticket C17) | Seed data: every catalogue `product_variants.limit_num` is NULL (the provider form cannot save a seeded product), and rating titles are picked apart from the stars (four-star ratings titled "Poor") | bug | G-07 | open | |

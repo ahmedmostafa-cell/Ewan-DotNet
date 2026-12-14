@@ -35,6 +35,12 @@ public static class DashboardPeopleEndpoints
             await mediator.Send(new DeleteClient(client), http.RequestAborted);
             return Deleted(locale);
         });
+        dashboard.MapPost("/api/dashboard/client/{client}/ban", async (string client, HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk) =>
+            Single(Client(await mediator.Send(new BanClient(client, new LaravelValidationData(http.LaravelInput()), locale.Value), http.RequestAborted), http, locale, disk),
+                LaravelTranslator.Default.Get("dashboard.messages.client_banned", locale.Value)));
+        dashboard.MapPost("/api/dashboard/client/{client}/unban", async (string client, HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk) =>
+            Single(Client(await mediator.Send(new UnbanClient(client), http.RequestAborted), http, locale, disk),
+                LaravelTranslator.Default.Get("dashboard.messages.client_unbanned", locale.Value)));
 
         dashboard.MapGet("/api/dashboard/provider", ProviderIndex);
         dashboard.MapGet("/api/dashboard/providers_without_pagination", ProvidersWithoutPagination);
@@ -51,13 +57,13 @@ public static class DashboardPeopleEndpoints
     }
 
     private static async Task<IResult> ClientIndex(HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk) =>
-        Page(await mediator.Send(new ClientPageQuery(Filter(http)), http.RequestAborted), http, locale, disk);
+        Page(await mediator.Send(new ClientPageQuery(Filter(http)), http.RequestAborted), http, locale, disk, withBan: true);
 
     private static async Task<IResult> ProviderIndex(HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk) =>
         Page(await mediator.Send(new ProviderPageQuery(Filter(http)), http.RequestAborted), http, locale, disk);
 
     private static async Task<IResult> ClientsWithoutPagination(HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk) =>
-        List(await mediator.Send(new AllClients(), http.RequestAborted), http, locale, disk);
+        List(await mediator.Send(new AllClients(), http.RequestAborted), http, locale, disk, withBan: true);
 
     private static async Task<IResult> ProvidersWithoutPagination(HttpContext http, IMediator mediator, RequestLocale locale, IPublicDisk disk) =>
         List(await mediator.Send(new AllProviders(), http.RequestAborted), http, locale, disk);
@@ -89,7 +95,25 @@ public static class DashboardPeopleEndpoints
             ("country", c.Country is { } country ? CountryResources.Simple(country, locale.Value, root, disk) : null),
             ("lat", detail.Lat),
             ("lng", detail.Lng),
-            ("location_description", detail.LocationDescription));
+            ("location_description", detail.LocationDescription),
+            ("is_ban", c.IsBanned),
+            ("ban_reason", c.BanReason));
+    }
+
+    /// <summary>
+    /// The list item: <c>SimpleClientResource</c>, plus the ban state on the client lists only (G-06, B9). The resource is
+    /// shared with orders, products and withdrawals, whose answers stay as they are.
+    /// </summary>
+    private static PhpMap Item(ClientView user, string locale, string root, IPublicDisk disk, bool withBan)
+    {
+        var item = CategoryEndpoints.SimpleUser(user, locale, root, disk);
+        if (withBan)
+        {
+            item.Set("is_ban", user.IsBanned);
+            item.Set("ban_reason", user.BanReason);
+        }
+
+        return item;
     }
 
     private static PeopleFilter Filter(HttpContext http)
@@ -100,18 +124,18 @@ public static class DashboardPeopleEndpoints
             LaravelPaginator.CurrentPage(input.Get("page")));
     }
 
-    private static PhpJsonResult Page(PeoplePage page, HttpContext http, RequestLocale locale, IPublicDisk disk)
+    private static PhpJsonResult Page(PeoplePage page, HttpContext http, RequestLocale locale, IPublicDisk disk, bool withBan = false)
     {
         var root = Root(http);
         return new PhpJsonResult(LaravelPaginator.ResourceCollection(
-            page.Items.Select(u => (object?)CategoryEndpoints.SimpleUser(u, locale.Value, root, disk)).ToList(),
+            page.Items.Select(u => (object?)Item(u, locale.Value, root, disk, withBan)).ToList(),
             page.Total, PeopleFilter.PerPage, page.Page, PageUrl.Of(http), locale.Value, Php.Obj(("status", "success"), ("message", ""))));
     }
 
-    private static PhpJsonResult List(IReadOnlyList<ClientView> users, HttpContext http, RequestLocale locale, IPublicDisk disk)
+    private static PhpJsonResult List(IReadOnlyList<ClientView> users, HttpContext http, RequestLocale locale, IPublicDisk disk, bool withBan = false)
     {
         var root = Root(http);
-        return new PhpJsonResult(Php.Obj(("data", Php.List(users.Select(u => CategoryEndpoints.SimpleUser(u, locale.Value, root, disk)))), ("status", "success"), ("message", "")));
+        return new PhpJsonResult(Php.Obj(("data", Php.List(users.Select(u => Item(u, locale.Value, root, disk, withBan)))), ("status", "success"), ("message", "")));
     }
 
     private static PhpJsonResult Single(PhpMap data, string message) => new(Php.Obj(("data", data), ("status", "success"), ("message", message)));

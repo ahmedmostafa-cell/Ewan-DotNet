@@ -70,7 +70,7 @@ internal static partial class TraceabilityMatrix
     [GeneratedRegex(@"^\| (S-\d{3}) \| ([A-Z|]+) \| `([^`]+)` \| `([^`]+)` \|$")]
     private static partial Regex ManifestRow();
 
-    [GeneratedRegex(@"^\| ([A-Z]+) \| `([^`]+)` \| (S-\d{3}|F-\d{2}) \|")]
+    [GeneratedRegex(@"^\| ([A-Z]+) \| `([^`]+)` \| (S-\d{3}|[FG]-\d{2}) \|")]
     private static partial Regex AdditionRow();
 
     [GeneratedRegex(@"\{([^}]+)\}")]

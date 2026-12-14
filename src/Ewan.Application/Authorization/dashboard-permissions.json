@@ -287,6 +287,20 @@
   "action": "Client/ClientController@update"
  },
  {
+  "method": "POST",
+  "uri": "/api/dashboard/client/{client}/ban",
+  "access": "permission",
+  "key": "client.ban",
+  "action": "G-06 DashboardPeopleEndpoints@ban"
+ },
+ {
+  "method": "POST",
+  "uri": "/api/dashboard/client/{client}/unban",
+  "access": "permission",
+  "key": "client.ban",
+  "action": "G-06 DashboardPeopleEndpoints@unban"
+ },
+ {
   "method": "GET",
   "uri": "/api/dashboard/client_orders/{id}",
   "access": "permission",

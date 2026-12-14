@@ -1,0 +1,142 @@
+[
+  {
+    "story": "S-033",
+    "scenario": "clients",
+    "step": 2,
+    "path": "body:data.is_ban",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-06 decision 3 (front-end ticket B9): the dashboard client lists and the client resource add is_ban and ban_reason after the existing keys, so the admin can see a client's ban; Laravel had no ban state there. FE-52.",
+    "designRef": "specs/G06-client-ban/spec.md Decision 3"
+  },
+  {
+    "story": "S-033",
+    "scenario": "clients",
+    "step": 2,
+    "path": "body:data.ban_reason",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-06 decision 3 (front-end ticket B9): the dashboard client lists and the client resource add is_ban and ban_reason after the existing keys, so the admin can see a client's ban; Laravel had no ban state there. FE-52.",
+    "designRef": "specs/G06-client-ban/spec.md Decision 3"
+  },
+  {
+    "story": "S-033",
+    "scenario": "clients",
+    "step": 4,
+    "path": "body:data[*].is_ban",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-06 decision 3 (front-end ticket B9): the dashboard client lists and the client resource add is_ban and ban_reason after the existing keys, so the admin can see a client's ban; Laravel had no ban state there. FE-52.",
+    "designRef": "specs/G06-client-ban/spec.md Decision 3"
+  },
+  {
+    "story": "S-033",
+    "scenario": "clients",
+    "step": 4,
+    "path": "body:data[*].ban_reason",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-06 decision 3 (front-end ticket B9): the dashboard client lists and the client resource add is_ban and ban_reason after the existing keys, so the admin can see a client's ban; Laravel had no ban state there. FE-52.",
+    "designRef": "specs/G06-client-ban/spec.md Decision 3"
+  },
+  {
+    "story": "S-033",
+    "scenario": "clients",
+    "step": 5,
+    "path": "body:data.is_ban",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-06 decision 3 (front-end ticket B9): the dashboard client lists and the client resource add is_ban and ban_reason after the existing keys, so the admin can see a client's ban; Laravel had no ban state there. FE-52.",
+    "designRef": "specs/G06-client-ban/spec.md Decision 3"
+  },
+  {
+    "story": "S-033",
+    "scenario": "clients",
+    "step": 5,
+    "path": "body:data.ban_reason",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-06 decision 3 (front-end ticket B9): the dashboard client lists and the client resource add is_ban and ban_reason after the existing keys, so the admin can see a client's ban; Laravel had no ban state there. FE-52.",
+    "designRef": "specs/G06-client-ban/spec.md Decision 3"
+  },
+  {
+    "story": "S-033",
+    "scenario": "clients",
+    "step": 6,
+    "path": "body:data.is_ban",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-06 decision 3 (front-end ticket B9): the dashboard client lists and the client resource add is_ban and ban_reason after the existing keys, so the admin can see a client's ban; Laravel had no ban state there. FE-52.",
+    "designRef": "specs/G06-client-ban/spec.md Decision 3"
+  },
+  {
+    "story": "S-033",
+    "scenario": "clients",
+    "step": 6,
+    "path": "body:data.ban_reason",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-06 decision 3 (front-end ticket B9): the dashboard client lists and the client resource add is_ban and ban_reason after the existing keys, so the admin can see a client's ban; Laravel had no ban state there. FE-52.",
+    "designRef": "specs/G06-client-ban/spec.md Decision 3"
+  },
+  {
+    "story": "S-033",
+    "scenario": "clients",
+    "step": 7,
+    "path": "body:data.is_ban",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-06 decision 3 (front-end ticket B9): the dashboard client lists and the client resource add is_ban and ban_reason after the existing keys, so the admin can see a client's ban; Laravel had no ban state there. FE-52.",
+    "designRef": "specs/G06-client-ban/spec.md Decision 3"
+  },
+  {
+    "story": "S-033",
+    "scenario": "clients",
+    "step": 7,
+    "path": "body:data.ban_reason",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-06 decision 3 (front-end ticket B9): the dashboard client lists and the client resource add is_ban and ban_reason after the existing keys, so the admin can see a client's ban; Laravel had no ban state there. FE-52.",
+    "designRef": "specs/G06-client-ban/spec.md Decision 3"
+  },
+  {
+    "story": "S-033",
+    "scenario": "clients",
+    "step": 8,
+    "path": "body:data[*].is_ban",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-06 decision 3 (front-end ticket B9): the dashboard client lists and the client resource add is_ban and ban_reason after the existing keys, so the admin can see a client's ban; Laravel had no ban state there. FE-52.",
+    "designRef": "specs/G06-client-ban/spec.md Decision 3"
+  },
+  {
+    "story": "S-033",
+    "scenario": "clients",
+    "step": 8,
+    "path": "body:data[*].ban_reason",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-06 decision 3 (front-end ticket B9): the dashboard client lists and the client resource add is_ban and ban_reason after the existing keys, so the admin can see a client's ban; Laravel had no ban state there. FE-52.",
+    "designRef": "specs/G06-client-ban/spec.md Decision 3"
+  },
+  {
+    "story": "S-033",
+    "scenario": "clients",
+    "step": 11,
+    "path": "body:data[*].is_ban",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-06 decision 3 (front-end ticket B9): the dashboard client lists and the client resource add is_ban and ban_reason after the existing keys, so the admin can see a client's ban; Laravel had no ban state there. FE-52.",
+    "designRef": "specs/G06-client-ban/spec.md Decision 3"
+  },
+  {
+    "story": "S-033",
+    "scenario": "clients",
+    "step": 11,
+    "path": "body:data[*].ban_reason",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-06 decision 3 (front-end ticket B9): the dashboard client lists and the client resource add is_ban and ban_reason after the existing keys, so the admin can see a client's ban; Laravel had no ban state there. FE-52.",
+    "designRef": "specs/G06-client-ban/spec.md Decision 3"
+  }
+]

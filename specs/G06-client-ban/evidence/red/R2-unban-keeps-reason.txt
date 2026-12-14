@@ -1,0 +1,12 @@
+R2 mutation: unban keeps the old ban reason
+384c384
+<         user.BanReason = reason;
+---
+>         user.BanReason = reason ?? user.BanReason;
+    0 Warning(s)
+    0 Error(s)
+failed Ewan.IntegrationTests.People.ClientBanEndpointTests.A_ban_shows_on_the_lists_and_details_refuses_the_app_and_lifts_cleanly (487ms)
+  Expected (body["data"]!["is_ban"]!.GetValue<bool>(), body["data"]!["ban_reason"]) to be equal to
+  total: 2
+  failed: 1
+  succeeded: 1

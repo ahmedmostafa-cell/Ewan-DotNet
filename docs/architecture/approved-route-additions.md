@@ -37,3 +37,5 @@ Routes .NET may serve that Laravel's `route:list` does not contain. Each needs a
 | POST | `/api/client/orders/{id}/tamara` | F-07 | Rev 4 §3 F-07: a Tamara checkout for the client's unpaid Tamara order (same flow as Tabby; FE-45) |
 | POST | `/api/client/orders/{id}/tamara/confirm` | F-07 | Rev 4 §3 F-07: the app confirms a Tamara payment; authorised and captured only after Tamara approves (FE-45) |
 | POST | `/api/webhooks/tamara` | F-07 | Rev 4 §3 F-07: Tamara's notifications (HS256-signed token; the order is re-read from Tamara) |
+| POST | `/api/dashboard/client/{client}/ban` | G-06 | Front-end ticket B9 (2026-12-14): the dashboard bans a client with a `ban_reason`; the app refuses a banned account on its next request (Q-02). Key `client.ban` (FE-52) |
+| POST | `/api/dashboard/client/{client}/unban` | G-06 | B9: lift the ban and clear the reason (`client.ban`, FE-52) |
