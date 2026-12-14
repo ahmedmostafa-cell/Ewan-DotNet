@@ -1,0 +1,12 @@
+R1 mutation: titles mapped in reverse (3 stars -> Excellent)
+642c642
+<     private RateTitle TitleFor(int stars) => _rateTitles[Math.Clamp(5 - stars, 0, _rateTitles.Count - 1)];
+---
+>     private RateTitle TitleFor(int stars) => _rateTitles[Math.Clamp(stars - 3, 0, _rateTitles.Count - 1)];
+    0 Warning(s)
+    0 Error(s)
+failed Ewan.IntegrationTests.Seeding.SeederTests.G07_every_variant_has_an_order_limit_and_every_rating_title_follows_its_stars (429ms)
+failed Ewan.IntegrationTests.Seeding.BuildingCatalogTests.G07_every_variant_has_an_order_limit_and_every_rating_title_follows_its_stars (17ms)
+  total: 2
+  failed: 2
+  succeeded: 0
