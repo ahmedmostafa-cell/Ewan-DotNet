@@ -51,6 +51,8 @@ public sealed class ClientBanEndpointTests(CountriesApiFixture api) : IClassFixt
 
         var again = await api.SendJsonAsync(HttpMethod.Post, $"/api/dashboard/client/{id}/ban", admin, new JsonObject { ["ban_reason"] = "Abusive reviews" });
         (again.Status, again.Body["data"]!["ban_reason"]!.GetValue<string>()).Should().Be((HttpStatusCode.OK, "Abusive reviews"), "banning again replaces the reason");
+        (await api.SendJsonAsync(HttpMethod.Get, "/api/client/profile", app, locale: "ar")).Body["message"]!.GetValue<string>()
+            .Should().Be("الحساب محظور من الإدارة بسبب: Abusive reviews", "G-08 decision 2: a space before the reason (the front-end saw «بسببAbusive»)");
 
         (status, body) = await api.SendJsonAsync(HttpMethod.Post, $"/api/dashboard/client/{id}/unban", admin, locale: "ar");
         status.Should().Be(HttpStatusCode.OK, body.ToJsonString());

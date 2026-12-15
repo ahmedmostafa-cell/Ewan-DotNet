@@ -324,6 +324,39 @@ public sealed class ReturnEndpointTests(ClientAuthFixture api) : IClassFixture<C
     }
 
     [Fact]
+    [Trait("Category", "G08")]
+    public async Task G08_an_accepted_cash_return_credits_the_clients_wallet_once()
+    {
+        var s = await ShopAsync();
+        var (order, items) = await PlaceAsync(s, "cash", true, (s.V1, 2), (s.V2, 1));
+        (await api.PostAsync(R, Request(order.Id, (items[0], 1), (items[1], 1)), s.Token)).Status.Should().Be(HttpStatusCode.OK);
+        var (a, b) = (await ReturnLineAsync(items[0]), await ReturnLineAsync(items[1]));
+
+        var before = await BalanceAsync(s.Buyer);
+        (await DecideAsync(s.Seller, a, "accepted")).Status.Should().Be(HttpStatusCode.OK);
+        (await DecideAsync(s.Seller, a, "accepted")).Status.Should().Be(HttpStatusCode.NotFound, "a decided line is never credited twice");
+        (await DecideAsync(s.Seller, b, "rejected", "worn out")).Status.Should().Be(HttpStatusCode.OK);
+
+        // The 10 line plus its 15% VAT; the rejected line gives nothing back.
+        (await BalanceAsync(s.Buyer) - before).Should().Be(11.50m);
+        await using var db = api.CreateContext();
+        var credit = await db.WalletTransactions.Where(t => t.OrderId == order.Id).SingleAsync(Ct);
+        (credit.Type, credit.Amount, credit.UserId, credit.PaymentId, credit.BalanceAfter - credit.BalanceBefore)
+            .Should().Be(("charge", 11.50m, s.Buyer, (long?)null, 11.50m), "a cash order has no payment to point at");
+        (await db.Refunds.CountAsync(r => r.OrderId == order.Id, Ct)).Should().Be(0, "no captured payment was refunded");
+        (await db.VendorLedgerEntries.Where(e => e.OrderId == order.Id && e.Type == "sale_reversal").Select(e => e.Amount).SingleAsync(Ct))
+            .Should().Be(-10m, "the store's sale is reversed as for any other order");
+
+        // A cash line the coupon paid for in full (no VAT) gives nothing back and writes no empty transaction.
+        var (free, freeItems) = await PlaceAsync(s, "cash", true, (s.V1, 1));
+        await api.SqlAsync($"UPDATE orders SET discount = items_total, vat_percentage = 0 WHERE id = {free.Id}");
+        (await api.PostAsync(R, Request(free.Id, (freeItems[0], 1)), s.Token)).Status.Should().Be(HttpStatusCode.OK);
+        var paid = await BalanceAsync(s.Buyer);
+        (await DecideAsync(s.Seller, await ReturnLineAsync(freeItems[0]), "accepted")).Status.Should().Be(HttpStatusCode.OK);
+        (await BalanceAsync(s.Buyer), await db.WalletTransactions.CountAsync(t => t.OrderId == free.Id, Ct)).Should().Be((paid, 0));
+    }
+
+    [Fact]
     [Trait("Category", "Q06")]
     public async Task Coupon_shares_and_captured_money_bound_the_credit_and_the_dashboard_lists_returns()
     {
@@ -401,7 +434,8 @@ public sealed class ReturnEndpointTests(ClientAuthFixture api) : IClassFixture<C
         // Q-04 (E3): 10 − 1 = 9 (from the first payment only), 10 − 5 = 5, 20 − 5 × 20/120 (0.83) = 19.17; the card order's 20
         // (no coupon) stops at its captured 3. Laravel's coupon percentages gave 1, 9.5 and nothing. Q-06 (Q04-N2): each adds
         // its line's 15% VAT (1.50, 1.50, 3), still within the captured money.
-        (await BalanceAsync(s.Buyer) - paid).Should().Be(10.50m + 6.50m + 22.17m + 3m);
+        // G-08 decision 3: the delivered cash order's 20 line plus its VAT (23) is credited too; Laravel credited nothing for cash.
+        (await BalanceAsync(s.Buyer) - paid).Should().Be(10.50m + 6.50m + 22.17m + 3m + 23m);
         await using (var db = api.CreateContext())
         {
             (await db.ReturnItems.Where(i => i.OrderItemId == valueItems[0]).Select(i => i.AcceptedPrice).SingleAsync(Ct),

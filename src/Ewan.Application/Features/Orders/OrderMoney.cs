@@ -54,15 +54,7 @@ internal static class OrderMoney
             return 0;
         }
 
-        var wallet = await db.Wallets.AsNoTracking().FirstOrDefaultAsync(w => w.UserId == userId, cancellationToken).ConfigureAwait(false);
-        if (wallet is null)
-        {
-            wallet = new Wallet { UserId = userId };
-            db.Wallets.Add(wallet);
-            await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
-        }
-
-        var walletId = wallet.Id;
+        var walletId = await WalletIdAsync(db, userId, cancellationToken).ConfigureAwait(false);
         var credited = 0m;
         foreach (var (allocation, method, left) in allocations)
         {
@@ -93,9 +85,7 @@ internal static class OrderMoney
                 continue;
             }
 
-            await db.Wallets.Where(w => w.Id == walletId).ExecuteUpdateAsync(s => s.SetProperty(w => w.Balance, w => w.Balance + amount), cancellationToken)
-                .ConfigureAwait(false);
-            var after = await db.Wallets.AsNoTracking().Where(w => w.Id == walletId).Select(w => w.Balance).FirstAsync(cancellationToken).ConfigureAwait(false);
+            await CreditAsync(db, walletId, userId, amount, orderId, allocation.PaymentId, cancellationToken).ConfigureAwait(false);
             db.Refunds.Add(new Refund
             {
                 PaymentId = allocation.PaymentId,
@@ -107,20 +97,52 @@ internal static class OrderMoney
                 Status = "succeeded",
                 OperationKey = operationKey,
             });
-            db.WalletTransactions.Add(new WalletTransaction
-            {
-                UserId = userId,
-                WalletId = walletId,
-                Type = "charge",
-                BalanceBefore = OrderMath.Less(after, amount),
-                BalanceAfter = after,
-                Amount = amount,
-                OrderId = orderId,
-                PaymentId = allocation.PaymentId,
-            });
         }
 
         return credited;
+    }
+
+    /// <summary>
+    /// G-08 decision 3 (front-end question on cash returns): a cash order has no captured payment, so <see cref="RefundAsync"/> finds
+    /// nothing; the client paid the courier on delivery, so an accepted return line of a cash order credits the wallet directly.
+    /// </summary>
+    internal static async Task CreditCashReturnAsync(IAppDb db, long orderId, long userId, decimal amount, CancellationToken cancellationToken)
+    {
+        var walletId = await WalletIdAsync(db, userId, cancellationToken).ConfigureAwait(false);
+        await CreditAsync(db, walletId, userId, amount, orderId, null, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>The client's wallet id, creating an empty wallet when the client has none yet.</summary>
+    private static async Task<long> WalletIdAsync(IAppDb db, long userId, CancellationToken cancellationToken)
+    {
+        var wallet = await db.Wallets.AsNoTracking().FirstOrDefaultAsync(w => w.UserId == userId, cancellationToken).ConfigureAwait(false);
+        if (wallet is null)
+        {
+            wallet = new Wallet { UserId = userId };
+            db.Wallets.Add(wallet);
+            await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+        }
+
+        return wallet.Id;
+    }
+
+    /// <summary>An atomic credit (a concurrent wallet movement is never overwritten) and its <c>charge</c> transaction.</summary>
+    private static async Task CreditAsync(IAppDb db, long walletId, long userId, decimal amount, long orderId, long? paymentId, CancellationToken cancellationToken)
+    {
+        await db.Wallets.Where(w => w.Id == walletId).ExecuteUpdateAsync(s => s.SetProperty(w => w.Balance, w => w.Balance + amount), cancellationToken)
+            .ConfigureAwait(false);
+        var after = await db.Wallets.AsNoTracking().Where(w => w.Id == walletId).Select(w => w.Balance).FirstAsync(cancellationToken).ConfigureAwait(false);
+        db.WalletTransactions.Add(new WalletTransaction
+        {
+            UserId = userId,
+            WalletId = walletId,
+            Type = "charge",
+            BalanceBefore = OrderMath.Less(after, amount),
+            BalanceAfter = after,
+            Amount = amount,
+            OrderId = orderId,
+            PaymentId = paymentId,
+        });
     }
 }
 

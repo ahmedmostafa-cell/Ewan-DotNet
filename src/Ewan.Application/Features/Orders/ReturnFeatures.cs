@@ -234,7 +234,8 @@ public sealed class ReturnHandlers(IAppDb db, ISettings settings, LaravelUploads
 
     /// <summary>
     /// <c>acceptReturn</c>: the line's quantity goes back on sale; a card or wallet order refunds the credited price to the client's
-    /// wallet from its captured money only (never below zero, never past what was captured); a delivered sale is reversed for the
+    /// wallet from its captured money only (never below zero, never past what was captured), a cash order credits it to the wallet
+    /// (G-08 decision 3); a delivered sale is reversed for the
     /// vendor at the line's price with its share of commission (R-01 §8.6).
     /// </summary>
     private async Task AcceptAsync(Order order, ReturnItem item, decimal credited, CancellationToken cancellationToken)
@@ -244,7 +245,12 @@ public sealed class ReturnHandlers(IAppDb db, ISettings settings, LaravelUploads
         await OrderMoney.RestockAsync(db, variantId, item.Quantity, cancellationToken).ConfigureAwait(false);
 
         var itemKey = item.Id.ToString(CultureInfo.InvariantCulture);
-        if (order.PayType != "cash" && credited > 0)
+        if (credited > 0 && order.PayType == "cash")
+        {
+            // G-08 decision 3: the client paid the courier; the credit goes to the wallet (Laravel refunded card and wallet orders only).
+            await OrderMoney.CreditCashReturnAsync(db, order.Id, order.UserId, credited, cancellationToken).ConfigureAwait(false);
+        }
+        else if (credited > 0)
         {
             await OrderMoney.RefundAsync(db, order.Id, order.UserId, credited, "return", "return_item:" + itemKey, item.ReturnId, cancellationToken).ConfigureAwait(false);
         }
