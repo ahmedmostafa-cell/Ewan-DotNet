@@ -1,0 +1,12 @@
+[
+  {
+    "story": "S-045",
+    "scenario": "provider-orders",
+    "step": 57,
+    "path": "status",
+    "laravel": "200",
+    "dotNet": "422",
+    "reason": "G-08 decision 1 (front-end ticket D15, owner confirmation 2026-12-15: the Flutter app never calls provider change_status): a valid status the store cannot set (client_cancel) is refused with 422; the body (status fail, data null, message api.orders.status_not_allowed_for_store from G-05) is unchanged. FE-54.",
+    "designRef": "specs/G08-reply-followups/spec.md Decision 1"
+  }
+]

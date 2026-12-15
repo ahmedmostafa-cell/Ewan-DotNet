@@ -7,8 +7,9 @@ deferred work. Every later story closes rows here.
 
 **Closure rule.** By the last story of the programme (**Z-01**) every row is `closed` or `wont-fix`. **The last story may
 not merge while any row is open.** The **G phase** (G-01 … G-05, `docs/handoff/fe-reply-2026-12-13-triage.md`; G-06, G-07 from the second reply,
-`docs/handoff/fe-reply-2026-12-14-triage.md`) reopened the register after Z-01: its last story, **G-07**, is now the final
-story (G-01 decision 9, G-06 decision 6). The fence `tests/Ewan.UnitTests/OpenPoints/OpenPointsRegisterTests.cs`
+`docs/handoff/fe-reply-2026-12-14-triage.md`; G-08 from the messages of 2026-12-15, `docs/handoff/fe-reply-2026-12-15-triage.md`)
+reopened the register after Z-01: its last story, **G-08**, is now the final story (G-01 decision 9, G-06 decision 6,
+G-08 decision 6). The fence `tests/Ewan.UnitTests/OpenPoints/OpenPointsRegisterTests.cs`
 (Trait `OPEN`, runs in CI) enforces it:
 
 - every row has the seven columns, a known Kind, Status and Closing story, and a unique ID;
@@ -16,14 +17,14 @@ story (G-01 decision 9, G-06 decision 6). The fence `tests/Ewan.UnitTests/OpenPo
   "Laravel parity kept, …" or "front-end only, handoff FE-n delivered");
 - no row is `open` whose Closing story is delivered: an `S-0NN`/`R-0N` story (all merged), a story in
   `tests/Ewan.ContractTests/active-stories.txt`, or a Q/F/Z story named in **Delivered stories** below;
-- once the final story (**G-07**) is delivered, no row at all may be open;
+- once the final story (**G-08**) is delivered, no row at all may be open;
 - the status counts below match the rows (every planned story, the merged stories as one line, the total; a stale
   table makes the fence print the expected one).
 
 **When a story ships:** set its rows to `closed` (or `wont-fix` with the reason) with Evidence, add the story to
 **Delivered stories**, and update the counts.
 
-Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01, F-02, F-03, F-04, F-05, F-06, F-07, F-08, Z-01, G-01, G-02, G-05, G-03, G-04, G-06, G-07
+Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01, F-02, F-03, F-04, F-05, F-06, F-07, F-08, Z-01, G-01, G-02, G-05, G-03, G-04, G-06, G-07, G-08
 
 **Closing stories.** Q-01 phone digit rules · Q-02 provider access and scoping · Q-03 small backend fixes · Q-04 money
 correctness · **Q-05 further backend fixes** — added because Q-03 would have become too large: the backend bugs, gaps
@@ -35,7 +36,8 @@ coupons) · Z-01 final closing story (front-end-only findings closed through a c
 confirmations, deferred and doc-only items) · G-01 … G-05 the front-end reply of 2026-12-13 (G-01 product images,
 G-02 ratings, G-03 product responses, G-04 seed/wording/e2e/search, G-05 lists, sorting, refusal message; G-05 also closed
 the first reply's leftover rows) · G-06, G-07 the front-end reply of 2026-12-14 (G-06 client ban from the dashboard, G-07
-seed order limits and rating titles; G-07 closes the G phase). Rows already closed by a merged story name that story (S-0NN, R-0N).
+seed order limits and rating titles) · G-08 the messages of 2026-12-15 (D15 422, ban message, cash return credit, F515
+answer; G-08 closes the G phase). Rows already closed by a merged story name that story (S-0NN, R-0N).
 
 **Front-end findings.** A QC finding whose fix is front-end only is assigned to Z-01: the backend side is done, and
 Z-01 closes it as `wont-fix` with "front-end only, handoff FE-n delivered" once the consolidated handoff exists, or as
@@ -71,11 +73,12 @@ follow-up work, which is an open row in the story that will do it.
 | G-02 | 0 | 4 | 0 | 4 |
 | G-03 | 0 | 3 | 0 | 3 |
 | G-04 | 0 | 5 | 1 | 6 |
-| G-05 | 0 | 3 | 3 | 6 |
+| G-05 | 0 | 3 | 2 | 5 |
 | G-06 | 0 | 1 | 0 | 1 |
 | G-07 | 0 | 1 | 0 | 1 |
+| G-08 | 0 | 4 | 0 | 4 |
 | Merged S-0NN / R-0N | 0 | 46 | 7 | 53 |
-| Total | 0 | 147 | 100 | 247 |
+| Total | 0 | 151 | 99 | 250 |
 
 ## Register
 
@@ -316,7 +319,7 @@ follow-up work, which is an open row in the story that will do it.
 | D14 | FE reply 2026-12-13 (ticket D14) | Provider `categories`, `wallet_transations`, `all_transations` list everything with no `meta`, so the portal cannot page them | gap | G-05 | closed | G-05 decision 1: opt-in pages when `page` is sent on the provider routes (15 a page, `links`/`meta`, other keys kept; client wallet routes unchanged); `CategoryEndpointTests.G05_D14_a_store_gets_its_main_categories_fifteen_a_page_when_it_asks`, `WalletEndpointTests.G05_D14_provider_wallet_lists_page_when_asked_and_the_client_routes_never_do`; FE-51 |
 | D15 | FE reply 2026-12-13 (ticket D15) | Provider `change_status` refuses a status the store cannot set with 200 `fail` and an empty `message` | gap | G-05 | closed | G-05 decision 2: `message` = `api.orders.status_not_allowed_for_store` (ar/en), still 200 `fail`; `ProviderOrderEndpointTests.G05_D15_a_status_the_store_cannot_set_is_refused_with_its_reason`; FE-51 |
 | D16 | FE reply 2026-12-13 (ticket D16) | No oldest-first order on provider `orders` and `own_products` (the portal reverses every page; Laravel ignored `old_to_new` on own products) | gap | G-05 | closed | G-05 decision 3: `sorted=old_to_new` (created_at, then id, ascending) on `provider/orders` and own products V1/V2; `ProviderOrderEndpointTests.G05_D16_old_to_new_lists_the_stores_orders_oldest_first`, `OwnProductEndpointTests.G05_D16_old_to_new_lists_own_products_oldest_first_in_both_versions`; FE-51 |
-| G05-D15-422 | `specs/G05-lists-sorting/spec.md` decision 2 | Answer the refused `change_status` with 422 instead of 200 `fail` once the Flutter app confirms it handles 422 on `change_status` | fe-handoff | G-05 | wont-fix | 200 `fail` kept (G-05 decision 2) until the Flutter side confirms 422 handling; question asked in FE-51. Not `open`: G-05 is the final story, so the register allows no open row once it ships (fence `OpenPointsRegisterTests`); reopen as a new story when the confirmation arrives |
+| G05-D15-422 | `specs/G05-lists-sorting/spec.md` decision 2 | Answer the refused `change_status` with 422 instead of 200 `fail` once the Flutter app confirms it handles 422 on `change_status` | fe-handoff | G-08 | closed | G-08 decision 1 (owner 2026-12-15: the Flutter app is client-only and never calls the route; Vue Provider handles 422): 422, same body; `ProviderOrderEndpointTests.G05_D15_a_status_the_store_cannot_set_is_refused_with_its_reason`; `deltas/G-08.json`; FE-54 |
 | B6 | FE reply 2026-12-13 (ticket B6) | Dashboard `product_details` entries have no `price` / `offer_price`, and the variant price update is undocumented | gap | G-03 | closed | G-03 decision 1: `price`, `offer_price` (null without offer) after `limit_num` (`DashboardProductEndpoints.Details`); update by `product_details[i][product_detail_id]`; `ProductResponseAdditionsTests.Dashboard_variants_print_their_price_and_offer_price_and_an_update_by_id_shows_in_them`; `deltas/G-03.json`; FE-49 |
 | B7 | FE reply 2026-12-13 (ticket B7) | Dashboard product `size_guide` is a URL only, so the guide cannot be deleted through the image route | gap | G-03 | closed | G-03 decision 2: `size_guide_id` after `size_guide` in `Product` and `SimpleProduct` (one lookup, `SizeGuideImage`); `ProductResponseAdditionsTests.Size_guide_id_names_the_guide_image_and_the_dashboard_image_route_removes_it`; `deltas/G-03.json`; FE-49 |
 | B8 | FE reply 2026-12-13 (ticket B8) | V2 own-product save answer has no `verification_status`, so the portal needs a second request to redirect | gap | G-03 | closed | G-03 decision 3: `data.verification_status` on V2 store/update (the revision's `pending` when one is created; V1 unchanged); `ProductResponseAdditionsTests.V2_own_product_saves_print_the_verification_status_of_the_product_they_describe`; FE-49 |
@@ -328,3 +331,6 @@ follow-up work, which is an open row in the story that will do it.
 | DEC-G04 | `specs/G04-seed-wording/spec.md` Clarifications | Decisions 1–9: flags on main categories in both seeds, options follow the root flags, building catalogue merged as `--catalog building` (flags on roots in its JSON), title wording, agent-delete message, rate-title keyword, deltas not goldens, C10 deferred | design | G-04 | closed | Decided (owner delegation 2026-12-09); `SeedWordingTests` (G04); FE-50 |
 | B9 | FE reply 2026-12-14 (ticket B9) | The dashboard cannot see, ban or unban a client: the client resources have no `is_ban` / `ban_reason` and there is no ban route (only `is_active` changes) | gap | G-06 | closed | G-06: `is_ban`, `ban_reason` on the client list, `clients_without_pagination` and details; `POST dashboard/client/{client}/ban` (`ban_reason` required) and `/unban`, key `client.ban`; `ClientBanEndpointTests.A_ban_shows_on_the_lists_and_details_refuses_the_app_and_lifts_cleanly`, `ClientBanEndpointTests.A_ban_needs_a_reason_a_client_and_the_ban_permission`; FE-52 |
 | C17 | FE reply 2026-12-14 (ticket C17) | Seed data: every catalogue `product_variants.limit_num` is NULL (the provider form cannot save a seeded product), and rating titles are picked apart from the stars (four-star ratings titled "Poor") | bug | G-07 | closed | G-07 decisions 1–3: `LimitNum = 5` (`SimulationSeeder.OrderLimit`, shared with the listing variants) on every catalogue variant of both catalogues and the pending revisions; the title follows the stars (5 Excellent, 4 Good, 3 Poor), the old random draw kept so every other seeded value is unchanged; `SeederTests.G07_every_variant_has_an_order_limit_and_every_rating_title_follows_its_stars`, `BuildingCatalogTests.G07_every_variant_has_an_order_limit_and_every_rating_title_follows_its_stars`; FE-53 |
+| G08-BAN-AR | Owner note 2026-12-15 | The Arabic ban message glues the reason to «بسبب» («بسببسبب») and reads «الإدارى» | bug | G-08 | closed | G-08 decision 2: «الحساب محظور من الإدارة بسبب: :ban_reason»; `ClientBanEndpointTests.A_ban_shows_on_the_lists_and_details_refuses_the_app_and_lifts_cleanly`; FE-54 |
+| G08-CASH-RETURN | FE message 2026-12-15 | An accepted return of a cash order gives the client nothing back (no captured payment to refund) while the store's sale is reversed | gap | G-08 | closed | G-08 decision 3: the line's credited price goes to the client's wallet (`OrderMoney.CreditCashReturnAsync`, a `charge` with the order id); `ReturnEndpointTests.G08_an_accepted_cash_return_credits_the_clients_wallet_once`; red demo R1; `deltas/G-08.json`; FE-54 |
+| DEC-G08 | `specs/G08-reply-followups/spec.md` Clarifications | Decisions 1–6: D15 422, ban message wording, cash returns to the wallet, F515 = one remove-main-category action (no new screens), demo on Railway from `main` with the Drive package, final story G-08 | design | G-08 | closed | Decided (owner delegation 2026-12-09); `docs/handoff/fe-reply-2026-12-15-triage.md`; FE-54 |

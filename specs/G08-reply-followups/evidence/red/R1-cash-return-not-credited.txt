@@ -1,0 +1,18 @@
+R1 mutation: AcceptAsync no longer credits a cash return
+-    /// wallet from its captured money only (never below zero, never past what was captured); a delivered sale is reversed for the
++    /// wallet from its captured money only (never below zero, never past what was captured), a cash order credits it to the wallet
++    /// (G-08 decision 3); a delivered sale is reversed for the
+-        if (order.PayType != "cash" && credited > 0)
++        if (credited > 0 && order.PayType == "cash")
++        {
++            // G-08 decision 3: the client paid the courier; the credit goes to the wallet (Laravel refunded card and wallet orders only).
++            await Task.CompletedTask.ConfigureAwait(false); // R1 mutation: no cash credit
++        }
++        else if (credited > 0)
+    0 Warning(s)
+    0 Error(s)
+failed Ewan.IntegrationTests.Orders.ReturnEndpointTests.G08_an_accepted_cash_return_credits_the_clients_wallet_once (6s 763ms)
+  Expected (BalanceAsync(s.Buyer) - before) to be 11.50M, but found 0.00M (difference of -11.50).
+  total: 1
+  failed: 1
+  succeeded: 0

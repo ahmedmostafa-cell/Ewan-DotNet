@@ -280,8 +280,8 @@ public sealed class ProviderOrderEndpointTests(ClientAuthFixture api) : IClassFi
         await MoveAsync(s, direct.Id, "preparing", "delivered");
 
         var (fail, failBody) = await ChangeAsync(s.Seller, direct.Id, "client_cancel", new JsonObject { ["rejected_reason"] = "by client" });
-        (fail, failBody.ToJsonString()).Should().Be((HttpStatusCode.OK, """{"status":"fail","data":null,"message":"The store cannot move the order to this status."}"""),
-            "decision 9; G-05 decision 2 (D15) fills the message");
+        (fail, failBody.ToJsonString()).Should().Be((HttpStatusCode.UnprocessableEntity, """{"status":"fail","data":null,"message":"The store cannot move the order to this status."}"""),
+            "decision 9; G-05 decision 2 (D15) fills the message, G-08 decision 1 answers 422");
     }
 
     [Fact]
@@ -391,9 +391,10 @@ public sealed class ProviderOrderEndpointTests(ClientAuthFixture api) : IClassFi
         return reason.Id;
     }
 
-    /// <summary>G-05 decision 2 (D15): a valid status the store cannot set is still 200 <c>fail</c>, now with the reason.</summary>
+    /// <summary>G-05 decision 2 (D15): a valid status the store cannot set is <c>fail</c> with the reason; G-08 decision 1: answered 422.</summary>
     [Fact]
     [Trait("Category", "G05")]
+    [Trait("Category", "G08")]
     public async Task G05_D15_a_status_the_store_cannot_set_is_refused_with_its_reason()
     {
         var s = await ShopAsync();
@@ -401,9 +402,10 @@ public sealed class ProviderOrderEndpointTests(ClientAuthFixture api) : IClassFi
         var reason = new JsonObject { ["rejected_reason"] = "by client" };
 
         var (status, body) = await ChangeAsync(s.Seller, order.Id, "client_cancel", reason);
-        (status, body.ToJsonString()).Should().Be((HttpStatusCode.OK, """{"status":"fail","data":null,"message":"The store cannot move the order to this status."}"""));
+        (status, body.ToJsonString()).Should().Be((HttpStatusCode.UnprocessableEntity, """{"status":"fail","data":null,"message":"The store cannot move the order to this status."}"""),
+            "G-08 decision 1: 422, the body unchanged");
         (status, body) = await ChangeAsync(s.Seller, order.Id, "client_cancel", new JsonObject { ["rejected_reason"] = "by client" }, "ar");
-        (status, body["status"]!.GetValue<string>(), body["message"]!.GetValue<string>()).Should().Be((HttpStatusCode.OK, "fail", "لا يمكن للمتجر تغيير الطلب إلى هذه الحالة"));
+        (status, body["status"]!.GetValue<string>(), body["message"]!.GetValue<string>()).Should().Be((HttpStatusCode.UnprocessableEntity, "fail", "لا يمكن للمتجر تغيير الطلب إلى هذه الحالة"));
         await using var db = api.CreateContext();
         (await db.Orders.Where(o => o.Id == order.Id).Select(o => o.Status).SingleAsync(Ct)).Should().Be("pending", "nothing changes");
     }

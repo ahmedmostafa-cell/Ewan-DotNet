@@ -70,8 +70,9 @@ public static class ProviderOrderEndpoints
         var outcome = await mediator.Send(new ChangeProviderOrderStatus(order_id, new LaravelValidationData(http.LaravelInput()), user.Id, locale.Value), http.RequestAborted);
         if (outcome.View is not { } view)
         {
-            // G-05 decision 2 (D15): still 200 `fail` (the shipped app may read it), now with the reason.
-            return new PhpJsonResult(Php.Obj(("status", "fail"), ("data", null), ("message", LaravelTranslator.Default.Get(outcome.Message!, locale.Value))));
+            // G-05 decision 2 (D15) gave the reason; G-08 decision 1 answers 422 now that no app reads the 200 (Flutter never calls this route).
+            return new PhpJsonResult(Php.Obj(("status", "fail"), ("data", null), ("message", LaravelTranslator.Default.Get(outcome.Message!, locale.Value))),
+                StatusCodes.Status422UnprocessableEntity);
         }
 
         var root = ProviderProductEndpoints.Root(http);
