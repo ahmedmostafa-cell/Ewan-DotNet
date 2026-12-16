@@ -25,6 +25,7 @@ public sealed class HostCommandsTests
     [InlineData(new[] { "ready", "--x" }, "ready")]
     [InlineData(new[] { "--urls=http://+:8080" }, null)]
     [InlineData(new[] { "seed" }, null)]
+    [InlineData(new[] { "import-storage", "x.zip" }, "import-storage")]
     public void Parse_picks_only_the_first_argument_as_a_known_command(string[] args, string? expected) =>
         HostCommands.Parse(args).Should().Be(expected);
 

@@ -1,0 +1,142 @@
+[
+  {
+    "story": "S-049",
+    "scenario": "wallets",
+    "step": 11,
+    "path": "body:data.order",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-09 decision 2 (FE message 2026-12-16, E18 item 2): every wallet movement prints order, {\"id\": order_id} when wallet_transactions.order_id is set (e.g. a return credit), else null; the client and provider resources had no such key (the dashboard one printed null always and is unchanged here) (additive; FE-55).",
+    "designRef": "specs/G09-post-g08-followups/spec.md Decision 2"
+  },
+  {
+    "story": "S-049",
+    "scenario": "wallets",
+    "step": 12,
+    "path": "body:data.order",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-09 decision 2 (FE message 2026-12-16, E18 item 2): every wallet movement prints order, {\"id\": order_id} when wallet_transactions.order_id is set (e.g. a return credit), else null; the client and provider resources had no such key (the dashboard one printed null always and is unchanged here) (additive; FE-55).",
+    "designRef": "specs/G09-post-g08-followups/spec.md Decision 2"
+  },
+  {
+    "story": "S-049",
+    "scenario": "wallets",
+    "step": 14,
+    "path": "body:data[*].order",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-09 decision 2 (FE message 2026-12-16, E18 item 2): every wallet movement prints order, {\"id\": order_id} when wallet_transactions.order_id is set (e.g. a return credit), else null; the client and provider resources had no such key (the dashboard one printed null always and is unchanged here) (additive; FE-55).",
+    "designRef": "specs/G09-post-g08-followups/spec.md Decision 2"
+  },
+  {
+    "story": "S-049",
+    "scenario": "wallets",
+    "step": 15,
+    "path": "body:data[*].order",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-09 decision 2 (FE message 2026-12-16, E18 item 2): every wallet movement prints order, {\"id\": order_id} when wallet_transactions.order_id is set (e.g. a return credit), else null; the client and provider resources had no such key (the dashboard one printed null always and is unchanged here) (additive; FE-55).",
+    "designRef": "specs/G09-post-g08-followups/spec.md Decision 2"
+  },
+  {
+    "story": "S-049",
+    "scenario": "wallets",
+    "step": 16,
+    "path": "body:data[*].order",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-09 decision 2 (FE message 2026-12-16, E18 item 2): every wallet movement prints order, {\"id\": order_id} when wallet_transactions.order_id is set (e.g. a return credit), else null; the client and provider resources had no such key (the dashboard one printed null always and is unchanged here) (additive; FE-55).",
+    "designRef": "specs/G09-post-g08-followups/spec.md Decision 2"
+  },
+  {
+    "story": "S-049",
+    "scenario": "wallets",
+    "step": 24,
+    "path": "body:data[*].order",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-09 decision 2 (FE message 2026-12-16, E18 item 2): every wallet movement prints order, {\"id\": order_id} when wallet_transactions.order_id is set (e.g. a return credit), else null; the client and provider resources had no such key (the dashboard one printed null always and is unchanged here) (additive; FE-55).",
+    "designRef": "specs/G09-post-g08-followups/spec.md Decision 2"
+  },
+  {
+    "story": "S-049",
+    "scenario": "wallets",
+    "step": 27,
+    "path": "body:data.order",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-09 decision 2 (FE message 2026-12-16, E18 item 2): every wallet movement prints order, {\"id\": order_id} when wallet_transactions.order_id is set (e.g. a return credit), else null; the client and provider resources had no such key (the dashboard one printed null always and is unchanged here) (additive; FE-55).",
+    "designRef": "specs/G09-post-g08-followups/spec.md Decision 2"
+  },
+  {
+    "story": "S-049",
+    "scenario": "wallets",
+    "step": 28,
+    "path": "body:data[*].order",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-09 decision 2 (FE message 2026-12-16, E18 item 2): every wallet movement prints order, {\"id\": order_id} when wallet_transactions.order_id is set (e.g. a return credit), else null; the client and provider resources had no such key (the dashboard one printed null always and is unchanged here) (additive; FE-55).",
+    "designRef": "specs/G09-post-g08-followups/spec.md Decision 2"
+  },
+  {
+    "story": "S-049",
+    "scenario": "wallets",
+    "step": 29,
+    "path": "body:data[*].order",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-09 decision 2 (FE message 2026-12-16, E18 item 2): every wallet movement prints order, {\"id\": order_id} when wallet_transactions.order_id is set (e.g. a return credit), else null; the client and provider resources had no such key (the dashboard one printed null always and is unchanged here) (additive; FE-55).",
+    "designRef": "specs/G09-post-g08-followups/spec.md Decision 2"
+  },
+  {
+    "story": "S-049",
+    "scenario": "wallets",
+    "step": 46,
+    "path": "body:data[*].order",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-09 decision 2 (FE message 2026-12-16, E18 item 2): every wallet movement prints order, {\"id\": order_id} when wallet_transactions.order_id is set (e.g. a return credit), else null; the client and provider resources had no such key (the dashboard one printed null always and is unchanged here) (additive; FE-55).",
+    "designRef": "specs/G09-post-g08-followups/spec.md Decision 2"
+  },
+  {
+    "story": "S-050",
+    "scenario": "withdrawals",
+    "step": 7,
+    "path": "body:data.order",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-09 decision 2 (FE message 2026-12-16, E18 item 2): every wallet movement prints order, {\"id\": order_id} when wallet_transactions.order_id is set (e.g. a return credit), else null; the client and provider resources had no such key (the dashboard one printed null always and is unchanged here) (additive; FE-55).",
+    "designRef": "specs/G09-post-g08-followups/spec.md Decision 2"
+  },
+  {
+    "story": "S-050",
+    "scenario": "withdrawals",
+    "step": 8,
+    "path": "body:data.order",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-09 decision 2 (FE message 2026-12-16, E18 item 2): every wallet movement prints order, {\"id\": order_id} when wallet_transactions.order_id is set (e.g. a return credit), else null; the client and provider resources had no such key (the dashboard one printed null always and is unchanged here) (additive; FE-55).",
+    "designRef": "specs/G09-post-g08-followups/spec.md Decision 2"
+  },
+  {
+    "story": "S-050",
+    "scenario": "withdrawals",
+    "step": 28,
+    "path": "body:data[*].order",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-09 decision 2 (FE message 2026-12-16, E18 item 2): every wallet movement prints order, {\"id\": order_id} when wallet_transactions.order_id is set (e.g. a return credit), else null; the client and provider resources had no such key (the dashboard one printed null always and is unchanged here) (additive; FE-55).",
+    "designRef": "specs/G09-post-g08-followups/spec.md Decision 2"
+  },
+  {
+    "story": "S-052",
+    "scenario": "dashboard-notifications",
+    "step": 7,
+    "path": "body:data.order",
+    "laravel": "<absent>",
+    "dotNet": "present",
+    "reason": "G-09 decision 2 (FE message 2026-12-16, E18 item 2): every wallet movement prints order, {\"id\": order_id} when wallet_transactions.order_id is set (e.g. a return credit), else null; the client and provider resources had no such key (the dashboard one printed null always and is unchanged here) (additive; FE-55).",
+    "designRef": "specs/G09-post-g08-followups/spec.md Decision 2"
+  }
+]

@@ -7,9 +7,10 @@ deferred work. Every later story closes rows here.
 
 **Closure rule.** By the last story of the programme (**Z-01**) every row is `closed` or `wont-fix`. **The last story may
 not merge while any row is open.** The **G phase** (G-01 … G-05, `docs/handoff/fe-reply-2026-12-13-triage.md`; G-06, G-07 from the second reply,
-`docs/handoff/fe-reply-2026-12-14-triage.md`; G-08 from the messages of 2026-12-15, `docs/handoff/fe-reply-2026-12-15-triage.md`)
-reopened the register after Z-01: its last story, **G-08**, is now the final story (G-01 decision 9, G-06 decision 6,
-G-08 decision 6). The fence `tests/Ewan.UnitTests/OpenPoints/OpenPointsRegisterTests.cs`
+`docs/handoff/fe-reply-2026-12-14-triage.md`; G-08 from the messages of 2026-12-15, `docs/handoff/fe-reply-2026-12-15-triage.md`;
+G-09 from the message of 2026-12-16, `docs/handoff/fe-reply-2026-12-16-triage.md`)
+reopened the register after Z-01: its last story, **G-09**, is now the final story (G-01 decision 9, G-06 decision 6,
+G-08 decision 6, G-09 decision 5). The fence `tests/Ewan.UnitTests/OpenPoints/OpenPointsRegisterTests.cs`
 (Trait `OPEN`, runs in CI) enforces it:
 
 - every row has the seven columns, a known Kind, Status and Closing story, and a unique ID;
@@ -17,14 +18,14 @@ G-08 decision 6). The fence `tests/Ewan.UnitTests/OpenPoints/OpenPointsRegisterT
   "Laravel parity kept, …" or "front-end only, handoff FE-n delivered");
 - no row is `open` whose Closing story is delivered: an `S-0NN`/`R-0N` story (all merged), a story in
   `tests/Ewan.ContractTests/active-stories.txt`, or a Q/F/Z story named in **Delivered stories** below;
-- once the final story (**G-08**) is delivered, no row at all may be open;
+- once the final story (**G-09**) is delivered, no row at all may be open;
 - the status counts below match the rows (every planned story, the merged stories as one line, the total; a stale
   table makes the fence print the expected one).
 
 **When a story ships:** set its rows to `closed` (or `wont-fix` with the reason) with Evidence, add the story to
 **Delivered stories**, and update the counts.
 
-Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01, F-02, F-03, F-04, F-05, F-06, F-07, F-08, Z-01, G-01, G-02, G-05, G-03, G-04, G-06, G-07, G-08
+Delivered stories: Q-01, Q-02, Q-03, Q-04, Q-05, Q-06, F-01, F-02, F-03, F-04, F-05, F-06, F-07, F-08, Z-01, G-01, G-02, G-05, G-03, G-04, G-06, G-07, G-08, G-09
 
 **Closing stories.** Q-01 phone digit rules · Q-02 provider access and scoping · Q-03 small backend fixes · Q-04 money
 correctness · **Q-05 further backend fixes** — added because Q-03 would have become too large: the backend bugs, gaps
@@ -37,7 +38,8 @@ confirmations, deferred and doc-only items) · G-01 … G-05 the front-end reply
 G-02 ratings, G-03 product responses, G-04 seed/wording/e2e/search, G-05 lists, sorting, refusal message; G-05 also closed
 the first reply's leftover rows) · G-06, G-07 the front-end reply of 2026-12-14 (G-06 client ban from the dashboard, G-07
 seed order limits and rating titles) · G-08 the messages of 2026-12-15 (D15 422, ban message, cash return credit, F515
-answer; G-08 closes the G phase). Rows already closed by a merged story name that story (S-0NN, R-0N).
+answer) · G-09 the message of 2026-12-16 (delete_provider_category 422, wallet order, C10 e2e, storage import; G-09
+closes the G phase). Rows already closed by a merged story name that story (S-0NN, R-0N).
 
 **Front-end findings.** A QC finding whose fix is front-end only is assigned to Z-01: the backend side is done, and
 Z-01 closes it as `wont-fix` with "front-end only, handoff FE-n delivered" once the consolidated handoff exists, or as
@@ -77,8 +79,9 @@ follow-up work, which is an open row in the story that will do it.
 | G-06 | 0 | 1 | 0 | 1 |
 | G-07 | 0 | 1 | 0 | 1 |
 | G-08 | 0 | 4 | 0 | 4 |
+| G-09 | 0 | 5 | 0 | 5 |
 | Merged S-0NN / R-0N | 0 | 46 | 7 | 53 |
-| Total | 0 | 151 | 99 | 250 |
+| Total | 0 | 156 | 99 | 255 |
 
 ## Register
 
@@ -334,3 +337,8 @@ follow-up work, which is an open row in the story that will do it.
 | G08-BAN-AR | Owner note 2026-12-15 | The Arabic ban message glues the reason to «بسبب» («بسببسبب») and reads «الإدارى» | bug | G-08 | closed | G-08 decision 2: «الحساب محظور من الإدارة بسبب: :ban_reason»; `ClientBanEndpointTests.A_ban_shows_on_the_lists_and_details_refuses_the_app_and_lifts_cleanly`; FE-54 |
 | G08-CASH-RETURN | FE message 2026-12-15 | An accepted return of a cash order gives the client nothing back (no captured payment to refund) while the store's sale is reversed | gap | G-08 | closed | G-08 decision 3: the line's credited price goes to the client's wallet (`OrderMoney.CreditCashReturnAsync`, a `charge` with the order id); `ReturnEndpointTests.G08_an_accepted_cash_return_credits_the_clients_wallet_once`; red demo R1; `deltas/G-08.json`; FE-54 |
 | DEC-G08 | `specs/G08-reply-followups/spec.md` Clarifications | Decisions 1–6: D15 422, ban message wording, cash returns to the wallet, F515 = one remove-main-category action (no new screens), demo on Railway from `main` with the Drive package, final story G-08 | design | G-08 | closed | Decided (owner delegation 2026-12-09); `docs/handoff/fe-reply-2026-12-15-triage.md`; FE-54 |
+| E18-DPC | FE message 2026-12-16 (E18 item 1) | `POST dashboard/delete_provider_category` with a `user_id` that does not exist answers 500 (Laravel read a property of null) | bug | G-09 | closed | G-09 decision 1: 422 `{"status":"fail","data":null,"messages":…}` like a missing link; `DashboardPeopleEndpointTests.Provider_lists_filter_by_store_and_parent_category_links_can_be_removed`; FE-55 |
+| E18-WALLET-ORDER | FE message 2026-12-16 (E18 item 2) | Wallet movements never name their order: the dashboard resource prints `order: null` always (Laravel hard-coded it) and the client/provider resources have no such key, although `wallet_transactions.order_id` is stored (return credits) | gap | G-09 | closed | G-09 decision 2: `order` = `{"id": order_id}` or null on `wallet_transations`, `all_transations`, `charge` (client, provider) and `dashboard/transactions/{id}`; `ReturnEndpointTests.G09_wallet_lists_name_the_order_of_a_return_credit_and_null_otherwise`; `deltas/G-09.json`; FE-55 |
+| E18-C10 | FE message 2026-12-16 (E18 item 3); row C10 | The e2e suite still expects the old `/402` on AD-FN-11 and marks AD-FN-07, AD-FN-12, PP-FN-06 `test.fail` although the front-end fixed them (reported as "expected to fail, but passed") | bug | G-09 | closed | G-09 decision 4: AD-FN-11 expects `/403` and no `GET /api/dashboard/role`; the three marks removed (`e2e/tests/admin/functional.spec.ts`, `e2e/tests/provider/functional.spec.ts`); local run in `specs/G09-post-g08-followups/verification-record.md`; `docs/qc/e2e/report.md` |
+| G09-STORAGE | FE message 2026-12-16 (demo server) | The demo server needs the uploads archive (`ewan-storage.zip`) restored into the storage volume, but the runtime image has no unzip or curl and a Railway volume cannot be written from outside | gap | G-09 | closed | G-09 decision 3: `dotnet Ewan.API.dll import-storage <zip path or URL>` (`StorageImport`: Laravel `storage/app/public/` prefix dropped, zip-slip refused before writing, URL downloaded into the volume); `StorageImportTests` (G09); `docs/deploy/README.md` "Demo package"; running it on Railway is the owner's step (blocked-access, unchanged) |
+| DEC-G09 | `specs/G09-post-g08-followups/spec.md` Clarifications | Decisions 1–6: unknown store → 422, wallet `order` = `{id}` on every wallet resource (no order code exists), storage import command, C10 applied here, final story G-09, front-end PRs merged | design | G-09 | closed | Decided (owner delegation 2026-12-09); `docs/handoff/fe-reply-2026-12-16-triage.md`; FE-55 |

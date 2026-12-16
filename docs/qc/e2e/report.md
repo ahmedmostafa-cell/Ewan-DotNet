@@ -1,4 +1,11 @@
-# E2E report — Vue Admin and Vue Provider on the .NET API (2026-12-10)
+# E2E report — Vue Admin and Vue Provider on the .NET API (2026-12-10, re-run 2026-12-16)
+
+**Re-run 2026-12-16 (G-09):** API branch `g09-post-g08-followups` (local, seed small/42) · Vue Admin
+`feature/dotnet-integration` @ `1ee77ea` · Vue Provider @ `b29a9ef`. C10 applied (AD-FN-11 `/403` without the roles
+request; `test.fail` dropped on AD-FN-07, AD-FN-12, PP-FN-06). **42 / 42 pass** (2.8 min). An earlier full run failed
+AD-FN-01 once (Orders table empty for 15 s on the first admin test, cold Vite compile; same symptom as E2E-04); it then
+passed 3× alone and in the full run. The table below is updated for the four changed cases.
+
 
 **Stack under test:** API `main` @ `6e82ab1` (local, seed small/42) · Vue Admin `feature/ui-unified-shell` @ `55cb22a` ·
 Vue Provider @ `cb2093a` · Chromium 131 (Playwright 1.49.1), desktop 1440×900 and Pixel 7.
@@ -23,12 +30,12 @@ corrected case (AD-FN-12) re-run 3×. How to run: [README.md](README.md).
 | AD-FN-04 | Coupon form: empty save → field errors, nothing sent | ✅ | |
 | AD-FN-05 | Coupon: add (image, %, limits, Riyadh period) → 201; edit form pre-filled with code and amount | ✅ | |
 | AD-FN-06 | Roles list includes the accountant role | ✅ | |
-| AD-FN-07 | Cities: Country column / filter | ❌ expected (FE-47 **F422**) | |
+| AD-FN-07 | Cities: Country column / filter | ✅ (G-09: front-end fixed, `test.fail` removed) | |
 | AD-FN-08 | Language → English: shell leaves RTL, English headings | ✅ | |
 | AD-FN-09 | Wrong password → refused, stays on sign-in | ✅ | |
 | AD-FN-10 | Accountant reads Orders and Withdrawals | ✅ | |
-| AD-FN-11 | Accountant opens Roles → API 403 → access-denied page `/402` | ✅ | |
-| AD-FN-12 | Menu hides Roles from the accountant | ❌ expected (FE-47 **F300**: accountant sees the full superadmin menu) | |
+| AD-FN-11 | Accountant opens Roles → access-denied page `/403`, `GET dashboard/role` never sent (G-09, C10) | ✅ | |
+| AD-FN-12 | Menu hides Roles from the accountant | ✅ (G-09: front-end fixed, `test.fail` removed) | |
 | PP-SMK-01 | Provider Home (`provider/home`), wallet and order-status links | ✅ | ✅ |
 | PP-SMK-02 | Orders list with rows | ✅ | ✅ |
 | PP-SMK-03 | Products list with rows | ✅ | ✅ |
@@ -38,7 +45,7 @@ corrected case (AD-FN-12) re-run 3×. How to run: [README.md](README.md).
 | PP-FN-03 | Withdrawal form: empty → "required", nothing sent | ✅ | |
 | PP-FN-04 | Withdrawal: valid request sent (staff see it pending); a second one while pending → 422 shown | ✅ | |
 | PP-FN-05 | Language → English | ✅ | |
-| PP-FN-06 | "My withdrawal requests" list | ❌ expected (FE-43 / FE-47: only the request form exists) | |
+| PP-FN-06 | "My withdrawal requests" list | ✅ (G-09: front-end fixed, `test.fail` removed) | |
 | PP-FN-07 | Wrong password → refused, stays on sign-in | ✅ | |
 
 ## Findings (new in this run)

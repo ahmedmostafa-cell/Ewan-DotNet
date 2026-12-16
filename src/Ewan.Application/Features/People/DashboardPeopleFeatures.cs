@@ -50,7 +50,7 @@ public sealed record AllProviders : IRequest<IReadOnlyList<ClientView>>;
 
 public sealed record DeleteProvider(string Id) : IRequest<Unit>;
 
-/// <summary><c>delete_provider_category</c>: false when the account has no such parent category link.</summary>
+/// <summary><c>delete_provider_category</c>: false when the account does not exist or has no such parent category link.</summary>
 public sealed record DeleteProviderCategory(IValidationData Input) : IRequest<bool>;
 
 /// <summary>
@@ -302,9 +302,12 @@ public sealed class DashboardPeopleHandlers(IAppDb db, LaravelUploads uploads, I
         ArgumentNullException.ThrowIfNull(request);
         var userId = PhpInput.IntVal(request.Input.Value("user_id"));
 
-        // User::where('id', ...)->first() then $user->providerCategory: no account is a property of null (500).
-        var user = await db.Users.FirstOrDefaultAsync(u => u.Id == userId, cancellationToken).ConfigureAwait(false)
-            ?? throw new InvalidOperationException("Attempt to read property \"providerCategory\" on null");
+        // Laravel read a property of null (500) for an unknown account; G-09 decision 1 refuses it like a missing link (422 fail).
+        var user = await db.Users.FirstOrDefaultAsync(u => u.Id == userId, cancellationToken).ConfigureAwait(false);
+        if (user is null)
+        {
+            return false;
+        }
 
         // provider_categories held the parent links; on the one-table schema those are the account's root categories (S-028 decision 4).
         var categoryId = PhpInput.IntVal(request.Input.Value("category_id"));

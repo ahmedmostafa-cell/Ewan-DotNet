@@ -14,7 +14,7 @@ public sealed partial class OpenPointsRegisterTests
     private const string RegisterHeader = "| ID | Source | Summary | Kind | Closing story | Status | Evidence |";
     private const string CountsHeader = "| Closing story | open | closed | wont-fix | total |";
     private const string DeliveredPrefix = "Delivered stories:";
-    private const string FinalStory = "G-08";
+    private const string FinalStory = "G-09";
     private const string MergedLabel = "Merged S-0NN / R-0N";
 
     private static readonly string[] Kinds = ["bug", "gap", "design", "escalation", "blocked-access", "fe-handoff", "deferred"];
@@ -22,10 +22,10 @@ public sealed partial class OpenPointsRegisterTests
 
     /// <summary>
     /// The stories still to come; each names itself in "Delivered stories" when it ships. Z-01 closed the programme; the
-    /// G phase (front-end replies 2026-12-13 and 2026-12-14) reopened the register, so its last story is the final one (G-01 decision 9, G-06 decision 6).
+    /// G phase (front-end replies 2026-12-13 to 2026-12-16) reopened the register, so its last story is the final one (G-01 decision 9, G-06 decision 6, G-09 decision 5).
     /// </summary>
     private static readonly string[] PlannedStories =
-        ["Q-01", "Q-02", "Q-03", "Q-04", "Q-05", "Q-06", "F-01", "F-02", "F-03", "F-04", "F-05", "F-06", "F-07", "F-08", "Z-01", "G-01", "G-02", "G-03", "G-04", "G-05", "G-06", "G-07", FinalStory];
+        ["Q-01", "Q-02", "Q-03", "Q-04", "Q-05", "Q-06", "F-01", "F-02", "F-03", "F-04", "F-05", "F-06", "F-07", "F-08", "Z-01", "G-01", "G-02", "G-03", "G-04", "G-05", "G-06", "G-07", "G-08", FinalStory];
 
     [Fact]
     public void The_register_has_no_violation()

@@ -78,7 +78,6 @@ test.describe('superadmin', () => {
   });
 
   test('AD-FN-07 Cities: country column and country filter (FE-47 F422)', async ({ page }) => {
-    test.fail(true, 'Known front-end gap FE-47 / F422: the cities list has no Country column or filter yet (API serves country_id since Z-01).');
     const { body } = await apiJson(page, /\/api\/dashboard\/cities$/, () => page.goto('/scope-settings/cities/all'));
     expect(body.data[0]).toHaveProperty('country_id');
     await expect(page.locator('table thead')).toContainText(/الدولة|Country/);
@@ -119,17 +118,16 @@ test.describe('accountant (least privilege)', () => {
     }
   });
 
-  test('AD-FN-11 Roles are refused to the accountant: 403 opens the access-denied page', async ({ page }) => {
-    const [res] = await Promise.all([
-      page.waitForResponse(r => /\/api\/dashboard\/role$/.test(new URL(r.url()).pathname)),
-      page.goto('/roles'),
-    ]);
-    expect(res.status()).toBe(403);
-    await expect(page).toHaveURL(/\/402/);
+  test('AD-FN-11 Roles are refused to the accountant: the access-denied page opens without asking the API', async ({ page }) => {
+    // C10 (FE-50, E18): the route guard reads the permissions first (Ewan-Vue-Admin #38), so the roles list is never requested.
+    let asked = false;
+    page.on('request', r => { if (/\/api\/dashboard\/role$/.test(new URL(r.url()).pathname)) asked = true; });
+    await page.goto('/roles');
+    await expect(page).toHaveURL(/\/403/);
+    expect(asked, 'GET /api/dashboard/role must not be requested').toBe(false);
   });
 
   test('AD-FN-12 The menu hides what the role may not open (FE-47 F300)', async ({ page }) => {
-    test.fail(true, 'Known front-end gap FE-47 / F300: the sidebar shows every item to every role.');
     await page.goto('/orders');
     await expect(page.locator('a[href="/withdrawals"]').first()).toBeAttached(); // the sidebar has rendered
     await expect(page.locator('a[href="/roles"]')).toHaveCount(0, { timeout: 3_000 });
