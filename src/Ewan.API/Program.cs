@@ -55,10 +55,13 @@ builder.Services.AddSingleton(new Ewan.Application.Identity.OtpOptions
 
 var app = builder.Build();
 
-// R-05: `dotnet Ewan.API.dll migrate|ready` runs a one-shot deployment command instead of the web host.
+// R-05: `dotnet Ewan.API.dll migrate|ready` runs a one-shot deployment command instead of the web host;
+// G-09: `import-storage <zip path or URL>` unpacks an uploads archive into the public disk.
 if (HostCommands.Parse(args) is { } command)
 {
-    Environment.ExitCode = await HostCommands.RunAsync(command, app.Services, app.Configuration, Console.Out, CancellationToken.None).ConfigureAwait(false);
+    Environment.ExitCode = command == HostCommands.ImportStorage
+        ? await StorageImport.RunAsync(args.ElementAtOrDefault(1), app.Configuration, null, Console.Out, CancellationToken.None).ConfigureAwait(false)
+        : await HostCommands.RunAsync(command, app.Services, app.Configuration, Console.Out, CancellationToken.None).ConfigureAwait(false);
     return;
 }
 

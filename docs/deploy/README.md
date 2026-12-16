@@ -74,7 +74,15 @@ The seeder prints the demo accounts (superadmin, admin, accountant, provider, cl
    - `Laravel__AppUrl` = the service's public domain.
 4. Set the health check path to `/health`. Deploy health is also guarded by the migrate step: a bad setting or an unreachable database fails the deploy.
 5. First deploy creates the schema. Seed once from the Railway shell: `dotnet /seeder/Ewan.Seeder.dll seed`. To start over: `reset --yes` (drops the whole database).
-6. Point the apps at the API:
+6. **Demo package instead of the seed** (G-09): import the SQL dump into the MySQL service (no `seed`), then restore
+   the uploads into the volume from the Railway shell of **api**:
+   `dotnet Ewan.API.dll import-storage <URL or path of ewan-storage.zip>`. It unpacks into `/data/storage/public`
+   (a leading `storage/app/public/`, `app/public/` or `public/` is dropped, existing files are overwritten, an entry that
+   would land outside the disk refuses the whole archive) and prints `Imported N file(s)`. The URL must download the
+   zip itself: for Google Drive use `https://drive.google.com/uc?export=download&confirm=t&id=<file id>` (a viewer
+   page is reported as "not a zip"). `Laravel__AppUrl` must be the service's **public** URL (`https://….up.railway.app`),
+   because image links are built from it. Check: `GET <AppUrl>/storage/<an image path from the dump>` answers 200.
+7. Point the apps at the API:
    - Flutter reads its base URL from Firebase RTDB at runtime;
    - Vue Admin and Vue Provider use their `.env` API URL (frontend team).
 

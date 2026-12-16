@@ -122,6 +122,7 @@ public sealed class DashboardPeopleEndpointTests(ClientAuthFixture api) : IClass
     }
 
     [Fact]
+    [Trait("Category", "G09")]
     public async Task Provider_lists_filter_by_store_and_parent_category_links_can_be_removed()
     {
         var token = await SuperAdminAsync();
@@ -151,8 +152,9 @@ public sealed class DashboardPeopleEndpointTests(ClientAuthFixture api) : IClass
         (await api.PostAsync("/api/dashboard/delete_provider_category", Link(child), token)).Status.Should().Be(HttpStatusCode.UnprocessableEntity, "only parent links");
         (await api.PostAsync("/api/dashboard/delete_provider_category", Link(root), token)).Status.Should().Be(HttpStatusCode.OK);
         (await api.PostAsync("/api/dashboard/delete_provider_category", Link(root), token)).Status.Should().Be(HttpStatusCode.UnprocessableEntity);
-        (await api.PostAsync("/api/dashboard/delete_provider_category", new JsonObject { ["user_id"] = 999999 }, token)).Status
-            .Should().Be(HttpStatusCode.InternalServerError, "Laravel reads a property of null");
+        // G-09 decision 1: an unknown account is refused like a missing link (Laravel answered 500).
+        var (missingStatus, missing) = await api.PostAsync("/api/dashboard/delete_provider_category", new JsonObject { ["user_id"] = 999999, ["category_id"] = root }, token);
+        (missingStatus, missing["status"]!.GetValue<string>(), missing["data"]).Should().Be((HttpStatusCode.UnprocessableEntity, "fail", (JsonNode?)null));
         await using (var db = api.CreateContext())
         {
             (await db.ProviderCategories.AnyAsync(pc => pc.ProviderUserId == provider && pc.CategoryId == child, Ct)).Should().BeTrue();

@@ -357,6 +357,57 @@ public sealed class ReturnEndpointTests(ClientAuthFixture api) : IClassFixture<C
     }
 
     [Fact]
+    [Trait("Category", "G09")]
+    public async Task G09_wallet_lists_name_the_order_of_a_return_credit_and_null_otherwise()
+    {
+        var s = await ShopAsync();
+        var (order, items) = await PlaceAsync(s, "cash", true, (s.V1, 1));
+        (await api.PostAsync(R, Request(order.Id, (items[0], 1)), s.Token)).Status.Should().Be(HttpStatusCode.OK);
+        (await DecideAsync(s.Seller, await ReturnLineAsync(items[0]), "accepted")).Status.Should().Be(HttpStatusCode.OK);
+        long credit, plain;
+        await using (var db = api.CreateContext())
+        {
+            var row = await db.WalletTransactions.Where(t => t.OrderId == order.Id).SingleAsync(Ct);
+            var other = new WalletTransaction
+            {
+                UserId = s.Buyer,
+                WalletId = row.WalletId,
+                Type = "charge",
+                Amount = 1,
+                BalanceBefore = row.BalanceAfter,
+                BalanceAfter = row.BalanceAfter,
+                CreatedAt = row.CreatedAt,
+                UpdatedAt = row.CreatedAt,
+            };
+            db.WalletTransactions.Add(other);
+            await db.SaveChangesAsync(Ct);
+            (credit, plain) = (row.Id, other.Id);
+        }
+
+        static JsonNode? OrderOf(JsonNode list, long id)
+        {
+            var movement = list.AsArray().Single(t => t!["id"]!.GetValue<long>() == id)!.AsObject();
+            movement.ContainsKey("order").Should().BeTrue("every wallet list prints the order key");
+            return movement["order"];
+        }
+
+        var admin = await AdminAsync();
+        foreach (var (path, token, pick) in new (string, string, Func<JsonNode, JsonNode>)[]
+        {
+            ("/api/client/wallet_transations", s.Token, b => b["data"]!),
+            ("/api/client/all_transations", s.Token, b => b["data"]!),
+            ($"/api/dashboard/transactions/{s.Buyer}", admin, b => b["data"]!["transactions"]!),
+        })
+        {
+            var (status, body) = await api.SendAsync(HttpMethod.Get, path, null, token);
+            status.Should().Be(HttpStatusCode.OK, path);
+            var list = pick(body);
+            OrderOf(list, credit)!.ToJsonString().Should().Be($"{{\"id\":{order.Id}}}", path);
+            OrderOf(list, plain).Should().BeNull(path);
+        }
+    }
+
+    [Fact]
     [Trait("Category", "Q06")]
     public async Task Coupon_shares_and_captured_money_bound_the_credit_and_the_dashboard_lists_returns()
     {

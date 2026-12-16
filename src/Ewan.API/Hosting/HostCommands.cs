@@ -10,15 +10,19 @@ namespace Ewan.API.Hosting;
 /// <c>migrate</c> checks the deployment settings and applies pending EF migrations (the container entrypoint runs it
 /// before Kestrel, so a deploy with bad settings or an unreachable database fails instead of serving); <c>ready</c> is the
 /// container health check: settings, database reachable with no pending migration, Redis answers. Neither seeds anything.
+/// <c>import-storage</c> (G-09) is run by <see cref="StorageImport"/>.
 /// </summary>
 public static class HostCommands
 {
     public const string Migrate = "migrate";
     public const string Ready = "ready";
 
+    /// <summary>G-09: unpack an uploads archive into the public disk (<see cref="StorageImport"/>).</summary>
+    public const string ImportStorage = "import-storage";
+
     /// <summary>The command named by the first argument, or null to run the web host.</summary>
     public static string? Parse(string[] args) =>
-        args is [var first, ..] && first is Migrate or Ready ? first : null;
+        args is [var first, ..] && first is Migrate or Ready or ImportStorage ? first : null;
 
     /// <summary>Problems that make a deployment unusable (empty when the settings are complete).</summary>
     public static IReadOnlyList<string> SettingProblems(IConfiguration configuration)

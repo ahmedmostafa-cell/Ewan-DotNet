@@ -67,7 +67,6 @@ test.describe('provider1', () => {
   });
 
   test('PP-FN-06 Withdrawal decision notice opens the requests list (FE-43)', async ({ page }) => {
-    test.fail(true, 'Known front-end gap FE-43 / FE-47: no "My withdrawal requests" list in the provider portal.');
     await page.goto('/wallet/transactions');
     // The wallet links only to the request form (/wallet/withdrawals-form); a list of own requests would be another route.
     await expect(page.locator('a[href*="withdrawals"]:not([href$="withdrawals-form"])').first()).toBeVisible({ timeout: 5_000 });

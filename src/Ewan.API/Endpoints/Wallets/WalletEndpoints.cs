@@ -177,6 +177,7 @@ public static class WalletEndpoints
             ("balance_after", (double)Math.Round(t.BalanceAfter, 2, MidpointRounding.AwayFromZero)),
             ("amount", (double)t.Amount),
             ("type", t.Type),
+            ("order", OrderRef(t)),
             ("object", Php.Obj(("key", "user"), ("key_data", Php.Obj(
                 ("id", viewer.Id),
                 ("full_name", viewer.FullName),
@@ -196,9 +197,12 @@ public static class WalletEndpoints
         ("amount", (double)t.Amount),
         ("type", t.Type),
         ("bank_data", t.BankData),
-        ("order", null),
+        ("order", OrderRef(t)),
         ("transaction_id", t.TransactionId),
         ("create_at", CountryResources.Date(t.CreatedAt)));
+
+    /// <summary>The order a movement belongs to (<c>wallet_transactions.order_id</c>, e.g. a return credit), or null; Laravel printed null always (G-09 decision 2).</summary>
+    private static PhpMap? OrderRef(WalletTransaction t) => t.OrderId is { } id ? Php.Obj(("id", id)) : null;
 
     private static string Pending(long id, string locale) =>
         LaravelTranslator.Default.Get("dashboard.wallet.pending", locale, new Dictionary<string, string> { ["order_id"] = id.ToString(CultureInfo.InvariantCulture) });
